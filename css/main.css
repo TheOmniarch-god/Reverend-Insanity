@@ -748,3 +748,18 @@ html:not([data-theme="dark"]) #search-suggest .s-thumb{border-color:rgba(60,30,1
 
 /* Pass 33: breathing space between the quote and its attribution */
 .tg-mainpage-featured-quote .tg-quote-footer{margin-top:1.6rem}
+
+/* ===== Mobile: bottom toolbar instead of left rail (below 720px) ===== */
+@media(max-width:720px){
+  .rail{top:auto;left:0;right:0;bottom:0;width:100%;height:54px;flex-direction:row;justify-content:space-around;align-items:center;padding:0 0.4rem;gap:0;border-right:0;border-top:var(--tg-border-base);padding-bottom:env(safe-area-inset-bottom,0)}
+  .rail .spacer{display:none}
+  .rail-logo{margin:0;width:34px;height:34px}
+  .rail button{width:44px;height:44px}
+  .rail button svg{width:20px;height:20px}
+  .page{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .tg-footer{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .drawer{left:0;right:0;top:0;bottom:54px;width:auto;max-width:none}
+  .settings-pop{left:auto;right:8px;bottom:62px}
+  .rail::after{display:none}
+  .tg-mainpage-header{width:100vw;margin-left:calc(-1.25rem - 44px);margin-right:0}
+}

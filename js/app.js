@@ -326,7 +326,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function fit(){
     var h=document.querySelector('.tg-mainpage-header');
     if(!h) return;
-    var rail=document.querySelector('.rail'), railW=rail?rail.getBoundingClientRect().right:0;
+    var rail=document.querySelector('.rail'), rr=rail?rail.getBoundingClientRect():null, railW=(rr&&rr.width<document.documentElement.clientWidth/2)?rr.right:0;
     h.style.position='relative'; h.style.marginLeft='0'; h.style.marginRight='0'; h.style.maxWidth='none';
     h.style.width=(document.documentElement.clientWidth-railW)+'px'; h.style.left='0px';
     var cur=h.getBoundingClientRect().left;
