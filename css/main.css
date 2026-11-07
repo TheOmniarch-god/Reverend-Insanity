@@ -905,3 +905,9 @@ html .wiki-hero, html[data-theme="dark"] .wiki-hero{background:none !important}
 .wiki-view.is-index #sec-overview + .sec-body,.wiki-view.is-index #sec-portal + .sec-body{margin:0}
 .ib-cap{margin:0.5rem 0 0.9rem}
 .ib-gen{margin:0.9rem 0 0.4rem;padding-bottom:0.25rem}
+
+/* Home button tile: red in light theme, gold in dark theme (overrides the generic transparent rail button) */
+.rail button.rail-logo{background:#8e2622 !important;color:#fff}
+.rail button.rail-logo:hover{background:#7a1f1c !important}
+html[data-theme="dark"] .rail button.rail-logo{background:#d4a750 !important;color:#1a1208}
+html[data-theme="dark"] .rail button.rail-logo:hover{background:#e2b65a !important}
