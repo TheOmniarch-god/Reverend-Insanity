@@ -898,3 +898,10 @@ html .wiki-hero, html[data-theme="dark"] .wiki-hero{background:none !important}
 .az-label{font-family:var(--tg-font-family-heading);margin-right:0.6rem;color:var(--tg-color-emphasized)}
 .az-bar a{color:var(--tg-color-progressive);font-weight:600}
 .az-bar .az-off{color:var(--tg-color-subtle);opacity:0.45}
+
+/* ===== Match Tolkien Gateway: articles have no card; portals have no Overview or Explore headings ===== */
+.wiki-view.is-article .wiki-article{background:transparent;border:0;border-radius:0;padding:0.2rem 0 1.5rem;box-shadow:none}
+.wiki-view.is-index h2#sec-overview,.wiki-view.is-index h2#sec-portal{display:none}
+.wiki-view.is-index #sec-overview + .sec-body,.wiki-view.is-index #sec-portal + .sec-body{margin:0}
+.ib-cap{margin:0.5rem 0 0.9rem}
+.ib-gen{margin:0.9rem 0 0.4rem;padding-bottom:0.25rem}
