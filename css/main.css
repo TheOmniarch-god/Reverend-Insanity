@@ -761,7 +761,7 @@ html:not([data-theme="dark"]) #search-suggest .s-thumb{border-color:rgba(60,30,1
   .tg-footer{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   .drawer{left:0;right:0;top:0;bottom:54px;width:auto;max-width:none}
   .settings-pop{left:auto;right:8px;bottom:62px}
-  .rail::after{display:block;top:50%;bottom:auto;left:0.45rem;right:auto;width:40px;height:40px;transform:translateY(-50%);background:url('/assets/rail-face.webp') center 20%/cover no-repeat;opacity:.9;filter:grayscale(1) contrast(1.05);border-radius:8px;-webkit-mask-image:linear-gradient(#000 60%,transparent 100%);mask-image:linear-gradient(#000 60%,transparent 100%)}
+  .rail::after{display:block;top:50%;bottom:auto;left:0.3rem;right:auto;width:48px;height:48px;transform:translateY(-50%);background:url('/assets/rail-face.webp') center 20%/cover no-repeat;opacity:.6;filter:saturate(.7);border-radius:8px;-webkit-mask-image:linear-gradient(#000 40%,transparent 100%);mask-image:linear-gradient(#000 40%,transparent 100%)}
 }
 @media(max-width:720px){
   .tg-mainpage-header{width:100vw;margin-left:calc(-1.25rem - 44px);margin-right:0}
