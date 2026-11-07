@@ -61,6 +61,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Concepts': 'Concepts are the ideas the story relies on: principles, systems and terms of the Gu world.',
     'Cultivation': 'Cultivation covers the ranks, methods and paths by which Gu Masters grow in power.',
     'Characters': 'Characters are the people of the story: protagonists, clan members, masters and others.',
+    'Men': 'Men are the humans of the Gu world. Ren Zu is called the first human (Ch. 5), and the people of the story are gathered here.',
     'Gu Yue Clan': 'The Gu Yue clan is the family into which the protagonist is born; its members are gathered here.',
     'Gu Masters': 'Gu Masters are the practitioners of Gu, with their ranks, lineages and deeds.',
     'Demonic Path': 'The Demonic Path is the road the protagonist walks without compromise.',
@@ -87,6 +88,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Rites': 'Rites are the ceremonies and rituals of the Gu world.',
     'Chapters': 'Chapters lists the chapters typeset so far, in order, with the translator’s titles.'
   };
+  /* Every person named so far is a human of the Gu world (see chapter notes). Other races get their own categories only once the translation names them. */
+  ['fang-yuan','fang-zheng','shen-cui','granny-shen','bai-ning-bing','ren-zu'].forEach(function(k){
+    if(A[k] && A[k].cat && A[k].cat.indexOf('Men')<0) A[k].cat.push('Men');
+  });
   var catMembers = {};
   Object.keys(A).forEach(function(k){
     (A[k].cat||[]).forEach(function(c){ (catMembers[c] = catMembers[c] || []).push(k); });
@@ -143,7 +148,27 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   var PORTALS = [['chapters','Chapters'],['characters','Characters'],['gu','Gu'],['clans','Clans'],['locations','Locations'],['cultivation','Cultivation'],['glossary','Glossary'],['the-legends-of-ren-zu','Legends of Ren Zu'],['timeline','Timeline']];
 
+  function letterList(keys){
+    var g={}, order=[];
+    keys.filter(function(k){return A[k];}).sort(function(x,y){return A[x].t.localeCompare(A[y].t);}).forEach(function(k){
+      var L=A[k].t.charAt(0).toUpperCase(); if(!g[L]){ g[L]=[]; order.push(L); } g[L].push(k);
+    });
+    return '<div class="cat-cols">'+order.map(function(L){
+      return '<div class="cat-letter"><h5>'+esc(L)+'</h5><ul class="index-list">'+g[L].map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul></div>';
+    }).join('')+'</div>';
+  }
+
   function portalHTML(slug,a){
+    if(slug==='characters'){
+      var tabs0='<div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div>';
+      var open='<div class="open-tile"><div class="sq"></div><div class="lb">Open</div></div>';
+      return tabs0+'<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'
+        +'<a href="/wiki/category-men"><div class="sq" style="background-image:url(\'/assets/inline/art-ren-zu.webp\')"></div><div class="lb">Men</div></a>'
+        +open+open+open+open+open+'</div>'
+        +'<div class="tg-section-divider"><span>Categories</span></div><div class="portal-boxes">'
+        +'<div class="portal-box"><h4>By Race</h4><ul><li><a href="/wiki/category-men">Men</a></li><li class="open-slot">Open: no other race named yet</li><li class="open-slot">Open</li><li class="open-slot">Open</li></ul></div>'
+        +'</div>';
+    }
     var kind=a.index, keys=indexKeys(kind);
     var tabs='<div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div>';
     var gridKeys = keys.filter(function(k){return A[k].img;});
@@ -191,7 +216,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     titleEl.textContent = (talk?'Talk: ':'')+a.t;
     subEl.textContent = talk ? 'Discussion page of '+a.t  : (a.k ? a.k+' · From the Gu Zhen Ren Encyclopedia' : 'From the Gu Zhen Ren Encyclopedia');
     talkLabel.textContent = talk ? 'Page' : 'Discussion';
-    crumbEl.textContent = (talk?'Talk · ':'')+(a.k ? a.k+' · '+a.t : a.t);
+    crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
     var html='';
     if(talk){ html = talkHTML(a,slug); }
     else{
@@ -201,7 +226,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(a.ib&&a.ib.length) html += '<h2 class="sec" id="sec-details"><span class="caret">⌃</span>Details</h2><div class="sec-body"><table class="wiki-table">'+a.ib.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table></div>';
       if(a.index) html += '<h2 class="sec" id="sec-portal"><span class="caret">⌃</span>Explore</h2><div class="sec-body">'+portalHTML(slug,a)+'</div>';
       if(a.see&&a.see.length) html += '<h2 class="sec" id="sec-see"><span class="caret">⌃</span>See also</h2><div class="sec-body"><ul class="index-list">'+a.see.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
-      if(a.members&&a.members.length) html += '<h2 class="sec" id="sec-members"><span class="caret">⌃</span>Pages in this category</h2><div class="sec-body"><ul class="index-list">'+a.members.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
+      if(a.members&&a.members.length) html += '<h2 class="sec" id="sec-members"><span class="caret">⌃</span>Pages in this category</h2><div class="sec-body">'+letterList(a.members)+'</div>';
       if(a.cat&&a.cat.length) html += '<div class="wiki-cats">Categories: '+a.cat.map(function(c){return '<a class="chip" href="/wiki/'+catKey(c)+'">'+esc(c)+'</a>';}).join(' ')+'</div>';
     }
     articleEl.innerHTML = html;

@@ -849,3 +849,13 @@ html[data-theme="dark"] .wiki-hero{background:linear-gradient(180deg,rgba(10,10,
 html[data-theme="dark"] .wiki-hero h1{text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .wiki-hero .wiki-sub{font-size:var(--tg-font-size-small);color:var(--tg-color-base);opacity:.85;margin-top:.3rem}
 .wiki-hero .wiki-actions{display:none}
+
+/* category and portal layout (Tolkien Gateway style) */
+.portal-grid .open-tile .sq{background:transparent;border:1px dashed var(--tg-border-color-base,#b9a98a);opacity:0.6}
+.portal-grid .open-tile .lb{color:var(--tg-color-subtle)}
+.portal-box li.open-slot{color:var(--tg-color-subtle);font-style:italic}
+.portal-box li.open-slot::before{content:"▹ "}
+.cat-cols{column-width:15rem;column-gap:2rem}
+.cat-letter{break-inside:avoid;margin-bottom:1rem}
+.cat-letter h5{margin:0 0 0.2rem;font-family:var(--tg-font-family-heading);color:var(--tg-color-emphasized);border-bottom:var(--tg-border-subtle)}
+.cat-letter ul{margin:0.3rem 0 0;padding-left:0;list-style:none}
