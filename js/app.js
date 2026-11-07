@@ -52,6 +52,52 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   });
   A.chapters.indexList = S.chapters.map(function(c){ return "chapter-"+c.n; });
 
+  /* ---- category pages: every category used by an article gets its own page, with a description and its members ---- */
+  function catKey(c){ return 'category-'+String(c).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  var CATDESC = {
+    'Gu': 'Gu are the true essence of heaven and earth, refined, cultivated and used by Gu Masters. Articles here cover individual Gu and how they are used.',
+    'Legendary': 'Legendary Gu are the rarest and most storied Gu of the novel, whose names carry weight across the world.',
+    'Myth': 'Myth gathers the legends, mythic figures and parables of the Gu world, including the companion scripture The Legends of Ren Zu.',
+    'Concepts': 'Concepts are the ideas the story relies on: principles, systems and terms of the Gu world.',
+    'Cultivation': 'Cultivation covers the ranks, methods and paths by which Gu Masters grow in power.',
+    'Characters': 'Characters are the people of the story: protagonists, clan members, masters and others.',
+    'Gu Yue Clan': 'The Gu Yue clan is the family into which the protagonist is born; its members are gathered here.',
+    'Gu Masters': 'Gu Masters are the practitioners of Gu, with their ranks, lineages and deeds.',
+    'Demonic Path': 'The Demonic Path is the road the protagonist walks without compromise.',
+    'Bai Clan': 'The Bai clan is one of the clans of the Gu world, with its own members and history.',
+    'Locations': 'Locations are the places of the Gu world, from clan lands to regions, mountains and cosmic realms.',
+    'Cosmology': 'Cosmology covers the structure of the heavens, the world and the origins of things.',
+    'Clans': 'Clans are the families and organisations of the Gu world, each with its own lineage and inheritance.',
+    'Factions': 'Factions are the powers and alliances that shape the politics of the Gu world.',
+    'Paths': 'Paths are the cultivation roads followed by Gu Masters, each with its own philosophy and rules.',
+    'Works': 'Works are the books, volumes and texts that make up the translation and its companion scripture.',
+    'Volumes': 'Volumes are the book divisions of the translation, each with its own chapters.',
+    'Volume 1': 'Volume 1, Demonic Nature Never Changes, is the opening volume of the translation.',
+    'Reverend Insanity': 'Reverend Insanity is the novel by Gu Zhen Ren, translated into English by The Omniarch.',
+    'Front matter': 'Front matter is the material that opens the book: prefaces and the author’s own words.',
+    'Portals': 'Portals are index pages that gather articles on a single topic.',
+    'Timeline': 'The timeline gathers the events and dates of the story and of the translation.',
+    'Glossary': 'The glossary gathers the terms and names of the Gu world, with short explanations.',
+    'Community': 'Community covers the readers’ spaces: the Discord clan hall, the channels and the discussion.',
+    'People': 'People covers the people behind the work and the wider world of the story.',
+    'Translators': 'Translators are the people who put the novel into English.',
+    'Authors': 'Authors are the people who wrote the novel and its companion works.',
+    'Indexes': 'Indexes are lists that help readers find articles by topic.',
+    'Events': 'Events are the happenings of the story and the translation’s timeline.',
+    'Rites': 'Rites are the ceremonies and rituals of the Gu world.',
+    'Chapters': 'Chapters lists the chapters typeset so far, in order, with the translator’s titles.'
+  };
+  var catMembers = {};
+  Object.keys(A).forEach(function(k){
+    (A[k].cat||[]).forEach(function(c){ (catMembers[c] = catMembers[c] || []).push(k); });
+  });
+  Object.keys(catMembers).forEach(function(c){
+    var key = catKey(c), mem = catMembers[c].filter(function(k){ return k !== key; });
+    var desc = CATDESC[c] || ('Pages filed under '+c+'.');
+    A[key] = { t:'Category: '+c, k:'Category', b:[desc],
+      ib:[['Pages', String(mem.length)], ['Name', c]], members: mem, see: [], cat: [] };
+  });
+
   /* ---- growth counters on the main page ---- */
   var typeset = S.chapters.length;
   var cap = document.getElementById('today-caption');
@@ -156,7 +202,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(a.ib&&a.ib.length) html += '<h2 class="sec" id="sec-details"><span class="caret">⌃</span>Details</h2><div class="sec-body"><table class="wiki-table">'+a.ib.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table></div>';
       if(a.index) html += '<h2 class="sec" id="sec-portal"><span class="caret">⌃</span>Explore</h2><div class="sec-body">'+portalHTML(slug,a)+'</div>';
       if(a.see&&a.see.length) html += '<h2 class="sec" id="sec-see"><span class="caret">⌃</span>See also</h2><div class="sec-body"><ul class="index-list">'+a.see.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
-      if(a.cat&&a.cat.length) html += '<div class="wiki-cats">Categories: '+a.cat.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join(' ')+'</div>';
+      if(a.members&&a.members.length) html += '<h2 class="sec" id="sec-members"><span class="caret">⌃</span>Pages in this category</h2><div class="sec-body"><ul class="index-list">'+a.members.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
+      if(a.cat&&a.cat.length) html += '<div class="wiki-cats">Categories: '+a.cat.map(function(c){return '<a class="chip" href="#/wiki/'+catKey(c)+'">'+esc(c)+'</a>';}).join(' ')+'</div>';
     }
     articleEl.innerHTML = html;
     sideEl.innerHTML = talk ? '' : sideHTML(a);
