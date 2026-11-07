@@ -109,7 +109,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var list = document.getElementById('dir-chapters-list');
   if(list){
     list.innerHTML = S.chapters.map(function(c){ return '<a href="#/wiki/chapter-'+c.n+'">'+c.n+' · '+esc(c.title)+'</a>'; }).join(' · ')
-      + ' (<i><b><a href="#/wiki/chapters">'+fmt(S.total-typeset)+' chapters to go — Chapter '+S.atBench+' at the bench</a></b></i>)';
+      + ' (<i><b><a href="#/wiki/chapters">'+fmt(S.total-typeset)+' chapters to go, Chapter '+S.atBench+' at the bench</a></b></i>)';
   }
 
   /* ---- wiki router ---- */
@@ -168,7 +168,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   function talkHTML(a,slug){
     return '<div class="talk-banner"><h3>Want to talk about '+esc(a.t)+' in real-time?</h3><p>Join the Discord server for discussions, readings and theories between typesettings.</p><a class="tg-button tg-button--progressive" href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noreferrer noopener">Join our Discord</a></div>'
-      + '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Start a discussion about '+esc(a.t)+'</h2><div class="sec-body"><p>Discussion pages are where readers weigh how to make the encyclopedia the best it can be — corrections, glossary notes, theories. The bench gathers on Discord; pull up a chair and start the thread for '+link(slug)+'.</p><a class="tg-button" href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noreferrer noopener">Start a discussion</a></div>';
+      + '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Start a discussion about '+esc(a.t)+'</h2><div class="sec-body"><p>Discussion pages are where readers weigh how to make the encyclopedia the best it can be, corrections, glossary notes, theories. The bench gathers on Discord; pull up a chair and start the thread for '+link(slug)+'.</p><a class="tg-button" href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noreferrer noopener">Start a discussion</a></div>';
   }
 
   function render(slug){
@@ -178,10 +178,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         var L = slug.slice(5).toUpperCase();
         var keys = Object.keys(A).filter(function(k){ return A[k].t.toUpperCase().indexOf(L)===0; }).sort(function(x,y){return A[x].t.localeCompare(A[y].t);});
         titleEl.textContent='Index · '+L; subEl.textContent='From the Gu Zhen Ren Encyclopedia'; talkLabel.textContent='Discussion';
-        articleEl.innerHTML = (keys.length ? '<ul class="index-list">'+keys.map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul>' : '<div class="stub-note">No articles under this letter yet — the encyclopedia grows with the bench.</div>');
+        articleEl.innerHTML = (keys.length ? '<ul class="index-list">'+keys.map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul>' : '<div class="stub-note">No articles under this letter yet, the encyclopedia grows with the bench.</div>');
         sideEl.innerHTML='';
         crumbEl.textContent = 'Index · '+L;
-        retrievedEl.textContent = 'Retrieved from “Gu Zhen Ren Encyclopedia — Index: '+L+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset.';
+        retrievedEl.textContent = 'Retrieved from “Gu Zhen Ren Encyclopedia, Index: '+L+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset.';
         return true;
       }
       return false;
@@ -197,7 +197,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     else{
       if(/^chapter-\d+$/.test(slug)) html += '<p class="read-cta"><a href="https://ri.theomniarch.com.ng/'+slug+'" target="_blank" rel="noopener">Read '+esc(a.t.split(":")[0])+' on The Omniarch Translation →</a></p>';
       html += '<div class="wiki-fig">'+(a.img?'<img src="'+a.img+'" alt="'+esc(a.t)+'">':'<div class="ph"><svg><use href="#glyph-cicada"/></svg></div>')
-        +'<div class="cap">'+(a.img?'Art: '+esc(a.art||'community artist')+' — '+esc(a.t)+'.':'')+'</div></div>';
+        +'<div class="cap">'+(a.img?'Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.':'')+'</div></div>';
       html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';
       if(a.ib&&a.ib.length) html += '<h2 class="sec" id="sec-details"><span class="caret">⌃</span>Details</h2><div class="sec-body"><table class="wiki-table">'+a.ib.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table></div>';
       if(a.index) html += '<h2 class="sec" id="sec-portal"><span class="caret">⌃</span>Explore</h2><div class="sec-body">'+portalHTML(slug,a)+'</div>';
@@ -207,7 +207,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }
     articleEl.innerHTML = html;
     sideEl.innerHTML = talk ? '' : sideHTML(a);
-    retrievedEl.textContent = 'Retrieved from “Gu Zhen Ren Encyclopedia — '+a.t+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset · Chapter '+S.atBench+' at the bench.';
+    retrievedEl.textContent = 'Retrieved from “Gu Zhen Ren Encyclopedia, '+a.t+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset · Chapter '+S.atBench+' at the bench.';
     return true;
   }
 
