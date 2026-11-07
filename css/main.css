@@ -911,3 +911,12 @@ html .wiki-hero, html[data-theme="dark"] .wiki-hero{background:none !important}
 .rail button.rail-logo:hover{background:#7a1f1c !important}
 html[data-theme="dark"] .rail button.rail-logo{background:#d4a750 !important;color:#1a1208}
 html[data-theme="dark"] .rail button.rail-logo:hover{background:#e2b65a !important}
+
+/* ===== Article titles like Tolkien Gateway: left-aligned, sitting on the page, no image band behind the text ===== */
+.wiki-view.is-article .wiki-hero{background:none !important;width:auto;margin-left:0;text-align:left;align-items:flex-start;justify-content:flex-start;padding:0.6rem 0 0.9rem;border-bottom:0}
+.wiki-view.is-article .wiki-hero::before{display:none}
+.wiki-view.is-article .wiki-hero h1{font-size:clamp(2rem,3.2vw,2.6rem);text-shadow:none;color:var(--tg-color-emphasized)}
+.wiki-view.is-article .wiki-hero .wiki-sub{color:var(--tg-color-progressive);opacity:1;text-shadow:none;font-size:0.9rem;margin-top:0.25rem}
+html[data-theme="dark"] .wiki-view.is-article .wiki-hero .wiki-sub{color:#d4a750}
+.ib-kind{margin-bottom:0.7rem;position:relative;z-index:1;line-height:1.3}
+.ib-img{position:relative;z-index:0}
