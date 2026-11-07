@@ -238,8 +238,9 @@
   .action-tabs svg{width:16px;height:16px;opacity:0.8}
 
   /* ================= article view ================= */
-  .wiki-view{max-width:1000px;margin:0 auto;padding:2rem 1.25rem 0}
+  .wiki-view{max-width:1000px;margin:0 auto;padding:0 1.25rem 0}
   @media(max-width:720px){.wiki-view{padding-left:3rem}}
+  .wiki-crumb[hidden]{display:none !important}
   .wiki-crumb{display:flex;align-items:center;gap:0.75rem;font-size:var(--tg-font-size-x-small);color:var(--tg-color-subtle);margin-bottom:1.25rem}
   .wiki-article{background:var(--tg-color-surface-1);border:var(--tg-border-base);border-radius:var(--tg-border-radius-medium);padding:2rem 2.5rem 1.5rem}
   @media(max-width:640px){.wiki-article{padding:1.25rem}}
@@ -842,7 +843,7 @@ html[data-theme="dark"] .read-btn--primary:hover{background:linear-gradient(180d
 html[data-theme="dark"] .wiki-view::before{background:linear-gradient(180deg,rgba(10,10,14,.35) 0%,rgba(10,10,14,.6) 60%,rgba(10,10,14,.96) 100%),url('/assets/bg-dark-4k.webp') center 30%/cover no-repeat}
 
 /* ===== Article hero (replaces the title and toolbar header; same backdrop as the homepage hero) ===== */
-.wiki-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0.6rem 1.2rem 0.9rem;box-sizing:border-box;background:linear-gradient(180deg,rgba(249,244,238,0.30) 0%,rgba(249,244,238,0.62) 60%,var(--tg-color-surface-0) 100%),url('/assets/bg-light-4k.webp') center 30%/cover no-repeat;border-bottom:var(--tg-border-base);margin-bottom:1.2rem}
+.wiki-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0.6rem 1.2rem 0.9rem;box-sizing:border-box;background:linear-gradient(180deg,rgba(249,244,238,0.30) 0%,rgba(249,244,238,0.62) 60%,var(--tg-color-surface-0) 100%),url('/assets/bg-light-4k.webp') center 30%/cover no-repeat;margin-bottom:1.2rem}
 html[data-theme="dark"] .wiki-hero{background:linear-gradient(180deg,rgba(10,10,14,0.40) 0%,rgba(10,10,14,0.70) 60%,var(--tg-color-surface-0) 100%),url('/assets/bg-dark-4k.webp') center 30%/cover no-repeat}
 .wiki-hero-inner{position:relative;z-index:1}
 .wiki-hero h1{font-family:var(--tg-font-family-heading);font-size:clamp(1.5rem,3vw,2rem);margin:0;color:var(--tg-color-emphasized);text-shadow:0 1px 0 rgba(255,255,255,.4)}
