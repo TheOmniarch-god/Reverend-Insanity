@@ -148,13 +148,13 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   var PORTALS = [['chapters','Chapters'],['characters','Characters'],['gu','Gu'],['clans','Clans'],['locations','Locations'],['cultivation','Cultivation'],['glossary','Glossary'],['the-legends-of-ren-zu','Legends of Ren Zu'],['timeline','Timeline']];
 
-  function letterList(keys){
+  function letterList(keys,prefix){
     var g={}, order=[];
     keys.filter(function(k){return A[k];}).sort(function(x,y){return A[x].t.localeCompare(A[y].t);}).forEach(function(k){
       var L=A[k].t.charAt(0).toUpperCase(); if(!g[L]){ g[L]=[]; order.push(L); } g[L].push(k);
     });
     return '<div class="cat-cols">'+order.map(function(L){
-      return '<div class="cat-letter"><h5>'+esc(L)+'</h5><ul class="index-list">'+g[L].map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul></div>';
+      return '<div class="cat-letter"'+(prefix?' id="'+prefix+L+'"':'')+'><h5>'+esc(L)+'</h5><ul class="index-list">'+g[L].map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul></div>';
     }).join('')+'</div>';
   }
 
@@ -179,16 +179,28 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var boxes='<div class="tg-section-divider"><span>Categories</span></div><div class="portal-boxes">'+gk.slice(0,4).map(function(g){
       return '<div class="portal-box"><h4>By '+esc(g)+'</h4><ul>'+groups[g].map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul></div>';
     }).join('')+'</div>';
-    return tabs+grid+boxes;
+    var have={}; keys.forEach(function(k){ if(A[k]) have[A[k].t.charAt(0).toUpperCase()]=true; });
+    var az='<div class="az-bar"><span class="az-label">Browse</span>'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(c){
+      return have[c] ? '<a href="#" data-sec="az-'+c+'">'+c+'</a>' : '<span class="az-off">'+c+'</span>';
+    }).join('')+'</div>';
+    var all='<div class="tg-section-divider"><span>All pages</span></div>'+letterList(keys,'az-');
+    return tabs+az+grid+boxes+all;
   }
 
+  function infoboxHTML(a){
+    var rows=(a.ib||[]).map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('');
+    var img=a.img ? '<div class="ib-img"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="ib-cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>' : '';
+    return '<aside class="infobox"><div class="ib-name">'+esc(a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
+      +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
+  }
   function sideHTML(a){
-    var toc=[['sec-overview','Overview']];
-    if(a.ib&&a.ib.length) toc.push(['sec-details','Details']);
+    var isArt = a.k!=='Index' && a.k!=='Category';
+    var toc = isArt ? [] : [['sec-overview','Overview']];
+    if(!isArt && a.ib&&a.ib.length) toc.push(['sec-details','Details']);
     if(a.index) toc.push(['sec-portal','Explore']);
     if(a.see&&a.see.length) toc.push(['sec-see','See also']);
     return '<div class="side-box"><h4>Last modified</h4><div class="toc"><div class="row"><span><svg style="width:14px;height:14px;vertical-align:-2px;opacity:.7"><use href="#glyph-history"/></svg> Today · The Omniarch</span></div></div></div>'
-      +'<div class="side-box"><h4>Contents</h4><div class="toc">'+toc.map(function(t){return '<a href="#" data-sec="'+t[0]+'">'+t[1]+'<span class="caret">⌄</span></a>';}).join('')+'</div></div>';
+      +(toc.length ? '<div class="side-box"><h4>Contents</h4><div class="toc">'+toc.map(function(t){return '<a href="#" data-sec="'+t[0]+'">'+t[1]+'<span class="caret">⌄</span></a>';}).join('')+'</div></div>' : '');
   }
 
   function talkHTML(a,slug){
@@ -221,9 +233,15 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(talk){ html = talkHTML(a,slug); }
     else{
       if(/^chapter-\d+$/.test(slug)) html += '<p class="read-cta"><a href="https://ri.theomniarch.com.ng/'+slug+'" target="_blank" rel="noopener">Read '+esc(a.t.split(":")[0])+' on The Omniarch Translation →</a></p>';
-      if(a.img) html += '<div class="wiki-fig"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>';
-      html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';
-      if(a.ib&&a.ib.length) html += '<h2 class="sec" id="sec-details"><span class="caret">⌃</span>Details</h2><div class="sec-body"><table class="wiki-table">'+a.ib.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table></div>';
+      var isArt = a.k!=='Index' && a.k!=='Category';
+      if(isArt){
+        html += infoboxHTML(a);
+        html += '<div class="lead">'+a.b.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';
+      } else {
+        if(a.img) html += '<div class="wiki-fig"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>';
+        html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';
+        if(a.ib&&a.ib.length) html += '<h2 class="sec" id="sec-details"><span class="caret">⌃</span>Details</h2><div class="sec-body"><table class="wiki-table">'+a.ib.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table></div>';
+      }
       if(a.index) html += '<h2 class="sec" id="sec-portal"><span class="caret">⌃</span>Explore</h2><div class="sec-body">'+portalHTML(slug,a)+'</div>';
       if(a.see&&a.see.length) html += '<h2 class="sec" id="sec-see"><span class="caret">⌃</span>See also</h2><div class="sec-body"><ul class="index-list">'+a.see.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
       if(a.members&&a.members.length) html += '<h2 class="sec" id="sec-members"><span class="caret">⌃</span>Pages in this category</h2><div class="sec-body">'+letterList(a.members)+'</div>';

@@ -878,3 +878,23 @@ html[data-theme="dark"] .wiki-hero{background:linear-gradient(180deg,rgba(10,10,
 .wiki-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 170px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(249,244,238,0.25) 0%,rgba(249,244,238,0.40) 100%),url('/assets/bg-light-4k.webp') center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 100%)}
 html[data-theme="dark"] .wiki-hero::before{background:linear-gradient(180deg,rgba(10,10,14,0.35) 0%,rgba(10,10,14,0.55) 100%),url('/assets/bg-dark-4k.webp') center 30%/cover no-repeat}
 html .wiki-hero, html[data-theme="dark"] .wiki-hero{background:none !important}
+
+/* ===== Article infobox (Tolkien Gateway style): floated right, General Information table ===== */
+.infobox{float:right;width:300px;margin:0 0 1rem 1.6rem;background:var(--tg-color-surface-2);border:var(--tg-border-base);border-radius:var(--tg-border-radius-medium);padding:0.8rem 0.9rem 0.7rem;font-size:0.92rem;line-height:1.45;box-sizing:border-box}
+.ib-name{font-family:var(--tg-font-family-heading);font-size:1.45rem;font-weight:600;text-align:center;color:var(--tg-color-emphasized);line-height:1.2}
+.ib-kind{text-align:center;color:var(--tg-color-subtle);font-size:0.8rem;margin-top:0.2rem}
+.ib-img{margin-top:0.6rem}
+.ib-img img{width:100%;display:block;border-radius:4px;border:var(--tg-border-base)}
+.ib-cap{font-size:0.76rem;text-align:center;color:var(--tg-color-subtle);margin:0.35rem 0 0.2rem;line-height:1.35}
+.ib-gen{text-align:center;font-family:var(--tg-font-family-heading);color:var(--tg-color-subtle);font-size:0.85rem;margin:0.6rem 0 0.3rem;border-bottom:var(--tg-border-subtle)}
+.ib-table{width:100%;border-collapse:collapse}
+.ib-table th{text-align:left;vertical-align:top;font-weight:600;color:var(--tg-color-emphasized);padding:0.32rem 0.5rem 0.32rem 0;width:36%}
+.ib-table td{vertical-align:top;padding:0.32rem 0}
+.wiki-article .lead p{margin:0.5rem 0 0.8rem}
+@media(max-width:640px){.infobox{float:none;width:auto;margin:0 0 1rem}}
+
+/* ===== Index portals: A to Z browse bar ===== */
+.az-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0.2rem 0.55rem;background:var(--tg-color-surface-2);border:var(--tg-border-base);border-radius:var(--tg-border-radius-medium);padding:0.6rem 0.9rem;margin:0.4rem 0 1rem;font-size:0.85rem}
+.az-label{font-family:var(--tg-font-family-heading);margin-right:0.6rem;color:var(--tg-color-emphasized)}
+.az-bar a{color:var(--tg-color-progressive);font-weight:600}
+.az-bar .az-off{color:var(--tg-color-subtle);opacity:0.45}
