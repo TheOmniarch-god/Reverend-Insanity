@@ -146,7 +146,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return keys;
   }
 
-  var PORTALS = [['chapters','Chapters'],['characters','Characters'],['gu','Gu'],['clans','Clans'],['locations','Locations'],['cultivation','Cultivation'],['glossary','Glossary'],['the-legends-of-ren-zu','Legends of Ren Zu'],['timeline','Timeline']];
+  var PORTALS = [['chapters','Chapters'],['characters','Characters'],['gu','Gu'],['clans','Clans'],['locations','Locations'],['cultivation','Cultivation'],['glossary','Glossary'],['the-legends-of-ren-zu','Legends of Ren Zu'],['timeline','Timeline'],['images','Images']];
 
   function letterList(keys,prefix){
     var g={}, order=[];
@@ -168,6 +168,20 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         +'<div class="tg-section-divider"><span>Categories</span></div><div class="portal-boxes">'
         +'<div class="portal-box"><h4>By Race</h4><ul><li><a href="/wiki/category-men">Men</a></li><li class="open-slot">Open: no other race named yet</li><li class="open-slot">Open</li><li class="open-slot">Open</li></ul></div>'
         +'</div>';
+    }
+    if(slug==='images'){
+      var tabsI='<div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div>';
+      var imgKeys=Object.keys(A).filter(function(k){return A[k].img && k!=='images';});
+      var gridI='<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'+imgKeys.map(function(k){return '<a href="/wiki/'+k+'"><div class="sq" style="background-image:url(\''+A[k].img+'\')"></div><div class="lb">'+esc(A[k].t)+'</div></a>';}).join('')+'</div>';
+      var byArt={}, artOrder=[];
+      imgKeys.forEach(function(k){ var n=A[k].art||'Artist not credited'; if(!byArt[n]){byArt[n]=[];artOrder.push(n);} byArt[n].push(k); });
+      var byKind={}, kindOrder=[];
+      imgKeys.forEach(function(k){ var n=A[k].k||'Other'; if(!byKind[n]){byKind[n]=[];kindOrder.push(n);} byKind[n].push(k); });
+      var boxesI='<div class="tg-section-divider"><span>Categories</span></div><div class="portal-boxes">'
+        +'<div class="portal-box"><h4>By Artist</h4><ul>'+artOrder.map(function(n){return '<li>'+esc(n)+' · '+byArt[n].map(function(k){return link(k);}).join(', ')+'</li>';}).join('')+'</ul></div>'
+        +'<div class="portal-box"><h4>By Kind</h4><ul>'+kindOrder.map(function(n){return '<li>'+esc(n)+': '+byKind[n].map(function(k){return link(k);}).join(', ')+'</li>';}).join('')+'</ul></div>'
+        +'</div>';
+      return tabsI+gridI+boxesI;
     }
     var kind=a.index, keys=indexKeys(kind);
     var tabs='<div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div>';
