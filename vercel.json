@@ -4,6 +4,6 @@
     { "source": "/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
   ],
   "rewrites": [
-    { "source": "/((?!assets/|css/|js/|sources/|Read/|chooser\\.html).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|css/|js/|sources/|Read/|chooser\\.html|sitemap\\.xml|robots\\.txt).*)", "destination": "/index.html" }
   ]
 }

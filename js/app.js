@@ -1,11 +1,11 @@
-/* ---- clean URLs: real paths like /wiki/chapter-9 (no #). Legacy #/wiki/... links are rewritten on load. ---- */
+/* ---- clean URLs: real paths like /wiki/chapter-9 (no #). Legacy /wiki/... links are rewritten on load. ---- */
 function hashOf(){
   var p = location.pathname;
   if(p && p !== '/' && p !== '/index.html') return '#' + p.replace(/\/+$/,'');
   return location.hash || '';
 }
 function goTo(h){
-  var path = (!h || h === '#main') ? '/' : h.slice(1);
+  var path = (!h || h === '#main' || h === '#') ? '/' : (h.charAt(0) === '#' ? h.slice(1) : h);
   if(path !== location.pathname) history.pushState(null, '', path);
   window.dispatchEvent(new Event('route'));
 }
@@ -16,7 +16,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var a = e.target.closest && e.target.closest('a[href]');
     if(!a) return;
     var h = a.getAttribute('href');
-    if(h === '#main' || h.indexOf('#/') === 0){ e.preventDefault(); goTo(h); window.scrollTo(0,0); }
+    if(h === '#main' || h.indexOf('#/') === 0 || h.indexOf('/wiki/') === 0){ e.preventDefault(); goTo(h); window.scrollTo(0,0); }
   });
   window.addEventListener('popstate', function(){ window.dispatchEvent(new Event('route')); });
   window.addEventListener('hashchange', function(){ if(location.hash.indexOf('#/')===0){ history.replaceState(null, '', location.hash.slice(1)); window.dispatchEvent(new Event('route')); } });
@@ -101,15 +101,15 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   /* ---- growth counters on the main page ---- */
   var typeset = S.chapters.length;
   var cap = document.getElementById('today-caption');
-  if(cap) cap.innerHTML = 'Today’s date at the translation bench: <b><a href="#/wiki/chapters">Chapter '+S.atBench+'</a> typesetting</b> · '+typeset+' of '+fmt(S.total)+' chapters typeset';
+  if(cap) cap.innerHTML = 'Today’s date at the translation bench: <b><a href="/wiki/chapters">Chapter '+S.atBench+'</a> typesetting</b> · '+typeset+' of '+fmt(S.total)+' chapters typeset';
   var now = document.getElementById('now-bullet');
-  if(now) now.innerHTML = '<b><a href="#/wiki/timeline">Now</a></b> - <a href="#/wiki/the-omniarch">The Omniarch</a> re-translation typesets the opening volume; <a href="#/wiki/chapter-'+S.chapters[typeset-1].n+'">Chapter '+S.chapters[typeset-1].n+'</a> is live and Chapter '+S.atBench+' sits at the bench.';
+  if(now) now.innerHTML = '<b><a href="/wiki/timeline">Now</a></b> - <a href="/wiki/the-omniarch">The Omniarch</a> re-translation typesets the opening volume; <a href="/wiki/chapter-'+S.chapters[typeset-1].n+'">Chapter '+S.chapters[typeset-1].n+'</a> is live and Chapter '+S.atBench+' sits at the bench.';
   var stats = document.getElementById('browse-stats');
   if(stats) stats.textContent = typeset+' chapters typeset of '+fmt(S.total)+' · '+S.parables+' parables of Ren Zu in the companion scripture · curated by The Omniarch';
   var list = document.getElementById('dir-chapters-list');
   if(list){
-    list.innerHTML = S.chapters.map(function(c){ return '<a href="#/wiki/chapter-'+c.n+'">'+c.n+' · '+esc(c.title)+'</a>'; }).join(' · ')
-      + ' (<i><b><a href="#/wiki/chapters">'+fmt(S.total-typeset)+' chapters to go, Chapter '+S.atBench+' at the bench</a></b></i>)';
+    list.innerHTML = S.chapters.map(function(c){ return '<a href="/wiki/chapter-'+c.n+'">'+c.n+' · '+esc(c.title)+'</a>'; }).join(' · ')
+      + ' (<i><b><a href="/wiki/chapters">'+fmt(S.total-typeset)+' chapters to go, Chapter '+S.atBench+' at the bench</a></b></i>)';
   }
 
   /* ---- wiki router ---- */
@@ -119,7 +119,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       crumbEl = document.getElementById('crumb-here'),
       retrievedEl = document.getElementById('wiki-retrieved');
 
-  function link(slug,label){ return '<a href="#/wiki/'+slug+'">'+esc(label||A[slug].t)+'</a>'; }
+  function link(slug,label){ return '<a href="/wiki/'+slug+'">'+esc(label||A[slug].t)+'</a>'; }
 
   function indexBlock(kind){
     var keys = Object.keys(A).filter(function(k){ return (A[k].cat||[]).some(function(c){return c.toLowerCase()===kind;}) || k.indexOf('chapter-')===0&&kind==='chapters'; });
@@ -145,9 +145,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   function portalHTML(slug,a){
     var kind=a.index, keys=indexKeys(kind);
-    var tabs='<div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="#/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div>';
+    var tabs='<div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div>';
     var gridKeys = keys.filter(function(k){return A[k].img;});
-    var grid = gridKeys.length ? '<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'+gridKeys.map(function(k){return '<a href="#/wiki/'+k+'"><div class="sq" style="background-image:url(\''+A[k].img+'\')"></div><div class="lb">'+esc(A[k].t)+'</div></a>';}).join('')+'</div>' : '';
+    var grid = gridKeys.length ? '<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'+gridKeys.map(function(k){return '<a href="/wiki/'+k+'"><div class="sq" style="background-image:url(\''+A[k].img+'\')"></div><div class="lb">'+esc(A[k].t)+'</div></a>';}).join('')+'</div>' : '';
     var groups={};
     keys.forEach(function(k){ var g=A[k].k||'Other'; (groups[g]=groups[g]||[]).push(k); });
     var gk=Object.keys(groups);
@@ -202,7 +202,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(a.index) html += '<h2 class="sec" id="sec-portal"><span class="caret">⌃</span>Explore</h2><div class="sec-body">'+portalHTML(slug,a)+'</div>';
       if(a.see&&a.see.length) html += '<h2 class="sec" id="sec-see"><span class="caret">⌃</span>See also</h2><div class="sec-body"><ul class="index-list">'+a.see.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
       if(a.members&&a.members.length) html += '<h2 class="sec" id="sec-members"><span class="caret">⌃</span>Pages in this category</h2><div class="sec-body"><ul class="index-list">'+a.members.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
-      if(a.cat&&a.cat.length) html += '<div class="wiki-cats">Categories: '+a.cat.map(function(c){return '<a class="chip" href="#/wiki/'+catKey(c)+'">'+esc(c)+'</a>';}).join(' ')+'</div>';
+      if(a.cat&&a.cat.length) html += '<div class="wiki-cats">Categories: '+a.cat.map(function(c){return '<a class="chip" href="/wiki/'+catKey(c)+'">'+esc(c)+'</a>';}).join(' ')+'</div>';
     }
     articleEl.innerHTML = html;
     sideEl.innerHTML = talk ? '' : sideHTML(a);
@@ -224,17 +224,31 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(t){ e.preventDefault(); var el=document.getElementById(t.getAttribute('data-sec')); if(el) el.scrollIntoView({behavior:'smooth'}); }
   });
 
+  var BASE_TITLE='Gu Zhen Ren Encyclopedia | Gu Zhen Ren';
+  function setPageMeta(slug){
+    var a=A[slug]; if(!a) return;
+    var t=(a.t||slug)+' | Gu Zhen Ren Encyclopedia';
+    document.title=t;
+    var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\s+/g,' ').slice(0,155):'';
+    var m=document.querySelector('meta[name="description"]'); if(m&&d) m.setAttribute('content',d);
+    var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',t);
+    var c=document.querySelector('link[rel="canonical"]');
+    if(!c){ c=document.createElement('link'); c.setAttribute('rel','canonical'); document.head.appendChild(c); }
+    c.setAttribute('href','https://www.reverendinsanity.com.ng/wiki/'+slug);
+  }
   function route(){
     var h = hashOf() || '#main';
     if(h.indexOf('#/wiki/')===0){
       var slug = h.slice(7);
       if(slug!==curSlug) routeMode='article';
       if(render(slug)){
+        setPageMeta(slug);
         mainView.hidden = true; wikiView.hidden = false;
         window.scrollTo(0,0);
         return;
       }
     }
+    document.title=BASE_TITLE;
     mainView.hidden = false; wikiView.hidden = true;
     window.dispatchEvent(new Event('resize'));
     if(h==='#main') window.scrollTo(0,0);
@@ -247,7 +261,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if(rnd) rnd.addEventListener('click', function(e){
     e.preventDefault();
     var keys = Object.keys(A).filter(function(k){return k.indexOf('atoz')!==0;});
-    goTo('#/wiki/'+keys[Math.floor(Math.random()*keys.length)]);
+    goTo('/wiki/'+keys[Math.floor(Math.random()*keys.length)]);
   });
 
   /* ---- search ---- */
@@ -293,12 +307,12 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var q = input.value.trim().toLowerCase();
     if(!q) return;
     var first = findHits(q)[0];
-    if(first){ goTo('#/wiki/'+first); sug.style.display='none'; box.classList.remove('open'); input.value=''; }
+    if(first){ goTo('/wiki/'+first); sug.style.display='none'; box.classList.remove('open'); input.value=''; }
     else { renderHits(q); }
   });
   sug.addEventListener('click', function(e){
     var b = e.target.closest('button[data-slug]'); if(!b) return;
-    goTo('#/wiki/'+b.getAttribute('data-slug'));
+    goTo('/wiki/'+b.getAttribute('data-slug'));
     sug.style.display='none'; box.classList.remove('open'); input.value='';
   });
 
@@ -334,7 +348,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if(drand) drand.addEventListener('click', function(e){
     e.preventDefault();
     var keys=Object.keys(A);
-    goTo('#/wiki/'+keys[Math.floor(Math.random()*keys.length)]);
+    goTo('/wiki/'+keys[Math.floor(Math.random()*keys.length)]);
   });
   var sp=document.getElementById('stat-pages'); if(sp) sp.textContent=Object.keys(A).length;
   var si=document.getElementById('stat-imgs'); if(si) si.textContent=10;
