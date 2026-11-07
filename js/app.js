@@ -73,7 +73,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Works': 'Works are the books, volumes and texts that make up the translation and its companion scripture.',
     'Volumes': 'Volumes are the book divisions of the translation, each with its own chapters.',
     'Volume 1': 'Volume 1, Demonic Nature Never Changes, is the opening volume of the translation.',
-    'Reverend Insanity': 'Reverend Insanity is the novel by Gu Zhen Ren, translated into English by The Omniarch.',
+    'Gu Zhen Ren': 'Gu Zhen Ren is the novel by Gu Zhen Ren, translated into English by The Omniarch.',
     'Front matter': 'Front matter is the material that opens the book: prefaces and the author’s own words.',
     'Portals': 'Portals are index pages that gather articles on a single topic.',
     'Timeline': 'The timeline gathers the events and dates of the story and of the translation.',
@@ -177,11 +177,11 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(slug && slug.indexOf('atoz/')===0){
         var L = slug.slice(5).toUpperCase();
         var keys = Object.keys(A).filter(function(k){ return A[k].t.toUpperCase().indexOf(L)===0; }).sort(function(x,y){return A[x].t.localeCompare(A[y].t);});
-        titleEl.textContent='Index · '+L; subEl.textContent='From the Reverend Insanity Encyclopedia'; talkLabel.textContent='Discussion';
+        titleEl.textContent='Index · '+L; subEl.textContent='From the Gu Zhen Ren Encyclopedia'; talkLabel.textContent='Discussion';
         articleEl.innerHTML = (keys.length ? '<ul class="index-list">'+keys.map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul>' : '<div class="stub-note">No articles under this letter yet — the encyclopedia grows with the bench.</div>');
         sideEl.innerHTML='';
         crumbEl.textContent = 'Index · '+L;
-        retrievedEl.textContent = 'Retrieved from “Reverend Insanity Encyclopedia — Index: '+L+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset.';
+        retrievedEl.textContent = 'Retrieved from “Gu Zhen Ren Encyclopedia — Index: '+L+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset.';
         return true;
       }
       return false;
@@ -189,7 +189,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     curSlug = slug;
     var talk = routeMode==='talk';
     titleEl.textContent = (talk?'Talk: ':'')+a.t;
-    subEl.textContent = talk ? 'Discussion page of '+a.t  : (a.k ? a.k+' · From the Reverend Insanity Encyclopedia' : 'From the Reverend Insanity Encyclopedia');
+    subEl.textContent = talk ? 'Discussion page of '+a.t  : (a.k ? a.k+' · From the Gu Zhen Ren Encyclopedia' : 'From the Gu Zhen Ren Encyclopedia');
     talkLabel.textContent = talk ? 'Page' : 'Discussion';
     crumbEl.textContent = (talk?'Talk · ':'')+(a.k ? a.k+' · '+a.t : a.t);
     var html='';
@@ -207,7 +207,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }
     articleEl.innerHTML = html;
     sideEl.innerHTML = talk ? '' : sideHTML(a);
-    retrievedEl.textContent = 'Retrieved from “Reverend Insanity Encyclopedia — '+a.t+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset · Chapter '+S.atBench+' at the bench.';
+    retrievedEl.textContent = 'Retrieved from “Gu Zhen Ren Encyclopedia — '+a.t+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset · Chapter '+S.atBench+' at the bench.';
     return true;
   }
 
