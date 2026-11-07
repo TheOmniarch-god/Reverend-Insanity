@@ -763,3 +763,18 @@ html:not([data-theme="dark"]) #search-suggest .s-thumb{border-color:rgba(60,30,1
   .rail::after{display:none}
   .tg-mainpage-header{width:100vw;margin-left:calc(-1.25rem - 44px);margin-right:0}
 }
+
+/* ===== Social icons in brand colours; bolder Discord; Discord spotlight logo ===== */
+.tg-mainpage-social-followus .tg-button>a,.drawer-social a,.tg-footer a[aria-label]{opacity:1}
+a[aria-label^="Discord"]{color:#5865F2 !important}
+a[aria-label^="YouTube"]{color:#FF0000 !important}
+a[aria-label^="TikTok"]{color:#FE2C55 !important}
+a[aria-label^="X"]{color:#000 !important}
+html[data-theme="dark"] a[aria-label^="X"]{color:#fff !important}
+.tg-mainpage-social-followus svg,.drawer-social svg{width:22px;height:22px;opacity:1}
+.tg-button.tg-mainpage-social-discord>a{background:#5865F2 !important;color:#fff !important;font-weight:700;font-size:1.05rem;padding:0.7rem 1.5rem;border-radius:999px;box-shadow:0 6px 18px rgba(88,101,242,.35);letter-spacing:.01em}
+.tg-button.tg-mainpage-social-discord>a:hover{background:#4752c4 !important}
+.tg-button.tg-mainpage-social-discord svg{width:22px;height:22px;filter:none}
+.discord-mark{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:clamp(130px,40%,230px);aspect-ratio:1/1;pointer-events:none;z-index:20}
+.discord-mark svg{width:100%;height:100%;display:block;color:#5865F2;overflow:visible;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+@media(max-width:720px){.discord-mark{right:4%;width:clamp(110px,42%,170px)}}
