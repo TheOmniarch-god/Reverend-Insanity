@@ -126,3 +126,13 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Fang Yuan has six primeval stones in hand and believes he has no chance at first place. (Ch. 10)
 - Gu Yue Mo Bei and Gu Yue Chi Cheng have elders behind them. (Ch. 10)
 - Shen Cui knocks at the door with wine and food. (Ch. 10)
+
+## Chapter 11: Nothing but a Honey Trap (fully read)
+- Fang Yuan senses a plot. Shen Cui comes with food and wine, sits in his lap, and offers herself. (Ch. 11)
+- Fang Yuan calls it "a honey trap", holds her throat, then lets go and sends her back to Fang Zheng. Shen Cui is Fang Yuan's personal maid "for all these years". (Ch. 11)
+- Fang Yuan leaves the household and takes a room at the village's only inn, paying two primeval stones. (Ch. 11)
+- Fang Yuan has four primeval stones left after paying. He estimates that refining the Moonlight Gu will take five to eight stones. (Ch. 11)
+- Refining a Gu costs an average of about seven primeval stones for Fang Yuan. A Liquor Worm with his aptitude would cost at least ten-odd more. (Ch. 11)
+- A Gu with a strong will resists refinement. One that has given up is easy to refine. (Ch. 11)
+- The Flower-Wine Monk was a Fifth Revolution Gu Master and a famous demonic-path expert, so his inheritance may hold many primeval stones. (Ch. 11)
+- An ordinary family of three spends no more than one primeval stone a month. (Ch. 11)
