@@ -146,7 +146,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return keys;
   }
 
-  var PORTALS = [['chapters','Chapters'],['characters','Characters'],['gu','Gu'],['clans','Clans'],['locations','Locations'],['cultivation','Cultivation'],['glossary','Glossary'],['the-legends-of-ren-zu','Legends of Ren Zu'],['timeline','Timeline'],['images','Images']];
+  var PORTALS = [['chapters','Chapters'],['characters','Characters'],['gu','Gu'],['locations','Locations'],['cultivation','Cultivation'],['glossary','Glossary'],['the-legends-of-ren-zu','Legends of Ren Zu'],['timeline','Timeline'],['images','Images']];
 
   function letterList(keys,prefix){
     var g={}, order=[];
