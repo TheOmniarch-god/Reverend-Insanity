@@ -834,3 +834,9 @@ html[data-theme="dark"] .read-btn:hover{background:rgba(40,34,24,.75);color:#fff
 html[data-theme="dark"] .read-btn--primary{background:linear-gradient(180deg,#f1d27f 0%,#d4a750 52%,#a9761b 100%);color:#1a1208;border-color:rgba(255,230,160,.6);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 26px -12px rgba(212,167,80,.6)}
 html[data-theme="dark"] .read-btn--primary:hover{background:linear-gradient(180deg,#f6dc96 0%,#dcb05a 52%,#b57f22 100%);color:#1a1208}
 @media(max-width:640px){.read-hero-body{padding:1.5rem 1.1rem 1.3rem}.read-hero-cap{font-size:.86rem}}
+
+/* ===== Wiki pages: remove the plain header strip; the homepage header artwork sits behind the title (light and dark) ===== */
+.wiki-topbar{display:none !important}
+.wiki-view{position:relative;isolation:isolate}
+.wiki-view::before{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;top:0;height:520px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(250,244,232,.6) 0%,rgba(250,244,232,.74) 50%,rgba(250,244,232,.95) 100%),url('/assets/bg-light-4k.webp') center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent 100%);mask-image:linear-gradient(#000 62%,transparent 100%)}
+html[data-theme="dark"] .wiki-view::before{background:linear-gradient(180deg,rgba(10,10,14,.35) 0%,rgba(10,10,14,.6) 60%,rgba(10,10,14,.96) 100%),url('/assets/bg-dark-4k.webp') center 30%/cover no-repeat}
