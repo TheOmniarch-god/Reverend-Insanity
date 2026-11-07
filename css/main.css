@@ -860,3 +860,11 @@ html[data-theme="dark"] .wiki-hero h1{text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .cat-letter{break-inside:avoid;margin-bottom:1rem}
 .cat-letter h5{margin:0 0 0.2rem;font-family:var(--tg-font-family-heading);color:var(--tg-color-emphasized);border-bottom:var(--tg-border-subtle)}
 .cat-letter ul{margin:0.3rem 0 0;padding-left:0;list-style:none}
+
+/* ===== Index and category pages: wide layout; header image fades into the page, no lines ===== */
+.wiki-view::before{display:none !important}
+.wiki-topbar{border-bottom:0 !important;box-shadow:none !important}
+.wiki-view.wide{max-width:1600px}
+.wiki-view.wide .wiki-cols{grid-template-columns:minmax(0,1fr) 260px}
+.wiki-hero{border-bottom:0 !important}
+html[data-theme="dark"] .portal-grid .open-tile .sq{border-color:#4a463f}

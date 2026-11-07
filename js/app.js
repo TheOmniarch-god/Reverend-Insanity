@@ -269,6 +269,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(render(slug)){
         setPageMeta(slug);
         mainView.hidden = true; wikiView.hidden = false;
+        wikiView.classList.toggle('wide', A[slug].k==='Index' || A[slug].k==='Category');
         window.scrollTo(0,0);
         return;
       }
