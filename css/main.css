@@ -873,3 +873,8 @@ html[data-theme="dark"] .portal-grid .open-tile .sq{border-color:#4a463f}
 @media(max-width:720px){.wiki-view.wide{padding-left:3rem}}
 .wiki-hero{background:linear-gradient(180deg,rgba(249,244,238,0.20) 0%,rgba(249,244,238,0.42) 35%,rgba(249,244,238,0.72) 70%,var(--tg-color-surface-0) 100%),url('/assets/bg-light-4k.webp') center 30%/cover no-repeat !important}
 html[data-theme="dark"] .wiki-hero{background:linear-gradient(180deg,rgba(10,10,14,0.35) 0%,rgba(10,10,14,0.58) 35%,rgba(10,10,14,0.85) 70%,var(--tg-color-surface-0) 100%),url('/assets/bg-dark-4k.webp') center 30%/cover no-repeat !important}
+/* header image: a separate layer that runs ~170px below the header and dissolves into the page (light and dark) */
+.wiki-hero{background:none !important;overflow:visible}
+.wiki-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 170px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(249,244,238,0.25) 0%,rgba(249,244,238,0.40) 100%),url('/assets/bg-light-4k.webp') center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 100%)}
+html[data-theme="dark"] .wiki-hero::before{background:linear-gradient(180deg,rgba(10,10,14,0.35) 0%,rgba(10,10,14,0.55) 100%),url('/assets/bg-dark-4k.webp') center 30%/cover no-repeat}
+html .wiki-hero, html[data-theme="dark"] .wiki-hero{background:none !important}
