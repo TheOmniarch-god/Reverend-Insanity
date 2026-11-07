@@ -868,3 +868,8 @@ html[data-theme="dark"] .wiki-hero h1{text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .wiki-view.wide .wiki-cols{grid-template-columns:minmax(0,1fr) 260px}
 .wiki-hero{border-bottom:0 !important}
 html[data-theme="dark"] .portal-grid .open-tile .sq{border-color:#4a463f}
+/* keep the wide container clear of the fixed left rail; header fades into the page over its full height */
+.wiki-view.wide{padding-left:calc(56px + 1.25rem);padding-right:1.25rem}
+@media(max-width:720px){.wiki-view.wide{padding-left:3rem}}
+.wiki-hero{background:linear-gradient(180deg,rgba(249,244,238,0.20) 0%,rgba(249,244,238,0.42) 35%,rgba(249,244,238,0.72) 70%,var(--tg-color-surface-0) 100%),url('/assets/bg-light-4k.webp') center 30%/cover no-repeat !important}
+html[data-theme="dark"] .wiki-hero{background:linear-gradient(180deg,rgba(10,10,14,0.35) 0%,rgba(10,10,14,0.58) 35%,rgba(10,10,14,0.85) 70%,var(--tg-color-surface-0) 100%),url('/assets/bg-dark-4k.webp') center 30%/cover no-repeat !important}
