@@ -932,3 +932,7 @@ html[data-theme="dark"] .wiki-view.is-article .wiki-hero::before{background:line
 .wiki-view.is-article .wiki-hero{margin-bottom:0.6rem}
 .wiki-view.is-article .wiki-hero::before{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 100%) !important;mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 100%) !important}
 .infobox .ib-img{margin-top:1rem}
+
+/* Article header: fainter artwork, zoomed in on its upper part */
+.wiki-view.is-article .wiki-hero::before{height:210px !important;background:linear-gradient(180deg,rgba(249,244,238,0.62) 0%,rgba(249,244,238,0.82) 55%,rgba(249,244,238,0.97) 100%),url('/assets/bg-light-4k.webp') center top/150% auto no-repeat !important}
+html[data-theme="dark"] .wiki-view.is-article .wiki-hero::before{background:linear-gradient(180deg,rgba(10,10,14,0.7) 0%,rgba(10,10,14,0.85) 55%,rgba(10,10,14,0.98) 100%),url('/assets/bg-dark-4k.webp') center top/150% auto no-repeat !important}
