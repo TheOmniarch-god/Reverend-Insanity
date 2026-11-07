@@ -779,3 +779,8 @@ html[data-theme="dark"] a[aria-label^="X"]{color:#fff !important}
 .discord-mark svg{position:absolute;left:0;top:0;width:100% !important;height:100% !important;display:block;color:#fff;overflow:visible;box-sizing:border-box;padding:17%}
 @media(max-width:720px){.discord-mark{right:4%;width:clamp(110px,42%,170px)}}
 html[data-theme="dark"] .discord-mark{background:#d4a750}
+
+/* spotlight: drag or swipe by hand */
+.slide-card{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.slide-card.dragging{cursor:grabbing}
+.slide-card img{-webkit-user-drag:none;pointer-events:none}

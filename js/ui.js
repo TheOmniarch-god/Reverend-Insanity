@@ -12,6 +12,17 @@
     sc.addEventListener('mouseenter',function(){clearInterval(t)});
     sc.addEventListener('mouseleave',auto);
     auto();
+    /* drag or swipe by hand (touch or mouse); a real drag does not count as a tap */
+    var sx=null, sy=null, dragging=false;
+    sc.addEventListener('pointerdown',function(e){ if(e.button>0) return; if(e.target.closest && e.target.closest('#slide-dots')) return; sx=e.clientX; sy=e.clientY; dragging=false; });
+    sc.addEventListener('pointermove',function(e){ if(sx===null) return; var dx=e.clientX-sx, dy=e.clientY-sy;
+      if(!dragging && Math.abs(dx)>8 && Math.abs(dx)>Math.abs(dy)) dragging=true;
+      if(dragging) sc.classList.add('dragging'); });
+    function endDrag(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null;
+      if(dragging){ sc.dataset.dragged='1'; setTimeout(function(){ delete sc.dataset.dragged; },0); sc.classList.remove('dragging');
+        if(Math.abs(dx)>40){ go(dx<0? i+1 : i-1); } auto(); } }
+    sc.addEventListener('pointerup',endDrag);
+    sc.addEventListener('pointercancel',function(){ sx=null; dragging=false; sc.classList.remove('dragging'); });
   }
   var pop=document.getElementById('settings-pop'), gear=document.getElementById('rail-gear');
   var prefs={text:'standard',color:'auto',width:'standard'};
@@ -90,6 +101,6 @@
 
 /* spotlight: a tap anywhere on the card (not the dots) opens the current slide's site */
 (function(){ var sc=document.getElementById('slide-card'); if(!sc) return; sc.style.cursor='pointer';
-  sc.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#slide-dots')) return;
+  sc.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#slide-dots')) return; if(sc.dataset.dragged) { e.preventDefault(); e.stopPropagation(); return; }
     e.preventDefault(); e.stopPropagation();
     var cur=sc.querySelector('.slide.on'); if(cur && cur.getAttribute('data-link')) window.open(cur.getAttribute('data-link'),'_blank','noopener'); }, true); })();
