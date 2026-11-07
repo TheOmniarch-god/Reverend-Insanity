@@ -224,10 +224,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(t){ e.preventDefault(); var el=document.getElementById(t.getAttribute('data-sec')); if(el) el.scrollIntoView({behavior:'smooth'}); }
   });
 
-  var BASE_TITLE='Gu Zhen Ren Encyclopedia | Gu Zhen Ren';
+  var BASE_TITLE='Gu Zhen Ren Encyclopedia | Reverend Insanity';
   function setPageMeta(slug){
     var a=A[slug]; if(!a) return;
-    var t=(a.t||slug)+' | Gu Zhen Ren Encyclopedia';
+    var t=(a.t||slug)+' | Gu Zhen Ren Encyclopedia | Reverend Insanity';
     document.title=t;
     var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\s+/g,' ').slice(0,155):'';
     var m=document.querySelector('meta[name="description"]'); if(m&&d) m.setAttribute('content',d);
