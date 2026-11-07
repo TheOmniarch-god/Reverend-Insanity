@@ -35,6 +35,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     5: "This chapter reaches back to the myth of Ren Zu. Its title names an ancestral tradition of Gu, and the narrator invites you to read it as the deep foundation beneath the story rather than a detour from it.",
     6: "A chapter that looks ahead. Its title is a promise about what is to come, and the narrator asks you to hold on to the uncertainty it creates. Pay attention to who is planning and who is only reacting.",
     7: "The chapter introduces the idea of ranks and the inheritances passed down among masters. Watch how a legacy is set up and how the ranking system frames every ambition in the volume. The narrator treats the rules here as the rules the characters live by.",
+    11: "The title is a warning about a lure: something that looks like a gift may be the bait. The narrator keeps the details close, so watch who offers help, and what each offer quietly asks in return.",
     8: "A chapter about change, and about the people who remain. The narrator asks you to read the quiet moments as closely as the dramatic ones, because the shifts here are gradual and easy to miss.",
     9: "The title gives the tone away: relationships are pulling apart. The narrator keeps the focus on the spaces between characters, so read the silences and the distances as closely as the lines they speak.",
     10: "The title is a warning in itself: heaven does not behave predictably, and refining Gu is hard work that costs something at every step. The narrator asks you to watch what each choice demands, and to read the effort as closely as the outcome that the chapter lets you guess at."
@@ -148,6 +149,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var html='';
     if(talk){ html = talkHTML(a,slug); }
     else{
+      if(/^chapter-\d+$/.test(slug)) html += '<p class="read-cta"><a href="https://ri.theomniarch.com.ng/'+slug+'" target="_blank" rel="noopener">Read '+esc(a.t.split(":")[0])+' on The Omniarch Translation →</a></p>';
       html += '<div class="wiki-fig">'+(a.img?'<img src="'+a.img+'" alt="'+esc(a.t)+'">':'<div class="ph"><svg><use href="#glyph-cicada"/></svg></div>')
         +'<div class="cap">'+(a.img?'Art: '+esc(a.art||'community artist')+' — '+esc(a.t)+'.':'')+'</div></div>';
       html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';
