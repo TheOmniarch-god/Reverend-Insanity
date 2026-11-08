@@ -1025,3 +1025,5 @@ html[data-theme="dark"] .wiki-view.is-index .wiki-hero::before{background:linear
 .sticky-tools svg{width:17px;height:17px;margin-right:0.4rem;fill:currentColor;flex-shrink:0}
 /* Category header artwork: soft multi-stop fade into the page, light and dark */
 .wiki-view.is-index .wiki-hero::before{height:300px !important;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.3) 78%,transparent 100%) !important;mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.3) 78%,transparent 100%) !important}
+/* Rail author photo, light theme: washed out, fading from right to left into the page */
+html:not([data-theme="dark"]) .rail::after{filter:grayscale(1) brightness(1.5) contrast(.8);opacity:.5;-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 80%),linear-gradient(#000 60%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent 0%,#000 80%),linear-gradient(#000 60%,transparent 100%);mask-composite:intersect}
