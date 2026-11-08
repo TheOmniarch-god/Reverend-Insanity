@@ -1035,3 +1035,7 @@ html:not([data-theme="dark"]) .rail::after{opacity:.75;filter:grayscale(1) brigh
 html:not([data-theme="dark"]) .rail::after{opacity:.9;filter:grayscale(1) brightness(1.15) contrast(.95);-webkit-mask-image:radial-gradient(ellipse 75% 85% at 40% 40%,#000 35%,rgba(0,0,0,.5) 65%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 40% 40%,#000 35%,rgba(0,0,0,.5) 65%,transparent 100%)}
 /* Home seal: larger 蛊 character inside the small badge */
 .rail .rail-logo{width:28px;height:28px;border-radius:7px;font-size:1.1rem;line-height:1}
+/* Light theme: the author's face is a small round portrait above the home seal, replacing the faded overlay */
+.rail-portrait{display:none}
+html:not([data-theme="dark"]) .rail::after{display:none}
+html:not([data-theme="dark"]) .rail-portrait{display:block;width:32px;height:32px;border-radius:50%;background:url('/assets/rail-face.webp') center 22%/cover no-repeat;border:1px solid var(--tg-border-color-base,#cbb99b);filter:grayscale(1) contrast(1.05);flex-shrink:0;margin-top:0.2rem}
