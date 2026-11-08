@@ -210,7 +210,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(all){ order='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''); order.forEach(function(L){ if(!g[L]) g[L]=[]; }); }
     return '<div class="cat-cols">'+order.map(function(L){
       var items=g[L]||[];
-      var body = items.length ? '<ul class="index-list">'+items.map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul>' : '<p class="az-empty">No pages under '+esc(L)+' yet.</p>';
+      var body = items.length ? '<ul class="index-list">'+items.map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul>' : '';
       return '<div class="cat-letter"'+(prefix?' id="'+prefix+L+'"':'')+'><h5>'+esc(L)+'</h5>'+body+'</div>';
     }).join('')+'</div>';
   }
@@ -324,7 +324,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
 
   var stickyEl=document.createElement('div'); stickyEl.className='sticky-head'; stickyEl.id='sticky-head';
-  stickyEl.innerHTML='<div class="sticky-inner"><span class="sticky-title"></span><span class="sticky-tools"><a data-act="share" href="#">Share</a><a data-act="talk" href="#">Discussion</a><a data-act="search" href="#">Search</a></span></div>';
+  stickyEl.innerHTML='<div class="sticky-inner"><span class="sticky-title"></span><span class="sticky-tools">'+'<a data-act="share" href="#"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 5l7 7-7 7v-4c-5 0-8 1.5-10 6 1-6 4-10 10-11z\" fill=\"currentColor\"/></svg><span class="lbl">Share</span></a>'+'<a data-act="talk" href="#"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h18v12H8l-5 4z\" fill=\"currentColor\"/></svg><span class="lbl">Discussion</span></a>'+'<a data-act="search" href="#"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M16 16l5 5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span class="lbl">Search</span></a>'+'</span></div>';
   document.body.appendChild(stickyEl);
   stickyEl.addEventListener('click', function(e){
     var b=e.target.closest('a[data-act]'); if(!b) return; e.preventDefault();

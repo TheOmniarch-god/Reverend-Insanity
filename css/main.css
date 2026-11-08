@@ -1020,3 +1020,6 @@ html[data-theme="dark"] .wiki-view.is-index .wiki-hero::before{background:linear
 .wiki-view.is-index .wiki-cols{grid-template-columns:minmax(0,1fr) !important}
 .wiki-view.is-index .wiki-article{min-width:0;max-width:100%}
 .wiki-view.is-index .portal-tabs{max-width:100%;overflow-x:auto}
+.wiki-view.is-index .portal-tabs{flex-wrap:wrap;overflow:visible}
+.sticky-tools a{display:inline-flex;align-items:center;color:var(--tg-color-emphasized) !important}
+.sticky-tools svg{width:17px;height:17px;margin-right:0.4rem;fill:currentColor;flex-shrink:0}
