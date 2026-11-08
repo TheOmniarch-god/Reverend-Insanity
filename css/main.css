@@ -1100,10 +1100,10 @@ html:not([data-theme="dark"]) .rail-portrait{display:block;width:38px;height:38p
 
 /* Category pages: boxes follow the Tolkien Gateway category boxes (tan box, darker header, green bold title, green links, blue triangle bullets) */
 .wiki-view.is-index .portal-box{background:#f6eee1;border:1px solid #d9cba9;border-radius:6px;overflow:hidden}
-.wiki-view.is-index .portal-box h4{background:#efe3c9;color:#4e7a1c;font-weight:700;border-bottom:1px solid #dccca8;padding:0.6rem 0.9rem;border-radius:0}
+.wiki-view.is-index .portal-box h4{background:#efe3c9;color:#8e2622;font-weight:700;border-bottom:1px solid #dccca8;padding:0.6rem 0.9rem;border-radius:0}
 .wiki-view.is-index .portal-box ul{padding:0.7rem 0.9rem}
 .wiki-view.is-index .portal-box li{padding:0.22rem 0;font-size:0.95rem}
-.wiki-view.is-index .portal-box li a{color:#4e7a1c}
+.wiki-view.is-index .portal-box li a{color:#8e2622}
 .wiki-view.is-index .portal-box li::before{content:"▸ ";color:#1f3fb0}
 .wiki-view.is-index .portal-boxes{gap:1rem;grid-template-columns:1fr 1fr}
 @media (max-width:720px){.wiki-view.is-index .portal-boxes{grid-template-columns:1fr}}
@@ -1111,14 +1111,14 @@ html:not([data-theme="dark"]) .rail-portrait{display:block;width:38px;height:38p
 /* Tabs: one row with a scrollbar rail (Tolkien Gateway category tabs); active tab in green */
 .wiki-view .portal-tabs{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#8f8f8f #ece6d8;padding-bottom:8px;margin-bottom:0.6rem}
 .wiki-view .portal-tabs a{flex:0 0 auto;white-space:nowrap}
-.wiki-view .portal-tabs a.on{color:#4e7a1c;border-bottom:2px solid #4e7a1c}
+.wiki-view .portal-tabs a.on{color:#8e2622;border-bottom:2px solid #8e2622}
 
 /* Page footer: Categories chips, then Last modified and Copyright in two columns (Tolkien Gateway) */
-.pf-h{color:#4e7a1c;font-size:0.95rem;margin:0 0 0.4rem}
+.pf-h{color:#8e2622;font-size:0.95rem;margin:0 0 0.4rem}
 .pf-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.2rem}
-.pf-chip{border:1px solid #cfc3a6;border-radius:999px;padding:0.35rem 0.9rem;color:#4e7a1c;text-decoration:none;font-size:0.9rem}
+.pf-chip{border:1px solid #cfc3a6;border-radius:999px;padding:0.35rem 0.9rem;color:#8e2622;text-decoration:none;font-size:0.9rem}
 .pf-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;font-size:0.9rem}
-.pf-cols a{color:#4e7a1c}
+.pf-cols a{color:#8e2622}
 @media (max-width:720px){.pf-cols{grid-template-columns:1fr}}
 
 /* Tab rail arrows (Tolkien Gateway): small left and right buttons over the scrollable tab strip */
@@ -1186,4 +1186,12 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 .tab-arrow{width:34px;height:34px;background:#f4ecdb !important;border:1px solid #b9ab88 !important;box-shadow:0 2px 6px rgba(60,40,30,.18);font-size:1.25rem !important;color:#2f2a24 !important;opacity:1 !important}
 .tab-arrow:hover:not(:disabled){background:#e9dfc8 !important}
 .tab-arrow:disabled{opacity:.45 !important;box-shadow:none}
+
+/* Category pages, dark theme: gold instead of green; boxes and chips take the dark surface so the gold reads */
+html[data-theme="dark"] .wiki-view.is-index .portal-box{background:var(--tg-color-surface-2);border-color:rgba(200,154,62,.35)}
+html[data-theme="dark"] .wiki-view.is-index .portal-box h4{background:var(--tg-color-surface-3);color:#c89a3e;border-bottom-color:rgba(200,154,62,.35)}
+html[data-theme="dark"] .wiki-view.is-index .portal-box li a{color:#c89a3e}
+html[data-theme="dark"] .wiki-view .portal-tabs a.on{color:#c89a3e;border-bottom-color:#c89a3e}
+html[data-theme="dark"] .pf-h,html[data-theme="dark"] .pf-cols a{color:#c89a3e}
+html[data-theme="dark"] .pf-chip{color:#c89a3e;border-color:rgba(200,154,62,.4);background:var(--tg-color-surface-2)}
 
