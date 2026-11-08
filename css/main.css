@@ -1031,3 +1031,7 @@ html:not([data-theme="dark"]) .rail::after{filter:grayscale(1) brightness(1.5) c
 html:not([data-theme="dark"]) .rail::after{opacity:.75;filter:grayscale(1) brightness(1.25) contrast(.9);-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,.15) 0%,#000 85%),linear-gradient(#000 70%,transparent 100%);mask-image:linear-gradient(to left,rgba(0,0,0,.15) 0%,#000 85%),linear-gradient(#000 70%,transparent 100%)}
 /* Home seal: a small badge around the 蛊 character only */
 .rail .rail-logo{width:24px;height:24px;border-radius:6px;font-size:0.8rem;margin-bottom:0.3rem;line-height:1}
+/* Rail author photo, light theme: stays visible where it sits and dissolves smoothly to nothing at its edges */
+html:not([data-theme="dark"]) .rail::after{opacity:.9;filter:grayscale(1) brightness(1.15) contrast(.95);-webkit-mask-image:radial-gradient(ellipse 75% 85% at 40% 40%,#000 35%,rgba(0,0,0,.5) 65%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 40% 40%,#000 35%,rgba(0,0,0,.5) 65%,transparent 100%)}
+/* Home seal: larger 蛊 character inside the small badge */
+.rail .rail-logo{width:28px;height:28px;border-radius:7px;font-size:1.1rem;line-height:1}
