@@ -1164,8 +1164,17 @@ html, body, button, input, select, textarea, a, p, li, td, th, h1, h2, h3, h4, h
 .tabs-wrap .portal-tabs::-webkit-scrollbar-button:single-button{display:none !important}
 
 /* Menu open: the page behind blurs (scrim), and the header figures carry their labels */
-.menu-scrim{position:fixed;inset:0;z-index:55;background:rgba(248,244,236,.42);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+.menu-scrim{position:fixed;inset:0;z-index:55;background:rgba(248,244,236,.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
 body.menu-open .menu-scrim{opacity:1;visibility:visible}
 .drawer-stats span{display:inline-flex;align-items:center;gap:0.3rem}
 .drawer-stats .stat-l{font-size:0.66rem;color:var(--tg-color-subtle);font-weight:500;letter-spacing:0.01em}
 @media (max-width:720px){.drawer-stats{gap:0.5rem 0.9rem}}
+
+/* Menu: larger wordmark in the card header on mobile */
+@media (max-width:720px){.drawer .drawer-head .wm{height:56px !important;width:auto}}
+
+/* Dark mobile bottom bar: same layout as light (author photo at far left, 蛊 button on it, divider just beside it) */
+@media (max-width:720px){
+  html[data-theme="dark"] .rail .rail-logo{position:absolute !important;left:14px;top:50%;transform:translateY(-50%);margin:0 !important;z-index:2}
+  html[data-theme="dark"] .rail::before{background:rgba(233,199,101,.5);z-index:3}
+}
