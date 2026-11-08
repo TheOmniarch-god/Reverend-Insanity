@@ -579,20 +579,14 @@ document.addEventListener('click', function(e){
     .observe(d,{attributes:true,attributeFilter:['class']});
 })();
 
-/* Category rail: the rail keeps the position it was in across page changes. When the current category is off-screen,
-   it is brought to the middle of the rail (not the edge). Arrows still move it manually. */
+/* Category rail: on every page the current category is brought to the middle of the rail (clamped at the two ends).
+   Arrows still move the rail manually. */
 (function(){
-  var railPos=null;
   function place(strip){
     var a=strip.querySelector('a.on'); if(!a) return;
-    if(railPos!==null) strip.scrollTo({left:railPos, behavior:'instant'});
     var sr=strip.getBoundingClientRect(), ar=a.getBoundingClientRect();
-    var left=ar.left-sr.left, right=left+ar.width;
-    if(left<0 || right>strip.clientWidth){
-      var target=strip.scrollLeft+left-(strip.clientWidth-ar.width)/2;
-      strip.scrollTo({left:Math.max(0,target), behavior:'instant'});
-    }
-    railPos=strip.scrollLeft;
+    var target=strip.scrollLeft+(ar.left-sr.left)-(strip.clientWidth-ar.width)/2;
+    strip.scrollTo({left:Math.max(0,Math.min(target, strip.scrollWidth-strip.clientWidth)), behavior:'instant'});
   }
   function ensure(strip,tries){
     if(strip.clientWidth===0 && tries<60){ setTimeout(function(){ ensure(strip,tries+1); },80); return; }
@@ -604,11 +598,9 @@ document.addEventListener('click', function(e){
       if(strip.getAttribute('data-centred')) return;
       strip.setAttribute('data-centred','1');
       ensure(strip,0);
+      [350,1000,2000].forEach(function(t){ setTimeout(function(){ if(strip.isConnected && strip.clientWidth) place(strip); }, t); });
     });
   }
-  document.addEventListener('scroll', function(e){
-    if(e.target && e.target.classList && e.target.classList.contains('portal-tabs')) railPos=e.target.scrollLeft;
-  }, true);
   new MutationObserver(function(muts){
     muts.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1) scan(n); }); });
   }).observe(document.body,{childList:true,subtree:true});
