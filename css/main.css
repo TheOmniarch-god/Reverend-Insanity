@@ -1001,3 +1001,11 @@ html[data-theme="dark"] .wiki-view.is-index .wiki-hero .wiki-sub{color:#d4a750}
   .wiki-view .wiki-hero .wiki-sub{grid-column:1 !important}
   .wiki-view .page-tools{grid-column:1 !important;grid-row:3 !important;padding:0.6rem 0 0 !important;gap:1rem !important}
 }
+/* Page title namespace and tool icons, Tolkien Gateway detail */
+.wiki-view.is-index .wiki-hero .ns{color:var(--tg-color-emphasized)}
+.wiki-view.is-index .wiki-hero .ns-colon{color:var(--tg-color-progressive);margin-right:0.1rem}
+.wiki-view .page-tools a{color:var(--tg-color-emphasized) !important;display:inline-flex;align-items:center;cursor:pointer}
+.wiki-view .page-tools svg{width:17px;height:17px;margin-right:0.4rem;flex-shrink:0}
+.wiki-view .page-tools .more{font-size:1.2rem;letter-spacing:0.1em;color:var(--tg-color-emphasized);padding:0 0.2rem;line-height:1}
+.wiki-view.is-index .wiki-hero::before{background:linear-gradient(180deg,rgba(249,244,238,0.78) 0%,rgba(249,244,238,0.86) 70%,rgba(249,244,238,0.95) 100%),url('/assets/bg-light-4k.webp') center 30%/cover no-repeat !important}
+html[data-theme="dark"] .wiki-view.is-index .wiki-hero::before{background:linear-gradient(180deg,rgba(10,10,14,0.80) 0%,rgba(10,10,14,0.88) 70%,rgba(10,10,14,0.96) 100%),url('/assets/bg-dark-4k.webp') center 30%/cover no-repeat !important}
