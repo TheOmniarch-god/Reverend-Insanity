@@ -1158,3 +1158,7 @@ html, body, button, input, select, textarea, a, p, li, td, th, h1, h2, h3, h4, h
   .drawer-social{justify-content:center;gap:1.5rem;padding:0.9rem 1rem 1rem}
   .drawer-close{top:0.7rem;right:0.8rem}
 }
+
+/* Tab rail: hide the browser's own scrollbar end-arrows; the round arrows beside the strip are the only controls */
+.tabs-wrap .portal-tabs::-webkit-scrollbar-button{display:none !important;width:0 !important;height:0 !important}
+.tabs-wrap .portal-tabs::-webkit-scrollbar-button:single-button{display:none !important}
