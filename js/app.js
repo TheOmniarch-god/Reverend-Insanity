@@ -578,3 +578,39 @@ document.addEventListener('click', function(e){
   new MutationObserver(function(){ document.body.classList.toggle('menu-open', d.classList.contains('open')); })
     .observe(d,{attributes:true,attributeFilter:['class']});
 })();
+
+/* Category rail: the rail keeps the position it was in across page changes. When the current category is off-screen,
+   it is brought to the middle of the rail (not the edge). Arrows still move it manually. */
+(function(){
+  var railPos=null;
+  function place(strip){
+    var a=strip.querySelector('a.on'); if(!a) return;
+    if(railPos!==null) strip.scrollTo({left:railPos, behavior:'instant'});
+    var sr=strip.getBoundingClientRect(), ar=a.getBoundingClientRect();
+    var left=ar.left-sr.left, right=left+ar.width;
+    if(left<0 || right>strip.clientWidth){
+      var target=strip.scrollLeft+left-(strip.clientWidth-ar.width)/2;
+      strip.scrollTo({left:Math.max(0,target), behavior:'instant'});
+    }
+    railPos=strip.scrollLeft;
+  }
+  function ensure(strip,tries){
+    if(strip.clientWidth===0 && tries<60){ setTimeout(function(){ ensure(strip,tries+1); },80); return; }
+    place(strip);
+  }
+  function scan(root){
+    var list=(root.matches && root.matches('.tabs-wrap .portal-tabs')) ? [root] : Array.prototype.slice.call(root.querySelectorAll ? root.querySelectorAll('.tabs-wrap .portal-tabs') : []);
+    list.forEach(function(strip){
+      if(strip.getAttribute('data-centred')) return;
+      strip.setAttribute('data-centred','1');
+      ensure(strip,0);
+    });
+  }
+  document.addEventListener('scroll', function(e){
+    if(e.target && e.target.classList && e.target.classList.contains('portal-tabs')) railPos=e.target.scrollLeft;
+  }, true);
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1) scan(n); }); });
+  }).observe(document.body,{childList:true,subtree:true});
+  scan(document);
+})();
