@@ -474,7 +474,12 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   /* ---- seal: hover swaps to home (CSS); click scrolls top ---- */
   var seal=document.getElementById('seal-btn');
-  if(seal) seal.addEventListener('click', function(){ goTo('#main'); });
+  if(seal) seal.addEventListener('click', function(){
+    /* tap: flash the home icon for a few seconds, then return to the 蛊 seal */
+    seal.classList.add('tap-home');
+    clearTimeout(seal._tapT); seal._tapT=setTimeout(function(){ seal.classList.remove('tap-home'); }, 2600);
+    goTo('#main');
+  });
 
   /* ---- drawer (right side) ---- */
   var drawer=document.getElementById('drawer');
