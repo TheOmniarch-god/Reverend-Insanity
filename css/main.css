@@ -936,3 +936,25 @@ html[data-theme="dark"] .wiki-view.is-article .wiki-hero::before{background:line
 /* Article header: fainter artwork, zoomed in on its upper part */
 .wiki-view.is-article .wiki-hero::before{height:210px !important;background:linear-gradient(180deg,rgba(249,244,238,0.62) 0%,rgba(249,244,238,0.82) 55%,rgba(249,244,238,0.97) 100%),url('/assets/bg-light-4k.webp') center top/150% auto no-repeat !important}
 html[data-theme="dark"] .wiki-view.is-article .wiki-hero::before{background:linear-gradient(180deg,rgba(10,10,14,0.7) 0%,rgba(10,10,14,0.85) 55%,rgba(10,10,14,0.98) 100%),url('/assets/bg-dark-4k.webp') center top/150% auto no-repeat !important}
+
+/* ---- Category pages and page header, Tolkien Gateway pattern ---- */
+.wiki-view .wiki-hero{align-items:flex-start;text-align:left}
+.wiki-view .wiki-hero h1{text-align:left}
+.wiki-view.is-index .wiki-article{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0.2rem 0 1.5rem}
+.wiki-view.is-index .tg-section-divider{display:block;margin:1.6rem 0 0.9rem;padding-bottom:0.35rem;border-bottom:var(--tg-border-subtle);text-align:left}
+.wiki-view.is-index .tg-section-divider::before,.wiki-view.is-index .tg-section-divider::after{display:none}
+.wiki-view.is-index .tg-section-divider>span{font-size:1rem;color:var(--tg-color-emphasized)}
+.wiki-view.is-index .portal-box{background:none;border:0}
+.wiki-view.is-index .portal-box h4{background:none;padding:0 0 0.35rem;border-bottom:var(--tg-border-subtle);border-radius:0}
+.wiki-view.is-index .portal-boxes{gap:2.2rem}
+.wiki-view.is-index .portal-box ul{padding:0.5rem 0 0}
+.wiki-view.is-index .az-bar{margin-top:0.2rem}
+.sticky-head{position:fixed;top:0;left:56px;right:0;height:54px;z-index:60;display:flex;align-items:center;transform:translateY(-110%);transition:transform .25s ease;background:rgba(250,246,238,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(120,100,70,.18)}
+.sticky-head.on{transform:none}
+.sticky-inner{width:100%;max-width:1280px;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-sizing:border-box}
+.sticky-title{font-family:var(--tg-font-family-heading);font-size:1.1rem;color:var(--tg-color-emphasized);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sticky-tools{display:flex;gap:1rem;align-items:center;flex-shrink:0}
+.sticky-tools a{color:var(--tg-color-progressive);font-size:0.9rem;text-decoration:none;font-weight:600}
+html[data-theme="dark"] .sticky-head{background:rgba(14,14,18,.6);border-bottom-color:rgba(255,255,255,.1)}
+@media(max-width:720px){.sticky-head{left:0}}
+.wiki-view.is-index .wiki-hero{padding-left:calc(max(0px,(100vw - 1600px)/2) + 76px);padding-right:1.25rem;box-sizing:border-box}

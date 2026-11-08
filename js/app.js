@@ -245,7 +245,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       return '<div class="portal-box"><h4>By '+esc(g)+'</h4><ul>'+groups[g].map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul></div>';
     }).join('')+'</div>';
     var have={}; keys.forEach(function(k){ if(A[k]) have[A[k].t.charAt(0).toUpperCase()]=true; });
-    var az='<div class="az-bar"><span class="az-label">Browse</span>'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(c){
+    var az='<div class="tg-section-divider"><span>'+esc(a.t)+' A-Z</span></div><div class="az-bar"><span class="az-label">Browse</span>'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(c){
       return have[c] ? '<a href="#" data-sec="az-'+c+'">'+c+'</a>' : '<span class="az-off">'+c+'</span>';
     }).join('')+'</div>';
     var all='<div class="tg-section-divider"><span>All pages</span></div>'+letterList(keys,'az-');
@@ -293,6 +293,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     titleEl.textContent = (talk?'Talk: ':'')+a.t;
     subEl.textContent = talk ? 'Discussion page of '+a.t  : (a.k ? a.k+' · From the Gu Zhen Ren Encyclopedia' : 'From the Gu Zhen Ren Encyclopedia');
     talkLabel.textContent = talk ? 'Page' : 'Discussion';
+    if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
     var html='';
     if(talk){ html = talkHTML(a,slug); }
@@ -317,6 +318,23 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     retrievedEl.textContent = 'Retrieved from “Gu Zhen Ren Encyclopedia, '+a.t+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset · Chapter '+S.atBench+' at the bench.';
     return true;
   }
+
+  var stickyEl=document.createElement('div'); stickyEl.className='sticky-head'; stickyEl.id='sticky-head';
+  stickyEl.innerHTML='<div class="sticky-inner"><span class="sticky-title"></span><span class="sticky-tools"><a data-act="share" href="#">Share</a><a data-act="talk" href="#">Discussion</a><a data-act="search" href="#">Search</a></span></div>';
+  document.body.appendChild(stickyEl);
+  stickyEl.addEventListener('click', function(e){
+    var b=e.target.closest('a[data-act]'); if(!b) return; e.preventDefault();
+    var act=b.getAttribute('data-act');
+    if(act==='share'){ if(navigator.clipboard) navigator.clipboard.writeText(location.href); b.textContent='Copied'; setTimeout(function(){ b.textContent='Share'; },1200); }
+    if(act==='talk' && talkTab) talkTab.click();
+    if(act==='search') toggleSearch();
+  });
+  window.addEventListener('scroll', function(){
+    var show = window.scrollY > 170 && !wikiView.hidden;
+    stickyEl.classList.toggle('on', show);
+    stickyEl.querySelector('.sticky-title').textContent = titleEl.textContent;
+    stickyEl.querySelector('[data-act="talk"]').style.display = talkTab ? talkTab.style.display : '';
+  }, {passive:true});
 
   if(talkTab) talkTab.addEventListener('click', function(e){
     e.preventDefault();
