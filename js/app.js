@@ -294,8 +294,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     curSlug = slug;
     var talk = routeMode==='talk';
     titleEl.textContent = (talk?'Talk: ':'')+a.t;
-    subEl.textContent = talk ? 'Discussion page of '+a.t  : (a.k ? a.k+' · From the Gu Zhen Ren Encyclopedia' : 'From the Gu Zhen Ren Encyclopedia');
+    subEl.textContent = talk ? 'Discussion page of '+a.t  : (a.k && a.k!=='Index' ? a.k+' · From the Gu Zhen Ren Encyclopedia' : 'From the Gu Zhen Ren Encyclopedia');
     talkLabel.textContent = talk ? 'Page' : 'Discussion';
+    document.querySelectorAll('[data-act="talk"]').forEach(function(e){ e.style.display = (A[slug].k==='Index' && !talk) ? 'none' : ''; });
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
     var html='';
@@ -338,6 +339,14 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     stickyEl.querySelector('.sticky-title').textContent = titleEl.textContent;
     stickyEl.querySelector('[data-act="talk"]').style.display = talkTab ? talkTab.style.display : '';
   }, {passive:true});
+
+  wikiView.addEventListener('click', function(e){
+    var b=e.target.closest('#page-tools a[data-act]'); if(!b) return; e.preventDefault();
+    var act=b.getAttribute('data-act');
+    if(act==='share'){ if(navigator.clipboard) navigator.clipboard.writeText(location.href); b.textContent='Copied'; setTimeout(function(){ b.textContent='Share'; },1200); }
+    if(act==='talk' && talkTab) talkTab.click();
+    if(act==='search') toggleSearch();
+  });
 
   if(talkTab) talkTab.addEventListener('click', function(e){
     e.preventDefault();
