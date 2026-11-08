@@ -234,7 +234,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         +'</div>';
       return tabsI+gridI+boxesI;
     }
-    var kind=a.index, keys=indexKeys(kind);
+    var kind=a.index, keys=indexKeys(kind).filter(function(k){return k!==slug;});
     var tabs='<div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div>';
     var gridKeys = keys.filter(function(k){return A[k].img;});
     var grid = gridKeys.length ? '<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'+gridKeys.map(function(k){return '<a href="/wiki/'+k+'"><div class="sq" style="background-image:url(\''+A[k].img+'\')"></div><div class="lb">'+esc(A[k].t)+'</div></a>';}).join('')+'</div>' : '';
@@ -260,9 +260,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
   function sideHTML(a){
     var isArt = a.k!=='Index' && a.k!=='Category';
-    var toc = isArt ? [] : [['sec-overview','Overview']];
+    var toc = (isArt || a.index) ? [] : [['sec-overview','Overview']];
     if(!isArt && a.ib&&a.ib.length) toc.push(['sec-details','Details']);
-    if(a.index) toc.push(['sec-portal','Explore']);
+    
     if(a.see&&a.see.length) toc.push(['sec-see','See also']);
     return '<div class="side-box"><h4>Last modified</h4><div class="toc"><div class="row"><span><svg style="width:14px;height:14px;vertical-align:-2px;opacity:.7"><use href="#glyph-history"/></svg> Today · The Omniarch</span></div></div></div>'
       +(toc.length ? '<div class="side-box"><h4>Contents</h4><div class="toc">'+toc.map(function(t){return '<a href="#" data-sec="'+t[0]+'">'+t[1]+'<span class="caret">⌄</span></a>';}).join('')+'</div></div>' : '');
@@ -303,7 +303,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         html += infoboxHTML(a);
         html += '<div class="lead">'+a.b.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';
       } else {
-        if(a.img) html += '<div class="wiki-fig"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>';
+        if(a.img && !a.index) html += '<div class="wiki-fig"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>';
         html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';
         if(a.ib&&a.ib.length) html += '<h2 class="sec" id="sec-details"><span class="caret">⌃</span>Details</h2><div class="sec-body"><table class="wiki-table">'+a.ib.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table></div>';
       }
