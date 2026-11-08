@@ -1171,7 +1171,7 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 @media (max-width:720px){.drawer-stats{gap:0.5rem 0.9rem}}
 
 /* Menu: larger wordmark in the card header on mobile */
-@media (max-width:720px){.drawer .drawer-head .wm{height:56px !important;width:auto}}
+@media (max-width:720px){.drawer .drawer-head .wm{height:76px !important;width:auto}}
 
 /* Dark mobile bottom bar: same layout as light (author photo at far left, 蛊 button on it, divider just beside it) */
 @media (max-width:720px){
