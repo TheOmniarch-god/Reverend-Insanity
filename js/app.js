@@ -146,7 +146,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return keys;
   }
 
-  var PORTALS = [['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','Legends of Ren Zu'],['locations','Locations & World'],['clans','Factions & Clans'],['timeline','Timeline & History'],['images','Gallery'],['glossary','Glossary & Concepts'],['adaptations','Adaptations & Media']];
+  var PORTALS = [['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','Legends of Ren Zu'],['locations','Locations & World'],['clans','Factions & Clans'],['timeline','Timeline & History'],['images','Gallery'],['glossary','Glossary & Concepts'],['adaptations','Adaptations & Media'],['community','Community Hub']];
 
   /* Category boxes for each portal, following Tolkien Gateway's labelled boxes.
      [slug, label] links to a page that exists; [null, label] is an Open slot
@@ -561,3 +561,20 @@ document.addEventListener('click', function(e){
   var b=e.target.closest && e.target.closest('.tab-arrow'); if(!b) return;
   var strip=b.parentNode.querySelector('.portal-tabs'); if(strip) strip.scrollBy({left: 220*parseInt(b.getAttribute('data-dir'),10), behavior:'smooth'}); setTimeout(updTabArrows, 350);
 });
+
+/* Mobile/desktop menu: all 12 categories, a blurred backdrop behind the open menu, and labelled header figures */
+(function(){
+  var d=document.getElementById('drawer'); if(!d) return;
+  var P=[['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','Legends of Ren Zu'],['locations','Locations & World'],['clans','Factions & Clans'],['timeline','Timeline & History'],['images','Gallery'],['glossary','Glossary & Concepts'],['adaptations','Adaptations & Media'],['community','Community Hub']];
+  var cols=d.querySelectorAll('.drawer-cols > div');
+  if(cols[1]) cols[1].innerHTML='<h4>Portals</h4>'+P.map(function(t){return '<a href="/wiki/'+t[0]+'">'+t[1]+'</a>';}).join('');
+  d.querySelectorAll('.drawer-stats span[title]').forEach(function(sp){
+    if(sp.querySelector('.stat-l')) return;
+    var l=document.createElement('small'); l.className='stat-l'; l.textContent=sp.getAttribute('title'); sp.appendChild(l);
+  });
+  var scrim=document.createElement('div'); scrim.className='menu-scrim'; scrim.setAttribute('aria-hidden','true');
+  document.body.appendChild(scrim);
+  scrim.addEventListener('click', function(){ var c=document.getElementById('drawer-close'); if(c) c.click(); });
+  new MutationObserver(function(){ document.body.classList.toggle('menu-open', d.classList.contains('open')); })
+    .observe(d,{attributes:true,attributeFilter:['class']});
+})();
