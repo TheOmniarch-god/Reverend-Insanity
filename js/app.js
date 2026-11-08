@@ -567,7 +567,7 @@ document.addEventListener('click', function(e){
   var d=document.getElementById('drawer'); if(!d) return;
   var P=[['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','Legends of Ren Zu'],['locations','Locations & World'],['clans','Factions & Clans'],['timeline','Timeline & History'],['images','Gallery'],['glossary','Glossary & Concepts'],['adaptations','Adaptations & Media'],['community','Community Hub']];
   var cols=d.querySelectorAll('.drawer-cols > div');
-  if(cols[1]) cols[1].innerHTML='<h4>Portals</h4>'+P.map(function(t){return '<a href="/wiki/'+t[0]+'">'+t[1]+'</a>';}).join('');
+  if(cols[1]) cols[1].innerHTML='<h4>Categories</h4>'+P.map(function(t){return '<a href="/wiki/'+t[0]+'">'+t[1]+'</a>';}).join('');
   d.querySelectorAll('.drawer-stats span[title]').forEach(function(sp){
     if(sp.querySelector('.stat-l')) return;
     var l=document.createElement('small'); l.className='stat-l'; l.textContent=sp.getAttribute('title'); sp.appendChild(l);
