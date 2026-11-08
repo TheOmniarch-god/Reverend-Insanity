@@ -146,7 +146,61 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return keys;
   }
 
-  var PORTALS = [['chapters','Chapters'],['characters','Characters'],['gu','Gu'],['locations','Locations'],['cultivation','Cultivation'],['glossary','Glossary'],['the-legends-of-ren-zu','Legends of Ren Zu'],['timeline','Timeline'],['images','Images'],['adaptations','Adaptations & Media']];
+  var PORTALS = [['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','Legends of Ren Zu'],['locations','Locations & World'],['clans','Factions & Clans'],['timeline','Timeline & History'],['images','Gallery'],['glossary','Glossary & Concepts'],['adaptations','Adaptations & Media']];
+
+  /* Category boxes for each portal, following Tolkien Gateway's labelled boxes.
+     [slug, label] links to a page that exists; [null, label] is an Open slot
+     for an item that is not yet cited to a chapter. */
+  var PORTAL_CATS = {
+    chapters: [
+      ['By Volume', [['volume-1','Volume 1'], [null,'Volume 2 onward']]],
+      ['By Arc', [[null,'Arcs not yet named']]]
+    ],
+    characters: [
+      ['By Rank', [['fang-yuan','Protagonist: Fang Yuan'], [null,'Venerables'], [null,'Immortal characters'], [null,'Mortal characters']]],
+      ['By Clan', [['gu-yue-clan','Gu Yue Clan'], ['bai-clan','Bai Clan'], [null,'Other clans']]]
+    ],
+    gu: [
+      ['By Kind', [['moonlight-gu','Moonlight Gu'], ['liquor-worm','Liquor Worm'], ['hope-gu','Hope Gu'], [null,'Mortal Gu'], [null,'Immortal Gu']]],
+      ['By Recipe', [[null,'Recipes and refinements']]]
+    ],
+    cultivation: [
+      ['By Stage', [['aperture','Aperture'], ['aptitude-grades','Aptitude grades'], ['primeval-essence','Primeval Essence'], [null,'Immortal Essence'], [null,'Dao Marks'], [null,'Tribulations']]],
+      ['By Path', [['righteous-path','Righteous Path'], ['demonic-path','Demonic Path'], ['ancestral-path','Ancestral Path'], [null,'Blood, Time, Refinement and other paths']]]
+    ],
+    'the-legends-of-ren-zu': [
+      ['By Figure', [['ren-zu','Ren Zu'], [null,'Other figures']]],
+      ['By Kind', [[null,'Internal mythos'], [null,'Parables'], [null,'Human ancestor stories']]]
+    ],
+    locations: [
+      ['By Region', [['five-regions','Five Regions'], [null,'Nine Heavens'], [null,'Blessed Lands and Grotto-Heavens']]],
+      ['By Place', [['gu-yue-village','Gu Yue Village'], [null,'Other places']]]
+    ],
+    clans: [
+      ['By Kind', [['gu-yue-clan','Gu Yue Clan'], ['bai-clan','Bai Clan'], [null,'Super Forces'], [null,'Heavenly Court'], [null,'Shadow Sect'], [null,'Regional alliances']]]
+    ],
+    timeline: [
+      ['By Era', [[null,'Eras not yet named']]],
+      ['By Event', [[null,'Major wars and events']]]
+    ],
+    images: [],
+    glossary: [
+      ['By Kind', [[null,'Terminology'], [null,'Materials'], [null,'Killer Moves'], [null,'World mechanics']]]
+    ],
+    adaptations: [
+      ['By Medium', [[null,'Manhua'], [null,'Audiobooks'], [null,'Official artwork sources'], [null,'External media']]]
+    ]
+  };
+
+  function catBoxes(slug){
+    var g=PORTAL_CATS[slug]||[];
+    if(!g.length) return '';
+    return '<div class="tg-section-divider"><span>Categories</span></div><div class="portal-boxes">'+g.map(function(b){
+      return '<div class="portal-box"><h4>'+esc(b[0])+'</h4><ul>'+b[1].map(function(it){
+        return (it[0] && A[it[0]]) ? '<li>'+link(it[0],it[1])+'</li>' : '<li class="open-slot">Open: '+esc(it[1])+'</li>';
+      }).join('')+'</ul></div>';
+    }).join('')+'</div>';
+  }
 
   function letterList(keys,prefix){
     var g={}, order=[];
@@ -164,10 +218,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       var open='<div class="open-tile"><div class="sq"></div><div class="lb">Open</div></div>';
       return tabs0+'<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'
         +'<a href="/wiki/category-men"><div class="sq" style="background-image:url(\'/assets/inline/art-ren-zu.webp\')"></div><div class="lb">Men</div></a>'
-        +open+open+open+open+open+'</div>'
-        +'<div class="tg-section-divider"><span>Categories</span></div><div class="portal-boxes">'
-        +'<div class="portal-box"><h4>By Race</h4><ul><li><a href="/wiki/category-men">Men</a></li><li class="open-slot">Open: no other race named yet</li><li class="open-slot">Open</li><li class="open-slot">Open</li></ul></div>'
-        +'</div>';
+        +open+open+open+open+open+'</div>'+catBoxes('characters');
     }
     if(slug==='images'){
       var tabsI='<div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div>';
@@ -190,7 +241,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var groups={};
     keys.forEach(function(k){ var g=A[k].k||'Other'; (groups[g]=groups[g]||[]).push(k); });
     var gk=Object.keys(groups);
-    var boxes='<div class="tg-section-divider"><span>Categories</span></div><div class="portal-boxes">'+gk.slice(0,4).map(function(g){
+    var boxes=PORTAL_CATS[slug]?catBoxes(slug):'<div class="tg-section-divider"><span>Categories</span></div><div class="portal-boxes">'+gk.slice(0,4).map(function(g){
       return '<div class="portal-box"><h4>By '+esc(g)+'</h4><ul>'+groups[g].map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul></div>';
     }).join('')+'</div>';
     var have={}; keys.forEach(function(k){ if(A[k]) have[A[k].t.charAt(0).toUpperCase()]=true; });
