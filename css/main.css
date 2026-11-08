@@ -1053,3 +1053,9 @@ html:not([data-theme="dark"]) .rail-portrait{display:block;width:38px;height:38p
   html:not([data-theme="dark"]) .rail-portrait{display:none}
   html:not([data-theme="dark"]) .rail::after{display:block;top:0;left:0;right:auto;bottom:auto;width:56px;height:56px;transform:none;border-radius:0;opacity:1;filter:grayscale(1) contrast(1.05);-webkit-mask-image:none;mask-image:none;background:linear-gradient(to right,transparent 0%,transparent 30%,var(--tg-color-surface-1) 100%),url('/assets/rail-face.webp') 50% 18%/cover no-repeat}
 }
+
+/* Mobile light theme: author photo is a square at the far left of the bottom bar, fading right-to-left into the bar colour. The round portrait is hidden here. */
+@media (max-width:720px){
+  html:not([data-theme="dark"]) .rail-portrait{display:none}
+  html:not([data-theme="dark"]) .rail::after{display:block;top:0;left:0;right:auto;bottom:0;width:54px;height:54px;transform:none;border-radius:0;opacity:1;filter:grayscale(1) contrast(1.05);-webkit-mask-image:none;mask-image:none;background:linear-gradient(to right,transparent 0%,transparent 30%,var(--tg-color-surface-1) 100%),url('/assets/rail-face.webp') 50% 18%/cover no-repeat}
+}
