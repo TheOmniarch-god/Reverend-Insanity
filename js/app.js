@@ -559,7 +559,7 @@ window.addEventListener('resize', updTabArrows);
 window.addEventListener('route', function(){ setTimeout(updTabArrows, 60); });
 document.addEventListener('click', function(e){
   var b=e.target.closest && e.target.closest('.tab-arrow'); if(!b) return;
-  var strip=b.parentNode.querySelector('.portal-tabs'); if(strip) strip.scrollBy({left: 220*parseInt(b.getAttribute('data-dir'),10), behavior:'smooth'}); setTimeout(updTabArrows, 350);
+  var strip=b.parentNode.querySelector('.portal-tabs'); if(strip){ var dir=parseInt(b.getAttribute('data-dir'),10); strip.scrollTo({left: dir>0 ? strip.scrollWidth : 0, behavior:'smooth'}); } setTimeout(updTabArrows, 350);
 });
 
 /* Mobile/desktop menu: all 12 categories, a blurred backdrop behind the open menu, and labelled header figures */

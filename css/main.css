@@ -1178,3 +1178,12 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
   html[data-theme="dark"] .rail .rail-logo{position:absolute !important;left:14px;top:50%;transform:translateY(-50%);margin:0 !important;z-index:2}
   html[data-theme="dark"] .rail::before{background:rgba(233,199,101,.5);z-index:3}
 }
+
+/* Category tab rail: no bottom scrollbar track (scrolling is by the arrows and touch). Arrows are solid and opaque; a tap runs the row to its end. */
+.tabs-wrap .portal-tabs{scrollbar-width:none !important}
+.tabs-wrap .portal-tabs::-webkit-scrollbar{display:none !important;height:0 !important;width:0 !important}
+.tabs-wrap .portal-tabs::-webkit-scrollbar-track,.tabs-wrap .portal-tabs::-webkit-scrollbar-thumb{display:none !important}
+.tab-arrow{width:34px;height:34px;background:#f4ecdb !important;border:1px solid #b9ab88 !important;box-shadow:0 2px 6px rgba(60,40,30,.18);font-size:1.25rem !important;color:#2f2a24 !important;opacity:1 !important}
+.tab-arrow:hover:not(:disabled){background:#e9dfc8 !important}
+.tab-arrow:disabled{opacity:.45 !important;box-shadow:none}
+
