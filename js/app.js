@@ -238,7 +238,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       return tabsI+gridI+boxesI;
     }
     var kind=a.index, keys=indexKeys(kind).filter(function(k){return k!==slug;});
-    var tabs='<div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div>';
+    var tabs='<div class="tabs-wrap"><button class="tab-arrow" data-dir="-1" aria-label="Scroll tabs left">&#8249;</button><div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div><button class="tab-arrow" data-dir="1" aria-label="Scroll tabs right">&#8250;</button></div>';
     var gridKeys = keys.filter(function(k){return A[k].img;});
     var grid = gridKeys.length ? '<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'+gridKeys.map(function(k){return '<a href="/wiki/'+k+'"><div class="sq" style="background-image:url(\''+A[k].img+'\')"></div><div class="lb">'+esc(A[k].t)+'</div></a>';}).join('')+'</div>' : '';
     var groups={};
@@ -320,7 +320,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }
     articleEl.innerHTML = html;
     sideEl.innerHTML = (talk || a.k==='Index' || a.k==='Category' || a.index) ? '' : sideHTML(a);
-    retrievedEl.innerHTML = (a.cat&&a.cat.length ? '<div class="pf-h">Categories</div><div class="pf-chips">'+a.cat.map(function(c){return '<a class="pf-chip" href="/wiki/'+catKey(c)+'">'+esc(c)+'</a>';}).join('')+'</div>' : '')+'<div class="pf-cols"><div><div class="pf-h">Last modified</div><div>This page was last edited on 12 October 2026.</div></div>'+'<div><div class="pf-h">Copyright</div><div>Content is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 License</a> unless otherwise noted.</div></div></div>';
+    retrievedEl.innerHTML = (a.cat&&a.cat.length ? '<div class="pf-h">Categories</div><div class="pf-chips">'+a.cat.map(function(c){return '<a class="pf-chip" href="/wiki/'+catKey(c)+'">'+esc(c)+'</a>';}).join('')+'</div>' : '')+'<div class="pf-cols"><div><div class="pf-h">Last modified</div><div>This page was last edited on '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.</div></div>'+'<div><div class="pf-h">Copyright</div><div>Content is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 License</a> unless otherwise noted.</div></div></div>';
     return true;
   }
 
@@ -543,3 +543,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
   addEventListener('resize',fit); addEventListener('load',fit); fit();
 })();
+
+/* tab rail arrows: scroll the category tab strip */
+document.addEventListener('click', function(e){
+  var b=e.target.closest && e.target.closest('.tab-arrow'); if(!b) return;
+  var strip=b.parentNode.querySelector('.portal-tabs'); if(strip) strip.scrollBy({left: 220*parseInt(b.getAttribute('data-dir'),10), behavior:'smooth'});
+});
