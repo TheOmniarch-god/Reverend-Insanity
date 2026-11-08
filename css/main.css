@@ -1039,3 +1039,10 @@ html:not([data-theme="dark"]) .rail::after{opacity:.9;filter:grayscale(1) bright
 .rail-portrait{display:none}
 html:not([data-theme="dark"]) .rail::after{display:none}
 html:not([data-theme="dark"]) .rail-portrait{display:block;width:32px;height:32px;border-radius:50%;background:url('/assets/rail-face.webp') center 22%/cover no-repeat;border:1px solid var(--tg-border-color-base,#cbb99b);filter:grayscale(1) contrast(1.05);flex-shrink:0;margin-top:0.2rem}
+/* Mobile: the featured Article and Spotlight cards share one row; the rest of the row stays full width */
+@media (max-width:640px){
+  .featured-row.template-flexbox{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:.7rem;align-items:stretch;width:100%}
+  .featured-row > .template-flexbox-item{flex:none !important;min-width:0 !important;max-width:none !important;width:auto !important;grid-column:1 / -1}
+  .featured-row > .template-flexbox-item:nth-child(-n+2){grid-column:auto}
+  .featured-row > .template-flexbox-item:nth-child(-n+2) > .tg-card{height:100%}
+}
