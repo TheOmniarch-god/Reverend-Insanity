@@ -1092,3 +1092,8 @@ html:not([data-theme="dark"]) .rail-portrait{display:block;width:38px;height:38p
   #rail-search::before{display:none}
   .rail::before{content:"";position:absolute;left:58px;top:12px;bottom:12px;width:1px;background:rgba(60,40,30,.28);pointer-events:none;z-index:2}
 }
+
+/* Mobile: search icon sits a little further right, away from the divider line */
+@media (max-width:720px){
+  #rail-search{position:relative;left:10px}
+}
