@@ -202,13 +202,16 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }).join('')+'</div>';
   }
 
-  function letterList(keys,prefix){
+  function letterList(keys,prefix,all){
     var g={}, order=[];
     keys.filter(function(k){return A[k];}).sort(function(x,y){return A[x].t.localeCompare(A[y].t);}).forEach(function(k){
       var L=A[k].t.charAt(0).toUpperCase(); if(!g[L]){ g[L]=[]; order.push(L); } g[L].push(k);
     });
+    if(all){ order='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''); order.forEach(function(L){ if(!g[L]) g[L]=[]; }); }
     return '<div class="cat-cols">'+order.map(function(L){
-      return '<div class="cat-letter"'+(prefix?' id="'+prefix+L+'"':'')+'><h5>'+esc(L)+'</h5><ul class="index-list">'+g[L].map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul></div>';
+      var items=g[L]||[];
+      var body = items.length ? '<ul class="index-list">'+items.map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul>' : '<p class="az-empty">No pages under '+esc(L)+' yet.</p>';
+      return '<div class="cat-letter"'+(prefix?' id="'+prefix+L+'"':'')+'><h5>'+esc(L)+'</h5>'+body+'</div>';
     }).join('')+'</div>';
   }
 
@@ -246,9 +249,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }).join('')+'</div>';
     var have={}; keys.forEach(function(k){ if(A[k]) have[A[k].t.charAt(0).toUpperCase()]=true; });
     var az='<div class="tg-section-divider"><span>'+esc(a.t)+' A-Z</span></div><div class="az-bar"><span class="az-label">Browse</span>'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(c){
-      return have[c] ? '<a href="#" data-sec="az-'+c+'">'+c+'</a>' : '<span class="az-off">'+c+'</span>';
+      return '<a href="#" data-sec="az-'+c+'"'+(have[c]?'':' class="az-off"')+'>'+c+'</a>';
     }).join('')+'</div>';
-    var all='<div class="tg-section-divider"><span>All pages</span></div>'+letterList(keys,'az-');
+    var all='<div class="tg-section-divider"><span>All pages</span></div>'+letterList(keys,'az-',true);
     return tabs+az+grid+boxes+all;
   }
 
