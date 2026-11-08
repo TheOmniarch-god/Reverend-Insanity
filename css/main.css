@@ -1023,3 +1023,5 @@ html[data-theme="dark"] .wiki-view.is-index .wiki-hero::before{background:linear
 .wiki-view.is-index .portal-tabs{flex-wrap:wrap;overflow:visible}
 .sticky-tools a{display:inline-flex;align-items:center;color:var(--tg-color-emphasized) !important}
 .sticky-tools svg{width:17px;height:17px;margin-right:0.4rem;fill:currentColor;flex-shrink:0}
+/* Category header artwork: soft multi-stop fade into the page, light and dark */
+.wiki-view.is-index .wiki-hero::before{height:300px !important;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.3) 78%,transparent 100%) !important;mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.3) 78%,transparent 100%) !important}
