@@ -544,8 +544,20 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('resize',fit); addEventListener('load',fit); fit();
 })();
 
-/* tab rail arrows: scroll the category tab strip */
+/* tab rail arrows: scroll the category tab strip; arrows dim at either end */
+function updTabArrows(){
+  document.querySelectorAll('.tabs-wrap').forEach(function(w){
+    var strip=w.querySelector('.portal-tabs'); if(!strip) return;
+    var max=strip.scrollWidth-strip.clientWidth;
+    var l=w.querySelector('.tab-arrow[data-dir="-1"]'), r=w.querySelector('.tab-arrow[data-dir="1"]');
+    if(l) l.disabled = strip.scrollLeft<=2;
+    if(r) r.disabled = strip.scrollLeft>=max-2;
+  });
+}
+document.addEventListener('scroll', function(e){ if(e.target && e.target.classList && e.target.classList.contains('portal-tabs')) updTabArrows(); }, true);
+window.addEventListener('resize', updTabArrows);
+window.addEventListener('route', function(){ setTimeout(updTabArrows, 60); });
 document.addEventListener('click', function(e){
   var b=e.target.closest && e.target.closest('.tab-arrow'); if(!b) return;
-  var strip=b.parentNode.querySelector('.portal-tabs'); if(strip) strip.scrollBy({left: 220*parseInt(b.getAttribute('data-dir'),10), behavior:'smooth'});
+  var strip=b.parentNode.querySelector('.portal-tabs'); if(strip) strip.scrollBy({left: 220*parseInt(b.getAttribute('data-dir'),10), behavior:'smooth'}); setTimeout(updTabArrows, 350);
 });
