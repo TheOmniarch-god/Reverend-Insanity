@@ -296,7 +296,6 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     titleEl.textContent = (talk?'Talk: ':'')+a.t;
     subEl.textContent = talk ? 'Discussion page of '+a.t  : (a.k && a.k!=='Index' ? a.k+' · From the Gu Zhen Ren Encyclopedia' : 'From the Gu Zhen Ren Encyclopedia');
     talkLabel.textContent = talk ? 'Page' : 'Discussion';
-    if(A[slug].k==='Index' && !talk){ titleEl.innerHTML='<span class="ns">Portal</span><span class="ns-colon">:</span> '+esc(a.t); }
     document.querySelectorAll('[data-act="talk"]').forEach(function(e){ e.style.display = (A[slug].k==='Index' && !talk) ? 'none' : ''; });
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);

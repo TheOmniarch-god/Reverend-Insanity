@@ -1009,3 +1009,14 @@ html[data-theme="dark"] .wiki-view.is-index .wiki-hero .wiki-sub{color:#d4a750}
 .wiki-view .page-tools .more{font-size:1.2rem;letter-spacing:0.1em;color:var(--tg-color-emphasized);padding:0 0.2rem;line-height:1}
 .wiki-view.is-index .wiki-hero::before{background:linear-gradient(180deg,rgba(249,244,238,0.78) 0%,rgba(249,244,238,0.86) 70%,rgba(249,244,238,0.95) 100%),url('/assets/bg-light-4k.webp') center 30%/cover no-repeat !important}
 html[data-theme="dark"] .wiki-view.is-index .wiki-hero::before{background:linear-gradient(180deg,rgba(10,10,14,0.80) 0%,rgba(10,10,14,0.88) 70%,rgba(10,10,14,0.96) 100%),url('/assets/bg-dark-4k.webp') center 30%/cover no-repeat !important}
+/* Category pages: one centred column, no side panel, title at the column's left edge */
+.wiki-view.is-index{max-width:1080px !important;margin:0 auto !important;padding:0 1.25rem !important}
+.wiki-view.is-index .wiki-hero{width:100% !important;margin-left:0 !important;padding:0 !important}
+.wiki-view.is-index .wiki-hero::before{left:calc(50% - 50vw) !important;width:100vw !important}
+.wiki-view.is-index .wiki-hero-inner{max-width:none !important;padding:0 !important;width:100%}
+.wiki-view.is-index .wiki-cols{grid-template-columns:1fr !important}
+.wiki-view.is-index #wiki-side{display:none !important}
+.wiki-view.is-index .wiki-article{width:100%;box-sizing:border-box}
+.wiki-view.is-index .wiki-cols{grid-template-columns:minmax(0,1fr) !important}
+.wiki-view.is-index .wiki-article{min-width:0;max-width:100%}
+.wiki-view.is-index .portal-tabs{max-width:100%;overflow-x:auto}
