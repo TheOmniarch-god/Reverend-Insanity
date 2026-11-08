@@ -559,7 +559,19 @@ window.addEventListener('resize', updTabArrows);
 window.addEventListener('route', function(){ setTimeout(updTabArrows, 60); });
 document.addEventListener('click', function(e){
   var b=e.target.closest && e.target.closest('.tab-arrow'); if(!b) return;
-  var strip=b.parentNode.querySelector('.portal-tabs'); if(strip){ var dir=parseInt(b.getAttribute('data-dir'),10); strip.scrollTo({left: dir>0 ? strip.scrollWidth : 0, behavior:'smooth'}); } setTimeout(updTabArrows, 350);
+  var strip=b.parentNode.querySelector('.portal-tabs'); if(strip){
+    var dir=parseInt(b.getAttribute('data-dir'),10);
+    strip.setAttribute('data-user','1');
+    /* one category per tap: the row moves by exactly one category's width in the tapped direction */
+    var sr=strip.getBoundingClientRect(), tabs=Array.prototype.slice.call(strip.querySelectorAll('a'));
+    var gap=parseFloat(getComputedStyle(strip).columnGap)||0, first=-1;
+    for(var i=0;i<tabs.length;i++){ var r=tabs[i].getBoundingClientRect(); if(r.left>=sr.left-1 && r.right<=sr.right+1){ first=i; break; } }
+    var step=0;
+    if(dir>0){ var t=tabs[first>=0?first:0]; if(t) step=t.getBoundingClientRect().width+gap; }
+    else { var pv=tabs[(first>0?first:1)-1]; if(pv) step=-(pv.getBoundingClientRect().width+gap); }
+    if(step) strip.scrollTo({left: Math.max(0,Math.min(strip.scrollLeft+step, strip.scrollWidth-strip.clientWidth)), behavior:'smooth'});
+  }
+  setTimeout(updTabArrows, 350);
 });
 
 /* Mobile/desktop menu: all 12 categories, a blurred backdrop behind the open menu, and labelled header figures */
@@ -598,7 +610,7 @@ document.addEventListener('click', function(e){
       if(strip.getAttribute('data-centred')) return;
       strip.setAttribute('data-centred','1');
       ensure(strip,0);
-      [350,1000,2000].forEach(function(t){ setTimeout(function(){ if(strip.isConnected && strip.clientWidth) place(strip); }, t); });
+      [350,1000,2000].forEach(function(t){ setTimeout(function(){ if(strip.isConnected && strip.clientWidth && !strip.getAttribute('data-user')) place(strip); }, t); });
     });
   }
   new MutationObserver(function(muts){
@@ -606,3 +618,7 @@ document.addEventListener('click', function(e){
   }).observe(document.body,{childList:true,subtree:true});
   scan(document);
 })();
+/* once the reader touches the rail themselves, the automatic centring stops for that rail */
+document.addEventListener('touchstart', function(e){ var st=e.target.closest && e.target.closest('.tabs-wrap'); if(st){ var p=st.querySelector('.portal-tabs'); if(p) p.setAttribute('data-user','1'); } }, {passive:true});
+document.addEventListener('wheel', function(e){ var st=e.target.closest && e.target.closest('.tabs-wrap'); if(st){ var p=st.querySelector('.portal-tabs'); if(p) p.setAttribute('data-user','1'); } }, {passive:true});
+

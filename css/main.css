@@ -1197,3 +1197,6 @@ html[data-theme="dark"] .pf-chip{color:#c89a3e;border-color:rgba(200,154,62,.4);
 
 /* Menu: larger Gu Zhen Ren wordmark on desktop */
 @media (min-width:721px){.drawer .drawer-head .wm{height:96px !important;width:auto}}
+
+/* Mid-width desktop (721–1199px): the category row starts clear of the 56px left rail so the left arrow is tappable */
+@media (min-width:721px) and (max-width:1199px){.wiki-view .tabs-wrap{padding-left:34px;box-sizing:border-box}}
