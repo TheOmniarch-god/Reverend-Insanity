@@ -989,3 +989,10 @@ html[data-theme="dark"] .wiki-view.is-index .wiki-hero .wiki-sub{color:#d4a750}
 .wiki-view.is-index .wiki-hero-inner{padding-left:min(47.5px, max(0px, (1695px - 100vw) * 100))}
 @media (max-width:720px){.wiki-view.is-index .wiki-hero{padding-left:0 !important}.wiki-view.is-index .wiki-hero-inner{padding-left:0}}
 .wiki-view.is-index .wiki-hero-inner{box-sizing:border-box;padding-right:14px}
+/* Article header: same title row and tools as category pages */
+.wiki-view.is-article .wiki-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;width:100%;text-align:left;box-sizing:border-box}
+.wiki-view.is-article .wiki-hero h1{grid-column:1;grid-row:1}
+.wiki-view.is-article .wiki-hero .wiki-sub{grid-column:1;grid-row:2}
+.wiki-view.is-article .page-tools{display:flex;gap:1.1rem;align-items:center;grid-column:2;grid-row:1 / span 2;align-self:center;padding-bottom:0.2rem}
+.wiki-view.is-article .page-tools a{color:var(--tg-color-progressive);font-weight:600;font-size:0.95rem;text-decoration:none;white-space:nowrap}
+.wiki-view.is-article .page-tools a[data-act="talk"][style*="none"]{display:none}
