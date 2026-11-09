@@ -1,0 +1,83 @@
+name: Publish public website
+
+on:
+  workflow_dispatch:
+    inputs:
+      custom_domain:
+        description: 'Enable reverendinsanity.com.ng (leave OFF until DNS cutover)'
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-public-website
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: public-website
+    steps:
+      - name: Check out private source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: source
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Export public files
+        working-directory: source
+        env:
+          CUSTOM_DOMAIN: ${{ inputs.custom_domain }}
+        run: |
+          if [ "$CUSTOM_DOMAIN" = "true" ]; then
+            node scripts/export-pages.cjs --custom-domain
+          else
+            node scripts/export-pages.cjs
+          fi
+          python3 scripts/check-pages.py
+
+      - name: Require publishing credential
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PAGES_PUBLISH_TOKEN }}
+        run: |
+          if [ -z "$PUBLISH_TOKEN" ]; then
+            echo 'Add PAGES_PUBLISH_TOKEN to the public-website environment in the private source repository.' >&2
+            exit 1
+          fi
+
+      - name: Check out public destination
+        uses: actions/checkout@v4
+        with:
+          repository: TheOmniarch-god/TheOmniarch-god.github.io
+          ref: main
+          token: ${{ secrets.PAGES_PUBLISH_TOKEN }}
+          path: public-site
+
+      - name: Publish only approved export
+        env:
+          CUSTOM_DOMAIN: ${{ inputs.custom_domain }}
+        run: |
+          # Refuse to accidentally remove a live custom domain on later runs.
+          if [ -f public-site/CNAME ] && [ "$CUSTOM_DOMAIN" != "true" ]; then
+            echo 'Destination already has a CNAME. Re-run with custom_domain enabled.' >&2
+            exit 1
+          fi
+          rsync -a --delete --exclude='.git/' source/dist/ public-site/
+          cd public-site
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          if git diff --cached --quiet; then
+            echo 'Website is already up to date.'
+            exit 0
+          fi
+          git commit -m "Publish website from ${GITHUB_REPOSITORY}@${GITHUB_SHA}"
+          git push origin HEAD:main
