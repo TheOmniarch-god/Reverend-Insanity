@@ -76,8 +76,9 @@ Vercel is still available.
 `.github/workflows/publish-pages.yml` is manual-only for the initial migration.
 It exports and checks the website before checking out the destination, then
 syncs only `dist/` into the public repository. It uses a normal commit/push (no
-force push). Once a destination CNAME exists, it refuses a run without the
-custom-domain option, preventing accidental domain removal.
+force push). Every publishing run exports `reverendinsanity.com.ng` automatically
+and checks the CNAME before syncing. There is no domain checkbox to remember.
+Publishing remains manual; this workflow does not change DNS or Pages settings.
 
 One-time owner setup:
 
@@ -93,11 +94,11 @@ One-time owner setup:
    A workflow_dispatch workflow must exist on the default branch before its
    Run workflow button becomes available.
 5. Private repo → Actions → Publish public website → Run workflow. Select the
-   default branch and leave `custom_domain` OFF. Review the resulting public
-   commit and Pages deployment before DNS cutover.
-6. Enable public repo Pages from `main` / root. At domain cutover, rerun with
-   `custom_domain` ON and follow the DNS checklist above. Keep that option ON
-   for subsequent releases.
+   default branch. The production custom domain is always included. Review the
+   resulting public commit and Pages deployment.
+6. Keep public repo Pages configured from `main` / root, with custom domain
+   `reverendinsanity.com.ng` and Enforce HTTPS enabled. For future updates,
+   simply run the workflow; no domain input is required.
 
 The PAT is used only by GitHub Actions, not by the Arena session. Its push can
 trigger the destination's branch-based Pages build. The ordinary private-repo

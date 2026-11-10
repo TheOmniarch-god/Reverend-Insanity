@@ -2,12 +2,6 @@ name: Publish public website
 
 on:
   workflow_dispatch:
-    inputs:
-      custom_domain:
-        description: 'Enable reverendinsanity.com.ng (leave OFF until DNS cutover)'
-        type: boolean
-        default: false
-        required: true
 
 permissions:
   contents: read
@@ -34,15 +28,10 @@ jobs:
 
       - name: Export public files
         working-directory: source
-        env:
-          CUSTOM_DOMAIN: ${{ inputs.custom_domain }}
         run: |
-          if [ "$CUSTOM_DOMAIN" = "true" ]; then
-            node scripts/export-pages.cjs --custom-domain
-          else
-            node scripts/export-pages.cjs
-          fi
+          node scripts/export-pages.cjs --custom-domain
           python3 scripts/check-pages.py
+          test "$(cat dist/CNAME)" = "reverendinsanity.com.ng"
 
       - name: Require publishing credential
         env:
@@ -62,14 +51,9 @@ jobs:
           path: public-site
 
       - name: Publish only approved export
-        env:
-          CUSTOM_DOMAIN: ${{ inputs.custom_domain }}
         run: |
-          # Refuse to accidentally remove a live custom domain on later runs.
-          if [ -f public-site/CNAME ] && [ "$CUSTOM_DOMAIN" != "true" ]; then
-            echo 'Destination already has a CNAME. Re-run with custom_domain enabled.' >&2
-            exit 1
-          fi
+          # Fail before syncing if the export would remove or change our domain.
+          test "$(cat source/dist/CNAME)" = "reverendinsanity.com.ng"
           rsync -a --delete --exclude='.git/' source/dist/ public-site/
           cd public-site
           git config user.name 'github-actions[bot]'
