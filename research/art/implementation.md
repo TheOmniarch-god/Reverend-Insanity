@@ -324,3 +324,22 @@ render "Recent uploads" regardless). tests/gallery.cjs asserts the new
 heading/link and registry title. Mobile + desktop full-boot screenshots show
 "Recent uploads". Export (374 routes), check-pages (61,450 refs), catalogue +
 gallery suites PASS.
+
+## Addendum — 2026-11-11 (Gallery in the standard centered content column)
+
+User: "I will like the edit style of other main categories to be for images.
+Actually, the way Tolkein's gallery did theirs… the featured artist, or
+features to be the same centralized design in ALL categories." Implemented
+CSS-only (no JS/markup changes), matching every other portal page:
+- `.collection-library` capped at the same 1080px centred column as
+  chapters/adaptations/community (margin-left/right:auto, box-sizing).
+- `.collection-heading` restyled to the portal-page section divider look:
+  left-aligned, 1rem semibold Poppins with 0.04em tracking, hairline bottom
+  border (renders only where --tg-border-subtle is defined, i.e. dark theme —
+  same as the portal pages in light theme), side ruled lines removed, link
+  right-aligned static ("All artists →"/"All uploads →").
+- No routes, no JS, no data, no rail changes. Cache-bust: main.css v34.
+  Verification: headless Chromium 153 full-boot desktop+mobile (library
+  centred at 1440px with 200px gutters; headings match portal pages; zero
+  page errors), gallery/adaptations render unchanged otherwise. Export
+  (374 routes), check-pages (61,450 refs), catalogue + gallery suites PASS.
