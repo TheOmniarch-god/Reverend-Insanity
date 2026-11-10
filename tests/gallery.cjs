@@ -1,8 +1,15 @@
 // npm install --prefix /tmp/ri-gallery-test jsdom; NODE_PATH=/tmp/ri-gallery-test/node_modules node tests/gallery.cjs
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {JSDOM}=require('jsdom');
-const dom=new JSDOM('<main id="gallery"></main>',{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/images/'}),w=dom.window;
-w.OMNIARCH_ARTICLES={};w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));
+const shellHtml=fs.readFileSync('index.html','utf8');
+const dom=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/images/',pretendToBeVisual:true}),w=dom.window;
+w.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w.scrollTo=function(){};
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w.eval(m[2]);}
+w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));w.eval(fs.readFileSync('js/app.js','utf8'));
+w.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
+assert.equal(w.document.querySelector('#wiki-view .portal-tabs .on').textContent,'Gallery','images route renders the portal rail with Gallery active');
+assert.equal(w.document.querySelectorAll('#wiki-view .portal-tabs a').length,12);
+w.document.getElementById('wiki-view').remove(); // rail checked; drop boot view so unit assertions see only #gallery
 const $=s=>w.document.querySelector(s);
 function render(id){$('#gallery').innerHTML=w.renderImagesGallery(id);w.mountImagesGallery();}
 render('images');assert.equal(w.document.querySelectorAll('.collection-feature').length,6);assert.equal(w.document.querySelectorAll('.collection-nav').length,0,'top category nav row removed');
@@ -32,4 +39,12 @@ render('images-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('images-'+a.id);assert($('#collection-results'));}
 for(const f of w.GZR_GALLERY.files){render('images-file-'+f.id);assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
 render('images');assert.equal($('#collection-hide'),null);assert.equal(w.document.querySelectorAll('.is-concealed').length,0);assert.notEqual($('.collection-card h4').textContent,'Hidden artwork');
-console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states and always-visible artwork');w.close();
+w.close();
+// Community route gets the same portal rail (active: Community Hub).
+const dom2=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/community/',pretendToBeVisual:true}),w2=dom2.window;
+w2.matchMedia=w.matchMedia;w2.scrollTo=function(){};
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w2.eval(m[2]);}
+w2.eval(fs.readFileSync('js/gallery-data.js','utf8'));w2.eval(fs.readFileSync('js/gallery.js','utf8'));w2.eval(fs.readFileSync('js/app.js','utf8'));
+assert.equal(w2.document.querySelectorAll('#wiki-view .portal-tabs a').length,12,'community rail has 12 portals');
+assert.equal(w2.document.querySelector('#wiki-view .portal-tabs .on').textContent,'Community Hub');w2.close();
+console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork, portal rail on Images and Community Hub');

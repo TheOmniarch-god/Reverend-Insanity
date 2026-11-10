@@ -251,3 +251,20 @@ been visually reviewed; nothing new was imported this pass.
 - URLs unchanged (/wiki/images/, /wiki/community/). No new routes, no content
   changes; cache-bust ui.js v3. Export (374 routes), check-pages (61,450 refs),
   catalogue + gallery suites all PASS.
+
+## Addendum — 2026-11-10 (Portal rail on Images and Community Hub)
+
+- The `.portal-tabs` rail (Volumes & Chapters … Community Hub, active tab
+  highlighted) previously existed on index portals (chapters, adaptations …)
+  but not on Images nor Community Hub: `images` returned the gallery from
+  portalHTML without the strip, and Community had no index key so it rendered
+  as a bare article.
+- `js/app.js`: extracted `portalTabs(slug)`; images route now returns
+  `portalTabs + renderImagesGallery`; portalHTML returns tabs-only for portals
+  with no index-matching keys (instead of empty grids/boxes); Community Hub
+  article gained `index:'community'` (renders its rail in an Explore section,
+  active tab = Community Hub; infobox/lead and See also unchanged).
+- tests/gallery.cjs now boots the full shell + all scripts once per route and
+  asserts the rail (12 tabs, correct `.on`) on Images AND Community Hub.
+- Cache-bust: app.js v20. Export (374 routes), check-pages (61,450 refs),
+  catalogue + gallery PASS.
