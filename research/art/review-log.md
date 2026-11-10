@@ -115,3 +115,29 @@ This is still a small sample of the collection, not a completed review.
   upgrade it to `artist_declared_ai` without original-source evidence.
 - Small/0 coverage is incomplete; Big/High examples alone must not determine
   the final taxonomy or artist-feature policy.
+
+## Category-led rebuild / import batch
+
+Reopened the user's original structure and preserved it as
+`source/user-structure.md`; the supplied 228-row inventory is preserved alongside it.
+Individual Small/High and Big/Mid queries returned 31 and 23 artist folders
+respectively. This resolves the earlier zero results from combined queries: those
+combined responses were incomplete for our purposes, not evidence of empty tiers.
+
+Reconciled 52 exact artist-folder links across Big/High, Small/High and imported
+artists. The other inventory entries link to their known source tier explicitly,
+not falsely to an exact artist folder. No total source work counts are asserted.
+
+Visually reviewed a thirteenth file: TOUZI's `Fang Yuan vs Bai Ning Bing Volume 1.png`,
+Drive ID `1V2lGfOfIpc_hQwBXvnA3E4SmThUZnkkL`. Wide illustration with a dark-clothed
+figure at left and white-haired figure above a large serpent at right, rooftops
+beneath, visible TOUZI credits. Identity/volume come from filename. Volume 1 is
+source-labelled, not checked against the chapter text. No chapter label inferred.
+
+Prepared 13 reviewed files as uncropped local WebP derivatives with separate
+thumbnail copies (about 4.1 MB combined). Originals remain outside Git.
+No additional source artwork is implied to be imported by listing its artist.
+
+`catalogue.json` is the editable research/editorial source; `register-pages.js`
+registers gallery-only routes. `scripts/build-gallery-data.cjs` produces the
+public data module. No future-book content or translation ledger changes.

@@ -112,3 +112,13 @@ only the old `previews/gallery/` directory and preserves unrelated preview folde
 The gallery is now served at the normal `/wiki/images/` URL. Automatic publishing
 still requires the existing environment secret and any configured environment
 approvals; it does not bypass GitHub protection rules.
+
+## Artwork catalogue
+
+The Images catalogue follows `research/art/source/user-structure.md` and the
+owner's subsequent refinements. Edit reviewed records in
+`research/art/catalogue.json`; the normal exporter rebuilds `js/gallery-data.js`
+automatically. The publishing workflow validates catalogue links/assets before
+syncing. Gallery routes receive real HTML shells for direct loading on Pages.
+Only optimized images under `assets/collection/` and generated public metadata
+are published; editorial research and original downloads are not exported.

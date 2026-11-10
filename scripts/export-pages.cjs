@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
+require('./build-gallery-data.cjs');
 const out = path.join(root, 'dist');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
@@ -18,6 +19,7 @@ for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     vm.runInContext(match[2], context, {timeout: 1000});
   }
 }
+vm.runInContext(fs.readFileSync(path.join(root, 'js/gallery-data.js'), 'utf8'), context, {timeout: 1000});
 // Run the same chapter/category generation as the browser, before DOM rendering.
 const marker = '  /* ---- growth counters on the main page ---- */';
 if (!app.includes(marker)) throw new Error('Route generation boundary changed; review exporter.');

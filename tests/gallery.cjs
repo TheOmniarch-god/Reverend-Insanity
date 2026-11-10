@@ -1,44 +1,20 @@
-// Run with jsdom available on NODE_PATH (see research/art/implementation.md).
-const fs = require('node:fs');
-const assert = require('node:assert/strict');
-const {JSDOM} = require('jsdom');
-const dom = new JSDOM('<main id="gallery"></main>', {runScripts:'outside-only', url:'https://reverendinsanity.com.ng/wiki/images/'});
-const w = dom.window;
-const html = fs.readFileSync('index.html','utf8');
-for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-  if (!/\bsrc\s*=/.test(match[1]) && match[2].includes('window.OMNIARCH_')) w.eval(match[2]);
-}
-w.HTMLDialogElement.prototype.showModal = function(){this.open=true;};
-w.HTMLDialogElement.prototype.close = function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
-w.eval(fs.readFileSync('js/gallery.js','utf8'));
-w.document.getElementById('gallery').innerHTML=w.renderImagesGallery();
-w.mountImagesGallery();
+// npm install --prefix /tmp/ri-gallery-test jsdom; NODE_PATH=/tmp/ri-gallery-test/node_modules node tests/gallery.cjs
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {JSDOM}=require('jsdom');
+const dom=new JSDOM('<main id="gallery"></main>',{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/images/'}),w=dom.window;
+w.OMNIARCH_ARTICLES={};w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));
 const $=s=>w.document.querySelector(s);
-const cards=()=>w.document.querySelectorAll('.art-card');
-assert(cards().length>0);
-const total=cards().length;
-assert.equal(w.document.querySelectorAll('.art-card img').length,0,'spoiler-safe default');
-$('#art-reveal').checked=true;
-$('#art-reveal').dispatchEvent(new w.Event('change',{bubbles:true}));
-assert.equal(w.document.querySelectorAll('.art-card img').length,total);
-const sources=[...w.document.querySelectorAll('.art-card img')].map(i=>i.getAttribute('src'));
-assert.equal(new Set(sources).size,total,'deduplicated by published asset path');
-for(const src of sources) assert(fs.existsSync('.'+src),src);
-$('#art-search').value='no-such-artwork-56789';
-$('#art-search').dispatchEvent(new w.Event('input',{bubbles:true}));
-assert.equal(cards().length,0);
-assert($('.art-empty'));
-$('#art-reset').click();assert.equal(cards().length,total);
-$('#art-artist').selectedIndex=1;
-$('#art-artist').dispatchEvent(new w.Event('change',{bubbles:true}));
-assert(cards().length>0);assert(cards().length<=total);
-$('#art-reset').click();
-const button=$('[data-art]');button.click();
-assert($('.art-dialog').open);assert($('.art-dialog img'));assert($('.art-dialog a[href^="/wiki/"]'));
-$('.art-close').click();assert.equal($('.art-dialog'),null);assert.equal(w.document.activeElement,button);
-$('#art-volume').value='unassigned';$('#art-volume').dispatchEvent(new w.Event('change',{bubbles:true}));
-assert.equal(cards().length,total);
-$('#art-reveal').checked=false;$('#art-reveal').dispatchEvent(new w.Event('change',{bubbles:true}));
-assert.equal(w.document.querySelectorAll('.art-card img').length,0);
-console.log(`PASS: ${total} unique published assets; spoiler gate, search, reset, artist filter, volume state and viewer/focus`);
-w.close();
+function render(id){$('#gallery').innerHTML=w.renderImagesGallery(id);w.mountImagesGallery();}
+render('images');assert.equal(w.document.querySelectorAll('.collection-feature').length,4);assert.equal(w.document.querySelectorAll('.collection-panel').length,15);
+assert(!w.document.querySelector('.art-intro'),'old large intro removed');
+render('images-artists');assert.equal(w.document.querySelectorAll('.collection-letter li').length,228);
+$('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-letter li').length,1);
+render('images-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,13);
+$('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
+render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
+render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
+render('images-maps');assert($('.collection-empty'));
+for(const a of w.GZR_GALLERY.artists){render('images-'+a.id);assert($('#collection-results'));}
+for(const f of w.GZR_GALLERY.files){render('images-file-'+f.id);assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
+render('images');$('#collection-hide').checked=true;$('#collection-hide').dispatchEvent(new w.Event('change',{bubbles:true}));assert($('.is-concealed'));assert.equal($('.collection-card h4').textContent,'Hidden artwork');
+console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states and hide controls');w.close();

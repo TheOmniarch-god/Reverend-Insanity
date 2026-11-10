@@ -1,52 +1,69 @@
-# Images foundation implementation
+# Images: category-led rebuild
 
-The existing `/wiki/images` view now uses `js/gallery.js` within the shared wiki
-shell. It derives 11 unique image-file records from existing article assets,
-deduplicating exact asset paths and retaining all related article links. These
-are existing published files, not the twelve Drive images in the research log.
-No Drive originals, expiring thumbnails or unreviewed source files are published.
+## Scope
 
-Implemented: search, subject and artist filters, unassigned-volume browsing,
-counts derived from data, reset/empty state, explicit spoiler reveal, uncropped
-thumbnails, full-image dialog with native focus trapping/Escape, return focus,
-artist credit, related article links, responsive layout and shared theme tokens.
+Replaces the eleven-asset filter grid with the owner's original structure,
+adjusted by later decisions: no portals, volume-first story browsing, AI-labelled
+works under Others while retaining subjects, no invented biographies/rankings.
 
-All source records default to work `reverend-insanity`, unknown creation method
-and unassigned volumes. There is intentionally no inferred volume assignment,
-AI grouping without evidence, artist biography or future-book navigation. The
-volume selector currently has only All placements / Not yet assigned. Other
-volume collections and reviewed AI-labelled records will be added with evidence.
-This is a working foundation, not the complete proposed collection architecture.
+Implemented:
+- Four featured artists, category panels and recent-import thumbnail gallery.
+- All 228 source artist-folder names in a searchable alphabetical directory.
+- 228 artist collection routes (not a claim of 228 imported artist galleries).
+- 13 visually reviewed Drive image files imported across six artist credits.
+- 52 exact source folder links reconciled; remaining entries use clearly labelled
+  source-tier links, never fabricated artist folder URLs.
+- Category/subject collections; real imported counts; explicit pending states.
+- Volume 1 source-labelled collection and unassigned-volume collection. No guesses
+  about other volume titles or story placement.
+- Individual artwork pages: uncropped image, artist, source file/folder, dimensions,
+  evidence, content notes, related versions/works, no false licence assertion.
+- Subject articles link to their gallery with a later-story warning; they do not
+  embed later-story thumbnails or acquire new factual article coverage.
+- Separate thumbnail/full-size local assets, exact source filenames in metadata,
+  preservation of credit marks; no Drive hotlinks and no raw originals in Git.
+- Responsive category layout and shared light/dark palette, keyboard links and
+  forms, hide-artwork/title control (a visual preference, not access control).
 
-Research remains outside the export allowlist. Original credits are inherited
-from article metadata; no artwork licence is implied by the viewer. The story
-ledger, chapter counts and translation-driven article expansion are unchanged.
+This is a structured first import, NOT the full Drive collection. Many category
+panels have no imported artwork yet. Artist directory coverage and imported-image
+coverage are deliberately counted separately. Future-book fields are limited to
+`work: reverend-insanity`; no future-book navigation is shown.
 
-Validation:
+## Source and build
+
+- `source/user-structure.md`: owner-supplied baseline.
+- `source/artist-inventory.csv`: original 228-row inventory.
+- `catalogue.json`: editable artist and reviewed artwork records.
+- `register-pages.js`: gallery-only wiki routes.
+- `scripts/build-gallery-data.cjs`: generates `js/gallery-data.js`.
+- `scripts/export-pages.cjs`: rebuilds catalogue data before exporting the website.
+
+Only the generated public metadata and optimized images enter the website.
+Research, scripts, tests and original Drive downloads are excluded from export.
+Translation ledger and translated chapter count are unchanged.
+
+## Validation
 
 ```sh
 node --check js/gallery.js
-node --check js/app.js
+node --check js/gallery-data.js
 node scripts/export-pages.cjs --custom-domain
 python3 scripts/check-pages.py
-# Install test-only dependencies outside the source checkout:
+node tests/catalogue.cjs
 npm install --prefix /tmp/ri-gallery-test jsdom --no-audit --no-fund
 NODE_PATH=/tmp/ri-gallery-test/node_modules node tests/gallery.cjs
 ```
 
-DOM tests cover unique asset paths, existing files, hidden images by default,
-reveal/re-hide, empty search, reset, artist selection, current volume state,
-viewer close and returned focus. Native browser dialog behaviour and mobile/dark
-visual appearance still need browser review; jsdom is not a visual audit.
+Catalogue tests validate IDs, evidence, linked artists, categories, AI multi-filing,
+volume labels, related versions, local assets, detail routes and export isolation.
+DOM tests exercise every artist and artwork page, search, pending categories,
+volume/AI collections and the hide toggle.
 
-## Publishing
+Chromium smoke tests exercised hub → directory → artist → artwork → deep reload;
+mobile overflow on six routes at 390px; no JS/local-resource errors. Desktop,
+mobile and dark screenshots were captured for internal inspection. Chinese text
+requires a CJK-capable system font (the minimal headless environment lacks one).
 
-The temporary public preview workflow was retired at the owner's request.
-The standard publishing workflow now runs on pushes to main, with manual
-dispatch retained for retries. It publishes the gallery at `/wiki/images/`,
-preserves the production CNAME, and removes only the old preview gallery folder.
-Research notes and downloaded originals remain excluded from the public export.
-
-Earlier isolated-path browser tests passed for prefix navigation, noindex,
-related links, deep refresh and mobile overflow. The isolated exporter is no
-longer maintained; use the production exporter for ongoing validation.
+No merge or production publishing is required to validate these files locally.
+Production remains automatic only when the changes are merged to main.

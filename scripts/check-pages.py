@@ -16,7 +16,7 @@ for page in root.rglob('*.html'):
         if not target.is_file() and not (target / 'index.html').is_file():
             missing.add(url)
 assert not missing, f'Missing local targets: {sorted(missing)}'
-for excluded in ['Read', 'sources', 'data', '.git', 'vercel.json', 'DEPLOY.md']:
+for excluded in ['Read', 'sources', 'data', 'research', 'tests', 'scripts', 'google_drive', '.git', 'vercel.json', 'DEPLOY.md']:
     assert not (root / excluded).exists(), excluded
 for route in ['chapter-1', 'category-men', 'atoz/A']:
     assert (root / 'wiki' / route / 'index.html').is_file(), route
