@@ -213,3 +213,28 @@ been visually reviewed; nothing new was imported this pass.
   widespread novel, provided because the owner asked the pages not to be empty;
   they are not cited to source texts on this wiki yet and are labelled as such.
   No artwork was assigned to any volume based on this text.
+
+## Addendum — 2026-11-10 (Images portal IA: remove top row, two-level category tree)
+
+- The top category strip (`.collection-nav`: Images · Artists · Characters ·
+  Volumes · All imported artwork) is removed from the Images library; CSS for it
+  removed too. Navigation is now: wiki chrome + featured sections + the
+  category tree. A–Z artist index remains linked from the Featured artists
+  heading ("All artists →").
+- The flat 15-panel category grid is replaced by a Tolkien-Gateway-style
+  two-level tree (bold parents → indented children, live counts, existing
+  routes only): Characters (9 imported; incl. subject links Fang Yuan 5,
+  Bai Ning Bing 5, Bo Qing 2, Ren Zu 1, Little Hu 1, Hei Lou Lan 1, Fairy Li
+  Shan 1) · Gu & cultivation (Gu Worms 2, Gu Houses 1, Ranks 0, Cultivation 0,
+  Objects 0) · World & places (Locations 1, Factions 0, Maps 0, Legends of
+  Ren Zu 1) · Events & scenes (5) · Creatures & beasts (2) · Adaptations &
+  fan takes (1) · Story placement (Volumes browse, Vol 1 = 1,
+  unassigned 12) · Other collections (Others 2, AI-labelled 1, all 13).
+- Zero-count category pages (ranks, cultivation, factions, objects, maps) now
+  open with a labelled general-knowledge block (uncited, "not cited on this
+  wiki", verify before quoting) so no route is mute. No artwork, licence,
+  rank table, clan roster or map is fabricated; imports remain tracked by the
+  Drive manifest only, and are never placed by resemblance.
+- Tests updated: 6 featured cards, no `.collection-nav`, 8 tree groups with
+  expected hrefs and live counts, background blocks on the five empty routes.
+  Validation: export (374 routes), check-pages PASS, catalogue + gallery PASS.
