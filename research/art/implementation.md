@@ -268,3 +268,24 @@ been visually reviewed; nothing new was imported this pass.
   asserts the rail (12 tabs, correct `.on`) on Images AND Community Hub.
 - Cache-bust: app.js v20. Export (374 routes), check-pages (61,450 refs),
   catalogue + gallery PASS.
+
+## Addendum — 2026-11-11 (Community Hub rail-first; Images rail pulled)
+
+User feedback after #13: "Community rail Done wrongly and gallery reverted to
+former style 💔". Resolved on `arena/e4e877bb-reverend-insanity`:
+- `/wiki/images/`: portal rail pulled — the strip read as the former
+  portal-index design and undid the gallery identity (routes, slugs and the
+  gallery itself unchanged; pre-#13 look restored).
+- `/wiki/community/`: rebuilt on Tolkien Gateway's community-portal pattern
+  (tab strip first, then the welcome lead, then a "Get involved" section with
+  the official channels and a see-also). Article infobox dropped; the channel
+  handles are the same ones the community shares (Discord invite matches the
+  Talk banner). Community article def is now k:"Index" (like the other index
+  portals) in index.html AND all 57 checked-in shells, so JS and stale-shell
+  views render the same page. Channels: Discord, YouTube @Oudenarch,
+  X @Oudenarch, TikTok @godoffictionofficial.
+- Checked-in wiki shells are NOT re-baked generally (user decision); only the
+  community def line and the app.js cache-bust were synced across them.
+- Cache-bust: app.js v21. Export (374 routes), check-pages (61,450 refs),
+  catalogue + gallery PASS. jsdom full-boot: both routes verified (images
+  rail-free; community rail-first, Community Hub active, no infobox).
