@@ -39,17 +39,14 @@ reveal/re-hide, empty search, reset, artist selection, current volume state,
 viewer close and returned focus. Native browser dialog behaviour and mobile/dark
 visual appearance still need browser review; jsdom is not a visual audit.
 
-## Temporary public preview
+## Publishing
 
-`Publish gallery preview` manually publishes only `/previews/gallery/` in the
-public repository. It shares the production publishing concurrency lock, never
-syncs over the root, never writes CNAME, and includes noindex/nofollow/noarchive
-on every HTML page. Noindex is not access control: preview files are public.
-Normal publishing preserves `/previews/`. Remove the gallery subdirectory from
-the public repository when the preview is retired.
+The temporary public preview workflow was retired at the owner's request.
+The standard publishing workflow now runs on pushes to main, with manual
+dispatch retained for retries. It publishes the gallery at `/wiki/images/`,
+preserves the production CNAME, and removes only the old preview gallery folder.
+Research notes and downloaded originals remain excluded from the public export.
 
-Build with `node scripts/export-pages.cjs`, then
-`node scripts/export-gallery-preview.cjs`. Local browser validation covered
-prefix routing, 11 cards, related article navigation and reload, noindex, local
-resource responses, and horizontal overflow at 390px. Production publishing
-remains a separate manual operation; merging source does not publish to root.
+Earlier isolated-path browser tests passed for prefix navigation, noindex,
+related links, deep refresh and mobile overflow. The isolated exporter is no
+longer maintained; use the production exporter for ongoing validation.

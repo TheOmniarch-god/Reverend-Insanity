@@ -1,4 +1,4 @@
-# GitHub Pages migration
+# GitHub Pages publishing
 
 The private repository is the source of truth. The public repository
 `TheOmniarch-god/TheOmniarch-god.github.io` should contain **only the contents of
@@ -73,7 +73,9 @@ Vercel is still available.
 
 ## Automated cross-repository publishing
 
-`.github/workflows/publish-pages.yml` is manual-only for the initial migration.
+`.github/workflows/publish-pages.yml` runs automatically on every push to `main`.
+A manual Run workflow option remains available as a backup. Feature-branch pushes
+and pull requests do not publish; merging into `main` does.
 It exports and checks the website before checking out the destination, then
 syncs only `dist/` into the public repository. It uses a normal commit/push (no
 force push). Every publishing run exports `reverendinsanity.com.ng` automatically
@@ -93,13 +95,20 @@ One-time owner setup:
 4. Review and merge the prepared source branch into the private default branch.
    A workflow_dispatch workflow must exist on the default branch before its
    Run workflow button becomes available.
-5. Private repo → Actions → Publish public website → Run workflow. Select the
-   default branch. The production custom domain is always included. Review the
-   resulting public commit and Pages deployment.
+5. Merge approved changes into `main`. Publishing starts automatically, validates
+   the export, then pushes it to the public repository. The production custom
+   domain is always included. Review the resulting Actions and Pages deployments.
+   For a manual retry, use Actions → Publish public website → Run workflow → main.
 6. Keep public repo Pages configured from `main` / root, with custom domain
    `reverendinsanity.com.ng` and Enforce HTTPS enabled. For future updates,
-   simply run the workflow; no domain input is required.
+   merge changes into `main`; no workflow button or domain input is required.
 
 The PAT is used only by GitHub Actions, not by the Arena session. Its push can
 trigger the destination's branch-based Pages build. The ordinary private-repo
 GITHUB_TOKEN cannot publish to this separate public repository.
+
+The temporary gallery preview workflow has been retired. Each publish removes
+only the old `previews/gallery/` directory and preserves unrelated preview folders.
+The gallery is now served at the normal `/wiki/images/` URL. Automatic publishing
+still requires the existing environment secret and any configured environment
+approvals; it does not bypass GitHub protection rules.

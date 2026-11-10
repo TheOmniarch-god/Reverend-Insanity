@@ -1,6 +1,8 @@
 name: Publish public website
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -54,6 +56,8 @@ jobs:
         run: |
           # Fail before syncing if the export would remove or change our domain.
           test "$(cat source/dist/CNAME)" = "reverendinsanity.com.ng"
+          # Retire only the gallery preview; preserve unrelated preview folders.
+          rm -rf public-site/previews/gallery
           rsync -a --delete --exclude='.git/' --exclude='/previews/' source/dist/ public-site/
           cd public-site
           git config user.name 'github-actions[bot]'
