@@ -23,7 +23,7 @@ Implemented:
 - Separate thumbnail/full-size local assets, exact source filenames in metadata,
   preservation of credit marks; no Drive hotlinks and no raw originals in Git.
 - Responsive category layout and shared light/dark palette, keyboard links and
-  forms, hide-artwork/title control (a visual preference, not access control).
+  forms, and responsive image browsing.
 
 This is a structured first import, NOT the full Drive collection. Many category
 panels have no imported artwork yet. Artist directory coverage and imported-image
@@ -58,7 +58,7 @@ NODE_PATH=/tmp/ri-gallery-test/node_modules node tests/gallery.cjs
 Catalogue tests validate IDs, evidence, linked artists, categories, AI multi-filing,
 volume labels, related versions, local assets, detail routes and export isolation.
 DOM tests exercise every artist and artwork page, search, pending categories,
-volume/AI collections and the hide toggle.
+volume/AI collections and the browser smoke actions.
 
 Chromium smoke tests exercised hub → directory → artist → artwork → deep reload;
 mobile overflow on six routes at 390px; no JS/local-resource errors. Desktop,
@@ -79,3 +79,17 @@ removed repeated imported counters, pending-status labels, discover strip and
 introductory dashboard summary. Preserve source counts in the footer and detail
 pages, and keep all existing directory, metadata and artwork records. No claim
 that the original site's layout has been restored pixel-for-pixel.
+
+## Screenshot-led revision after owner feedback
+
+Reviewed eight supplied Tolkien Gateway mobile screenshots as a complete browsing experience, not as isolated visual details. Implemented:
+
+- large rectangular featured-artist tiles and an A–Z directory entry (instead of circular thumbnails);
+- visible, enclosed category panels with serif links beneath;
+- category/collection pages separated into alphabetised **Subcategories** and **Media in this collection**;
+- natural-aspect, dense media wall with direct captions and dimension metadata;
+- an in-page artwork viewer with close, previous/next artwork, fullscreen, keyboard arrow navigation and source-detail links;
+- global search modes for All entries and Search media, media result thumbnails and matching-text highlighting, with the search surface dimming the page;
+- no hide-artwork control, hidden placeholders or hidden titles.
+
+The layout uses the site's existing Gu Zhen Ren palette and responsive conventions rather than Tolkien Gateway markup. Real upload dates are not shown because Drive timestamps were not previously treated as part of the collection metadata. Availability is stated in scope-forward terms (in-review import, only 13 visually reviewed files currently imported).
