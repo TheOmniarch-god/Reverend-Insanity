@@ -289,3 +289,20 @@ former style 💔". Resolved on `arena/e4e877bb-reverend-insanity`:
 - Cache-bust: app.js v21. Export (374 routes), check-pages (61,450 refs),
   catalogue + gallery PASS. jsdom full-boot: both routes verified (images
   rail-free; community rail-first, Community Hub active, no infobox).
+
+## Addendum — 2026-11-11 (Rail restored to Gallery; keyless portals un-blanked)
+
+User sent their own screenshot (Brave Android, live site, /wiki/adaptations):
+"Rail is the row where Adaptations and media which is in red because it's
+selected and the rest of the main categories line… Just add the damn rail to
+gallery." The Gallery rail pulled in #14 was not what they wanted — restored.
+- js/app.js: images branch returns portalTabs + renderImagesGallery again;
+  keyless index portals (adaptations, glossary, timeline …) now return
+  tabs + their labelled PORTAL_CATS boxes instead of a bare rail (the blank
+  page the user was staring at; standing rule: never blank).
+- css untouched: .wiki-view.is-index hides the "Explore" h2 by design.
+- tests/gallery.cjs: asserts images rail (12 tabs, Gallery active, above the
+  gallery) and adaptations boxes; community rail-first assertions unchanged.
+- Mobile full-boot (headless Chromium 153, 720px): gallery renders rail +
+  artists + categories + artwork; adaptations renders rail + By Medium Open
+  slots; no page errors; no horizontal overflow. Cache-bust: app.js v22.

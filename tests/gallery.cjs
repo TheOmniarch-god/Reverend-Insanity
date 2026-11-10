@@ -7,8 +7,10 @@ w.matchMedia=function(){return {matches:false,addListener(){},removeListener(){}
 for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w.eval(m[2]);}
 w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));w.eval(fs.readFileSync('js/app.js','utf8'));
 w.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
-// Images route: no portal rail (it read as the old portal-index style); the gallery stands alone.
-assert.equal(w.document.querySelectorAll('#wiki-view .portal-tabs').length,0,'images route has no portal rail');
+// Images route: the user wants the rail back (the Adaptations-style row) — gallery renders with it on top.
+assert.equal(w.document.querySelectorAll('#wiki-view .portal-tabs a').length,12,'images route shows the rail');
+assert.equal(w.document.querySelector('#wiki-view .portal-tabs .on').textContent,'Gallery');
+assert.equal(w.document.getElementById('wiki-article').firstElementChild.className,'tabs-wrap','rail sits above the gallery');
 assert(w.document.querySelector('#wiki-view .collection-library'),'images route boots the gallery');
 assert(w.document.querySelector('#wiki-view .collection-feature'),'images gallery shows featured artists');
 w.document.getElementById('wiki-view').remove(); // boot checked; drop boot view so unit assertions see only #gallery
@@ -57,4 +59,14 @@ assert(/Get involved/.test(cw.textContent)&&/Official channels/.test(cw.textCont
 for(const href of ['https://discord.gg/UgwTKn4sQf','https://www.youtube.com/@Oudenarch','https://x.com/Oudenarch','https://www.tiktok.com/@godoffictionofficial'])assert(cw.querySelector('a[href="'+href+'"]'),'channel link '+href);
 assert.equal(cw.querySelectorAll('.tabs-wrap').length,1,'single rail (no duplicate strip)');
 assert(cw.querySelector('#sec-see'),'See also section kept');w2.close();
-console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images route rail-free; community portal rail-first');
+// Adaptations route: the page was nearly blank (rail only) — keyless portals now render their labelled boxes.
+const dom3=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/adaptations/',pretendToBeVisual:true}),w3=dom3.window;
+w3.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w3.scrollTo=function(){};
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w3.eval(m[2]);}
+w3.eval(fs.readFileSync('js/gallery-data.js','utf8'));w3.eval(fs.readFileSync('js/gallery.js','utf8'));w3.eval(fs.readFileSync('js/app.js','utf8'));
+const a3=w3.document.getElementById('wiki-article');
+assert.equal(w3.document.querySelector('#wiki-view .portal-tabs .on').textContent,'Adaptations & Media');
+assert(/By Medium/.test(a3.textContent),'adaptations renders the By Medium boxes');
+assert(/Open: Manhua/.test(a3.textContent),'adaptations keeps its labelled Open slots');
+assert.ok(a3.querySelectorAll('.portal-box').length>=1,'adaptations is not blank below the rail');w3.close();
+console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank');
