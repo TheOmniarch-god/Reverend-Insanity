@@ -16,7 +16,11 @@ assert(w.document.querySelector('#wiki-view .collection-feature'),'images galler
 w.document.getElementById('wiki-view').remove(); // boot checked; drop boot view so unit assertions see only #gallery
 const $=s=>w.document.querySelector(s);
 function render(id){$('#gallery').innerHTML=w.renderImagesGallery(id);w.mountImagesGallery();}
-render('images');assert.equal(w.document.querySelectorAll('.collection-feature').length,6);assert.equal(w.document.querySelectorAll('.collection-nav').length,0,'top category nav row removed');
+render('images');assert.equal(w.document.querySelectorAll('.collection-feature').length,6);
+const recentHeading=Array.from(w.document.querySelectorAll('.collection-heading h3')).map(h=>h.textContent);
+assert(recentHeading.includes('Recent uploads'),'hub shows Recent uploads heading (was Available artwork)');
+assert(!recentHeading.includes('Available artwork'),'old Available artwork heading is gone');
+assert(Array.from(w.document.querySelectorAll('.collection-heading a')).some(a=>a.getAttribute('href')==='/wiki/images-recent/'&&/All uploads/.test(a.textContent)),'heading links to all uploads');assert.equal(w.document.querySelectorAll('.collection-nav').length,0,'top category nav row removed');
 const featureLinks=Array.from(w.document.querySelectorAll('.collection-feature')).map(a=>a.getAttribute('href'));
 for(const slug of ['images-artist-103','images-artist-104','images-artist-099','images-artist-101','images-artist-116','images-artist-139'])assert(featureLinks.includes('/wiki/'+slug+'/'),'featured artist card for '+slug);
 assert(w.document.querySelector('.collection-heading a[href="/wiki/images-artists/"]'),'All artists directory linked from Featured artists heading');
@@ -30,7 +34,7 @@ assert(!w.document.querySelector('.collection-panel small'),'No import-count clu
 assert(!w.document.querySelector('.collection-pending'),'No repeated review-status labels on index');
 render('images-artists');assert.equal(w.document.querySelectorAll('.collection-letter li').length,228);
 $('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-letter li').length,1);
-render('images-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,13);
+render('images-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,13);assert.equal(w.OMNIARCH_ARTICLES['images-recent'].t,'Recent uploads','sub-page registered as Recent uploads');
 $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
 render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
@@ -69,4 +73,4 @@ assert.equal(w3.document.querySelector('#wiki-view .portal-tabs .on').textConten
 assert(/By Medium/.test(a3.textContent),'adaptations renders the By Medium boxes');
 assert(/Open: Manhua/.test(a3.textContent),'adaptations keeps its labelled Open slots');
 assert.ok(a3.querySelectorAll('.portal-box').length>=1,'adaptations is not blank below the rail');w3.close();
-console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank');
+console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live');

@@ -306,3 +306,21 @@ gallery." The Gallery rail pulled in #14 was not what they wanted — restored.
 - Mobile full-boot (headless Chromium 153, 720px): gallery renders rail +
   artists + categories + artwork; adaptations renders rail + By Medium Open
   slots; no page errors; no horizontal overflow. Cache-bust: app.js v22.
+
+## Addendum — 2026-11-11 ("Recent uploads")
+
+User: "The images below says available artwork instead of the wanted and
+referenced from Tolkien's gateway - Recent uploads 💔". Renamed the hub section
+"Available artwork" → "Recent uploads" (js/gallery.js), link "All images →" →
+"All uploads →", and the registered sub-page title "Recently added artwork" →
+"Recent uploads" (js/gallery-data.js + research/art/register-pages.js). The
+card grid is unchanged (visual style already approved); recency = import
+order (no upload dates exist in gallery-data — none were invented). Note: TG's
+"Recent uploads" is Special:NewFiles ("Gallery of new files"); we follow its
+name, not its bare-row layout. Cache-busts: gallery.js v9, gallery-data.js v4
+across all shells. Shell <title> for /wiki/images-recent/ left as-is per the
+standing decision not to re-bake checked-in shells (client-side H1/route
+render "Recent uploads" regardless). tests/gallery.cjs asserts the new
+heading/link and registry title. Mobile + desktop full-boot screenshots show
+"Recent uploads". Export (374 routes), check-pages (61,450 refs), catalogue +
+gallery suites PASS.
