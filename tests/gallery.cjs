@@ -1,0 +1,44 @@
+// Run with jsdom available on NODE_PATH (see research/art/implementation.md).
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const {JSDOM} = require('jsdom');
+const dom = new JSDOM('<main id="gallery"></main>', {runScripts:'outside-only', url:'https://reverendinsanity.com.ng/wiki/images/'});
+const w = dom.window;
+const html = fs.readFileSync('index.html','utf8');
+for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+  if (!/\bsrc\s*=/.test(match[1]) && match[2].includes('window.OMNIARCH_')) w.eval(match[2]);
+}
+w.HTMLDialogElement.prototype.showModal = function(){this.open=true;};
+w.HTMLDialogElement.prototype.close = function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
+w.eval(fs.readFileSync('js/gallery.js','utf8'));
+w.document.getElementById('gallery').innerHTML=w.renderImagesGallery();
+w.mountImagesGallery();
+const $=s=>w.document.querySelector(s);
+const cards=()=>w.document.querySelectorAll('.art-card');
+assert(cards().length>0);
+const total=cards().length;
+assert.equal(w.document.querySelectorAll('.art-card img').length,0,'spoiler-safe default');
+$('#art-reveal').checked=true;
+$('#art-reveal').dispatchEvent(new w.Event('change',{bubbles:true}));
+assert.equal(w.document.querySelectorAll('.art-card img').length,total);
+const sources=[...w.document.querySelectorAll('.art-card img')].map(i=>i.getAttribute('src'));
+assert.equal(new Set(sources).size,total,'deduplicated by published asset path');
+for(const src of sources) assert(fs.existsSync('.'+src),src);
+$('#art-search').value='no-such-artwork-56789';
+$('#art-search').dispatchEvent(new w.Event('input',{bubbles:true}));
+assert.equal(cards().length,0);
+assert($('.art-empty'));
+$('#art-reset').click();assert.equal(cards().length,total);
+$('#art-artist').selectedIndex=1;
+$('#art-artist').dispatchEvent(new w.Event('change',{bubbles:true}));
+assert(cards().length>0);assert(cards().length<=total);
+$('#art-reset').click();
+const button=$('[data-art]');button.click();
+assert($('.art-dialog').open);assert($('.art-dialog img'));assert($('.art-dialog a[href^="/wiki/"]'));
+$('.art-close').click();assert.equal($('.art-dialog'),null);assert.equal(w.document.activeElement,button);
+$('#art-volume').value='unassigned';$('#art-volume').dispatchEvent(new w.Event('change',{bubbles:true}));
+assert.equal(cards().length,total);
+$('#art-reveal').checked=false;$('#art-reveal').dispatchEvent(new w.Event('change',{bubbles:true}));
+assert.equal(w.document.querySelectorAll('.art-card img').length,0);
+console.log(`PASS: ${total} unique published assets; spoiler gate, search, reset, artist filter, volume state and viewer/focus`);
+w.close();
