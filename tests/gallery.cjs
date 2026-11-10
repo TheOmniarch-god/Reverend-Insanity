@@ -16,6 +16,9 @@ render('images-recent');assert.equal(w.document.querySelectorAll('.collection-ca
 $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
 render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
+for(const v of [2,3,4,5,6]){render('images-volume-'+v);assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert(/not in this encyclopedia yet/i.test($('#collection-body').textContent),'Volume '+v+' shows an honest empty state');}
+render('images-volumes');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);
+render('images');assert.equal($('[data-media-search]'),null);
 render('images-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('images-'+a.id);assert($('#collection-results'));}
 for(const f of w.GZR_GALLERY.files){render('images-file-'+f.id);assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}

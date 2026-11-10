@@ -1,0 +1,55 @@
+{
+ "totalFiles": 346,
+ "totalFolders": 27,
+ "totalBytes": 2585829526,
+ "byParent": {
+  "1YUvdOTvLXa1AtcP8OAF-T_Q73NG8_1qr": 37,
+  "1TgcGSxXyhBu3_RSFPyPtBCs2geiHwTx9": 31,
+  "1lIPV5j24Ix-lOsiBjvNm4dQjbVNGx0Mt": 62,
+  "15KqpqWjgKwYuZcqxPRZpJ-rPQnGWG0vE": 41,
+  "1orrPAUvPgLdNB5Pw5JOnsJI_bcAmcZfD": 62,
+  "1w7taRgSHX4wRz2TgQ_lwqs083li-tp20": 79,
+  "129FH0TSf2T1qEYhLTAOFjoNxzvsQvyNh": 1,
+  "1oy1qMKiUihY39hkS2z8EYaz1zKk82X1z": 33
+ },
+ "volumeNamed": [
+  {
+   "id": "1V2lGfOfIpc_hQwBXvnA3E4SmThUZnkkL",
+   "name": "Fang Yuan vs Bai Ning Bing Volume 1.png",
+   "parent": "15KqpqWjgKwYuZcqxPRZpJ-rPQnGWG0vE"
+  }
+ ],
+ "chapterNamed": [
+  {
+   "id": "1r80lI1erdVs6S57tWwzSM61gIVBAnHwu",
+   "name": "Fang Yuan Perseverance ch 1285.jpg",
+   "parent": "1lIPV5j24Ix-lOsiBjvNm4dQjbVNGx0Mt"
+  },
+  {
+   "id": "1Ep7m8MTGVr_35E17TpWFVDxkysa56czT",
+   "name": "Fang Yuan Chapter 1.png",
+   "parent": "15KqpqWjgKwYuZcqxPRZpJ-rPQnGWG0vE"
+  },
+  {
+   "id": "1rCA7H4LUUyM88PHLi--n4ZhaddAbsuVS",
+   "name": "Fang Yuan Blood Flower (Chapter 361).png",
+   "parent": "1orrPAUvPgLdNB5Pw5JOnsJI_bcAmcZfD"
+  },
+  {
+   "id": "1qGemVU1HlF0PXZmPx0pVBXa-nTJ8Lqe5",
+   "name": "Bai Ning Bing Chapter 209.png",
+   "parent": "1orrPAUvPgLdNB5Pw5JOnsJI_bcAmcZfD"
+  },
+  {
+   "id": "1olK6NSxDZ-PzEYhLtsArqNJyoWTdRw7p",
+   "name": "Fang Yuan and Bai Ning Bing Chapter 169.png",
+   "parent": "1orrPAUvPgLdNB5Pw5JOnsJI_bcAmcZfD"
+  },
+  {
+   "id": "1PkAnPocCyP0xerJhdTs179vsG3uA1igu",
+   "name": "Fang Yuan and Bai Ning Bing Chapter 133.jpeg",
+   "parent": "1orrPAUvPgLdNB5Pw5JOnsJI_bcAmcZfD"
+  }
+ ],
+ "oversized8MB": 134
+}

@@ -93,3 +93,96 @@ Reviewed eight supplied Tolkien Gateway mobile screenshots as a complete browsin
 - no hide-artwork control, hidden placeholders or hidden titles.
 
 The layout uses the site's existing Gu Zhen Ren palette and responsive conventions rather than Tolkien Gateway markup. Real upload dates are not shown because Drive timestamps were not previously treated as part of the collection metadata. Availability is stated in scope-forward terms (in-review import, only 13 visually reviewed files currently imported).
+
+## Revision — 2026-11-09 (Drive enumeration, Poppins, single search, six volume galleries)
+
+### Collection manifest (verified, resumable)
+
+`research/art/manifest/collection-full.jsonl` — 373 records, all via `search_files`
+(`include_all_drives=true`, `'<folderId>' in parents`, minimal field mask,
+paginated). Unique IDs verified programmatically. Scope honesty: this is a
+**direct-children enumeration of 7 artist folders plus the collection root and
+its `1080p` subfolder only** — 轮回画室子不修 (root, 38), 1080p (31), OSOT (70),
+TOUZI (42), Ullasseu (64), 春天 (79), mc人祖 (9), pakawad (40). The other ~220 of
+228 inventoried artist folders and the 27 nested subfolders discovered (OSOT 8,
+TOUZI 1, Ullasseu 2, 春天 0, mc人祖 8, pakawad 7, plus root/1080p) are **not**
+file-enumerated yet; BFS is pending. Total in the verified set: 346 files,
+2.59 GB, 27 subfolder records. 134 of the 346 files are ≥8 MB (≈2.27 GB) and are
+recorded, not imported.
+
+- `collection-raw.jsonl` (32 records, deprecated `list_files` enumeration) is
+  superseded: exactly one ID overlaps (`Ancient Sword Dragon Transformation.png`,
+  parent confirmed `1YUvdOTv…`); the remaining 31 raw-only records stay
+  unverified and are excluded from all counts.
+- 13 extension/MIME mismatches flagged (e.g. `.jfif`↔`image/png`, `Tao Zhu.jpg`↔`image/png`,
+  `Spectral Soul 2.webp`↔`image/jpeg`, `Bo Qing (p2).png`↔`image/jpeg`,
+  `Spectral Soul Yi Tian Mountain 2.png`↔`image/jpeg`). Values are recorded
+  verbatim; nothing was "fixed" on the Drive side.
+- Duplicate name+size kept as distinct IDs (e.g. two `Fang Yuan with Star
+  Thoughts Gu.png`, 7,080,212 B each) — dedupe is by ID, never by name.
+- `research/art/manifest/summary.json` — aggregates (totals, per-parent counts,
+  volume/chapter filename evidence, oversized count).
+- `research/art/manifest/artists.json` — normalized 228-entry inventory
+  (folderId, bucket, tier); source of truth for artist IDs.
+
+### Volume evidence (filename-only, never guessed)
+
+Exactly one volume-named file exists in the verified set:
+TOUZI `Fang Yuan vs Bai Ning Bing Volume 1.png`
+(`1V2lGfOfIpc_hQwBXvnA3E4SmThUZnkkL`, 1,462,220 B) — already the imported
+`volume-one-duel` asset. No file anywhere references Volume 2–6. Six volume
+galleries now exist: `images-volume-1` … `images-volume-6` plus
+`images-volume-unassigned`. Volume 1 shows its single source-labelled import
+(placement source-labelled, not text-verified). Volumes 2–6 render honest empty
+states ("not in this encyclopedia yet; no source-labelled imports; no
+placement is guessed"). The Volumes index (`images-volumes`) lists all six with
+real counts and the unassigned bucket. No volume titles exist for V2–V6 and
+none are invented; the only volume title asserted remains Volume 1:
+Demonic Nature Never Changes.
+
+Chapter-named files (6) are noted but create no chapter galleries; the detail
+page states the filename reference is not text-verified.
+
+### Import policy (webp, size)
+
+Imports stay **WebP only** (already the case for all 13 masters + 13 thumbs in
+`assets/collection/`). Full-size PNG/JPEG masters are not committed to the
+repository; the biggest verified masters are 15–50 MB (e.g. OSOT
+`Fang Yuan vs Li Huang.jpg`, 34,867,183 B; TOUZI `Wu Shuai (backstory) (p1).png`,
+48,489,960 B; 轮回画室子不修 `Duke Long Destroys The Dragonmen Lineage.png`,
+25,228,364 B; `Thieving Heaven Immortal Killer Move 1.png`, 31,036,301 B). Even
+re-encoded WebP exceeds sensible repo limits for these, so masters are recorded
+in the manifest with Drive sourceIds instead of imported. Import ≠ catalogue:
+only visually reviewed files are imported, and most of the collection has not
+been visually reviewed; nothing new was imported this pass.
+
+### UI/UX changes
+
+- **Poppins everywhere**: all Georgia/EB Garamond stacks removed from
+  `css/main.css` (Images/collection block, `:root` tokens, dead serif
+  `@import`); global Poppins `!important` rule now wins everywhere; no serif
+  stack remains anywhere in the stylesheet.
+- **Single search overlay**: mode toggle (`All entries` / `Search media`),
+  `[data-media-search]` buttons and the `search-modes` styles removed. One
+  overlay now returns a unified list — article/artist entries rank first,
+  matching imported artwork follows (labelled `Artwork · <artist>`), capped at
+  12. The Images library nav no longer embeds its own search button.
+- Six volume routes registered (`research/art/register-pages.js`) and exported;
+  Volume 2–6 documented as honest empty buckets.
+- `tests/gallery.cjs` extended: V2–V6 render empty states, Volumes index shows
+  7 panels, no `[data-media-search]` in the rendered library.
+- Validation rerun green: `node --check` on gallery/gallery-data,
+  `node scripts/export-pages.cjs --custom-domain` (374 routes),
+  `python3 scripts/check-pages.py` (61,450 references), `node tests/catalogue.cjs`,
+  `node tests/gallery.cjs` (jsdom). Chromium screenshot pass not repeated
+  (no layout-affecting markup changes beyond the above).
+
+### Explicitly not done / not claimed
+
+- The ~220 unenumerated artist folders and all 27 nested subfolders are not
+  file-catalogued; counts above cover only the verified set.
+- No new artwork imports; no visual review of the newly enumerated files.
+- No licence is asserted or inferred for any artwork; attribution remains
+  folder-based. No fan-content moderation claims.
+- No Google Drive files were made public, renamed, moved, transcribed or
+  modified in any way; enumeration was read-only.
