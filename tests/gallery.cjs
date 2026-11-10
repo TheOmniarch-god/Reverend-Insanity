@@ -7,6 +7,9 @@ const $=s=>w.document.querySelector(s);
 function render(id){$('#gallery').innerHTML=w.renderImagesGallery(id);w.mountImagesGallery();}
 render('images');assert.equal(w.document.querySelectorAll('.collection-feature').length,4);assert.equal(w.document.querySelectorAll('.collection-panel').length,15);
 assert(!w.document.querySelector('.art-intro'),'old large intro removed');
+assert(!w.document.querySelector('.collection-panel small'),'No import-count clutter in category headings');
+assert(!w.document.querySelector('.collection-pending'),'No repeated review-status labels on index');
+assert(w.document.querySelector('.collection-all-artists'),'Artist directory is one of the four featured entries');
 render('images-artists');assert.equal(w.document.querySelectorAll('.collection-letter li').length,228);
 $('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-letter li').length,1);
 render('images-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,13);

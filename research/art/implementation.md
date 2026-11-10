@@ -67,3 +67,15 @@ requires a CJK-capable system font (the minimal headless environment lacks one).
 
 No merge or production publishing is required to validate these files locally.
 Production remains automatic only when the changes are merged to main.
+
+## Presentation revision after owner feedback
+
+Reviewed the supplied Tolkien Gateway mobile category screenshot after converting
+its truncated JPEG to a readable PNG (outside the repository). Reduced the index
+to featured artist vignettes, plain category groups and recent images. Three
+artists plus a dedicated alphabetical-directory entry replace four large artist
+cards. Category links use readable serif text with small directional markers;
+removed repeated imported counters, pending-status labels, discover strip and
+introductory dashboard summary. Preserve source counts in the footer and detail
+pages, and keep all existing directory, metadata and artwork records. No claim
+that the original site's layout has been restored pixel-for-pixel.
