@@ -19,5 +19,5 @@ render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-
 render('images-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('images-'+a.id);assert($('#collection-results'));}
 for(const f of w.GZR_GALLERY.files){render('images-file-'+f.id);assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
-render('images');$('#collection-hide').checked=true;$('#collection-hide').dispatchEvent(new w.Event('change',{bubbles:true}));assert($('.is-concealed'));assert.equal($('.collection-card h4').textContent,'Hidden artwork');
-console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states and hide controls');w.close();
+render('images');assert.equal($('#collection-hide'),null);assert.equal(w.document.querySelectorAll('.is-concealed').length,0);assert.notEqual($('.collection-card h4').textContent,'Hidden artwork');
+console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states and always-visible artwork');w.close();
