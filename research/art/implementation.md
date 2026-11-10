@@ -186,3 +186,30 @@ been visually reviewed; nothing new was imported this pass.
   folder-based. No fan-content moderation claims.
 - No Google Drive files were made public, renamed, moved, transcribed or
   modified in any way; enumeration was read-only.
+
+## Addendum — 2026-11-10 (Six featured cards; nothing empty)
+
+- Images home now features exactly six artist cards, matching the six artists that
+  have imported, visually reviewed artwork: TOUZI (3 files; volume-one-duel cover),
+  Ullasseu (3; ordinary-abyss), mc人祖 (3; hope-gu), OSOT (2; footless-bird),
+  diouer (1; bai-ning-bing-study), 毛民0906 (AI; air-bubble-fish, AI-labelled
+  caption). No stock images; each cover is an actual imported file. The
+  A–Z artist directory moved to the "Featured artists → All artists" heading link
+  (still reachable, no longer a false fourth/seventh tile). `.collection-featured`
+  grid now flows to 6 columns (3 at ≤800 px, 2 at ≤600 px).
+- Volume pages (images-volume-1..6) are no longer blank. Each carries a clearly
+  labelled general-knowledge block about 蛊真人 (Reverend Insanity): Bu Ku (不苦),
+  Qidian serialisation, hiatus at chapter 2,334 in 2019, the Gu-worm cultivation
+  system (一转..九转 + 大道), the Five Regions (五域), and Fang Yuan’s Spring
+  Autumn Cicada reincarnation. Series-level facts only; volume titles/boundaries
+  beyond Volume 1 remain unverified and are explicitly marked approximate and
+  uncited. Artwork placement is untouched (nothing guessed; Volume 1 keeps its
+  single source-labelled import; Volumes 2–6 keep the zero-card state with the
+  explanation, plus the background text so the page is never empty).
+- Cache-bust: main.css v32, gallery.js v7. Tests updated (six featured cards with
+  expected hrefs, library link, volume background assertions). Export (374
+  routes), check-pages (61,450 refs), catalogue and gallery suites all PASS.
+- Honesty: the general-knowledge paragraphs are widely available facts about a
+  widespread novel, provided because the owner asked the pages not to be empty;
+  they are not cited to source texts on this wiki yet and are labelled as such.
+  No artwork was assigned to any volume based on this text.

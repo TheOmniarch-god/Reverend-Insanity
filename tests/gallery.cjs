@@ -5,18 +5,21 @@ const dom=new JSDOM('<main id="gallery"></main>',{runScripts:'outside-only',url:
 w.OMNIARCH_ARTICLES={};w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));
 const $=s=>w.document.querySelector(s);
 function render(id){$('#gallery').innerHTML=w.renderImagesGallery(id);w.mountImagesGallery();}
-render('images');assert.equal(w.document.querySelectorAll('.collection-feature').length,4);assert.equal(w.document.querySelectorAll('.collection-panel').length,15);
+render('images');assert.equal(w.document.querySelectorAll('.collection-feature').length,6);assert.equal(w.document.querySelectorAll('.collection-panel').length,15);
+const featureLinks=Array.from(w.document.querySelectorAll('.collection-feature')).map(a=>a.getAttribute('href'));
+for(const slug of ['images-artist-103','images-artist-104','images-artist-099','images-artist-101','images-artist-116','images-artist-139'])assert(featureLinks.includes('/wiki/'+slug+'/'),'featured artist card for '+slug);
+assert(w.document.querySelector('.collection-heading a[href="/wiki/images-artists/"]'),'All artists directory linked from Featured artists heading');
 assert(!w.document.querySelector('.art-intro'),'old large intro removed');
 assert(!w.document.querySelector('.collection-panel small'),'No import-count clutter in category headings');
 assert(!w.document.querySelector('.collection-pending'),'No repeated review-status labels on index');
-assert(w.document.querySelector('.collection-all-artists'),'Artist directory is one of the four featured entries');
 render('images-artists');assert.equal(w.document.querySelectorAll('.collection-letter li').length,228);
 $('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-letter li').length,1);
 render('images-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,13);
 $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
 render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
-for(const v of [2,3,4,5,6]){render('images-volume-'+v);assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert(/not in this encyclopedia yet/i.test($('#collection-body').textContent),'Volume '+v+' shows an honest empty state');}
+for(const v of [2,3,4,5,6]){render('images-volume-'+v);assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert(/no imported file is yet source-labelled/i.test($('#collection-body').textContent),'Volume '+v+' keeps an honest artwork state');assert(/Background on Reverend Insanity/.test($('#collection-body').textContent),'Volume '+v+' carries background knowledge');}
+render('images-volume-1');assert(/demonic nature never changes/i.test($('#collection-body').textContent));
 render('images-volumes');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);
 render('images');assert.equal($('[data-media-search]'),null);
 render('images-maps');assert($('.collection-empty'));
