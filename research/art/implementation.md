@@ -238,3 +238,16 @@ been visually reviewed; nothing new was imported this pass.
 - Tests updated: 6 featured cards, no `.collection-nav`, 8 tree groups with
   expected hrefs and live counts, background blocks on the five empty routes.
   Validation: export (374 routes), check-pages PASS, catalogue + gallery PASS.
+
+## Addendum — 2026-11-10 (Images/Community heading vs rail label mismatch)
+
+- The rail/hero nav labels "Gallery" (images) and "Community Hub" (community)
+  disagreed with the routed page headings ("Images" / "Community"). Fixed at every
+  layer: article DB `t` in all 58 HTML shells (`images` → "Gallery",
+  `community` → "Community Hub"), the two shells' static <title>, og:title,
+  #omni-page chip, <h1 id="wiki-title"> and #crumb-here, and js/ui.js's
+  route-label humaniser (now prefers the OMNIARCH_ARTICLES title, falling back
+  to humanised slug).
+- URLs unchanged (/wiki/images/, /wiki/community/). No new routes, no content
+  changes; cache-bust ui.js v3. Export (374 routes), check-pages (61,450 refs),
+  catalogue + gallery suites all PASS.
