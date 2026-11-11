@@ -547,3 +547,23 @@ A search surfaced a third-party Pinterest attribution to a Douyin handle,
 but no independently verified artist profile was found. Do not infer a social
 account or profile portrait from that attribution alone; the labelled artwork
 fallback remains in place.
+
+### pakawad root batch (partial Drive snapshot)
+
+The root held 33 images and seven child folders. The previously imported
+Limitless illustration remains in place; the other 32 root images were
+matched against their Drive-reported sizes and MD5 checksums, visually reviewed
+as thumbnails, and imported as optimized WebP files. Source IDs, filenames,
+checksums and dimensions are in `manifest/pakawad-root-batch.jsonl`. Public
+titles are neutral, original filenames are withheld, and volume/chapter
+placement is unassigned. Broad character/scene/legend categories are provisional;
+no individual subject identity was added in this pass. Credit follows the
+collection folder, not independent matching to an artist's original post.
+
+The seven immediate subfolders were listed and contained 91 additional image
+files (11, 12, 25, 9, 19, 8, and 7 respectively); they have not been imported.
+They repeat filenames across folders, so future downloads must be staged by
+source ID and checksum-verified before another folder is downloaded. The 春天
+folder contained 79 direct images, of which only one was imported previously;
+its remaining import is still pending. This is a snapshot, not a guarantee
+against later Drive changes. No Drive content or sharing settings were changed.

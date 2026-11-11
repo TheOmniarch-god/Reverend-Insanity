@@ -22462,6 +22462,902 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and image review"
+    },
+    {
+      "id": "art-c0614fe0bbf5c633",
+      "title": "Artwork by pakawad — 01",
+      "originalFilename": "Wu Shuai.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1P43OdVIvZ7wus-uQzoYce8IGgc6AVXPQ",
+      "image": "/assets/collection/art-c0614fe0bbf5c633.webp",
+      "thumbnail": "/assets/collection/art-c0614fe0bbf5c633-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-f20f1070602cdd02",
+      "title": "Artwork by pakawad — 02",
+      "originalFilename": "Fang Yuan and Bai Ning Bing footless bird.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1LOxrRITTbzAuc5rhIFuyw9prl3QiReNn",
+      "image": "/assets/collection/art-f20f1070602cdd02.webp",
+      "thumbnail": "/assets/collection/art-f20f1070602cdd02-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-4f2605019ef65ffe",
+      "title": "Artwork by pakawad — 03",
+      "originalFilename": "Bai Ning Bing vs Fang Yuan.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "114LpXXX75rZ28qiM0VSnmCExETaM2TXX",
+      "image": "/assets/collection/art-4f2605019ef65ffe.webp",
+      "thumbnail": "/assets/collection/art-4f2605019ef65ffe-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-3f56011592af3e23",
+      "title": "Artwork by pakawad — 04",
+      "originalFilename": "Hei Lou Lan (p4).jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1x4fVE7BprWta6aZTUJf7Ph_3-yyhHC8Y",
+      "image": "/assets/collection/art-3f56011592af3e23.webp",
+      "thumbnail": "/assets/collection/art-3f56011592af3e23-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-306e703790d0c105",
+      "title": "Artwork by pakawad — 05",
+      "originalFilename": "Hei Lou Lan (p3).jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Ag0VO4oamhrLiJT8-PqpffayRssNEsID",
+      "image": "/assets/collection/art-306e703790d0c105.webp",
+      "thumbnail": "/assets/collection/art-306e703790d0c105-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-1010bec6bd368c2f",
+      "title": "Artwork by pakawad — 06",
+      "originalFilename": "Hei Lou Lan (p2).jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1cXjrXyhe7VCL4HRM_3cZnF5Y61q6HQSN",
+      "image": "/assets/collection/art-1010bec6bd368c2f.webp",
+      "thumbnail": "/assets/collection/art-1010bec6bd368c2f-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-05afdaf8c43b91a3",
+      "title": "Artwork by pakawad — 07",
+      "originalFilename": "Hei Lou Lan (p1).jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1ZK7cCZ9gBpBqtbX7IY8sFBMnYc7GEkS6",
+      "image": "/assets/collection/art-05afdaf8c43b91a3.webp",
+      "thumbnail": "/assets/collection/art-05afdaf8c43b91a3-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-417003d1fbb2e002",
+      "title": "Artwork by pakawad — 08",
+      "originalFilename": "Fang Yuan 4.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1HWF75VNtzkoJRwNfxN7rzhjyrSt4Q9zr",
+      "image": "/assets/collection/art-417003d1fbb2e002.webp",
+      "thumbnail": "/assets/collection/art-417003d1fbb2e002-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-798d67ce28175c18",
+      "title": "Artwork by pakawad — 09",
+      "originalFilename": "Bai Ning Bing.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Hqnu4WwOQVCsIKWB7cYUADW3xmdbIs6y",
+      "image": "/assets/collection/art-798d67ce28175c18.webp",
+      "thumbnail": "/assets/collection/art-798d67ce28175c18-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-02d39fc5bf5d6ea1",
+      "title": "Artwork by pakawad — 10",
+      "originalFilename": "Fang Yuan.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1b-VebmpC3Wz-xv_p3cyXfpdfrmlk6Gw_",
+      "image": "/assets/collection/art-02d39fc5bf5d6ea1.webp",
+      "thumbnail": "/assets/collection/art-02d39fc5bf5d6ea1-thumb.webp",
+      "dimensions": [
+        1488,
+        2832
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-26d1258e422a2957",
+      "title": "Artwork by pakawad — 11",
+      "originalFilename": "Chang Shan Yin.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1QVP0iZw7ViWBWfP5xT5-CtKtmMraYzph",
+      "image": "/assets/collection/art-26d1258e422a2957.webp",
+      "thumbnail": "/assets/collection/art-26d1258e422a2957-thumb.webp",
+      "dimensions": [
+        1080,
+        1904
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-24ffd968fdc2b2cf",
+      "title": "Artwork by pakawad — 12",
+      "originalFilename": "Duke Long vs Fang Yuan.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1AodmrxNC2W0L7WO76ZMsfD0EsnrAT-B1",
+      "image": "/assets/collection/art-24ffd968fdc2b2cf.webp",
+      "thumbnail": "/assets/collection/art-24ffd968fdc2b2cf-thumb.webp",
+      "dimensions": [
+        2160,
+        904
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-f8da5325b1d929e8",
+      "title": "Artwork by pakawad — 13",
+      "originalFilename": "Tai Bai Yun Sheng.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1xiffAarvzmOtl5LZVSbV_6ADQympk8mv",
+      "image": "/assets/collection/art-f8da5325b1d929e8.webp",
+      "thumbnail": "/assets/collection/art-f8da5325b1d929e8-thumb.webp",
+      "dimensions": [
+        3840,
+        1608
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-4eb6711a1f7f9f1a",
+      "title": "Artwork by pakawad — 14",
+      "originalFilename": "Fang Yuan and Xue San Si.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1DXgHwRuIctbibgHjqVuDeAMJcsBiFeAG",
+      "image": "/assets/collection/art-4eb6711a1f7f9f1a.webp",
+      "thumbnail": "/assets/collection/art-4eb6711a1f7f9f1a-thumb.webp",
+      "dimensions": [
+        1440,
+        2608
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-067ffc945d151973",
+      "title": "Artwork by pakawad — 15",
+      "originalFilename": "King Quan,King Xin,King Bao.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1SjncB5IVz6Ayx7WojGT23RAa3N6D_27B",
+      "image": "/assets/collection/art-067ffc945d151973.webp",
+      "thumbnail": "/assets/collection/art-067ffc945d151973-thumb.webp",
+      "dimensions": [
+        3440,
+        1464
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-c57fce746cbe1da8",
+      "title": "Artwork by pakawad — 16",
+      "originalFilename": "Tyrant Heng Mei vs Fang Yuan.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1vQF8js3g0QSp4k1eLizlmMIQ0Fh109D8",
+      "image": "/assets/collection/art-c57fce746cbe1da8.webp",
+      "thumbnail": "/assets/collection/art-c57fce746cbe1da8-thumb.webp",
+      "dimensions": [
+        1440,
+        2560
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-31c9edce1eaad516",
+      "title": "Artwork by pakawad — 17",
+      "originalFilename": "Hei Tu.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1jVLaaVkgDC4-fs-JChrZe0Pc3ZNUad2d",
+      "image": "/assets/collection/art-31c9edce1eaad516.webp",
+      "thumbnail": "/assets/collection/art-31c9edce1eaad516-thumb.webp",
+      "dimensions": [
+        1080,
+        1888
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-fb53f5ac75e52a7a",
+      "title": "Artwork by pakawad — 18",
+      "originalFilename": "Gu Yue Yao Le.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1h9aHxOzOg4L_VCIlfNG89yA_W8BvH_an",
+      "image": "/assets/collection/art-fb53f5ac75e52a7a.webp",
+      "thumbnail": "/assets/collection/art-fb53f5ac75e52a7a-thumb.webp",
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-d48f6948b451e795",
+      "title": "Artwork by pakawad — 19",
+      "originalFilename": "Fang Yuan 3.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wMhtbz5vXJLJ2yGiiQClc4PzPlbXFaV-",
+      "image": "/assets/collection/art-d48f6948b451e795.webp",
+      "thumbnail": "/assets/collection/art-d48f6948b451e795-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-c3a4a3b53a58a5a1",
+      "title": "Artwork by pakawad — 20",
+      "originalFilename": "Verdant Great Sun.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wg3GWDvJOAj7kOSNO_pl-H9a7MsdnmXN",
+      "image": "/assets/collection/art-c3a4a3b53a58a5a1.webp",
+      "thumbnail": "/assets/collection/art-c3a4a3b53a58a5a1-thumb.webp",
+      "dimensions": [
+        3840,
+        1608
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-73f95793e155e9ee",
+      "title": "Artwork by pakawad — 21",
+      "originalFilename": "Spectral Soul 2.webp",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1XXndQw1Ko0PkPW7U6zGE0Febj2BEQ2L1",
+      "image": "/assets/collection/art-73f95793e155e9ee.webp",
+      "thumbnail": "/assets/collection/art-73f95793e155e9ee-thumb.webp",
+      "dimensions": [
+        3840,
+        1608
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-36f6fdc4c27a35b1",
+      "title": "Artwork by pakawad — 22",
+      "originalFilename": "Spectral Soul Yi Tian.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12sl_pcse2WwRmy2eXsLKBo5dDuBZ8tAQ",
+      "image": "/assets/collection/art-36f6fdc4c27a35b1.webp",
+      "thumbnail": "/assets/collection/art-36f6fdc4c27a35b1-thumb.webp",
+      "dimensions": [
+        1080,
+        576
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-14c389fa4acad821",
+      "title": "Artwork by pakawad — 23",
+      "originalFilename": "Spectral Soul.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1OdJmjNoNR9KYgvXsaVRUP-w_wrSwLFo0",
+      "image": "/assets/collection/art-14c389fa4acad821.webp",
+      "thumbnail": "/assets/collection/art-14c389fa4acad821-thumb.webp",
+      "dimensions": [
+        5092,
+        2132
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-cfc37f390c107349",
+      "title": "Artwork by pakawad — 24",
+      "originalFilename": "Fang Yuan blood skull gu.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1QzotYl2vR7AzPlIO4q7bewViNG7ggkIn",
+      "image": "/assets/collection/art-cfc37f390c107349.webp",
+      "thumbnail": "/assets/collection/art-cfc37f390c107349-thumb.webp",
+      "dimensions": [
+        5096,
+        2132
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-d166398e22fee61e",
+      "title": "Artwork by pakawad — 25",
+      "originalFilename": "Zombie Fang Yuan.jpg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1WsI0oZiY-roryZbXTb0Gdu_VpjwoM3AN",
+      "image": "/assets/collection/art-d166398e22fee61e.webp",
+      "thumbnail": "/assets/collection/art-d166398e22fee61e-thumb.webp",
+      "dimensions": [
+        3200,
+        1440
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-35d82e4632eee497",
+      "title": "Artwork by pakawad — 26",
+      "originalFilename": "Fang Yuan.jpg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1xSEDstN_YMGantutNEKWwJ9pWT-830Kk",
+      "image": "/assets/collection/art-35d82e4632eee497.webp",
+      "thumbnail": "/assets/collection/art-35d82e4632eee497-thumb.webp",
+      "dimensions": [
+        4570,
+        2029
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-0c94e78f44d33522",
+      "title": "Artwork by pakawad — 27",
+      "originalFilename": "Fang Yuan 2.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1L9nphhX94ZVj2pQhmPHPEg6kBhFlptrz",
+      "image": "/assets/collection/art-0c94e78f44d33522.webp",
+      "thumbnail": "/assets/collection/art-0c94e78f44d33522-thumb.webp",
+      "dimensions": [
+        2048,
+        575
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-782e59a4f9c10595",
+      "title": "Artwork by pakawad — 28",
+      "originalFilename": "Spectral Soul Demon Venerable past (p2).jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1jdshIoh1F3QXey3uElmSqoT4M4Tl_XEO",
+      "image": "/assets/collection/art-782e59a4f9c10595.webp",
+      "thumbnail": "/assets/collection/art-782e59a4f9c10595-thumb.webp",
+      "dimensions": [
+        2048,
+        857
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-a8b730dbe5ce54c4",
+      "title": "Artwork by pakawad — 29",
+      "originalFilename": "Spectral Soul Demon Venerable past (p1).jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18rvGiF4TJUWVwzuiuHbunVZcRaHh9_Bw",
+      "image": "/assets/collection/art-a8b730dbe5ce54c4.webp",
+      "thumbnail": "/assets/collection/art-a8b730dbe5ce54c4-thumb.webp",
+      "dimensions": [
+        2048,
+        857
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-78f0797d2003674c",
+      "title": "Artwork by pakawad — 30",
+      "originalFilename": "Renzu Heart of Loneliness.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "legends"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1TCRJYiKsQgkliYiernvbYfA7jkcobbo5",
+      "image": "/assets/collection/art-78f0797d2003674c.webp",
+      "thumbnail": "/assets/collection/art-78f0797d2003674c-thumb.webp",
+      "dimensions": [
+        2048,
+        857
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-c352cb826348ca08",
+      "title": "Artwork by pakawad — 31",
+      "originalFilename": "Fang Yuan and Bai Ning Bing.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1kiH5DybOIPgEaYJoB4ry7UrQSxAIOb2f",
+      "image": "/assets/collection/art-c352cb826348ca08.webp",
+      "thumbnail": "/assets/collection/art-c352cb826348ca08-thumb.webp",
+      "dimensions": [
+        963,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "art-5cfadbd34ed9519d",
+      "title": "Artwork by pakawad — 32",
+      "originalFilename": "Fang Yuan - Three Kings Inheritance.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1qKBDk2E-ObgdQno-Da_eURLAd5h_w3sD",
+      "image": "/assets/collection/art-5cfadbd34ed9519d.webp",
+      "thumbnail": "/assets/collection/art-5cfadbd34ed9519d-thumb.webp",
+      "dimensions": [
+        1152,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     }
   ],
   "categories": [
