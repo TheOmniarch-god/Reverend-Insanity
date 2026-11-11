@@ -1,0 +1,30 @@
+[
+  {
+    "id": "145tXf8CZ3RU0gvcqUjs_8eE8v0048ko0",
+    "artist": "artist-102",
+    "folderId": "1oy1qMKiUihY39hkS2z8EYaz1zKk82X1z",
+    "filename": "Limitless Demon Venerable.jpeg",
+    "bytes": 252361,
+    "md5": "4bc37563c87950cae6824b8ca8b891c6",
+    "dimensions": [
+      2972,
+      1492
+    ],
+    "artworkId": "pakawad-limitless",
+    "evidence": "collection folder credit; subject from filename and image review; creator post not independently matched"
+  },
+  {
+    "id": "1iPwamWFywFtHCcrEtNl_lhddXvWbJnQ0",
+    "artist": "artist-108",
+    "folderId": "1w7taRgSHX4wRz2TgQ_lwqs083li-tp20",
+    "filename": "Bai Ning Bing.jfif",
+    "bytes": 814864,
+    "md5": "bf76cd77e9d0a0260a2ed0b511f783bf",
+    "dimensions": [
+      3840,
+      2657
+    ],
+    "artworkId": "chuntian-bai-ning-bing",
+    "evidence": "collection folder credit; subject from filename and image review; creator post not independently matched"
+  }
+]

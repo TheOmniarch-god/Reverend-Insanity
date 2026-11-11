@@ -18,6 +18,7 @@ for(const f of data.files){
  assert(fs.existsSync('dist/wiki/images-file-'+f.id+'/index.html'));
 }
 assert.equal(new Set(data.files.map(f=>f.sourceId)).size,data.files.length,'distinct Drive source IDs retained');
+const featuredSamples=JSON.parse(fs.readFileSync('research/art/manifest/featured-artist-samples.json','utf8'));assert.equal(featuredSamples.length,2);for(const item of featuredSamples){const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist===item.artist && f.sourceId===item.id);assert.equal(f.originalFilename,item.filename);assert(!f.volume && f.classificationEvidence==='collection filename and image review');assert(/^[0-9a-f]{32}$/.test(item.md5));}
 const batch=fs.readFileSync('research/art/manifest/ruiguang-batch-2.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(batch.length,100);
 assert.equal(new Set(batch.map(x=>x.id)).size,100);
