@@ -22487,5 +22487,75 @@
     }
   ],
   "collection": "KolevXD’s Art Collection",
-  "rootId": "11XDqdJtAsHKcWamlkRzEREJXy1fgAUYL"
+  "rootId": "11XDqdJtAsHKcWamlkRzEREJXy1fgAUYL",
+  "volumes": [
+    {
+      "number": 1,
+      "title": "Demonic Nature Never Changes",
+      "wikiTitle": "A Demon's Nature Doesn't Change",
+      "chapters": "1–199",
+      "subjects": [
+        "Blood Skull Gu",
+        "Fang Zheng",
+        "Shen Cui"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Demonic Youth Leaves the Mountain",
+      "wikiTitle": "The Demon Leaves the Mountain",
+      "chapters": "200–405",
+      "subjects": [
+        "Shang Xin Ci",
+        "Three Kings Inheritance",
+        "Fixed Immortal Travel Gu",
+        "Little Hu"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Demon Plunges the World into Chaos",
+      "wikiTitle": "The Demon Wreaks Chaos in the World",
+      "chapters": "406–649",
+      "subjects": [
+        "Hei Lou Lan",
+        "Tai Bai Yun Sheng",
+        "Eighty-Eight True Yang Building"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Demon Lord Roams Unchecked",
+      "wikiTitle": "The Demon Lord Rampages Unhindered",
+      "chapters": "650–1021",
+      "subjects": [
+        "Yi Tian Mountain",
+        "Qin Bai Sheng",
+        "Bo Qing"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Demon King Reigns Supreme",
+      "wikiTitle": "Demon King's Domination",
+      "chapters": "1022–1966",
+      "subjects": [
+        "Reverse Flow River",
+        "Wu Yong",
+        "Xia Lin"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Demon Venerable, Eternal Life",
+      "wikiTitle": "Demon Venerable’s Eternal Life",
+      "chapters": "1967–2334 (unfinished)",
+      "subjects": [
+        "Crazed Demon Cave",
+        "Star Constellation",
+        "Giant Sun",
+        "Lu Wei Yin"
+      ]
+    }
+  ]
 }

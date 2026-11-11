@@ -31,7 +31,7 @@ assert.equal(treeGroups.length,8);
 const treeHrefs=Array.from(w.document.querySelectorAll('.collection-tree-group a')).map(a=>a.getAttribute('href'));
 for(const slug of ['images-characters','images-gu','images-gu-houses','images-ranks','images-cultivation','images-objects','images-locations','images-factions','images-maps','images-legends','images-scenes','images-beasts','images-fan-takes','images-volumes','images-volume-1','images-volume-2','images-volume-3','images-volume-4','images-volume-5','images-volume-6','images-volume-unassigned','images-others','images-ai','images-recent','images-subject-fang-yuan','images-subject-bai-ning-bing'])assert(treeHrefs.includes('/wiki/'+slug+'/'),'tree link for '+slug);
 const storyGroup=Array.from(treeGroups).find(group=>group.querySelector('h4').textContent==='Story placement');
-assert(storyGroup);for(let volume=1;volume<=6;volume++)assert(storyGroup.querySelector('a[href="/wiki/images-volume-'+volume+'/"]'),'Volume '+volume+' is directly visible in category tree');
+assert(storyGroup);for(const v of w.GZR_GALLERY.volumes){const a=storyGroup.querySelector('a[href="/wiki/images-volume-'+v.number+'/"]');assert(a,'Volume '+v.number+' is directly visible in category tree');assert(a.textContent.includes(v.title),'tree shows volume title');}
 for(const a of w.document.querySelectorAll('.collection-tree-group a[href^="/wiki/"]'))assert(!/n:0/.test(a.innerHTML),'counts rendered');
 assert(!w.document.querySelector('.art-intro'),'old large intro removed');
 assert(!w.document.querySelector('.collection-panel small'),'No import-count clutter in category headings');
@@ -57,15 +57,26 @@ render('images-artist-112');assert.equal(w.document.querySelectorAll('.collectio
 render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('images-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/Original filename withheld/.test($('#collection-body').textContent));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
-render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-card').length,2);assert($('[data-view-art="art-2eabfd8fbb358f66"]'),'second collection-filename-labelled Volume 1 work appears');
-render('images-file-art-2eabfd8fbb358f66');assert(/source filename; not text-verified/.test($('#collection-body').textContent),'new volume placement remains provisional');
+for(const v of w.GZR_GALLERY.volumes){
+  render('images-volume-'+v.number);
+  const expected=w.GZR_GALLERY.files.filter(f=>f.volume==='volume-'+v.number||(!f.volume&&f.subjects.some(subject=>v.subjects.includes(subject))));
+  assert(expected.length>0,'Volume '+v.number+' has related art');
+  assert.equal(w.document.querySelectorAll('.collection-card').length,expected.length);
+  assert($('#collection-body').textContent.includes(v.title));assert($('#collection-body').textContent.includes(v.wikiTitle));assert(/Related subject · scene unverified/.test($('#collection-body').textContent));
+  assert(/not verified scene or chapter placements/.test($('#collection-body').textContent));
+  assert.equal(w.OMNIARCH_ARTICLES['images-volume-'+v.number].t,'Volume '+v.number+': '+v.title);
+  for(const f of expected)assert($('[data-view-art="'+f.id+'"]'),'related work '+f.id+' rendered');
+  $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);
+}
+render('images-volume-1');assert($('[data-view-art="art-2eabfd8fbb358f66"]'),'filename-labelled work appears');assert(/Volume in collection filename/.test($('[data-view-art="art-2eabfd8fbb358f66"]').textContent));
+render('images-file-art-2eabfd8fbb358f66');assert(/source filename; not text-verified/.test($('#collection-body').textContent),'volume placement remains provisional');
 render('images-subject-yi-tian-mountain');assert($('[data-view-art="yi-tian-mountain-1"]'),'reviewed location appears on its subject page');
+render('images-volume-4');assert($('[data-view-art="yi-tian-mountain-1"]'),'Yi Tian Mountain appears as related to Volume 4');
+render('images-volume-unassigned');assert($('[data-view-art="yi-tian-mountain-1"]'),'related art is not silently given a volume assignment');
 render('images-subject-xia-lin');assert($('[data-view-art="art-b2ad05fea3aa20f5"]'),'reviewed close-up appears under Xia Lin');
-for(const v of [2,3,4,5,6]){render('images-volume-'+v);assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert(/no imported file is yet source-labelled/i.test($('#collection-body').textContent),'Volume '+v+' keeps an honest artwork state');assert(/Background on Reverend Insanity/.test($('#collection-body').textContent),'Volume '+v+' carries background knowledge');}
-render('images-volume-1');assert(/demonic nature never changes/i.test($('#collection-body').textContent));
 for(const id of ['images-ranks','images-factions','images-objects','images-maps']){render(id);assert(/general knowledge, not cited on this wiki/i.test($('#collection-body').textContent),id+' page speaks with background');assert.equal(w.document.querySelectorAll('.collection-card').length,0);}
 render('images-cultivation');assert(w.document.querySelectorAll('.collection-card').length>0,'reviewed killer-move artwork appears in cultivation');
-render('images-volumes');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);
+render('images-volumes');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);assert.equal(w.document.querySelectorAll('.volume-cover img').length,6);for(const v of w.GZR_GALLERY.volumes){assert($('#collection-body').textContent.includes(v.title));assert($('#collection-body').textContent.includes(v.wikiTitle));assert($('a.volume-cover[href="/wiki/images-volume-'+v.number+'/"]'));}
 render('images');assert.equal($('[data-media-search]'),null);
 render('images-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('images-'+a.id);assert($('#collection-results'));}
