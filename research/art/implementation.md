@@ -455,3 +455,10 @@ were imported, along with 13 of 15 in the `Bo Qing vs Li Huang` folder; its
 remaining two files are pending. Other OSOT folders remain unimported, including
 19 items in `Fang Yuan vs Li Huang` and a paginated `Red Lotus past` folder.
 These are inventory counts, not a claim that the full collection is known.
+
+### Batch 4 and artist profiles (2026-11-09; branch work, not yet published)
+
+- 100 additional distinct Drive files imported: 56 OSOT (the two remaining Bo Qing files, 19 Fang Yuan vs Li Huang files, all 34 Red Lotus past files and one Chibi), 27 TOUZI root images, and 17 Ullasseu root images. See `manifest/batch-4.jsonl` for source IDs, names, MIME, size, parents, checksums and folder credit. The collection now contains 454 catalogue records. Distinct Drive IDs are retained even where bytes are identical. Full original dimensions are recorded; public derivatives and thumbnails decode successfully. All 100 downloaded files match the Drive-provided MD5 values. Arena reported seven transfer failures, but those staged files were present and verified byte-for-byte; none required a retry.
+- Drive originals were not modified or made public. Staged download copies are temporary and removed after verification. Filenames stay in research only; public data omits them. New records have neutral labels and no inferred volume or chapter assignments. The Chibi filename's claim of official status is not repeated as fact.
+- Both TOUZI and Ullasseu folders have additional pages/subfolders beyond this selection, and the wider collection remains incompletely enumerated. Continue from existing inventory and compare source IDs; do not deduplicate by byte hash or skip nested folders. For Ullasseu, two files with identical names and MD5s but distinct Drive IDs were listed; retain both in a later batch.
+- Artist profile sources and identity limits are recorded in `artist-profile-sources.md`. The head uses the same verified social-profile image for the squircle and blurred background where available; otherwise it labels the collection-art fallback honestly. TOUZI and 瑞光Pro lack verified profile images for now. Manythings remains unverified.

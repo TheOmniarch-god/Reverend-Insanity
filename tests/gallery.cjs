@@ -40,8 +40,10 @@ render('images-recent');assert.equal(w.document.querySelectorAll('.collection-ca
 $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
 render('images-artist-097');assert.equal(w.document.querySelectorAll('.collection-card').length,67,'large-source artist batch visible');
 render('images-artist-116');assert.equal(w.document.querySelectorAll('.collection-card').length,6,'nested-folder batch visible');
-render('images-artist-101');assert.equal(w.document.querySelectorAll('.collection-card').length,116);assert($('.collection-artist-head a[href="https://space.bilibili.com/62037719/"]'));
-render('images-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,155);assert(/not yet been verified/.test($('.collection-artist-head').textContent));
+render('images-artist-101');assert.equal(w.document.querySelectorAll('.collection-card').length,172);assert($('.collection-artist-head a[href="https://space.bilibili.com/62037719/"]'));
+render('images-artist-104');assert.equal(w.document.querySelectorAll('.collection-card').length,20);assert.equal($('.collection-artist-visual img').getAttribute('src'),'/assets/collection/profiles/ullaseu.jpg');assert($('.collection-artist-head').getAttribute('style').includes('/assets/collection/profiles/ullaseu.jpg'));assert($('.collection-artist-head a[href="https://www.tiktok.com/@ullaseu"]'));
+render('images-artist-103');assert.equal(w.document.querySelectorAll('.collection-card').length,30);assert($('.collection-artist-head a[href="https://space.bilibili.com/1253531330/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
+render('images-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,155);assert($('.collection-artist-head a[href="https://space.bilibili.com/488177956/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
 render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('images-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/Original filename withheld/.test($('#collection-body').textContent));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
