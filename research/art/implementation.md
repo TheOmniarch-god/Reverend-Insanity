@@ -567,3 +567,23 @@ source ID and checksum-verified before another folder is downloaded. The 春天
 folder contained 79 direct images, of which only one was imported previously;
 its remaining import is still pending. This is a snapshot, not a guarantee
 against later Drive changes. No Drive content or sharing settings were changed.
+
+### pakawad and 春天 completion (Drive snapshot)
+
+Imported the remaining 91 pakawad files across the seven inventoried leaf
+folders and 78 remaining 春天 root files together. The resulting totals are 124
+pakawad and 79 春天 images. Drive-reported MD5 checksums were matched to every
+new source file; 春天 source sizes were additionally checked against the earlier
+inventory. Reused pakawad filenames were staged separately by folder and matched
+by checksum, rather than by filename alone. The 169 records with Drive IDs,
+parent folder IDs, names, sizes, checksums and dimensions are recorded in
+`manifest/pakawad-chuntian-completion.jsonl`. The retained 33 pakawad root IDs
+and one 春天 sample were verified in prior batches.
+
+Contact sheets were reviewed; broad scene/character categories are provisional.
+Sequence titles do not establish the identity of every person in each frame,
+so the new records do not infer individual subjects. No chapter or volume was
+assigned. The credit follows the collection folders, not independently matched
+creator posts. Duplicate-looking versions with distinct Drive IDs were retained.
+This completion refers to the enumerated Drive snapshot and does not guarantee
+against subsequent changes. Source files and sharing settings were not changed.
