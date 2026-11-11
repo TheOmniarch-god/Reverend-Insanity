@@ -2,6 +2,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {JSDOM}=require('jsdom');
 const shellHtml=fs.readFileSync('index.html','utf8');
+for(const file of ['index.html','js/gallery.js','js/gallery-data.js'])assert(!/fandom|nocookie/i.test(fs.readFileSync(file,'utf8')),file+' contains no references to the unrelated site');
 const dom=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/images/',pretendToBeVisual:true}),w=dom.window;
 w.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w.scrollTo=function(){};
 for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w.eval(m[2]);}
@@ -62,8 +63,9 @@ for(const v of w.GZR_GALLERY.volumes){
   const expected=w.GZR_GALLERY.files.filter(f=>f.volume==='volume-'+v.number||(!f.volume&&f.subjects.some(subject=>v.subjects.includes(subject))));
   assert(expected.length>0,'Volume '+v.number+' has related art');
   assert.equal(w.document.querySelectorAll('.collection-card').length,expected.length);
-  assert($('#collection-body').textContent.includes(v.title));assert($('#collection-body').textContent.includes(v.wikiTitle));assert(/Related subject · scene unverified/.test($('#collection-body').textContent));
+  assert($('#collection-body').textContent.includes(v.title));assert(/Related subject · scene unverified/.test($('#collection-body').textContent));
   assert(/not verified scene or chapter placements/.test($('#collection-body').textContent));
+  assert(!/fandom|nocookie/i.test($('#collection-body').innerHTML),'volume page does not reference the unrelated site');
   assert.equal(w.OMNIARCH_ARTICLES['images-volume-'+v.number].t,'Volume '+v.number+': '+v.title);
   for(const f of expected)assert($('[data-view-art="'+f.id+'"]'),'related work '+f.id+' rendered');
   $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);
@@ -76,7 +78,7 @@ render('images-volume-unassigned');assert($('[data-view-art="yi-tian-mountain-1"
 render('images-subject-xia-lin');assert($('[data-view-art="art-b2ad05fea3aa20f5"]'),'reviewed close-up appears under Xia Lin');
 for(const id of ['images-ranks','images-factions','images-objects','images-maps']){render(id);assert(/general knowledge, not cited on this wiki/i.test($('#collection-body').textContent),id+' page speaks with background');assert.equal(w.document.querySelectorAll('.collection-card').length,0);}
 render('images-cultivation');assert(w.document.querySelectorAll('.collection-card').length>0,'reviewed killer-move artwork appears in cultivation');
-render('images-volumes');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);assert.equal(w.document.querySelectorAll('.volume-cover img').length,6);for(const v of w.GZR_GALLERY.volumes){assert($('#collection-body').textContent.includes(v.title));assert($('#collection-body').textContent.includes(v.wikiTitle));assert($('a.volume-cover[href="/wiki/images-volume-'+v.number+'/"]'));}
+render('images-volumes');assert(!/fandom|nocookie/i.test($('#collection-body').innerHTML),'volume hub does not reference the unrelated site');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);assert.equal(w.document.querySelectorAll('.volume-cover img').length,6);for(const v of w.GZR_GALLERY.volumes){assert($('#collection-body').textContent.includes(v.title));assert($('a.volume-cover[href="/wiki/images-volume-'+v.number+'/"]'));}
 render('images');assert.equal($('[data-media-search]'),null);
 render('images-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('images-'+a.id);assert($('#collection-results'));}
