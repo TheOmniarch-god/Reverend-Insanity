@@ -163,3 +163,7 @@ const ai=data.files.filter(f=>f.method==='collection-labelled AI');assert(ai.len
 assert(data.files.some(f=>f.volume==='volume-1'&&f.placementEvidence==='source filename'));
 for(const name of ['research','google_drive','tests','scripts'])assert(!fs.existsSync('dist/'+name));
 console.log(`PASS: 228 artist records, ${data.artists.filter(a=>a.folderId).length} reconciled folder links, ${data.files.length} image records, categories, variants, source evidence and private-export isolation`);
+const pakRoot=fs.readFileSync('research/art/manifest/pakawad-root-batch.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(pakRoot.length,32);assert.equal(new Set(pakRoot.map(x=>x.id)).size,32);
+for(const item of pakRoot){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.artist==='artist-102' && f.id===item.artworkId && f.originalFilename===item.name);assert(f.hideOriginalFilename && !f.volume && f.subjects.length===0);assert.equal(item.parents[0],'1oy1qMKiUihY39hkS2z8EYaz1zKk82X1z');assert(/^[0-9a-f]{32}$/.test(item.md5));}
+assert.equal(data.files.filter(f=>f.artist==='artist-102').length,33);
