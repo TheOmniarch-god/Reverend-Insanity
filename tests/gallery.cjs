@@ -72,7 +72,9 @@ render('images-artist-103');assert.equal(w.document.querySelectorAll('.collectio
 render('images-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,155);assert($('.collection-artist-head a[href="https://space.bilibili.com/488177956/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
 render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('images-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/Original filename withheld/.test($('#collection-body').textContent));
-render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
+render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,51);
+render('images-artist-139');assert.equal(w.document.querySelectorAll('.collection-card').length,51);
+render('images-artist-099');assert.equal(w.document.querySelectorAll('.collection-card').length,415);
 const wikipediaTitles=['Demonic Nature Never Changes','The Demonic Youth Leaves the Mountain','The Demon Plunges the World into Chaos','The Demon Lord Roams Unfettered','The Demon King Reigns Supreme','The Demon Venerable Lives Eternal'];
 assert.deepEqual(Array.from(w.GZR_GALLERY.volumes,v=>v.title),wikipediaTitles,'volume titles match Wikipedia');
 for(const v of w.GZR_GALLERY.volumes){
@@ -93,7 +95,8 @@ render('images-subject-yi-tian-mountain');assert($('[data-view-art="yi-tian-moun
 render('images-volume-4');assert($('[data-view-art="yi-tian-mountain-1"]'),'Yi Tian Mountain appears as related to Volume 4');
 render('images-volume-unassigned');assert($('[data-view-art="yi-tian-mountain-1"]'),'related art is not silently given a volume assignment');
 render('images-subject-xia-lin');assert($('[data-view-art="art-b2ad05fea3aa20f5"]'),'reviewed close-up appears under Xia Lin');
-for(const id of ['images-ranks','images-factions','images-objects','images-maps']){render(id);assert(/general knowledge, not cited on this wiki/i.test($('#collection-body').textContent),id+' page speaks with background');assert.equal(w.document.querySelectorAll('.collection-card').length,0);}
+for(const id of ['images-ranks','images-factions','images-maps']){render(id);assert(/general knowledge, not cited on this wiki/i.test($('#collection-body').textContent),id+' page speaks with background');assert.equal(w.document.querySelectorAll('.collection-card').length,0);}
+render('images-objects');assert(w.document.querySelectorAll('.collection-card').length>0,'reviewed object artwork appears in its category');
 render('images-cultivation');assert(w.document.querySelectorAll('.collection-card').length>0,'reviewed killer-move artwork appears in cultivation');
 render('images-volumes');assert(!/fandom|nocookie/i.test($('#collection-body').innerHTML),'volume hub does not reference the unrelated site');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);assert.equal(w.document.querySelectorAll('.volume-cover img').length,6);
 const selectedCovers=['art-09b0d75f2dc250b6','art-10300d38589d977b','art-791bbbac2d38d7f2','qin-bai-sheng','art-f79bde89ebbb84c7','art-7a9fe6409d31deff'];
