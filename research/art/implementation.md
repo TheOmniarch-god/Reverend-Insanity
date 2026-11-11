@@ -377,3 +377,36 @@ the detail pages. The collection is still incomplete.
 Three download calls reported file-transfer errors even though files were staged;
 all three staged originals were checked against Drive's MD5 checksums before
 conversion. No Drive originals or permissions were modified. Sitemap unchanged.
+
+## Gallery: 100-image batch and artist presentation
+
+Imported exactly 100 additional Drive image files (154 total): 31 from the
+轮回画室丶不修 1080p subfolder, 60 previously unimported direct files by OSOT,
+and 9 from the artist folder labelled 瑞光Pro. The latter was only partially
+listed (100 results, continuation exists); its nine imported records are saved
+in `manifest/ruiguang-imported.jsonl`, not a claim of a complete enumeration.
+All source IDs remain distinct even when filenames or compositions overlap.
+Files are uncropped web-optimized derivatives with source dimensions retained;
+creation method and volume placement are unassessed. Neutral indexed labels
+avoid reproducing potential plot spoilers; filename/subject evidence is only
+provisional and some new files are filed in Others pending classification.
+No originals or Drive permissions were changed. Filenames flagged as withheld remain in the research catalogue but are stripped from generated public data.
+
+The featured section now has a four-column desktop / two-column phone grid of
+square rounded covers: six artists with imported work, including 轮回画室丶不修
+and 瑞光Pro, plus two directory/coming-soon links, one reserved for the requested future Pro spotlight. 瑞光Pro has been imported, but it is not confirmed to be the Pro artist the user meant. The collection-labelled
+AI artist and mc人祖 are not featured. Artist pages have a blurred artwork-backed
+introduction and social link slots. The exact-name Douyin account https://www.douyin.com/user/MS4wLjABAAAA3DBe_L6Fdxpl5wnsoeZqpKuAnxEDlDTgQcCAh6ksora77bULUdqfmvGc-d6Qk4sM
+and Bilibili account https://space.bilibili.com/1673176646/ appear to represent
+the same named studio, but a direct connection to the folder's works remains
+unverified, so neither link nor its biography is shown as fact. OSOT's Bilibili account https://space.bilibili.com/62037719/ was referenced by
+https://www.reddit.com/r/ReverendInsanity/comments/1eucbni/chinese_artist_osot_created_a_new_amazing/
+and the artist name is corroborated by their own Bilibili work
+https://www.bilibili.com/video/BV1BHT46tEUY/. Other artists have no asserted
+social accounts. No social profile images or automatic updates were implemented:
+all covers are from the imported art; sources need reliable access and verification
+before an automated updater can be built. Sitemap remains untouched.
+
+Four and then ten Drive download calls returned transfer errors even though the
+files appeared locally; all 14 were checked against Drive MD5 checksums before
+conversion. The source collection is far from completely imported.

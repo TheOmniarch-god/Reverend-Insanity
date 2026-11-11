@@ -16,13 +16,15 @@ assert(w.document.querySelector('#wiki-view .collection-feature'),'images galler
 w.document.getElementById('wiki-view').remove(); // boot checked; drop boot view so unit assertions see only #gallery
 const $=s=>w.document.querySelector(s);
 function render(id){$('#gallery').innerHTML=w.renderImagesGallery(id);w.mountImagesGallery();}
-render('images');assert.equal(w.document.querySelectorAll('.collection-feature').length,6);
+render('images');assert.equal(w.document.querySelectorAll('.collection-feature').length,8);
 const recentHeading=Array.from(w.document.querySelectorAll('.collection-heading h3')).map(h=>h.textContent);
 assert(recentHeading.includes('Recent uploads'),'hub shows Recent uploads heading (was Available artwork)');
 assert(!recentHeading.includes('Available artwork'),'old Available artwork heading is gone');
 assert(Array.from(w.document.querySelectorAll('.collection-heading a')).some(a=>a.getAttribute('href')==='/wiki/images-recent/'&&/All uploads/.test(a.textContent)),'heading links to all uploads');assert.equal(w.document.querySelectorAll('.collection-nav').length,0,'top category nav row removed');
 const featureLinks=Array.from(w.document.querySelectorAll('.collection-feature')).map(a=>a.getAttribute('href'));
-for(const slug of ['images-artist-103','images-artist-104','images-artist-099','images-artist-101','images-artist-116','images-artist-139'])assert(featureLinks.includes('/wiki/'+slug+'/'),'featured artist card for '+slug);
+for(const slug of ['images-artist-097','images-artist-101','images-artist-103','images-artist-104','images-artist-112','images-artist-116'])assert(featureLinks.includes('/wiki/'+slug+'/'),'featured artist card for '+slug);
+assert(!featureLinks.includes('/wiki/images-artist-099/')&&!featureLinks.includes('/wiki/images-artist-139/'),'MC and AI excluded from featured');
+assert.equal(w.document.querySelectorAll('.collection-feature-more').length,2,'future slots link to artist directory');
 assert(w.document.querySelector('.collection-heading a[href="/wiki/images-artists/"]'),'All artists directory linked from Featured artists heading');
 const treeGroups=w.document.querySelectorAll('.collection-tree-group');
 assert.equal(treeGroups.length,8);
@@ -36,8 +38,10 @@ render('images-artists');assert.equal(w.document.querySelectorAll('.collection-l
 $('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-letter li').length,1);
 render('images-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,w.GZR_GALLERY.files.length);assert.equal(w.OMNIARCH_ARTICLES['images-recent'].t,'Recent uploads','sub-page registered as Recent uploads');
 $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
-render('images-artist-097');assert.equal(w.document.querySelectorAll('.collection-card').length,36,'large-source artist batch visible');
+render('images-artist-097');assert.equal(w.document.querySelectorAll('.collection-card').length,67,'large-source artist batch visible');
 render('images-artist-116');assert.equal(w.document.querySelectorAll('.collection-card').length,6,'nested-folder batch visible');
+render('images-artist-101');assert.equal(w.document.querySelectorAll('.collection-card').length,62);assert($('.collection-artist-head a[href="https://space.bilibili.com/62037719/"]'));
+render('images-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,9);assert(/not yet been verified/.test($('.collection-artist-head').textContent));
 render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('images-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/Original filename withheld/.test($('#collection-body').textContent));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
