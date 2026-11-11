@@ -18,6 +18,16 @@ for(const f of data.files){
  assert(fs.existsSync('dist/wiki/images-file-'+f.id+'/index.html'));
 }
 assert.equal(new Set(data.files.map(f=>f.sourceId)).size,data.files.length,'distinct Drive source IDs retained');
+const batch=fs.readFileSync('research/art/manifest/ruiguang-batch-2.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(batch.length,100);
+assert.equal(new Set(batch.map(x=>x.id)).size,100);
+for(const item of batch){
+ const file=data.files.find(f=>f.sourceId===item.id);
+ assert(file && file.artist==='artist-112' && file.originalFilename===item.name);
+ assert(file.hideOriginalFilename && !file.volume);
+ assert(/^[0-9a-f]{32}$/.test(item.md5));
+ assert(['1jmj3ss5kUB0ykyJaqyg7SHOik6lyTRBd','1a_hod_FJ_k0PgU2ZGd2VNgIC3rnHM66c'].includes(item.parents[0]));
+}
 const ai=data.files.filter(f=>f.method==='collection-labelled AI');assert(ai.length);assert(ai.every(f=>f.categories.includes('ai')&&f.categories.includes('others')&&f.categories.includes('gu')));
 assert(data.files.some(f=>f.volume==='volume-1'&&f.placementEvidence==='source filename'));
 for(const name of ['research','google_drive','tests','scripts'])assert(!fs.existsSync('dist/'+name));

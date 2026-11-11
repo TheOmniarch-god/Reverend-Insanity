@@ -41,7 +41,7 @@ $('#collection-file-search').value='nonexistent867';$('#collection-file-search')
 render('images-artist-097');assert.equal(w.document.querySelectorAll('.collection-card').length,67,'large-source artist batch visible');
 render('images-artist-116');assert.equal(w.document.querySelectorAll('.collection-card').length,6,'nested-folder batch visible');
 render('images-artist-101');assert.equal(w.document.querySelectorAll('.collection-card').length,62);assert($('.collection-artist-head a[href="https://space.bilibili.com/62037719/"]'));
-render('images-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,9);assert(/not yet been verified/.test($('.collection-artist-head').textContent));
+render('images-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,109);assert(/not yet been verified/.test($('.collection-artist-head').textContent));
 render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('images-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/Original filename withheld/.test($('#collection-body').textContent));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
