@@ -1,0 +1,18 @@
+# Remaining imported artist sections: classification review
+
+This pass inspected all 318 local files in five sections: 67 轮回画室丶不修, 155 瑞光Pro, 92 diouer, three mc人祖, and one 毛民0906 AI-labelled file. `manifest/remaining-classification-review.jsonl` records each file's stable IDs, collection filename, previous and current subjects/categories/volume, and evidence. Collection filenames or folder labels and visual review of local derivatives are the basis for new classifications. They are not represented as independently confirmed artist-post matches. The three previously curated mc人祖 records and the collection-labelled AI record retain their classifications and method; third-party speculation about creation method is not proof and has not been promoted to a label.
+
+Character labels are applied only when supported by the specific image and collection context, not simply because a character is named in a series folder. In particular, the five original diouer Chang Shan Yin sequence frames previously labelled as depicting both Fang Yuan and Hei Lou Lan instead show animal details or ambiguous distant figures: those unsupported character labels were removed. Text-only and otherwise ambiguous frames remain in Others. A RuiGuang Xia Lin close-up had been classified as Fang Yuan merely because both appeared in the series name; it is now labelled Xia Lin instead. Subject identities remain provisional pending creator-source comparison.
+
+## Placement
+
+`art-2eabfd8fbb358f66` is the one additional local image whose collection filename explicitly includes “Volume 1”. It is now listed in Volume 1 with `source filename` evidence, not a verified chapter or novel-text match; its character is not inferred from its filename alone. Apart from this, no new volume or chapter placement has been asserted. The earlier inventory documentation described an initial snapshot, not all subsequent imports.
+
+## Creator sources checked and limitations
+
+- [轮回画室 Bilibili profile](https://space.bilibili.com/1673176646/) lists a Great Love Immortal fan-art playlist, including a [Red Lotus will upload](https://www.bilibili.com/video/BV1ZySrBTEKW/) and a [Fang Yuan/Bai Ning Bing upload](https://www.bilibili.com/video/BV1P8SrBmETu/). These are useful leads but the available page text does not establish individual local-image-to-video-frame matches. The artist also posts unrelated franchises, so profile identity alone is not proof of each file's subject or authorship.
+- [瑞光Pro Bilibili profile](https://space.bilibili.com/488177956/) lists individual Reverend Insanity videos and a two-part Great Love comic collection. [This upload](https://www.bilibili.com/video/BV1WvbX6cE9H/) verifies the profile's owner, but concerns another novel and is not evidence for the imported artwork. Individual retrieved videos still need frame-by-frame comparison.
+- No independently verified diouer account or original uploads were located. A third-party Pinterest credit mentions a Douyin handle, but it is not evidence of ownership of the individual images, and no unverified social link was added. Collection folder names identify three sequences but do not independently identify every frame.
+- No original post was matched to the three mc人祖 files or the 毛民0906 file. The latter retains the collection's AI label. An unrelated third-party comment speculating about another artist's method is not a finding.
+
+All imported artists now have an initial reviewed classification pass. This is not the same as confirming every artwork against its creator's original post: the previous Ullaseu, OSOT and TOUZI review notes also document the missing visual matches and, for OSOT, conflicting collection labels. No other artists were imported during this pass.

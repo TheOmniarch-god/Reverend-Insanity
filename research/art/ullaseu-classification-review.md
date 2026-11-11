@@ -1,0 +1,13 @@
+# Ullaseu classification review
+
+The 109 imported items were reviewed as one section using a numbered contact sheet of the local derivatives and the collection's original filenames. The three previously curated items were left unchanged. The remaining 106 records now have subject/category labels where the filename and thumbnail permit a reasonable provisional classification. The per-record ID, collection filename, assigned labels and provenance are recorded in `manifest/ullaseu-categorization.jsonl`. Scene and adaptation categories describe the image or series; they are not assertions that every comic panel depicts a named character. The collection filename is not artist-authored evidence, so these labels are explicitly marked provisional in the gallery. Neither a filename chapter number nor the existence of a themed project establishes a story volume for an individual local file.
+
+## Artist-owned sources investigated
+
+Ullaseu's [Reverend Insanity ArtStation album](https://ullaseu.artstation.com/albums/14199041) links individual posts with relevant titles. Examples include [Fang Yuan and Treasure lotus](https://ullaseu.artstation.com/projects/EzYZln) (identifies Heavenly Essence Treasure Lotus Gu), [River of time](https://ullaseu.artstation.com/projects/6Lve9V) (Fang Yuan and Spring Autumn Cicada), [Fang Yuan and Xie Han Mo](https://ullaseu.artstation.com/projects/Ezd12K), [Crazed demon cave 7th floor](https://ullaseu.artstation.com/projects/V2WmvN), and [Spectral Soul memories manga part 1](https://ullaseu.artstation.com/projects/rldzZa). These are leads, not claimed visual matches: fetching the pages supplied titles, descriptions and image URLs, but did not establish that any particular local derivative matches a specific asset on those pages. The provisional per-record labels remain attributed to the collection, not the artist posts.
+
+The artist's [volume 2 cover project](https://ullaseu.artstation.com/projects/qJEXqy) explicitly describes a cover scene from chapter 226, and also includes a separate Fixed Immortal Travel Gu study. Its existence supersedes any general claim that no Volume 2 artwork exists. No local file has yet been matched to the cover, so no volume assignment is made on that basis; in particular the presence of a Gu study on the same project does not make that study the cover.
+
+## Remaining work
+
+Confirm individual image-to-post matches before upgrading provenance or making artist-sourced placement claims. Check all other already-imported artist sections, their original posts and any related subject or volume evidence. Missing or inaccessible original posts, uncertain subjects and unsupported volumes should stay explicitly unverified rather than being presented as established facts.
