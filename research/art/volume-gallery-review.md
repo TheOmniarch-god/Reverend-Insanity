@@ -14,3 +14,5 @@ These are **related-subject galleries**, not claims that every image illustrates
 | 6 | Crazed Demon Cave, Star Constellation, Giant Sun, Lu Wei Yin |
 
 Only two current files explicitly carry `volume-1`, both based on collection filenames, not independently text-verified. The other 660 remain explicitly unassigned. On volume pages, each thumbnail is marked either as filename-labelled or as a related subject with an unverified scene; artwork detail pages preserve the original assignment state and creator/folder attribution.
+
+Volume card covers are explicitly selected by the site owner. Cover selection is presentation only and does not independently establish a work's chapter or volume placement.
