@@ -36,9 +36,10 @@ render('images-artists');assert.equal(w.document.querySelectorAll('.collection-l
 $('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-letter li').length,1);
 render('images-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,w.GZR_GALLERY.files.length);assert.equal(w.OMNIARCH_ARTICLES['images-recent'].t,'Recent uploads','sub-page registered as Recent uploads');
 $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
-render('images-artist-097');assert.equal(w.document.querySelectorAll('.collection-card').length,13,'large-source artist batch visible');
+render('images-artist-097');assert.equal(w.document.querySelectorAll('.collection-card').length,36,'large-source artist batch visible');
 render('images-artist-116');assert.equal(w.document.querySelectorAll('.collection-card').length,6,'nested-folder batch visible');
 render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
+render('images-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/Original filename withheld/.test($('#collection-body').textContent));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
 render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
 for(const v of [2,3,4,5,6]){render('images-volume-'+v);assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert(/no imported file is yet source-labelled/i.test($('#collection-body').textContent),'Volume '+v+' keeps an honest artwork state');assert(/Background on Reverend Insanity/.test($('#collection-body').textContent),'Volume '+v+' carries background knowledge');}

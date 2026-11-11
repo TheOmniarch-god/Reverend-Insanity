@@ -3454,6 +3454,683 @@
         "diouer-chang-shan-yin-3",
         "diouer-chang-shan-yin-4"
       ]
+    },
+    {
+      "id": "spectral-soul-4",
+      "title": "Spectral Soul — 4",
+      "originalFilename": "Spectral Soul 4.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1L2u5iH-xWjqDl928RKRF0QAhpvFXx9NF",
+      "image": "/assets/collection/spectral-soul-4.webp",
+      "thumbnail": "/assets/collection/spectral-soul-4-thumb.webp",
+      "dimensions": [
+        7196,
+        4048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "spectral-soul-group",
+      "title": "Spectral Soul — group",
+      "originalFilename": "Spectral Soul and his split souls.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1hyk4GkxOqJlBWsPASKdLT3yXWIYbOx7A",
+      "image": "/assets/collection/spectral-soul-group.webp",
+      "thumbnail": "/assets/collection/spectral-soul-group-thumb.webp",
+      "dimensions": [
+        7160,
+        4028
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "fang-yuan-sword-dragon-scene",
+      "title": "Fang Yuan — sword dragon scene",
+      "originalFilename": "Fang Yuan's Sword Dragon Destroys The Immortal Graveyard of Heavenly Court.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1d_pqjAhk9iF_MSrcW0gAieB6AGu_ZHk0",
+      "image": "/assets/collection/fang-yuan-sword-dragon-scene.webp",
+      "thumbnail": "/assets/collection/fang-yuan-sword-dragon-scene-thumb.webp",
+      "dimensions": [
+        5188,
+        2920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "ancient-sword-dragon",
+      "title": "Ancient Sword Dragon",
+      "originalFilename": "Ancient Sword Dragon Transformation.png",
+      "artist": "artist-097",
+      "categories": [
+        "beasts"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1D_5gQAq0b9Utorf_MsYXwP5swPbNm3g3",
+      "image": "/assets/collection/ancient-sword-dragon.webp",
+      "thumbnail": "/assets/collection/ancient-sword-dragon-thumb.webp",
+      "dimensions": [
+        5748,
+        3236
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "thieving-heaven-cave",
+      "title": "Thieving Heaven — cave scene",
+      "originalFilename": "Thieving Heaven Crazed Demon Cave.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1KkXmFq00P528UUn-0OuklDjzbv1lEoQK",
+      "image": "/assets/collection/thieving-heaven-cave.webp",
+      "thumbnail": "/assets/collection/thieving-heaven-cave-thumb.webp",
+      "dimensions": [
+        7172,
+        4036
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "spectral-soul-2",
+      "title": "Spectral Soul — 2",
+      "originalFilename": "Spectral Soul 2.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1KaAb_LG7uY9O5mEcuVGEfqcgwPOvA207",
+      "image": "/assets/collection/spectral-soul-2.webp",
+      "thumbnail": "/assets/collection/spectral-soul-2-thumb.webp",
+      "dimensions": [
+        5732,
+        3224
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "spectral-soul-1",
+      "title": "Spectral Soul — 1",
+      "originalFilename": "Spectral Soul 1.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1H1CmXc1Jwyj9GYQvmbX8-Jhz3f83q9In",
+      "image": "/assets/collection/spectral-soul-1.webp",
+      "thumbnail": "/assets/collection/spectral-soul-1-thumb.webp",
+      "dimensions": [
+        7168,
+        4032
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "fang-yuan-reverse-flow-2",
+      "title": "Fang Yuan — Reverse Flow River 2",
+      "originalFilename": "Fang Yuan Reverse Flow River 2.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1g1WgIR2ws-zjYfI9_fWbLL-OhCzWuRao",
+      "image": "/assets/collection/fang-yuan-reverse-flow-2.webp",
+      "thumbnail": "/assets/collection/fang-yuan-reverse-flow-2-thumb.webp",
+      "dimensions": [
+        7196,
+        4028
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "fang-yuan-reverse-flow-1",
+      "title": "Fang Yuan — Reverse Flow River 1",
+      "originalFilename": "Fang Yuan Reverse Flow River.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1IDN3Janny6HSByMtooVQ8NuftBtwojdC",
+      "image": "/assets/collection/fang-yuan-reverse-flow-1.webp",
+      "thumbnail": "/assets/collection/fang-yuan-reverse-flow-1-thumb.webp",
+      "dimensions": [
+        5748,
+        3236
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "fang-yuan-scene",
+      "title": "Fang Yuan — scene",
+      "originalFilename": "Fang Yuan Destroy Fate Gu.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "15qFcLju4EY47PYizmVMQEV_UZFvhCvEG",
+      "image": "/assets/collection/fang-yuan-scene.webp",
+      "thumbnail": "/assets/collection/fang-yuan-scene-thumb.webp",
+      "dimensions": [
+        7200,
+        4032
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "fang-yuan-fate-war",
+      "title": "Fang Yuan — scene 2",
+      "originalFilename": "Fang Yuan Fate War.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1i_-ImFzPX1rwI5kixD0k20AjhOSVTsRy",
+      "image": "/assets/collection/fang-yuan-fate-war.webp",
+      "thumbnail": "/assets/collection/fang-yuan-fate-war-thumb.webp",
+      "dimensions": [
+        7192,
+        4044
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "fang-yuan-duke-long-2",
+      "title": "Fang Yuan and Duke Long — 2",
+      "originalFilename": "Fang Yuan vs Duke Long Fate War 2.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "19d4s6ZII1NJXUC2oGQevKnyGPvqrAhPU",
+      "image": "/assets/collection/fang-yuan-duke-long-2.webp",
+      "thumbnail": "/assets/collection/fang-yuan-duke-long-2-thumb.webp",
+      "dimensions": [
+        7196,
+        4048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "fang-yuan-duke-long-1"
+      ],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "fang-yuan-duke-long-1",
+      "title": "Fang Yuan and Duke Long — 1",
+      "originalFilename": "Fang Yuan vs Duke Long Fate War 1.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1nXW7wrgBT_-4V38_BS5ZVCvaKuWrrzKI",
+      "image": "/assets/collection/fang-yuan-duke-long-1.webp",
+      "thumbnail": "/assets/collection/fang-yuan-duke-long-1-thumb.webp",
+      "dimensions": [
+        5728,
+        3224
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "fang-yuan-duke-long-2"
+      ],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "chang-shan-yin",
+      "title": "Chang Shan Yin",
+      "originalFilename": "Chang Shan Yin.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1oD7qvFVnkUsLkQnvqXxxlzZFH6mEyVfv",
+      "image": "/assets/collection/chang-shan-yin.webp",
+      "thumbnail": "/assets/collection/chang-shan-yin-thumb.webp",
+      "dimensions": [
+        5740,
+        3228
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "myriad-self-giant-hand",
+      "title": "Myriad Self — Giant Hand",
+      "originalFilename": "Myriad Self First Style Giant Hand.png",
+      "artist": "artist-097",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1_6k7cgJ9g3D1L9vFnD-vO2UDYLQev7NN",
+      "image": "/assets/collection/myriad-self-giant-hand.webp",
+      "thumbnail": "/assets/collection/myriad-self-giant-hand-thumb.webp",
+      "dimensions": [
+        7164,
+        4028
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "spectral-soul-yi-tian",
+      "title": "Spectral Soul — Yi Tian Mountain",
+      "originalFilename": "Spectral Soul Yi Tian Mountain.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1X1SRNtidost0bLWZEwLZRVEI0_xpgFih",
+      "image": "/assets/collection/spectral-soul-yi-tian.webp",
+      "thumbnail": "/assets/collection/spectral-soul-yi-tian-thumb.webp",
+      "dimensions": [
+        5748,
+        3228
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "duke-long-scene",
+      "title": "Duke Long — scene",
+      "originalFilename": "Duke Long Destroys The Dragonmen Lineage.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wY6YgIGIPDpsWZ4a5m-J1Ct4iKXgUHYj",
+      "image": "/assets/collection/duke-long-scene.webp",
+      "thumbnail": "/assets/collection/duke-long-scene-thumb.webp",
+      "dimensions": [
+        5760,
+        4040
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "thieving-heaven-killer-move-1",
+      "title": "Thieving Heaven — part 1",
+      "originalFilename": "Thieving Heaven Immortal Killer Move 1.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1ltCjgkG4iNs22p9v8bXhIoRXNiWhZU50",
+      "image": "/assets/collection/thieving-heaven-killer-move-1.webp",
+      "thumbnail": "/assets/collection/thieving-heaven-killer-move-1-thumb.webp",
+      "dimensions": [
+        7188,
+        4044
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "thieving-heaven-killer-move-2"
+      ],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "reverse-flow-river-sequence-1",
+      "title": "Reverse Flow River — part 1",
+      "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p1).png",
+      "artist": "artist-097",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1piFW-Z6ARrzBYR0jFL5l7GFsLEZzycyu",
+      "image": "/assets/collection/reverse-flow-river-sequence-1.webp",
+      "thumbnail": "/assets/collection/reverse-flow-river-sequence-1-thumb.webp",
+      "dimensions": [
+        7152,
+        4020
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "reverse-flow-river-sequence-2",
+        "reverse-flow-river-sequence-3",
+        "reverse-flow-river-sequence-4",
+        "reverse-flow-river-sequence-5"
+      ],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "reverse-flow-river-sequence-2",
+      "title": "Reverse Flow River — part 2",
+      "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p2).png",
+      "artist": "artist-097",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1z-Gb5THe4yTvQwB3RC1Ymqmt5FoF0dsn",
+      "image": "/assets/collection/reverse-flow-river-sequence-2.webp",
+      "thumbnail": "/assets/collection/reverse-flow-river-sequence-2-thumb.webp",
+      "dimensions": [
+        7188,
+        4044
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "reverse-flow-river-sequence-1",
+        "reverse-flow-river-sequence-3",
+        "reverse-flow-river-sequence-4",
+        "reverse-flow-river-sequence-5"
+      ],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "reverse-flow-river-sequence-3",
+      "title": "Reverse Flow River — part 3",
+      "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p3).png",
+      "artist": "artist-097",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1odmt-8E2EXsJ4KlzpyFiNDLokrgCxOq0",
+      "image": "/assets/collection/reverse-flow-river-sequence-3.webp",
+      "thumbnail": "/assets/collection/reverse-flow-river-sequence-3-thumb.webp",
+      "dimensions": [
+        7176,
+        4036
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "reverse-flow-river-sequence-1",
+        "reverse-flow-river-sequence-2",
+        "reverse-flow-river-sequence-4",
+        "reverse-flow-river-sequence-5"
+      ],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "reverse-flow-river-sequence-4",
+      "title": "Reverse Flow River — part 4",
+      "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p4).png",
+      "artist": "artist-097",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1n7tLGPap5dnTMk7RWRlSoqIpxIsXBmxv",
+      "image": "/assets/collection/reverse-flow-river-sequence-4.webp",
+      "thumbnail": "/assets/collection/reverse-flow-river-sequence-4-thumb.webp",
+      "dimensions": [
+        7164,
+        4028
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "reverse-flow-river-sequence-1",
+        "reverse-flow-river-sequence-2",
+        "reverse-flow-river-sequence-3",
+        "reverse-flow-river-sequence-5"
+      ],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "reverse-flow-river-sequence-5",
+      "title": "Reverse Flow River — part 5",
+      "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p5).png",
+      "artist": "artist-097",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1mXk4OWBEUgh-2muygXouSrTOM1mX0Rr9",
+      "image": "/assets/collection/reverse-flow-river-sequence-5.webp",
+      "thumbnail": "/assets/collection/reverse-flow-river-sequence-5-thumb.webp",
+      "dimensions": [
+        7188,
+        4044
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "reverse-flow-river-sequence-1",
+        "reverse-flow-river-sequence-2",
+        "reverse-flow-river-sequence-3",
+        "reverse-flow-river-sequence-4"
+      ],
+      "hideOriginalFilename": true
     }
   ],
   "categories": [
