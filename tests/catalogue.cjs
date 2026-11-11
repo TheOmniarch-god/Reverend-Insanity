@@ -12,9 +12,12 @@ for(const f of data.files){
  assert(f.categories.every(c=>data.categories.some(x=>x.id===c)));
  assert(f.related.every(id=>data.files.some(x=>x.id===id)));
  assert(f.work==='reverend-insanity');assert(f.sourceId);assert(f.dimensions.every(n=>n>0));
+ const publicFile=ctx.window.GZR_GALLERY.files.find(x=>x.id===f.id);
+ if(f.hideOriginalFilename){assert(f.originalFilename);assert(!('originalFilename' in publicFile),'withheld filename absent from public data');}
  for(const key of ['image','thumbnail']){assert(f[key].startsWith('/assets/collection/'));assert(fs.existsSync('.'+f[key]));}
  assert(fs.existsSync('dist/wiki/images-file-'+f.id+'/index.html'));
 }
+assert.equal(new Set(data.files.map(f=>f.sourceId)).size,data.files.length,'distinct Drive source IDs retained');
 const ai=data.files.filter(f=>f.method==='collection-labelled AI');assert(ai.length);assert(ai.every(f=>f.categories.includes('ai')&&f.categories.includes('others')&&f.categories.includes('gu')));
 assert(data.files.some(f=>f.volume==='volume-1'&&f.placementEvidence==='source filename'));
 for(const name of ['research','google_drive','tests','scripts'])assert(!fs.existsSync('dist/'+name));
