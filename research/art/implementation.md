@@ -410,3 +410,25 @@ before an automated updater can be built. Sitemap remains untouched.
 Four and then ten Drive download calls returned transfer errors even though the
 files appeared locally; all 14 were checked against Drive MD5 checksums before
 conversion. The source collection is far from completely imported.
+
+## Next 100-image batch: 瑞光Pro
+
+Imported another 100 distinct Drive files: 91 direct children of the artist's
+folder and nine from its `New style` subfolder. The artist now has 109 imported
+images and the overall catalogue has 254. Each downloaded original matched the
+Drive MD5 checksum before conversion; `manifest/ruiguang-batch-2.jsonl` records
+source ID, original name, MIME type, size, checksum and immediate parent. The
+manifest records the actual file format where the supplied extension differs.
+Original dimensions and source credits remain in the catalogue. New artwork has
+neutral numbered titles, is temporarily under Others, and has no volume,
+chapter or creation method inferred. Original filenames are withheld from the
+public generated data; images themselves may still depict story events.
+
+A name-sorted paginated listing reached the end of this artist folder's direct
+children: 100 direct images including nine imported earlier, plus the two nested
+folders `Filler` (`1g3KkCYVULljooh68wsvPH4oA9huV51f5`) and `New style`
+(`1a_hod_FJ_k0PgU2ZGd2VNgIC3rnHM66c`). Only nine `New style` images are
+imported so far; its first page also contains further images and another nested
+folder, and a continuation token was returned. `Filler` remains unenumerated.
+The overall Drive collection is still only partially inventoried. No source
+files or sharing permissions were changed.
