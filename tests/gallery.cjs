@@ -2,6 +2,9 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {JSDOM}=require('jsdom');
 const shellHtml=fs.readFileSync('index.html','utf8');
+const galleryStyles=fs.readFileSync('css/main.css','utf8');
+assert(/html\[data-theme="dark"\] \.collection-tree-group h4\{color:var\(--tg-color-link\)/.test(galleryStyles),'dark category headings use the site link gold');
+assert(/html\[data-theme="dark"\] \.collection-tree-group li a\{color:#f4f1e9\}/.test(galleryStyles),'dark subcategory links remain white');
 for(const file of ['index.html','js/gallery.js','js/gallery-data.js'])assert(!/fandom|nocookie/i.test(fs.readFileSync(file,'utf8')),file+' contains no references to the unrelated site');
 const dom=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/images/',pretendToBeVisual:true}),w=dom.window;
 w.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w.scrollTo=function(){};
