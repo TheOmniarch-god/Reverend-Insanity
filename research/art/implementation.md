@@ -432,3 +432,26 @@ imported so far; its first page also contains further images and another nested
 folder, and a continuation token was returned. `Filler` remains unenumerated.
 The overall Drive collection is still only partially inventoried. No source
 files or sharing permissions were changed.
+
+## Third 100-image batch: 瑞光Pro and OSOT nested folders
+
+Imported 100 further distinct Drive files (354 total): 46 from artist-112
+瑞光Pro and 54 from artist-101 OSOT, including large sources and sequences.
+The folder credits are inherited from the collection; sequence contents and
+subjects have not been independently attributed or classified. New files use
+neutral titles and unassigned placement, with spoiler-bearing source names
+withheld from public data. The record `manifest/batch-3.jsonl` preserves each
+file's Drive ID, name, immediate parent, actual MIME, size and checksum.
+All staged originals matched the Drive MD5 checksum, including files reported
+as transfer failures even though their bytes were present on disk. No original
+or Drive permission was changed.
+
+The 瑞光Pro `Filler` folder was enumerated and its six files imported. Its
+`New style` folder was enumerated to the end: the 31 remaining direct images
+and all nine files in its one nested folder were imported. Combined with the
+previous nine images, these listings are complete at the time of the query.
+For OSOT, all listed entries in four nested folders (10, 12, 14 and 5 files)
+were imported, along with 13 of 15 in the `Bo Qing vs Li Huang` folder; its
+remaining two files are pending. Other OSOT folders remain unimported, including
+19 items in `Fang Yuan vs Li Huang` and a paginated `Red Lotus past` folder.
+These are inventory counts, not a claim that the full collection is known.
