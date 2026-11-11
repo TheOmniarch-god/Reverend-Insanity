@@ -26,9 +26,10 @@ assert(recentHeading.includes('Recent uploads'),'hub shows Recent uploads headin
 assert(!recentHeading.includes('Available artwork'),'old Available artwork heading is gone');
 assert(Array.from(w.document.querySelectorAll('.collection-heading a')).some(a=>a.getAttribute('href')==='/wiki/images-recent/'&&/All uploads/.test(a.textContent)),'heading links to all uploads');assert.equal(w.document.querySelectorAll('.collection-nav').length,0,'top category nav row removed');
 const featureLinks=Array.from(w.document.querySelectorAll('.collection-feature')).map(a=>a.getAttribute('href'));
-for(const slug of ['images-artist-097','images-artist-101','images-artist-103','images-artist-104','images-artist-112','images-artist-116'])assert(featureLinks.includes('/wiki/'+slug+'/'),'featured artist card for '+slug);
+for(const slug of ['images-artist-097','images-artist-101','images-artist-103','images-artist-104','images-artist-112','images-artist-116','images-artist-102','images-artist-108'])assert(featureLinks.includes('/wiki/'+slug+'/'),'featured artist card for '+slug);
 assert(!featureLinks.includes('/wiki/images-artist-099/')&&!featureLinks.includes('/wiki/images-artist-139/'),'MC and AI excluded from featured');
-assert.equal(w.document.querySelectorAll('.collection-feature-more').length,2,'future slots link to artist directory');
+assert.equal(w.document.querySelectorAll('.collection-feature-more').length,0,'placeholder tiles are removed');
+for(const [slug,cover] of [['images-artist-102','pakawad-limitless'],['images-artist-108','chuntian-bai-ning-bing']]){const tile=$('.collection-feature[href="/wiki/'+slug+'/"]');assert(tile && tile.querySelector('img[src="/assets/collection/'+cover+'-thumb.webp"]'),'new artist tile uses its own art');}
 assert(w.document.querySelector('.collection-heading a[href="/wiki/images-artists/"]'),'All artists directory linked from Featured artists heading');
 const treeGroups=w.document.querySelectorAll('.collection-tree-group');
 assert.equal(treeGroups.length,8);
@@ -66,6 +67,7 @@ render('images-subject-feng-tian-yu');assert($('[data-view-art="art-9459d108eb65
 render('images-subject-feng-jiu-ge');assert($('[data-view-art="art-53017bc177408226"]'),'reviewed TOUZI artwork appears under its provisional subject');
 render('images-file-art-bed26080c50ed82d');assert(!$('#collection-body a[href="/wiki/images-subject-wu-shuai/"]'),'sequence frames do not automatically inherit every named participant');
 render('images-file-art-252c650bb24440bc');assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));assert(!$('#collection-body a[href="/wiki/images-subject-fang-yuan/"]'),'contradictory image is not assigned to Fang Yuan');
+for(const [artistId,cover] of [['102','pakawad-limitless'],['108','chuntian-bai-ning-bing']]){render('images-artist-'+artistId);assert.equal(w.document.querySelectorAll('.collection-card').length,1);assert($('[data-view-art="'+cover+'"]'));assert(/1 imported image/.test($('.collection-artist-copy').textContent));}
 render('images-artist-103');assert.equal(w.document.querySelectorAll('.collection-card').length,63);assert($('.collection-artist-head a[href="https://space.bilibili.com/1253531330/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
 render('images-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,155);assert($('.collection-artist-head a[href="https://space.bilibili.com/488177956/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
 render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');

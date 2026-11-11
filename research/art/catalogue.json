@@ -22402,6 +22402,66 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename or folder and thumbnail review"
+    },
+    {
+      "id": "pakawad-limitless",
+      "title": "Limitless — illustration",
+      "originalFilename": "Limitless Demon Venerable.jpeg",
+      "artist": "artist-102",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Limitless"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "145tXf8CZ3RU0gvcqUjs_8eE8v0048ko0",
+      "image": "/assets/collection/pakawad-limitless.webp",
+      "thumbnail": "/assets/collection/pakawad-limitless-thumb.webp",
+      "dimensions": [
+        2972,
+        1492
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
+    },
+    {
+      "id": "chuntian-bai-ning-bing",
+      "title": "Bai Ning Bing — illustration",
+      "originalFilename": "Bai Ning Bing.jfif",
+      "artist": "artist-108",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1iPwamWFywFtHCcrEtNl_lhddXvWbJnQ0",
+      "image": "/assets/collection/chuntian-bai-ning-bing.webp",
+      "thumbnail": "/assets/collection/chuntian-bai-ning-bing-thumb.webp",
+      "dimensions": [
+        3840,
+        2657
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
     }
   ],
   "categories": [
