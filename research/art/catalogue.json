@@ -1065,7 +1065,19 @@
       "folderId": "1YUvdOTvLXa1AtcP8OAF-T_Q73NG8_1qr",
       "tierFolderId": "1kya0IJNbXxDts54bwNWBWH3cd_aQGhln",
       "evidence": "supplied inventory",
-      "ai": false
+      "ai": false,
+      "bio": "不修 describes 轮回画室 as a one-person studio, creating illustration and independent animation.",
+      "profileImage": "/assets/collection/profiles/buxiu.jpg",
+      "socials": [
+        {
+          "name": "Bilibili",
+          "url": "https://space.bilibili.com/1673176646/"
+        },
+        {
+          "name": "Douyin",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAA3DBe_L6Fdxpl5wnsoeZqpKuAnxEDlDTgQcCAh6ksora77bULUdqfmvGc-d6Qk4sM"
+        }
+      ]
     },
     {
       "id": "artist-098",
@@ -1114,9 +1126,14 @@
         {
           "name": "Bilibili",
           "url": "https://space.bilibili.com/62037719/"
+        },
+        {
+          "name": "Douyin",
+          "url": "https://www.douyin.com/user/MS4wLjABAAAA6Vv6R35_myPYee9qVee2GAkxKn_ohno0YgdJ55elgjU"
         }
       ],
-      "bio": "Known online as Osot-酒保, this artist shares illustrated fan works on Bilibili."
+      "bio": "Known online as Osot-酒保, this artist shares digital illustrations and fan works on Bilibili and Douyin.",
+      "profileImage": "/assets/collection/profiles/osot.jpg"
     },
     {
       "id": "artist-102",
@@ -1138,7 +1155,14 @@
       "folderId": "15KqpqWjgKwYuZcqxPRZpJ-rPQnGWG0vE",
       "tierFolderId": "1kya0IJNbXxDts54bwNWBWH3cd_aQGhln",
       "evidence": "supplied inventory",
-      "ai": false
+      "ai": false,
+      "bio": "Known on Bilibili as -TOUZI骰子-, the artist shares digital drawings, including a Reverend Insanity collection.",
+      "socials": [
+        {
+          "name": "Bilibili",
+          "url": "https://space.bilibili.com/1253531330/"
+        }
+      ]
     },
     {
       "id": "artist-104",
@@ -1149,7 +1173,27 @@
       "folderId": "1orrPAUvPgLdNB5Pw5JOnsJI_bcAmcZfD",
       "tierFolderId": "1kya0IJNbXxDts54bwNWBWH3cd_aQGhln",
       "evidence": "supplied inventory",
-      "ai": false
+      "ai": false,
+      "bio": "Ullaseu describes their work as book illustration, game art and Reverend Insanity art, with a focus on dark fantasy and gothic realism.",
+      "profileImage": "/assets/collection/profiles/ullaseu.jpg",
+      "socials": [
+        {
+          "name": "ArtStation",
+          "url": "https://www.artstation.com/ullaseu"
+        },
+        {
+          "name": "TikTok",
+          "url": "https://www.tiktok.com/@ullaseu"
+        },
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com/ullasseu"
+        },
+        {
+          "name": "Rednote",
+          "url": "https://www.xiaohongshu.com/user/profile/669654f4000000000f0371b3"
+        }
+      ]
     },
     {
       "id": "artist-105",
@@ -1237,7 +1281,14 @@
       "folderId": "1jmj3ss5kUB0ykyJaqyg7SHOik6lyTRBd",
       "tierFolderId": "1kya0IJNbXxDts54bwNWBWH3cd_aQGhln",
       "evidence": "supplied inventory",
-      "ai": false
+      "ai": false,
+      "bio": "瑞光Pro shares illustrations and fan works on Bilibili, including a Reverend Insanity comic series.",
+      "socials": [
+        {
+          "name": "Bilibili",
+          "url": "https://space.bilibili.com/488177956/"
+        }
+      ]
     },
     {
       "id": "artist-113",
@@ -12330,6 +12381,2706 @@
       "dimensions": [
         5120,
         2880
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-f91c47404ed9da79",
+      "title": "Reverend Insanity artwork 117",
+      "originalFilename": "Bo Qing vs Li Huang (p8).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1KjzfsltkDF4g5_AEnkjgb8ZUthW01wiY",
+      "image": "/assets/collection/art-f91c47404ed9da79.webp",
+      "thumbnail": "/assets/collection/art-f91c47404ed9da79-thumb.webp",
+      "dimensions": [
+        5757,
+        3237
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-f8a8f2d452ededb6",
+      "title": "Reverend Insanity artwork 118",
+      "originalFilename": "Bo Qing vs Li Huang (p9).jpg",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1eMFjcC6uOLLbbeSYB1pP4_vJ9Z2_pOjN",
+      "image": "/assets/collection/art-f8a8f2d452ededb6.webp",
+      "thumbnail": "/assets/collection/art-f8a8f2d452ededb6-thumb.webp",
+      "dimensions": [
+        5120,
+        2880
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-618b21bc5527a893",
+      "title": "Reverend Insanity artwork 119",
+      "originalFilename": "Fang Yuan vs Li Huang (p1).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wgTHlqyqcSJ3ad5u1mGR6oWJmvKfNgDc",
+      "image": "/assets/collection/art-618b21bc5527a893.webp",
+      "thumbnail": "/assets/collection/art-618b21bc5527a893-thumb.webp",
+      "dimensions": [
+        5757,
+        3237
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-0eb8ab35201d3233",
+      "title": "Reverend Insanity artwork 120",
+      "originalFilename": "Fang Yuan vs Li Huang (p2).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1cljBrXr6hW4JygYcZnIc6cyJ955kZDuG",
+      "image": "/assets/collection/art-0eb8ab35201d3233.webp",
+      "thumbnail": "/assets/collection/art-0eb8ab35201d3233-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-a4e462dd145f54a7",
+      "title": "Reverend Insanity artwork 121",
+      "originalFilename": "Fang Yuan vs Li Huang (p3).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1_WjaGbtC1vH3Sl79cVvqH9KWJSL9F2Um",
+      "image": "/assets/collection/art-a4e462dd145f54a7.webp",
+      "thumbnail": "/assets/collection/art-a4e462dd145f54a7-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-93c78daece335c80",
+      "title": "Reverend Insanity artwork 122",
+      "originalFilename": "Fang Yuan vs Li Huang (p4).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1_3YZBAEQ1irbQ0ygg2Ce-DqyLP_BbQYo",
+      "image": "/assets/collection/art-93c78daece335c80.webp",
+      "thumbnail": "/assets/collection/art-93c78daece335c80-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-95b8f35cbac908fd",
+      "title": "Reverend Insanity artwork 123",
+      "originalFilename": "Fang Yuan vs Li Huang (p5).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1AdeYfv49rbM18-uDgFE5Cg65JOF77jJt",
+      "image": "/assets/collection/art-95b8f35cbac908fd.webp",
+      "thumbnail": "/assets/collection/art-95b8f35cbac908fd-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-d1ef2239471ad406",
+      "title": "Reverend Insanity artwork 124",
+      "originalFilename": "Fang Yuan vs Li Huang (p6).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1zLB23h8Tf3SKRzx4J4SgltPQjl0g5D7F",
+      "image": "/assets/collection/art-d1ef2239471ad406.webp",
+      "thumbnail": "/assets/collection/art-d1ef2239471ad406-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-c4363a16b07dabe6",
+      "title": "Reverend Insanity artwork 125",
+      "originalFilename": "Fang Yuan vs Li Huang (p7).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1URMbFA6l-UEU-GN9AgI3zJb-zEAxNaAy",
+      "image": "/assets/collection/art-c4363a16b07dabe6.webp",
+      "thumbnail": "/assets/collection/art-c4363a16b07dabe6-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-5a13590255d4454d",
+      "title": "Reverend Insanity artwork 126",
+      "originalFilename": "Fang Yuan vs Li Huang (p8).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12mgBF78KWfemd8D7LX_3nmwM5MJ5-num",
+      "image": "/assets/collection/art-5a13590255d4454d.webp",
+      "thumbnail": "/assets/collection/art-5a13590255d4454d-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-b6e5968dda7a72e3",
+      "title": "Reverend Insanity artwork 127",
+      "originalFilename": "Fang Yuan vs Li Huang (p9).jpg",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1uLDSdhQBz4CM7klKymrAxYPsblh7lr4L",
+      "image": "/assets/collection/art-b6e5968dda7a72e3.webp",
+      "thumbnail": "/assets/collection/art-b6e5968dda7a72e3-thumb.webp",
+      "dimensions": [
+        5120,
+        2880
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-3bb75b656bd3a4f8",
+      "title": "Reverend Insanity artwork 128",
+      "originalFilename": "Fang Yuan vs Li Huang (p10).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1jNfnAQTPND3CcmhrRZnPWp0532hGLEu2",
+      "image": "/assets/collection/art-3bb75b656bd3a4f8.webp",
+      "thumbnail": "/assets/collection/art-3bb75b656bd3a4f8-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-259b44a2ecb668f3",
+      "title": "Reverend Insanity artwork 129",
+      "originalFilename": "Fang Yuan vs Li Huang (p11).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Ht8vjiBVggkFSmdXUxgx5ReDi0YrRm17",
+      "image": "/assets/collection/art-259b44a2ecb668f3.webp",
+      "thumbnail": "/assets/collection/art-259b44a2ecb668f3-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-deedf2274d6e3a92",
+      "title": "Reverend Insanity artwork 130",
+      "originalFilename": "Fang Yuan vs Li Huang (p12).jpg",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1DHhT7YWeZv4ErvjSRPGK2FXPsen8lCED",
+      "image": "/assets/collection/art-deedf2274d6e3a92.webp",
+      "thumbnail": "/assets/collection/art-deedf2274d6e3a92-thumb.webp",
+      "dimensions": [
+        5120,
+        2880
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-8d0621a04c913b03",
+      "title": "Reverend Insanity artwork 131",
+      "originalFilename": "Fang Yuan vs Li Huang (p13).jpg",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "17oAWA4AyRuPKAS1Kterl7zJMaKcAtip2",
+      "image": "/assets/collection/art-8d0621a04c913b03.webp",
+      "thumbnail": "/assets/collection/art-8d0621a04c913b03-thumb.webp",
+      "dimensions": [
+        10890,
+        6110
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-8eb9ca5e219102db",
+      "title": "Reverend Insanity artwork 132",
+      "originalFilename": "Fang Yuan vs Li Huang (p14).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1bhacYB9PD0tKSvO1G3N-as9DlN5tlVpM",
+      "image": "/assets/collection/art-8eb9ca5e219102db.webp",
+      "thumbnail": "/assets/collection/art-8eb9ca5e219102db-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-bfef93d69905249b",
+      "title": "Reverend Insanity artwork 133",
+      "originalFilename": "Fang Yuan vs Li Huang (p15).jpg",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "116AYHYEWcEveGjXoup-u4wU-Ochqipz2",
+      "image": "/assets/collection/art-bfef93d69905249b.webp",
+      "thumbnail": "/assets/collection/art-bfef93d69905249b-thumb.webp",
+      "dimensions": [
+        10890,
+        6110
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-0705382ad433b71f",
+      "title": "Reverend Insanity artwork 134",
+      "originalFilename": "Fang Yuan vs Li Huang (p16).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1VJuqLDzNZnlafoWZodqO-jUf9g9Kvrhw",
+      "image": "/assets/collection/art-0705382ad433b71f.webp",
+      "thumbnail": "/assets/collection/art-0705382ad433b71f-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-2d4ed08ae740f7b6",
+      "title": "Reverend Insanity artwork 135",
+      "originalFilename": "Fang Yuan vs Li Huang (p17).jpg",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1QDd88TXtcqoNqKkIq-jGax3tYwbkjUO8",
+      "image": "/assets/collection/art-2d4ed08ae740f7b6.webp",
+      "thumbnail": "/assets/collection/art-2d4ed08ae740f7b6-thumb.webp",
+      "dimensions": [
+        10890,
+        6110
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-5cebb160eec399be",
+      "title": "Reverend Insanity artwork 136",
+      "originalFilename": "Fang Yuan vs Li Huang (p18).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1CfF_SzLpWq9VHts8aR0_hUs0lSnf3aLf",
+      "image": "/assets/collection/art-5cebb160eec399be.webp",
+      "thumbnail": "/assets/collection/art-5cebb160eec399be-thumb.webp",
+      "dimensions": [
+        5760,
+        3240
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-b372fac77840624a",
+      "title": "Reverend Insanity artwork 137",
+      "originalFilename": "Fang Yuan vs Li Huang (p19).jpg",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18shYDU9BehREgcXgM5pCYypc9bFX5zju",
+      "image": "/assets/collection/art-b372fac77840624a.webp",
+      "thumbnail": "/assets/collection/art-b372fac77840624a-thumb.webp",
+      "dimensions": [
+        5120,
+        2880
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-a8a620409bae8dec",
+      "title": "Reverend Insanity artwork 138",
+      "originalFilename": "Red Lotus past 1.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1-OTybF1a8tkaSmnIBplM8pJRnFke2WXg",
+      "image": "/assets/collection/art-a8a620409bae8dec.webp",
+      "thumbnail": "/assets/collection/art-a8a620409bae8dec-thumb.webp",
+      "dimensions": [
+        3776,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-a5ac4d00b88c1249",
+      "title": "Reverend Insanity artwork 139",
+      "originalFilename": "Red Lotus past 2.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "16SdLxyFPKnXDHLaskkPkXxWuuSIDwLkD",
+      "image": "/assets/collection/art-a5ac4d00b88c1249.webp",
+      "thumbnail": "/assets/collection/art-a5ac4d00b88c1249-thumb.webp",
+      "dimensions": [
+        3826,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-b64a26c09f4f97b6",
+      "title": "Reverend Insanity artwork 140",
+      "originalFilename": "Red Lotus past 3.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1yPcGs1n-B9IRmnNg_O3EfsRT5PeeMxVV",
+      "image": "/assets/collection/art-b64a26c09f4f97b6.webp",
+      "thumbnail": "/assets/collection/art-b64a26c09f4f97b6-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-cb39a61938125c05",
+      "title": "Reverend Insanity artwork 141",
+      "originalFilename": "Red Lotus past 4.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1V9n-C_ereeOtQIQIhALXPXR1CeaA4XyN",
+      "image": "/assets/collection/art-cb39a61938125c05.webp",
+      "thumbnail": "/assets/collection/art-cb39a61938125c05-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-7eda5534cfc58f10",
+      "title": "Reverend Insanity artwork 142",
+      "originalFilename": "Red Lotus past 5.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1KFEo5JIqQM1AVN7CrxUVaARIRMHx6cTZ",
+      "image": "/assets/collection/art-7eda5534cfc58f10.webp",
+      "thumbnail": "/assets/collection/art-7eda5534cfc58f10-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-04005ded2acddcd9",
+      "title": "Reverend Insanity artwork 143",
+      "originalFilename": "Red Lotus past 6.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1oHr9Y_TSjG3RCy0-YXFWGctjooJVt4ML",
+      "image": "/assets/collection/art-04005ded2acddcd9.webp",
+      "thumbnail": "/assets/collection/art-04005ded2acddcd9-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-97d1065a94d70f0d",
+      "title": "Reverend Insanity artwork 144",
+      "originalFilename": "Red Lotus past 7.jpg",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "19Q_Ohenz7iAGuiJ-JaDEzcZ0xO35AZE4",
+      "image": "/assets/collection/art-97d1065a94d70f0d.webp",
+      "thumbnail": "/assets/collection/art-97d1065a94d70f0d-thumb.webp",
+      "dimensions": [
+        6447,
+        4317
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-79cf841e5f907076",
+      "title": "Reverend Insanity artwork 145",
+      "originalFilename": "Red Lotus past 8.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1H8zLFJME5wR-JWOcysmIzyg7eoYnYMjw",
+      "image": "/assets/collection/art-79cf841e5f907076.webp",
+      "thumbnail": "/assets/collection/art-79cf841e5f907076-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-caebb227fe3b683e",
+      "title": "Reverend Insanity artwork 146",
+      "originalFilename": "Red Lotus past 9.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1jTHAyEp_NReWgQnoYeZz5SKdguic8y5S",
+      "image": "/assets/collection/art-caebb227fe3b683e.webp",
+      "thumbnail": "/assets/collection/art-caebb227fe3b683e-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-032fe0dd075d1ff9",
+      "title": "Reverend Insanity artwork 147",
+      "originalFilename": "Red Lotus past 10.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1uKqWEbxzYaYupbHW4yToEqVd15AKtxj9",
+      "image": "/assets/collection/art-032fe0dd075d1ff9.webp",
+      "thumbnail": "/assets/collection/art-032fe0dd075d1ff9-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-ebafc529d0d28cab",
+      "title": "Reverend Insanity artwork 148",
+      "originalFilename": "Red Lotus past 11.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1a5kCLU9W1MYeXlQ3KddskLOQn3E_GHLm",
+      "image": "/assets/collection/art-ebafc529d0d28cab.webp",
+      "thumbnail": "/assets/collection/art-ebafc529d0d28cab-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-d865ca7584db55a9",
+      "title": "Reverend Insanity artwork 149",
+      "originalFilename": "Red Lotus past 12.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Sb9sSfvXahbWSdIqB4GEwIng2_MneQpN",
+      "image": "/assets/collection/art-d865ca7584db55a9.webp",
+      "thumbnail": "/assets/collection/art-d865ca7584db55a9-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-f7843fd86a47db55",
+      "title": "Reverend Insanity artwork 150",
+      "originalFilename": "Red Lotus past 13.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1UE0QUuPslkDH-A0tvfCprvY0hr3-qeWB",
+      "image": "/assets/collection/art-f7843fd86a47db55.webp",
+      "thumbnail": "/assets/collection/art-f7843fd86a47db55-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-835f72fc70f1eff4",
+      "title": "Reverend Insanity artwork 151",
+      "originalFilename": "Red Lotus past 14.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "13OyVTsPagkDaYVfQsd4XCMfgKhCK2y3i",
+      "image": "/assets/collection/art-835f72fc70f1eff4.webp",
+      "thumbnail": "/assets/collection/art-835f72fc70f1eff4-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-77da25e62a897242",
+      "title": "Reverend Insanity artwork 152",
+      "originalFilename": "Red Lotus past 15.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1-yen88I2nPBJguCzJMu4VD8ZLhhih956",
+      "image": "/assets/collection/art-77da25e62a897242.webp",
+      "thumbnail": "/assets/collection/art-77da25e62a897242-thumb.webp",
+      "dimensions": [
+        3818,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-36480307b9328ed2",
+      "title": "Reverend Insanity artwork 153",
+      "originalFilename": "Red Lotus past 16.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1sWD1pLXxOm9pzUby4RK6ip7tjniCSeAv",
+      "image": "/assets/collection/art-36480307b9328ed2.webp",
+      "thumbnail": "/assets/collection/art-36480307b9328ed2-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-681f19b58f6be8b5",
+      "title": "Reverend Insanity artwork 154",
+      "originalFilename": "Red Lotus past 17.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1k6ek3zLLQOA8KSC8ndrmJ4431OQLc2S6",
+      "image": "/assets/collection/art-681f19b58f6be8b5.webp",
+      "thumbnail": "/assets/collection/art-681f19b58f6be8b5-thumb.webp",
+      "dimensions": [
+        3816,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-d1264885e4feabe4",
+      "title": "Reverend Insanity artwork 155",
+      "originalFilename": "Red Lotus past 18.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1crZ5YtWERbUzVZ1FA9GT_iOwJEzHPkq5",
+      "image": "/assets/collection/art-d1264885e4feabe4.webp",
+      "thumbnail": "/assets/collection/art-d1264885e4feabe4-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-3bbf767b4543aba7",
+      "title": "Reverend Insanity artwork 156",
+      "originalFilename": "Red Lotus past 19.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1BMsTvJOpPHbiM3KIPo3akHSp7i9Bmp91",
+      "image": "/assets/collection/art-3bbf767b4543aba7.webp",
+      "thumbnail": "/assets/collection/art-3bbf767b4543aba7-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-15055d81b68ef512",
+      "title": "Reverend Insanity artwork 157",
+      "originalFilename": "Red Lotus past 20.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1fT1WnZbHQuxes3hxc7QnOc5qGHPMxfGD",
+      "image": "/assets/collection/art-15055d81b68ef512.webp",
+      "thumbnail": "/assets/collection/art-15055d81b68ef512-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-1423bf79e3c0113c",
+      "title": "Reverend Insanity artwork 158",
+      "originalFilename": "Red Lotus past 21.jpg",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1m_HsYwDk1RkFkv3HLm6sRdYW7v2bYcAW",
+      "image": "/assets/collection/art-1423bf79e3c0113c.webp",
+      "thumbnail": "/assets/collection/art-1423bf79e3c0113c-thumb.webp",
+      "dimensions": [
+        7700,
+        5281
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-f9e97a45a573c526",
+      "title": "Reverend Insanity artwork 159",
+      "originalFilename": "Red Lotus past 22.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1vWAuTalIUxJHQZgTpVlyEbaq4mTs3YJG",
+      "image": "/assets/collection/art-f9e97a45a573c526.webp",
+      "thumbnail": "/assets/collection/art-f9e97a45a573c526-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-c153191eea39a109",
+      "title": "Reverend Insanity artwork 160",
+      "originalFilename": "Red Lotus past 23.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12adWh6QqTrADvE0kqKMiKDmv8Hd1WTBu",
+      "image": "/assets/collection/art-c153191eea39a109.webp",
+      "thumbnail": "/assets/collection/art-c153191eea39a109-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-6f3d8f3139c7aadc",
+      "title": "Reverend Insanity artwork 161",
+      "originalFilename": "Red Lotus past 24.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1YMUj3filKFsmKq6SKh32vyhEJf2OuKE5",
+      "image": "/assets/collection/art-6f3d8f3139c7aadc.webp",
+      "thumbnail": "/assets/collection/art-6f3d8f3139c7aadc-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-bae90dd9477479fb",
+      "title": "Reverend Insanity artwork 162",
+      "originalFilename": "Red Lotus past 25.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1jK2xJ12t7fwh-zEgwUz3dezQM01woAML",
+      "image": "/assets/collection/art-bae90dd9477479fb.webp",
+      "thumbnail": "/assets/collection/art-bae90dd9477479fb-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-669d6d4666c55009",
+      "title": "Reverend Insanity artwork 163",
+      "originalFilename": "Red Lotus past 26.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1kWD_uXM18a72MMUMvx-gRQYZkcQcUXd3",
+      "image": "/assets/collection/art-669d6d4666c55009.webp",
+      "thumbnail": "/assets/collection/art-669d6d4666c55009-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-01b40d3ae144785a",
+      "title": "Reverend Insanity artwork 164",
+      "originalFilename": "Red Lotus past 27.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "13PXQvuLfzItxJxxYT6YoVxc1FlCXlsrm",
+      "image": "/assets/collection/art-01b40d3ae144785a.webp",
+      "thumbnail": "/assets/collection/art-01b40d3ae144785a-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-8686a2830be411ed",
+      "title": "Reverend Insanity artwork 165",
+      "originalFilename": "Red Lotus past 28.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1qHd-pA6B1WE4SRUQ8Et_pvtkd_Vlzinl",
+      "image": "/assets/collection/art-8686a2830be411ed.webp",
+      "thumbnail": "/assets/collection/art-8686a2830be411ed-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-1a542546ca2ca12b",
+      "title": "Reverend Insanity artwork 166",
+      "originalFilename": "Red Lotus past 29.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1aRDgnCpw0TKGm6MWiMw6O0n6baikJUkM",
+      "image": "/assets/collection/art-1a542546ca2ca12b.webp",
+      "thumbnail": "/assets/collection/art-1a542546ca2ca12b-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-9ceb2137d21ba4df",
+      "title": "Reverend Insanity artwork 167",
+      "originalFilename": "Red Lotus past 30.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "19Q7kh9gro5kLAlZcxR1Nqo6bz8z9cn4A",
+      "image": "/assets/collection/art-9ceb2137d21ba4df.webp",
+      "thumbnail": "/assets/collection/art-9ceb2137d21ba4df-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-0a1822f8eacca4f1",
+      "title": "Reverend Insanity artwork 168",
+      "originalFilename": "Red Lotus past 31.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18tbBgl68nZhfv3yZ0p0cJSrWYese0Hk6",
+      "image": "/assets/collection/art-0a1822f8eacca4f1.webp",
+      "thumbnail": "/assets/collection/art-0a1822f8eacca4f1-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-47149abd879e67ad",
+      "title": "Reverend Insanity artwork 169",
+      "originalFilename": "Red Lotus past 32.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1D97rC6_dAz6RWDlw_zxqIchs7hELvjtE",
+      "image": "/assets/collection/art-47149abd879e67ad.webp",
+      "thumbnail": "/assets/collection/art-47149abd879e67ad-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-e3f83af3ad3f013e",
+      "title": "Reverend Insanity artwork 170",
+      "originalFilename": "Red Lotus past 33.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1kxs4y6eICY533zxPNeMSEoqcaPRy8RpY",
+      "image": "/assets/collection/art-e3f83af3ad3f013e.webp",
+      "thumbnail": "/assets/collection/art-e3f83af3ad3f013e-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-4cf87abc4e6991f7",
+      "title": "Reverend Insanity artwork 171",
+      "originalFilename": "Red Lotus past 34.png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1cx3GxQ-ioFDB8joFbPzDFfP-aQedTEP4",
+      "image": "/assets/collection/art-4cf87abc4e6991f7.webp",
+      "thumbnail": "/assets/collection/art-4cf87abc4e6991f7-thumb.webp",
+      "dimensions": [
+        3838,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-5cd07d974010e8df",
+      "title": "Reverend Insanity artwork 172",
+      "originalFilename": "Great Love chibi (official art).png",
+      "artist": "artist-101",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1ajhe1AUtLEFz-YYhuxkX_00_o7BnHXUc",
+      "image": "/assets/collection/art-5cd07d974010e8df.webp",
+      "thumbnail": "/assets/collection/art-5cd07d974010e8df-thumb.webp",
+      "dimensions": [
+        1000,
+        1209
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-974a00fa409769c8",
+      "title": "Reverend Insanity artwork 4",
+      "originalFilename": "A great era is about to begin. These ten years of lifespan are more than enough!.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "15_Bj15qMa_di6k0c8C-G3rKUS-wcZlCl",
+      "image": "/assets/collection/art-974a00fa409769c8.webp",
+      "thumbnail": "/assets/collection/art-974a00fa409769c8-thumb.webp",
+      "dimensions": [
+        9607,
+        5315
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-2902f2bd803e2b8b",
+      "title": "Reverend Insanity artwork 5",
+      "originalFilename": "Bai Ning Bing (p1).jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1CLcI4XYTcyUIdixxs7E-xcf1nPfwNzkq",
+      "image": "/assets/collection/art-2902f2bd803e2b8b.webp",
+      "thumbnail": "/assets/collection/art-2902f2bd803e2b8b-thumb.webp",
+      "dimensions": [
+        13923,
+        8613
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-bdd766f33fc01036",
+      "title": "Reverend Insanity artwork 6",
+      "originalFilename": "Bai Ning Bing (p2).jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Tl1vdanXrmc9pmkLAMywWydPTHRbLB-M",
+      "image": "/assets/collection/art-bdd766f33fc01036.webp",
+      "thumbnail": "/assets/collection/art-bdd766f33fc01036-thumb.webp",
+      "dimensions": [
+        13923,
+        8613
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-a6d47f005fa3f5a3",
+      "title": "Reverend Insanity artwork 7",
+      "originalFilename": "Bai Ning Bing.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1OQPssezlcAJRNQvfq8_bdxG2jiOy5BTZ",
+      "image": "/assets/collection/art-a6d47f005fa3f5a3.webp",
+      "thumbnail": "/assets/collection/art-a6d47f005fa3f5a3-thumb.webp",
+      "dimensions": [
+        8000,
+        4500
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-a735cfc9b12829ec",
+      "title": "Reverend Insanity artwork 8",
+      "originalFilename": "Duke Long Fate War Death (p1).jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18pveHzs6VmpMCQ2qzBJ9Z0DKryjm2CZk",
+      "image": "/assets/collection/art-a735cfc9b12829ec.webp",
+      "thumbnail": "/assets/collection/art-a735cfc9b12829ec-thumb.webp",
+      "dimensions": [
+        11887,
+        5482
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-15664cb357c0cf76",
+      "title": "Reverend Insanity artwork 9",
+      "originalFilename": "Duke Long Fate War Death (p2).jpeg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1UljQ_LEnlwSD0pxXVRn7Wu9Vg7GLLaSx",
+      "image": "/assets/collection/art-15664cb357c0cf76.webp",
+      "thumbnail": "/assets/collection/art-15664cb357c0cf76-thumb.webp",
+      "dimensions": [
+        2816,
+        1440
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-53017bc177408226",
+      "title": "Reverend Insanity artwork 10",
+      "originalFilename": "Fang Yuan and Feng Jiu Ge vs Wu Yong.webp",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1E1CVk9zRoxG5DCIudVBspHaoguLUswD9",
+      "image": "/assets/collection/art-53017bc177408226.webp",
+      "thumbnail": "/assets/collection/art-53017bc177408226-thumb.webp",
+      "dimensions": [
+        2924,
+        1440
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-60bd24143cd45c92",
+      "title": "Reverend Insanity artwork 11",
+      "originalFilename": "Fang Yuan And His Clones (p1).jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1j4-kk3ef6f8Cl_lRZgvV0Q6XZ4VhQF_C",
+      "image": "/assets/collection/art-60bd24143cd45c92.webp",
+      "thumbnail": "/assets/collection/art-60bd24143cd45c92-thumb.webp",
+      "dimensions": [
+        14496,
+        6612
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-29790cd1cc21aad4",
+      "title": "Reverend Insanity artwork 12",
+      "originalFilename": "Fang Yuan And His Clones (p2).jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1egLRyWmDOppW4FPuv74zGIcrzQ40E1BU",
+      "image": "/assets/collection/art-29790cd1cc21aad4.webp",
+      "thumbnail": "/assets/collection/art-29790cd1cc21aad4-thumb.webp",
+      "dimensions": [
+        14999,
+        7128
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-8a0161b31f4273b4",
+      "title": "Reverend Insanity artwork 13",
+      "originalFilename": "Fang Yuan Blood Skull Gu.png",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Uprp7LFLs2kCJupk2YPdaQgqLnwZSWqK",
+      "image": "/assets/collection/art-8a0161b31f4273b4.webp",
+      "thumbnail": "/assets/collection/art-8a0161b31f4273b4-thumb.webp",
+      "dimensions": [
+        1915,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-c390ff9da6f09d9b",
+      "title": "Reverend Insanity artwork 14",
+      "originalFilename": "Fang Yuan Chapter 1.png",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Ep7m8MTGVr_35E17TpWFVDxkysa56czT",
+      "image": "/assets/collection/art-c390ff9da6f09d9b.webp",
+      "thumbnail": "/assets/collection/art-c390ff9da6f09d9b-thumb.webp",
+      "dimensions": [
+        2389,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-929a1a61da4cc13d",
+      "title": "Reverend Insanity artwork 15",
+      "originalFilename": "Fang Yuan Death First Fate War (p1).jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1tsN4-WTXH14Dww7X99IGFYsnC4-d0nov",
+      "image": "/assets/collection/art-929a1a61da4cc13d.webp",
+      "thumbnail": "/assets/collection/art-929a1a61da4cc13d-thumb.webp",
+      "dimensions": [
+        11872,
+        5750
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-56aa7512d035bae4",
+      "title": "Reverend Insanity artwork 16",
+      "originalFilename": "Fang Yuan Death First Fate War (p2) - Limitless vs Xing Su.png",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1CmN9Ykpd72n8WQuKgMWtjUyiVw2CtYXA",
+      "image": "/assets/collection/art-56aa7512d035bae4.webp",
+      "thumbnail": "/assets/collection/art-56aa7512d035bae4-thumb.webp",
+      "dimensions": [
+        1731,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-c5d031c0e3384782",
+      "title": "Reverend Insanity artwork 17",
+      "originalFilename": "Fang Yuan Entrance Fate War (p1).jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1dnXhyPAxUqsSFF7YRxf5j7-_sDgZT9yb",
+      "image": "/assets/collection/art-c5d031c0e3384782.webp",
+      "thumbnail": "/assets/collection/art-c5d031c0e3384782-thumb.webp",
+      "dimensions": [
+        12300,
+        7524
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-0c2b79943090cf11",
+      "title": "Reverend Insanity artwork 18",
+      "originalFilename": "Fang Yuan Entrance Fate War (p2).jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1b7xxT1VxuKcLmFjhIBVqO6NqemH_fNcq",
+      "image": "/assets/collection/art-0c2b79943090cf11.webp",
+      "thumbnail": "/assets/collection/art-0c2b79943090cf11-thumb.webp",
+      "dimensions": [
+        14999,
+        7968
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-cbaf1be8da2e1196",
+      "title": "Reverend Insanity artwork 19",
+      "originalFilename": "Fang Yuan Entrance Fate War (p3) -Limitless Fate War and Star Constellation Fate War.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1PeWWowhwQax2l-C3H-kxwLnNeumI5eQx",
+      "image": "/assets/collection/art-cbaf1be8da2e1196.webp",
+      "thumbnail": "/assets/collection/art-cbaf1be8da2e1196-thumb.webp",
+      "dimensions": [
+        13727,
+        8236
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-007460422de44853",
+      "title": "Reverend Insanity artwork 20",
+      "originalFilename": "Fang Yuan Entrance Fate War (p4) -Limitless Fate War.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1822zmG1MI-JVy7OKslPk4QZ3ZcdAi3bd",
+      "image": "/assets/collection/art-007460422de44853.webp",
+      "thumbnail": "/assets/collection/art-007460422de44853-thumb.webp",
+      "dimensions": [
+        11310,
+        6000
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-7b504a0b59e033bd",
+      "title": "Reverend Insanity artwork 21",
+      "originalFilename": "Fang Yuan Entrance Fate War (p5) -Star Constellation Fate War.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1TPrgdB1G5iT1mUlcmkVEOpXb5XZsRAwl",
+      "image": "/assets/collection/art-7b504a0b59e033bd.webp",
+      "thumbnail": "/assets/collection/art-7b504a0b59e033bd-thumb.webp",
+      "dimensions": [
+        10000,
+        6000
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-25577b95561eb34d",
+      "title": "Reverend Insanity artwork 22",
+      "originalFilename": "Fang Yuan Protection Seal.png",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1o85Nr-JbtdExecH6Ld6H2s-M4CHbo5W6",
+      "image": "/assets/collection/art-25577b95561eb34d.webp",
+      "thumbnail": "/assets/collection/art-25577b95561eb34d-thumb.webp",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-e18dd516c9573d0d",
+      "title": "Reverend Insanity artwork 23",
+      "originalFilename": "Fang Yuan Refine Fixed Immortal Travel Gu.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "19igVx3c_tYMv-cDS456JAxqeTxCdt568",
+      "image": "/assets/collection/art-e18dd516c9573d0d.webp",
+      "thumbnail": "/assets/collection/art-e18dd516c9573d0d-thumb.webp",
+      "dimensions": [
+        8918,
+        5453
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-231242cc8e8c27ec",
+      "title": "Reverend Insanity artwork 24",
+      "originalFilename": "Fang Yuan Reverse Flow River.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "13YjGnOh87T74YqyiBcwifLlzS3pjphVQ",
+      "image": "/assets/collection/art-231242cc8e8c27ec.webp",
+      "thumbnail": "/assets/collection/art-231242cc8e8c27ec-thumb.webp",
+      "dimensions": [
+        1877,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-f4d51bead5507c19",
+      "title": "Reverend Insanity artwork 25",
+      "originalFilename": "Fang Yuan Sword Dragon vs Ye Lui Qun Xing.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wxg-lyQ1q5zxfN86_92g8MeT1KbrWjFO",
+      "image": "/assets/collection/art-f4d51bead5507c19.webp",
+      "thumbnail": "/assets/collection/art-f4d51bead5507c19-thumb.webp",
+      "dimensions": [
+        1987,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-aa0a53eb1e5a0424",
+      "title": "Reverend Insanity artwork 26",
+      "originalFilename": "Fang Yuan vs Fang Zheng (p1).jpeg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1YUXxhcyivWAyvqITvJodZcMEw2BhrZle",
+      "image": "/assets/collection/art-aa0a53eb1e5a0424.webp",
+      "thumbnail": "/assets/collection/art-aa0a53eb1e5a0424-thumb.webp",
+      "dimensions": [
+        2590,
+        1440
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-d91cada61e8f426f",
+      "title": "Reverend Insanity artwork 27",
+      "originalFilename": "Fang Yuan vs Fang Zheng (p2).jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "14E3X4CVwQtMBE892hjs4Fzlzbo_eozYv",
+      "image": "/assets/collection/art-d91cada61e8f426f.webp",
+      "thumbnail": "/assets/collection/art-d91cada61e8f426f-thumb.webp",
+      "dimensions": [
+        11680,
+        6271
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-5711f2844178ee45",
+      "title": "Reverend Insanity artwork 28",
+      "originalFilename": "Fang Yuan Year Beast Invocation - Immortal Killer Move - Year Beast Summoning.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1sRJQHCdw4_6-Dzp0SLnshq--IpAsi7-U",
+      "image": "/assets/collection/art-5711f2844178ee45.webp",
+      "thumbnail": "/assets/collection/art-5711f2844178ee45-thumb.webp",
+      "dimensions": [
+        14198,
+        5929
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-28b8c7cd7ece6c74",
+      "title": "Reverend Insanity artwork 29",
+      "originalFilename": "Feng Jiu Ge Past.jpg",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Z1XWi1dh_Cr3OHEEa4PFbHOz4mxe7Acd",
+      "image": "/assets/collection/art-28b8c7cd7ece6c74.webp",
+      "thumbnail": "/assets/collection/art-28b8c7cd7ece6c74-thumb.webp",
+      "dimensions": [
+        8912,
+        4608
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-93bad1b3b7aab6d8",
+      "title": "Reverend Insanity artwork 30",
+      "originalFilename": "Feng Jiu Ge vs Fang Yuan Sword Dragon.png",
+      "artist": "artist-103",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "11ZXM4gLLI7XZa36y9575qevmDU-km6Gn",
+      "image": "/assets/collection/art-93bad1b3b7aab6d8.webp",
+      "thumbnail": "/assets/collection/art-93bad1b3b7aab6d8-thumb.webp",
+      "dimensions": [
+        1891,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-f840d2230087fb37",
+      "title": "Reverend Insanity artwork 4",
+      "originalFilename": "Bai Ning Bing Chapter 209.png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1qGemVU1HlF0PXZmPx0pVBXa-nTJ8Lqe5",
+      "image": "/assets/collection/art-f840d2230087fb37.webp",
+      "thumbnail": "/assets/collection/art-f840d2230087fb37-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-1f605b8e7c9bd392",
+      "title": "Reverend Insanity artwork 5",
+      "originalFilename": "Bai Ning Bing Dragonman.png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1_nIT7xBIVE08iC8kBKDuHvZCcm7t72LR",
+      "image": "/assets/collection/art-1f605b8e7c9bd392.webp",
+      "thumbnail": "/assets/collection/art-1f605b8e7c9bd392-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-dc408db420182ca2",
+      "title": "Reverend Insanity artwork 6",
+      "originalFilename": "Bai Ning Bing Male.png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1yu6wiIYNUPS9mwwhNUQCNzpVM8jCyv6n",
+      "image": "/assets/collection/art-dc408db420182ca2.webp",
+      "thumbnail": "/assets/collection/art-dc408db420182ca2-thumb.webp",
+      "dimensions": [
+        2150,
+        3820
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-a7607e84cdcb22b1",
+      "title": "Reverend Insanity artwork 7",
+      "originalFilename": "Bai Ning Bing.jpeg",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1iUgsp35nU05SuLIvrlG5Cr0EX-WEjkcR",
+      "image": "/assets/collection/art-a7607e84cdcb22b1.webp",
+      "thumbnail": "/assets/collection/art-a7607e84cdcb22b1-thumb.webp",
+      "dimensions": [
+        2150,
+        3820
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-e0d2f1ae3fea1b1a",
+      "title": "Reverend Insanity artwork 8",
+      "originalFilename": "Fang Yuan and Bai Ning Bing - Three king inheritance (Glenn Rane art ref).png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Rhw551aUkqmrqgLTz_cEqgmuEsuGfK2t",
+      "image": "/assets/collection/art-e0d2f1ae3fea1b1a.webp",
+      "thumbnail": "/assets/collection/art-e0d2f1ae3fea1b1a-thumb.webp",
+      "dimensions": [
+        3325,
+        2357
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-00adca66d46d6510",
+      "title": "Reverend Insanity artwork 9",
+      "originalFilename": "Fang Yuan and Bai Ning Bing Chapter 169.png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1olK6NSxDZ-PzEYhLtsArqNJyoWTdRw7p",
+      "image": "/assets/collection/art-00adca66d46d6510.webp",
+      "thumbnail": "/assets/collection/art-00adca66d46d6510-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-50a6a52eb38bb16b",
+      "title": "Reverend Insanity artwork 10",
+      "originalFilename": "Fang Yuan and Bai Ning Bing Cook Children.png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18_92cPHtGvfYdEtkpBgDs3hBROAaoNd7",
+      "image": "/assets/collection/art-50a6a52eb38bb16b.webp",
+      "thumbnail": "/assets/collection/art-50a6a52eb38bb16b-thumb.webp",
+      "dimensions": [
+        3555,
+        2551
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-2a7de3b11fa6afa2",
+      "title": "Reverend Insanity artwork 11",
+      "originalFilename": "Fang Yuan and Fang Zheng.png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1bXe4FCi_5Wix2P3vXWT4T9Ur5IPa0cx_",
+      "image": "/assets/collection/art-2a7de3b11fa6afa2.webp",
+      "thumbnail": "/assets/collection/art-2a7de3b11fa6afa2-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-72b9d65344526586",
+      "title": "Reverend Insanity artwork 12",
+      "originalFilename": "Fang Yuan and Gu Yue Yao Le v1.jpeg",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1LJlntpEcGLEQn9gZ3ANLevXqmlgJPIBZ",
+      "image": "/assets/collection/art-72b9d65344526586.webp",
+      "thumbnail": "/assets/collection/art-72b9d65344526586-thumb.webp",
+      "dimensions": [
+        3820,
+        2150
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-2c973c3d2da5478f",
+      "title": "Reverend Insanity artwork 13",
+      "originalFilename": "Fang Yuan and Gu Yue Yao Le v2.png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12C9ad5N8I-ee7_Ed13cycLcJ8NxqejHV",
+      "image": "/assets/collection/art-2c973c3d2da5478f.webp",
+      "thumbnail": "/assets/collection/art-2c973c3d2da5478f-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-c159743bf3f4a13a",
+      "title": "Reverend Insanity artwork 14",
+      "originalFilename": "Fang Yuan and Little Hu Dang Hun Mountain.jpg",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1v2gXdY3NNsP1LYiYClojq5Mo3z9MaWoS",
+      "image": "/assets/collection/art-c159743bf3f4a13a.webp",
+      "thumbnail": "/assets/collection/art-c159743bf3f4a13a-thumb.webp",
+      "dimensions": [
+        3820,
+        2150
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-ae49dec720c9e90d",
+      "title": "Reverend Insanity artwork 15",
+      "originalFilename": "Fang Yuan and Red Lotus Maid Cat.jpeg",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1kJyM-84r2sDK3SowBru7JGmr4Bqi5GDf",
+      "image": "/assets/collection/art-ae49dec720c9e90d.webp",
+      "thumbnail": "/assets/collection/art-ae49dec720c9e90d-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-797144f9c9f3134a",
+      "title": "Reverend Insanity artwork 16",
+      "originalFilename": "Fang Yuan and Treasure lotus.jpeg",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1fvEXgVgIx5L08-X1TeiNqzWNqRSQ14bx",
+      "image": "/assets/collection/art-797144f9c9f3134a.webp",
+      "thumbnail": "/assets/collection/art-797144f9c9f3134a-thumb.webp",
+      "dimensions": [
+        2150,
+        3820
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-897af48333e6f1cc",
+      "title": "Reverend Insanity artwork 17",
+      "originalFilename": "Fang Yuan and Xie han Mo.png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1EXsWYuVR58hArN22OS3JSm0P0WbHEjG-",
+      "image": "/assets/collection/art-897af48333e6f1cc.webp",
+      "thumbnail": "/assets/collection/art-897af48333e6f1cc-thumb.webp",
+      "dimensions": [
+        3820,
+        2150
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-6623b39e12707236",
+      "title": "Reverend Insanity artwork 18",
+      "originalFilename": "Fang Yuan Blood Flower (Chapter 361).png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1rCA7H4LUUyM88PHLi--n4ZhaddAbsuVS",
+      "image": "/assets/collection/art-6623b39e12707236.webp",
+      "thumbnail": "/assets/collection/art-6623b39e12707236-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-d601a26d25f40f2b",
+      "title": "Reverend Insanity artwork 19",
+      "originalFilename": "Fang Yuan Blood Skull Gu and Bai Ning Bing.jpeg",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1rHIGtGhInCz5IJ0iBv4xSEe_ycl10KSd",
+      "image": "/assets/collection/art-d601a26d25f40f2b.webp",
+      "thumbnail": "/assets/collection/art-d601a26d25f40f2b-thumb.webp",
+      "dimensions": [
+        3840,
+        2570
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true
+    },
+    {
+      "id": "art-14b1d79ce40319f2",
+      "title": "Reverend Insanity artwork 20",
+      "originalFilename": "Fang Yuan Crazed Demon Cave 7th Floor.png",
+      "artist": "artist-104",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "artwork",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wazQ6LsAQwaDeSQn5dEPM7O0_8WB6crk",
+      "image": "/assets/collection/art-14b1d79ce40319f2.webp",
+      "thumbnail": "/assets/collection/art-14b1d79ce40319f2-thumb.webp",
+      "dimensions": [
+        3820,
+        2150
       ],
       "work": "reverend-insanity",
       "spoiler": "unassessed",
