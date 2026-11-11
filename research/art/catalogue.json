@@ -2836,7 +2836,8 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "ordinary-abyss",
@@ -2974,7 +2975,9 @@
       "categories": [
         "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Qin Bai Sheng"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -2990,7 +2993,8 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-zombie",
@@ -3018,7 +3022,8 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "limitless",
@@ -3028,7 +3033,9 @@
       "categories": [
         "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Limitless"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3044,7 +3051,8 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "yi-tian-mountain-1",
@@ -3052,9 +3060,12 @@
       "originalFilename": "Yi Tian Moutain (p1).png",
       "artist": "artist-097",
       "categories": [
+        "locations",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Yi Tian Mountain"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3072,7 +3083,8 @@
       "method": "not assessed",
       "related": [
         "yi-tian-mountain-2"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "yi-tian-mountain-2",
@@ -3080,9 +3092,12 @@
       "originalFilename": "Yi Tian Moutain (p2).png",
       "artist": "artist-097",
       "categories": [
+        "locations",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Yi Tian Mountain"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3100,7 +3115,8 @@
       "method": "not assessed",
       "related": [
         "yi-tian-mountain-1"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "wu-shuai",
@@ -3110,7 +3126,9 @@
       "categories": [
         "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Wu Shuai"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3126,7 +3144,8 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-bai-ning-bing-3",
@@ -3159,7 +3178,8 @@
       "related": [
         "fang-yuan-bai-ning-bing-2",
         "fang-yuan-bai-ning-bing-1"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-bai-ning-bing-2",
@@ -3168,10 +3188,10 @@
       "artist": "artist-097",
       "categories": [
         "characters",
-        "scenes"
+        "scenes",
+        "beasts"
       ],
       "subjects": [
-        "Fang Yuan",
         "Bai Ning Bing"
       ],
       "format": "illustration",
@@ -3192,7 +3212,8 @@
       "related": [
         "fang-yuan-bai-ning-bing-3",
         "fang-yuan-bai-ning-bing-1"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-bai-ning-bing-1",
@@ -3201,11 +3222,11 @@
       "artist": "artist-097",
       "categories": [
         "characters",
-        "scenes"
+        "scenes",
+        "beasts"
       ],
       "subjects": [
-        "Fang Yuan",
-        "Bai Ning Bing"
+        "Fang Yuan"
       ],
       "format": "illustration",
       "volume": null,
@@ -3225,7 +3246,8 @@
       "related": [
         "fang-yuan-bai-ning-bing-3",
         "fang-yuan-bai-ning-bing-2"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-little-beast-king",
@@ -3253,7 +3275,8 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "reckless-savage-fate-war",
@@ -3264,7 +3287,9 @@
         "characters",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Reckless Savage"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3280,7 +3305,8 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "thieving-heaven-killer-move-2",
@@ -3289,9 +3315,12 @@
       "artist": "artist-097",
       "categories": [
         "characters",
-        "scenes"
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Thieving Heaven"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3307,7 +3336,8 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "bo-qing-five-regions",
@@ -3336,7 +3366,8 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "diouer-chang-shan-yin-1",
@@ -3344,13 +3375,10 @@
       "originalFilename": "file-1.webp",
       "artist": "artist-116",
       "categories": [
-        "characters",
-        "scenes"
+        "scenes",
+        "beasts"
       ],
-      "subjects": [
-        "Fang Yuan",
-        "Hei Lou Lan"
-      ],
+      "subjects": [],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3371,7 +3399,8 @@
         "diouer-chang-shan-yin-3",
         "diouer-chang-shan-yin-4",
         "diouer-chang-shan-yin-5"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "diouer-chang-shan-yin-2",
@@ -3379,13 +3408,10 @@
       "originalFilename": "file-2.webp",
       "artist": "artist-116",
       "categories": [
-        "characters",
-        "scenes"
+        "scenes",
+        "beasts"
       ],
-      "subjects": [
-        "Fang Yuan",
-        "Hei Lou Lan"
-      ],
+      "subjects": [],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3406,7 +3432,8 @@
         "diouer-chang-shan-yin-3",
         "diouer-chang-shan-yin-4",
         "diouer-chang-shan-yin-5"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "diouer-chang-shan-yin-3",
@@ -3414,13 +3441,10 @@
       "originalFilename": "file-3.webp",
       "artist": "artist-116",
       "categories": [
-        "characters",
-        "scenes"
+        "scenes",
+        "beasts"
       ],
-      "subjects": [
-        "Fang Yuan",
-        "Hei Lou Lan"
-      ],
+      "subjects": [],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3441,7 +3465,8 @@
         "diouer-chang-shan-yin-2",
         "diouer-chang-shan-yin-4",
         "diouer-chang-shan-yin-5"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "diouer-chang-shan-yin-4",
@@ -3449,13 +3474,10 @@
       "originalFilename": "file-4.webp",
       "artist": "artist-116",
       "categories": [
-        "characters",
-        "scenes"
+        "scenes",
+        "beasts"
       ],
-      "subjects": [
-        "Fang Yuan",
-        "Hei Lou Lan"
-      ],
+      "subjects": [],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3476,7 +3498,8 @@
         "diouer-chang-shan-yin-2",
         "diouer-chang-shan-yin-3",
         "diouer-chang-shan-yin-5"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "diouer-chang-shan-yin-5",
@@ -3484,13 +3507,9 @@
       "originalFilename": "file-5.webp",
       "artist": "artist-116",
       "categories": [
-        "characters",
         "scenes"
       ],
-      "subjects": [
-        "Fang Yuan",
-        "Hei Lou Lan"
-      ],
+      "subjects": [],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3511,7 +3530,8 @@
         "diouer-chang-shan-yin-2",
         "diouer-chang-shan-yin-3",
         "diouer-chang-shan-yin-4"
-      ]
+      ],
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "spectral-soul-4",
@@ -3521,7 +3541,9 @@
       "categories": [
         "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3538,7 +3560,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "spectral-soul-group",
@@ -3548,7 +3571,9 @@
       "categories": [
         "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3565,7 +3590,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-sword-dragon-scene",
@@ -3574,7 +3600,8 @@
       "artist": "artist-097",
       "categories": [
         "characters",
-        "scenes"
+        "scenes",
+        "beasts"
       ],
       "subjects": [
         "Fang Yuan"
@@ -3595,7 +3622,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "ancient-sword-dragon",
@@ -3622,7 +3650,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "thieving-heaven-cave",
@@ -3633,7 +3662,9 @@
         "characters",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Thieving Heaven"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3650,7 +3681,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "spectral-soul-2",
@@ -3660,7 +3692,9 @@
       "categories": [
         "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3677,7 +3711,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "spectral-soul-1",
@@ -3685,9 +3720,12 @@
       "originalFilename": "Spectral Soul 1.png",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "beasts"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3704,7 +3742,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-reverse-flow-2",
@@ -3713,10 +3752,12 @@
       "artist": "artist-097",
       "categories": [
         "characters",
+        "locations",
         "scenes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Reverse Flow River"
       ],
       "format": "illustration",
       "volume": null,
@@ -3734,7 +3775,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-reverse-flow-1",
@@ -3743,10 +3785,12 @@
       "artist": "artist-097",
       "categories": [
         "characters",
+        "locations",
         "scenes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Reverse Flow River"
       ],
       "format": "illustration",
       "volume": null,
@@ -3764,7 +3808,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-scene",
@@ -3794,7 +3839,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-fate-war",
@@ -3824,7 +3870,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-duke-long-2",
@@ -3836,7 +3883,8 @@
         "scenes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Duke Long"
       ],
       "format": "illustration",
       "volume": null,
@@ -3856,7 +3904,8 @@
       "related": [
         "fang-yuan-duke-long-1"
       ],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "fang-yuan-duke-long-1",
@@ -3868,7 +3917,8 @@
         "scenes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Duke Long"
       ],
       "format": "illustration",
       "volume": null,
@@ -3888,7 +3938,8 @@
       "related": [
         "fang-yuan-duke-long-2"
       ],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "chang-shan-yin",
@@ -3898,7 +3949,9 @@
       "categories": [
         "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3915,7 +3968,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "myriad-self-giant-hand",
@@ -3923,7 +3977,8 @@
       "originalFilename": "Myriad Self First Style Giant Hand.png",
       "artist": "artist-097",
       "categories": [
-        "scenes"
+        "scenes",
+        "cultivation"
       ],
       "subjects": [],
       "format": "illustration",
@@ -3942,7 +3997,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "spectral-soul-yi-tian",
@@ -3951,9 +4007,13 @@
       "artist": "artist-097",
       "categories": [
         "characters",
+        "locations",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul",
+        "Yi Tian Mountain"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3970,7 +4030,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "duke-long-scene",
@@ -3981,7 +4042,9 @@
         "characters",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -3998,7 +4061,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "thieving-heaven-killer-move-1",
@@ -4007,9 +4071,12 @@
       "artist": "artist-097",
       "categories": [
         "characters",
-        "scenes"
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Thieving Heaven"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4028,7 +4095,8 @@
       "related": [
         "thieving-heaven-killer-move-2"
       ],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "reverse-flow-river-sequence-1",
@@ -4036,9 +4104,12 @@
       "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p1).png",
       "artist": "artist-097",
       "categories": [
+        "locations",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Reverse Flow River"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4060,7 +4131,8 @@
         "reverse-flow-river-sequence-4",
         "reverse-flow-river-sequence-5"
       ],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "reverse-flow-river-sequence-2",
@@ -4068,9 +4140,12 @@
       "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p2).png",
       "artist": "artist-097",
       "categories": [
+        "locations",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Reverse Flow River"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4092,7 +4167,8 @@
         "reverse-flow-river-sequence-4",
         "reverse-flow-river-sequence-5"
       ],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "reverse-flow-river-sequence-3",
@@ -4100,9 +4176,12 @@
       "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p3).png",
       "artist": "artist-097",
       "categories": [
+        "locations",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Reverse Flow River"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4124,7 +4203,8 @@
         "reverse-flow-river-sequence-4",
         "reverse-flow-river-sequence-5"
       ],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "reverse-flow-river-sequence-4",
@@ -4132,9 +4212,12 @@
       "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p4).png",
       "artist": "artist-097",
       "categories": [
+        "locations",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Reverse Flow River"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4156,7 +4239,8 @@
         "reverse-flow-river-sequence-3",
         "reverse-flow-river-sequence-5"
       ],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "reverse-flow-river-sequence-5",
@@ -4164,9 +4248,12 @@
       "originalFilename": "Reverse Flow River Tai Bai Yun Sheng Death (p5).png",
       "artist": "artist-097",
       "categories": [
+        "locations",
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Reverse Flow River"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4188,7 +4275,8 @@
         "reverse-flow-river-sequence-3",
         "reverse-flow-river-sequence-4"
       ],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a814b83e865b1bd8",
@@ -4196,10 +4284,12 @@
       "originalFilename": "Fang Yuan (Liu Guan Yi) and Chu Du.jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Chu Du"
       ],
       "format": "artwork",
       "volume": null,
@@ -4217,7 +4307,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-4c380eb0890ef841",
@@ -4225,9 +4316,11 @@
       "originalFilename": "Liu Guan Yi.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4244,7 +4337,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-291b070f00741e73",
@@ -4252,9 +4346,11 @@
       "originalFilename": "Chu Du.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Chu Du"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4271,7 +4367,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2341d63396b18fbe",
@@ -4279,7 +4376,9 @@
       "originalFilename": "Fang Yuan - Immortal Killer Move - Time Cutting Edge vs Cang Xuan Zi.jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
       "subjects": [
         "Fang Yuan"
@@ -4300,7 +4399,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-90944f0eeb3685df",
@@ -4308,7 +4408,8 @@
       "originalFilename": "I like the footless bird, do you know why.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -4327,7 +4428,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2f5cb49b6b1d57a0",
@@ -4335,7 +4437,8 @@
       "originalFilename": "You are the patriarch of the Food Dao lineage - What a coincidence, I am the patriarch of the Soul Dao.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -4354,7 +4457,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-bfa5abee4a2ddff8",
@@ -4362,9 +4466,12 @@
       "originalFilename": "Mao Li Qiu VS Legendary Primordial Beast - Ruan Dan.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "beasts",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Mao Li Qiu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4381,7 +4488,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-4938d4a6adba6deb",
@@ -4408,7 +4516,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-fda35172bbb8c1cb",
@@ -4416,9 +4525,12 @@
       "originalFilename": "Giant Sun - Fate War.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Giant Sun"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4435,7 +4547,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-644c3642f11c84a8",
@@ -4443,9 +4556,12 @@
       "originalFilename": "Red Lotus Will - You've finally arrived, Feng Jiu Ge.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Red Lotus"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4462,7 +4578,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-9a3134786054b655",
@@ -4470,9 +4587,14 @@
       "originalFilename": "Spectral Soul Yi Tian Mountain 2.png",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "characters",
+        "locations",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul",
+        "Yi Tian Mountain"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4489,7 +4611,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-10300d38589d977b",
@@ -4497,10 +4620,13 @@
       "originalFilename": "Fang Yuan Refine Fixed Immortal Travel Gu.jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "gu",
+        "scenes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Fixed Immortal Travel Gu"
       ],
       "format": "artwork",
       "volume": null,
@@ -4518,7 +4644,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-028995c1237c82a0",
@@ -4526,9 +4653,12 @@
       "originalFilename": "Paradise Earth Immortal Venerable past.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Paradise Earth"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4545,7 +4675,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-802ba678dfd8b109",
@@ -4553,10 +4684,12 @@
       "originalFilename": "Fang Yuan kills Paradise Earth Immortal Venerable.jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Paradise Earth"
       ],
       "format": "artwork",
       "volume": null,
@@ -4574,7 +4707,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-fff4f4014ff57d4e",
@@ -4582,7 +4716,8 @@
       "originalFilename": "Fang Yuan Zombie Little Hu and Tai Bai Yun Sheng [Fang Yuan, aren't you pushing yourself a little too hard].jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
         "Fang Yuan",
@@ -4604,7 +4739,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-144dba147af98bb0",
@@ -4612,10 +4748,13 @@
       "originalFilename": "Fang Yuan vs Duke Long (Five Finger Fist Heart Sword vs Triple Qi Retraction).jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Duke Long"
       ],
       "format": "artwork",
       "volume": null,
@@ -4633,7 +4772,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-61a131aa72ca8d26",
@@ -4641,9 +4781,11 @@
       "originalFilename": "Zuo Ye Hui.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "beasts"
       ],
-      "subjects": [],
+      "subjects": [
+        "Zuo Ye Hui"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4660,7 +4802,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c9314ab37577abcf",
@@ -4668,9 +4811,14 @@
       "originalFilename": "Duke long and Di Zang Sheng (Lend me another ten years of lifespan).jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "characters",
+        "beasts",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long",
+        "Di Zang Sheng"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4687,7 +4835,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-6162f324602e096b",
@@ -4695,9 +4844,14 @@
       "originalFilename": "Duke long and Di Zang Sheng.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "characters",
+        "beasts",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long",
+        "Di Zang Sheng"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4714,7 +4868,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-7219ad65629201e9",
@@ -4722,9 +4877,14 @@
       "originalFilename": "Duke Long is preparing for the Great Era using Di Zang Sheng.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "characters",
+        "beasts",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long",
+        "Di Zang Sheng"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4741,7 +4901,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c708e6b47280c9c4",
@@ -4749,9 +4910,12 @@
       "originalFilename": "Qing Chou (soul beast).jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "beasts",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Qing Chou"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4768,7 +4932,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-ffac8a92008d8cb6",
@@ -4776,7 +4941,9 @@
       "originalFilename": "Killer Move [Incomplete Freedom Transformation].jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "scenes",
+        "beasts",
+        "cultivation"
       ],
       "subjects": [],
       "format": "artwork",
@@ -4795,7 +4962,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-d16f4a8dcadfe2d3",
@@ -4803,9 +4971,12 @@
       "originalFilename": "Qing Chou.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "beasts",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Qing Chou"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4822,7 +4993,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-5501314c772d0328",
@@ -4830,10 +5002,11 @@
       "originalFilename": "Fang Yuan Blood Skull Gu (p2).jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "gu",
+        "scenes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Blood Skull Gu"
       ],
       "format": "artwork",
       "volume": null,
@@ -4851,7 +5024,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0ac02e21a25659c0",
@@ -4859,7 +5033,8 @@
       "originalFilename": "Fang Yuan and Gu Yue Yao.jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
         "Fang Yuan"
@@ -4880,7 +5055,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-09b0d75f2dc250b6",
@@ -4888,10 +5064,13 @@
       "originalFilename": "Fang Yuan Blood Skull Gu (p1).jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "gu",
+        "scenes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Blood Skull Gu"
       ],
       "format": "artwork",
       "volume": null,
@@ -4909,7 +5088,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-9422fbb46b8dd229",
@@ -4917,9 +5097,11 @@
       "originalFilename": "Mao Li Qiu.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "beasts"
       ],
-      "subjects": [],
+      "subjects": [
+        "Mao Li Qiu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -4936,7 +5118,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e5f97b792757bd7c",
@@ -4944,7 +5127,8 @@
       "originalFilename": "Shabi Ninety-Five.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -4963,7 +5147,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-fd60991da23e9486",
@@ -4971,7 +5156,8 @@
       "originalFilename": "You Tian Guang.jpg",
       "artist": "artist-097",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -4990,7 +5176,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-d733a6b51fb3a684",
@@ -4998,7 +5185,8 @@
       "originalFilename": "Fang Yuan zombie [Heaven would never seal all of one’s paths].jpg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
         "Fang Yuan"
@@ -5019,7 +5207,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3d69233746627ffd",
@@ -5027,7 +5216,8 @@
       "originalFilename": "Fang Yuan And His Clones.jpeg",
       "artist": "artist-097",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
         "Fang Yuan"
@@ -5048,7 +5238,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-29307f5e1fde34f9",
@@ -6864,7 +7055,7 @@
         "characters"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Xia Lin"
       ],
       "format": "artwork",
       "volume": null,
@@ -6882,7 +7073,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c4180cf164fab19c",
@@ -6890,9 +7082,11 @@
       "originalFilename": "Fang Yuan and Xia Lin dancing (p4).jpg",
       "artist": "artist-112",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
+        "Xia Lin",
         "Fang Yuan"
       ],
       "format": "artwork",
@@ -6911,7 +7105,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-b1956d7919d985d7",
@@ -6940,7 +7135,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f3bf91f42bedfc04",
@@ -6951,7 +7147,7 @@
         "characters"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Xia Lin"
       ],
       "format": "artwork",
       "volume": null,
@@ -6969,7 +7165,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2b5b2b3b3c55c129",
@@ -6977,9 +7174,11 @@
       "originalFilename": "Fang Yuan and Xia Lin dancing (p1).jpg",
       "artist": "artist-112",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
+        "Xia Lin",
         "Fang Yuan"
       ],
       "format": "artwork",
@@ -6998,7 +7197,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-efdefc3a6545f5af",
@@ -7006,7 +7206,8 @@
       "originalFilename": "Fang Yuan you're in big trouble.jpeg",
       "artist": "artist-112",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
         "Fang Yuan"
@@ -7027,7 +7228,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-119682e8c6894298",
@@ -7035,9 +7237,13 @@
       "originalFilename": "Shang Xin Ci and Hei Tu v2.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Shang Xin Ci"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7054,7 +7260,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-85890bb8b6b22a26",
@@ -7062,7 +7269,8 @@
       "originalFilename": "Fang Yuan Zombie.jpg",
       "artist": "artist-112",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
         "Fang Yuan"
@@ -7083,7 +7291,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0781c059e922b878",
@@ -7091,7 +7300,8 @@
       "originalFilename": "Fang Yuan Fate War (p4).jpg",
       "artist": "artist-112",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
         "Fang Yuan"
@@ -7112,7 +7322,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-86931c0c55af587f",
@@ -7120,9 +7331,13 @@
       "originalFilename": "Bai Ning Bing Betray Fang Yuan.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7139,7 +7354,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-dddb0019689f757b",
@@ -7147,9 +7363,12 @@
       "originalFilename": "Bai Ning Bing vs Gu Yue Qing Shu.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7166,7 +7385,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0f0c464595c2c119",
@@ -7174,9 +7394,11 @@
       "originalFilename": "Bai Ning Bing was turning into an ice sculpture.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7193,7 +7415,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-9dfce95085eacf11",
@@ -7201,9 +7424,12 @@
       "originalFilename": "Bian Si Xuan vs Fang Yuan Asura Zombie.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7220,7 +7446,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-feb56b80919761fe",
@@ -7228,9 +7455,11 @@
       "originalFilename": "Bing Sai Chuan Fate War.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bing Sai Chuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7247,7 +7476,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-9b8a58c3280daf5e",
@@ -7255,9 +7485,12 @@
       "originalFilename": "Bo Qing Sword Strike The Five Regions.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bo Qing"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7274,7 +7507,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2cabbf8d6c0916f1",
@@ -7282,9 +7516,11 @@
       "originalFilename": "Bo Qing.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bo Qing"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7301,7 +7537,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-791bbbac2d38d7f2",
@@ -7309,9 +7546,14 @@
       "originalFilename": "Chang Shan Yin (Fang Yuan) Eighty-Eight True Yang Building (p1).PNG",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "gu-houses",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Eighty-Eight True Yang Building"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7328,7 +7570,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3ab45ac24955e7c8",
@@ -7336,9 +7579,13 @@
       "originalFilename": "Chang Shan Yin (Fang Yuan) Eighty-Eight True Yang Building (p2).PNG",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "gu-houses"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Eighty-Eight True Yang Building"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7355,7 +7602,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-4b8dd02913ec41a1",
@@ -7363,9 +7611,13 @@
       "originalFilename": "Chang Shan Yin (Fang Yuan) Eighty-Eight True Yang Building (p3).PNG",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "gu-houses"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Eighty-Eight True Yang Building"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7382,7 +7634,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3e126556d54550d3",
@@ -7390,7 +7643,8 @@
       "originalFilename": "Crocodile-Elephant.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -7409,7 +7663,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-23ed82815dc431d0",
@@ -7417,7 +7672,8 @@
       "originalFilename": "Desolate Beast Falling Heavenly River Bo Qing (p1).jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -7436,7 +7692,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-19d8a19ef1895b13",
@@ -7444,7 +7701,8 @@
       "originalFilename": "Desolate Beast Falling Heavenly River Bo Qing (p2).jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -7463,7 +7721,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-29d707bfe611ea72",
@@ -7471,7 +7730,8 @@
       "originalFilename": "Desolate Beast Falling Heavenly River Bo Qing (p3).jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -7490,7 +7750,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0964d48e4bc39bbc",
@@ -7498,9 +7759,12 @@
       "originalFilename": "Duke Long 2.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7517,7 +7781,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3d791abda76efa54",
@@ -7525,7 +7790,7 @@
       "originalFilename": "Duke Long Fate War (p1).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -7544,7 +7809,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-1311e966782220bf",
@@ -7552,7 +7818,7 @@
       "originalFilename": "Duke Long Fate War (p2).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -7571,7 +7837,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-5386552dd930af35",
@@ -7579,7 +7846,7 @@
       "originalFilename": "Duke Long Fate War (p3).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -7598,7 +7865,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-7357ed03636c13bd",
@@ -7606,9 +7874,12 @@
       "originalFilename": "Duke Long Fate War (p4).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7625,7 +7896,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-738aeb8fffb26a6a",
@@ -7633,9 +7905,12 @@
       "originalFilename": "Duke Long fate war.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7652,7 +7927,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-639f29cce5f49bb4",
@@ -7660,9 +7936,13 @@
       "originalFilename": "Duke Long Immortal Killer Move.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7679,7 +7959,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c72b1e674ba6e4d3",
@@ -7687,9 +7968,12 @@
       "originalFilename": "Duke Long with the 3 Dukes.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7706,7 +7990,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-26f9bb9ca63d756f",
@@ -7714,9 +7999,11 @@
       "originalFilename": "Duke Long.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7733,7 +8020,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e84ae3f36199cbe3",
@@ -7741,9 +8029,12 @@
       "originalFilename": "Each with their own objectives - Bai Ning Bing ch 203.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7760,7 +8051,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-cdf1114e21a60473",
@@ -7768,9 +8060,12 @@
       "originalFilename": "Eighty-Eight True Yang Building Battle.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "gu-houses",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Eighty-Eight True Yang Building"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7787,7 +8082,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-6eee995740803d3c",
@@ -7795,9 +8091,11 @@
       "originalFilename": "Fang Yuan 1.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7814,7 +8112,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0ae46cf202cd0e79",
@@ -7822,9 +8121,11 @@
       "originalFilename": "Fang Yuan 2.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7841,7 +8142,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2a3285942c4a5554",
@@ -7849,9 +8151,14 @@
       "originalFilename": "Fang Yuan and Bai Ning Bing Footless Bird.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "beasts"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7868,7 +8175,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-569e1eb6a1ce2faa",
@@ -7876,9 +8184,15 @@
       "originalFilename": "Fang Yuan and Feng Jin Huang Dang Hun Mountain.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "locations",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Feng Jin Huang",
+        "Dang Hun Mountain"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7895,7 +8209,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3971d98a398ef198",
@@ -7903,9 +8218,13 @@
       "originalFilename": "Fang Yuan and Little Hu.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Little Hu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7922,7 +8241,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-d65bfc813af341dc",
@@ -7930,9 +8250,13 @@
       "originalFilename": "Fang Yuan and Shen Cui.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Shen Cui"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7949,7 +8273,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-ab8db85b0ee5d728",
@@ -7957,9 +8282,14 @@
       "originalFilename": "Fang Yuan Blood Skull Gu.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "gu",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Blood Skull Gu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -7976,7 +8306,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-897045fb88ce51d0",
@@ -7984,9 +8315,12 @@
       "originalFilename": "Fang Yuan Chang Shan Yin - northern plains arc.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8003,7 +8337,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-ad0b2fddbe05683d",
@@ -8011,9 +8346,14 @@
       "originalFilename": "Fang Yuan Destroy Fate Gu.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "gu",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Fate Gu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8030,7 +8370,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2edc6c4a5781492d",
@@ -8038,9 +8379,14 @@
       "originalFilename": "Fang Yuan enters the Three King's Inheritance.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "locations",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Three Kings Inheritance"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8057,7 +8403,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-33675761b67d94cd",
@@ -8065,9 +8412,12 @@
       "originalFilename": "Fang Yuan Fate War (p1).jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8084,7 +8434,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-26bc2321ca384ee7",
@@ -8092,9 +8443,12 @@
       "originalFilename": "Fang Yuan Fate War (p2).JPG",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8111,7 +8465,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-917ac18881214ad4",
@@ -8119,9 +8474,12 @@
       "originalFilename": "Fang Yuan Fate War (p3).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8138,7 +8496,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c90fdcafe13353e4",
@@ -8146,9 +8505,12 @@
       "originalFilename": "Fang Yuan First Chapter 1.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8165,7 +8527,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-21848dfa5a8bc05b",
@@ -8173,9 +8536,12 @@
       "originalFilename": "Fang Yuan First Chapter 2.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8192,7 +8558,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-24c66395a273eeab",
@@ -8200,9 +8567,11 @@
       "originalFilename": "Fang Yuan Little Beast King.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8219,7 +8588,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-73f1891e35a8d2ee",
@@ -8227,9 +8597,13 @@
       "originalFilename": "Fang Yuan Prepares Second Aperture Gu.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8246,7 +8620,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3622cc612913c783",
@@ -8254,9 +8629,14 @@
       "originalFilename": "Fang Yuan rank 6 - Eighty-Eight True Yang Building.PNG",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "gu-houses",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Eighty-Eight True Yang Building"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8273,7 +8653,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-6b2fe53eee6029fb",
@@ -8281,9 +8662,14 @@
       "originalFilename": "Fang Yuan Refine Fixed Immortal Travel Gu.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "gu",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Fixed Immortal Travel Gu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8300,7 +8686,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-526a19d3a0328287",
@@ -8308,9 +8695,14 @@
       "originalFilename": "Fang Yuan Reverse Flow River.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "locations",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Reverse Flow River"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8327,7 +8719,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-40db697f3bc55cf7",
@@ -8335,9 +8728,14 @@
       "originalFilename": "Fang Yuan River of Time.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "locations",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "River of Time"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8354,7 +8752,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-cd48050a55767307",
@@ -8362,9 +8761,12 @@
       "originalFilename": "Fang Yuan Shang City Arena.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8381,7 +8783,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2eabfd8fbb358f66",
@@ -8389,12 +8792,13 @@
       "originalFilename": "Fang Yuan Volume 1.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
-      "volume": null,
-      "placementEvidence": "unassigned",
+      "volume": "volume-1",
+      "placementEvidence": "source filename",
       "chapterLabel": null,
       "sourceId": "1T86L1bEPqy03duvFsJcquuQ6PZOfHVnM",
       "image": "/assets/collection/art-2eabfd8fbb358f66.webp",
@@ -8408,7 +8812,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-64b7acfed92c0da3",
@@ -8416,9 +8821,12 @@
       "originalFilename": "Fang Yuan vs Xue San Si.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8435,7 +8843,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-4db67bfe19f6dd97",
@@ -8443,9 +8852,13 @@
       "originalFilename": "Fang Yuan Zombie vs Hei Lou Lan.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Hei Lou Lan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8462,7 +8875,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-73a7e38e428fb967",
@@ -8470,9 +8884,12 @@
       "originalFilename": "Fang Yuan Zombie vs Masters Gu Northern Plains.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8489,7 +8906,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-bb4a50c1bc0b4f9f",
@@ -8497,9 +8915,12 @@
       "originalFilename": "Fang Yuan Zombie.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8516,7 +8937,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-b53d9903636bce59",
@@ -8524,9 +8946,12 @@
       "originalFilename": "Fang Yuan's journey.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8543,7 +8968,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-7fcc2e36425dd7c7",
@@ -8551,7 +8977,7 @@
       "originalFilename": "Fate War.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -8570,7 +8996,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-bf07cadfa54d8446",
@@ -8578,7 +9005,7 @@
       "originalFilename": "Fate War.JPG",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -8597,7 +9024,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-11ab5631caefb8b4",
@@ -8605,9 +9033,12 @@
       "originalFilename": "Ge Yao.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Ge Yao"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8624,7 +9055,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2c94ffb413972a93",
@@ -8632,9 +9064,11 @@
       "originalFilename": "Hei Lou Lan Male Version.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Hei Lou Lan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8651,7 +9085,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-84a22c2ca0ada486",
@@ -8659,9 +9094,13 @@
       "originalFilename": "Killer Move Dark Vortex - Hei Lou Lan ch 511.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Hei Lou Lan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8678,7 +9117,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-5df16320de9d7c06",
@@ -8686,9 +9126,11 @@
       "originalFilename": "Limitless Fate War (p1).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Limitless"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8705,7 +9147,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c7c84645005365a8",
@@ -8713,9 +9156,11 @@
       "originalFilename": "Limitless Fate War (p2).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Limitless"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8732,7 +9177,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-4a0c7121c771e818",
@@ -8740,9 +9186,12 @@
       "originalFilename": "Purple Mountain Death.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Purple Mountain"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8759,7 +9208,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-28038ea5749bb873",
@@ -8767,9 +9217,13 @@
       "originalFilename": "Qiao Si Liu and Wu Yi Hai.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Qiao Si Liu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8786,7 +9240,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-05e362c8a3beef66",
@@ -8794,9 +9249,11 @@
       "originalFilename": "Qiao Si Liu.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Qiao Si Liu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8813,7 +9270,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-801191007df7d1b4",
@@ -8821,7 +9279,8 @@
       "originalFilename": "Qin Bai He and You Chan vs Fang Yuan Sword Dragon - Death of Beauties.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -8840,7 +9299,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c3953712dcba2126",
@@ -8848,9 +9308,11 @@
       "originalFilename": "Qin Bai Sheng.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Qin Bai Sheng"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8867,7 +9329,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-704be1caf323cc92",
@@ -8875,9 +9338,11 @@
       "originalFilename": "Reckless Savage.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Reckless Savage"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8894,7 +9359,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e80f2490868b1e57",
@@ -8902,9 +9368,13 @@
       "originalFilename": "Red Lotus and Liu Shu Xian.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Red Lotus",
+        "Liu Shu Xian"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8921,7 +9391,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2b4b6c4a4d4905c3",
@@ -8929,9 +9400,13 @@
       "originalFilename": "Shang Xin Ci and Hei Tu v1.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Shang Xin Ci"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8948,7 +9423,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-31117c7b63d01934",
@@ -8956,9 +9432,12 @@
       "originalFilename": "Shen Cong Sheng fate war.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Shen Cong Sheng"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -8975,7 +9454,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-407e36dd37d5c937",
@@ -8983,7 +9463,7 @@
       "originalFilename": "Shi Lei Grotto-Heaven.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -9002,7 +9482,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-980dc802f43339b1",
@@ -9010,7 +9491,8 @@
       "originalFilename": "Shi Lei vs Dragon Grotto-Heaven.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -9029,7 +9511,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0abeffbe52fdd715",
@@ -9037,9 +9520,13 @@
       "originalFilename": "Spectral Soul (p1).jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "beasts"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9056,7 +9543,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3e10daa3c85d26a9",
@@ -9064,9 +9552,13 @@
       "originalFilename": "Spectral Soul (p2).jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "beasts"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9083,7 +9575,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-9ba33fa7673ba548",
@@ -9091,9 +9584,11 @@
       "originalFilename": "Star Constellation Fate War.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Star Constellation"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9110,7 +9605,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-743ab1f0380f5d74",
@@ -9118,9 +9614,12 @@
       "originalFilename": "Tai Bai Yun Sheng to Rank 6.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Tai Bai Yun Sheng"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9137,7 +9636,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-de5ee6db6a58d2f7",
@@ -9145,9 +9645,11 @@
       "originalFilename": "Tai Bai Yun Sheng.PNG",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Tai Bai Yun Sheng"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9164,7 +9666,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-82d36d3bbe5884c2",
@@ -9172,7 +9675,7 @@
       "originalFilename": "The Four Elders of the Hei Tribe.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -9191,7 +9694,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-acc4d8250b15ca20",
@@ -9199,9 +9703,11 @@
       "originalFilename": "Thieving Heaven.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Thieving Heaven"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9218,7 +9724,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-1a51a7b82ef36fb3",
@@ -9226,9 +9733,12 @@
       "originalFilename": "Three Kings Inheritance opening at San Cha Mountain.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "locations",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Three Kings Inheritance"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9245,7 +9755,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-872631ac73c7f294",
@@ -9253,9 +9764,11 @@
       "originalFilename": "Thunder Ghost True Monarch (Jing Lan).jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Thunder Ghost True Monarch"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9272,7 +9785,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-741cea334d97d3ef",
@@ -9280,9 +9794,11 @@
       "originalFilename": "Verdant Great Sun.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Verdant Great Sun"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9299,7 +9815,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-b08ffc4992030456",
@@ -9307,7 +9824,8 @@
       "originalFilename": "Wolf Norther Plains.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -9326,7 +9844,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-de02c8ba9d05e3e2",
@@ -9334,9 +9853,12 @@
       "originalFilename": "Wu Yi Hai (p1).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9353,7 +9875,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3dc9ba71330b049e",
@@ -9361,9 +9884,12 @@
       "originalFilename": "Wu Yi Hai (p2).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9380,7 +9906,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-ac73a71f6c4e78ab",
@@ -9388,9 +9915,12 @@
       "originalFilename": "Wu Yi Hai (p3).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9407,7 +9937,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a16214ed92b509cd",
@@ -9415,7 +9946,7 @@
       "originalFilename": "Wu Yi Hai Poeme.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -9434,7 +9965,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-25cdca78b3fa155f",
@@ -9442,9 +9974,13 @@
       "originalFilename": "Wu Yong - Immortal Killer Move - Unlimited Wind.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Wu Yong"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9461,7 +9997,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-d02ac64e716bab37",
@@ -9469,9 +10006,12 @@
       "originalFilename": "Wu Yong Fate War.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Wu Yong"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9488,7 +10028,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-5749627dabab7167",
@@ -9496,9 +10037,12 @@
       "originalFilename": "Wu Yong.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Wu Yong"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9515,7 +10059,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-12d94c560bde5542",
@@ -9523,9 +10068,13 @@
       "originalFilename": "Zi Wei and Duke Long Fate War .jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long",
+        "Fairy Zi Wei"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9542,7 +10091,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-758ababbb04841dc",
@@ -9550,9 +10100,13 @@
       "originalFilename": "Zi Wei and Spectral Soul.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul",
+        "Fairy Zi Wei"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9569,7 +10123,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a23818c020be2214",
@@ -9577,7 +10132,7 @@
       "originalFilename": "A Great Era Is Coming.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -9596,7 +10151,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-4557e2993ad89747",
@@ -9604,9 +10160,13 @@
       "originalFilename": "Bai Zu and Chu Du grilling Purple Smoke Cicadas (ch 2218) .jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Chu Du",
+        "Bai Zu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9623,7 +10183,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-90ca9e31fead5cfd",
@@ -9631,9 +10192,11 @@
       "originalFilename": "Blazing Heaven Demoness [human].jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Blazing Heaven Demoness"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9650,7 +10213,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c5fbc798c16f55a9",
@@ -9658,9 +10222,11 @@
       "originalFilename": "Dong Fang Chang Fan.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Dong Fang Chang Fan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9677,7 +10243,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-5f61b43179f5c8ee",
@@ -9685,9 +10252,13 @@
       "originalFilename": "Fang Gong and Fang Di Chang.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Gong",
+        "Fang Di Chang"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9704,7 +10275,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a86eada0cb6a2ccd",
@@ -9712,9 +10284,14 @@
       "originalFilename": "Fang Yuan and Bai Ning Bing Footless Bird.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "beasts"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9731,7 +10308,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0f002478e7c9682a",
@@ -9739,9 +10317,12 @@
       "originalFilename": "Fang Yuan Testing Immortal Gu (p1) [ch769].jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9758,7 +10339,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-73f9b80d1303f8e3",
@@ -9766,9 +10348,12 @@
       "originalFilename": "Fang Yuan Testing Immortal Gu (p2) [ch769].jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9785,7 +10370,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3f2fdb1a60c10d44",
@@ -9793,9 +10379,12 @@
       "originalFilename": "Fang Yuan Testing Immortal Gu (p3) [ch769].jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9812,7 +10401,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-4ba68d2d97876d2b",
@@ -9820,9 +10410,11 @@
       "originalFilename": "Fang Zheng.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Zheng"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9839,7 +10431,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-d0625444a7480e11",
@@ -9847,9 +10440,11 @@
       "originalFilename": "Genesis Lotus Immortal Venerable.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Genesis Lotus"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9866,7 +10461,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-1cbcafb1dedff590",
@@ -9874,9 +10470,11 @@
       "originalFilename": "Giant Sun.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Giant Sun"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9893,7 +10491,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-89886eb53fc51b5b",
@@ -9901,9 +10500,11 @@
       "originalFilename": "He Chun Qiu (og Fang Yuan).jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "He Chun Qiu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9920,7 +10521,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-45f599d7458dc043",
@@ -9928,9 +10530,11 @@
       "originalFilename": "Hei Lou Lan (p1).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Hei Lou Lan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9947,7 +10551,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f2e93cf202d392c1",
@@ -9955,9 +10560,11 @@
       "originalFilename": "Hei Lou Lan (p2).jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Hei Lou Lan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -9974,7 +10581,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e80deaf8cd04e9d0",
@@ -9982,9 +10590,11 @@
       "originalFilename": "Hei Lou Lan, Attitude Gu.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Hei Lou Lan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10001,7 +10611,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-399d17173721ba5e",
@@ -10009,9 +10620,12 @@
       "originalFilename": "Lady White Rabbit in her Black Tigress form (p1).jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Lady White Rabbit"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10028,7 +10642,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f16356f277cbf13d",
@@ -10036,9 +10651,12 @@
       "originalFilename": "Lady White Rabbit in her Black Tigress form (p2).jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Lady White Rabbit"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10055,7 +10673,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-593a0b9231beea8c",
@@ -10063,9 +10682,12 @@
       "originalFilename": "Lady White Rabbit in her Black Tigress form (p3).jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Lady White Rabbit"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10082,7 +10704,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-16b689b4fa9109d2",
@@ -10090,9 +10713,11 @@
       "originalFilename": "Lady White Rabbit.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Lady White Rabbit"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10109,7 +10734,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-b3cf7dec8e07098a",
@@ -10117,9 +10743,12 @@
       "originalFilename": "Lady White Rabbit.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "fan-takes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Lady White Rabbit"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10136,7 +10765,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-49f56e3a91a45747",
@@ -10144,9 +10774,11 @@
       "originalFilename": "Li Xiao Bai.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Li Xiao Bai"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10163,7 +10795,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-ee38bc2eb1c85202",
@@ -10171,9 +10804,11 @@
       "originalFilename": "Limitless.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Limitless"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10190,7 +10825,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2e8e5a861b538593",
@@ -10198,9 +10834,11 @@
       "originalFilename": "Lu Wei Yin.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Lu Wei Yin"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10217,7 +10855,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-08e4238560a571d4",
@@ -10225,9 +10864,11 @@
       "originalFilename": "Old Ancestor Xue Hu.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Old Ancestor Xue Hu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10244,7 +10885,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-6a37a435399b0565",
@@ -10252,9 +10894,11 @@
       "originalFilename": "Paradise Earth Immortal Venerable.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Paradise Earth"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10271,7 +10915,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-b5c9886f29c01ac8",
@@ -10279,9 +10924,11 @@
       "originalFilename": "Primordial Origin Immortal Venerable.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Primordial Origin"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10298,7 +10945,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-770ceb7150533a7c",
@@ -10306,9 +10954,11 @@
       "originalFilename": "Reckless Savage.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Reckless Savage"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10325,7 +10975,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e92048beb1edbc41",
@@ -10333,9 +10984,11 @@
       "originalFilename": "Red Lotus Demon Venerable.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Red Lotus"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10352,7 +11005,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-6a4c1e4dd81712bf",
@@ -10360,7 +11014,8 @@
       "originalFilename": "Commentator Football Match.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "fan-takes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -10379,7 +11034,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0bf7f14ce46f9a84",
@@ -10387,9 +11043,13 @@
       "originalFilename": "Duke Long Football.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "fan-takes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10406,7 +11066,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-eaf2fc7d6fb3a689",
@@ -10414,9 +11075,13 @@
       "originalFilename": "Giant Sun.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "fan-takes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Giant Sun"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10433,7 +11098,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-d8061e8eadc72cf8",
@@ -10441,9 +11107,13 @@
       "originalFilename": "Hei Lou Lan.jpg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "fan-takes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Hei Lou Lan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10460,7 +11130,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a8bf18460d79bfa3",
@@ -10468,9 +11139,13 @@
       "originalFilename": "Red Lotus.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "fan-takes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Red Lotus"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10487,7 +11162,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f441f85fdca8f9f5",
@@ -10495,7 +11171,8 @@
       "originalFilename": "Spectator Football Match.jpeg",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "fan-takes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -10514,7 +11191,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0493fc293ce3718a",
@@ -10522,9 +11200,11 @@
       "originalFilename": "Shen Shang.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Shen Shang"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10541,7 +11221,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c52cc8d74165c4c0",
@@ -10549,9 +11230,11 @@
       "originalFilename": "Spectral Soul.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10568,7 +11251,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-8ff01b49c60ad5cf",
@@ -10576,9 +11260,11 @@
       "originalFilename": "Star Constellation.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Star Constellation"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10595,7 +11281,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-514f1d42bb6923ff",
@@ -10603,9 +11290,11 @@
       "originalFilename": "Tai Bai Yun Sheng.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Tai Bai Yun Sheng"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10622,7 +11311,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0c0bd4ab1ca90826",
@@ -10630,9 +11320,11 @@
       "originalFilename": "Tao Zhu.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Tao Zhu"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10649,7 +11341,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-64d9689335895dec",
@@ -10657,9 +11350,12 @@
       "originalFilename": "Thieving Heaven Demon Venerable.png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Thieving Heaven"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10676,7 +11372,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-6fd1cd2bc0f1b99f",
@@ -10684,9 +11381,12 @@
       "originalFilename": "World Savior Little Du (Zhan Bu Du) [ch1878].jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Zhan Bu Du"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10703,7 +11403,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f3f95e167fb37983",
@@ -10711,9 +11412,11 @@
       "originalFilename": "Wu Shuai.jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Wu Shuai"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10730,7 +11433,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-40604e9dcecce124",
@@ -10738,7 +11442,7 @@
       "originalFilename": "Wu Yong and Chen Yi - Farewell Friend Wind (p1).jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -10757,7 +11461,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-9b5113863495ee4f",
@@ -10765,7 +11470,7 @@
       "originalFilename": "Wu Yong and Chen Yi - Farewell Friend Wind (p2).jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -10784,7 +11489,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-9ea5e8ff0778015e",
@@ -10792,7 +11498,7 @@
       "originalFilename": "Wu Yong and Chen Yi - Farewell Friend Wind (p3).jfif",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -10811,7 +11517,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-7bd7ee14cf38a2e8",
@@ -10819,7 +11526,8 @@
       "originalFilename": "Feng Jiu Ge unleashes Separation Song (ch 1760) (p1).png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "cultivation"
       ],
       "subjects": [],
       "format": "artwork",
@@ -10838,7 +11546,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-09cb788838375059",
@@ -10846,7 +11555,8 @@
       "originalFilename": "Feng Jiu Ge unleashes Separation Song (ch 1760) (p2).png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "cultivation"
       ],
       "subjects": [],
       "format": "artwork",
@@ -10865,7 +11575,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-abf0ca2e07a320e1",
@@ -10873,9 +11584,13 @@
       "originalFilename": "Feng Jiu Ge unleashes Separation Song (ch 1760) (p3).png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Feng Jiu Ge"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10892,7 +11607,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-cd99d8cd351fc1a9",
@@ -10900,9 +11616,13 @@
       "originalFilename": "Feng Jiu Ge unleashes Separation Song (ch 1760) (p4).png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Feng Jiu Ge"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10919,7 +11639,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-38c247d9284f9e0b",
@@ -10927,9 +11648,13 @@
       "originalFilename": "Feng Jiu Ge unleashes Separation Song (ch 1760) (p5).png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Feng Jiu Ge"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10946,7 +11671,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-56ac4c552dada58a",
@@ -10954,9 +11680,13 @@
       "originalFilename": "Feng Jiu Ge unleashes Separation Song (ch 1760) (p6).png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "characters",
+        "scenes",
+        "cultivation"
       ],
-      "subjects": [],
+      "subjects": [
+        "Feng Jiu Ge"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -10973,7 +11703,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0678e19ab99a1ba3",
@@ -10981,7 +11712,8 @@
       "originalFilename": "Feng Jiu Ge unleashes Separation Song (ch 1760) (p7).png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "cultivation"
       ],
       "subjects": [],
       "format": "artwork",
@@ -11000,7 +11732,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-67fbb1d264ef1c9d",
@@ -11008,7 +11741,8 @@
       "originalFilename": "Feng Jiu Ge unleashes Separation Song (ch 1760) (p8).png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "cultivation"
       ],
       "subjects": [],
       "format": "artwork",
@@ -11027,7 +11761,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-14c89ed8cf3b4a75",
@@ -11035,7 +11770,8 @@
       "originalFilename": "Feng Jiu Ge unleashes Separation Song (ch 1760) (p9).png",
       "artist": "artist-112",
       "categories": [
-        "others"
+        "scenes",
+        "cultivation"
       ],
       "subjects": [],
       "format": "artwork",
@@ -11054,7 +11790,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-46f943b602a8cc22",
@@ -19230,9 +19967,11 @@
       "originalFilename": "Bai Ning Bing.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19249,7 +19988,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-86009fb00985befc",
@@ -19257,9 +19997,11 @@
       "originalFilename": "Chang Shan Yin (Fang Yuan).webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19276,7 +20018,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-807ebf06a3031a2f",
@@ -19284,9 +20027,11 @@
       "originalFilename": "Fang Yuan 2.png",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19303,7 +20048,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f7b460d10ca75f90",
@@ -19311,9 +20057,11 @@
       "originalFilename": "Fang Yuan 500 years.png",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19330,7 +20078,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2a51af66d8d4e4d8",
@@ -19338,9 +20087,11 @@
       "originalFilename": "Fang Yuan.png",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19357,7 +20108,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-107126d8f45feba1",
@@ -19365,9 +20117,11 @@
       "originalFilename": "Fang Yuan.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19384,7 +20138,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f7a290a2dba362fe",
@@ -19392,9 +20147,11 @@
       "originalFilename": "Great Love (Fang Yuan).webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19411,7 +20168,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f8abbc42271fe4d1",
@@ -19419,9 +20177,11 @@
       "originalFilename": "Gu Yue Fang Yuan.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19438,7 +20198,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c58dfa0691813633",
@@ -19446,9 +20207,11 @@
       "originalFilename": "Hei Tu (Fang Yuan).webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19465,7 +20228,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-904619c93d809723",
@@ -19473,9 +20237,11 @@
       "originalFilename": "Limitless.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Limitless"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19492,7 +20258,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-05d15d186b731346",
@@ -19500,9 +20267,11 @@
       "originalFilename": "Liu Guan Yi (Fang Yuan).webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19519,7 +20288,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-65d58833b913751a",
@@ -19546,7 +20316,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-26157ca1f216ffdf",
@@ -19554,9 +20325,11 @@
       "originalFilename": "Zombie Fang Yuan 2.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19573,7 +20346,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-8ab2d4d2ae557ae7",
@@ -19581,9 +20355,11 @@
       "originalFilename": "Zombie Fang Yuan.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -19600,7 +20376,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-fd6c6d5a72737650",
@@ -19608,7 +20385,7 @@
       "originalFilename": "file-10.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19627,7 +20404,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-447fd512c13446b9",
@@ -19635,7 +20413,7 @@
       "originalFilename": "file-11.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19654,7 +20432,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-fe682a36dc392be7",
@@ -19662,7 +20441,7 @@
       "originalFilename": "file-12.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19681,7 +20460,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-5cc18f8d2f505444",
@@ -19689,7 +20469,7 @@
       "originalFilename": "file-13.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19708,7 +20488,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e6fbeb8016e48b94",
@@ -19735,7 +20516,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-04090cfaca5dbdb4",
@@ -19762,7 +20544,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-59acef8db601c094",
@@ -19770,7 +20553,7 @@
       "originalFilename": "file-16.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19789,7 +20572,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-ee251bb35455481f",
@@ -19816,7 +20600,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a2d0b1f85fb14398",
@@ -19824,7 +20609,8 @@
       "originalFilename": "file-18.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19843,7 +20629,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e3cc784dbcf99849",
@@ -19870,7 +20657,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-d0b3af602df571e5",
@@ -19897,7 +20685,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a85bcd15ef39cc78",
@@ -19924,7 +20713,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-fcee829924ac3516",
@@ -19932,7 +20722,7 @@
       "originalFilename": "file-22.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19951,7 +20741,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c9395b36e2fe14b0",
@@ -19959,7 +20750,8 @@
       "originalFilename": "file-6.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes",
+        "beasts"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19978,7 +20770,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-9943ed201014be84",
@@ -19986,7 +20779,7 @@
       "originalFilename": "file-7.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20005,7 +20798,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-70195d1ab34399a4",
@@ -20032,7 +20826,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-7cdbd50d0480a195",
@@ -20040,7 +20835,7 @@
       "originalFilename": "file-9.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20059,7 +20854,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-4b5f33eebe07902c",
@@ -20067,7 +20863,7 @@
       "originalFilename": "file-1.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20086,7 +20882,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-aa24080a4a7e6c27",
@@ -20094,7 +20891,7 @@
       "originalFilename": "file-10.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20113,7 +20910,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-b6c61409fb31bdf6",
@@ -20140,7 +20938,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-8f24ec894ba9f57a",
@@ -20148,7 +20947,7 @@
       "originalFilename": "file-12.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20167,7 +20966,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-51942a38373678dd",
@@ -20194,7 +20994,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-7447a897368f659d",
@@ -20202,7 +21003,7 @@
       "originalFilename": "file-14.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20221,7 +21022,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a2da2aab61dbee4a",
@@ -20248,7 +21050,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-6b4245e67620f8aa",
@@ -20275,7 +21078,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f902ab84781d8dce",
@@ -20302,7 +21106,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-331d097eb4e87ff8",
@@ -20329,7 +21134,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a8d9318d702e9a97",
@@ -20356,7 +21162,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-1e2e951ec9794a92",
@@ -20364,7 +21171,7 @@
       "originalFilename": "file-2.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20383,7 +21190,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-6dc201bb181a3eb0",
@@ -20391,7 +21199,7 @@
       "originalFilename": "file-20.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20410,7 +21218,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2b1e65902d249de8",
@@ -20418,7 +21227,7 @@
       "originalFilename": "file-21.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20437,7 +21246,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c0e7172607f39ee1",
@@ -20445,7 +21255,7 @@
       "originalFilename": "file-22.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20464,7 +21274,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-aa3d7493da6de575",
@@ -20472,7 +21283,7 @@
       "originalFilename": "file-23.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20491,7 +21302,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c60093eb4df28ec1",
@@ -20499,7 +21311,7 @@
       "originalFilename": "file-24.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20518,7 +21330,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-ecbd463e59922765",
@@ -20526,7 +21339,7 @@
       "originalFilename": "file-25.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20545,7 +21358,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-c4e30de8f3d34229",
@@ -20572,7 +21386,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a75cfe19c573c259",
@@ -20580,7 +21395,7 @@
       "originalFilename": "file-3.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20599,7 +21414,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-b07c92a80e180d51",
@@ -20607,7 +21423,7 @@
       "originalFilename": "file-4.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20626,7 +21442,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-11ac45d3c4edd0ee",
@@ -20634,7 +21451,7 @@
       "originalFilename": "file-5.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20653,7 +21470,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-ff6db8a85154fed8",
@@ -20661,7 +21479,7 @@
       "originalFilename": "file-6.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20680,7 +21498,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a0f8c6c96cdc9c5a",
@@ -20688,7 +21507,7 @@
       "originalFilename": "file-7.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20707,7 +21526,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-bae260a5e8734cec",
@@ -20715,7 +21535,7 @@
       "originalFilename": "file-8.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20734,7 +21554,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-48ccb075d7020556",
@@ -20742,7 +21563,7 @@
       "originalFilename": "file-9.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20761,7 +21582,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-132dad1fdb3a23b9",
@@ -20769,7 +21591,7 @@
       "originalFilename": "file-1.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20788,7 +21610,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-117f49710593e3ac",
@@ -20796,7 +21619,7 @@
       "originalFilename": "file-10.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20815,7 +21638,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0b118e3984cbb2e0",
@@ -20842,7 +21666,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-ba7285fe8898af73",
@@ -20850,7 +21675,7 @@
       "originalFilename": "file-12.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20869,7 +21694,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0dabaa9f212ad84d",
@@ -20877,7 +21703,7 @@
       "originalFilename": "file-13.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20896,7 +21722,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-dcb832b3a7e3b49f",
@@ -20904,7 +21731,7 @@
       "originalFilename": "file-14.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20923,7 +21750,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-144e642c42274368",
@@ -20931,7 +21759,7 @@
       "originalFilename": "file-15.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20950,7 +21778,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-5a2c0e1ede6d03d6",
@@ -20958,7 +21787,7 @@
       "originalFilename": "file-16.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -20977,7 +21806,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-6ffd0b568c2a73f7",
@@ -20985,7 +21815,7 @@
       "originalFilename": "file-17.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21004,7 +21834,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-dedc230442f7be4d",
@@ -21012,7 +21843,7 @@
       "originalFilename": "file-18.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21031,7 +21862,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-86043fc55b363c17",
@@ -21058,7 +21890,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e7cef76c96178291",
@@ -21066,7 +21899,7 @@
       "originalFilename": "file-2.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21085,7 +21918,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-0d7c4f20d01a9023",
@@ -21093,7 +21927,7 @@
       "originalFilename": "file-20.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21112,7 +21946,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-a14122ce8c587f97",
@@ -21139,7 +21974,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-3e7e0828acb1daba",
@@ -21147,7 +21983,7 @@
       "originalFilename": "file-22.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21166,7 +22002,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-b45c7768c437751b",
@@ -21174,7 +22011,7 @@
       "originalFilename": "file-23.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21193,7 +22030,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2b22b07dd92444c3",
@@ -21201,9 +22039,12 @@
       "originalFilename": "file-24.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -21220,7 +22061,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-8d8b801e5919e444",
@@ -21228,9 +22070,12 @@
       "originalFilename": "file-25.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "characters",
+        "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -21247,7 +22092,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-8a504cf06b257108",
@@ -21255,7 +22101,7 @@
       "originalFilename": "file-26.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21274,7 +22120,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-f4d7a6ea313d27c2",
@@ -21282,7 +22129,7 @@
       "originalFilename": "file-27.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21301,7 +22148,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-43b2d8631b2c8064",
@@ -21328,7 +22176,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e69de260a3d4190e",
@@ -21336,7 +22185,7 @@
       "originalFilename": "file-29.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21355,7 +22204,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-1c13eb9c518480fe",
@@ -21363,7 +22213,7 @@
       "originalFilename": "file-3.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21382,7 +22232,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-24933d2eee484403",
@@ -21390,7 +22241,7 @@
       "originalFilename": "file-4.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21409,7 +22260,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-2bd1f22b3f6304c4",
@@ -21436,7 +22288,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-1b5367a0ae6a8964",
@@ -21463,7 +22316,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-e533ba4e610a69d5",
@@ -21471,7 +22325,7 @@
       "originalFilename": "file-7.webp",
       "artist": "artist-116",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -21490,7 +22344,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-58cb88475352cc36",
@@ -21517,7 +22372,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     },
     {
       "id": "art-7864576b76010c16",
@@ -21544,7 +22400,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "hideOriginalFilename": true
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename or folder and thumbnail review"
     }
   ],
   "categories": [

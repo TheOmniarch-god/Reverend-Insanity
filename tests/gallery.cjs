@@ -57,10 +57,14 @@ render('images-artist-112');assert.equal(w.document.querySelectorAll('.collectio
 render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('images-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/Original filename withheld/.test($('#collection-body').textContent));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
-render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
+render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-card').length,2);assert($('[data-view-art="art-2eabfd8fbb358f66"]'),'second collection-filename-labelled Volume 1 work appears');
+render('images-file-art-2eabfd8fbb358f66');assert(/source filename; not text-verified/.test($('#collection-body').textContent),'new volume placement remains provisional');
+render('images-subject-yi-tian-mountain');assert($('[data-view-art="yi-tian-mountain-1"]'),'reviewed location appears on its subject page');
+render('images-subject-xia-lin');assert($('[data-view-art="art-b2ad05fea3aa20f5"]'),'reviewed close-up appears under Xia Lin');
 for(const v of [2,3,4,5,6]){render('images-volume-'+v);assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert(/no imported file is yet source-labelled/i.test($('#collection-body').textContent),'Volume '+v+' keeps an honest artwork state');assert(/Background on Reverend Insanity/.test($('#collection-body').textContent),'Volume '+v+' carries background knowledge');}
 render('images-volume-1');assert(/demonic nature never changes/i.test($('#collection-body').textContent));
-for(const id of ['images-ranks','images-cultivation','images-factions','images-objects','images-maps']){render(id);assert(/general knowledge, not cited on this wiki/i.test($('#collection-body').textContent),id+' page speaks with background');assert.equal(w.document.querySelectorAll('.collection-card').length,0);}
+for(const id of ['images-ranks','images-factions','images-objects','images-maps']){render(id);assert(/general knowledge, not cited on this wiki/i.test($('#collection-body').textContent),id+' page speaks with background');assert.equal(w.document.querySelectorAll('.collection-card').length,0);}
+render('images-cultivation');assert(w.document.querySelectorAll('.collection-card').length>0,'reviewed killer-move artwork appears in cultivation');
 render('images-volumes');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);
 render('images');assert.equal($('[data-media-search]'),null);
 render('images-maps');assert($('.collection-empty'));

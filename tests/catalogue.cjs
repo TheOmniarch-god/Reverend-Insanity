@@ -24,7 +24,9 @@ assert.equal(new Set(batch.map(x=>x.id)).size,100);
 for(const item of batch){
  const file=data.files.find(f=>f.sourceId===item.id);
  assert(file && file.artist==='artist-112' && file.originalFilename===item.name);
- assert(file.hideOriginalFilename && !file.volume);
+ assert(file.hideOriginalFilename);
+ if(file.id==='art-2eabfd8fbb358f66')assert(file.volume==='volume-1' && file.placementEvidence==='source filename');
+ else assert(!file.volume);
  assert(/^[0-9a-f]{32}$/.test(item.md5));
  assert(['1jmj3ss5kUB0ykyJaqyg7SHOik6lyTRBd','1a_hod_FJ_k0PgU2ZGd2VNgIC3rnHM66c'].includes(item.parents[0]));
 }
@@ -146,6 +148,16 @@ for(const item of diouerNew){
 const diouerIdentical=diouerNew.filter(item=>item.md5==='6ec0027cbaecdc5a41896243c512de3a');
 assert.equal(diouerIdentical.length,2,'different source IDs remain even with identical bytes');
 assert.notEqual(diouerIdentical[0].id,diouerIdentical[1].id);
+const remainingReview=fs.readFileSync('research/art/manifest/remaining-classification-review.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(remainingReview.length,318);assert.equal(new Set(remainingReview.map(item=>item.id)).size,318);
+for(const item of remainingReview){
+ const f=data.files.find(x=>x.id===item.id);
+ assert(f && f.artist===item.artist && f.sourceId===item.sourceId && f.originalFilename===item.sourceFilename);
+ assert.deepEqual(f.subjects,item.subjects);assert.deepEqual(f.categories,item.categories);assert.equal(f.volume,item.volume);
+ if(f.volume)assert(f.id==='art-2eabfd8fbb358f66' && f.volume==='volume-1' && f.placementEvidence==='source filename');
+}
+for(const id of ['diouer-chang-shan-yin-1','diouer-chang-shan-yin-2','diouer-chang-shan-yin-3','diouer-chang-shan-yin-4','diouer-chang-shan-yin-5'])assert.deepEqual(data.files.find(f=>f.id===id).subjects,[],'a sequence frame does not automatically depict named participants');
+assert.deepEqual(data.files.find(f=>f.id==='art-b2ad05fea3aa20f5').subjects,['Xia Lin'],'close-up identified individually');
 const ai=data.files.filter(f=>f.method==='collection-labelled AI');assert(ai.length);assert(ai.every(f=>f.categories.includes('ai')&&f.categories.includes('others')&&f.categories.includes('gu')));
 assert(data.files.some(f=>f.volume==='volume-1'&&f.placementEvidence==='source filename'));
 for(const name of ['research','google_drive','tests','scripts'])assert(!fs.existsSync('dist/'+name));
