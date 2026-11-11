@@ -28,6 +28,14 @@ for(const item of batch){
  assert(/^[0-9a-f]{32}$/.test(item.md5));
  assert(['1jmj3ss5kUB0ykyJaqyg7SHOik6lyTRBd','1a_hod_FJ_k0PgU2ZGd2VNgIC3rnHM66c'].includes(item.parents[0]));
 }
+const nextBatch=fs.readFileSync('research/art/manifest/batch-3.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(nextBatch.length,100);
+assert.equal(new Set(nextBatch.map(x=>x.id)).size,100);
+for(const item of nextBatch){
+ const f=data.files.find(x=>x.sourceId===item.id);
+ assert(f && f.artist===item.artist && f.originalFilename===item.name);
+ assert(f.hideOriginalFilename && !f.volume && /^[0-9a-f]{32}$/.test(item.md5));
+}
 const ai=data.files.filter(f=>f.method==='collection-labelled AI');assert(ai.length);assert(ai.every(f=>f.categories.includes('ai')&&f.categories.includes('others')&&f.categories.includes('gu')));
 assert(data.files.some(f=>f.volume==='volume-1'&&f.placementEvidence==='source filename'));
 for(const name of ['research','google_drive','tests','scripts'])assert(!fs.existsSync('dist/'+name));
