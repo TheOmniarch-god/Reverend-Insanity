@@ -361,3 +361,19 @@ up to 3200 pixels on the longest side, with 640-pixel thumbnails. Original Drive
 files remain private and unchanged. This is a first batch, not completion: most
 of the source collection still needs enumeration and importing. The owner did not
 request a sitemap submission, and sitemap.xml is unchanged.
+
+## Gallery import continuation
+
+Added the remaining 23 image files directly in the 轮回画室丶不修 source
+artist folder, bringing that folder's direct-image imports to 36 and the
+whole gallery to 54 files. The separate 1080p subfolder has not yet been
+imported; it is not included in the 36 direct files. These were 15–39 MB
+originals, converted to uncropped 3200-pixel WebP derivatives and thumbnails.
+The folder attribution follows the collection; placement and licence are not
+inferred. Titles are neutral to avoid repeating plot-revealing source filenames;
+those filenames remain in metadata for provenance but are not displayed on
+the detail pages. The collection is still incomplete.
+
+Three download calls reported file-transfer errors even though files were staged;
+all three staged originals were checked against Drive's MD5 checksums before
+conversion. No Drive originals or permissions were modified. Sitemap unchanged.
