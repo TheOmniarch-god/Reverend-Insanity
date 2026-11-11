@@ -22557,5 +22557,63 @@
       ],
       "coverId": "art-7a9fe6409d31deff"
     }
+  ],
+  "eventCollections": [
+    {
+      "id": "battles",
+      "title": "Battles",
+      "description": "A selection of confrontations and battles identified from collection filenames. These labels are provisional and the collection is not exhaustive.",
+      "files": [
+        "volume-one-duel",
+        "fang-yuan-bai-ning-bing-1",
+        "fang-yuan-bai-ning-bing-2",
+        "fang-yuan-bai-ning-bing-3",
+        "fang-yuan-duke-long-1",
+        "fang-yuan-duke-long-2",
+        "art-144dba147af98bb0",
+        "art-6923d4c3919921cd",
+        "art-67a1a1158b399ff8",
+        "art-7e706ffa2be2fc49",
+        "art-682c63ba55be3580",
+        "art-dddb0019689f757b",
+        "art-9dfce95085eacf11",
+        "art-cdf1114e21a60473",
+        "art-53017bc177408226",
+        "art-f4d51bead5507c19",
+        "art-aa0a53eb1e5a0424",
+        "art-d91cada61e8f426f"
+      ]
+    },
+    {
+      "id": "gu-refinement-scenes",
+      "title": "Gu refinement",
+      "description": "Selected refinement scenes identified from collection filenames. These labels are provisional and the collection is not exhaustive.",
+      "files": [
+        "art-10300d38589d977b",
+        "art-d3539fe8e3d98eb6",
+        "art-0e85c2478118f3ed",
+        "art-6b2fe53eee6029fb",
+        "art-e18dd516c9573d0d"
+      ]
+    },
+    {
+      "id": "story-moments",
+      "title": "Story moments",
+      "description": "A selection of story moments identified from collection filenames and image review. These labels are provisional and not chapter-verified.",
+      "files": [
+        "footless-bird-comic",
+        "footless-bird",
+        "ordinary-abyss",
+        "snowy-encounter",
+        "fang-yuan-reverse-flow-1",
+        "fang-yuan-reverse-flow-2",
+        "art-f0f40230e8543c82",
+        "art-f79bde89ebbb84c7",
+        "art-2af823c1931b293e",
+        "spectral-soul-yi-tian",
+        "yi-tian-mountain-1",
+        "yi-tian-mountain-2"
+      ]
+    }
   ]
 }
