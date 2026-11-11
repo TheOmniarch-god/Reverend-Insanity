@@ -58,6 +58,8 @@ render('images-artist-112');assert.equal(w.document.querySelectorAll('.collectio
 render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('images-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/Original filename withheld/.test($('#collection-body').textContent));
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
+const wikipediaTitles=['Demonic Nature Never Changes','The Demonic Youth Leaves the Mountain','The Demon Plunges the World into Chaos','The Demon Lord Roams Unfettered','The Demon King Reigns Supreme','The Demon Venerable Lives Eternal'];
+assert.deepEqual(Array.from(w.GZR_GALLERY.volumes,v=>v.title),wikipediaTitles,'volume titles match Wikipedia');
 for(const v of w.GZR_GALLERY.volumes){
   render('images-volume-'+v.number);
   const expected=w.GZR_GALLERY.files.filter(f=>f.volume==='volume-'+v.number||(!f.volume&&f.subjects.some(subject=>v.subjects.includes(subject))));
