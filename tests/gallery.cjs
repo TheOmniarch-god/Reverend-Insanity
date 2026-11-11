@@ -30,9 +30,15 @@ assert(w.document.querySelector('.collection-heading a[href="/wiki/images-artist
 const treeGroups=w.document.querySelectorAll('.collection-tree-group');
 assert.equal(treeGroups.length,8);
 const treeHrefs=Array.from(w.document.querySelectorAll('.collection-tree-group a')).map(a=>a.getAttribute('href'));
-for(const slug of ['images-characters','images-gu','images-gu-houses','images-ranks','images-cultivation','images-objects','images-locations','images-factions','images-maps','images-legends','images-scenes','images-beasts','images-fan-takes','images-volumes','images-volume-1','images-volume-2','images-volume-3','images-volume-4','images-volume-5','images-volume-6','images-volume-unassigned','images-others','images-ai','images-recent','images-subject-fang-yuan','images-subject-bai-ning-bing'])assert(treeHrefs.includes('/wiki/'+slug+'/'),'tree link for '+slug);
-const storyGroup=Array.from(treeGroups).find(group=>group.querySelector('h4').textContent==='Story placement');
-assert(storyGroup);for(const v of w.GZR_GALLERY.volumes){const a=storyGroup.querySelector('a[href="/wiki/images-volume-'+v.number+'/"]');assert(a,'Volume '+v.number+' is directly visible in category tree');assert(a.textContent.includes(v.title),'tree shows volume title');}
+for(const slug of ['images-characters','images-gu','images-gu-houses','images-ranks','images-cultivation','images-objects','images-locations','images-factions','images-maps','images-legends','images-scenes','images-beasts','images-fan-takes','images-volumes','images-others','images-ai','images-recent'])assert(treeHrefs.includes('/wiki/'+slug+'/'),'tree link for '+slug);
+assert.equal(treeGroups[0].querySelector('h4').textContent,'Browse by volume','volumes are the first category');
+assert.equal(treeGroups[0].querySelectorAll('a').length,1,'one link to the volume hub');
+assert.equal(treeGroups[0].querySelector('a').getAttribute('href'),'/wiki/images-volumes/');
+const charactersGroup=Array.from(treeGroups).find(group=>group.querySelector('h4').textContent==='Characters');
+assert(charactersGroup);assert.equal(charactersGroup.querySelectorAll('a').length,1,'character list is not expanded on the main category page');
+assert.equal(charactersGroup.querySelector('a').getAttribute('href'),'/wiki/images-characters/');
+assert(!treeHrefs.some(h=>h.includes('/wiki/images-subject-')),'subject links belong inside their category');
+for(let v=1;v<=6;v++)assert(!treeHrefs.includes('/wiki/images-volume-'+v+'/'),'volume links belong inside the volume hub');
 for(const a of w.document.querySelectorAll('.collection-tree-group a[href^="/wiki/"]'))assert(!/n:0/.test(a.innerHTML),'counts rendered');
 assert(!w.document.querySelector('.art-intro'),'old large intro removed');
 assert(!w.document.querySelector('.collection-panel small'),'No import-count clutter in category headings');
@@ -46,7 +52,7 @@ render('images-artist-116');assert.equal(w.document.querySelectorAll('.collectio
 render('images-artist-101');assert.equal(w.document.querySelectorAll('.collection-card').length,172);assert($('.collection-artist-head a[href="https://space.bilibili.com/62037719/"]'));
 render('images-artist-104');assert.equal(w.document.querySelectorAll('.collection-card').length,109);assert.equal($('.collection-artist-visual img').getAttribute('src'),'/assets/collection/profiles/ullaseu.jpg');assert($('.collection-artist-head').getAttribute('style').includes('/assets/collection/profiles/ullaseu.jpg'));assert($('.collection-artist-head a[href="https://www.tiktok.com/@ullaseu"]'));
 render('images-file-art-a59dccf8ae1ad167');assert($('.collection-original img[src="/assets/collection/art-a59dccf8ae1ad167.webp"]'));assert($('.collection-detail a[href="https://drive.google.com/file/d/1ogIfkE2lHm_RMynbVu9V0yka7yZ0LUJK/view"]'));assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent),'provisional classifications labelled on artwork');
-render('images-characters');assert($('a[href="/wiki/images-subject-star-constellation/"]'),'new character appears in category subcategories');
+render('images-characters');assert($('.collection-subcategory-columns'),'alphabetical character list opens in the category');for(const slug of ['fang-yuan','bai-ning-bing','star-constellation'])assert($('a[href="/wiki/images-subject-'+slug+'/"]'),'character appears in alphabetical subcategories');
 render('images-gu');assert($('a[href="/wiki/images-subject-spring-autumn-cicada/"]'),'new Gu appears in category subcategories');
 render('images-subject-star-constellation');assert($('[data-view-art="art-a59dccf8ae1ad167"]'),'classified work appears on subject page');
 render('images-subject-feng-tian-yu');assert($('[data-view-art="art-9459d108eb656b6c"]'),'reviewed OSOT close-up appears under its provisional subject');
@@ -88,6 +94,7 @@ for(const v of w.GZR_GALLERY.volumes){
   const panel=coverLink.closest('.collection-panel');assert(panel.textContent.includes(v.title));assert(panel.querySelector('a[href="/wiki/images-file-'+cover.id+'/"]'),'cover credit links to artwork');
   assert.equal(cover.volume,null,'choosing a cover does not assign its scene to a volume');
 }
+assert($('a[href="/wiki/images-volume-unassigned/"]'),'unassigned artwork remains available inside the volume hub');
 render('images');assert.equal($('[data-media-search]'),null);
 render('images-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('images-'+a.id);assert($('#collection-results'));}
