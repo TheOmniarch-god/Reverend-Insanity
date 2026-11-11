@@ -343,3 +343,21 @@ CSS-only (no JS/markup changes), matching every other portal page:
   centred at 1440px with 200px gutters; headings match portal pages; zero
   page errors), gallery/adaptations render unchanged otherwise. Export
   (374 routes), check-pages (61,450 refs), catalogue + gallery suites PASS.
+
+## Gallery import batch — owner request
+
+The owner requested that imports begin for the whole collection, including the
+large images previously deferred. This first batch adds 18 files: 13 large PNG
+originals (17–35 MB) from the 轮回画室丶不修 artist folder and five WebP images
+from diouer's Chang Shan Yin / Hei Lou Lan subfolder. The gallery now contains
+31 images in total. The five-part nested series is credited to its parent artist;
+its subject label follows the enclosing folder name. Other titles and categories
+follow source filenames rather than unverified story placements. None of the new
+files are assigned to a volume; artist attribution is folder-based, creation
+method and rights are not independently verified, and no licence is asserted.
+
+Original dimensions are recorded; the site serves uncropped WebP derivatives at
+up to 3200 pixels on the longest side, with 640-pixel thumbnails. Original Drive
+files remain private and unchanged. This is a first batch, not completion: most
+of the source collection still needs enumeration and importing. The owner did not
+request a sitemap submission, and sitemap.xml is unchanged.
