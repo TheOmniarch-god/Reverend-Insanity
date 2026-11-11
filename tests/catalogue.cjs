@@ -47,6 +47,105 @@ for(const a of data.artists.filter(x=>x.profileImage)){
  assert(a.profileImage.startsWith('/assets/collection/profiles/'));
  assert(fs.existsSync('.'+a.profileImage),'reviewed artist profile image exists');
 }
+const touziInventory=JSON.parse(fs.readFileSync('research/art/manifest/touzi-inventory.json','utf8'));
+assert.equal(touziInventory.folders.length,2);
+const touziRoot=touziInventory.folders.find(folder=>folder.id===touziInventory.rootFolderId);
+assert(touziRoot && touziRoot.fileIds.length===41 && touziRoot.childFolderIds.length===1);
+const touziChild=touziInventory.folders.find(folder=>folder.id===touziRoot.childFolderIds[0]);
+assert(touziChild && touziChild.fileIds.length===22 && touziChild.childFolderIds.length===0);
+const touziIds=touziInventory.folders.flatMap(folder=>folder.fileIds);
+assert.equal(touziIds.length,63);assert.equal(new Set(touziIds).size,63);
+assert.deepEqual(new Set(data.files.filter(f=>f.artist==='artist-103').map(f=>f.sourceId)),new Set(touziIds),'entire enumerated TOUZI section reconciles by source ID');
+const touziNew=fs.readFileSync('research/art/manifest/touzi-completion.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(touziNew.length,33);
+for(const item of touziNew){
+ const f=data.files.find(x=>x.sourceId===item.id);
+ assert(f && f.artist==='artist-103' && f.originalFilename===item.name);
+ assert(f.hideOriginalFilename && !f.volume && /^[0-9a-f]{32}$/.test(item.md5));
+}
+const touziReview=fs.readFileSync('research/art/manifest/touzi-categorization.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(touziReview.length,60);assert.equal(new Set(touziReview.map(item=>item.id)).size,60);
+for(const item of touziReview){
+ const f=data.files.find(x=>x.id===item.id);
+ assert(f && f.artist==='artist-103' && f.sourceId===item.sourceId && f.originalFilename===item.sourceFilename);
+ assert.deepEqual(f.subjects,item.subjects);assert.deepEqual(f.categories,item.categories);
+ assert.equal(f.classificationEvidence,item.evidence);assert(f.categories.length && !f.categories.includes('others'));
+ assert(!f.volume && f.placementEvidence==='unassigned');
+}
+assert.deepEqual(data.files.find(f=>f.id==='art-bed26080c50ed82d').subjects,[],'sequence title must not assign Wu Shuai to every frame');
+const ullaseuInventory=JSON.parse(fs.readFileSync('research/art/manifest/ullaseu-inventory.json','utf8'));
+assert.deepEqual(ullaseuInventory.folders.map(folder=>folder.fileIds.length),[62,22,25]);
+const ullaseuIds=ullaseuInventory.folders.flatMap(folder=>folder.fileIds);
+assert.equal(new Set(ullaseuIds).size,109);
+const ullaseuActual=new Set(data.files.filter(f=>f.artist==='artist-104').map(f=>f.sourceId));
+assert.deepEqual(ullaseuActual,new Set(ullaseuIds.filter(id=>!ullaseuInventory.unavailableSourceIds.includes(id))),'all obtainable Ullasseu source IDs retained');
+assert.deepEqual(ullaseuInventory.unavailableSourceIds,[],'all inventoried Ullasseu sources are imported');
+const ullaseuNew=fs.readFileSync('research/art/manifest/ullaseu-verified.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(ullaseuNew.length,89);assert.equal(new Set(ullaseuNew.map(item=>item.id)).size,89);
+const attachment=ullaseuNew.find(item=>item.id==='1ogIfkE2lHm_RMynbVu9V0yka7yZ0LUJK');
+assert(attachment && attachment.size===6871091 && attachment.md5==='3b244c99b00f9a388e56d964397586c3' && /user attachment/.test(attachment.retrieval));
+for(const item of ullaseuNew){
+ const f=data.files.find(x=>x.sourceId===item.id);
+ assert(f && f.artist==='artist-104' && f.originalFilename===item.name);
+ assert(f.hideOriginalFilename && !f.volume && /^[0-9a-f]{32}$/.test(item.md5));
+}
+const ullaseuReview=fs.readFileSync('research/art/manifest/ullaseu-categorization.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(ullaseuReview.length,106);
+assert.equal(new Set(ullaseuReview.map(item=>item.id)).size,106);
+for(const item of ullaseuReview){
+ const f=data.files.find(x=>x.id===item.id);
+ assert(f && f.artist==='artist-104' && f.sourceId===item.sourceId && f.originalFilename===item.sourceFilename);
+ assert.deepEqual(f.subjects,item.subjects);assert.deepEqual(f.categories,item.categories);
+ assert.equal(f.classificationEvidence,item.evidence);
+ assert(!f.volume && f.placementEvidence==='unassigned');
+ assert(f.categories.length && !f.categories.includes('others'));
+}
+const osotReview=fs.readFileSync('research/art/manifest/osot-categorization.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(osotReview.length,169);assert.equal(new Set(osotReview.map(item=>item.id)).size,169);
+for(const item of osotReview){
+ const f=data.files.find(x=>x.id===item.id);
+ assert(f && f.artist==='artist-101' && f.sourceId===item.sourceId && f.originalFilename===item.sourceFilename);
+ assert.deepEqual(f.subjects,item.subjects);assert.deepEqual(f.categories,item.categories);
+ assert.equal(f.classificationEvidence,item.evidence);assert(f.categories.length && !f.categories.includes('others'));
+ assert(!f.volume && f.placementEvidence==='unassigned');
+}
+for(const id of ['art-252c650bb24440bc','art-04f156f1bb8d5f89'])assert.deepEqual(data.files.find(f=>f.id===id).subjects,[],'contradictory collection labels must not assign an uncertain character');
+assert.deepEqual(data.files.find(f=>f.id==='art-9459d108eb656b6c').subjects,['Feng Tian Yu']);
+assert.deepEqual(data.files.find(f=>f.id==='art-5cd07d974010e8df').categories,['others'],'unverified chibi attribution remains unclassified');
+const ruiguangInventory=JSON.parse(fs.readFileSync('research/art/manifest/ruiguang-inventory.json','utf8'));
+assert.equal(ruiguangInventory.folders.length,4);
+const ruiguangRoot=ruiguangInventory.folders.find(folder=>folder.id===ruiguangInventory.rootFolderId);
+assert(ruiguangRoot && ruiguangRoot.fileIds.length===100 && ruiguangRoot.childFolderIds.length===2);
+const ruiguangNew=ruiguangInventory.folders.find(folder=>folder.name==='New style');
+assert(ruiguangNew && ruiguangNew.fileIds.length===40 && ruiguangNew.childFolderIds.length===1);
+const ruiguangSong=ruiguangInventory.folders.find(folder=>folder.id===ruiguangNew.childFolderIds[0]);
+assert(ruiguangSong && ruiguangSong.fileIds.length===9 && ruiguangSong.childFolderIds.length===0);
+const ruiguangFiller=ruiguangInventory.folders.find(folder=>folder.name==='Filler');
+assert(ruiguangFiller && ruiguangFiller.fileIds.length===6 && ruiguangFiller.childFolderIds.length===0);
+assert(ruiguangRoot.childFolderIds.includes(ruiguangNew.id) && ruiguangRoot.childFolderIds.includes(ruiguangFiller.id));
+const ruiguangIds=ruiguangInventory.folders.flatMap(folder=>folder.fileIds);
+assert.equal(ruiguangIds.length,155);assert.equal(new Set(ruiguangIds).size,155);
+assert.deepEqual(new Set(data.files.filter(f=>f.artist==='artist-112').map(f=>f.sourceId)),new Set(ruiguangIds),'entire enumerated 瑞光Pro section reconciles by source ID');
+const diouerInventory=JSON.parse(fs.readFileSync('research/art/manifest/diouer-inventory.json','utf8'));
+assert.equal(diouerInventory.folders.length,4);
+const diouerRoot=diouerInventory.folders.find(folder=>folder.id===diouerInventory.rootFolderId);
+assert(diouerRoot && diouerRoot.fileIds.length===15 && diouerRoot.childFolderIds.length===3);
+const diouerChildren=diouerRoot.childFolderIds.map(id=>diouerInventory.folders.find(folder=>folder.id===id));
+assert(diouerChildren.every(folder=>folder && folder.childFolderIds.length===0));
+assert.deepEqual(diouerChildren.map(folder=>folder.fileIds.length),[22,26,29]);
+const diouerIds=diouerInventory.folders.flatMap(folder=>folder.fileIds);
+assert.equal(diouerIds.length,92);assert.equal(new Set(diouerIds).size,92);
+assert.deepEqual(new Set(data.files.filter(f=>f.artist==='artist-116').map(f=>f.sourceId)),new Set(diouerIds),'entire enumerated diouer section reconciles by source ID');
+const diouerNew=fs.readFileSync('research/art/manifest/diouer-completion.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(diouerNew.length,86);assert.equal(new Set(diouerNew.map(item=>item.id)).size,86);
+for(const item of diouerNew){
+ const f=data.files.find(x=>x.sourceId===item.id);
+ assert(f && f.artist==='artist-116' && f.originalFilename===item.name);
+ assert(f.hideOriginalFilename && !f.volume && /^[0-9a-f]{32}$/.test(item.md5));
+}
+const diouerIdentical=diouerNew.filter(item=>item.md5==='6ec0027cbaecdc5a41896243c512de3a');
+assert.equal(diouerIdentical.length,2,'different source IDs remain even with identical bytes');
+assert.notEqual(diouerIdentical[0].id,diouerIdentical[1].id);
 const ai=data.files.filter(f=>f.method==='collection-labelled AI');assert(ai.length);assert(ai.every(f=>f.categories.includes('ai')&&f.categories.includes('others')&&f.categories.includes('gu')));
 assert(data.files.some(f=>f.volume==='volume-1'&&f.placementEvidence==='source filename'));
 for(const name of ['research','google_drive','tests','scripts'])assert(!fs.existsSync('dist/'+name));

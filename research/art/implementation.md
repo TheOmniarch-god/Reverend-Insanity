@@ -130,7 +130,7 @@ recorded, not imported.
 Exactly one volume-named file exists in the verified set:
 TOUZI `Fang Yuan vs Bai Ning Bing Volume 1.png`
 (`1V2lGfOfIpc_hQwBXvnA3E4SmThUZnkkL`, 1,462,220 B) — already the imported
-`volume-one-duel` asset. No file anywhere references Volume 2–6. Six volume
+`volume-one-duel` asset. No other file in that initial verified snapshot referenced Volume 2–6; this is not a claim about the artist portfolios or later imports. Six volume
 galleries now exist: `images-volume-1` … `images-volume-6` plus
 `images-volume-unassigned`. Volume 1 shows its single source-labelled import
 (placement source-labelled, not text-verified). Volumes 2–6 render honest empty
@@ -462,3 +462,88 @@ These are inventory counts, not a claim that the full collection is known.
 - Drive originals were not modified or made public. Staged download copies are temporary and removed after verification. Filenames stay in research only; public data omits them. New records have neutral labels and no inferred volume or chapter assignments. The Chibi filename's claim of official status is not repeated as fact.
 - Both TOUZI and Ullasseu folders have additional pages/subfolders beyond this selection, and the wider collection remains incompletely enumerated. Continue from existing inventory and compare source IDs; do not deduplicate by byte hash or skip nested folders. For Ullasseu, two files with identical names and MD5s but distinct Drive IDs were listed; retain both in a later batch.
 - Artist profile sources and identity limits are recorded in `artist-profile-sources.md`. The head uses the same verified social-profile image for the squircle and blurred background where available; otherwise it labels the collection-art fallback honestly. TOUZI and 瑞光Pro lack verified profile images for now. Manythings remains unverified.
+
+### TOUZI section completion (2026-11-09 snapshot; not yet published)
+
+The OSOT root was re-enumerated through its final page and its eight direct
+subfolders each listed to the end. The new listing counts (62 root files and
+110 in subfolders) agree with the 172 catalogue records mapped to those
+parents using earlier manifests. This is a count/parent reconciliation;
+revalidate individual IDs before claiming a fresh complete ID-by-ID audit.
+No additional OSOT files were imported in this pass.
+
+TOUZI's source folder was then enumerated to the end: 41 direct images and
+one child folder with 22 images and no further subfolders. All 63 current
+source IDs have been compared with the artist's gallery records; the 30
+already imported plus 33 new files exactly match the listing. The independent
+ID snapshot is `manifest/touzi-inventory.json`; Drive may change afterward.
+`manifest/touzi-completion.jsonl` preserves the new files' source IDs,
+original names, immediate parents, Drive MIME, sizes and MD5s. All 33 staged
+files, including the 48 MB original and those for which Arena reported
+transfer failures, matched Drive size and checksum. Distinct IDs with equal
+MD5s are intentionally retained. Both web derivatives of each source were
+decoded, and original dimensions recorded. Original files remain private and
+unchanged; no source sharing permissions were changed. Source filenames remain
+in research only; new public titles are neutral and have no inferred volume or
+chapter placement. This brings the overall catalogue to 487, with 63 TOUZI
+artworks. TOUZI's verified Bilibili link remains in place; a profile portrait
+and other accounts could not be verified, so the labelled artwork fallback
+remains. No claim is made that the wider art collection is complete.
+
+### Ullasseu section completion (Drive snapshot; not yet published)
+
+Drive listing returned 62 root images, 22 under Other and 25 under Spectral
+Soul Past Manhua, with no deeper folders. `manifest/ullaseu-inventory.json`
+records the folder and source-ID snapshot; `ullaseu-pending.jsonl` records
+metadata for the 89 sources not present before this pass. Of those, 88 were
+imported initially after their staged bytes matched Drive size and MD5; both
+WebP variants were decoded. This initially left one source unimported.
+Identical bytes or names with distinct IDs are retained. All 89 verified
+records are now in `ullaseu-verified.jsonl`.
+
+The remaining source, `Star Constellation v2.jpeg` (ID
+`1ogIfkE2lHm_RMynbVu9V0yka7yZ0LUJK`), was initially unavailable through the
+connector (404) and the alternative page reader (HTTP 500); it was temporarily
+linked as an external, unimported source. The user then supplied the original
+as an attachment: its 6,871,091 bytes and MD5
+`3b244c99b00f9a388e56d964397586c3` match Drive's metadata. Both WebP
+derivatives were generated and decoded, and its 2,150 × 3,820 dimensions
+match Drive. The artwork now has a normal gallery detail page with a source
+link rather than a separate external-only entry.
+
+All 109 enumerated Ullasseu IDs now reconcile with gallery records: 20
+previously imported plus 89 verified in this pass. The overall catalogue
+contains 576 records. Names remain private, public titles neutral, and
+chapter/volume placement unassigned for the new items. Source files and
+sharing permissions were not changed.
+
+### 瑞光Pro source audit (Drive snapshot; no new imports)
+
+Re-enumerated the complete folder tree: 100 root images; 40 direct images in
+New style plus its nine-image child folder; and six images in Filler. Neither
+leaf has further folders. `manifest/ruiguang-inventory.json` records each
+folder's source IDs and links. All 155 distinct source IDs match the 155
+existing artist records exactly; no artwork was added or removed in this
+pass. This is a snapshot, not a guarantee against future Drive changes.
+
+### diouer section completion (Drive snapshot; not yet published)
+
+The source tree contained 15 root images and three leaf folders with 22, 26,
+and 29 images respectively. `manifest/diouer-inventory.json` records all 92
+source IDs and their folder structure; `manifest/diouer-source.jsonl` records
+Drive names, MIME types, sizes, immediate parents and checksums for all 92.
+Six images were previously catalogued. The remaining 86 originals matched
+Drive size and MD5 before import; their 172 WebP derivatives were decoded.
+The folders reuse names such as `file-1.webp`, so each folder's downloads
+were checksum-verified and staged by source ID before the next folder was
+downloaded. Files with different IDs but identical bytes were retained. No
+new item was assigned a chapter or volume based on its filename or folder;
+public titles are neutral and filenames are withheld. All 92 enumerated IDs
+now match the artist's records, and the gallery contains 662 artworks total.
+This is a snapshot, not a guarantee against later Drive changes. Source files
+and sharing settings were not changed.
+
+A search surfaced a third-party Pinterest attribution to a Douyin handle,
+but no independently verified artist profile was found. Do not infer a social
+account or profile portrait from that attribution alone; the labelled artwork
+fallback remains in place.
