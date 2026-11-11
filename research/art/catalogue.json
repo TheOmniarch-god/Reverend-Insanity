@@ -2907,6 +2907,553 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": []
+    },
+    {
+      "id": "qin-bai-sheng",
+      "title": "Qin Bai Sheng",
+      "originalFilename": "Qin Bai Sheng.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1gUTiBuDYZiI8DMn3YnSG-RZOiLceRukz",
+      "image": "/assets/collection/qin-bai-sheng.webp",
+      "thumbnail": "/assets/collection/qin-bai-sheng-thumb.webp",
+      "dimensions": [
+        5760,
+        3684
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": []
+    },
+    {
+      "id": "fang-yuan-zombie",
+      "title": "Fang Yuan — zombie",
+      "originalFilename": "Fang Yuan Zombie.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1LiMR22bPB98iJna2c99a5Vu4sm1VbkCq",
+      "image": "/assets/collection/fang-yuan-zombie.webp",
+      "thumbnail": "/assets/collection/fang-yuan-zombie-thumb.webp",
+      "dimensions": [
+        5200,
+        3628
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": []
+    },
+    {
+      "id": "limitless",
+      "title": "Limitless",
+      "originalFilename": "Limitless.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1dZ5LE-CDFxMt2kDG3uDOs1HlKLHvE-Fm",
+      "image": "/assets/collection/limitless.webp",
+      "thumbnail": "/assets/collection/limitless-thumb.webp",
+      "dimensions": [
+        7164,
+        4028
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": []
+    },
+    {
+      "id": "yi-tian-mountain-1",
+      "title": "Yi Tian Mountain — part 1",
+      "originalFilename": "Yi Tian Moutain (p1).png",
+      "artist": "artist-097",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1luxTKmNUP1w7V7ss_2lKVMBY-Eh2wLzs",
+      "image": "/assets/collection/yi-tian-mountain-1.webp",
+      "thumbnail": "/assets/collection/yi-tian-mountain-1-thumb.webp",
+      "dimensions": [
+        5740,
+        3228
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "yi-tian-mountain-2"
+      ]
+    },
+    {
+      "id": "yi-tian-mountain-2",
+      "title": "Yi Tian Mountain — part 2",
+      "originalFilename": "Yi Tian Moutain (p2).png",
+      "artist": "artist-097",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1taq84mMR9P5Un7ZsQYOMVSEnZsYPK8nP",
+      "image": "/assets/collection/yi-tian-mountain-2.webp",
+      "thumbnail": "/assets/collection/yi-tian-mountain-2-thumb.webp",
+      "dimensions": [
+        7192,
+        4036
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "yi-tian-mountain-1"
+      ]
+    },
+    {
+      "id": "wu-shuai",
+      "title": "Wu Shuai",
+      "originalFilename": "Wu Shuai.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1qxOKXxIOjtVLbRTIOO-syPi63RFVIe9K",
+      "image": "/assets/collection/wu-shuai.webp",
+      "thumbnail": "/assets/collection/wu-shuai-thumb.webp",
+      "dimensions": [
+        7188,
+        4044
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": []
+    },
+    {
+      "id": "fang-yuan-bai-ning-bing-3",
+      "title": "Fang Yuan and Bai Ning Bing — part 3",
+      "originalFilename": "Fang Yuan vs Bai Ning Bing (p3).png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1tR62lvQDDwW5HWKuM0_s91MRdEZrxuHF",
+      "image": "/assets/collection/fang-yuan-bai-ning-bing-3.webp",
+      "thumbnail": "/assets/collection/fang-yuan-bai-ning-bing-3-thumb.webp",
+      "dimensions": [
+        5748,
+        3236
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "fang-yuan-bai-ning-bing-2",
+        "fang-yuan-bai-ning-bing-1"
+      ]
+    },
+    {
+      "id": "fang-yuan-bai-ning-bing-2",
+      "title": "Fang Yuan and Bai Ning Bing — part 2",
+      "originalFilename": "Fang Yuan vs Bai Ning Bing (p2).png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1ytvVIQs9wCVKt8B0NNRyaZsXmYnE6XT-",
+      "image": "/assets/collection/fang-yuan-bai-ning-bing-2.webp",
+      "thumbnail": "/assets/collection/fang-yuan-bai-ning-bing-2-thumb.webp",
+      "dimensions": [
+        7196,
+        4036
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "fang-yuan-bai-ning-bing-3",
+        "fang-yuan-bai-ning-bing-1"
+      ]
+    },
+    {
+      "id": "fang-yuan-bai-ning-bing-1",
+      "title": "Fang Yuan and Bai Ning Bing — part 1",
+      "originalFilename": "Fang Yuan with Chainsaw Centepede and 500 kilometres Spider - Fang Yuan vs Bai Ning Bing (p1).png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "17iGNKML0bHXqEQQ4H5LP1K5qv23-nj9C",
+      "image": "/assets/collection/fang-yuan-bai-ning-bing-1.webp",
+      "thumbnail": "/assets/collection/fang-yuan-bai-ning-bing-1-thumb.webp",
+      "dimensions": [
+        7196,
+        4048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "fang-yuan-bai-ning-bing-3",
+        "fang-yuan-bai-ning-bing-2"
+      ]
+    },
+    {
+      "id": "fang-yuan-little-beast-king",
+      "title": "Fang Yuan — Little Beast King",
+      "originalFilename": "Fang Yuan Little Beast King.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1gOU-BrvuVas6euJiDALswm-7i2y1C-Ho",
+      "image": "/assets/collection/fang-yuan-little-beast-king.webp",
+      "thumbnail": "/assets/collection/fang-yuan-little-beast-king-thumb.webp",
+      "dimensions": [
+        5748,
+        3236
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": []
+    },
+    {
+      "id": "reckless-savage-fate-war",
+      "title": "Reckless Savage — scene",
+      "originalFilename": "Reckless Savage Fate War.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1UWzN6gg1yK37ffWLASrk88o_ynS0eKN_",
+      "image": "/assets/collection/reckless-savage-fate-war.webp",
+      "thumbnail": "/assets/collection/reckless-savage-fate-war-thumb.webp",
+      "dimensions": [
+        5748,
+        3236
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": []
+    },
+    {
+      "id": "thieving-heaven-killer-move-2",
+      "title": "Thieving Heaven — part 2",
+      "originalFilename": "Thieving Heaven Immortal Killer Move 2.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1k_KZHm4NHbg79N2JRVhacmyB7PPpsYET",
+      "image": "/assets/collection/thieving-heaven-killer-move-2.webp",
+      "thumbnail": "/assets/collection/thieving-heaven-killer-move-2-thumb.webp",
+      "dimensions": [
+        7188,
+        4044
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": []
+    },
+    {
+      "id": "bo-qing-five-regions",
+      "title": "Bo Qing — scene",
+      "originalFilename": "Bo Qing slashes the Five Regions.png",
+      "artist": "artist-097",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Bo Qing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1hBP_YIqwbZa41GtzW6GoiYX4f5RbFSiY",
+      "image": "/assets/collection/bo-qing-five-regions.webp",
+      "thumbnail": "/assets/collection/bo-qing-five-regions-thumb.webp",
+      "dimensions": [
+        5756,
+        3236
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": []
+    },
+    {
+      "id": "diouer-chang-shan-yin-1",
+      "title": "Chang Shan Yin and Hei Lou Lan — part 1",
+      "originalFilename": "file-1.webp",
+      "artist": "artist-116",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Hei Lou Lan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1jrnMS2cb_uxoOxvVrSg66hyUomLkpysa",
+      "image": "/assets/collection/diouer-chang-shan-yin-1.webp",
+      "thumbnail": "/assets/collection/diouer-chang-shan-yin-1-thumb.webp",
+      "dimensions": [
+        1800,
+        3204
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "diouer-chang-shan-yin-2",
+        "diouer-chang-shan-yin-3",
+        "diouer-chang-shan-yin-4",
+        "diouer-chang-shan-yin-5"
+      ]
+    },
+    {
+      "id": "diouer-chang-shan-yin-2",
+      "title": "Chang Shan Yin and Hei Lou Lan — part 2",
+      "originalFilename": "file-2.webp",
+      "artist": "artist-116",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Hei Lou Lan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1EC240LfOIPt2nwQY8OM1tqcEWfT6Wjyz",
+      "image": "/assets/collection/diouer-chang-shan-yin-2.webp",
+      "thumbnail": "/assets/collection/diouer-chang-shan-yin-2-thumb.webp",
+      "dimensions": [
+        1800,
+        3204
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "diouer-chang-shan-yin-1",
+        "diouer-chang-shan-yin-3",
+        "diouer-chang-shan-yin-4",
+        "diouer-chang-shan-yin-5"
+      ]
+    },
+    {
+      "id": "diouer-chang-shan-yin-3",
+      "title": "Chang Shan Yin and Hei Lou Lan — part 3",
+      "originalFilename": "file-3.webp",
+      "artist": "artist-116",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Hei Lou Lan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1NDuAWykwW8FZZekVCUBWmhXWGMD0U0GA",
+      "image": "/assets/collection/diouer-chang-shan-yin-3.webp",
+      "thumbnail": "/assets/collection/diouer-chang-shan-yin-3-thumb.webp",
+      "dimensions": [
+        1800,
+        3204
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "diouer-chang-shan-yin-1",
+        "diouer-chang-shan-yin-2",
+        "diouer-chang-shan-yin-4",
+        "diouer-chang-shan-yin-5"
+      ]
+    },
+    {
+      "id": "diouer-chang-shan-yin-4",
+      "title": "Chang Shan Yin and Hei Lou Lan — part 4",
+      "originalFilename": "file-4.webp",
+      "artist": "artist-116",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Hei Lou Lan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18YRgMIISz858tMSR2jxSXxe1OIW517ec",
+      "image": "/assets/collection/diouer-chang-shan-yin-4.webp",
+      "thumbnail": "/assets/collection/diouer-chang-shan-yin-4-thumb.webp",
+      "dimensions": [
+        1800,
+        3204
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "diouer-chang-shan-yin-1",
+        "diouer-chang-shan-yin-2",
+        "diouer-chang-shan-yin-3",
+        "diouer-chang-shan-yin-5"
+      ]
+    },
+    {
+      "id": "diouer-chang-shan-yin-5",
+      "title": "Chang Shan Yin and Hei Lou Lan — part 5",
+      "originalFilename": "file-5.webp",
+      "artist": "artist-116",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Hei Lou Lan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "11QHHhSuPOsOSHcC-wU_bP1YSEwh_nv1k",
+      "image": "/assets/collection/diouer-chang-shan-yin-5.webp",
+      "thumbnail": "/assets/collection/diouer-chang-shan-yin-5-thumb.webp",
+      "dimensions": [
+        1800,
+        3204
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "diouer-chang-shan-yin-1",
+        "diouer-chang-shan-yin-2",
+        "diouer-chang-shan-yin-3",
+        "diouer-chang-shan-yin-4"
+      ]
     }
   ],
   "categories": [

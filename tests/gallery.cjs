@@ -34,8 +34,11 @@ assert(!w.document.querySelector('.collection-panel small'),'No import-count clu
 assert(!w.document.querySelector('.collection-pending'),'No repeated review-status labels on index');
 render('images-artists');assert.equal(w.document.querySelectorAll('.collection-letter li').length,228);
 $('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-letter li').length,1);
-render('images-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,13);assert.equal(w.OMNIARCH_ARTICLES['images-recent'].t,'Recent uploads','sub-page registered as Recent uploads');
+render('images-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,w.GZR_GALLERY.files.length);assert.equal(w.OMNIARCH_ARTICLES['images-recent'].t,'Recent uploads','sub-page registered as Recent uploads');
 $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
+render('images-artist-097');assert.equal(w.document.querySelectorAll('.collection-card').length,13,'large-source artist batch visible');
+render('images-artist-116');assert.equal(w.document.querySelectorAll('.collection-card').length,6,'nested-folder batch visible');
+render('images-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('images-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
 render('images-volume-1');assert.equal(w.document.querySelectorAll('.collection-card').length,1);
 for(const v of [2,3,4,5,6]){render('images-volume-'+v);assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert(/no imported file is yet source-labelled/i.test($('#collection-body').textContent),'Volume '+v+' keeps an honest artwork state');assert(/Background on Reverend Insanity/.test($('#collection-body').textContent),'Volume '+v+' carries background knowledge');}
@@ -73,4 +76,4 @@ assert.equal(w3.document.querySelector('#wiki-view .portal-tabs .on').textConten
 assert(/By Medium/.test(a3.textContent),'adaptations renders the By Medium boxes');
 assert(/Open: Manhua/.test(a3.textContent),'adaptations keeps its labelled Open slots');
 assert.ok(a3.querySelectorAll('.portal-box').length>=1,'adaptations is not blank below the rail');w3.close();
-console.log('PASS: category hub, all 228 artist pages, all 13 detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live');
+console.log('PASS: category hub, all 228 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live');
