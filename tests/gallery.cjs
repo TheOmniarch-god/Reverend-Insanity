@@ -80,7 +80,14 @@ render('images-volume-unassigned');assert($('[data-view-art="yi-tian-mountain-1"
 render('images-subject-xia-lin');assert($('[data-view-art="art-b2ad05fea3aa20f5"]'),'reviewed close-up appears under Xia Lin');
 for(const id of ['images-ranks','images-factions','images-objects','images-maps']){render(id);assert(/general knowledge, not cited on this wiki/i.test($('#collection-body').textContent),id+' page speaks with background');assert.equal(w.document.querySelectorAll('.collection-card').length,0);}
 render('images-cultivation');assert(w.document.querySelectorAll('.collection-card').length>0,'reviewed killer-move artwork appears in cultivation');
-render('images-volumes');assert(!/fandom|nocookie/i.test($('#collection-body').innerHTML),'volume hub does not reference the unrelated site');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);assert.equal(w.document.querySelectorAll('.volume-cover img').length,6);for(const v of w.GZR_GALLERY.volumes){assert($('#collection-body').textContent.includes(v.title));assert($('a.volume-cover[href="/wiki/images-volume-'+v.number+'/"]'));}
+render('images-volumes');assert(!/fandom|nocookie/i.test($('#collection-body').innerHTML),'volume hub does not reference the unrelated site');assert.equal(w.document.querySelectorAll('.collection-panel').length,7);assert.equal(w.document.querySelectorAll('.volume-cover img').length,6);
+const selectedCovers=['art-09b0d75f2dc250b6','art-10300d38589d977b','art-791bbbac2d38d7f2','qin-bai-sheng','art-f79bde89ebbb84c7','art-7a9fe6409d31deff'];
+for(const v of w.GZR_GALLERY.volumes){
+  const cover=w.GZR_GALLERY.files.find(f=>f.id===selectedCovers[v.number-1]);assert(cover);assert.equal(v.coverId,cover.id);
+  const coverLink=$('a.volume-cover[href="/wiki/images-volume-'+v.number+'/"]');assert(coverLink);assert.equal(coverLink.querySelector('img').getAttribute('src'),cover.thumbnail,'correct cover for volume '+v.number);
+  const panel=coverLink.closest('.collection-panel');assert(panel.textContent.includes(v.title));assert(panel.querySelector('a[href="/wiki/images-file-'+cover.id+'/"]'),'cover credit links to artwork');
+  assert.equal(cover.volume,null,'choosing a cover does not assign its scene to a volume');
+}
 render('images');assert.equal($('[data-media-search]'),null);
 render('images-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('images-'+a.id);assert($('#collection-results'));}

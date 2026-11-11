@@ -22497,7 +22497,8 @@
         "Blood Skull Gu",
         "Fang Zheng",
         "Shen Cui"
-      ]
+      ],
+      "coverId": "art-09b0d75f2dc250b6"
     },
     {
       "number": 2,
@@ -22508,7 +22509,8 @@
         "Three Kings Inheritance",
         "Fixed Immortal Travel Gu",
         "Little Hu"
-      ]
+      ],
+      "coverId": "art-10300d38589d977b"
     },
     {
       "number": 3,
@@ -22518,7 +22520,8 @@
         "Hei Lou Lan",
         "Tai Bai Yun Sheng",
         "Eighty-Eight True Yang Building"
-      ]
+      ],
+      "coverId": "art-791bbbac2d38d7f2"
     },
     {
       "number": 4,
@@ -22528,7 +22531,8 @@
         "Yi Tian Mountain",
         "Qin Bai Sheng",
         "Bo Qing"
-      ]
+      ],
+      "coverId": "qin-bai-sheng"
     },
     {
       "number": 5,
@@ -22538,7 +22542,8 @@
         "Reverse Flow River",
         "Wu Yong",
         "Xia Lin"
-      ]
+      ],
+      "coverId": "art-f79bde89ebbb84c7"
     },
     {
       "number": 6,
@@ -22549,7 +22554,8 @@
         "Star Constellation",
         "Giant Sun",
         "Lu Wei Yin"
-      ]
+      ],
+      "coverId": "art-7a9fe6409d31deff"
     }
   ]
 }
