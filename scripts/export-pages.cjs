@@ -41,6 +41,24 @@ for (const slug of Object.keys(articles)) {
     generated++;
   }
 }
+// GitHub Pages has no server-side redirect rules. Give every former Images
+// address a small redirect page, so existing deep links work on direct loads
+// without duplicating the full app shell. JavaScript retains query and hash;
+// the meta refresh and ordinary link also work when JavaScript is disabled.
+let aliases = 0;
+for (const slug of Object.keys(articles)) {
+  if (slug !== 'gallery' && !slug.startsWith('gallery-')) continue;
+  const oldSlug = slug.replace(/^gallery/, 'images');
+  const target = '/wiki/' + slug + '/';
+  const alias = path.join(out, 'wiki', oldSlug, 'index.html');
+  fs.mkdirSync(path.dirname(alias), {recursive: true});
+  fs.writeFileSync(alias, '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+    '<meta name="robots" content="noindex"><link rel="canonical" href="https://www.reverendinsanity.com.ng' + target + '">' +
+    '<meta http-equiv="refresh" content="0; url=' + target + '">' +
+    '<title>Gallery</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash);</script>' +
+    '</head><body><p>This page has moved to <a href="' + target + '">Gallery</a>.</p></body></html>\n');
+  aliases++;
+}
 for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
   const directory = path.join(out, 'wiki', 'atoz', letter);
   fs.mkdirSync(directory, {recursive: true});
@@ -53,4 +71,4 @@ fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (process.argv.includes('--custom-domain')) {
   fs.writeFileSync(path.join(out, 'CNAME'), 'reverendinsanity.com.ng\n');
 }
-console.log(`Exported ${Object.keys(articles).length} article routes (${generated} new shells) to dist/`);
+console.log(`Exported ${Object.keys(articles).length} article routes (${generated} new shells) and ${aliases} legacy Gallery redirects to dist/`);
