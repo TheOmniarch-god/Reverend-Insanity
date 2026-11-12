@@ -1144,7 +1144,17 @@
       "folderId": "1oy1qMKiUihY39hkS2z8EYaz1zKk82X1z",
       "tierFolderId": "1kya0IJNbXxDts54bwNWBWH3cd_aQGhln",
       "evidence": "supplied inventory",
-      "ai": false
+      "ai": false,
+      "socials": [
+        {
+          "name": "ibisPaint",
+          "url": "https://ibispaint.com/artist1/1816078545942450176/"
+        },
+        {
+          "name": "TikTok",
+          "url": "https://www.tiktok.com/@ppkawd"
+        }
+      ]
     },
     {
       "id": "artist-103",
@@ -42078,6 +42088,255 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "provisional collection filename, folder and thumbnail review; folder credit not independently verified"
+    },
+    {
+      "id": "art-2e04dd6eafe9d06a",
+      "title": "Fang Yuan and Gu Yue Yao",
+      "originalFilename": "Fang Yuan and Gu Yue Yao.webp",
+      "artist": "artist-154",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Gu Yue Yao"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1PcPVDmc8S047Zg4bGqGpdPYAU-8Hd85G",
+      "image": "/assets/collection/art-2e04dd6eafe9d06a.webp",
+      "thumbnail": "/assets/collection/art-2e04dd6eafe9d06a-thumb.webp",
+      "dimensions": [
+        4096,
+        2044
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
+    },
+    {
+      "id": "art-797315214ef968c7",
+      "title": "An encounter in the mountains",
+      "originalFilename": "Fang Yuan vs Bai Ning Bing (vol 1).webp",
+      "artist": "artist-154",
+      "categories": [
+        "beasts",
+        "scenes",
+        "volumes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-1",
+      "placementEvidence": "source filename",
+      "chapterLabel": null,
+      "sourceId": "1Z67zMVTZstP64rlt-ORGFsc7wB-1KnDw",
+      "image": "/assets/collection/art-797315214ef968c7.webp",
+      "thumbnail": "/assets/collection/art-797315214ef968c7-thumb.webp",
+      "dimensions": [
+        4008,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
+    },
+    {
+      "id": "art-1122b3b7a6a8f07c",
+      "title": "Fang Yuan — portrait",
+      "originalFilename": "Fang Yuan.png",
+      "artist": "artist-154",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1O6q3il_9S5zV1nW7_QAH9tw2AoLI-lKo",
+      "image": "/assets/collection/art-1122b3b7a6a8f07c.webp",
+      "thumbnail": "/assets/collection/art-1122b3b7a6a8f07c-thumb.webp",
+      "dimensions": [
+        1919,
+        1079
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
+    },
+    {
+      "id": "art-bd8d94f72bccceeb",
+      "title": "Fang Zheng and Gu Yue Bo",
+      "originalFilename": "Fang Zheng and Gu Yue Bo.png",
+      "artist": "artist-154",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Zheng",
+        "Gu Yue Bo"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1ePUtfadyggQqchv4hxA-YQP4H3PNyLIX",
+      "image": "/assets/collection/art-bd8d94f72bccceeb.webp",
+      "thumbnail": "/assets/collection/art-bd8d94f72bccceeb-thumb.webp",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
+    },
+    {
+      "id": "art-64073781bdfb8bef",
+      "title": "A battle — part 1",
+      "originalFilename": "Gu Yue Qing Shu vs Bai Ning Bing (p1).png",
+      "artist": "artist-154",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18-VyqIoyIxePctkyOQNEt-caohJNSNYV",
+      "image": "/assets/collection/art-64073781bdfb8bef.webp",
+      "thumbnail": "/assets/collection/art-64073781bdfb8bef-thumb.webp",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-e5a283aaf5212fb9"
+      ],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
+    },
+    {
+      "id": "art-e5a283aaf5212fb9",
+      "title": "A battle — part 2",
+      "originalFilename": "Gu Yue Qing Shu vs Bai Ning Bing (p2).webp",
+      "artist": "artist-154",
+      "categories": [
+        "beasts",
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1yRzdATi-F6vrB5CZGogHg3N7tg0rT7OO",
+      "image": "/assets/collection/art-e5a283aaf5212fb9.webp",
+      "thumbnail": "/assets/collection/art-e5a283aaf5212fb9-thumb.webp",
+      "dimensions": [
+        4096,
+        1942
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-64073781bdfb8bef"
+      ],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
+    },
+    {
+      "id": "art-235bd4315f20d115",
+      "title": "Fang Yuan and Bai Ning Bing",
+      "originalFilename": "Male Bai Ning Bing and Fang Yuan.png",
+      "artist": "artist-154",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1EjDv8U6CqE35k4u8g7uy0JeN7mrQ-hHo",
+      "image": "/assets/collection/art-235bd4315f20d115.webp",
+      "thumbnail": "/assets/collection/art-235bd4315f20d115-thumb.webp",
+      "dimensions": [
+        1919,
+        878
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
+    },
+    {
+      "id": "art-874da0651cdb3c34",
+      "title": "Bai Ning Bing — portrait",
+      "originalFilename": "Male Bai Ning Bing.png",
+      "artist": "artist-154",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "16y-4DPYHMXl6SP7zvY4OKqeb4P9fJqPq",
+      "image": "/assets/collection/art-874da0651cdb3c34.webp",
+      "thumbnail": "/assets/collection/art-874da0651cdb3c34-thumb.webp",
+      "dimensions": [
+        1919,
+        1079
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "collection filename and image review"
     }
   ],
   "categories": [

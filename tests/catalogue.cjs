@@ -242,3 +242,18 @@ for(const [artist,stem,count] of [['artist-104','ullaseu',109],['artist-112','ru
  assert.deepStrictEqual(new Set(ids),new Set(data.files.filter(f=>f.artist===artist).map(f=>f.sourceId)));
  for(const folder of inventory.folders)assert.deepStrictEqual(new Set(snapshot.imageIdsByParent[folder.id]),new Set(folder.fileIds));
 }
+
+// Candidate 新邻星 import: preserve distinct Drive IDs and conservative scene labels.
+const xinImport=JSON.parse(fs.readFileSync('research/art/manifest/xinlinxing-import.json','utf8'));
+assert.equal(xinImport.files.length,8);
+assert.equal(new Set(xinImport.files.map(x=>x.id)).size,8);
+for(const item of xinImport.files){
+ const f=data.files.find(x=>x.id===item.artworkId);
+ assert(f && f.artist==='artist-154' && f.sourceId===item.id && f.originalFilename===item.name);
+ assert.deepEqual(item.parents,[xinImport.rootFolder]);assert(/^[0-9a-f]{32}$/.test(item.md5));
+ assert(f.hideOriginalFilename && f.classificationEvidence==='collection filename and image review');
+}
+assert.deepEqual(data.files.find(f=>f.id==='art-797315214ef968c7').subjects,[]);
+assert.equal(data.files.find(f=>f.id==='art-797315214ef968c7').placementEvidence,'source filename');
+assert.deepEqual(data.files.find(f=>f.id==='art-e5a283aaf5212fb9').subjects,[]);
+assert.deepEqual(data.files.find(f=>f.id==='art-64073781bdfb8bef').related,['art-e5a283aaf5212fb9']);
