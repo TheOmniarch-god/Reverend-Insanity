@@ -143,6 +143,22 @@ render('gallery-artist-103');assert(/profile image unverified/.test($('.collecti
 render('gallery-artist-001');assert(!$('.collection-social'),'no fabricated social links');
 render('gallery-file-art-797144f9c9f3134a');assert($('.collection-creator-source[href="https://ullaseu.artstation.com/projects/EzYZln"]'));assert(/visually matched/.test($('#collection-body').textContent));assert(!/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));
 render('gallery-file-art-a59dccf8ae1ad167');assert(!$('.collection-creator-source'));assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));
+// Artist categories filter the artist's own media, while bottom links browse global categories.
+render('gallery-artist-104');
+assert(!$('.collection-subcategories'),'artist pages do not mistake individual subjects for nested categories');
+const artistFiles=w.GZR_GALLERY.files.filter(f=>f.artist==='artist-104');
+const artFilter=$('[data-artist-category="characters"]');assert(artFilter);
+assert(artFilter.textContent.includes(String(artistFiles.filter(f=>f.categories.includes('characters')).length)));
+artFilter.click();assert.equal(artFilter.getAttribute('aria-pressed'),'true');
+assert.equal(w.document.querySelectorAll('.collection-card').length,artistFiles.filter(f=>f.categories.includes('characters')).length);
+assert(Array.from(w.document.querySelectorAll('[data-view-art]')).every(a=>artistFiles.find(f=>f.id===a.dataset.viewArt).categories.includes('characters')));
+$('#collection-file-search').value='not-a-real-subject-299';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert(/No artwork matches/.test($('.collection-empty').textContent));
+$('#collection-file-search').value='';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));
+$('[data-artist-category=""]').click();assert.equal(w.document.querySelectorAll('.collection-card').length,artistFiles.length);
+const nav=$('.collection-artist-nav');assert(nav && nav.compareDocumentPosition($('#collection-results')) & w.Node.DOCUMENT_POSITION_PRECEDING,'navigation follows the media');
+assert(nav.querySelector('a[href="/wiki/gallery/"]'));assert(nav.querySelector('a[href="/wiki/gallery-artists/"]'));assert(nav.querySelector('a[href="/wiki/gallery-characters/"]'));
+for(const a of w.GZR_GALLERY.artists){render('gallery-'+a.id);const artistData=w.GZR_GALLERY.files.filter(f=>f.artist===a.id);for(const button of w.document.querySelectorAll('[data-artist-category]')){const id=button.dataset.artistCategory;assert.equal(Number(button.querySelector('small').textContent),id?artistData.filter(f=>f.categories.includes(id)).length:artistData.length);}assert($('.collection-artist-nav a[href="/wiki/gallery/"]'));}
+
 assert(/\.collection-artist-head::before\{[^}]*filter:blur\(12px\)/.test(galleryStyles),'background has a moderate blur');
 
 w.close();

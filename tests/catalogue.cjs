@@ -270,7 +270,10 @@ const creatorMatches={
  'pakawad-limitless':'https://ibispaint.com/art/700816573/',
  'art-35d82e4632eee497':'https://ibispaint.com/art/165956781/'
 };
-assert.equal(data.files.filter(f=>f.creatorSource).length,Object.keys(creatorMatches).length);
+const followupMatches=JSON.parse(fs.readFileSync('research/art/manifest/creator-post-matches-followup.json','utf8'));
+assert.equal(followupMatches.length,15);assert.equal(new Set(followupMatches.map(x=>x.artworkId)).size,15);
+for(const item of followupMatches){assert(!creatorMatches[item.artworkId]);const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist==='artist-104' && f.creatorSource===item.creatorSource);assert(/^https:\/\/ullaseu\.artstation\.com\/projects\//.test(item.creatorSource));}
+assert.equal(data.files.filter(f=>f.creatorSource).length,Object.keys(creatorMatches).length+followupMatches.length);
 for(const [id,source] of Object.entries(creatorMatches)){
  const file=data.files.find(f=>f.id===id);assert(file && file.creatorSource===source);
  assert.equal(ctx.window.GZR_GALLERY.files.find(f=>f.id===id).creatorSource,source);
