@@ -1,5 +1,7 @@
 # Artist profile research (2026-11-09)
 
+For later image-by-image creator-post matches, see `creator-post-matches-2026-11.md`.
+
 Social accounts are matched by artist/folder name and publicly posted fan art, not by inspection of private source files. Folder attribution remains the collection's attribution, not an independent verification of each artwork. Profile images are small copies returned by public image search and identified on the respective public profile pages. They may change over time.
 
 - **轮回画室丶不修**: [Douyin](https://www.douyin.com/user/MS4wLjABAAAA3DBe_L6Fdxpl5wnsoeZqpKuAnxEDlDTgQcCAh6ksora77bULUdqfmvGc-d6Qk4sM) names 不修 as the studio's sole artist and shows the avatar; [Bilibili](https://space.bilibili.com/1673176646/) describes the one-person studio, illustration and animation. Exact same-name folder matched; individual pieces not independently checked.

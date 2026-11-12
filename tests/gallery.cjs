@@ -127,6 +127,24 @@ render('gallery-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('gallery-'+a.id);assert($('#collection-results'));}
 for(const f of w.GZR_GALLERY.files){render('gallery-file-'+f.id);assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
 render('gallery');assert.equal($('#collection-hide'),null);assert.equal(w.document.querySelectorAll('.is-concealed').length,0);assert.notEqual($('.collection-card h4').textContent,'Hidden artwork');
+// The portrait is also the soft background, and social links remain labelled
+// for assistive technology even when their visible labels are icons.
+render('gallery-artist-104');
+const head=$('.collection-artist-head');
+assert(head.getAttribute('style').includes($('.collection-artist-visual img').getAttribute('src')));
+for(const name of ['ArtStation','TikTok','Instagram','Rednote']){
+ const a=head.querySelector('a[aria-label="'+name+' (opens in a new tab)"]');
+ assert(a && a.querySelector('svg[aria-hidden="true"]'));assert.equal(a.getAttribute('target'),'_blank');assert(/noopener/.test(a.rel));
+}
+assert(head.querySelector('a[href^="https://drive.google.com/"]').textContent.includes('source folder'));
+render('gallery-artist-102');
+assert($('.collection-social-fallback[aria-label="ibisPaint (opens in a new tab)"] span').textContent==='ibisPaint','unknown brands retain a visible label');
+render('gallery-artist-103');assert(/profile image unverified/.test($('.collection-artist-visual').textContent),'artwork fallback remains explicitly labelled');
+render('gallery-artist-001');assert(!$('.collection-social'),'no fabricated social links');
+render('gallery-file-art-797144f9c9f3134a');assert($('.collection-creator-source[href="https://ullaseu.artstation.com/projects/EzYZln"]'));assert(/visually matched/.test($('#collection-body').textContent));assert(!/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));
+render('gallery-file-art-a59dccf8ae1ad167');assert(!$('.collection-creator-source'));assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));
+assert(/\.collection-artist-head::before\{[^}]*filter:blur\(12px\)/.test(galleryStyles),'background has a moderate blur');
+
 w.close();
 // Community route: Tolkien Gateway community-portal pattern — portal rail first, then welcome, then Get involved.
 const dom2=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/community/',pretendToBeVisual:true}),w2=dom2.window;
