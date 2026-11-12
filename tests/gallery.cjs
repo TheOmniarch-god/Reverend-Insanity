@@ -32,6 +32,13 @@ for(const [oldPath,newPath,selector] of [
   assert(w.document.querySelector('#wiki-view '+selector),'legacy URL renders its corresponding Gallery page');
   assert.equal(w.document.querySelector('link[rel="canonical"]').getAttribute('href'),'https://www.reverendinsanity.com.ng'+newPath.split('?')[0].replace(/\/$/,''));
 }
+// Exercise the actual routed app, not just the isolated gallery renderer.
+w.history.replaceState(null,'','/wiki/gallery-artist-104/');w.dispatchEvent(new w.Event('route'));
+w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
+const bootCard=w.document.querySelector('#wiki-view [data-view-art="art-797144f9c9f3134a"]');assert(bootCard);bootCard.click();
+assert.equal(w.location.pathname,'/wiki/gallery-artist-104/','viewer click must not trigger the site router');
+assert.equal(w.document.querySelector('.art-viewer-info h3').textContent,'Fang Yuan and Treasure lotus');
+assert(bootCard.isConnected);w.document.querySelector('.art-viewer [data-view-close]').click();assert.equal(w.document.activeElement,bootCard);
 w.document.getElementById('wiki-view').remove(); // boot checked; drop boot view so unit assertions see only #gallery
 const $=s=>w.document.querySelector(s);
 function render(id){$('#gallery').innerHTML=w.renderImagesGallery(id);w.mountImagesGallery();}
@@ -143,6 +150,32 @@ render('gallery-artist-103');assert(/profile image unverified/.test($('.collecti
 render('gallery-artist-001');assert(!$('.collection-social'),'no fabricated social links');
 render('gallery-file-art-797144f9c9f3134a');assert($('.collection-creator-source[href="https://ullaseu.artstation.com/projects/EzYZln"]'));assert(/visually matched/.test($('#collection-body').textContent));assert(!/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));
 render('gallery-file-art-a59dccf8ae1ad167');assert(!$('.collection-creator-source'));assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));
+// Collection numbers stay on cards; opened images distinguish creator titles,
+// provisional subjects and unidentified art, including when advancing the viewer.
+w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
+w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
+render('gallery-artist-104');
+const creatorCard=$('[data-view-art="art-797144f9c9f3134a"]');
+assert.equal(creatorCard.querySelector('h4').textContent,'Reverend Insanity artwork 16');
+creatorCard.focus();const initialPath=w.location.pathname;creatorCard.click();assert.equal(w.location.pathname,initialPath,'opening viewer does not navigate away');
+assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan and Treasure lotus');
+assert(/Creator’s project title/.test($('.art-viewer-info').textContent));
+assert(/Collection: Reverend Insanity artwork 16/.test($('.art-viewer-info').textContent));
+assert($('.art-viewer-stage img').alt.includes('Fang Yuan and Treasure lotus'));
+$('.art-viewer [data-view-next]').click();assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan and Xie Han Mo');
+$('.art-viewer [data-view-close]').click();assert(!$('.art-viewer'));assert(creatorCard.isConnected);assert.equal(w.document.activeElement,creatorCard);
+render('gallery-file-art-f840d2230087fb37');assert.equal($('.collection-detail h3').textContent,'Bai Ning Bing');assert(/Related subjects · provisional/.test($('.collection-detail').textContent));
+render('gallery-file-art-a05bc6fee7c8ef8c');assert.equal($('.collection-detail h3').textContent,'Spectral Soul memories manga part 1');
+assert(/may still be provisional/.test($('.collection-detail').parentElement.textContent));
+render('gallery-file-art-a59dccf8ae1ad167');const unknown=w.GZR_GALLERY.files.find(f=>f.id==='art-a59dccf8ae1ad167');
+if(!unknown.subjects.length)assert(/Artwork title not yet identified/.test($('.collection-detail h3').textContent));
+const noSubject=w.GZR_GALLERY.files.find(f=>!f.creatorTitle && !f.subjects.length);render('gallery-file-'+noSubject.id);assert.equal($('.collection-detail h3').textContent,'Artwork title not yet identified');
+render('gallery-artist-104');$('#collection-file-search').value='Treasure lotus';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert($('[data-view-art="art-797144f9c9f3134a"]'));
+assert(w.GZR_MEDIA_SEARCH('treasure lotus').some(x=>x.slug==='gallery-file-art-797144f9c9f3134a'));
+render('gallery-subject-wisdom-gu');assert($('[data-view-art="art-3c2c11a9ab16d789"]'));
+render('gallery-fan-takes');assert($('[data-view-art="art-a058a960dcd92942"]'));
+render('gallery-subject-blood-skull-gu');assert($('[data-view-art="winter-gathering"]'));
+
 // Artist categories filter the artist's own media, while bottom links browse global categories.
 render('gallery-artist-104');
 assert(!$('.collection-subcategories'),'artist pages do not mistake individual subjects for nested categories');
