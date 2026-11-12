@@ -11,3 +11,5 @@ The artist's [volume 2 cover project](https://ullaseu.artstation.com/projects/qJ
 ## Remaining work
 
 Confirm individual image-to-post matches before upgrading provenance or making artist-sourced placement claims. Check all other already-imported artist sections, their original posts and any related subject or volume evidence. Missing or inaccessible original posts, uncertain subjects and unsupported volumes should stay explicitly unverified rather than being presented as established facts.
+
+**Later review:** The creator-post comparisons and updates in `creator-post-matches-2026-11.md` supersede the earlier statements above that no individual local images have been matched. That later record documents the matched Volume 2 cover and narrowly scoped category updates. Story placement remains unassigned.

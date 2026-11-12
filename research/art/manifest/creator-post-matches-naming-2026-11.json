@@ -1,0 +1,44 @@
+[
+  {
+    "artworkId": "art-d601a26d25f40f2b",
+    "creatorSource": "https://ullaseu.artstation.com/projects/JrwgA0",
+    "indexedCreatorImage": "ullaseu-fangyuan5-min-1.jpg",
+    "comparison": "visually matched indexed creator-project image against local derivative",
+    "notes": "final"
+  },
+  {
+    "artworkId": "art-3e9c1bb3054b4077",
+    "creatorSource": "https://ullaseu.artstation.com/projects/1NZg5e",
+    "indexedCreatorImage": "ullaseu-fang-yuan1.webp",
+    "comparison": "visually matched indexed creator-project image against local derivative",
+    "notes": "updated portrait"
+  },
+  {
+    "artworkId": "art-429c8f602254b072",
+    "creatorSource": "https://ullaseu.artstation.com/projects/1NZg5e",
+    "indexedCreatorImage": "ullaseu-fang-yuan1.webp",
+    "comparison": "visually matched indexed creator-project image against local derivative",
+    "notes": "same local derivative as art-3e9c1bb3054b4077"
+  },
+  {
+    "artworkId": "art-215b2b885161ec83",
+    "creatorSource": "https://ullaseu.artstation.com/projects/NqoNAq",
+    "indexedCreatorImage": "ullaseu-spectral-soul3.jpg",
+    "comparison": "visually matched indexed creator-project image against local derivative",
+    "notes": "color"
+  },
+  {
+    "artworkId": "art-50a6a52eb38bb16b",
+    "creatorSource": "https://ullaseu.artstation.com/projects/qJEXqy",
+    "indexedCreatorImage": "ullaseu-vol2-cover2.jpg",
+    "comparison": "visually matched indexed creator-project image against local derivative",
+    "notes": "cover"
+  },
+  {
+    "artworkId": "art-34ea27b5e5315f1e",
+    "creatorSource": "https://ullaseu.artstation.com/projects/dy4l8X",
+    "indexedCreatorImage": "ullaseu-redlotus-2.webp",
+    "comparison": "visually matched indexed creator-project image against local derivative",
+    "notes": "updated portrait"
+  }
+]

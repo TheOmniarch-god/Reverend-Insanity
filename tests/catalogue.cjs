@@ -103,13 +103,19 @@ for(const item of ullaseuNew){
  assert(f && f.artist==='artist-104' && f.originalFilename===item.name);
  assert(f.hideOriginalFilename && !f.volume && /^[0-9a-f]{32}$/.test(item.md5));
 }
+// Later first-party evidence augments the immutable initial classification snapshot.
+const ullaseuSourceUpdates={
+ 'art-3c2c11a9ab16d789':{subjects:['Star Constellation','Wisdom Gu'],categories:['characters','gu']},
+ 'art-a05bc6fee7c8ef8c':{subjects:[],categories:['scenes','fan-takes']},
+ 'art-a058a960dcd92942':{subjects:[],categories:['scenes','fan-takes']}
+};
 const ullaseuReview=fs.readFileSync('research/art/manifest/ullaseu-categorization.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(ullaseuReview.length,106);
 assert.equal(new Set(ullaseuReview.map(item=>item.id)).size,106);
 for(const item of ullaseuReview){
  const f=data.files.find(x=>x.id===item.id);
  assert(f && f.artist==='artist-104' && f.sourceId===item.sourceId && f.originalFilename===item.sourceFilename);
- assert.deepEqual(f.subjects,item.subjects);assert.deepEqual(f.categories,item.categories);
+ const expected=ullaseuSourceUpdates[item.id]||item;assert.deepEqual(f.subjects,expected.subjects);assert.deepEqual(f.categories,expected.categories);
  assert.equal(f.classificationEvidence,item.evidence);
  assert(!f.volume && f.placementEvidence==='unassigned');
  assert(f.categories.length && !f.categories.includes('others'));
@@ -273,7 +279,16 @@ const creatorMatches={
 const followupMatches=JSON.parse(fs.readFileSync('research/art/manifest/creator-post-matches-followup.json','utf8'));
 assert.equal(followupMatches.length,15);assert.equal(new Set(followupMatches.map(x=>x.artworkId)).size,15);
 for(const item of followupMatches){assert(!creatorMatches[item.artworkId]);const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist==='artist-104' && f.creatorSource===item.creatorSource);assert(/^https:\/\/ullaseu\.artstation\.com\/projects\//.test(item.creatorSource));}
-assert.equal(data.files.filter(f=>f.creatorSource).length,Object.keys(creatorMatches).length+followupMatches.length);
+const namingMatches=JSON.parse(fs.readFileSync('research/art/manifest/creator-post-matches-naming-2026-11.json','utf8'));
+assert.equal(namingMatches.length,6);assert.equal(new Set(namingMatches.map(x=>x.artworkId)).size,6);
+for(const item of namingMatches){assert(!creatorMatches[item.artworkId] && !followupMatches.some(x=>x.artworkId===item.artworkId));const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist==='artist-104' && f.creatorSource===item.creatorSource);assert(item.indexedCreatorImage);}
+assert.equal(data.files.filter(f=>f.creatorSource).length,Object.keys(creatorMatches).length+followupMatches.length+namingMatches.length);
+const titles=JSON.parse(fs.readFileSync('research/art/manifest/creator-project-titles-2026-11.json','utf8'));assert.equal(titles.length,30);assert.equal(new Set(titles.map(x=>x.artworkId)).size,30);
+for(const item of titles){const f=data.files.find(f=>f.id===item.artworkId);const publicFile=ctx.window.GZR_GALLERY.files.find(f=>f.id===item.artworkId);assert(f && f.creatorSource===item.creatorSource && f.creatorTitle===item.creatorTitle);assert.equal(publicFile.creatorTitle,item.creatorTitle);}
+assert.equal(data.files.filter(f=>f.creatorTitle).length,titles.length);
+assert(data.files.find(f=>f.id==='winter-gathering').subjects.includes('Blood Skull Gu'));assert(data.files.find(f=>f.id==='winter-gathering').categories.includes('gu'));
+for(const [a,b] of [['art-3e9c1bb3054b4077','art-429c8f602254b072'],['art-429c8f602254b072','art-3e9c1bb3054b4077']])assert(data.files.find(f=>f.id===a).related.includes(b));
+
 for(const [id,source] of Object.entries(creatorMatches)){
  const file=data.files.find(f=>f.id===id);assert(file && file.creatorSource===source);
  assert.equal(ctx.window.GZR_GALLERY.files.find(f=>f.id===id).creatorSource,source);

@@ -2913,7 +2913,8 @@
       ],
       "method": "not assessed",
       "related": [],
-      "creatorSource": "https://ullaseu.artstation.com/projects/x3mlZE"
+      "creatorSource": "https://ullaseu.artstation.com/projects/x3mlZE",
+      "creatorTitle": "Bai Ning Bing meeting Fang Yuan"
     },
     {
       "id": "winter-gathering",
@@ -2923,13 +2924,14 @@
       "categories": [
         "characters",
         "fan-takes",
-        "others"
+        "gu"
       ],
       "subjects": [
         "Fang Yuan",
         "Little Hu",
         "Hei Lou Lan",
-        "Fairy Li Shan"
+        "Fairy Li Shan",
+        "Blood Skull Gu"
       ],
       "format": "illustration",
       "volume": null,
@@ -2947,7 +2949,8 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "creatorSource": "https://ullaseu.artstation.com/projects/Nq2l2z"
+      "creatorSource": "https://ullaseu.artstation.com/projects/Nq2l2z",
+      "creatorTitle": "Reverend Insanity New Year art"
     },
     {
       "id": "volume-one-duel",
@@ -15872,7 +15875,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/dy6qlx"
+      "creatorSource": "https://ullaseu.artstation.com/projects/dy6qlx",
+      "creatorTitle": "Bai Ning Bing dragonman"
     },
     {
       "id": "art-dc408db420182ca2",
@@ -15933,7 +15937,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/OvwgZv"
+      "creatorSource": "https://ullaseu.artstation.com/projects/OvwgZv",
+      "creatorTitle": "Young Bai Ning Bing"
     },
     {
       "id": "art-e0d2f1ae3fea1b1a",
@@ -16031,7 +16036,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/qJEXqy",
+      "creatorTitle": "Reverend Insanity volume 2 cover"
     },
     {
       "id": "art-2a7de3b11fa6afa2",
@@ -16096,7 +16103,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/DLYQrE"
+      "creatorSource": "https://ullaseu.artstation.com/projects/DLYQrE",
+      "creatorTitle": "Bear scene from Reverend Insanity"
     },
     {
       "id": "art-2c973c3d2da5478f",
@@ -16227,7 +16235,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/EzYZln"
+      "creatorSource": "https://ullaseu.artstation.com/projects/EzYZln",
+      "creatorTitle": "Fang Yuan and Treasure lotus"
     },
     {
       "id": "art-897af48333e6f1cc",
@@ -16260,7 +16269,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/Ezd12K"
+      "creatorSource": "https://ullaseu.artstation.com/projects/Ezd12K",
+      "creatorTitle": "Fang Yuan and Xie Han Mo"
     },
     {
       "id": "art-6623b39e12707236",
@@ -16291,7 +16301,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/vbG2XY"
+      "creatorSource": "https://ullaseu.artstation.com/projects/vbG2XY",
+      "creatorTitle": "Fang Yuan Blood Flower (reupload)"
     },
     {
       "id": "art-d601a26d25f40f2b",
@@ -16325,7 +16336,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/JrwgA0",
+      "creatorTitle": "Reverend Insanity book cover (vol. 1)"
     },
     {
       "id": "art-14b1d79ce40319f2",
@@ -16359,7 +16372,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/V2WmvN"
+      "creatorSource": "https://ullaseu.artstation.com/projects/V2WmvN",
+      "creatorTitle": "Crazed demon cave 7th floor"
     },
     {
       "id": "art-227721e5a4a34e75",
@@ -17382,7 +17396,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/98lz6v"
+      "creatorSource": "https://ullaseu.artstation.com/projects/98lz6v",
+      "creatorTitle": "Fang Yuan journey"
     },
     {
       "id": "art-46bb5250dea26ddc",
@@ -17441,9 +17456,13 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": [],
+      "related": [
+        "art-429c8f602254b072"
+      ],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/1NZg5e",
+      "creatorTitle": "Fang Yuan portrait"
     },
     {
       "id": "art-40754f8fcb590d6b",
@@ -17506,7 +17525,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/oJ04yB"
+      "creatorSource": "https://ullaseu.artstation.com/projects/oJ04yB",
+      "creatorTitle": "Fang Yuan Perseverance"
     },
     {
       "id": "art-28b494e94d649bae",
@@ -17542,7 +17562,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/6Lve9V"
+      "creatorSource": "https://ullaseu.artstation.com/projects/6Lve9V",
+      "creatorTitle": "River of time"
     },
     {
       "id": "art-dcd34c9588dc62ed",
@@ -17575,7 +17596,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/rlBK62"
+      "creatorSource": "https://ullaseu.artstation.com/projects/rlBK62",
+      "creatorTitle": "Fang Yuan sovereign body"
     },
     {
       "id": "art-0181fd29cf398ac2",
@@ -17670,7 +17692,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/rlBK62"
+      "creatorSource": "https://ullaseu.artstation.com/projects/rlBK62",
+      "creatorTitle": "Fang Yuan sovereign body"
     },
     {
       "id": "art-429c8f602254b072",
@@ -17698,9 +17721,13 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": [],
+      "related": [
+        "art-3e9c1bb3054b4077"
+      ],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/1NZg5e",
+      "creatorTitle": "Fang Yuan portrait"
     },
     {
       "id": "art-02282726513e93e6",
@@ -17731,7 +17758,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/eR3EWP"
+      "creatorSource": "https://ullaseu.artstation.com/projects/eR3EWP",
+      "creatorTitle": "Genesis Lotus immortal venerable"
     },
     {
       "id": "art-731ef78fce8f3d6e",
@@ -17762,7 +17790,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/dybAJ3"
+      "creatorSource": "https://ullaseu.artstation.com/projects/dybAJ3",
+      "creatorTitle": "Giant Sun Immortal Venerable"
     },
     {
       "id": "art-cc5e4f780d2be6b4",
@@ -17914,7 +17943,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/XJxyVL"
+      "creatorSource": "https://ullaseu.artstation.com/projects/XJxyVL",
+      "creatorTitle": "Reckless Savage demon venerable"
     },
     {
       "id": "art-34ea27b5e5315f1e",
@@ -17944,7 +17974,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/dy4l8X",
+      "creatorTitle": "Red Lotus Demon Venerable"
     },
     {
       "id": "art-b9e2a335dd2b369b",
@@ -17975,7 +18007,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/bg8e5r"
+      "creatorSource": "https://ullaseu.artstation.com/projects/bg8e5r",
+      "creatorTitle": "Red Lotus Demon Venerable"
     },
     {
       "id": "art-2e9aaca81c9b16a5",
@@ -18064,7 +18097,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/NqoNAq",
+      "creatorTitle": "Spectral Soul Demon Venerable"
     },
     {
       "id": "art-aef98076ea6718db",
@@ -18310,10 +18345,12 @@
       "originalFilename": "Star Constellation.jpeg",
       "artist": "artist-104",
       "categories": [
-        "characters"
+        "characters",
+        "gu"
       ],
       "subjects": [
-        "Star Constellation"
+        "Star Constellation",
+        "Wisdom Gu"
       ],
       "format": "artwork",
       "volume": null,
@@ -18333,7 +18370,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/3EvmkB"
+      "creatorSource": "https://ullaseu.artstation.com/projects/3EvmkB",
+      "creatorTitle": "Star Constellation Immortal Venerable"
     },
     {
       "id": "art-403615529af2ab5e",
@@ -18394,7 +18432,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/Zl9nNR"
+      "creatorSource": "https://ullaseu.artstation.com/projects/Zl9nNR",
+      "creatorTitle": "Thieving Heaven Demon Venerable"
     },
     {
       "id": "art-1f39c100f80a2ead",
@@ -19911,7 +19950,8 @@
       "originalFilename": "Spectral Soul Past Manhua (p3).jpeg",
       "artist": "artist-104",
       "categories": [
-        "scenes"
+        "scenes",
+        "fan-takes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19932,7 +19972,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection series label and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/rldzZa"
+      "creatorSource": "https://ullaseu.artstation.com/projects/rldzZa",
+      "creatorTitle": "Spectral Soul memories manga part 1"
     },
     {
       "id": "art-a058a960dcd92942",
@@ -19940,7 +19981,8 @@
       "originalFilename": "Spectral Soul Past Manhua (p4).jpeg",
       "artist": "artist-104",
       "categories": [
-        "scenes"
+        "scenes",
+        "fan-takes"
       ],
       "subjects": [],
       "format": "artwork",
@@ -19961,7 +20003,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection series label and thumbnail review",
-      "creatorSource": "https://ullaseu.artstation.com/projects/rldzZa"
+      "creatorSource": "https://ullaseu.artstation.com/projects/rldzZa",
+      "creatorTitle": "Spectral Soul memories manga part 1"
     },
     {
       "id": "art-a59dccf8ae1ad167",
@@ -22464,7 +22507,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and image review",
-      "creatorSource": "https://ibispaint.com/art/700816573/"
+      "creatorSource": "https://ibispaint.com/art/700816573/",
+      "creatorTitle": "Limitless Demon Venerable"
     },
     {
       "id": "chuntian-bai-ning-bing",
@@ -23251,7 +23295,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
-      "creatorSource": "https://ibispaint.com/art/165956781/"
+      "creatorSource": "https://ibispaint.com/art/165956781/",
+      "creatorTitle": "fang yuan"
     },
     {
       "id": "art-0c94e78f44d33522",
