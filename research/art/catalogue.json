@@ -2880,7 +2880,10 @@
         "blood"
       ],
       "method": "not assessed",
-      "related": []
+      "related": [],
+      "creatorSource": "https://ullaseu.artstation.com/projects/zxQYv4",
+      "creatorTitle": "Ren Zu in the ordinary abyss",
+      "creatorScene": "The artist relates this image to Ren Zu in the Ordinary Abyss and quotes Cognition Gu."
     },
     {
       "id": "snowy-encounter",
@@ -2914,7 +2917,8 @@
       "method": "not assessed",
       "related": [],
       "creatorSource": "https://ullaseu.artstation.com/projects/x3mlZE",
-      "creatorTitle": "Bai Ning Bing meeting Fang Yuan"
+      "creatorTitle": "Bai Ning Bing meeting Fang Yuan",
+      "creatorScene": "The artist identifies the encounter between Bai Ning Bing and Fang Yuan with chapter 133."
     },
     {
       "id": "winter-gathering",
@@ -2950,7 +2954,8 @@
       "method": "not assessed",
       "related": [],
       "creatorSource": "https://ullaseu.artstation.com/projects/Nq2l2z",
-      "creatorTitle": "Reverend Insanity New Year art"
+      "creatorTitle": "Reverend Insanity New Year art",
+      "creatorScene": "The artist describes a New Year gathering in Dang Hun cave with Fang Yuan, Little Hu, Hei Lou Lan and Fairy Li Shan."
     },
     {
       "id": "volume-one-duel",
@@ -3415,7 +3420,8 @@
         "diouer-chang-shan-yin-4",
         "diouer-chang-shan-yin-5"
       ],
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Chang Shan Yin and Hei Lou Lan"
     },
     {
       "id": "diouer-chang-shan-yin-2",
@@ -3448,7 +3454,8 @@
         "diouer-chang-shan-yin-4",
         "diouer-chang-shan-yin-5"
       ],
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Chang Shan Yin and Hei Lou Lan"
     },
     {
       "id": "diouer-chang-shan-yin-3",
@@ -3481,7 +3488,8 @@
         "diouer-chang-shan-yin-4",
         "diouer-chang-shan-yin-5"
       ],
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Chang Shan Yin and Hei Lou Lan"
     },
     {
       "id": "diouer-chang-shan-yin-4",
@@ -3514,7 +3522,8 @@
         "diouer-chang-shan-yin-3",
         "diouer-chang-shan-yin-5"
       ],
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Chang Shan Yin and Hei Lou Lan"
     },
     {
       "id": "diouer-chang-shan-yin-5",
@@ -3546,7 +3555,8 @@
         "diouer-chang-shan-yin-3",
         "diouer-chang-shan-yin-4"
       ],
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Chang Shan Yin and Hei Lou Lan"
     },
     {
       "id": "spectral-soul-4",
@@ -5801,7 +5811,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-ca13f957ab23e344",
@@ -5833,7 +5844,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-ada36718b054a8aa",
@@ -5865,7 +5877,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-ac1be30b57e37f16",
@@ -5893,7 +5906,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-af4cb3dccf3188fe",
@@ -6137,7 +6151,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-c713eaff8db1894c",
@@ -6223,7 +6238,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-f3495d34712709b1",
@@ -6253,7 +6269,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-bbcb4acc066c77cd",
@@ -6283,7 +6300,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-dc3986ee772df471",
@@ -6311,7 +6329,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-067abb5d853f166d",
@@ -11834,7 +11853,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-948cf459d8250414",
@@ -11865,7 +11885,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-8c99fcc9aaffc631",
@@ -11893,7 +11914,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-4ae8e42e398af037",
@@ -11921,7 +11943,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-6da0ee48e97c1578",
@@ -11952,7 +11975,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-491b01386e046778",
@@ -11983,7 +12007,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-72fa22d7d4b71135",
@@ -12014,7 +12039,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-2019387584bd95bc",
@@ -12045,7 +12071,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-a9268978c74aed01",
@@ -12076,7 +12103,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-e9ace0647d9d10e3",
@@ -12107,7 +12135,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Find the Siren"
     },
     {
       "id": "art-a57b5be4fd1e10c8",
@@ -12139,7 +12168,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-19c62d6f1310b3ef",
@@ -12167,7 +12197,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-0102e78248f867d5",
@@ -12195,7 +12226,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-933d6ed4c38a75a7",
@@ -12223,7 +12255,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-be98dc5293c36cda",
@@ -12255,7 +12288,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-e9633a0b435b025d",
@@ -12283,7 +12317,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-49a821087b9afb5d",
@@ -12315,7 +12350,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-59f4b48cd9c33d9b",
@@ -12347,7 +12383,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-a9ebf5b3f25e77df",
@@ -12375,7 +12412,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-5c8bfa6fdd6de8df",
@@ -12407,7 +12445,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-5ecfba34393a8cf4",
@@ -12439,7 +12478,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-e6c4e56c73f04243",
@@ -12471,7 +12511,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Farewell Friend Wind"
     },
     {
       "id": "art-76f5848044382af1",
@@ -12499,7 +12540,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-432e3f9db1f5f1a7",
@@ -12527,7 +12569,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-d82132664fc1a79e",
@@ -12555,7 +12598,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-f0d284a73c4080fd",
@@ -12586,7 +12630,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-2b7b18d40a52daa2",
@@ -12618,7 +12663,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-0e2b6bc81d7cf9bb",
@@ -12646,7 +12692,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-90c35717243e5474",
@@ -12677,7 +12724,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-86d55e606c48f750",
@@ -12705,7 +12753,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-c89f3150a557cc47",
@@ -12736,7 +12785,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-9af473aa16308396",
@@ -12767,7 +12817,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-54d1e493eed5c87a",
@@ -12795,7 +12846,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-2c191116298702e7",
@@ -12823,7 +12875,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-94cef0b7c669db3d",
@@ -12851,7 +12904,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-8cd0809b5b7018b2",
@@ -12882,7 +12936,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Limitless, please turn around!"
     },
     {
       "id": "art-00f183927b7e394c",
@@ -14020,7 +14075,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-a5ac4d00b88c1249",
@@ -14048,7 +14104,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-b64a26c09f4f97b6",
@@ -14076,7 +14133,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-cb39a61938125c05",
@@ -14104,7 +14162,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-7eda5534cfc58f10",
@@ -14132,7 +14191,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-04005ded2acddcd9",
@@ -14160,7 +14220,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-97d1065a94d70f0d",
@@ -14191,7 +14252,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-79cf841e5f907076",
@@ -14219,7 +14281,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-caebb227fe3b683e",
@@ -14247,7 +14310,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-032fe0dd075d1ff9",
@@ -14275,7 +14339,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-ebafc529d0d28cab",
@@ -14303,7 +14368,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-d865ca7584db55a9",
@@ -14331,7 +14397,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-f7843fd86a47db55",
@@ -14359,7 +14426,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-835f72fc70f1eff4",
@@ -14387,7 +14455,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-77da25e62a897242",
@@ -14415,7 +14484,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-36480307b9328ed2",
@@ -14443,7 +14513,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-681f19b58f6be8b5",
@@ -14471,7 +14542,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-d1264885e4feabe4",
@@ -14499,7 +14571,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-3bbf767b4543aba7",
@@ -14527,7 +14600,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-15055d81b68ef512",
@@ -14555,7 +14629,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-1423bf79e3c0113c",
@@ -14586,7 +14661,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-f9e97a45a573c526",
@@ -14614,7 +14690,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-c153191eea39a109",
@@ -14642,7 +14719,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-6f3d8f3139c7aadc",
@@ -14670,7 +14748,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-bae90dd9477479fb",
@@ -14698,7 +14777,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-669d6d4666c55009",
@@ -14726,7 +14806,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-01b40d3ae144785a",
@@ -14754,7 +14835,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-8686a2830be411ed",
@@ -14782,7 +14864,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-1a542546ca2ca12b",
@@ -14810,7 +14893,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-9ceb2137d21ba4df",
@@ -14838,7 +14922,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-0a1822f8eacca4f1",
@@ -14866,7 +14951,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-47149abd879e67ad",
@@ -14894,7 +14980,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-e3f83af3ad3f013e",
@@ -14922,7 +15009,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-4cf87abc4e6991f7",
@@ -14950,7 +15038,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Red Lotus past"
     },
     {
       "id": "art-5cd07d974010e8df",
@@ -16038,7 +16127,8 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/qJEXqy",
-      "creatorTitle": "Reverend Insanity volume 2 cover"
+      "creatorTitle": "Reverend Insanity volume 2 cover",
+      "creatorScene": "The artist describes this cover as a scene from chapter 226."
     },
     {
       "id": "art-2a7de3b11fa6afa2",
@@ -16104,7 +16194,8 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/DLYQrE",
-      "creatorTitle": "Bear scene from Reverend Insanity"
+      "creatorTitle": "Bear scene from Reverend Insanity",
+      "creatorScene": "The artist identifies Fang Yuan and Yao Le and associates the bear scene with chapter 151."
     },
     {
       "id": "art-2c973c3d2da5478f",
@@ -16136,7 +16227,10 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/1NkPVX",
+      "creatorTitle": "A girl and a Bear (151 chapter)",
+      "creatorScene": "The artist titles this a girl-and-bear scene and associates it with chapter 151."
     },
     {
       "id": "art-c159743bf3f4a13a",
@@ -16236,7 +16330,8 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/EzYZln",
-      "creatorTitle": "Fang Yuan and Treasure lotus"
+      "creatorTitle": "Fang Yuan and Treasure lotus",
+      "creatorScene": "The artist describes Fang Yuan with Heavenly Essence Treasure Lotus Gu."
     },
     {
       "id": "art-897af48333e6f1cc",
@@ -16302,7 +16397,8 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/vbG2XY",
-      "creatorTitle": "Fang Yuan Blood Flower (reupload)"
+      "creatorTitle": "Fang Yuan Blood Flower (reupload)",
+      "creatorScene": "The artist calls this Blood Flower and associates it with chapter 361."
     },
     {
       "id": "art-d601a26d25f40f2b",
@@ -16609,7 +16705,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-56bdfb5fb51b65d5",
@@ -16639,7 +16736,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-92e20ab149ae00c9",
@@ -16669,7 +16767,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-a3148d1c4e9eadc4",
@@ -16699,7 +16798,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-2b5e48a9c394a373",
@@ -16727,7 +16827,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-90ad94537f29288e",
@@ -16755,7 +16856,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-bb374b981c588858",
@@ -16783,7 +16885,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-9517ccee75facee5",
@@ -16811,7 +16914,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-d5fb1c2bd57a0499",
@@ -16842,7 +16946,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-a354ae5a889b4fbd",
@@ -16873,7 +16978,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-d25b1b02f8e76511",
@@ -16904,7 +17010,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-76f037cbf9f7477f",
@@ -16935,7 +17042,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-bdfc74109e574077",
@@ -16963,7 +17071,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-087b1c162f263d55",
@@ -16991,7 +17100,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-dd9e8eacfb46fb85",
@@ -17019,7 +17129,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-bed26080c50ed82d",
@@ -17047,7 +17158,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-197f6b6fa3b9f825",
@@ -17077,7 +17189,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-7db1114b2ef405c0",
@@ -17105,7 +17218,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-aac2f7d044f93bce",
@@ -17133,7 +17247,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-55f2ff4995b9a264",
@@ -17161,7 +17276,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-611149c5ec187c29",
@@ -17191,7 +17307,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-b0e01ef53ddd843d",
@@ -17221,7 +17338,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-1fd0cc4c7ab89df1",
@@ -17249,7 +17367,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-076bbb7c83fcff05",
@@ -17277,7 +17396,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-335937bef099f324",
@@ -17305,7 +17425,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-0eb06a7a998113cf",
@@ -17333,7 +17454,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "collectionSeries": "Wu Shuai backstory"
     },
     {
       "id": "art-e913e06496c9ce59",
@@ -17364,7 +17486,10 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/QKGgYd",
+      "creatorTitle": "Frost Jade peacock",
+      "creatorScene": "The artist describes Fang Yuan freeing the Imperial Court land spirit and associates the scene with chapter 602."
     },
     {
       "id": "art-32dbc0b5d497f711",
@@ -17493,7 +17618,10 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/V2D5Xg",
+      "creatorTitle": "Blood Wing sect Fang Yuan",
+      "creatorScene": "The artist describes Fang Yuan in his past life as a rank-six Blood Path Gu Immortal."
     },
     {
       "id": "art-2af823c1931b293e",
@@ -17526,7 +17654,8 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/oJ04yB",
-      "creatorTitle": "Fang Yuan Perseverance"
+      "creatorTitle": "Fang Yuan Perseverance",
+      "creatorScene": "The artist presents this as Fang Yuan’s perseverance and includes the perseverance passage."
     },
     {
       "id": "art-28b494e94d649bae",
@@ -17563,7 +17692,8 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/6Lve9V",
-      "creatorTitle": "River of time"
+      "creatorTitle": "River of time",
+      "creatorScene": "The artist describes Fang Yuan in the River of Time with Spring Autumn Cicada."
     },
     {
       "id": "art-dcd34c9588dc62ed",
@@ -17597,7 +17727,9 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/rlBK62",
-      "creatorTitle": "Fang Yuan sovereign body"
+      "creatorTitle": "Fang Yuan sovereign body",
+      "creatorAssetTitle": "Final attitude gu",
+      "creatorScene": "The artist labels this version of Fang Yuan’s sovereign body “final attitude gu”."
     },
     {
       "id": "art-0181fd29cf398ac2",
@@ -17693,7 +17825,9 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/rlBK62",
-      "creatorTitle": "Fang Yuan sovereign body"
+      "creatorTitle": "Fang Yuan sovereign body",
+      "creatorAssetTitle": "Final sword dragon",
+      "creatorScene": "The artist labels this version of Fang Yuan’s sovereign body “final sword dragon”."
     },
     {
       "id": "art-429c8f602254b072",
@@ -17822,7 +17956,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/oJyAVO",
+      "creatorTitle": "Great Love"
     },
     {
       "id": "art-1af497c179bd52f2",
@@ -17852,7 +17988,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/rlLyYO",
+      "creatorTitle": "Limitless"
     },
     {
       "id": "art-d97bc3cfda15b2f8",
@@ -18129,7 +18267,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/4NBzkq",
+      "creatorTitle": "Spectral Soul"
     },
     {
       "id": "art-3a8d4b703589ac8c",
@@ -18337,7 +18477,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/zxrn0m",
+      "creatorTitle": "Star Constellation dream realm"
     },
     {
       "id": "art-3c2c11a9ab16d789",
@@ -18371,7 +18513,8 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection filename and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/3EvmkB",
-      "creatorTitle": "Star Constellation Immortal Venerable"
+      "creatorTitle": "Star Constellation Immortal Venerable",
+      "creatorScene": "The artist identifies the spark in Star Constellation’s hand as Wisdom Gu."
     },
     {
       "id": "art-403615529af2ab5e",
@@ -18897,7 +19040,11 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/qJEXqy",
+      "creatorTitle": "Reverend Insanity volume 2 cover",
+      "creatorAssetTitle": "Immortal fixed travel Gu",
+      "creatorScene": "A Fixed Immortal Travel Gu design from the artist’s volume-two cover project, not the cover."
     },
     {
       "id": "art-c87e812f763b90d7",
@@ -19236,7 +19383,11 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "collection filename and thumbnail review",
+      "creatorSource": "https://ullaseu.artstation.com/projects/6Lve9V",
+      "creatorTitle": "River of time",
+      "creatorAssetTitle": "Spring Autumn Cicada design",
+      "creatorScene": "A Spring Autumn Cicada design from the artist’s River of Time project, not the scene illustration."
     },
     {
       "id": "art-cbf8c5ae43122e2f",
@@ -19326,7 +19477,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-09d30c408bf074bc",
@@ -19354,7 +19506,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-738ab944d62b2dca",
@@ -19382,7 +19535,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-465b9278f0095fb2",
@@ -19410,7 +19564,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-3249da7e2235d5bb",
@@ -19438,7 +19593,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-adb49399fb8c52d2",
@@ -19466,7 +19622,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-e3c7dad838693cf2",
@@ -19494,7 +19651,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-31c2088ec0f9da6a",
@@ -19522,7 +19680,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-58e84ab5c4ee743b",
@@ -19550,7 +19709,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-70a43ef4688ee6f6",
@@ -19578,7 +19738,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-72b6ac238c303d8f",
@@ -19606,7 +19767,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-9a34f43ec9d43cd2",
@@ -19634,7 +19796,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-720925451cfc72ce",
@@ -19662,7 +19825,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-548b21941be370f8",
@@ -19690,7 +19854,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-597cc56e3409987f",
@@ -19718,7 +19883,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-2372adb485390e4f",
@@ -19746,7 +19912,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-93bd2fc993b6d914",
@@ -19774,7 +19941,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-0120003d7559f466",
@@ -19802,7 +19970,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-b42b3109cfcc5874",
@@ -19830,7 +19999,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-a90227666502c9df",
@@ -19858,7 +20028,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-c8d28f969fd7d3d1",
@@ -19886,7 +20057,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-a05cd63ba6d392d3",
@@ -19914,7 +20086,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-45b2f5b493bd570e",
@@ -19942,7 +20115,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection series label and thumbnail review"
+      "classificationEvidence": "collection series label and thumbnail review",
+      "collectionSeries": "Spectral Soul Past Manhua"
     },
     {
       "id": "art-a05bc6fee7c8ef8c",
@@ -19973,7 +20147,9 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection series label and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/rldzZa",
-      "creatorTitle": "Spectral Soul memories manga part 1"
+      "creatorTitle": "Spectral Soul memories manga part 1",
+      "creatorAssetTitle": "Page 2",
+      "creatorScene": "Page 2 of the artist’s Spectral Soul memories manga, part 1."
     },
     {
       "id": "art-a058a960dcd92942",
@@ -20004,7 +20180,9 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "collection series label and thumbnail review",
       "creatorSource": "https://ullaseu.artstation.com/projects/rldzZa",
-      "creatorTitle": "Spectral Soul memories manga part 1"
+      "creatorTitle": "Spectral Soul memories manga part 1",
+      "creatorAssetTitle": "Page 3",
+      "creatorScene": "Page 3 of the artist’s Spectral Soul memories manga, part 1."
     },
     {
       "id": "art-a59dccf8ae1ad167",
@@ -23494,7 +23672,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-23b62f087d9bccd9",
@@ -23522,7 +23701,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-a89d73dd6a86a79b",
@@ -23550,7 +23730,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-a81e9eb378f8db1d",
@@ -23578,7 +23759,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-124c550d290db062",
@@ -23606,7 +23788,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-a0dbc51bc8a755c9",
@@ -23634,7 +23817,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-112716574a3782c7",
@@ -23662,7 +23846,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-ba2db3345d591d98",
@@ -23690,7 +23875,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Fai Li"
     },
     {
       "id": "art-76d33c9dc31f5066",
@@ -23718,7 +23904,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Fai Li"
     },
     {
       "id": "art-b50297fbc1d3d6bb",
@@ -23746,7 +23933,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Fai Li"
     },
     {
       "id": "art-6579106fe620775a",
@@ -23774,7 +23962,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Fai Li"
     },
     {
       "id": "art-57de4320626b1acd",
@@ -23802,7 +23991,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Fai Li"
     },
     {
       "id": "art-fd7f7c601e8632be",
@@ -23830,7 +24020,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Fai Li"
     },
     {
       "id": "art-a6c7f5bca32eb8a4",
@@ -23858,7 +24049,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Fai Li"
     },
     {
       "id": "art-490ecc6273375179",
@@ -23886,7 +24078,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Fai Li"
     },
     {
       "id": "art-0773681832fd04a2",
@@ -23914,7 +24107,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-56d41fd85a83e726",
@@ -23942,7 +24136,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-bcc18b87be969b46",
@@ -23970,7 +24165,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-c4ceba9446268dd8",
@@ -23998,7 +24194,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-7a011c065a79fd1e",
@@ -24026,7 +24223,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-8007710c83609ace",
@@ -24054,7 +24252,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-78bb3c79f7919baf",
@@ -24082,7 +24281,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-57bdecfc7fb090d3",
@@ -24110,7 +24310,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-7d1565b61214aae9",
@@ -24138,7 +24339,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-bfae0100c270e13d",
@@ -24166,7 +24368,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-912626a81159bd9c",
@@ -24194,7 +24397,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-df2cb3111d795a10",
@@ -24222,7 +24426,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-c4822951494ec0b7",
@@ -24250,7 +24455,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-1477a39dd25d43a9",
@@ -24278,7 +24484,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-593aec969de17182",
@@ -24306,7 +24513,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-970634fab978c0eb",
@@ -24334,7 +24542,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-998d840f55f5128e",
@@ -24362,7 +24571,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-060b942516fb75b7",
@@ -24390,7 +24600,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-965974908c5bf11d",
@@ -24418,7 +24629,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-049165edc3ec95cd",
@@ -24446,7 +24658,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-d9a4167f7a2a3ad0",
@@ -24474,7 +24687,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-68223e721e2314f4",
@@ -24502,7 +24716,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-55a44bbc1e6e8557",
@@ -24530,7 +24745,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-3cde10165d503f1d",
@@ -24558,7 +24774,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-8a1ce52c61f7e64f",
@@ -24586,7 +24803,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-c8e3e7e388abf024",
@@ -24614,7 +24832,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-6659545de86c9dfb",
@@ -24642,7 +24861,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-133ea9aa5683d838",
@@ -24670,7 +24890,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-419e57a352299b67",
@@ -24698,7 +24919,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-08c37d8b852de1b1",
@@ -24726,7 +24948,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-49dc10acad9b3c55",
@@ -24754,7 +24977,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-4b9d40788a9bba49",
@@ -24782,7 +25006,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-c7d3c1789afcc560",
@@ -24810,7 +25035,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-371664443330e7c0",
@@ -24838,7 +25064,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-3645a3ea2ecb84b7",
@@ -24866,7 +25093,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-8130f687403884e8",
@@ -24894,7 +25122,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-233fe806739c9015",
@@ -24922,7 +25151,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-6f440fd769d46e3f",
@@ -24950,7 +25180,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-23acb82ed332d3d0",
@@ -24978,7 +25209,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-25bee6d5fa515f74",
@@ -25006,7 +25238,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-4529bc7d3ec10338",
@@ -25034,7 +25267,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-d915f1a2f8ca318d",
@@ -25062,7 +25296,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-e8bf168124264b09",
@@ -25090,7 +25325,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-0b1b74230d7cf0d0",
@@ -25118,7 +25354,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-950adcb896410f67",
@@ -25146,7 +25383,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-51bb285674d0cf98",
@@ -25174,7 +25412,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-d3a2ecdf5e0cb1f1",
@@ -25202,7 +25441,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-073bc3e2a0bb3a1e",
@@ -25230,7 +25470,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-87931685f6837cc9",
@@ -25258,7 +25499,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-4f05cff70d926c83",
@@ -25286,7 +25528,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-f3e292e5056e34e3",
@@ -25314,7 +25557,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-dd701d857ca7da45",
@@ -25342,7 +25586,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-ae903b72c16afa0b",
@@ -25370,7 +25615,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-3ee36bb4b25a2d03",
@@ -25398,7 +25644,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-83283792d163edc3",
@@ -25426,7 +25673,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-0b38c06b7b535b14",
@@ -25454,7 +25702,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-fc3577ad45034429",
@@ -25482,7 +25731,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-cecec9238babbd14",
@@ -25510,7 +25760,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-952d7890f4f21b7f",
@@ -25538,7 +25789,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-b2ade0d96cbd506a",
@@ -25566,7 +25818,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-2c29def9afb8dca6",
@@ -25594,7 +25847,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-8136d0ea130d8470",
@@ -25622,7 +25876,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-97ddece4c3bdd1b2",
@@ -25650,7 +25905,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-855422740b056a08",
@@ -25678,7 +25934,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-1eee4c092746356d",
@@ -25706,7 +25963,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-6acad5d4d36ad6c9",
@@ -25734,7 +25992,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-ee1b4fa3607b13e6",
@@ -25762,7 +26021,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-b8ac7c53b67bb924",
@@ -25790,7 +26050,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-b548b18209646f9d",
@@ -25818,7 +26079,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-13fdb0b8350b7f5e",
@@ -25846,7 +26108,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-dd8865fa0fd230f9",
@@ -25874,7 +26137,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-ec56a5e48b2a5527",
@@ -25902,7 +26166,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-b407a63a7cf7a4f4",
@@ -25930,7 +26195,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-ed1d9a3ddf0cb5f9",
@@ -25958,7 +26224,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-6fbe8b734280c35b",
@@ -25986,7 +26253,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-569cb04d59bdb14b",
@@ -26014,7 +26282,8 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "collectionSeries": "Fang Yuan vs Xue San Si"
     },
     {
       "id": "art-1794ec4655bdfe02",
