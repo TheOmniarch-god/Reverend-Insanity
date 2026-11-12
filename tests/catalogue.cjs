@@ -257,3 +257,21 @@ assert.deepEqual(data.files.find(f=>f.id==='art-797315214ef968c7').subjects,[]);
 assert.equal(data.files.find(f=>f.id==='art-797315214ef968c7').placementEvidence,'source filename');
 assert.deepEqual(data.files.find(f=>f.id==='art-e5a283aaf5212fb9').subjects,[]);
 assert.deepEqual(data.files.find(f=>f.id==='art-64073781bdfb8bef').related,['art-e5a283aaf5212fb9']);
+
+// Creator-post links are assigned only to manually compared artwork.
+const creatorMatches={
+ 'art-797144f9c9f3134a':'https://ullaseu.artstation.com/projects/EzYZln',
+ 'winter-gathering':'https://ullaseu.artstation.com/projects/Nq2l2z',
+ 'art-2af823c1931b293e':'https://ullaseu.artstation.com/projects/oJ04yB',
+ 'art-a7607e84cdcb22b1':'https://ullaseu.artstation.com/projects/OvwgZv',
+ 'art-6623b39e12707236':'https://ullaseu.artstation.com/projects/vbG2XY',
+ 'art-1f605b8e7c9bd392':'https://ullaseu.artstation.com/projects/dy6qlx',
+ 'art-28b494e94d649bae':'https://ullaseu.artstation.com/projects/6Lve9V',
+ 'pakawad-limitless':'https://ibispaint.com/art/700816573/',
+ 'art-35d82e4632eee497':'https://ibispaint.com/art/165956781/'
+};
+assert.equal(data.files.filter(f=>f.creatorSource).length,Object.keys(creatorMatches).length);
+for(const [id,source] of Object.entries(creatorMatches)){
+ const file=data.files.find(f=>f.id===id);assert(file && file.creatorSource===source);
+ assert.equal(ctx.window.GZR_GALLERY.files.find(f=>f.id===id).creatorSource,source);
+}

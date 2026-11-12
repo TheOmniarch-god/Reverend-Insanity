@@ -1,5 +1,7 @@
 # 新邻星 candidate and social-source follow-up (2026-11-09)
 
+This is the earlier snapshot. Subsequent visual creator-post matches for nine existing images are documented in `creator-post-matches-2026-11.md`.
+
 ## Candidate collection
 
 The supplied Drive inventory names artist-154 新邻星; its enumerated folder contained eight image files and no subfolders. `manifest/xinlinxing-import.json` records their source IDs, parent, filenames, sizes, checksums and catalogue IDs. Downloaded originals matched the Drive checksums; the site contains resized derivatives. A local visual review and collection filenames are the basis for these provisional subjects. The Fang Yuan portrait has a visible 新邻星 / bilibili watermark, corroborating this label on that image, but a watermark is not the same as an independently matched creator post. We have not established that this is the user’s “new neighbour,” nor found an independently verified profile or original post for the eight files. Folder credit is presented as such, and no guessed social URL has been added.
