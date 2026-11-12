@@ -282,10 +282,19 @@ for(const item of followupMatches){assert(!creatorMatches[item.artworkId]);const
 const namingMatches=JSON.parse(fs.readFileSync('research/art/manifest/creator-post-matches-naming-2026-11.json','utf8'));
 assert.equal(namingMatches.length,6);assert.equal(new Set(namingMatches.map(x=>x.artworkId)).size,6);
 for(const item of namingMatches){assert(!creatorMatches[item.artworkId] && !followupMatches.some(x=>x.artworkId===item.artworkId));const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist==='artist-104' && f.creatorSource===item.creatorSource);assert(item.indexedCreatorImage);}
-assert.equal(data.files.filter(f=>f.creatorSource).length,Object.keys(creatorMatches).length+followupMatches.length+namingMatches.length);
+const sceneMatches=JSON.parse(fs.readFileSync('research/art/manifest/creator-post-matches-scenes-2026-11.json','utf8'));
+assert.equal(sceneMatches.length,10); assert.equal(new Set(sceneMatches.map(x=>x.artworkId)).size,10);
+for(const item of sceneMatches){const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist==='artist-104' && f.creatorSource===item.creatorSource && f.creatorTitle===item.creatorTitle);assert(item.comparison && item.indexedCreatorImage);assert(!followupMatches.some(x=>x.artworkId===item.artworkId) && !namingMatches.some(x=>x.artworkId===item.artworkId) && !creatorMatches[item.artworkId]);}
+assert.equal(data.files.filter(f=>f.creatorSource).length,Object.keys(creatorMatches).length+followupMatches.length+namingMatches.length+sceneMatches.length);
 const titles=JSON.parse(fs.readFileSync('research/art/manifest/creator-project-titles-2026-11.json','utf8'));assert.equal(titles.length,30);assert.equal(new Set(titles.map(x=>x.artworkId)).size,30);
 for(const item of titles){const f=data.files.find(f=>f.id===item.artworkId);const publicFile=ctx.window.GZR_GALLERY.files.find(f=>f.id===item.artworkId);assert(f && f.creatorSource===item.creatorSource && f.creatorTitle===item.creatorTitle);assert.equal(publicFile.creatorTitle,item.creatorTitle);}
-assert.equal(data.files.filter(f=>f.creatorTitle).length,titles.length);
+assert.equal(data.files.filter(f=>f.creatorTitle).length,titles.length+sceneMatches.length);
+const contexts=JSON.parse(fs.readFileSync('research/art/manifest/creator-scene-context-2026-11.json','utf8'));
+const series=JSON.parse(fs.readFileSync('research/art/manifest/collection-series-context-2026-11.json','utf8'));
+assert.equal(contexts.length,19);assert.equal(series.length,224);
+for(const item of contexts){const f=data.files.find(f=>f.id===item.artworkId), pub=ctx.window.GZR_GALLERY.files.find(f=>f.id===item.artworkId);assert(f.creatorSource===item.creatorSource && f.creatorScene===item.creatorScene && pub.creatorScene===item.creatorScene);if(item.creatorAssetTitle)assert(f.creatorAssetTitle===item.creatorAssetTitle && pub.creatorAssetTitle===item.creatorAssetTitle);}
+for(const item of series){const f=data.files.find(f=>f.id===item.artworkId), pub=ctx.window.GZR_GALLERY.files.find(f=>f.id===item.artworkId);assert(!f.creatorSource && f.collectionSeries===item.collectionSeries && pub.collectionSeries===item.collectionSeries);}
+assert.equal(data.files.filter(f=>f.creatorScene).length,contexts.length);assert.equal(data.files.filter(f=>f.collectionSeries).length,series.length);
 assert(data.files.find(f=>f.id==='winter-gathering').subjects.includes('Blood Skull Gu'));assert(data.files.find(f=>f.id==='winter-gathering').categories.includes('gu'));
 for(const [a,b] of [['art-3e9c1bb3054b4077','art-429c8f602254b072'],['art-429c8f602254b072','art-3e9c1bb3054b4077']])assert(data.files.find(f=>f.id===a).related.includes(b));
 
