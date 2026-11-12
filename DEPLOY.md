@@ -109,7 +109,7 @@ GITHUB_TOKEN cannot publish to this separate public repository.
 
 The temporary gallery preview workflow has been retired. Each publish removes
 only the old `previews/gallery/` directory and preserves unrelated preview folders.
-The gallery is now served at the normal `/wiki/images/` URL. Automatic publishing
+The gallery is served at `/wiki/gallery/`; legacy `/wiki/images/` routes redirect to their corresponding Gallery routes. Automatic publishing
 still requires the existing environment secret and any configured environment
 approvals; it does not bypass GitHub protection rules.
 

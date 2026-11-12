@@ -6,7 +6,18 @@ assert.equal(new Set(data.files.map(f=>f.id)).size,data.files.length);
 const ctx={window:{OMNIARCH_ARTICLES:{}}};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('js/gallery-data.js','utf8'),ctx);
 assert.equal(ctx.window.GZR_GALLERY.artists.length,228);
-for(const a of data.artists){assert(ctx.window.OMNIARCH_ARTICLES['images-'+a.id]);assert(a.folderName);assert(a.tierFolderId);assert(['High','Mid','Low'].includes(a.tier));}
+for(const a of data.artists){assert(ctx.window.OMNIARCH_ARTICLES['gallery-'+a.id]);assert(a.folderName);assert(a.tierFolderId);assert(['High','Mid','Low'].includes(a.tier));}
+// Each canonical Gallery route has a lightweight, directly loadable legacy
+// Images redirect, including categories, artists, artwork, subjects and volumes.
+for(const slug of ['gallery',...Object.keys(ctx.window.OMNIARCH_ARTICLES)]){
+ const target='/wiki/'+slug+'/';
+ const old=slug.replace(/^gallery/,'images');
+ assert(fs.existsSync('dist/wiki/'+slug+'/index.html'),target+' exists');
+ const alias=fs.readFileSync('dist/wiki/'+old+'/index.html','utf8');
+ assert(alias.includes('url='+target+'"'),old+' has a no-JavaScript fallback');
+ assert(alias.includes(JSON.stringify(target)+'+location.search+location.hash'),old+' preserves query and fragment');
+ assert(alias.includes('rel="canonical" href="https://www.reverendinsanity.com.ng'+target+'"'),old+' has a canonical destination');
+}
 for(const f of data.files){
  assert(data.artists.some(a=>a.id===f.artist));
  assert(f.categories.every(c=>data.categories.some(x=>x.id===c)));
@@ -15,7 +26,7 @@ for(const f of data.files){
  const publicFile=ctx.window.GZR_GALLERY.files.find(x=>x.id===f.id);
  if(f.hideOriginalFilename){assert(f.originalFilename);assert(!('originalFilename' in publicFile),'withheld filename absent from public data');}
  for(const key of ['image','thumbnail']){assert(f[key].startsWith('/assets/collection/'));assert(fs.existsSync('.'+f[key]));}
- assert(fs.existsSync('dist/wiki/images-file-'+f.id+'/index.html'));
+ assert(fs.existsSync('dist/wiki/gallery-file-'+f.id+'/index.html'));
 }
 assert.equal(new Set(data.files.map(f=>f.sourceId)).size,data.files.length,'distinct Drive source IDs retained');
 const featuredSamples=JSON.parse(fs.readFileSync('research/art/manifest/featured-artist-samples.json','utf8'));assert.equal(featuredSamples.length,2);for(const item of featuredSamples){const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist===item.artist && f.sourceId===item.id);assert.equal(f.originalFilename,item.filename);assert(!f.volume && f.classificationEvidence==='collection filename and image review');assert(/^[0-9a-f]{32}$/.test(item.md5));}
@@ -164,6 +175,11 @@ const mao=fs.readFileSync('research/art/manifest/maomin-completion.jsonl','utf8'
 assert.equal(mao.length,50);assert.equal(new Set(mao.map(x=>x.id)).size,50);
 for(const item of mao){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.id===item.artworkId && f.artist==='artist-139' && f.originalFilename===item.name);assert.deepEqual(f.categories,item.categories);assert.deepEqual(f.subjects,item.subjects);assert(f.categories.includes('ai') && f.method==='collection-labelled AI' && f.hideOriginalFilename && !f.volume);assert(/^[0-9a-f]{32}$/.test(item.md5));assert(['1IOsfbxfyACTh3c9H4632pTvEfov8ZIGh','1T1R7asaIvOQLi-W_Cmp5H67vy3ChHRTf'].includes(item.parents[0]));}
 assert.equal(data.files.filter(f=>f.artist==='artist-139').length,51);
+const maoSnapshot=JSON.parse(fs.readFileSync('research/art/manifest/maomin-current-ids.json','utf8'));
+const maoIds=Object.values(maoSnapshot.imageIdsByParent).flat();
+assert.equal(maoIds.length,51);assert.equal(new Set(maoIds).size,51);
+assert.deepStrictEqual(new Set(maoIds),new Set(data.files.filter(f=>f.artist==='artist-139').map(f=>f.sourceId)));
+for(const item of mao)assert(maoSnapshot.imageIdsByParent[item.parents[0]].includes(item.id));
 const mcHouses=fs.readFileSync('research/art/manifest/mcrenzu-gu-houses.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(mcHouses.length,14);assert.equal(new Set(mcHouses.map(x=>x.id)).size,14);
 for(const item of mcHouses){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.id===item.artworkId && f.artist==='artist-099' && f.originalFilename===item.name);assert.deepEqual(f.categories,item.categories);assert.deepEqual(f.subjects,item.subjects);assert(f.categories.includes('gu-houses') && f.hideOriginalFilename && !f.volume);assert(/^[0-9a-f]{32}$/.test(item.md5));assert.equal(item.parents[0],'1l0E4tUD1HqCfeJBcxwr9n1f6cZgHuaL8');}
@@ -199,7 +215,30 @@ for(const item of chunReview){const f=data.files.find(x=>x.id===item.id);assert(
 const chunSnapshot=JSON.parse(fs.readFileSync('research/art/manifest/chuntian-current-ids.json','utf8'));
 assert.equal(new Set(chunSnapshot.imageIds).size,79);
 assert.deepStrictEqual(new Set(chunSnapshot.imageIds),new Set(data.files.filter(f=>f.artist==='artist-108').map(f=>f.sourceId)));
-const mcPartial=JSON.parse(fs.readFileSync('research/art/manifest/mcrenzu-current-partial-ids.json','utf8'));
-const mcPartialIds=Object.values(mcPartial.folders).flat();
-assert.equal(mcPartialIds.length,208);assert.equal(new Set(mcPartialIds).size,208);
-for(const id of mcPartialIds)assert(data.files.some(f=>f.artist==='artist-099' && f.sourceId===id));
+const mcSnapshot=JSON.parse(fs.readFileSync('research/art/manifest/mcrenzu-current-partial-ids.json','utf8'));
+const mcIds=[...Object.values(mcSnapshot.folders).flat(),mcSnapshot.rootImageId];
+assert.equal(mcIds.length,415);assert.equal(new Set(mcIds).size,415);
+assert.deepStrictEqual(new Set(mcIds),new Set(data.files.filter(f=>f.artist==='artist-099').map(f=>f.sourceId)));
+const mcByParent={...mcSnapshot.folders,[mcSnapshot.rootFolder]:[mcSnapshot.rootImageId]};
+for(const name of ['gu-houses','gu-domains','beasts','other','killer-moves','gu-a','gu-b','gu-c','gu-d','gu-e','gu-f','characters-a','characters-b','characters-c','characters-d','characters-e','characters-f','characters-g','characters-h','characters-i','characters-j','characters-k']){
+ for(const item of fs.readFileSync(`research/art/manifest/mcrenzu-${name}.jsonl`,'utf8').trim().split('\n').map(JSON.parse))assert(mcByParent[item.parents[0]].includes(item.id));
+}
+const pakSnapshot=JSON.parse(fs.readFileSync('research/art/manifest/pakawad-current-ids.json','utf8'));
+const pakIds=Object.values(pakSnapshot.imageIdsByParent).flat();
+assert.equal(pakIds.length,124);assert.equal(new Set(pakIds).size,124);
+assert.deepStrictEqual(new Set(pakIds),new Set(data.files.filter(f=>f.artist==='artist-102').map(f=>f.sourceId)));
+for(const item of [...pakRoot,...completed.filter(x=>x.artist==='artist-102')])assert(pakSnapshot.imageIdsByParent[item.parents[0]].includes(item.id));
+const touziSnapshot=JSON.parse(fs.readFileSync('research/art/manifest/touzi-current-ids.json','utf8'));
+const touziFreshIds=Object.values(touziSnapshot.imageIdsByParent).flat();
+assert.equal(touziFreshIds.length,63);assert.equal(new Set(touziFreshIds).size,63);
+assert.deepStrictEqual(new Set(touziFreshIds),new Set(data.files.filter(f=>f.artist==='artist-103').map(f=>f.sourceId)));
+const touziFreshInventory=JSON.parse(fs.readFileSync('research/art/manifest/touzi-inventory.json','utf8'));
+for(const folder of touziFreshInventory.folders)assert.deepStrictEqual(new Set(touziSnapshot.imageIdsByParent[folder.id]),new Set(folder.fileIds));
+for(const [artist,stem,count] of [['artist-104','ullaseu',109],['artist-112','ruiguang',155],['artist-116','diouer',92]]){
+ const snapshot=JSON.parse(fs.readFileSync(`research/art/manifest/${stem}-current-ids.json`,'utf8'));
+ const inventory=JSON.parse(fs.readFileSync(`research/art/manifest/${stem}-inventory.json`,'utf8'));
+ const ids=Object.values(snapshot.imageIdsByParent).flat();
+ assert.equal(ids.length,count);assert.equal(new Set(ids).size,count);
+ assert.deepStrictEqual(new Set(ids),new Set(data.files.filter(f=>f.artist===artist).map(f=>f.sourceId)));
+ for(const folder of inventory.folders)assert.deepStrictEqual(new Set(snapshot.imageIdsByParent[folder.id]),new Set(folder.fileIds));
+}
