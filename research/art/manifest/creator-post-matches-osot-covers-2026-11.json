@@ -1,0 +1,58 @@
+[
+  {
+    "artworkId": "art-7a9fe6409d31deff",
+    "creatorSource": "https://www.bilibili.com/video/BV1BHT46tEUY/",
+    "creatorTitle": "Limitless, please turn around! (敬请，无极转身！)",
+    "coverImage": "https://i0.hdslb.com/bfs/archive/75c17085f63fe23342078e99c4ec52e82d5dacc1.jpg",
+    "comparison": "Local thumbnail matches the creator-video cover: the two figures, central pavilion, chains and floating stones. Cover is cropped relative to the local image."
+  },
+  {
+    "artworkId": "art-29307f5e1fde34f9",
+    "creatorSource": "https://www.bilibili.com/video/BV1B2tq6CErq/",
+    "creatorTitle": "Genesis Lotus Immortal Venerable (元莲仙尊)",
+    "coverImage": "https://i0.hdslb.com/bfs/archive/f1807dbf85575ef1173f9ba5ac160044944cffe9.jpg",
+    "comparison": "Local thumbnail matches the creator-video cover: the bamboo forest, green-clad figure and figure at right. Cover is cropped relative to the local image."
+  },
+  {
+    "artworkId": "art-daee9455dad0931c",
+    "creatorSource": "https://www.bilibili.com/video/BV1kVdUY9EeM/",
+    "creatorTitle": "Do I no longer even have the right to see him? (如今的我，就连见一眼的资格都没有了么？)",
+    "coverImage": "https://i2.hdslb.com/bfs/archive/ab60a83be7494b8a8a6c9d3b5ab3c6f6b088d7c7.jpg",
+    "comparison": "The creator-video cover is a close crop of the woman in the local thumbnail, including the same face, hair flower and clothing. The video description credits Osot for illustration and discusses Shang Xin Ci seeing Fang Yuan again."
+  },
+  {
+    "artworkId": "art-f79bde89ebbb84c7",
+    "creatorSource": "https://www.bilibili.com/video/BV1H7ATexEXU/",
+    "creatorTitle": "How hard can one person’s perseverance be? (一个人的坚持，会有多难？)",
+    "coverImage": "https://i0.hdslb.com/bfs/archive/80139482d42515a2cef4bc8d11ac4d1f0eb42faa.jpg",
+    "comparison": "Local thumbnail matches the creator-video cover: the white-clad figure carrying another person, crowds, water and reflection. The cover is cropped relative to the local image; the post refers to Reverse Flow River."
+  },
+  {
+    "artworkId": "art-542d7ac8aec3d795",
+    "creatorSource": "https://www.bilibili.com/video/BV1gg5v6WEEC/",
+    "creatorTitle": "Dragon Attending the Emperor (龙御上宾)",
+    "coverImage": "https://i0.hdslb.com/bfs/archive/d677b5b1fc87cdc7a1b3710335da90278c9af4d3.jpg",
+    "comparison": "Creator-video cover and local thumbnail share the same horned purple-haired figure, outstretched dragon arms, turbulent sky and rocks. The cover is cropped."
+  },
+  {
+    "artworkId": "art-2be1af28f53deccf",
+    "creatorSource": "https://www.bilibili.com/video/BV1zzwne9EH6/",
+    "creatorTitle": "Pity you, Tai Bai Yun Sheng, you are blind (可怜你太白云生有眼无珠)",
+    "coverImage": "https://i0.hdslb.com/bfs/archive/7ba8b1c3cffb4f3d7cd473887bfc77df5504322a.jpg",
+    "comparison": "Creator-video cover and local thumbnail show the same black-haired figure reaching towards an old man above a dark river and reflected figures; cover is cropped."
+  },
+  {
+    "artworkId": "art-e1f1100f6cb7f720",
+    "creatorSource": "https://www.bilibili.com/video/BV1GLfcBMEPr/",
+    "creatorTitle": "The Immortal Venerable regrets, but I do not (仙尊悔，而我不悔)",
+    "coverImage": "https://i1.hdslb.com/bfs/archive/14f44b04757d83fd7b8f6b244f4bf731bea1d027.jpg",
+    "comparison": "The creator-video cover and local thumbnail show the same black-haired figure, red lotus and flowing white forms; cover is cropped."
+  },
+  {
+    "artworkId": "art-2b7b18d40a52daa2",
+    "creatorSource": "https://www.bilibili.com/video/BV1BHT46tEUY/",
+    "creatorTitle": "Limitless, please turn around! (敬请，无极转身！)",
+    "coverImage": "https://i0.hdslb.com/bfs/archive/75c17085f63fe23342078e99c4ec52e82d5dacc1.jpg",
+    "comparison": "Full local WebP and thumbnail are byte-identical to art-7a9fe6409d31deff, whose image matches this creator-video cover. Separate Drive record, not a distinct illustration."
+  }
+]

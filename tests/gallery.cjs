@@ -149,6 +149,9 @@ assert($('.collection-social-fallback[aria-label="ibisPaint (opens in a new tab)
 render('gallery-artist-103');assert(/profile image unverified/.test($('.collection-artist-visual').textContent),'artwork fallback remains explicitly labelled');
 render('gallery-artist-001');assert(!$('.collection-social'),'no fabricated social links');
 render('gallery-file-art-797144f9c9f3134a');assert($('.collection-creator-source[href="https://ullaseu.artstation.com/projects/EzYZln"]'));assert(/visually matched/.test($('#collection-body').textContent));assert(!/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));
+render('gallery-file-art-f79bde89ebbb84c7');assert.equal($('.collection-detail h3').textContent,'How hard can one person’s perseverance be? (一个人的坚持，会有多难？)');assert($('.collection-creator-source[href="https://www.bilibili.com/video/BV1H7ATexEXU/"]'));assert(/Creator’s project title/.test($('.collection-detail').textContent));
+render('gallery-file-art-a582ecfda1867f93');assert.equal($('.collection-detail h3').textContent,'Wu Shuai');assert($('.collection-creator-source[href="https://ullaseu.artstation.com/projects/V8g2e5"]'));
+render('gallery-file-art-2b7b18d40a52daa2');assert($('.collection-creator-source[href="https://www.bilibili.com/video/BV1BHT46tEUY/"]'));assert(!/Collection series label · unverified/.test($('.collection-detail').textContent));
 render('gallery-file-art-a59dccf8ae1ad167');assert(!$('.collection-creator-source'));assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));
 // Collection numbers stay on cards; opened images distinguish creator titles,
 // provisional subjects and unidentified art, including when advancing the viewer.
