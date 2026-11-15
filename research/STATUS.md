@@ -45,39 +45,43 @@ the imports from source rather than resuming an existing working tree.
 
 ## Work continued in this session
 
-- Fresh, paginated, recursive Drive metadata inventory for three of the four
+- Fresh, paginated, recursive Drive metadata inventory for all four of the
   reconciled Big/High artists: 夜观梧 (`artist-107`, 27 files, one folder),
   欧卡Q (`artist-109`, 34 files across root / `all` / `Humanoid Gu`),
-  第晃 (`artist-113`, 39 files across root / `Chibi`). Every listing returned
-  no next page and no incomplete search. Recorded in
-  `research/art/manifest/import-inventory-2026-11-15.tsv`.
-- Re-downloaded all 100 originals and verified each byte-for-byte against
+  第晃 (`artist-113`, 39 files across root / `Chibi`), 颜值染料
+  (`artist-115`, 40 files, one folder). Every listing returned no next page
+  and no incomplete search. Recorded in
+  `research/art/manifest/import-inventory-2026-11-15.tsv` and `…-b.tsv`.
+- Re-downloaded all 140 originals and verified each byte-for-byte against
   Drive MD5 and size. Originals were staged only in `.cache/` (excluded from
   Git and from snapshots); no Drive file was modified.
-- Generated 100 optimized full-size WebP derivatives and 100 thumbnails,
-  appended 100 neutral, provisional catalogue records (filenames withheld from
+- Generated 140 optimized full-size WebP derivatives and 140 thumbnails,
+  appended 140 neutral, provisional catalogue records (filenames withheld from
   public data, no subjects, volumes, attributions or licences invented), and
-  wrote a per-source reconciliation record to
-  `research/art/manifest/import-reconciliation-2026-11-15.jsonl`.
+  wrote per-source reconciliation records to
+  `research/art/manifest/import-reconciliation-2026-11-15.jsonl` and `…-b.jsonl`.
+  The reproducible inventory/checksum/derivative workflow lives in
+  `scripts/import-drive-batch.py`.
 - Resolved the checkpoint's blocked occ东方树叶 source: `Fang Yuan (p1).webp`,
   source ID `1bWe39RxNoVBO0zOeqpMTRiSGVD6jNkOf`, 142010 bytes, MD5
   `028608c8a3726a53f0574e3f1d77b39f`. A single fresh download matched both
   size and checksum. occ's other 91 sources are still not imported here.
-- Catalogue now has **1,435** artwork source records. This is source
+- Catalogue now has **1,475** artwork source records (1,335 at session start). This is source
   inventory/import reconciliation only: creator attribution, individual
   creator-post investigation and publication rights remain unverified.
 
 ## Publication state
 
 Nothing has been published. No PR was opened and no deployment was triggered.
-Changes stay on `arena/8981fbff-reverend-insanity` until the owner explicitly
-approves a release, as the Drive plan requires.
+Changes are committed and pushed on `arena/8981fbff-reverend-insanity`; the
+first 100-image milestone is commit `29db995`. The branch stays unpublished
+until the owner explicitly approves a release, as the Drive plan requires.
 
 ## Next starting point
 
-1. Rebuild 颜值染料 (`artist-115`, 40 sources) and the remaining 92 occ东方树叶
-   sources, then the rest of the 20-artist queue, using the same inventory →
-   checksum → derivative → reconciliation → test cycle.
+1. Rebuild the remaining 92 occ东方树叶 sources, then the rest of the
+   20-artist queue, using the same inventory → checksum → derivative →
+   reconciliation → test cycle.
 2. Reconcile already-started High artists and continue creator-post research
    separately; do not count gallery imports as individual investigations.
 3. Before any release: run export, privacy checks, catalogue and UI tests,

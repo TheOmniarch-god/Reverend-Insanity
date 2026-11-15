@@ -21,13 +21,14 @@ Folder credit is provisional.
   Git or on any remote branch.
 - This session re-inventoried and re-imported, with Drive MD5/size checks:
   夜观梧 (`artist-107`) 27/27, 欧卡Q (`artist-109`) 34/34, 第晃
-  (`artist-113`) 39/39 — 100 sources, 100 catalogue records and 200
-  derivatives. See `manifest/import-inventory-2026-11-15.tsv` and
-  `manifest/import-reconciliation-2026-11-15.jsonl`.
+  (`artist-113`) 39/39, 颜值染料 (`artist-115`) 40/40 — 140 sources, 140
+  catalogue records and 280 derivatives. See
+  `manifest/import-inventory-2026-11-15.tsv`, `…-b.tsv`,
+  `manifest/import-reconciliation-2026-11-15.jsonl` and `…-b.jsonl`.
 - The previously blocked occ source was re-downloaded and checksum-verified,
-  but occ's other 91 sources and 颜值染料's 40 sources are **not** imported on
-  this branch yet. Three of the checkpoint's four reconciled artists are
-  restored; the branch has 1,435 source records.
+  but occ's other 91 sources are **not** imported on this branch yet. All four
+  of the checkpoint's reconciled artists are restored; the branch has 1,475
+  source records.
 - Neutral numbered titles, provisional `others` category, no subjects,
   volume or chapter placement, filenames withheld from public data. Rights and
   individual creator-post research remain unverified.
@@ -103,7 +104,7 @@ Folder credit is provisional.
 | `artist-111` | 琼楼魔尊 | Big/High | Not imported |
 | `artist-113` | 第晃 | Big/High | Source import reconciled 39/39; attribution and rights unverified |
 | `artist-114` | 长生草【云道大宗师】 | Big/High | Not imported |
-| `artist-115` | 颜值染料 | Big/High | Not imported here; 40 sources inventoried |
+| `artist-115` | 颜值染料 | Big/High | Source import reconciled 40/40; attribution and rights unverified |
 | `artist-117` | xiangqinxiangaiyijioren | Big/Mid | Not imported |
 | `artist-118` | yiul | Big/Mid | Not imported |
 | `artist-119` | zing | Big/Mid | Not imported |

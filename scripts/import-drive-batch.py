@@ -18,9 +18,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INVENTORY = ROOT / 'research/art/manifest/import-inventory-2026-11-15.tsv'
+INVENTORY = ROOT / os.environ.get(
+    'RI_INVENTORY', 'research/art/manifest/import-inventory-2026-11-15.tsv')
 CATALOGUE = ROOT / 'research/art/catalogue.json'
-RECONCILIATION = ROOT / 'research/art/manifest/import-reconciliation-2026-11-15.jsonl'
+RECONCILIATION = ROOT / os.environ.get(
+    'RI_RECONCILIATION', 'research/art/manifest/import-reconciliation-2026-11-15.jsonl')
 STAGING = ROOT / '.cache/art-import-staging/google_drive'
 DOWNLOADS = ROOT / 'google_drive'
 ASSETS = ROOT / 'assets/collection'
@@ -32,6 +34,7 @@ FOLDERS = {
     '109g': '1U5Sr86p3GERB9CnEDcfMdk-NrBCWt0oP',
     '113r': '1i1UspZtssL2NPZn28jLpiVuhcCCCkJVh',
     '113c': '1-0cq8n0TRG-7aW0r4D_SDPIritaAdwPi',
+    '115': '1CEdobD3FWzwZfGHXtArXffKou13C3lIg',
 }
 # The occ source that blocked the previous checkpoint. Metadata and bytes were
 # re-checked in this session; it is recorded separately, not silently merged.
