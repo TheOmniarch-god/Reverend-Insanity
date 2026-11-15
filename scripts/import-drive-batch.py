@@ -35,6 +35,12 @@ FOLDERS = {
     '113r': '1i1UspZtssL2NPZn28jLpiVuhcCCCkJVh',
     '113c': '1-0cq8n0TRG-7aW0r4D_SDPIritaAdwPi',
     '115': '1CEdobD3FWzwZfGHXtArXffKou13C3lIg',
+    '100r': '1f8sVRD7tkMNiZdlGu2hUlrmSdHKyUrbM',
+    '100t': '1sNuNl5hNCkHtI19Tt7B9IIcbTRDx7Bwh',
+    '100p1': '1nqYDig_6jZGpbac1dOhXhqbt5fXu8jm6',
+    '100p2': '1eyE_EjAfmqPhFKqugLsROUizyoofoDMX',
+    '100p3': '1hu-KTvvSJF35LwVrQBOJhGte_1GHiUPi',
+    '100i': '1c7Um6KCh9uxK8uz7sG9w5KE8ttujHbLL',
 }
 # The occ source that blocked the previous checkpoint. Metadata and bytes were
 # re-checked in this session; it is recorded separately, not silently merged.

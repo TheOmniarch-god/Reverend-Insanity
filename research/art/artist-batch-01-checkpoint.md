@@ -5,7 +5,7 @@ Private editorial material. Copied from Drive's
 handoff survives workspace resets. **The Drive checkpoint describes a session
 whose uncommitted work was lost; see "Branch reconciliation" below for the
 actual state of this branch.** Do not treat this as proof of attribution,
-licensing or individual creator-post investigation.
+licensing, subject confirmation or individual creator-post investigation.
 
 Snapshot: 2026-11-09. The user requested deliveries of 20 artists, prioritizing
 High, with reconciliation alongside import. This delivery is **not finished**.
@@ -21,17 +21,23 @@ Folder credit is provisional.
   Git or on any remote branch.
 - This session re-inventoried and re-imported, with Drive MD5/size checks:
   夜观梧 (`artist-107`) 27/27, 欧卡Q (`artist-109`) 34/34, 第晃
-  (`artist-113`) 39/39, 颜值染料 (`artist-115`) 40/40 — 140 sources, 140
-  catalogue records and 280 derivatives. See
-  `manifest/import-inventory-2026-11-15.tsv`, `…-b.tsv`,
-  `manifest/import-reconciliation-2026-11-15.jsonl` and `…-b.jsonl`.
-- The previously blocked occ source was re-downloaded and checksum-verified,
-  but occ's other 91 sources are **not** imported on this branch yet. All four
-  of the checkpoint's reconciled artists are restored; the branch has 1,475
-  source records.
+  (`artist-113`) 39/39, 颜值染料 (`artist-115`) 40/40, and occ东方树叶
+  (`artist-100`) 92/92 — **232 sources, 232 catalogue records and 464
+  derivatives**. See `manifest/import-inventory-2026-11-15.tsv`, `…-b.tsv`,
+  `…-c.tsv`, and the three matching `import-reconciliation-2026-11-15*.jsonl`
+  files. The previously blocked occ source is included and checksum-verified.
+- All five of the checkpoint's advanced/reconciled Big/High artists are now
+  restored in Git. The branch has **1,567** source records and **3,134** WebP
+  derivatives. This is one more source record than the lost session's 1,566:
+  the blocked occ image is now imported, while that snapshot's 25 alias
+  records and 1,541 distinct derivatives have **not** been reproduced.
+  Alias/duplicate reconciliation remains open.
 - Neutral numbered titles, provisional `others` category, no subjects,
   volume or chapter placement, filenames withheld from public data. Rights and
   individual creator-post research remain unverified.
+- Export, privacy, catalogue, UI, syntax and whitespace checks passed after the
+  final import. Changes are committed and pushed in three milestones; no PR,
+  deployment or publication has been triggered.
 
 ## Drive checkpoint — current progress as recorded in the lost session
 
@@ -45,7 +51,8 @@ Folder credit is provisional.
   `1bWe39RxNoVBO0zOeqpMTRiSGVD6jNkOf`, size 142010, MD5
   `028608c8a3726a53f0574e3f1d77b39f`; earlier concurrent downloads had
   timeout/transfer failures. First-sequence page 4 is nearly blank except
-  subtitles and was retained.
+  subtitles and was retained. **On this branch the missing source is resolved
+  and all 92 are imported; see the branch reconciliation above.**
 - **欧卡Q (`artist-109`): source inventory/import reconciled, 34/34 images.**
   Four root images, one in `all`, 29 in `Humanoid Gu`. The composite and
   individual depictions remain separate. Gu names are provisional collection
@@ -75,27 +82,24 @@ Folder credit is provisional.
 
 ## Next actions
 
-1. Resolve the missing occ image without repeating a transfer/timeout failure
-   blindly; reconcile a fresh recursive metadata inventory against both
-   manifests and catalogue. Keep blocked exceptions explicit. Review
-   near-duplicates, subject classifications and rights without inventing
-   matches. (The single blocked source is now verified; the full occ
-   re-import on this branch remains open.)
-2. Continue remaining Big/High artists, including previously started ones. For
-   each, paginate and recursively inventory, checksum imports, record
-   exceptions, check duplicates and variants, and test; do not count a partial
-   import as completed. Continue the 20-artist queue only after prioritizing
-   High.
+1. Continue the remaining 15 artists in the 20-artist queue, prioritizing
+   High. For each, paginate and recursively inventory, checksum imports,
+   record exceptions, check duplicates and variants, and test; do not count a
+   partial import as completed. The blocked occ source and full occ inventory
+   are now resolved on this branch.
+2. Reproduce alias/duplicate reconciliation separately; this branch has no
+   alias records yet. Review near-duplicates, subject classifications and
+   rights without inventing matches.
 3. Update this checkpoint and Drive project memory at each milestone.
    Creator-post investigations are tracked separately; no licence is inferred
-   from access to a folder.
+   from access to a folder. Verify publication intent before any PR/deploy.
 
 ## Batch queue
 
 | Artist ID | Collection folder credit | Group | Status on this branch |
 | --- | --- | --- | --- |
 | `artist-098` | 饕餮童子 | Big/High | Not imported; paginated inventory needed |
-| `artist-100` | occ东方树叶 | Big/High | 1 blocked source verified; 91 other sources not imported |
+| `artist-100` | occ东方树叶 | Big/High | Source import reconciled 92/92, including previously blocked source; attribution and rights unverified |
 | `artist-105` | 十转净网蛊的漏网之鱼 | Big/High | Not imported; paginated inventory needed |
 | `artist-106` | 卯月的理想世界 | Big/High | Not imported |
 | `artist-107` | 夜观梧 | Big/High | Source import reconciled 27/27; attribution and rights unverified |

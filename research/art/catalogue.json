@@ -46612,6 +46612,2582 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-d365dc658481326b",
+      "title": "Artwork 1",
+      "originalFilename": "''Evil Dragon Di Zang Sheng, follow us to attack the Heavenly Court!'' 2.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1U-A6nsrLJnX2jOYNrh7jPkrTiSjhwvAE",
+      "image": "/assets/collection/art-d365dc658481326b.webp",
+      "thumbnail": "/assets/collection/art-d365dc658481326b-thumb.webp",
+      "dimensions": [
+        3988,
+        1750
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-b6b77c1619cf4c57",
+      "title": "Artwork 2",
+      "originalFilename": "''Evil Dragon Di Zang Sheng, follow us to attack the Heavenly Court!''.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1y_Gg7Ixx9GLRvl2fecc3tmOyGkNuQmf-",
+      "image": "/assets/collection/art-b6b77c1619cf4c57.webp",
+      "thumbnail": "/assets/collection/art-b6b77c1619cf4c57-thumb.webp",
+      "dimensions": [
+        3840,
+        2560
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-2f2e19408ae13a8a",
+      "title": "Artwork 3",
+      "originalFilename": "''Qi Sea Ancestor battles Wu Shuai'' cappa.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1cEuSzo34gH6Oip9Hq11ph1tjOyxgV3xJ",
+      "image": "/assets/collection/art-2f2e19408ae13a8a.webp",
+      "thumbnail": "/assets/collection/art-2f2e19408ae13a8a-thumb.webp",
+      "dimensions": [
+        3838,
+        1796
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-8722e70a0d2080c5",
+      "title": "Artwork 4",
+      "originalFilename": "[cross-verse] Fang Yuan, Giant Sun and Nezha vs Star Constellation (p1).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1sShK6NiSkK-DMoU4dzRCT--_rrjq36ko",
+      "image": "/assets/collection/art-8722e70a0d2080c5.webp",
+      "thumbnail": "/assets/collection/art-8722e70a0d2080c5-thumb.webp",
+      "dimensions": [
+        3836,
+        2416
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-9528a80fc27a84a3",
+      "title": "Artwork 5",
+      "originalFilename": "[cross-verse] Fang Yuan, Giant Sun and Nezha vs Star Constellation (p2).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1H_DwUdbdrZYfo1Znc0hnkLdB9-T9sZid",
+      "image": "/assets/collection/art-9528a80fc27a84a3.webp",
+      "thumbnail": "/assets/collection/art-9528a80fc27a84a3-thumb.webp",
+      "dimensions": [
+        3840,
+        2416
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-42370f73dc448921",
+      "title": "Artwork 6",
+      "originalFilename": "Bo Qing and Mo Yao (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1nTomFtk-3JddbCxebMqIi5JvsiGZM1nO",
+      "image": "/assets/collection/art-42370f73dc448921.webp",
+      "thumbnail": "/assets/collection/art-42370f73dc448921-thumb.webp",
+      "dimensions": [
+        4096,
+        1932
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-94f32ef0f488d1be",
+      "title": "Artwork 7",
+      "originalFilename": "Bo Qing and Mo Yao (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1iIgObzKiGWN3R2W5hSDobXW4a5PleunN",
+      "image": "/assets/collection/art-94f32ef0f488d1be.webp",
+      "thumbnail": "/assets/collection/art-94f32ef0f488d1be-thumb.webp",
+      "dimensions": [
+        2020,
+        1048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-2ff564a4944263d4",
+      "title": "Artwork 8",
+      "originalFilename": "Bo Qing and Mo Yao (p3).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1L5ov2WX3BYxvfw-gXi0Q8EXaqoho2LwS",
+      "image": "/assets/collection/art-2ff564a4944263d4.webp",
+      "thumbnail": "/assets/collection/art-2ff564a4944263d4-thumb.webp",
+      "dimensions": [
+        2204,
+        1036
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-e592ce934bc8bde2",
+      "title": "Artwork 9",
+      "originalFilename": "Bo Qing Awakens and Strikes (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1x1br-p54Rtk1XRi7uhqB9eq4sZ7wBJJi",
+      "image": "/assets/collection/art-e592ce934bc8bde2.webp",
+      "thumbnail": "/assets/collection/art-e592ce934bc8bde2-thumb.webp",
+      "dimensions": [
+        4096,
+        1932
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-89ec3d2587e1ca07",
+      "title": "Artwork 10",
+      "originalFilename": "Bo Qing Awakens and Strikes (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wyoFpmiSDoDtn5mlNVS5JwlHdverVamt",
+      "image": "/assets/collection/art-89ec3d2587e1ca07.webp",
+      "thumbnail": "/assets/collection/art-89ec3d2587e1ca07-thumb.webp",
+      "dimensions": [
+        4096,
+        1932
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-1dfbcc130fabfbe9",
+      "title": "Artwork 11",
+      "originalFilename": "Bo Qing Awakens and Strikes (p3).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1mPHPoNUCMVPUq6lrRCWmOe5IFDKqMtun",
+      "image": "/assets/collection/art-1dfbcc130fabfbe9.webp",
+      "thumbnail": "/assets/collection/art-1dfbcc130fabfbe9-thumb.webp",
+      "dimensions": [
+        4096,
+        1932
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-810a293adfd49153",
+      "title": "Artwork 12",
+      "originalFilename": "Bo Qing Awakens and Strikes (p4).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1GD1e-xUxkLJLebK-42dEINlfqXYXQL2Q",
+      "image": "/assets/collection/art-810a293adfd49153.webp",
+      "thumbnail": "/assets/collection/art-810a293adfd49153-thumb.webp",
+      "dimensions": [
+        4096,
+        1932
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-ce8965abc510a619",
+      "title": "Artwork 13",
+      "originalFilename": "Fang Yuan ''Five Restriction Profound Light Qi'' vs Star Constellation and Giant Sun (p1).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1MtEqt6AyQZKAWK4gukqaXqsB2R-aITaf",
+      "image": "/assets/collection/art-ce8965abc510a619.webp",
+      "thumbnail": "/assets/collection/art-ce8965abc510a619-thumb.webp",
+      "dimensions": [
+        3840,
+        2304
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-4caf7a2e4ed3b337",
+      "title": "Artwork 14",
+      "originalFilename": "Fang Yuan ''Five Restriction Profound Light Qi'' vs Star Constellation and Giant Sun (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12EbCuCBWqEHKj7N9X2yPXzAUeirAotNW",
+      "image": "/assets/collection/art-4caf7a2e4ed3b337.webp",
+      "thumbnail": "/assets/collection/art-4caf7a2e4ed3b337-thumb.webp",
+      "dimensions": [
+        1080,
+        2400
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-7c449ff0dd701f91",
+      "title": "Artwork 15",
+      "originalFilename": "Fang Yuan ''Five Restriction Profound Light Qi'' vs Star Constellation and Giant Sun (p3).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1PUY1AdFZ_zSLbajNAAISlIs5kYVvpdy-",
+      "image": "/assets/collection/art-7c449ff0dd701f91.webp",
+      "thumbnail": "/assets/collection/art-7c449ff0dd701f91-thumb.webp",
+      "dimensions": [
+        1080,
+        2268
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-9a41cfbf7da29d6f",
+      "title": "Artwork 16",
+      "originalFilename": "Fang Yuan (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1bWe39RxNoVBO0zOeqpMTRiSGVD6jNkOf",
+      "image": "/assets/collection/art-9a41cfbf7da29d6f.webp",
+      "thumbnail": "/assets/collection/art-9a41cfbf7da29d6f-thumb.webp",
+      "dimensions": [
+        3780,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-a64d1951558a996c",
+      "title": "Artwork 17",
+      "originalFilename": "Fang Yuan (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1xmKXbVlbRNbMgRqNI5JQsUIJ1BSM9Q25",
+      "image": "/assets/collection/art-a64d1951558a996c.webp",
+      "thumbnail": "/assets/collection/art-a64d1951558a996c-thumb.webp",
+      "dimensions": [
+        2048,
+        4096
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-09243c1044eedb3d",
+      "title": "Artwork 18",
+      "originalFilename": "Fang Yuan -  Reverse Flow River Protection Seal.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1A9AieOXcvImpyWgws-FxwLQgX3kxoy02",
+      "image": "/assets/collection/art-09243c1044eedb3d.webp",
+      "thumbnail": "/assets/collection/art-09243c1044eedb3d-thumb.webp",
+      "dimensions": [
+        3236,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-5ef4c97f32ab13c8",
+      "title": "Artwork 19",
+      "originalFilename": "Fang Yuan Ancient Sword Dragon Transformation vs Duke Long.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1JvO8mJ70QPwWa396c4A6qjjbYu9_GS5h",
+      "image": "/assets/collection/art-5ef4c97f32ab13c8.webp",
+      "thumbnail": "/assets/collection/art-5ef4c97f32ab13c8-thumb.webp",
+      "dimensions": [
+        3836,
+        1710
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-9f1e6210027af2b7",
+      "title": "Artwork 20",
+      "originalFilename": "Fang Yuan Myriad Self - Myriad Dragon.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1b0vXo2Oew94TXmiKRwVzoi2iYaLcTvjj",
+      "image": "/assets/collection/art-9f1e6210027af2b7.webp",
+      "thumbnail": "/assets/collection/art-9f1e6210027af2b7-thumb.webp",
+      "dimensions": [
+        3324,
+        1662
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-818603cb18cc5c6d",
+      "title": "Artwork 21",
+      "originalFilename": "Fang Yuan Perseverance.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1mAddQ8kW29D6lXxIkuMwZHNFLeJef_cI",
+      "image": "/assets/collection/art-818603cb18cc5c6d.webp",
+      "thumbnail": "/assets/collection/art-818603cb18cc5c6d-thumb.webp",
+      "dimensions": [
+        3234,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-23736f34c3d7cd21",
+      "title": "Artwork 22",
+      "originalFilename": "Fang Yuan vs Bai Ning Bing vol 1.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1qhwl1x7xj65Q50m8VWHX6GwW3A_anAlF",
+      "image": "/assets/collection/art-23736f34c3d7cd21.webp",
+      "thumbnail": "/assets/collection/art-23736f34c3d7cd21-thumb.webp",
+      "dimensions": [
+        3022,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-c87835cde4ea2026",
+      "title": "Artwork 23",
+      "originalFilename": "Fang Yuan vs Duke Long (p1).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1uJwr4cZ0b3FSz5P_j7pNgopfjoTvN4nu",
+      "image": "/assets/collection/art-c87835cde4ea2026.webp",
+      "thumbnail": "/assets/collection/art-c87835cde4ea2026-thumb.webp",
+      "dimensions": [
+        3828,
+        1794
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-9d62e88c6b0e3106",
+      "title": "Artwork 24",
+      "originalFilename": "Fang Yuan vs Duke Long (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "14uMCLEsPprm4mDocpV0ODyy0vL3XIrMe",
+      "image": "/assets/collection/art-9d62e88c6b0e3106.webp",
+      "thumbnail": "/assets/collection/art-9d62e88c6b0e3106-thumb.webp",
+      "dimensions": [
+        4096,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-22837c663732d18d",
+      "title": "Artwork 25",
+      "originalFilename": "Fang Yuan's Ancient Sword Dragon Transformation - Chasing Ying Wu Xie in the Eastern Sea.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Jw_jcNl6A66L_YQEKkYluzNcUuRPZyC2",
+      "image": "/assets/collection/art-22837c663732d18d.webp",
+      "thumbnail": "/assets/collection/art-22837c663732d18d-thumb.webp",
+      "dimensions": [
+        3232,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-b6fd6e94a453ac05",
+      "title": "Artwork 26",
+      "originalFilename": "Fang Yuan's Sword Dragon Destroys The Immortal Graveyard of Heavenly Court.webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1x6UYhkvzVON_j4sOxZGWmrczt2FHjqoZ",
+      "image": "/assets/collection/art-b6fd6e94a453ac05.webp",
+      "thumbnail": "/assets/collection/art-b6fd6e94a453ac05-thumb.webp",
+      "dimensions": [
+        3626,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-1d26ac9d5f9c0fec",
+      "title": "Artwork 27",
+      "originalFilename": "It's simple, I'll just become a Venerable (p1).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1IN0bZaIeDbNCK7fqu3XI-04kiJMCzFcs",
+      "image": "/assets/collection/art-1d26ac9d5f9c0fec.webp",
+      "thumbnail": "/assets/collection/art-1d26ac9d5f9c0fec-thumb.webp",
+      "dimensions": [
+        4188,
+        2280
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-27108fae7a803de7",
+      "title": "Artwork 28",
+      "originalFilename": "It's simple, I'll just become a Venerable (p2).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1iTdSCzt_TeQot8G3LvLB4nd3SjDcPPZs",
+      "image": "/assets/collection/art-27108fae7a803de7.webp",
+      "thumbnail": "/assets/collection/art-27108fae7a803de7-thumb.webp",
+      "dimensions": [
+        4188,
+        2332
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-691422e1658e3704",
+      "title": "Artwork 29",
+      "originalFilename": "It's simple, I'll just become a Venerable (p3).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "19QX8yaz8MAzjwD-eBQK-WeRwCpxXVAUQ",
+      "image": "/assets/collection/art-691422e1658e3704.webp",
+      "thumbnail": "/assets/collection/art-691422e1658e3704-thumb.webp",
+      "dimensions": [
+        4188,
+        2176
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-c11c0613f59ff3c0",
+      "title": "Artwork 30",
+      "originalFilename": "Male Bai Ning Bing.webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1lohZOFwwkaRa-_5qFEbPCGVdLKvAdpto",
+      "image": "/assets/collection/art-c11c0613f59ff3c0.webp",
+      "thumbnail": "/assets/collection/art-c11c0613f59ff3c0-thumb.webp",
+      "dimensions": [
+        4040,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-649b58193b212d93",
+      "title": "Artwork 31",
+      "originalFilename": "Purple Mountain True Monarch's death (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1E4oXkRL0Ox9No2PnYncN4fAoikpOOQVP",
+      "image": "/assets/collection/art-649b58193b212d93.webp",
+      "thumbnail": "/assets/collection/art-649b58193b212d93-thumb.webp",
+      "dimensions": [
+        2094,
+        1256
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-6356e6e194b4f0f8",
+      "title": "Artwork 32",
+      "originalFilename": "Purple Mountain True Monarch's death (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wne_Vj2R1LqHfar267cjb7oMykFcEsTq",
+      "image": "/assets/collection/art-6356e6e194b4f0f8.webp",
+      "thumbnail": "/assets/collection/art-6356e6e194b4f0f8-thumb.webp",
+      "dimensions": [
+        2094,
+        1256
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-8a0b2294c58074e2",
+      "title": "Artwork 33",
+      "originalFilename": "Purple Mountain True Monarch's death (p3).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1IRSXbUyHZySu1k66wmA2cwx9hNWbCFS5",
+      "image": "/assets/collection/art-8a0b2294c58074e2.webp",
+      "thumbnail": "/assets/collection/art-8a0b2294c58074e2-thumb.webp",
+      "dimensions": [
+        2094,
+        2512
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-7c1164a3d594df09",
+      "title": "Artwork 34",
+      "originalFilename": "Red Lotus and Liu Shu Xian.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "106s0aYoduJ9aMHV85wV5xBjwXndrfU5r",
+      "image": "/assets/collection/art-7c1164a3d594df09.webp",
+      "thumbnail": "/assets/collection/art-7c1164a3d594df09-thumb.webp",
+      "dimensions": [
+        3598,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-ecda8e7d35bb6caa",
+      "title": "Artwork 35",
+      "originalFilename": "Red Lotus damages Fate Gu with Love Gu while Duke Long is trying to stop him.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1tR9huohfZanZaJfhOb6pgoYx__oLf8EI",
+      "image": "/assets/collection/art-ecda8e7d35bb6caa.webp",
+      "thumbnail": "/assets/collection/art-ecda8e7d35bb6caa-thumb.webp",
+      "dimensions": [
+        1544,
+        2158
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-bcb508bb9a8e8870",
+      "title": "Artwork 36",
+      "originalFilename": "Shadow Sect surprise attack at the Refinement Path Convention (p1).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1bT4IYIpde8K4F84NW6MC_6iQXU-rDTr-",
+      "image": "/assets/collection/art-bcb508bb9a8e8870.webp",
+      "thumbnail": "/assets/collection/art-bcb508bb9a8e8870-thumb.webp",
+      "dimensions": [
+        3306,
+        2214
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-a2272e924bbe3fe5",
+      "title": "Artwork 37",
+      "originalFilename": "Shadow Sect surprise attack at the Refinement Path Convention (p2).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1aCA2zAdL79wPVw5p5Nvk7WwY2e9lm6nR",
+      "image": "/assets/collection/art-a2272e924bbe3fe5.webp",
+      "thumbnail": "/assets/collection/art-a2272e924bbe3fe5-thumb.webp",
+      "dimensions": [
+        3300,
+        2178
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-7987273a0dcc0cf6",
+      "title": "Artwork 38",
+      "originalFilename": "Shadow Sect surprise attack at the Refinement Path Convention (p3).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1LdzgjciSE-iwU1RjM9QNBScdi3dUvB8v",
+      "image": "/assets/collection/art-7987273a0dcc0cf6.webp",
+      "thumbnail": "/assets/collection/art-7987273a0dcc0cf6-thumb.webp",
+      "dimensions": [
+        3318,
+        2202
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-5e2b7203ba62b928",
+      "title": "Artwork 39",
+      "originalFilename": "Shadow Sect surprise attack at the Refinement Path Convention (p4).png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1imB5a3615_e1bW8X5ECUsykpbu6NvnYr",
+      "image": "/assets/collection/art-5e2b7203ba62b928.webp",
+      "thumbnail": "/assets/collection/art-5e2b7203ba62b928-thumb.webp",
+      "dimensions": [
+        3300,
+        2094
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-a633d90cce300fe7",
+      "title": "Artwork 40",
+      "originalFilename": "Shadow Sect.webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1VtJVYSqCwr8rmaWRNLjYLXWaIaSfHOHd",
+      "image": "/assets/collection/art-a633d90cce300fe7.webp",
+      "thumbnail": "/assets/collection/art-a633d90cce300fe7-thumb.webp",
+      "dimensions": [
+        2160,
+        3534
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-fecc864fb80b4328",
+      "title": "Artwork 41",
+      "originalFilename": "Spectral Soul Yi Tian Mountain.png",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1JOVEEzDNZg7zmRUjaUHMmKzYD2xJjyD4",
+      "image": "/assets/collection/art-fecc864fb80b4328.webp",
+      "thumbnail": "/assets/collection/art-fecc864fb80b4328-thumb.webp",
+      "dimensions": [
+        3838,
+        1740
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-9566c5f1ff65b968",
+      "title": "Artwork 42",
+      "originalFilename": "Spectral Soul Yi Tian Mountain.webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1-Jdxr8ics7YwuFl66Qm7yCFrk77cifyF",
+      "image": "/assets/collection/art-9566c5f1ff65b968.webp",
+      "thumbnail": "/assets/collection/art-9566c5f1ff65b968-thumb.webp",
+      "dimensions": [
+        3760,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-80ffa767c8d6a186",
+      "title": "Artwork 43",
+      "originalFilename": "Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1ANySOqWlpj8feE-x3Qbcg0yINkKIXdi_",
+      "image": "/assets/collection/art-80ffa767c8d6a186.webp",
+      "thumbnail": "/assets/collection/art-80ffa767c8d6a186-thumb.webp",
+      "dimensions": [
+        4094,
+        2086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-dd7f1dcbbc4f6e23",
+      "title": "Artwork 44",
+      "originalFilename": "Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12Y1XJ8G38Fq9m99rVmTY14PTp_zP5nLb",
+      "image": "/assets/collection/art-dd7f1dcbbc4f6e23.webp",
+      "thumbnail": "/assets/collection/art-dd7f1dcbbc4f6e23-thumb.webp",
+      "dimensions": [
+        4094,
+        2086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-96e2ffefd7c735b1",
+      "title": "Artwork 45",
+      "originalFilename": "Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p3).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1GJ7aRk45JV86_JKdZXaxVHj_r_jbwbNh",
+      "image": "/assets/collection/art-96e2ffefd7c735b1.webp",
+      "thumbnail": "/assets/collection/art-96e2ffefd7c735b1-thumb.webp",
+      "dimensions": [
+        4094,
+        2086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-62dea806133b8405",
+      "title": "Artwork 46",
+      "originalFilename": "Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p4).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Tw_5_Y6EIKxTd43vDVvKt5YdtY0USlQH",
+      "image": "/assets/collection/art-62dea806133b8405.webp",
+      "thumbnail": "/assets/collection/art-62dea806133b8405-thumb.webp",
+      "dimensions": [
+        4094,
+        2086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-f0f1243ef2e0d3eb",
+      "title": "Artwork 47",
+      "originalFilename": "Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p5).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1c6QXt4Zhly-oe6JBAdfjeloOWidjtURr",
+      "image": "/assets/collection/art-f0f1243ef2e0d3eb.webp",
+      "thumbnail": "/assets/collection/art-f0f1243ef2e0d3eb-thumb.webp",
+      "dimensions": [
+        4094,
+        2086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-501a6badcc9efab4",
+      "title": "Artwork 48",
+      "originalFilename": "Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p6).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1QoGc_joshJ3P-f1OotLNuHNPeaiI4AkE",
+      "image": "/assets/collection/art-501a6badcc9efab4.webp",
+      "thumbnail": "/assets/collection/art-501a6badcc9efab4-thumb.webp",
+      "dimensions": [
+        4094,
+        2086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-5fa04aff0417f72b",
+      "title": "Artwork 49",
+      "originalFilename": "Wu Shuai (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1V6yFcmktcjsGX0_j_5P8VsyeSAvNDex4",
+      "image": "/assets/collection/art-5fa04aff0417f72b.webp",
+      "thumbnail": "/assets/collection/art-5fa04aff0417f72b-thumb.webp",
+      "dimensions": [
+        4096,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-4e6b84b6e9b43bec",
+      "title": "Artwork 50",
+      "originalFilename": "Wu Shuai (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1r4sieayu3kY4vuDhFnwhVxl7yx695AfT",
+      "image": "/assets/collection/art-4e6b84b6e9b43bec.webp",
+      "thumbnail": "/assets/collection/art-4e6b84b6e9b43bec-thumb.webp",
+      "dimensions": [
+        4096,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-ef3794d25eb5ecc4",
+      "title": "Artwork 51",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1B72AKeZD3pvm3ziQj2eT98dmtLYgT0B0",
+      "image": "/assets/collection/art-ef3794d25eb5ecc4.webp",
+      "thumbnail": "/assets/collection/art-ef3794d25eb5ecc4-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-9343a30f109ff04f",
+      "title": "Artwork 52",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p10).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1hpp_PHCHUkj0Vw8N27MMfGkB9nJ14ut-",
+      "image": "/assets/collection/art-9343a30f109ff04f.webp",
+      "thumbnail": "/assets/collection/art-9343a30f109ff04f-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-9e1dd822042a16b8",
+      "title": "Artwork 53",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p11).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1dsZdnqoS0XseQQmKKFVSw2bfDmihDXWg",
+      "image": "/assets/collection/art-9e1dd822042a16b8.webp",
+      "thumbnail": "/assets/collection/art-9e1dd822042a16b8-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-be6a57ae30c3e8c2",
+      "title": "Artwork 54",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p12).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1ZGKzXDfsTcCWvzk_NJdR_XltV-9DplzN",
+      "image": "/assets/collection/art-be6a57ae30c3e8c2.webp",
+      "thumbnail": "/assets/collection/art-be6a57ae30c3e8c2-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-b4e8ef6dd2912303",
+      "title": "Artwork 55",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p13).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1YJj87Tp5o915Iyc_B6d5NNN_QameeXMz",
+      "image": "/assets/collection/art-b4e8ef6dd2912303.webp",
+      "thumbnail": "/assets/collection/art-b4e8ef6dd2912303-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-1213ef2a393070e3",
+      "title": "Artwork 56",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p14).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1mIm1YduAImGXwyn1vx4ZKVEkbElU3c1D",
+      "image": "/assets/collection/art-1213ef2a393070e3.webp",
+      "thumbnail": "/assets/collection/art-1213ef2a393070e3-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-c21c84dfb9f4e4db",
+      "title": "Artwork 57",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p15).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1MY_O9vfb9FY3bPxWB-xnrPJYax0XZJ5D",
+      "image": "/assets/collection/art-c21c84dfb9f4e4db.webp",
+      "thumbnail": "/assets/collection/art-c21c84dfb9f4e4db-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-170ddd5307e212d0",
+      "title": "Artwork 58",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p16).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1dv7XvRCF3aQRpbv2WTfMkAW98yDWfVDb",
+      "image": "/assets/collection/art-170ddd5307e212d0.webp",
+      "thumbnail": "/assets/collection/art-170ddd5307e212d0-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-6ec074c1810f8a1c",
+      "title": "Artwork 59",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p17).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1YHzO9TlRZjbvCM3epxkMnEXs7NSHPLzf",
+      "image": "/assets/collection/art-6ec074c1810f8a1c.webp",
+      "thumbnail": "/assets/collection/art-6ec074c1810f8a1c-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-518ebe12cb19d79f",
+      "title": "Artwork 60",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1uvGK0aaTsSfsDEvifq_a9IZZYoMlE9YK",
+      "image": "/assets/collection/art-518ebe12cb19d79f.webp",
+      "thumbnail": "/assets/collection/art-518ebe12cb19d79f-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-b0644e014fa4004b",
+      "title": "Artwork 61",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p3).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1ginVTLycWOLhSX5_YANJ4apGXZ102sHd",
+      "image": "/assets/collection/art-b0644e014fa4004b.webp",
+      "thumbnail": "/assets/collection/art-b0644e014fa4004b-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-eda9e9e155c497d0",
+      "title": "Artwork 62",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p4).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1uXADkOqqLZvoAFgf0tha-jijL5DLFwHo",
+      "image": "/assets/collection/art-eda9e9e155c497d0.webp",
+      "thumbnail": "/assets/collection/art-eda9e9e155c497d0-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-24b2b086e86e5761",
+      "title": "Artwork 63",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p5).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1B6iePqyH_Dc3h3QNaUFqFUlbyUa-Wefs",
+      "image": "/assets/collection/art-24b2b086e86e5761.webp",
+      "thumbnail": "/assets/collection/art-24b2b086e86e5761-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-92b63f1573f0c942",
+      "title": "Artwork 64",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p6).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18dh0w6p0saDStZbMuK1swo8Jf1tGxQwC",
+      "image": "/assets/collection/art-92b63f1573f0c942.webp",
+      "thumbnail": "/assets/collection/art-92b63f1573f0c942-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-900bd72439788316",
+      "title": "Artwork 65",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p7).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1sD5KYrz6bLz1QTyjy6kltu-xZ6n_N35z",
+      "image": "/assets/collection/art-900bd72439788316.webp",
+      "thumbnail": "/assets/collection/art-900bd72439788316-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-6e25a7a5c5143803",
+      "title": "Artwork 66",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p8).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1IfkHaewFiN0GE7lJ4pJeuga--wUYJNAn",
+      "image": "/assets/collection/art-6e25a7a5c5143803.webp",
+      "thumbnail": "/assets/collection/art-6e25a7a5c5143803-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-7154bee0ee358530",
+      "title": "Artwork 67",
+      "originalFilename": "Fang Yuan vs Duke Long [Triple Qi Retraction] (p9).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1xqpl53jMdbcNvFVJ_ygNU-3rShsNQ2a7",
+      "image": "/assets/collection/art-7154bee0ee358530.webp",
+      "thumbnail": "/assets/collection/art-7154bee0ee358530-thumb.webp",
+      "dimensions": [
+        2106,
+        1172
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-1729fa9aae05299c",
+      "title": "Artwork 68",
+      "originalFilename": "First Fate War part 1 (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "15SmOd9sEs3WD8Vnsdzei4xPYQkCAPZiI",
+      "image": "/assets/collection/art-1729fa9aae05299c.webp",
+      "thumbnail": "/assets/collection/art-1729fa9aae05299c-thumb.webp",
+      "dimensions": [
+        1440,
+        2808
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-872c86d0de38808a",
+      "title": "Artwork 69",
+      "originalFilename": "First Fate War part 1 (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1DWPiAExhZKGjeG_QluOpqZa_CWc6RGIi",
+      "image": "/assets/collection/art-872c86d0de38808a.webp",
+      "thumbnail": "/assets/collection/art-872c86d0de38808a-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-ef6cb7409515065e",
+      "title": "Artwork 70",
+      "originalFilename": "First Fate War part 1 (p3).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1tP6IkVMHZMTPV48oVmUeFE8yGfBJq5CY",
+      "image": "/assets/collection/art-ef6cb7409515065e.webp",
+      "thumbnail": "/assets/collection/art-ef6cb7409515065e-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-bd4b0fc75070447e",
+      "title": "Artwork 71",
+      "originalFilename": "First Fate War part 1 (p4).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1V979PDuRjXk9B7CYv9MZzTM5Zs_E6Q7g",
+      "image": "/assets/collection/art-bd4b0fc75070447e.webp",
+      "thumbnail": "/assets/collection/art-bd4b0fc75070447e-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-5e27987ef19dea79",
+      "title": "Artwork 72",
+      "originalFilename": "First Fate War part 1 (p5).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1gTr6AjtwZJFeaHy6_QsmKSzXGXEe0si0",
+      "image": "/assets/collection/art-5e27987ef19dea79.webp",
+      "thumbnail": "/assets/collection/art-5e27987ef19dea79-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-fa9856485373bfed",
+      "title": "Artwork 73",
+      "originalFilename": "First Fate War part 1 (p6).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1xRrW5ZTWcXCN8SMUpdTwBVWmlRN_0qx7",
+      "image": "/assets/collection/art-fa9856485373bfed.webp",
+      "thumbnail": "/assets/collection/art-fa9856485373bfed-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-33d2c2c8ae081ca7",
+      "title": "Artwork 74",
+      "originalFilename": "First Fate War part 1 (p7).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1HMPx37ZOYWgy0yps8wF5d43b8t-5WAyS",
+      "image": "/assets/collection/art-33d2c2c8ae081ca7.webp",
+      "thumbnail": "/assets/collection/art-33d2c2c8ae081ca7-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-9b044583a1c73a51",
+      "title": "Artwork 75",
+      "originalFilename": "First Fate War part 1 (p8).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12cQvR23kCKsmqtIErXkP2koYrxuZWT2n",
+      "image": "/assets/collection/art-9b044583a1c73a51.webp",
+      "thumbnail": "/assets/collection/art-9b044583a1c73a51-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-f21154dba348d9ae",
+      "title": "Artwork 76",
+      "originalFilename": "First Fate War part 2 (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1CTyUrZFoHY0mHmbcEuIzPdhF3T1wdNIT",
+      "image": "/assets/collection/art-f21154dba348d9ae.webp",
+      "thumbnail": "/assets/collection/art-f21154dba348d9ae-thumb.webp",
+      "dimensions": [
+        1440,
+        960
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-b8f5472872d20a9c",
+      "title": "Artwork 77",
+      "originalFilename": "First Fate War part 2 (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "14Nk4CKBGk5uXRTzoZ-DWUXEd_4Je5WvJ",
+      "image": "/assets/collection/art-b8f5472872d20a9c.webp",
+      "thumbnail": "/assets/collection/art-b8f5472872d20a9c-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-789b9e63896fa789",
+      "title": "Artwork 78",
+      "originalFilename": "First Fate War part 2 (p3).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1yYYrS2oCrwjPYy9reIDdKaxBJpiAcl5M",
+      "image": "/assets/collection/art-789b9e63896fa789.webp",
+      "thumbnail": "/assets/collection/art-789b9e63896fa789-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-c5d4bfd09a0a6f12",
+      "title": "Artwork 79",
+      "originalFilename": "First Fate War part 2 (p4).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "11RedFFm1dQfj3J6f6DqcGekkDKg67kFv",
+      "image": "/assets/collection/art-c5d4bfd09a0a6f12.webp",
+      "thumbnail": "/assets/collection/art-c5d4bfd09a0a6f12-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-931144b91823471b",
+      "title": "Artwork 80",
+      "originalFilename": "First Fate War part 2 (p5).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1idwBO2zQiZYNmBBH8JCLBmklN-tSB7Vs",
+      "image": "/assets/collection/art-931144b91823471b.webp",
+      "thumbnail": "/assets/collection/art-931144b91823471b-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-5d4fa9adea5e72ba",
+      "title": "Artwork 81",
+      "originalFilename": "First Fate War part 2 (p6).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "15z6856OGfdH7OZ-25OExS0HLTdkILjrH",
+      "image": "/assets/collection/art-5d4fa9adea5e72ba.webp",
+      "thumbnail": "/assets/collection/art-5d4fa9adea5e72ba-thumb.webp",
+      "dimensions": [
+        1440,
+        2188
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-f18bb35cc2b74624",
+      "title": "Artwork 82",
+      "originalFilename": "First Fate War part 3 (p1).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "11I0OWuWxMod_DxKWoOn2QzvGcUMCP8rG",
+      "image": "/assets/collection/art-f18bb35cc2b74624.webp",
+      "thumbnail": "/assets/collection/art-f18bb35cc2b74624-thumb.webp",
+      "dimensions": [
+        1440,
+        1014
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-e946ebce395c6128",
+      "title": "Artwork 83",
+      "originalFilename": "First Fate War part 3 (p2).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1mCGBv4nuVWDey9E52dRlouGGyQZqExam",
+      "image": "/assets/collection/art-e946ebce395c6128.webp",
+      "thumbnail": "/assets/collection/art-e946ebce395c6128-thumb.webp",
+      "dimensions": [
+        1280,
+        1872
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-22c6d18c4038f55f",
+      "title": "Artwork 84",
+      "originalFilename": "First Fate War part 3 (p3).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1nwa_w36rj7F4y5-9m3OPj0A3WWWzjJSv",
+      "image": "/assets/collection/art-22c6d18c4038f55f.webp",
+      "thumbnail": "/assets/collection/art-22c6d18c4038f55f-thumb.webp",
+      "dimensions": [
+        1279,
+        1870
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-865091b8e9897b81",
+      "title": "Artwork 85",
+      "originalFilename": "First Fate War part 3 (p4).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1BKrn6imtgdtG0NWsVQsvP0bWwvZZ8V7z",
+      "image": "/assets/collection/art-865091b8e9897b81.webp",
+      "thumbnail": "/assets/collection/art-865091b8e9897b81-thumb.webp",
+      "dimensions": [
+        1279,
+        1870
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-b7f32aeb2196e944",
+      "title": "Artwork 86",
+      "originalFilename": "First Fate War part 3 (p5).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "17dek8_le0JklpARvACuAFQkvipJaiBMn",
+      "image": "/assets/collection/art-b7f32aeb2196e944.webp",
+      "thumbnail": "/assets/collection/art-b7f32aeb2196e944-thumb.webp",
+      "dimensions": [
+        1440,
+        2104
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-3c7297b97e61c4a2",
+      "title": "Artwork 87",
+      "originalFilename": "First Fate War part 3 (p6).webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18dZaloVQ-vuqlM0UMTdTDoSceXGZxq6r",
+      "image": "/assets/collection/art-3c7297b97e61c4a2.webp",
+      "thumbnail": "/assets/collection/art-3c7297b97e61c4a2-thumb.webp",
+      "dimensions": [
+        1440,
+        2104
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-7a439e3d7b5828d9",
+      "title": "Artwork 88",
+      "originalFilename": "ocxMzECAPA8hYdy8AZNAyPKnIAczii5gICB8k~tplv-dy-aweme-images_q75.webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1e6o95zpmHEJoArmNydbVroVqhYByYS7E",
+      "image": "/assets/collection/art-7a439e3d7b5828d9.webp",
+      "thumbnail": "/assets/collection/art-7a439e3d7b5828d9-thumb.webp",
+      "dimensions": [
+        1918,
+        1086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-e62bd0eb9441da63",
+      "title": "Artwork 89",
+      "originalFilename": "oIV4IDEnEwAQDE9sAES5fA6A5IeDnFkPPeE5QA~tplv-dy-aweme-images_q75.webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1lrvxRhIBdZneepsUsqQWmonvcZ0WQ3DB",
+      "image": "/assets/collection/art-e62bd0eb9441da63.webp",
+      "thumbnail": "/assets/collection/art-e62bd0eb9441da63-thumb.webp",
+      "dimensions": [
+        1920,
+        1088
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-f0f41dd598f3e1c0",
+      "title": "Artwork 90",
+      "originalFilename": "ooAyZPXAIi5AhMC8cz8KAcUnBAyPIdzg83ECi~tplv-dy-aweme-images_q75.webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1-2xBEOsuQIgzl3HvRScScsW0lJzDqBO_",
+      "image": "/assets/collection/art-f0f41dd598f3e1c0.webp",
+      "thumbnail": "/assets/collection/art-f0f41dd598f3e1c0-thumb.webp",
+      "dimensions": [
+        1918,
+        1086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-078006c34e1ebfd0",
+      "title": "Artwork 91",
+      "originalFilename": "oQ8M8CZKAcdjCiiPnzIA5y8BahIyPJEwAIAAz~tplv-dy-aweme-images_q75.webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1KpX-RV6oGfYXLHpZqAHrCh3muS5lW8bz",
+      "image": "/assets/collection/art-078006c34e1ebfd0.webp",
+      "thumbnail": "/assets/collection/art-078006c34e1ebfd0-thumb.webp",
+      "dimensions": [
+        1918,
+        1086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-5fe99adae7b78fc6",
+      "title": "Artwork 92",
+      "originalFilename": "oU8AkBZ5nMAy8iZAIizdCSCEyPcAPAzKih8nI~tplv-dy-aweme-images_q75.webp",
+      "artist": "artist-100",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12d4py96lyIHCBqoyerT_grLIGu1BM0Bs",
+      "image": "/assets/collection/art-5fe99adae7b78fc6.webp",
+      "thumbnail": "/assets/collection/art-5fe99adae7b78fc6-thumb.webp",
+      "dimensions": [
+        1918,
+        1086
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
     }
   ],
   "categories": [
