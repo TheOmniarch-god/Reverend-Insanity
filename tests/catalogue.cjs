@@ -6,6 +6,17 @@ assert.equal(new Set(data.files.map(f=>f.id)).size,data.files.length);
 const ctx={window:{OMNIARCH_ARTICLES:{}}};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('js/gallery-data.js','utf8'),ctx);
 assert.equal(ctx.window.GZR_GALLERY.artists.length,228);
+// Private reconciliation annotations stay in the research catalogue only.
+const privateKeys=['folderResolution','exactDerivativeAliasOf','aliasEvidence'];
+function containsKey(value,key){
+ if(Array.isArray(value))return value.some(item=>containsKey(item,key));
+ if(value&&typeof value==='object')return Object.hasOwn(value,key)||Object.values(value).some(item=>containsKey(item,key));
+ return false;
+}
+for(const key of privateKeys){
+ assert(containsKey(data,key),'research catalogue should contain '+key+' so stripping is exercised');
+ assert(!containsKey(ctx.window.GZR_GALLERY,key),'public data must not contain '+key);
+}
 for(const a of data.artists){assert(ctx.window.OMNIARCH_ARTICLES['gallery-'+a.id]);assert(a.folderName);assert(a.tierFolderId);assert(['High','Mid','Low'].includes(a.tier));}
 // Each canonical Gallery route has a lightweight, directly loadable legacy
 // Images redirect, including categories, artists, artwork, subjects and volumes.

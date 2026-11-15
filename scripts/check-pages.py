@@ -18,6 +18,9 @@ for page in root.rglob('*.html'):
 assert not missing, f'Missing local targets: {sorted(missing)}'
 for excluded in ['Read', 'sources', 'data', 'research', 'tests', 'scripts', 'google_drive', '.git', 'vercel.json', 'DEPLOY.md']:
     assert not (root / excluded).exists(), excluded
+public_catalogue = (root / 'js/gallery-data.js').read_text()
+for field in ['folderResolution', 'exactDerivativeAliasOf', 'aliasEvidence']:
+    assert '"' + field + '"' not in public_catalogue, 'private field leaked into exported data: ' + field
 for route in ['chapter-1', 'category-men', 'atoz/A']:
     assert (root / 'wiki' / route / 'index.html').is_file(), route
 print(f'PASS: {checked} HTML references; chapter/category/A–Z routes; private-file isolation')

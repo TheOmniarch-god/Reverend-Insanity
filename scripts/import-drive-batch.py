@@ -41,6 +41,10 @@ FOLDERS = {
     '100p2': '1eyE_EjAfmqPhFKqugLsROUizyoofoDMX',
     '100p3': '1hu-KTvvSJF35LwVrQBOJhGte_1GHiUPi',
     '100i': '1c7Um6KCh9uxK8uz7sG9w5KE8ttujHbLL',
+    # Big/Mid queue artists resolved from the tier folder on 2026-11-15.
+    '117': '1t4wqsk5Gz5HyC4vtNJ-6yyVxPAdctxow',
+    '118': '1w-XkgmgDABMHsw_DleJRhbiryqpK32lt',
+    '125': '12PBzhPfpj0U385IdzV9putXsnsy6dGtl',
 }
 # The occ source that blocked the previous checkpoint. Metadata and bytes were
 # re-checked in this session; it is recorded separately, not silently merged.

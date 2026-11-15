@@ -1,0 +1,238 @@
+{
+  "snapshot": "2026-11-15",
+  "branch": "arena/8981fbff-reverend-insanity",
+  "status": "recursive inventory complete; 111 of 974 eligible sources imported for artist-117/118/125; 863 remain inventoried but unimported",
+  "method": "Google Drive v3 search_files, one query per folder, page_size 1000, fields files(id,name,md5Checksum,size), nextPageToken null and incomplete_search false on every listing. A first pass with fuller fields was display-truncated, so every folder was re-queried with the compact field mask and the complete result was retained.",
+  "scope": "Folder credits are provisional collection labels. This manifest resolves folder links and counts only. It does not import artwork, establish creator attribution, verify individual creator posts, confirm subjects, or infer publication rights. Creator-post/subject/rights research remains a separate phase.",
+  "tierFolders": {
+    "Big/High": "1kya0IJNbXxDts54bwNWBWH3cd_aQGhln",
+    "Big/Mid": "1AsZm0H220vuS-iiC9kU7PQ0CygjUa43M"
+  },
+  "nonImageRules": [
+    "text/plain info files and desktop.ini are source metadata, not artwork; they are recorded and excluded from import counts",
+    "child folders are listed recursively before an artist can be called complete",
+    "same-MD5 source files with distinct Drive IDs are retained separately, not silently merged",
+    "content-warning-labelled folders require individual rights/content review before import or public exposure"
+  ],
+  "artists": [
+    {
+      "artistId": "artist-098",
+      "credit": "饕餮童子",
+      "tier": "High",
+      "folderId": "1hD_9EUNS1ZyTXIwHvAfwuhG7QKxfcFAx",
+      "rootEntries": 104,
+      "rootImageFiles": 102,
+      "children": [
+        {"id": "1-oYSyp5W11Rj-pV5av8Wj2NYYVZZ7y-A", "name": "Fang Yuan A rank advancement", "entries": 9, "imageFiles": 9},
+        {"id": "1up2HP1DyRY05teoXKFeMMfrVTug9E2hr", "name": "Gu", "entries": 8, "imageFiles": 8}
+      ],
+      "eligibleImageFiles": 119
+    },
+    {
+      "artistId": "artist-105",
+      "credit": "十转净网蛊的漏网之鱼",
+      "tier": "High",
+      "folderId": "1-sDQSBQJ3TT64kmby-29LW9BcRoQ9o9D",
+      "rootEntries": 104,
+      "rootImageFiles": 101,
+      "rootExcluded": [
+        {"id": "1MgZQrq_ywGnuBd4V2YzE0InWwO3UcB0S", "name": "1. info.txt", "reason": "text/plain metadata"}
+      ],
+      "children": [
+        {"id": "14Z_Mf_tcDKuP5vwyLv9ZZNvq3XvhtvUz", "name": "Chibi", "entries": 23, "imageFiles": 23},
+        {"id": "1owvbLVKjE3nIAmaaeft7G9GiNwD_z1yD", "name": "other", "entries": 1, "imageFiles": 1}
+      ],
+      "eligibleImageFiles": 125
+    },
+    {
+      "artistId": "artist-106",
+      "credit": "卯月的理想世界",
+      "tier": "High",
+      "folderId": "1SRpdcNkXVwd4HWCgwreXNIVW_PcNMTD7",
+      "rootEntries": 108,
+      "rootImageFiles": 108,
+      "children": [],
+      "eligibleImageFiles": 108,
+      "distinctSourceChecksums": 107,
+      "notes": [
+        "Two distinct Drive IDs share MD5 14789dab858513eaba82c2d1ed991b85 and the filename 'Fang Yuan Blood Skull Gu (p4).jpg' (1eXbH6RAAXl3ncAvHXdLGf3S7GJJ2ivEf, 1yChFMO-4ykJ_kY4e1Sl51IDdzSq9dH52); retain as an exact-source duplicate candidate, not a merge."
+      ]
+    },
+    {
+      "artistId": "artist-110",
+      "credit": "灌木鸩",
+      "tier": "High",
+      "folderId": "1IWNMhsZvlxT4JWdOZvqRyZIzoUgYKXCS",
+      "rootEntries": 33,
+      "rootImageFiles": 30,
+      "rootExcluded": [
+        {"id": "1fTgVTXrcU0NhiWKbmL1Auej3BOJ9ngs-", "name": "1. info.txt", "reason": "text/plain metadata; contains a collection-supplied RedNote profile candidate, not a verified artist identity or image match"}
+      ],
+      "children": [
+        {"id": "1AnZPFIOR5Bdt9PJtngdQSGIITiL3cFSb", "name": "Chibi", "entries": 24, "imageFiles": 24},
+        {"id": "18K2j1UlzLYEIRz22fuZMwFC-Jn9tEzjT", "name": "other", "entries": 1, "imageFiles": 1}
+      ],
+      "eligibleImageFiles": 55,
+      "notes": [
+        "Matches the private four-reconciled checkpoint reconnaissance: 30 root images, 24 Chibi images, one other image and one root text file."
+      ]
+    },
+    {
+      "artistId": "artist-111",
+      "credit": "琼楼魔尊",
+      "tier": "High",
+      "folderId": "1WmZ3hFDAbtR41s6DHgjVCG-_qqYlVQT7",
+      "rootEntries": 63,
+      "rootImageFiles": 61,
+      "children": [
+        {"id": "1EYyia529GLqqPY0Yrl5N4_TX3oeSP1cd", "name": "Comic", "entries": 8, "imageFiles": 8},
+        {"id": "1zmt8lSRMi6MfR0ZWp5B66G4dM8byqZEr", "name": "Quote", "entries": 5, "imageFiles": 5}
+      ],
+      "eligibleImageFiles": 74
+    },
+    {
+      "artistId": "artist-114",
+      "credit": "长生草【云道大宗师】",
+      "tier": "High",
+      "folderId": "1fQyra4Fvznya5eupq75vrBbfYL6JW7-Y",
+      "rootEntries": 62,
+      "rootImageFiles": 60,
+      "children": [
+        {"id": "1JXkpFDNyYnOvjtQ8rCnSx_iO3dfEzARr", "name": "Chibi", "entries": 7, "imageFiles": 7},
+        {"id": "1BUl-lFgE7RbTqwuGGGmUsE9JmMNG-yxj", "name": "other", "entries": 1, "imageFiles": 1}
+      ],
+      "eligibleImageFiles": 68
+    },
+    {
+      "artistId": "artist-117",
+      "credit": "xiangqinxiangaiyijioren",
+      "tier": "Mid",
+      "folderId": "1t4wqsk5Gz5HyC4vtNJ-6yyVxPAdctxow",
+      "rootEntries": 38,
+      "rootImageFiles": 37,
+      "rootExcluded": [
+        {"id": "1T333mQlu8EJZYsndrkXNDDH4Xd7C54IT", "name": "desktop.ini", "reason": "operating-system metadata"}
+      ],
+      "children": [],
+      "eligibleImageFiles": 37,
+      "folderLinkResolved": true
+    },
+    {
+      "artistId": "artist-118",
+      "credit": "yiul",
+      "tier": "Mid",
+      "folderId": "1w-XkgmgDABMHsw_DleJRhbiryqpK32lt",
+      "rootEntries": 42,
+      "rootImageFiles": 42,
+      "children": [],
+      "eligibleImageFiles": 42,
+      "folderLinkResolved": true
+    },
+    {
+      "artistId": "artist-119",
+      "credit": "zing",
+      "tier": "Mid",
+      "folderId": "15wxd3amzWG5UVfadWPGsIUNEWm7jBhBr",
+      "rootEntries": 30,
+      "rootImageFiles": 29,
+      "children": [
+        {"id": "1P34bcquKzLx53bqaFDKoJJon-QFkrnQc", "name": "chibi", "entries": 12, "imageFiles": 12}
+      ],
+      "eligibleImageFiles": 41,
+      "folderLinkResolved": true
+    },
+    {
+      "artistId": "artist-120",
+      "credit": "三点意思",
+      "tier": "Mid",
+      "folderId": "1RNXb60pPqLireuyxk2nXdtnwTieOzygi",
+      "rootEntries": 14,
+      "rootImageFiles": 13,
+      "children": [
+        {"id": "1RX5x4NRSF7fiexTNeMR64IGRsPxEyatO", "name": "chibi", "entries": 25, "imageFiles": 25}
+      ],
+      "eligibleImageFiles": 38,
+      "folderLinkResolved": true
+    },
+    {
+      "artistId": "artist-121",
+      "credit": "产品在天上飞 --- 点男攻",
+      "tier": "Mid",
+      "folderId": "1mDAmHn48Hqu8uIPkqQgyP8zQ3lHphhOS",
+      "rootEntries": 51,
+      "rootImageFiles": 50,
+      "children": [
+        {"id": "1LPrPdHopDqy_q_g8LpGfjfMxNCkynAeL", "name": "Chibi", "entries": 8, "imageFiles": 8}
+      ],
+      "eligibleImageFiles": 58,
+      "folderLinkResolved": true
+    },
+    {
+      "artistId": "artist-122",
+      "credit": "大力村",
+      "tier": "Mid",
+      "folderId": "1hFUA1SSEHvddDdLAAmzip-sRUsethTNi",
+      "rootEntries": 15,
+      "rootImageFiles": 13,
+      "children": [
+        {"id": "17FdAkDvIXzXAwY6uxjqLiXXYFGUcRGRN", "name": "Call of the Ancient", "entries": 12, "imageFiles": 12},
+        {"id": "1eAjpL0H7w67xuC7qqlfDzHf-LA53WKei", "name": "Old Bai, Do You Still Remember Imperial Court Blessed Land", "entries": 9, "imageFiles": 9}
+      ],
+      "eligibleImageFiles": 34,
+      "folderLinkResolved": true
+    },
+    {
+      "artistId": "artist-123",
+      "credit": "少爷佳",
+      "tier": "Mid",
+      "folderId": "12XtdSEGTYQnYZ_IRjji4R9x4BMsonYCT",
+      "rootEntries": 81,
+      "rootImageFiles": 78,
+      "children": [
+        {"id": "19q7XKcM5wcqILVR0kCky99HninWaYZVO", "name": "chibi", "entries": 19, "imageFiles": 19},
+        {"id": "1iLvfZItvZy29uKHlmXwE4YUvuN7coMre", "name": "random shit", "entries": 1, "imageFiles": 1},
+        {"id": "1ASVY5ZdJOw0643P7hFnHIpT33WvWm9V9", "name": "WARNING !!!", "entries": 5, "imageFiles": 5, "reviewRequired": "content/rights review before import or public exposure"}
+      ],
+      "eligibleImageFiles": 103,
+      "folderLinkResolved": true,
+      "notes": [
+        "The 'WARNING !!!' child holds five files named corruption*.jpg. They are counted in the inventory but must not be imported into public assets without individual content and rights review."
+      ]
+    },
+    {
+      "artistId": "artist-124",
+      "credit": "居林白桦间",
+      "tier": "Mid",
+      "folderId": "1CpSK83b4leweGhXB9Isjg3pBAItY-Yu_",
+      "rootEntries": 38,
+      "rootImageFiles": 37,
+      "children": [
+        {"id": "13XkiipDSxUJMWIN2yg7EENidoEm9LeAG", "name": "chibi", "entries": 3, "imageFiles": 3}
+      ],
+      "eligibleImageFiles": 40,
+      "folderLinkResolved": true
+    },
+    {
+      "artistId": "artist-125",
+      "credit": "易闻年",
+      "tier": "Mid",
+      "folderId": "12PBzhPfpj0U385IdzV9putXsnsy6dGtl",
+      "rootEntries": 32,
+      "rootImageFiles": 32,
+      "children": [],
+      "eligibleImageFiles": 32,
+      "folderLinkResolved": true
+    }
+  ],
+  "totals": {
+    "artists": 15,
+    "rootEntries": 815,
+    "rootImageFiles": 793,
+    "childFolderListings": 19,
+    "childImageFiles": 181,
+    "eligibleImageFiles": 974,
+    "rootNonImageFiles": 3,
+    "childFoldersWithReviewRequired": 1
+  },
+  "nextAction": "Download and checksum the remaining 863 eligible source files in bounded batches, stage outside the repository, generate derivatives, reconcile against this manifest, then validate and checkpoint. Exclude the five 'WARNING !!!' corruption*.jpg files from import and public exposure until individual content/rights review. Do not mark any artist inventory/import reconciled until every eligible source has an accounted disposition."
+}

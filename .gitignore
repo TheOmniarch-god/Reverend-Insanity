@@ -1,3 +1,5 @@
 dist/
 .cache/
 google_drive/
+__pycache__/
+*.py[cod]

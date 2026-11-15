@@ -1,4 +1,4 @@
-# Artist delivery 01 — work in progress (durable branch copy)
+# Artist delivery 01 — work in progress (durable branch copy, version 4)
 
 Private editorial material. Copied from Drive's
 `artist-batch-01-checkpoint-2026-11-09-four-reconciled.md` on 2026-11-15 so the
@@ -6,6 +6,8 @@ handoff survives workspace resets. **The Drive checkpoint describes a session
 whose uncommitted work was lost; see "Branch reconciliation" below for the
 actual state of this branch.** Do not treat this as proof of attribution,
 licensing, subject confirmation or individual creator-post investigation.
+Drive mirror: `artist-batch-01-checkpoint-2026-11-15-branch-restored.md`
+(`14baP1MXWJnG7yOQIdz7YfZsteHhatj3R`), updated to version 4.
 
 Snapshot: 2026-11-09. The user requested deliveries of 20 artists, prioritizing
 High, with reconciliation alongside import. This delivery is **not finished**.
@@ -21,23 +23,44 @@ Folder credit is provisional.
   Git or on any remote branch.
 - This session re-inventoried and re-imported, with Drive MD5/size checks:
   夜观梧 (`artist-107`) 27/27, 欧卡Q (`artist-109`) 34/34, 第晃
-  (`artist-113`) 39/39, 颜值染料 (`artist-115`) 40/40, and occ东方树叶
-  (`artist-100`) 92/92 — **232 sources, 232 catalogue records and 464
+  (`artist-113`) 39/39, 颜值染料 (`artist-115`) 40/40, occ东方树叶
+  (`artist-100`) 92/92, plus `artist-125` 32/32, `artist-118` 42/42 and
+  `artist-117` 37/37 — **343 sources, 343 catalogue records and 686
   derivatives**. See `manifest/import-inventory-2026-11-15.tsv`, `…-b.tsv`,
-  `…-c.tsv`, and the three matching `import-reconciliation-2026-11-15*.jsonl`
-  files. The previously blocked occ source is included and checksum-verified.
-- All five of the checkpoint's advanced/reconciled Big/High artists are now
-  restored in Git. The branch has **1,567** source records and **3,134** WebP
-  derivatives. This is one more source record than the lost session's 1,566:
-  the blocked occ image is now imported, while that snapshot's 25 alias
-  records and 1,541 distinct derivatives have **not** been reproduced.
-  Alias/duplicate reconciliation remains open.
+  `…-c.tsv`, `…-d.tsv` and the four matching
+  `import-reconciliation-2026-11-15*.jsonl` files. The previously blocked occ
+  source and one d-inventory checksum transcription typo are resolved and
+  checksum-verified.
+- Eight of the 20 batch artists are now source-import reconciled on this
+  branch. The branch has **1,678** source records and **3,356** WebP
+  derivatives. The lost session's 1,566 records / 1,541 distinct derivatives /
+  25 aliases are now exceeded by the recovered occ source and the 111 later
+  Mid-queue imports.
+- All 15 remaining queue artists were recursively inventoried in
+  `manifest/queue-folder-resolution-2026-11-15.json`: 974 eligible image files,
+  815 root entries, 793 root image files, 19 child folders, 181 child image
+  files, three root non-image files and nine resolved folder links. One
+  `WARNING !!!` child in `artist-123` holds five `corruption*.jpg` files that
+  require individual content/rights review before import or public exposure.
+  863 eligible sources remain unimported.
+- Duplicate/alias reconciliation is reproduced as private annotations:
+  25 exact-derivative aliases across 24 duplicate groups, 1,653 distinct
+  full-size derivative byte streams, nine resolved folder links (61 non-null
+  total) and 246 dHash near-variant candidates. No source record was merged,
+  no attribution, subject or rights claim was inferred. See
+  `manifest/duplicate-audit-summary-2026-11-15.json` and the three companion
+  JSONL files.
+- `scripts/build-gallery-data.cjs` strips `folderResolution`,
+  `exactDerivativeAliasOf` and `aliasEvidence` from public data at every
+  nesting level and fails closed on leakage. `scripts/check-pages.py` and
+  `tests/catalogue.cjs` assert the private fields are absent from the exported
+  catalogue while the research catalogue retains them.
 - Neutral numbered titles, provisional `others` category, no subjects,
   volume or chapter placement, filenames withheld from public data. Rights and
   individual creator-post research remain unverified.
 - Export, privacy, catalogue, UI, syntax and whitespace checks passed after the
-  final import. Changes are committed and pushed in three milestones; no PR,
-  deployment or publication has been triggered.
+  final import. Changes are committed and pushed in four milestones; no PR,
+  deployment or publication has been triggered. Final milestone: this commit.
 
 ## Drive checkpoint — current progress as recorded in the lost session
 
@@ -80,41 +103,65 @@ Folder credit is provisional.
   unpushed and unpublished. Source Drive originals were not modified;
   checksum-verified staging copies lived in `.cache/`.
 
+## Reconciliation and privacy notes
+
+- Exact MD5 groups are over optimized local WebP derivatives, not Drive
+  original bytes. The 25 aliases are annotations on retained records; no
+  record or derivative was merged, deleted or treated as proof of identical
+  source files.
+- The 246 near-variant pairs are dHash candidates at Hamming <= 8 for
+  individual visual review. They do not confirm subjects, variants, creators
+  or rights.
+- Folder link resolution fills nine previously null `folderId` values from an
+  exact folder-name match in the Big/Mid tier listing. It is a filesystem
+  link, not creator attribution or publication permission.
+- Private reconciliation fields stay in `research/art/catalogue.json` and the
+  research manifests only. They are stripped from `js/gallery-data.js` and the
+  exported `dist/` tree.
+
 ## Next actions
 
-1. Continue the remaining 15 artists in the 20-artist queue, prioritizing
-   High. For each, paginate and recursively inventory, checksum imports,
-   record exceptions, check duplicates and variants, and test; do not count a
-   partial import as completed. The blocked occ source and full occ inventory
-   are now resolved on this branch.
-2. Reproduce alias/duplicate reconciliation separately; this branch has no
-   alias records yet. Review near-duplicates, subject classifications and
-   rights without inventing matches.
+1. Continue the remaining **12** artists in the 20-artist queue, prioritizing
+   the six High artists (`artist-098`, `105`, `106`, `110`, `111`, `114`) and
+   then the six Mid artists (`artist-119`–`124`). For each, paginate and
+   recursively inventory, checksum imports, record exceptions, check
+   duplicates and variants, and test; do not count a partial import as
+   completed. `queue-folder-resolution-2026-11-15.json` accounts for 863
+   eligible sources still unimported; exclude the five `WARNING !!!`
+   `corruption*.jpg` files in `artist-123` until individual content/rights
+   review. The blocked occ source and full occ inventory are resolved on this
+   branch.
+2. Review the 246 near-variant candidates and 25 exact-derivative aliases by
+   eye; do not merge, infer subjects or infer original-byte identity from hash
+   comparisons. Review subject classifications and rights separately without
+   inventing matches.
 3. Update this checkpoint and Drive project memory at each milestone.
    Creator-post investigations are tracked separately; no licence is inferred
    from access to a folder. Verify publication intent before any PR/deploy.
+   Rotate the plaintext GitHub PATs exposed in the older master-memory
+   document; never echo, use or commit them.
 
 ## Batch queue
 
 | Artist ID | Collection folder credit | Group | Status on this branch |
 | --- | --- | --- | --- |
-| `artist-098` | 饕餮童子 | Big/High | Not imported; paginated inventory needed |
+| `artist-098` | 饕餮童子 | Big/High | Inventoried 119 eligible images; not imported |
 | `artist-100` | occ东方树叶 | Big/High | Source import reconciled 92/92, including previously blocked source; attribution and rights unverified |
-| `artist-105` | 十转净网蛊的漏网之鱼 | Big/High | Not imported; paginated inventory needed |
-| `artist-106` | 卯月的理想世界 | Big/High | Not imported |
+| `artist-105` | 十转净网蛊的漏网之鱼 | Big/High | Inventoried 125 eligible images; not imported |
+| `artist-106` | 卯月的理想世界 | Big/High | Inventoried 108 eligible images; one exact-source duplicate candidate retained separately |
 | `artist-107` | 夜观梧 | Big/High | Source import reconciled 27/27; attribution and rights unverified |
 | `artist-109` | 欧卡Q | Big/High | Source import reconciled 34/34; attribution and rights unverified |
-| `artist-110` | 灌木鸩 | Big/High | Inventoried in a previous session; not imported here |
-| `artist-111` | 琼楼魔尊 | Big/High | Not imported |
+| `artist-110` | 灌木鸩 | Big/High | Inventoried 55 eligible images; not imported |
+| `artist-111` | 琼楼魔尊 | Big/High | Inventoried 74 eligible images; not imported |
 | `artist-113` | 第晃 | Big/High | Source import reconciled 39/39; attribution and rights unverified |
-| `artist-114` | 长生草【云道大宗师】 | Big/High | Not imported |
+| `artist-114` | 长生草【云道大宗师】 | Big/High | Inventoried 68 eligible images; not imported |
 | `artist-115` | 颜值染料 | Big/High | Source import reconciled 40/40; attribution and rights unverified |
-| `artist-117` | xiangqinxiangaiyijioren | Big/Mid | Not imported |
-| `artist-118` | yiul | Big/Mid | Not imported |
-| `artist-119` | zing | Big/Mid | Not imported |
-| `artist-120` | 三点意思 | Big/Mid | Not imported |
-| `artist-121` | 产品在天上飞 --- 点男攻 | Big/Mid | Not imported |
-| `artist-122` | 大力村 | Big/Mid | Not imported |
-| `artist-123` | 少爷佳 | Big/Mid | Not imported |
-| `artist-124` | 居林白桦间 | Big/Mid | Not imported |
-| `artist-125` | 易闻年 | Big/Mid | Not imported |
+| `artist-117` | xiangqinxiangaiyijioren | Big/Mid | Source import reconciled 37/37; attribution and rights unverified |
+| `artist-118` | yiul | Big/Mid | Source import reconciled 42/42; attribution and rights unverified |
+| `artist-119` | zing | Big/Mid | Inventoried 41 eligible images; not imported |
+| `artist-120` | 三点意思 | Big/Mid | Inventoried 38 eligible images; not imported |
+| `artist-121` | 产品在天上飞 --- 点男攻 | Big/Mid | Inventoried 58 eligible images; not imported |
+| `artist-122` | 大力村 | Big/Mid | Inventoried 34 eligible images; not imported |
+| `artist-123` | 少爷佳 | Big/Mid | Inventoried 103 eligible images; five `WARNING !!!` files excluded pending content/rights review |
+| `artist-124` | 居林白桦间 | Big/Mid | Inventoried 40 eligible images; not imported |
+| `artist-125` | 易闻年 | Big/Mid | Source import reconciled 32/32; attribution and rights unverified |
