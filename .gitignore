@@ -1,1 +1,3 @@
 dist/
+.cache/
+google_drive/
