@@ -391,11 +391,12 @@ const t118=Array.from(w6.document.querySelectorAll('#gallery .collection-card h4
 assert(t118.some(t=>/ — yiul$/.test(t)),'a shared source title is qualified by the credited artist');
 assert(!t118.some(t=>/^Artwork \d+$/.test(t)),'the artist\'s own filenames name their cards instead of the import numbering');
 assert.equal(new Set(t118).size,t118.length,'artist page shows no two cards with the same caption');
-// `wu-shuai` shares its source title with eight other records across the
-// collection, so its page must state the count rather than imply a unique work.
+// `wu-shuai` shares its source title with nine other records across the
+// collection (the same filenames, by six different credited artists), so its
+// page must state the count rather than imply a unique work.
 r6('gallery-file-wu-shuai');
 const shared=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
-assert(/gives this source title to 9 different artworks/.test(shared),'detail page states how many artworks share the title');
+assert(/gives this source title to 10 different artworks/.test(shared),'detail page states how many artworks share the title');
 assert(/none is invented/.test(shared),'and says the title is not invented');
 // Every collection in the queue has now been imported, so no artist page may
 // still describe its collection as waiting: a stale "not published yet" note on
