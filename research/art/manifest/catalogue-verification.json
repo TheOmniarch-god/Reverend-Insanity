@@ -42,10 +42,10 @@
       "artist-154": 8
     },
     "recordsPerCategory": {
-      "characters": 1788,
-      "scenes": 700,
+      "characters": 1793,
+      "scenes": 701,
       "gu": 198,
-      "others": 122,
+      "others": 116,
       "fan-takes": 90,
       "locations": 84,
       "cultivation": 76,
@@ -58,7 +58,7 @@
     },
     "uncategorised": 0,
     "subjectKindConflicts": 0,
-    "subjectKindsResolved": 231,
+    "subjectKindsResolved": 236,
     "subjectsPendingReview": 98,
     "recordsWithUnclassifiedSubject": 162,
     "errors": 0,
@@ -217,11 +217,6 @@
     {
       "kind": "unplaced",
       "file": "art-c6257c633b886334",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-beab1cc3c64e3584",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -387,31 +382,6 @@
     {
       "kind": "unplaced",
       "file": "art-3c7297b97e61c4a2",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-7a439e3d7b5828d9",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-e62bd0eb9441da63",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-f0f41dd598f3e1c0",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-078006c34e1ebfd0",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-5fe99adae7b78fc6",
       "detail": "other/others with no subject; needs a review decision"
     },
     {

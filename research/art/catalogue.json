@@ -20778,7 +20778,7 @@
     },
     {
       "id": "art-65d58833b913751a",
-      "title": "Untitled study from the artist’s root folder",
+      "title": "Reverend Insanity — title calligraphy (蛊真人)",
       "originalFilename": "Reverend Insanity.webp",
       "artist": "artist-116",
       "categories": [
@@ -20802,7 +20802,7 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "visual review of the individual image; the picture is the series title itself in brush calligraphy, 蛊真人, on black with the artist's own red seal; it is a title plate, not a scene, so no character is claimed"
     },
     {
       "id": "art-26157ca1f216ffdf",
@@ -43874,11 +43874,11 @@
     },
     {
       "id": "art-beab1cc3c64e3584",
-      "title": "Untitled study from the 欧卡Q collection",
+      "title": "Cast of Reverend Insanity",
       "originalFilename": "collection.jpg",
       "artist": "artist-109",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -43898,7 +43898,7 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "provisional collection filename; individual image review pending"
+      "classificationEvidence": "visual review of the individual image; a group illustration of the cast arranged around the protagonist; many figures, so no single subject is claimed from a thumbnail without a review"
     },
     {
       "id": "art-3b8063218cdb38f1",
@@ -49877,13 +49877,15 @@
     },
     {
       "id": "art-7a439e3d7b5828d9",
-      "title": "Untitled study from the occ东方树叶 collection",
+      "title": "天元大仙分魄 (Heavenly Origin Great Immortal's Divided Soul)",
       "originalFilename": "ocxMzECAPA8hYdy8AZNAyPKnIAczii5gICB8k~tplv-dy-aweme-images_q75.webp",
       "artist": "artist-100",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Heavenly Origin Great Immortal"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -49901,17 +49903,19 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "provisional collection filename; individual image review pending"
+      "classificationEvidence": "visual review of the individual image; the artist incises a vertical name plate into the artwork itself: 天元大仙分魄, beside a black-robed immortal with a staff and white hair; his own credit line reads the same work, and the figure recurs in the collection's TIANYUAN series"
     },
     {
       "id": "art-e62bd0eb9441da63",
-      "title": "Untitled study from the occ东方树叶 collection — copy 2",
+      "title": "苍白仙姑 (Pale Immortal Maiden)",
       "originalFilename": "oIV4IDEnEwAQDE9sAES5fA6A5IeDnFkPPeE5QA~tplv-dy-aweme-images_q75.webp",
       "artist": "artist-100",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Pale Immortal Maiden"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -49929,17 +49933,19 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "provisional collection filename; individual image review pending"
+      "classificationEvidence": "visual review of the individual image; the artwork carries its own name plate, 苍白仙姑, and the artist's credit line reads GERUI--CANGBAIXIANGU; the same name plate is legible on the adjacent frame in the collection"
     },
     {
       "id": "art-f0f41dd598f3e1c0",
-      "title": "Untitled study from the occ东方树叶 collection — copy 3",
+      "title": "天王山黑城城主 (Lord of Black City on Heaven King Mountain)",
       "originalFilename": "ooAyZPXAIi5AhMC8cz8KAcUnBAyPIdzg83ECi~tplv-dy-aweme-images_q75.webp",
       "artist": "artist-100",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Lord of Black City"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -49957,17 +49963,19 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "provisional collection filename; individual image review pending"
+      "classificationEvidence": "visual review of the individual image; the artwork carries its own name plate, 天王山黑城城主, and the credit line reads GERUI--TIANGWANGSHANHEICHENGCHENGZHU; the figure is the wolf-masked warrior lifting a great blade"
     },
     {
       "id": "art-078006c34e1ebfd0",
-      "title": "Untitled study from the occ东方树叶 collection — copy 4",
+      "title": "虫祖 (Ancestor of Insects)",
       "originalFilename": "oQ8M8CZKAcdjCiiPnzIA5y8BahIyPJEwAIAAz~tplv-dy-aweme-images_q75.webp",
       "artist": "artist-100",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Ancestor of Insects"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -49985,17 +49993,19 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "provisional collection filename; individual image review pending"
+      "classificationEvidence": "visual review of the individual image; the artwork carries its own name plate, 虫祖, in a red seal, and the credit line reads GERUI--CHONGZHU; the figure is a robed elder with a pale mask and blossoming branches growing from the head"
     },
     {
       "id": "art-5fe99adae7b78fc6",
-      "title": "Untitled study from the occ东方树叶 collection — copy 5",
+      "title": "三庚童子 (Sangeng Tongzi)",
       "originalFilename": "oU8AkBZ5nMAy8iZAIizdCSCEyPcAPAzKih8nI~tplv-dy-aweme-images_q75.webp",
       "artist": "artist-100",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Sangeng Tongzi"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -50013,7 +50023,7 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "provisional collection filename; individual image review pending"
+      "classificationEvidence": "visual review of the individual image; the artwork carries its own red name plate, 三庚童子, and the credit line reads GERUI--SANGENTONGZI; the figure is a white-robed girl with a long black braid holding a hooked staff"
     },
     {
       "id": "art-3183b05bdd9a2f93",
