@@ -63,6 +63,16 @@ PENDING_SUBJECT_REVIEW = {
     'Xiao Mang', 'Xie Ning Si', 'Yan Yong', 'Yao Huang', 'Ying Wu Xie', 'Yu Ba Guang',
     'Yu Mu Chun', 'Zhang Li', 'Zhang Zhu', 'Zhao Lian Yun', 'Zhou Zhong', 'Zhu Ba',
     'Zi Wei', 'Gu Yue Yao', 'Gu Yue Bo', 'Liu Guan Yi', 'Li Shan',
+    # Resolved on 2026-11-16 from the collections' own naming: variant-human
+    # kin are characters, and these are places. Listed here so the set stays a
+    # record of what a person decided, not what a regex happened to match.
+    'Shadow Sect', 'Northern Dark Ice Soul', 'Variant Humans', 'Rockman', 'Eggman',
+    'Mushroomman', 'Beastman', 'Featherman', 'Merman', 'Miniman', 'Hairyman',
+    'Snowman', 'Flesh Whip Immortal', 'Madara', 'Gu Yue First Ancestor',
+    'Blazing Glory Lightning Brilliance', 'Li Huowang', 'Boundless Forest Samsara',
+    'Carefree Wisdom Heart', 'Great Strength True Martial', 'Jing Lan',
+    'Suan Bu Jin', 'Plump Lady', 'Heavenly Court', 'Refinement Path Convention',
+    'Northern Plains', 'Eastern Sea',
 }
 
 # Which categories a subject kind may legitimately appear in. A subject filed
