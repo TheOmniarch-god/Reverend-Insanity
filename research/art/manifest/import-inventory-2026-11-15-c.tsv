@@ -1,0 +1,97 @@
+# Fresh recursive Drive inventory, 2026-11-15 session on branch arena/8981fbff-reverend-insanity.
+# Private editorial material. Columns: sourceId, name, artistId, folderKey, Drive md5, Drive size.
+# folderKeys: 100r=artist-100 root, 100t=Triple Qi Retraction, 100p1/p2/p3=First Fate War parts, 100i=idk.
+# Root listing: 50 images + 5 child folders. Child listings: 17, 8, 6, 6 and 5 images; no deeper folders.
+# All listings returned next_page_token=null and incomplete_search=false.
+1U-A6nsrLJnX2jOYNrh7jPkrTiSjhwvAE	''Evil Dragon Di Zang Sheng, follow us to attack the Heavenly Court!'' 2.png	artist-100	100r	943c8222878eda3815985718d4276ea7	3945045
+1y_Gg7Ixx9GLRvl2fecc3tmOyGkNuQmf-	''Evil Dragon Di Zang Sheng, follow us to attack the Heavenly Court!''.png	artist-100	100r	f330a5f300e74402044dc828f21c2d12	4164446
+1cEuSzo34gH6Oip9Hq11ph1tjOyxgV3xJ	''Qi Sea Ancestor battles Wu Shuai'' cappa.png	artist-100	100r	9d0480517d722f841aa2a99fa48258a4	4412932
+1sShK6NiSkK-DMoU4dzRCT--_rrjq36ko	[cross-verse] Fang Yuan, Giant Sun and Nezha vs Star Constellation (p1).png	artist-100	100r	5324a56beaa25b5ce68a993566c395ba	4007095
+1H_DwUdbdrZYfo1Znc0hnkLdB9-T9sZid	[cross-verse] Fang Yuan, Giant Sun and Nezha vs Star Constellation (p2).png	artist-100	100r	a04c83fcdb7fc3e0c5fb646bf314b760	4878353
+1nTomFtk-3JddbCxebMqIi5JvsiGZM1nO	Bo Qing and Mo Yao (p1).webp	artist-100	100r	e5bcf0bfa35eab408b237923ee9dddcb	361836
+1iIgObzKiGWN3R2W5hSDobXW4a5PleunN	Bo Qing and Mo Yao (p2).webp	artist-100	100r	4e7c39e47f90035c60cdd06dc42a0603	56792
+1L5ov2WX3BYxvfw-gXi0Q8EXaqoho2LwS	Bo Qing and Mo Yao (p3).webp	artist-100	100r	a1c3d169ab07c03811455cee05f8243b	71604
+1x1br-p54Rtk1XRi7uhqB9eq4sZ7wBJJi	Bo Qing Awakens and Strikes (p1).webp	artist-100	100r	5e190ecca8bf28f48a7ce4c66c73d9fa	151694
+1wyoFpmiSDoDtn5mlNVS5JwlHdverVamt	Bo Qing Awakens and Strikes (p2).webp	artist-100	100r	2a06216728ffab500656bf5319aea60d	92348
+1mPHPoNUCMVPUq6lrRCWmOe5IFDKqMtun	Bo Qing Awakens and Strikes (p3).webp	artist-100	100r	f8523815bb8c75a3ffb322be6f79cb68	108902
+1GD1e-xUxkLJLebK-42dEINlfqXYXQL2Q	Bo Qing Awakens and Strikes (p4).webp	artist-100	100r	b1abd96dba53c9ea8d8428926cae27af	138122
+1MtEqt6AyQZKAWK4gukqaXqsB2R-aITaf	Fang Yuan ''Five Restriction Profound Light Qi'' vs Star Constellation and Giant Sun (p1).png	artist-100	100r	852dea725d988d0095e85e88bc9b6d95	4568815
+12EbCuCBWqEHKj7N9X2yPXzAUeirAotNW	Fang Yuan ''Five Restriction Profound Light Qi'' vs Star Constellation and Giant Sun (p2).webp	artist-100	100r	85014f7448465f74055d77ea885982b3	19838
+1PUY1AdFZ_zSLbajNAAISlIs5kYVvpdy-	Fang Yuan ''Five Restriction Profound Light Qi'' vs Star Constellation and Giant Sun (p3).webp	artist-100	100r	6ac0892fd0a197f8f5634ea457cdcc1a	28272
+1bWe39RxNoVBO0zOeqpMTRiSGVD6jNkOf	Fang Yuan (p1).webp	artist-100	100r	028608c8a3726a53f0574e3f1d77b39f	142010
+1xmKXbVlbRNbMgRqNI5JQsUIJ1BSM9Q25	Fang Yuan (p2).webp	artist-100	100r	2d7fc9a4b405740b2ed3fdf7c3c8c1fa	156830
+1A9AieOXcvImpyWgws-FxwLQgX3kxoy02	Fang Yuan -  Reverse Flow River Protection Seal.png	artist-100	100r	ba83ac285a2ac2064c50d9029a6df4f9	4632228
+1JvO8mJ70QPwWa396c4A6qjjbYu9_GS5h	Fang Yuan Ancient Sword Dragon Transformation vs Duke Long.png	artist-100	100r	a8a32fc431d5f75012a94842a5fab95c	4263450
+1b0vXo2Oew94TXmiKRwVzoi2iYaLcTvjj	Fang Yuan Myriad Self - Myriad Dragon.png	artist-100	100r	6dd17522d83b8312c31fb1ebe425c9fb	4334422
+1mAddQ8kW29D6lXxIkuMwZHNFLeJef_cI	Fang Yuan Perseverance.png	artist-100	100r	cb042619d073f1d7647254c3faf5e4f7	3726369
+1qhwl1x7xj65Q50m8VWHX6GwW3A_anAlF	Fang Yuan vs Bai Ning Bing vol 1.png	artist-100	100r	876d8e98bf1bc02095e8e66d62995c41	5582716
+1uJwr4cZ0b3FSz5P_j7pNgopfjoTvN4nu	Fang Yuan vs Duke Long (p1).png	artist-100	100r	23b6c13d06e159816833e80325eedacb	4584201
+14uMCLEsPprm4mDocpV0ODyy0vL3XIrMe	Fang Yuan vs Duke Long (p2).webp	artist-100	100r	aec77f552b505998b235d05abbbcff9b	54164
+1Jw_jcNl6A66L_YQEKkYluzNcUuRPZyC2	Fang Yuan's Ancient Sword Dragon Transformation - Chasing Ying Wu Xie in the Eastern Sea.png	artist-100	100r	723e127ac38ef4444b8396c62674cd6f	5087202
+1x6UYhkvzVON_j4sOxZGWmrczt2FHjqoZ	Fang Yuan's Sword Dragon Destroys The Immortal Graveyard of Heavenly Court.webp	artist-100	100r	ed5c3631b55070b743683d086f2357a4	254290
+1IN0bZaIeDbNCK7fqu3XI-04kiJMCzFcs	It's simple, I'll just become a Venerable (p1).png	artist-100	100r	a5473d269c585206ff127527dcbfc453	4734513
+1iTdSCzt_TeQot8G3LvLB4nd3SjDcPPZs	It's simple, I'll just become a Venerable (p2).png	artist-100	100r	a1ca0e6871aacb4646213e8cd7ff1a91	5434568
+19QX8yaz8MAzjwD-eBQK-WeRwCpxXVAUQ	It's simple, I'll just become a Venerable (p3).png	artist-100	100r	c027e32ca3820301e3e8b5ef4f63e4ed	5742092
+1lohZOFwwkaRa-_5qFEbPCGVdLKvAdpto	Male Bai Ning Bing.webp	artist-100	100r	72776fb90f5b520fe66d58780bfb7923	171958
+1E4oXkRL0Ox9No2PnYncN4fAoikpOOQVP	Purple Mountain True Monarch's death (p1).webp	artist-100	100r	91d8b8bcaa13175b37e71d6ec7d639f1	82404
+1wne_Vj2R1LqHfar267cjb7oMykFcEsTq	Purple Mountain True Monarch's death (p2).webp	artist-100	100r	5f1b31096bfa4a3957e1ce64210b7f91	91268
+1IRSXbUyHZySu1k66wmA2cwx9hNWbCFS5	Purple Mountain True Monarch's death (p3).webp	artist-100	100r	78b6f7ec1ced576965dd34fb50fc47d9	123270
+106s0aYoduJ9aMHV85wV5xBjwXndrfU5r	Red Lotus and Liu Shu Xian.png	artist-100	100r	bb4470d7ff8b3d47fdd22e9187a60577	3114974
+1tR9huohfZanZaJfhOb6pgoYx__oLf8EI	Red Lotus damages Fate Gu with Love Gu while Duke Long is trying to stop him.png	artist-100	100r	b4bd0d5b94ed7893dbef4fb4e367a943	1953614
+1bT4IYIpde8K4F84NW6MC_6iQXU-rDTr-	Shadow Sect surprise attack at the Refinement Path Convention (p1).png	artist-100	100r	292f8c32152297a850001a07f2ea33bd	6357621
+1aCA2zAdL79wPVw5p5Nvk7WwY2e9lm6nR	Shadow Sect surprise attack at the Refinement Path Convention (p2).png	artist-100	100r	9e4b97e5265058e2e305eed1c6ec2e0a	4698112
+1LdzgjciSE-iwU1RjM9QNBScdi3dUvB8v	Shadow Sect surprise attack at the Refinement Path Convention (p3).png	artist-100	100r	18da678706e0921a773d3b234181b536	4479760
+1imB5a3615_e1bW8X5ECUsykpbu6NvnYr	Shadow Sect surprise attack at the Refinement Path Convention (p4).png	artist-100	100r	6b9664ef3a1f9798e669f4b900f07f6d	5482749
+1VtJVYSqCwr8rmaWRNLjYLXWaIaSfHOHd	Shadow Sect.webp	artist-100	100r	5b98c7bc5ba64644216592248774522e	93646
+1JOVEEzDNZg7zmRUjaUHMmKzYD2xJjyD4	Spectral Soul Yi Tian Mountain.png	artist-100	100r	220e1a4b182d7fdf1e07be2aa20b722c	4840698
+1-Jdxr8ics7YwuFl66Qm7yCFrk77cifyF	Spectral Soul Yi Tian Mountain.webp	artist-100	100r	d97708bd8e743ac706f3cc41b9b67239	513224
+1ANySOqWlpj8feE-x3Qbcg0yINkKIXdi_	Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p1).webp	artist-100	100r	bf5e2a8b63a0778a30e089b83f52ff17	220244
+12Y1XJ8G38Fq9m99rVmTY14PTp_zP5nLb	Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p2).webp	artist-100	100r	19f7a9dff6ea3cbf5c7dcebb094504d4	88642
+1GJ7aRk45JV86_JKdZXaxVHj_r_jbwbNh	Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p3).webp	artist-100	100r	6ae612848d793345b7bdac35237a16dd	94066
+1Tw_5_Y6EIKxTd43vDVvKt5YdtY0USlQH	Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p4).webp	artist-100	100r	26cb2819aa2bfadd52aa2fc9149271e7	99168
+1c6QXt4Zhly-oe6JBAdfjeloOWidjtURr	Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p5).webp	artist-100	100r	21da09743f9fd1fdee730586fe50d459	163616
+1QoGc_joshJ3P-f1OotLNuHNPeaiI4AkE	Thieving Heaven in Crazed Demon Cave ''This vast universe... where is my home'' (p6).webp	artist-100	100r	3036ac68107ebe6291d7ce71ad4eb6b7	118240
+1V6yFcmktcjsGX0_j_5P8VsyeSAvNDex4	Wu Shuai (p1).webp	artist-100	100r	e53bdf6d5cae40030864d8be0b76c0f0	87422
+1r4sieayu3kY4vuDhFnwhVxl7yx695AfT	Wu Shuai (p2).webp	artist-100	100r	7e06997f1d265231b417663ad1df9ce0	106774
+1B72AKeZD3pvm3ziQj2eT98dmtLYgT0B0	Fang Yuan vs Duke Long [Triple Qi Retraction] (p1).webp	artist-100	100t	0de84843a22ac8a8e3dcab0370180f69	58782
+1hpp_PHCHUkj0Vw8N27MMfGkB9nJ14ut-	Fang Yuan vs Duke Long [Triple Qi Retraction] (p10).webp	artist-100	100t	ffd2744d59fe95d4b9245799668e95f6	154460
+1dsZdnqoS0XseQQmKKFVSw2bfDmihDXWg	Fang Yuan vs Duke Long [Triple Qi Retraction] (p11).webp	artist-100	100t	aa049003e77cfa60c6e80ad776bb608a	62492
+1ZGKzXDfsTcCWvzk_NJdR_XltV-9DplzN	Fang Yuan vs Duke Long [Triple Qi Retraction] (p12).webp	artist-100	100t	0187b853388b7eb307f899608fcee536	58806
+1YJj87Tp5o915Iyc_B6d5NNN_QameeXMz	Fang Yuan vs Duke Long [Triple Qi Retraction] (p13).webp	artist-100	100t	df786bf17cefc2d7fd4923006ac229e4	67208
+1mIm1YduAImGXwyn1vx4ZKVEkbElU3c1D	Fang Yuan vs Duke Long [Triple Qi Retraction] (p14).webp	artist-100	100t	a917e344423da74ae7639ed3caa4d9c7	47776
+1MY_O9vfb9FY3bPxWB-xnrPJYax0XZJ5D	Fang Yuan vs Duke Long [Triple Qi Retraction] (p15).webp	artist-100	100t	64e6124eec9b8ddad3811ac4d52026fa	57978
+1dv7XvRCF3aQRpbv2WTfMkAW98yDWfVDb	Fang Yuan vs Duke Long [Triple Qi Retraction] (p16).webp	artist-100	100t	5322a0cae6b651ba94bda3294a94ab0a	31898
+1YHzO9TlRZjbvCM3epxkMnEXs7NSHPLzf	Fang Yuan vs Duke Long [Triple Qi Retraction] (p17).webp	artist-100	100t	33c8ef2ba1e362a0a55451238564e01c	74728
+1uvGK0aaTsSfsDEvifq_a9IZZYoMlE9YK	Fang Yuan vs Duke Long [Triple Qi Retraction] (p2).webp	artist-100	100t	7e1f3143a28d4fffe32594f9911db3b2	52258
+1ginVTLycWOLhSX5_YANJ4apGXZ102sHd	Fang Yuan vs Duke Long [Triple Qi Retraction] (p3).webp	artist-100	100t	5f78f0c06d32b10e189a1037a98d3020	45380
+1uXADkOqqLZvoAFgf0tha-jijL5DLFwHo	Fang Yuan vs Duke Long [Triple Qi Retraction] (p4).webp	artist-100	100t	21fc2a34de72e2c5ee83a012b3b6654b	11240
+1B6iePqyH_Dc3h3QNaUFqFUlbyUa-Wefs	Fang Yuan vs Duke Long [Triple Qi Retraction] (p5).webp	artist-100	100t	d8488ff0584bb82b1a7298c186b10c23	94712
+18dh0w6p0saDStZbMuK1swo8Jf1tGxQwC	Fang Yuan vs Duke Long [Triple Qi Retraction] (p6).webp	artist-100	100t	c28dacd4492dce4680ec4e8032c5e41b	57266
+1sD5KYrz6bLz1QTyjy6kltu-xZ6n_N35z	Fang Yuan vs Duke Long [Triple Qi Retraction] (p7).webp	artist-100	100t	8d64041a640fda748dc53778defbcb87	50016
+1IfkHaewFiN0GE7lJ4pJeuga--wUYJNAn	Fang Yuan vs Duke Long [Triple Qi Retraction] (p8).webp	artist-100	100t	17b49215073cbc0a97446a777e5efc19	49822
+1xqpl53jMdbcNvFVJ_ygNU-3rShsNQ2a7	Fang Yuan vs Duke Long [Triple Qi Retraction] (p9).webp	artist-100	100t	8653f8ab1967b09313fc0cdce5a0b667	33206
+15SmOd9sEs3WD8Vnsdzei4xPYQkCAPZiI	First Fate War part 1 (p1).webp	artist-100	100p1	ff6b2cd307fe9d83485fa7e971c73638	48808
+1DWPiAExhZKGjeG_QluOpqZa_CWc6RGIi	First Fate War part 1 (p2).webp	artist-100	100p1	3a58e99357d9a727a37580ee7a541c6b	147042
+1tP6IkVMHZMTPV48oVmUeFE8yGfBJq5CY	First Fate War part 1 (p3).webp	artist-100	100p1	c58ac40f2ab498324d59eca7a75c11a7	157432
+1V979PDuRjXk9B7CYv9MZzTM5Zs_E6Q7g	First Fate War part 1 (p4).webp	artist-100	100p1	ab75b093d94fc32c5529835944cb9c0c	216772
+1gTr6AjtwZJFeaHy6_QsmKSzXGXEe0si0	First Fate War part 1 (p5).webp	artist-100	100p1	f52f3319e85c708c53726fcb2ba6f790	241840
+1xRrW5ZTWcXCN8SMUpdTwBVWmlRN_0qx7	First Fate War part 1 (p6).webp	artist-100	100p1	605cddbefe5a0f5cb25e767e6b2eb7f9	107388
+1HMPx37ZOYWgy0yps8wF5d43b8t-5WAyS	First Fate War part 1 (p7).webp	artist-100	100p1	c2777e86aa7161daea208ea604f92421	134298
+12cQvR23kCKsmqtIErXkP2koYrxuZWT2n	First Fate War part 1 (p8).webp	artist-100	100p1	1b730ceb7f26188244e0149a44219069	48544
+1CTyUrZFoHY0mHmbcEuIzPdhF3T1wdNIT	First Fate War part 2 (p1).webp	artist-100	100p2	906ded692ff4153fe352b86923ad8eb0	52556
+14Nk4CKBGk5uXRTzoZ-DWUXEd_4Je5WvJ	First Fate War part 2 (p2).webp	artist-100	100p2	41d4907cc4a89a7271e6b18d57b9e206	116128
+1yYYrS2oCrwjPYy9reIDdKaxBJpiAcl5M	First Fate War part 2 (p3).webp	artist-100	100p2	ff90070fc3a0f489f15d7168e93ae9e3	140736
+11RedFFm1dQfj3J6f6DqcGekkDKg67kFv	First Fate War part 2 (p4).webp	artist-100	100p2	ff71ea28fd3a0018b95ce4702ec452de	87992
+1idwBO2zQiZYNmBBH8JCLBmklN-tSB7Vs	First Fate War part 2 (p5).webp	artist-100	100p2	5202514543507d96446e9421d2da7781	119390
+15z6856OGfdH7OZ-25OExS0HLTdkILjrH	First Fate War part 2 (p6).webp	artist-100	100p2	9ecd763dcb655ce583024b853dc2eb46	114684
+11I0OWuWxMod_DxKWoOn2QzvGcUMCP8rG	First Fate War part 3 (p1).webp	artist-100	100p3	3cfcf5f63ee9776e2b6dc7cbccd46f20	30694
+1mCGBv4nuVWDey9E52dRlouGGyQZqExam	First Fate War part 3 (p2).webp	artist-100	100p3	84303e57a674df19a5b50d0866f3ee23	71430
+1nwa_w36rj7F4y5-9m3OPj0A3WWWzjJSv	First Fate War part 3 (p3).webp	artist-100	100p3	f45a5c2ff7c0b3a2c4dece13f1fc39d3	65776
+1BKrn6imtgdtG0NWsVQsvP0bWwvZZ8V7z	First Fate War part 3 (p4).webp	artist-100	100p3	c6fefcf11a5ed78d129e4ad92a83fca6	96776
+17dek8_le0JklpARvACuAFQkvipJaiBMn	First Fate War part 3 (p5).webp	artist-100	100p3	1773d5f0245c9acabcd87a6e270b4663	125920
+18dZaloVQ-vuqlM0UMTdTDoSceXGZxq6r	First Fate War part 3 (p6).webp	artist-100	100p3	dfd6aa3eafb327786534011ce182b356	99822
+1e6o95zpmHEJoArmNydbVroVqhYByYS7E	ocxMzECAPA8hYdy8AZNAyPKnIAczii5gICB8k~tplv-dy-aweme-images_q75.webp	artist-100	100i	8257e36029f38955781e768f84bd008a	47794
+1lrvxRhIBdZneepsUsqQWmonvcZ0WQ3DB	oIV4IDEnEwAQDE9sAES5fA6A5IeDnFkPPeE5QA~tplv-dy-aweme-images_q75.webp	artist-100	100i	1a24b3b774820b8dd5dda49b12b4d2dd	33288
+1-2xBEOsuQIgzl3HvRScScsW0lJzDqBO_	ooAyZPXAIi5AhMC8cz8KAcUnBAyPIdzg83ECi~tplv-dy-aweme-images_q75.webp	artist-100	100i	f812af7df28e777c8b3ead3a249ea227	61412
+1KpX-RV6oGfYXLHpZqAHrCh3muS5lW8bz	oQ8M8CZKAcdjCiiPnzIA5y8BahIyPJEwAIAAz~tplv-dy-aweme-images_q75.webp	artist-100	100i	ba38902a5ceaefc62ae4b6fb434c4b4d	45628
+12d4py96lyIHCBqoyerT_grLIGu1BM0Bs	oU8AkBZ5nMAy8iZAIizdCSCEyPcAPAzKih8nI~tplv-dy-aweme-images_q75.webp	artist-100	100i	b159beda70eef9c0a5ece7165a601777	116196

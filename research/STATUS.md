@@ -1,0 +1,152 @@
+# Project status — confirmed 2026-11-15 (version 4)
+
+Private editorial handoff. This file is deliberately outside the published
+website; `scripts/export-pages.cjs` exports only an allowlisted `dist/` tree.
+Drive mirrors: `encyclopedia-status-2026-11-15-branch-confirmed.md`
+(`1CjKGivJvWmFYXaQRMeZiYIMWelgmzUug`) and
+`artist-batch-01-checkpoint-2026-11-15-branch-restored.md`
+(`14baP1MXWJnG7yOQIdz7YfZsteHhatj3R`), both updated to version 4.
+
+## Place
+
+| Item | Confirmed value |
+| --- | --- |
+| Repository | `TheOmniarch-god/Reverend-Insanity` (private source of truth) |
+| Branch | `arena/8981fbff-reverend-insanity` (active) |
+| Base / HEAD at session start | `9eda0de29da4125419c55e3d1eebd44660b2031c`, merge of PR #44 "Match additional creator artworks" |
+| Working tree at session start | clean; no uncommitted or unpushed work |
+| Open pull requests | none; PRs #1–#44 are merged |
+| Latest deployment | the `main` publishing workflow deploys `dist/` to `TheOmniarch-god/TheOmniarch-god.github.io`; feature branches do not publish |
+| Google Drive | connected; the recovery documents and all queue folders are readable |
+
+## Drive check
+
+The newest private handoff set (uploaded 2026-11-15 19:27 UTC) is:
+
+- `encyclopedia-project-memory-2026-11-09-four-reconciled.md`
+- `artist-batch-01-checkpoint-2026-11-09-four-reconciled.md`
+- `encyclopedia-all-artists-plan-2026-11-09-four-reconciled.md`
+
+Earlier copies (`…-latest.md`, `…batch 01 checkpoint.md`, `…2026-11-09.md`)
+are superseded snapshots. The newest checkpoint describes a **20-artist
+delivery that is not finished**: four Big/High artists source-reconciled
+(夜观梧 27/27, 欧卡Q 34/34, 颜值染料 40/40, 第晃 39/39), occ东方树叶 partial
+(91/92), 灌木鸩 inventoried but not imported, and 1,566 source records /
+1,541 distinct derivatives / 25 aliases / 58 creator-post matches. It says
+that work was **uncommitted, unpushed and unpublished**.
+
+## Important discrepancy
+
+That checkpoint work was **not in this checkout and not on any remote branch**
+at session start. The repository had 228 artist records, **1,335** artwork
+source records and 2,670 optimized WebP assets, i.e. exactly the merged PR #44
+state. The extra 231 source records, five artists' derivatives and the private
+import manifests described in Drive were lost with the previous session's
+temporary workspace. The 80 MB `workspace-…zip` in Drive is an unrelated
+vlog-editing archive, not a backup of that work. Drive originals and the
+handoff documents remained the recovery sources, so continuing meant rebuilding
+the imports from source rather than resuming an existing working tree.
+
+## Work continued in this session
+
+- Fresh, paginated, recursive Drive metadata inventories for all five of the
+  checkpoint's advanced Big/High artists: 夜观梧 (`artist-107`, 27 files),
+  欧卡Q (`artist-109`, 34 files across root / `all` / `Humanoid Gu`),
+  第晃 (`artist-113`, 39 files across root / `Chibi`), 颜值染料
+  (`artist-115`, 40 files), and occ东方树叶 (`artist-100`, 92 files across
+  root / `Triple Qi Retraction` / three `First Fate War` parts / `idk`).
+  Every listing returned no next page and no incomplete search. Recorded in
+  `research/art/manifest/import-inventory-2026-11-15.tsv`, `…-b.tsv` and
+  `…-c.tsv`.
+- Re-downloaded all **232** originals and verified each byte-for-byte against
+  Drive MD5 and size, including the previously blocked occ source
+  `Fang Yuan (p1).webp` (ID `1bWe39RxNoVBO0zOeqpMTRiSGVD6jNkOf`, 142010 bytes,
+  MD5 `028608c8a3726a53f0574e3f1d77b39f`). Originals were staged only in
+  `.cache/` (excluded from Git and from snapshots); no Drive file was modified.
+- Generated 232 optimized full-size WebP derivatives and 232 thumbnails,
+  appended 232 neutral, provisional catalogue records (filenames withheld from
+  public data, no subjects, volumes, attributions or licences invented), and
+  wrote per-source reconciliation records to
+  `research/art/manifest/import-reconciliation-2026-11-15.jsonl`,
+  `…-b.jsonl` and `…-c.jsonl`.
+- Recursively inventoried all **15 remaining queue artists** and their 19
+  child folders in `research/art/manifest/queue-folder-resolution-2026-11-15.json`:
+  974 eligible image files, 815 root entries, 793 root image files, 181 child
+  image files, three root non-image files, and nine null `folderId` links
+  resolved. One `WARNING !!!` child in `artist-123` holds five
+  `corruption*.jpg` files that require individual content/rights review before
+  import or public exposure. No source original was modified.
+- Downloaded, MD5/size-verified and staged **111** additional originals for
+  `artist-125` (32/32), `artist-118` (42/42) and `artist-117` (37/37) from
+  `research/art/manifest/import-inventory-2026-11-15-d.tsv`. One inventory MD5
+  transcription typo was caught by staging and corrected before build. Build
+  produced 111 neutral records and 222 derivatives, with
+  `research/art/manifest/import-reconciliation-2026-11-15-d.jsonl` recording
+  `status: imported` for every row. Total restored sources in this session is
+  now **343** across eight of the 20 batch artists.
+- Reproduced the lost session's alias/duplicate reconciliation as **private
+  annotations** in `scripts/reconcile-art-duplicates.py`: nine folder links
+  resolved (61 non-null folder links total), 25 exact-derivative aliases
+  retained across 24 duplicate groups, **1,653** distinct full-size derivative
+  byte streams, and 246 dHash near-variant candidate pairs at Hamming <= 8.
+  Exact matches compare optimized local WebP bytes, not Drive original bytes;
+  near variants are review candidates only. See
+  `research/art/manifest/duplicate-audit-summary-2026-11-15.json`,
+  `folder-link-reconciliation-2026-11-15.jsonl`,
+  `exact-derivative-alias-reconciliation-2026-11-15.jsonl` and
+  `near-variant-review-2026-11-15.jsonl`. No record was merged or deleted.
+- Hardened `scripts/build-gallery-data.cjs` with an explicit denylist that
+  strips `folderResolution`, `exactDerivativeAliasOf` and `aliasEvidence` from
+  every nesting level before writing `js/gallery-data.js`, and fails closed if
+  a denylisted key survives. `scripts/check-pages.py` and `tests/catalogue.cjs`
+  now assert those private annotations are absent from public data while the
+  research catalogue still contains them.
+- Catalogue now has **1,678** artwork source records (1,335 at session start)
+  and `assets/collection/` has **3,356** WebP derivatives (2,670 at session
+  start). Public `js/gallery-data.js` is rebuilt from the annotated research
+  catalogue with private fields and spoiler-bearing original filenames removed.
+- This is source inventory/import reconciliation only: creator attribution,
+  individual creator-post investigation, subject confirmation and publication
+  rights remain unverified. Folder credits, filenames, duplicate checks and
+  alias annotations are not attribution, rights clearance or publication
+  permission.
+
+## Validation
+
+`node scripts/export-pages.cjs`, `python3 scripts/check-pages.py`,
+`node tests/catalogue.cjs`, `NODE_PATH=/tmp/ri-gallery-test/node_modules node
+tests/gallery.cjs`, JS/Python syntax checks and `git diff --check` all passed
+after the final import and public-data hardening. Export produced **2,325**
+article routes, **2,231** legacy Gallery redirects and **354,380** checked
+HTML references. `dist/` is generated and ignored by Git; it is not part of the
+commit. The catalogue test reports 228 artists, 61 reconciled folder links and
+1,678 image records.
+
+## Publication state
+
+Nothing has been published. No PR was opened and no deployment was triggered.
+Changes are committed and pushed on `arena/8981fbff-reverend-insanity` in four
+milestones: `29db995` (first 100 sources), `ad240a1` (颜值染料, 40 sources),
+`950d0d2` (occ东方树叶, 92 sources) and the fourth milestone (this commit:
+three Mid-queue artists, duplicate reconciliation and private-data hardening). A durable
+checkpoint copy is in `research/art/artist-batch-01-checkpoint.md`, and matching
+status/checkpoint documents were mirrored to Drive at version 4. The branch
+stays unpublished until the owner explicitly approves a release, as the Drive
+plan requires.
+
+## Next starting point
+
+1. Continue the remaining **12** artists in the 20-artist queue, prioritizing
+   High, using the same inventory → checksum → derivative → reconciliation →
+   test cycle. `research/art/manifest/queue-folder-resolution-2026-11-15.json`
+   accounts for **863** eligible sources still unimported; five of those are
+   the `WARNING !!!` files in `artist-123` and must stay excluded until
+   individual content/rights review. Do not call a partial import complete.
+2. Review the 246 near-variant candidates and 25 exact-derivative aliases by
+   eye; do not merge, infer subjects or infer original-byte identity from hash
+   comparisons. Continue creator-post research separately; do not count gallery
+   imports, folder credits or alias records as individual investigations.
+3. Before any release: re-run export, privacy checks, catalogue and UI tests,
+   verify publication intent and rights, then update the Drive checkpoint and
+   project memory at the milestone. Rotate the plaintext GitHub PATs exposed in
+   the older master-memory document; never echo, use or commit them.

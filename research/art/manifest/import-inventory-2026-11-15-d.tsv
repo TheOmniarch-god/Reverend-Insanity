@@ -1,0 +1,116 @@
+# Fresh Drive v3 recursive inventory for three Big/Mid queue artists, 2026-11-15.
+# Parent IDs: 125=12PBzhPfpj0U385IdzV9putXsnsy6dGtl, 118=1w-XkgmgDABMHsw_DleJRhbiryqpK32lt, 117=1t4wqsk5Gz5HyC4vtNJ-6yyVxPAdctxow.
+# All three folders returned nextPageToken=null and incomplete_search=false with no child folders.
+# Excluded non-image: 1T333mQlu8EJZYsndrkXNDDH4Xd7C54IT desktop.ini (artist-117).
+# Columns: sourceId, name, artistId, folderKey, md5, size.
+1jfvhZ7NWhB1jRkrUVanXaBmrhzbD2WQm	Fang Yuan & Great Love.jfif	artist-125	125	1a759a1c7dc45a17777311dc8a59da7a	171010
+1rPvYkEByu_dbbaddiOpWHJgStB7OgBEZ	Fang Yuan & Hei Tu cosplay (p1).jfif	artist-125	125	aa016e156362c6017f617c7b3992eb31	315159
+1v3PpJLZPUg6i28Y4-h4W4sGzcEZzqPuL	Fang Yuan & Hei Tu cosplay (p2).jfif	artist-125	125	0e3dba5391f1fa5c000efc2a381e45e4	316357
+1XNQ97RUWIsRsgR7aufQ5KeycTySVFUdm	Fang Yuan & Hei Tu cosplay 2 (p1).jfif	artist-125	125	a0681b11a9f27b4ee8f804c07afe2c30	261123
+1dKj0or2fKgdRyFwCS8b1QjPJFmiKzNlz	Fang Yuan & Hei Tu cosplay 2 (p2).jfif	artist-125	125	ffb5e01783e1734f91678445d71c4837	243018
+1tGteciHvhMOr03PHcB3Fr4Bh7xoqOv-y	Fang Yuan 10.jfif	artist-125	125	837c001e19b9b733f4fdef0a91964fc8	68214
+1LFWdXZ0PRHikZka9JKCjYL1Lv0xwJyQN	Fang Yuan 11.jfif	artist-125	125	e33f0e98e9dddb4973a4f3d5642248d5	62201
+1YLTHgUQAKW8RkI8vCNb4vzG-f3AGebZl	Fang Yuan 12.jfif	artist-125	125	6d2eca2b1597008d28fd3ab6d33820dc	89509
+1XskPgODJWlSCGMCeGdKhKAbnvBxCJS5J	Fang Yuan 13.jfif	artist-125	125	f15d974cb4035343b98ec3fa09e5bfaa	52931
+1RWQ_S81eufuW88jk3egbDiOt9CQVdEtq	Fang Yuan 14.jfif	artist-125	125	856a88f24a6a38a86ef72f38a465c9ee	72689
+18IOODZTLKvoPQxp8n0AinFNQJv2yyZgs	Fang Yuan 2.jfif	artist-125	125	3c3e82d6ade1a76ca04aa65b4454a957	55116
+1evNTjqoF6xmF-HTEtDdNHA4lXLqezWmk	Fang Yuan 3.jfif	artist-125	125	7919cac216e1d2784ee5f3483d4198fc	71113
+1zL8hXZ1wGlnciGSed79fdwThYHPdasi3	Fang Yuan 4 (p1).jfif	artist-125	125	a8b946c57f8222a5745e28bd41834b47	45724
+1N3oB_SC0n97Bw0qxpgMKM16lLa0e5Diu	Fang Yuan 4 (p2).jfif	artist-125	125	51aa7d088b28e364fe07d5408191a9fc	44603
+14j5ILM0AyvV0Uz9n7lCiJnR88krN9ZHX	Fang Yuan 4 (p3).jfif	artist-125	125	85f9a1ca88843d9f51b4222c6a6bab00	44962
+1ADYDw0FVDBYdzOlWO_UZ6K3JRc7r0-cU	Fang Yuan 5.jfif	artist-125	125	972eaad48ddc5ad1d196dcc4f0c0294b	81772
+13gR6Ul-zBbxKF_onI9Shufbt-eEkIgKa	Fang Yuan 6.jfif	artist-125	125	0edf27e070aed2178d5261e21aeafec5	85183
+1ZGpygahCzJxdVN5ZoVR7WTVqlJ69e1qa	Fang Yuan 7.jfif	artist-125	125	cfb10a28bf138b3a3c40d5770f4dee31	67137
+1bQRnkSHhDFLkXTL-0OCxgG5MhPvJSsDf	Fang Yuan 8.jfif	artist-125	125	2cf1007dacb8f3fce3fc736de7d70173	68678
+1kNsrb0a4QaujKFnlRm8dIWEZSXrkQWbF	Fang Yuan 9.jfif	artist-125	125	fa900fd7a330dff0bde8ddb555774dd2	84440
+1ixsOg-ZcajeM5FMkC4K1Pqbxi2dTL_7Y	Fang Yuan and Fang Zheng.jfif	artist-125	125	80f8c12ce50a1727b5ae4705a8b710fa	121738
+1u50RchbtD-PdSATSh-VoQnoYVwi7hUGy	Fang Yuan and Li Huowang.jfif	artist-125	125	03cd5370362f524d401b7f262bdefb2a	210198
+1Pt0ucog7R1KGzQiOhvC8nRPNhMfCyRdh	Fang Yuan.jfif	artist-125	125	3c786566b86043d91324f032e41fe071	54708
+1X-wbB5vl5QY3J1knn9HqReOCOtjbojdU	Great Love 2.jfif	artist-125	125	1430691ee01ad9b2aa77a0cb97682dae	281012
+1zy_tm-rmGpui8p0PwcWuKCH4GnLmWmy5	Great Love 3.jfif	artist-125	125	a53d948ab14d5897fa6f50320a9f94ac	202385
+1cavT7u789ieDva5pxUFyFcAMl2gIXFqu	Great Love 4.jfif	artist-125	125	e66d22963156572d8643ba8c3cc21c34	261713
+1193g7UkaOY4XRkAzyxnv5-vFy1nOm_vf	Great Love.jfif	artist-125	125	eb31a266c1f2160a991db756363ab9dd	148404
+1zsugVlrTa0tawY-gsA9CEH4ANKUzZCdQ	Gu Yue Fang Yuan (p1).jfif	artist-125	125	6646e7abcc851cbbf0ef97a0d1b44249	202679
+10ixfM_-TGC2j3j33WOnHhUMy3tDbtB2_	Gu Yue Fang Yuan (p2).jfif	artist-125	125	fa9030a23e39840694fdc12e299d7ff5	195991
+175NCKHi5RR6PAwGQwOoSfPRXn0aPUbmU	Hei Tu 2.jfif	artist-125	125	b8d46951bc6cac426c7819170b651c90	95443
+1a70SzwlNKeJ5rz_7EvFD9lPBlH8OeO7s	Hei Tu 3.jfif	artist-125	125	8948ba56f4d10dc1364f7694de658186	83219
+1ac33sAmtIQtCc4w6G0HWyYF3SfC9P9sR	Hei Tu.jfif	artist-125	125	1f0f793eb2ac3ded77e10d627bf018c8	64387
+1pi1D_KTS4YeiqGyE6auNdxAWY5PP4Ban	Bai Ning Bing (p1).jpg	artist-118	118	46359a1a17df9814a01c3d409a629915	178124
+1ivE8VDuiFlmRn_PVzBNA-22kyDJrpmgD	Bai Ning Bing (p2).jpg	artist-118	118	3a8975e0500d6bf8e8d807cb1a3d4e5d	177936
+1heBjAXflhIL6B71u5lVSlcCFjWM5kfRJ	Bai Ning Bing 2 (p1).jpg	artist-118	118	f6f3248cecaf6d6577fb6de1406e8a8d	449654
+1oRripWiC9qTBegmVDEHnWPN2J6A6pbN0	Bai Ning Bing 2 (p2).jpg	artist-118	118	a35de20bf37c8efce9ab38ed299fe614	481084
+1kjtuwOGAbTCLcx-siufSxBFb-3HDArWz	Bai Ning Bing 2 (p3).jpg	artist-118	118	fd9cbb036b67ef1439fa043525619b41	479466
+1ZdJUjsJzXgInmIekAMq4VaR22fjtoGa8	Bai Ning Bing 2 (p4).jpg	artist-118	118	9d31383fc05023939bd62233c8d9e296	473718
+1t-PVrhVlW1O-Jfcq_DviiQCk039QbYQF	Bai Ning Bing dragonmen.jpg	artist-118	118	7458b370998e2680e44c1ef8310c39f9	270890
+1vA2KNm-DV-krCE8K8-XgzLnOzLYt15jZ	Bo Qing 2.jpg	artist-118	118	cf387bfe6cb352f18edf47e4110d1600	357930
+1b2WeRy4g1Q016_Y3yNbIZAeAy-9ASS95	Bo Qing.jpg	artist-118	118	6b691aa0eacb83a29c3e4bff0a9b133b	324977
+1ynd3WCddGYYQdvDEkU149L6ef1L5uUIY	Cat Yuan (p1).jpg	artist-118	118	8c1307ed0062a3e3516ccd6e109cd606	757293
+1tJ_mKbn2vsUXTGu8FOxw-Bxtq-7DmmRy	Cat Yuan (p2).jpg	artist-118	118	77f0c34c43d57e8c6a5e2ab0816adbe7	710334
+1uqfaLq9NihnPy7lINrKkHNw1N0hBRZ_j	Cat Yuan 2.jpg	artist-118	118	5940f6f6e625ce39b9013968358176fb	302776
+1C5XwIT01SxmCOFdEdLbutnvAa_tGFRUf	Fang Yuan (Immortal Path Killing Move - ...).jpg	artist-118	118	3b87a6842e9b640034a901fff6ef8532	230243
+1wZqeR35AV5X-6B279PnzodYJzHwyIFWf	Fang Yuan 2 (1).jpg	artist-118	118	8771890ee39fe868b9f6ec7d014cf975	292855
+1xsfydXIui_0vC8ESaEvmWmPddSg--MF9	Fang Yuan 2 (2).jpg	artist-118	118	bf31099ebb9927333d5711fe9a70602a	253202
+1nByB35Kyeos98GehnpIVuSy0uGLF9nE5	Fang Yuan 2 (p1).jpg	artist-118	118	ac7fd118ae7c8877b2a358ffb8f029a0	682579
+1ITKN0dvXYsJ60PZ5v6R9cqmx2ksNc2F7	Fang Yuan 2 (p2).jpg	artist-118	118	bbdcf71469c09eb1975109807e2db898	676533
+1-_yIfvp7yfTpxpGrDI5QPx98ic3iBMR3	Fang Yuan 500 years.jpg	artist-118	118	04075ebefe55015aebf6bb880e12c820	377359
+1Sny-NGjUY1rKzOQh4enyy9i-0vE50u5r	Fang Yuan and Bai Ning Bing.jpg	artist-118	118	78b12aaf8869c5ec753f8f694e0325c9	596017
+1lGDpoqTkv907BxZJwTkiV8YrwQaG4VKF	Fang Yuan blood skull gu (p1).jpg	artist-118	118	4b538c40003aee8b2023876899cdec93	207316
+1WjlxzJ8gf76cjd0aAgWW0QvBU4blu6Fy	Fang Yuan blood skull gu (p2).jpg	artist-118	118	4924ec61117f8b72d7769160029ffff0	200293
+16fAsY2GSAFAKmhp4Kq02gwCfifaNVy1G	Fang Yuan in disguise - some wisdom-star path character.jpg	artist-118	118	e8924c38b454dd3503f297dfd271b5d0	141858
+1a4oFArofTdiVU2_OWzrHYT3cyY_TXwXo	Fang Yuan Refine Travel Gu.jpg	artist-118	118	3949a7cdf8d5004741fb0d3d420d61d3	332373
+1AmBycPhX8RN5Z1wkbpzUu0Z5IN2WQ6H0	Fang Yuan's personal suit (p1).jpg	artist-118	118	f8cf9cde237cc533f1917b3b895e1286	121544
+1HGmwyLn4NE5Cnw_GwX7WUgHAZDAycQkS	Fang Yuan's personal suit (p2).jpg	artist-118	118	f494376c792cd7008f0bc2c4d17b5123	132320
+1_QN77KFAV6VqxEA1DMPvxSbahhCHuCDO	Fang Yuan.jpg	artist-118	118	52d709229747a1449b03ffeecb159f32	143232
+17Nw3MS4DiWmBqnU4W1frjVLE7II00ilz	Furry Yuan.jpg	artist-118	118	58f7dbd350b28ab5edd0d7c487ac2e10	279376
+1RzfVKh1eSsIeqEcUYCjz4ccm2U5T8--c	Giant Sun.jpg	artist-118	118	f3802b468c800caa88942e5c659123e4	377849
+1z432mL8VEddESg2kSMwbE_4VHOmzr5hL	Great Love 2.jpg	artist-118	118	ccacd3704b925ffcde59accba4c4d4b0	385494
+1mqD70p8ANvkmTvUHjoF-EuAqKjc23F_o	Great Love 3.jpg	artist-118	118	177c3a07a12cd582e54c710b7f423945	198723
+187v0SfmROFuLvhful5b7JHh2tAOb0X4w	Great Love.jpg	artist-118	118	a202be9fb09a9539109894c991a370d7	260699
+1SFASkTyzbAtOWrpkxR7Umar4ZiaEyEcd	Gu Yue Fang Yuan.jpg	artist-118	118	ab1f641bab1d849f3f4905b2ca8a6764	212575
+1FNh2f4BzWQByW76-wBT9ZtXhe-UuR5aX	Gu Yue Qing Shu.jpg	artist-118	118	108e5586e52297e4a18b0042e0f38ff7	184805
+11FMEccD0EPraSJr-2263VddMsN8Di_JM	Qin Bai Sheng.jpg	artist-118	118	0b710f00f7b13410ab3da6e22c5faab6	170963
+1rB2SJwQAMmYo3-FjjriKV3Uy4wNB6qyI	Shang Xin Ci 2.jpg	artist-118	118	e93b87cbd53226540272f58f6cf5bfe4	285437
+1xGJEGsWoQaIPijVip6FvRv-LCDQ3XlV2	Shang Xin Ci 3.jpg	artist-118	118	8c9d55253ccc80aa53fc20422aff9cf3	629008
+1JxqxqIUtC0ajCoejTl38luM3WeiFpXc_	Shang Xin Ci daydreams about.....jpg	artist-118	118	bf9bdbb4fefcf55143a10fb02eb8ce79	189392
+1DpYJ54d9G0ZAWQvo80S93g5NqAa88qCb	Shang Xin Ci.jpg	artist-118	118	3e8b3049e0bcf5556756ee9f7bc59871	266891
+1pwE02R_fBmsHsk9v-5s9-RVoqZzF8IX9	Spectral Soul.jpg	artist-118	118	053b517b2ce515e050a33c022efbcd5f	691520
+1H41qdOEqtcRyg9BIbFXpZQmteCBU59Wv	Tuff Yuan.jpg	artist-118	118	6e8647fd253de2cc1abc197e5d6ffeba	175750
+1S3FvzsLNU6K6KTbYieLf9fKgV0NOCdyV	Xie Han Mo.jpg	artist-118	118	b64159e557b83db4f4a89f95089706d0	406568
+1zctuUGi65CM87xfulFeNr2VBo11yOz1R	Young Master Fang Yuan.jpg	artist-118	118	b7120b07a34d012080b2c17340c73e55	217449
+1IsA5RL10UK5Wko7Q2gCSZGIxzWe8SHYA	Bai Ning Bing Chill.jpg	artist-117	117	d0853bf8190330d28df37314bf5a5260	156942
+1G5u8nIXdKxgBPOn12aVHwN7-kumeO20f	Bai Ning Bing Male and Female.png	artist-117	117	fb4b8ca129132930b88f0873d76e9cf2	2585940
+14rNvvmxXCq9CgzB9d_BotFxiwVs6ppad	Bo Qing.jpg	artist-117	117	87d43dfa2743cdaa17e5e39d9a600cc2	40996
+1_95qh3SWSwzQWm1acDSmsCNSyQNL0LFu	Fang Yuan (SIF).png	artist-117	117	065c22dabdb50b1d622219dfac4cabf7	2925725
+1iqXhDQHMbNvzy9DaNGeK0w91v3T0NPd5	Fang Yuan 1st life and 2nd life.jpeg	artist-117	117	0fe90d036ad74ff76696953e0a6f291f	297014
+16HxAFisEWB-10gybA1QXxtmIE-pF2mRp	Fang Yuan 2.jpeg	artist-117	117	c96345af2a6c6a925f9cee819850242b	174101
+1g6hqm8kFHC3rz7IkZZNn66vTHiRd2hKX	Fang Yuan 3.png	artist-117	117	c8cb524f92edaf585437ac499f1128e3	1235105
+1wSl5bevbafH0lUTtraQ04jpln6xUMoJO	Fang Yuan 5.png	artist-117	117	5fec165103af0869c7fe5c7188158408	2871236
+16bjNLzX6q-zH9KjZqUKZrBjzstsfqK2v	Fang Yuan 6.jpg	artist-117	117	022bd1f281c9699003d7329677757a9c	769382
+1q0gONXZIlI--KbdtcHD0-dfzmTeQgeoS	Fang Yuan and Fang Zheng 2.png	artist-117	117	c49062b534ff4bbff7938b608e162663	2624488
+15_9pqNeCijvWzSBUwFjuAS6fMEZIIYYJ	Fang Yuan and Fang Zheng.png	artist-117	117	718aa6d508215b95a7ccd0d78855f544	553006
+1Mdw2tjjxfH6Z7EZpHI3nHPYDhcCaMZ1d	Fang Yuan and Madara.jpeg	artist-117	117	eaf4de9cf1336b5d24811069b3709a3d	174980
+1nYXdqYsCpgryvwndaCMEjzvrPoBo4EoJ	Fang Yuan and Xie Han Mo.jpeg	artist-117	117	a64d1b3313e53a2a91d22c4f6414405a	402924
+1WbJHppcrRKZOW45h7u2sowyUpQknqe17	Fang Yuan past (p1).png	artist-117	117	93ee950da2f67923db8fdfd72c901899	3077594
+1gOWqmaeK4ryBN1asT1wlYOgLBA7gzhbN	Fang Yuan past (p2).png	artist-117	117	55405ad5e7d4384044cfa6a01af8c094	2178866
+1NieQyqD-z200Vv-vXWp8Uk6xDcrAUqIs	Fang Yuan past (p3).png	artist-117	117	b44c82f07983562d8ab7a98e86d34367	2915267
+13DquhjO1dEd6ChlG9GvW8CBF_6TTMThE	Fang Yuan past (p4).png	artist-117	117	6ed1dba2aa94153a04ee6b94ea06f6f2	2355811
+1fBmn6GRMGXX5bkQ_QE-QItellFR88xIl	Fang Yuan past (p5).png	artist-117	117	e6d926ddc830ac92228ee741e0d74940	1623126
+16ZEFK1_qkxS6ugtRPA9ZiZH6cRWn7NQ9	Fang Yuan Regret Gu and Red Lotus.jpeg	artist-117	117	90a166b0a0c927bedbdeb0f319668d2b	528763
+18P02fQenYS39-ZMOUYwIqPLvtZTrIkQn	Fang Yuan Version Madara.jpg	artist-117	117	6fdcad416e3fb49fc8dd7cbbe9932357	633639
+1pyCa1x5Jwgi7JXPqGHdby_0gJOD-6VS8	Fang Yuan Zombie and Tai Bai Yun Sheng.png	artist-117	117	68819418e400bef8e0d79b0c54dfc3a0	971095
+1sHdM2gpnWFEOd_aR-aitsmChW2WOv5gI	Fate War.jpg	artist-117	117	1fb4fdf6ab2e33262b44e5c5cb432375	250249
+1DelDCpYTs9QmRe-OoeFxcsuKEt9q8Tl6	Feng Jiu Ge vs Wu Yong - Destiny Song (p1).jpg	artist-117	117	1aa2256c6e64fd6378882d8fa8a66dc0	85498
+1XNXAU3wVFmYqTPHZD1cMVJGkvuM1T1LW	Feng Jiu Ge vs Wu Yong - Destiny Song (p2).jpg	artist-117	117	40a8beecd26c9256cf344a00f464afeb	117847
+1WyIQwR16uPUv4vAGv9W9flyeDtQ0Ysuh	Feng Jiu Ge vs Wu Yong - Destiny Song (p3).jpg	artist-117	117	a2082c434136d248b62c8da9193be667	111153
+1MteGoOHXETryekEsAsJHieWxEx5pSJNj	Feng Jiu Ge vs Wu Yong - Destiny Song (p4).jpg	artist-117	117	eab6ef797e026378882329e49a0c5e3b	97849
+1WjaomyQJ3eW3z-0YbJ4nFW_S1MIGouhK	Feng Jiu Ge vs Wu Yong - Destiny Song (p5).jpg	artist-117	117	3953e21fbdf11d2e4e31d679115019f3	89768
+15rICr1Zm65e09nTMfESh88slzctihRMs	Ma Hong Yun and Zhao Lian Yun (p1).png	artist-117	117	b1cae24d49fe620fdb1cf42beddd839e	3097255
+1YGFmjdaSnQuuccQ10BmJIxJCS7cpDAyr	Ma Hong Yun and Zhao Lian Yun (p2).png	artist-117	117	7883df292a02983135594da441fcc26f	2641446
+1tEgYiTUad0_pjdkaJA7ugEJsGm-66a-t	Qi Sea Ancestor.jpeg	artist-117	117	29ab1b0d23eeec814d943a9219e0d38d	127193
+1I8Qml6GToAohFlRZMBKEoArOpK13r2FY	Red Lotus aaah moment.jpeg	artist-117	117	452a5b28a3873dd6a94582c2fd58f0e2	299182
+1F0XavO3xa47Pajs1HJcCg99jQ-Go9vuu	Red Lotus.jpg	artist-117	117	990c0719adc6389c04eb43fbcb138115	180552
+1Js1EAiPA64ElZHRuRttAv3vnbdGROhRH	Spectral Soul.jpg	artist-117	117	48e2dad2ff3b782816a0587c6d728a83	790569
+1EA8JiCUsmOYS_vqLDglteCuiRQ5TByds	Star Constellation.jpeg	artist-117	117	a000641133680ba8910a628a1c444443	794300
+1i1DKVO2wzkRLg5APUigXbE1TC_0wTRyv	Unfettered Scholar.png	artist-117	117	9ff9b4bdbd40350fe7cd3d76cf054da8	2070057
+1t17csLqowgIzEEPNIQEKu-Uyn_agAz5q	Wu Shuai.png	artist-117	117	f3c2524db25d93c519e47865e9a67705	3590027
+1UZfqAREs-SqAnFhB1HZYAZNkOof9ApJw	Ye Tian Battle (Purple Mountain Death).png	artist-117	117	bf3831e343150d4b76aa4273b13db880	2778875

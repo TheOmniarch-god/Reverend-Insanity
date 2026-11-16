@@ -1,0 +1,104 @@
+# Fresh recursive Drive inventory, 2026-11-15 session on branch arena/8981fbff-reverend-insanity.
+# Private editorial material. Columns: sourceId, name, artistId, folderKey, Drive md5, Drive size.
+# folderKey map: 107=artist-107 root; 109r=artist-109 root; 109a=artist-109/all; 109g=artist-109/Humanoid Gu; 113r=artist-113 root; 113c=artist-113/Chibi.
+# Every listing below returned next_page_token=null and incomplete_search=false. Folders were listed recursively; no deeper child folders were reported.
+1UAdaaZlUq3hlPguvqVPEqTQ4s8xftl_c	Bai Ning Bing dragon man (p1).jpg	artist-107	107	0602e10bb764aa984707973eed0e6d4e	1682740
+1kMf8U5K5oJ2mMIMM5iN1oHPVvLImSumO	Bai Ning Bing dragon man (p2).jpg	artist-107	107	360d340250170915e10db5489387050e	2940330
+1OCPpvZi0kqDB6torYI9TyoTM-nr0A-4O	Chang Shan Yin.jpg	artist-107	107	6edeaf8c5586d8b21abb359bf045f4dd	987734
+1LKqGdhm-RiNLw7J6HxQQuwjPO1QzqFRn	Fang Yuan - human skin gu.jpg	artist-107	107	a0918d2cb401cd2a5ed2ba269780e3c8	1088990
+1o8p2heinKSXNCiPshXbF0-eBfRDOJiXH	Fang Yuan 2.jpg	artist-107	107	ece2f8d562cdb54ae27f0444ea421f6a	1221141
+18WQi_GfSwGh3iESe1wCiSBQvy_nH4QSv	Fang Yuan 4.jpg	artist-107	107	5ac759416970bc4a568f55a54bf4d9f9	1371168
+12BaojsN1V1RpgZgIzGjQI1zaQYOp2cQ1	Fang Yuan 5 (p1).jpg	artist-107	107	267debf4fcb7efb40f039839d4d94353	1168849
+1h7wcpedIONESG2YgnkTrYaAANsGvfph8	Fang Yuan 5 (p2).jpg	artist-107	107	43dc8115434e6c49f12c53b54e41453b	1076064
+1hJifHSSqO60EMTuKjX15FVnOvZSyh4qI	Fang Yuan and Bai Ning Bing eating ''ice cream''.jpg	artist-107	107	0da095ad8ab0a9746a5034b769aaf146	2243937
+1oVJsSIEa9m98PnreHBHmDu5DrGQCdxU1	Fang Yuan and Bai Ning Bing exploring (start of vol 2) 2.jpg	artist-107	107	2558a53203f771283e851a8dc328e02d	1114962
+1vvn2mjpVxNZkKcej5i4gGhKNKHb0RiAl	Fang Yuan and Bai Ning Bing exploring (start of vol 2).jpg	artist-107	107	e01dbcfe5f3eea29063c90b3005bf895	929508
+1VO3s9OYIrI2m-3g7R1c-LR1eF_WMExAE	Fang Yuan and Bai Ning Bing footless bird.jpg	artist-107	107	79ffc243e65f00d5e12dafea2a5b1d26	2366108
+14oER3OniGijDepNUfeNg4QawzmoQD-g_	Fang Yuan and Little Hu 2.jpg	artist-107	107	492b89ea3916e894c6cc0b61c9ffcc7c	1268488
+1FA5cdl3xQUxbOmYPOt3K7ftpMdRnvQaE	Fang Yuan and Little Hu 3.jpg	artist-107	107	cbc96dca74b795a69bbeba949fe4ee00	4954048
+1tsckFCLmFBzbk6W9scnUHV3OX7GuMjFs	Fang Yuan and Little Hu.jpg	artist-107	107	215915bd765533621146038566c52b22	4980496
+1Qyfp2mjm5M9cn-wBGDKaKy4RCEVLlzW2	Fang Yuan and Shang Xin Ci.jpg	artist-107	107	21af863531053a867db63514f4e3cbec	1011080
+13GLOOrxJzHFUa0QgCEMfQ0mru_wKLiDE	Fang Yuan and Xie Han Mo.jpg	artist-107	107	a81fe69773ec554dc6fc576bd60ac140	1939437
+116VMdbQh9EIjgWFE1WO1xtkYoJz8Z8bq	Fang Yuan blood skull gu (p1).jpg	artist-107	107	f4838b4868635e4e1944d412f786a98c	1260423
+1zkQV_rqLKCgzmz1MpoPh0bLrSs1f7VET	Fang Yuan blood skull gu (p2).jpg	artist-107	107	1f53805003db1485e85295c25aa861b9	1259994
+1B_Oi_EOa4yONJMIfQscT9lX5tz5lPnIl	Fang Yuan on the raod of cultivation.jpg	artist-107	107	8a2b0b9318982d25b99dd8fa3542fadf	3451229
+16BksUASeGtf2hYDmAMHAwZX_mDtHYx7n	Fang Yuan vol 1 end (p1).jpg	artist-107	107	f8b1db38774fbee81f06623f60475e4a	2856424
+1PTPhg7WLIahVSqF8it2m9pwINBsETQdm	Fang Yuan vol 1 end (p2).jpg	artist-107	107	1bc4f724db21ed497fe58ab4528b65ae	1685413
+1lbaXpSroK6wryeS5Te8eVokLALjkuc96	Fang Yuan.jpg	artist-107	107	5dcde5a3c0aa45a119caf3414db253c0	1000223
+1msLrnQakrjOD_mKLss_gXPYuvAytarGq	Great Love 2.jpg	artist-107	107	ec8fe766fbfcd784bcee4afd151030ce	1032902
+1CKO_QbRyHrkdrdQjEaadDoKsndN22ZaJ	Great Love.jpg	artist-107	107	67e6b542d313da30d29d98bcec227e7f	1277145
+1zGpmBaFo0HGmtG8M6FbUc0aT0N2uefoC	Life and Mask.jpg	artist-107	107	8cbb3b08fb909dd7628adf012b565dce	2213236
+1GZ5w-3zi1RmkrxIQKN3gn1NE9JF81_c6	Wu Shuai.jpg	artist-107	107	48b610668a57b57c4716463b8cd0fc43	1678264
+1_irgWoeJRXBIeFT_zv4Zwb4SL0C6C2BR	Fang Yuan 2.jpg	artist-109	109r	670187065ab6e123e4552717a22a83c0	331045
+10rcmiETiY7jlvvHyDUboolegRBKjO7OT	Fang Yuan.webp	artist-109	109r	b6fe23a2d0a095c8c4069261b3f8211d	95018
+1CtI3xEf1gei9WWZctPWyMGTEQhIofZyN	Shang Xin Ci.webp	artist-109	109r	0fccba25abf5772b4b91cfc29d9b068d	108474
+13MFpbu0pIfDytPG0fdGU6ITzrQ1dllZI	Xie Han Mo.jpg	artist-109	109r	599d45e221922c149d808a99d8068720	395987
+1ICKNMjVYAd5eskwzv6jSCurm60gMq1Cn	collection.jpg	artist-109	109a	a58b657f477a32b820d312fb63287042	628684
+1QU2-McBT6kwPm8njTEEbpBFHTDfr-3Vu	All-Out Effort Gu - humanoid.jpg	artist-109	109g	18a46d8e94d7fed6f02c7a7e1feb4aad	448257
+1_txYzhBA876EFwIMn3axMcVAEWAU9_bC	Attitude Gu - humanoid.jpg	artist-109	109g	c3b0f7aa6cda1ecb3168c3ed563d0c99	331932
+1NbOhHsxx88LWL9X6QNILQpX9zoO4hveM	Bamboo Gentleman Gu - humanoid.jpg	artist-109	109g	b53543c9e67d8e6dee7ba97d917a086a	202077
+1-IqllKdjRWdmFGaybZtce5Xs9z7fu_6V	Blood Skull Gu - humanoid.jpg	artist-109	109g	20899e5947dc2aeb503cad886df7e10c	297210
+1hX1mtwXK65-CM8VbOBadqg1WmyHiVADm	Blue Bird Ice Coffin Gu - humanoid.webp	artist-109	109g	333361f5af704ba98136ad84031164a2	218352
+19xH_BE21lxx2KfojmGK1Fa-xEZmxJwBv	Cognition Gu - humanoid.jpg	artist-109	109g	98d8f5a4a52842ab0dec4d8439aae010	324672
+1HXfF9MC7whAO21xewIrpNvawdW1sfddI	Divine Travel Gu - humanoid.jpg	artist-109	109g	82125e2e07dc60af954a3eb5e694aa97	327590
+19mtSvfL9BYS7xUiFa1Vf0Zh6-QGEC5Gk	Dream Token Immortal Gu - humanoid.jpg	artist-109	109g	1b9e62bb0c7fc082b092b9f4d86386e5	267551
+1l6eSdh9YptihW4msPxNm-_OH3p_U7Xuv	Fixed Immortal Travel Gu - humanoid.jpg	artist-109	109g	e9b317c6636f7f376ef294a29c333fb3	313514
+1IaH1mkAawnDenNlNo0f45IWzk_Laewwt	Footless Bird Gu - humanoid.jpg	artist-109	109g	c3c48b4e99d049aaa0db349a442c61f3	237592
+1mcC0Bcrq02EhZDHprcKrhUdHZ8SEpUcp	Fortune Rivalling Heaven Gu - humanoid.jpg	artist-109	109g	4487327e50035fdbc7c34a5cd361042e	350310
+1k-KAjHmu__3G1Fd1ZFTuaY-U9LTlVXkm	Heavenly Secret Gu - humanoid.jpg	artist-109	109g	9557216495d73728b4511c54152af26a	299244
+1ovJd3loqkBHan-thtyX78KdR7TQCo-jS	Hope Gu - humanoid.webp	artist-109	109g	35ea102fe1a12e6d607f7063bf0d9cf2	204604
+1b0E1dSeQCdy4JKtO1Vu43nZs89GK8T0V	Lifespan Gu - humanoid.jpg	artist-109	109g	4ee3a3835cc525db99e6b71830561e08	259500
+1N7PxQg3WH6KVFRl5bouFxW7Ea-th0K17	Light Gu - humanoid.webp	artist-109	109g	ec6354ec8f46f0c0f9e57988a8aadd87	157608
+1vmFRPIjVMz5tKt_9kNeRygY5vBJ4zQHL	Lightning Charred Potato Gu - humanoid.webp	artist-109	109g	2b07ddc87ba85d260b01ba75f1e6dcc1	268198
+1cVQwANhHXD_Fr60lJRyfAsCL4T6BFsin	Liquor Worm Gu - humanoid.webp	artist-109	109g	ea079f12fbc2e2713f570da4c461fba7	203434
+1aabp_491_QVZbEtkw-3leTXEWsFJCRjf	Love Life Separation Gu - humanoid.jpg	artist-109	109g	2d5f2fdb23faba0d04fceaeb3250a3e3	328535
+1EdbUsOstV4Zyd6o0R8Ixd3Xs2Zrc3BlX	Man-Beast Life Burial Gu - humanoid.webp	artist-109	109g	581a38b7708e530a6434f85e572ad9a5	245352
+1yu5N7sYcHOvpJjKLiRYex4-F8N6GqqDP	Moonlight Gu and Blood Moon Gu - humanoid.webp	artist-109	109g	1d0928c38e3e1d3ec18f8a5bdeae3e0c	271954
+1KSEMrp8fzQID0tn3PRaWeieIw6D-GeLj	Mountain-Pulling Immortal Gu - humanoid.jpg	artist-109	109g	fad58a1794918342b57e714bc35b0acc	163866
+1vZEiAB6Ffx4csIZW-LnQSdk8vvhIjvJZ	Mountain-Pulling Immortal Gu and Wave-Swept Immortal Gu - humanoid.jpg	artist-109	109g	0df764c1448ca5a7d715407d32df8b1d	219029
+1afykyUdxZongMmhjSS5dOWOJmY1xek2G	Regret Gu - humanoid.jpg	artist-109	109g	5406d3c6560cdcfc90150febf27e83d8	337579
+1WWStNpVZuTJg1E6HdonMCFdYTdMx5MKw	Spring Autumn Cicada Gu - humanoid.jpg	artist-109	109g	d67ac78c036c847f11374b1b9ec80293	247083
+1mbBViLPNFRndvfoc1zuBVpoFrzGk8TWF	Stare Pregnancy Gu - humanoid.jpg	artist-109	109g	6c45b9a4945399e5523f7b1c20385cae	280790
+13LKIS6z8-V9jguN1NiV9uNPw4jyTan5u	Wave-Swept Immortal Gu - humanoid.jpg	artist-109	109g	fa18365e2f85512026c7aa727a2f208f	203274
+1oJTmku42ohwVeBVlbf-HC9bThZ4u2auE	Wisdom Gu - humanoid.jpg	artist-109	109g	83d61844b2633e35f106d458cc9074d3	230160
+1cM0H-HcGY7qZsijWBnCMS-22i1nb2Ufb	Wisdom Sword Gu - humanoid.jpg	artist-109	109g	b97b2b5d10d8d5d5ce9cf4cbef858388	275106
+1BYDX4GtQ7BSbRDu522n7vZ_z-z21HeNW	Worldly Wave Trace Gu - humanoid.jpg	artist-109	109g	53ef0d34c6f0c716f0dc37c837d3a115	315026
+1RYppUY8VIB_sRpU8ISGQHRO3xaUQ0aVl	Bo Qing.jfif	artist-113	113r	73697bec140cd689fe54ea819f0edb36	269826
+1WsX7oeQJgZffTV2jQxnT2eZX9IThkon7	Fang Yuan 2 (p1).jfif	artist-113	113r	39d6085ff1cbcdc5dea2a50e5036f8aa	226789
+1C832NaKwXujKxciylh-lnoOrQ46RdRNR	Fang Yuan 2 (p2).jfif	artist-113	113r	acb78d3d9e4647e4eb202ec850cf596b	227895
+1U5vAmUImQv6YIW6oTQyGW_099qBxKM0V	Fang Yuan 500 years.jfif	artist-113	113r	29bdc3d6b4f3f3a74d792e09dea49712	291042
+1IV8pnEhxaun2ggqRiQ-a5CFiBONEhp4w	Fang Yuan and Fang Zheng (p1).jfif	artist-113	113r	9e38945bc8ba3133a5904d90111a225c	302555
+1ujGeJUIbu-axjcxNOelR0Eckm-1ce7LR	Fang Yuan and Fang Zheng (p2).jfif	artist-113	113r	fe8eeb5171b9f52b8d8de66f695b423c	231276
+1nEdXp5cvLpRxfysOfS8LLH5oqEnxNclF	Fang Yuan and Fang Zheng (p3).jfif	artist-113	113r	4c35819eddb1b21053eb8e6d20b7971b	188407
+1gzF7x0L43kPowzYMpkpIXawB5rwngPcP	Fang Yuan and Fang Zheng (p4).jfif	artist-113	113r	6b087d1ee579e50b982d1253387a3d74	278743
+1rdfHJo4UA_JRLklK5SGNRxJUutsgTfY4	Fang Yuan and Fang Zheng 2 (p1).jfif	artist-113	113r	40fdfa6f373bd912dfce09d6193457e0	137123
+1WrU-tgvmI3DcyiaB8EHL6fqYNYAuCe6Q	Fang Yuan and Fang Zheng 2 (p2).jfif	artist-113	113r	67dd0b3c9daac7c93d69c96c515c0c59	49864
+1NftdLYogeX82_xgPBSF6k9umu87Yo2cQ	Fang Yuan and First Gen Gu Yue (p1).jfif	artist-113	113r	41f8710421ca469511a42e5f217338c9	226507
+1W38v9QgESso5ukWziGtPdKMRuAkY2re7	Fang Yuan and First Gen Gu Yue (p2).jfif	artist-113	113r	7101fa29969d4449d309369a2acd2b55	341258
+1uwodYX8XSnw46-hcRxRPKjn4scqCCqc2	Fang Yuan and First Gen Gu Yue (p3).jfif	artist-113	113r	f4d2dd5c25bb233494b4078bf6395849	200337
+1b0IAW48xciEFBWcJBohkwITc0ZMBVjOR	Fang Yuan and First Gen Gu Yue (p4).jfif	artist-113	113r	1aad5c7ba475df7204d951f99f98fb20	445881
+1RyjrUto0DPDpsmnyTNW56rMEnxGdoXbZ	Fang Yuan.jfif	artist-113	113r	227f64abf2905a20d7b7992290130db0	362094
+1Uga1R1FCx2bvq7NJVBbV8vEypHdb8Jdx	Fang Zheng 10.jfif	artist-113	113r	2de40aadbd19fe1c24919340b6bb4c87	165843
+1T0wBgAu820lhm_y4lrv7ck37hA_7qQDn	Fang Zheng 2.jfif	artist-113	113r	c3f8a6a2f9e9ff908b81daed234bf797	352308
+1_6LuAIxCZ743EPDRXChGppfIArhdIdBZ	Fang Zheng 3.jfif	artist-113	113r	f3cafd24f1078393b949222af189348c	401219
+12hafBWxsMEo_4WkwDdO_pyR61jueoVfb	Fang Zheng 4.jfif	artist-113	113r	2320752d63e7d88123bb6442a04b0e5d	502814
+1GNpUz8V0IPDxTVJH7lhZCvTFV2rMixLy	Fang Zheng 5.jfif	artist-113	113r	76474541a293959431914cec309387b2	1297392
+1P8medbYS4VEYKYy1lA9kIe6Cz4rC0KKO	Fang Zheng 6.jfif	artist-113	113r	20914303b02ce0f048b6dba517293403	208145
+1yp3g90upkax30tGtgvNQQRAqIuxM0z9Q	Fang Zheng 7.jfif	artist-113	113r	fab673c57bfa235c5bf9c47a2d0845b8	166929
+1VUfO309I33YzxTi84jV93KajLd_35gm-	Fang Zheng 8.jfif	artist-113	113r	e9f3b0b9479c0944e481166545cfa35f	273542
+1EmjUyYOdLvur0yQ0nMT9mF-vqDMCNzcT	Fang Zheng 9.jfif	artist-113	113r	41d18b833ea5b180a2bfd1fcafd5bbfe	262060
+1RMAY662gGw28UKSUQ2EZoN6_TZSGYfO_	Fang Zheng's life.jfif	artist-113	113r	c3307d77eb9cbfde2b16f970e8bd94fd	755514
+1u3l2WZch9B-WnGSnGGK32a4aLUdRpl_1	Fang Zheng.jfif	artist-113	113r	daf9d61d810f28fca919b2345eb55d12	138237
+1umZQYGZ0L2ytn9yrBrTs8RsqXa4bYqEp	Feng Jiu Ge.jfif	artist-113	113r	4a81a0fe5096231d2734036a9850d428	284224
+1Q_Uw7xVxIx4-lfT6exHbI67tGhjSe-90	Great Love.jfif	artist-113	113r	74b2a6d65d087395d138d779610b094a	336116
+1gIxHza7Z3Ig4OxnNWtByDnnvdao5N04_	Gu Yue Qing Shu (p1).jfif	artist-113	113r	640d3d6aafdb424933e9c16530385429	330752
+1Djniry-0ZL1zPaqtEyDm4tL0iAwzCMF5	Gu Yue Qing Shu (p2).jfif	artist-113	113r	f5e4870dc99f4a7076b6de2a965cafa3	361359
+1gfMp-uducCAxp8EP0yBkypzhDo4NoqpA	Gu Yue Qing Shu 2.jfif	artist-113	113r	727d0dc128bbb9bdc0532ca19f1b79ad	268634
+1QOAL6EhgQRxu1PjmbZQzK7ErX_WvmJSo	Gu Yue Qing Shu, Qingmao Mountain Fang Zheng, Immortal Crane Sect Fang Zheng, Langya Blessed Land Fang Zheng, Demon-Slaughtering List Leader Fang Zheng.jfif	artist-113	113r	4975a34e873e68a31fbad809b79b8e26	429150
+1g3Lpqxbx9KAg5HSc279DeDaGMcN8yLO6	Hei Lou Lan [questionmark].jfif	artist-113	113r	25a741bdb307ee103bb0af9947cbf155	310383
+1DImglYxStfyhFN0ZVv2cph6irCHEBlKN	Red Lotus.jfif	artist-113	113r	9bd04cac0208a16fbcddc42913df9aae	238554
+1fm7OEEiHtxA50nf8BGdKn4Th8JRwtsK9	Ying Wu Xie.jfif	artist-113	113r	aab84437acb791c0992e6fb19ef5f161	263809
+1U26yy7UvRc1Y6PJvxz-HRW0GVnyND6cr	Fang Zheng 2.jfif	artist-113	113c	1c0bd043a09c8f50f0667b54593f0dfc	51177
+1ovn0rvR0o69eLie-KXux218stHNB7V-u	Fang Zheng 3.jfif	artist-113	113c	1049b51143ad849419c62f42a7c88dce	46206
+1080UeblftKFzopLaiD6YYibF4X7sMC67	Fang Zheng 4.jfif	artist-113	113c	7e2cc8a8e852f206b4443926d94c1b13	354331
+1VZVxUAfRoZ3WGCnLz2hbeF8CaeOjyvqK	Fang Zheng.jfif	artist-113	113c	168641f351d1d8c29d99d6d96ac3e46d	157291
