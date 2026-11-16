@@ -195,3 +195,63 @@ Still open and unchanged: **863** eligible queue sources unimported (11 artist
 pages are live but empty), 246 near-variant pairs and 25 exact aliases
 unreviewed, and Drive originals cannot be downloaded in this sandbox (no
 egress), so the next bulk import needs a session with Drive download access.
+
+## Session follow-up — titles, duplicates, privacy, queue (2026-11-16)
+
+### Shared source titles (was: 200 titles, 855 files)
+The collection gives the same source title to several different artworks —
+"Reverend Insanity artwork 38" names five different pictures by five different
+artists, and nine artists each number their own files from "Artwork 1".
+Card captions and route titles now append the credited artist when a title is
+shared (`Artwork 1 — yiul`), and the detail page states how many artworks share
+the title and that none is invented. No artwork was renamed: the artist is a
+fact from the source folder, a new title would be a fabrication.
+Result: **1,685 of 1,685 artwork pages have a distinct title.**
+
+### Duplicate review (was: 246 pairs "candidates", never looked at)
+`scripts/review-duplicates.py` settles each proposed pair on the published
+derivatives: mean channel difference and correlation at 1600x900, with the
+thresholds written into the output so a later reviewer can disagree with the
+line. Findings in `research/art/manifest/duplicate-review-2026-11-16.jsonl`:
+
+- **9** pairs are the same image (mean channel difference <= 5 of 765 and
+  <= 0.25% of pixels beyond encoder noise). Confirmed by eye on contact sheets.
+- **28** are the same picture in a different rendering; **11** are the same
+  artwork with a visible crop or text overlay. Both are kept as separate files.
+- **198** are different pictures that the perceptual hash merely proposed. The
+  candidates are rejected rather than left open.
+- **25 of 25** exact-derivative aliases confirmed by MD5 byte identity.
+- **8** image identity groups cover 17 records. An artwork page whose image the
+  collection holds more than once now says so once. Nothing is merged.
+
+### Source filenames are now private for every file
+`originalFilename` and `hideOriginalFilename` are on the build denylist, not
+just for the spoiler-flagged files. 31 records were publishing a Drive
+filename; 0 do now. All 1,685 names stay in `research/art/catalogue.json`.
+
+### Queue: 3 collections inventoried from Drive (288 of 974 files)
+The sandbox has no network route to Drive, so originals cannot be downloaded
+here; the Drive *connector* can still read metadata, which is enough to build
+the inventory the import needs. Captured complete listings — no next page, no
+incomplete search — and reconciled them against the manifest:
+
+| Artist | Files | Size | Folders |
+| --- | --- | --- | --- |
+| artist-105 十转净网蛊的漏网之鱼 | 125 | 40.9 MB | root + `Chibi` + `other` |
+| artist-106 卯月的理想世界 | 108 | 133.5 MB | root |
+| artist-110 灌木鸩 | 55 | 21.9 MB | root + `Chibi` + `other` |
+
+`scripts/verify-import-inventory.py` re-checks every captured inventory against
+the manifest counts and fails on a malformed row, a duplicate Drive id, an
+artist outside the queue, or a file already in the catalogue. It already caught
+one real defect: artist-106's root holds **two Drive files with identical MD5**
+(`Fang Yuan Blood Skull Gu (p4).jpg`), which must be aliased rather than
+imported twice.
+
+**Still to do:** 686 files across 12 artists, then download, re-checksum, review
+and build derivatives — which needs a session with Drive download access.
+
+### Validation
+Export 2,333 routes, `check-pages.py` PASS (358,750 references), both Node test
+suites PASS, private-field and excluded-artwork scans clean, 3 records behind
+the mature gate.

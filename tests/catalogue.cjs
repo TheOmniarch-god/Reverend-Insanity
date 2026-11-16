@@ -35,7 +35,11 @@ for(const f of data.files){
  assert(f.related.every(id=>data.files.some(x=>x.id===id)));
  assert(f.work==='reverend-insanity');assert(f.sourceId);assert(f.dimensions.every(n=>n>0));
  const publicFile=ctx.window.GZR_GALLERY.files.find(x=>x.id===f.id);
- if(f.hideOriginalFilename){assert(f.originalFilename);assert(!('originalFilename' in publicFile),'withheld filename absent from public data');}
+ // Every source filename is private evidence, so none may reach public data,
+ // whether or not it was individually flagged as a spoiler.
+ assert(!('originalFilename' in publicFile),'source filename absent from public data: '+f.id);
+ assert(!('hideOriginalFilename' in publicFile),'filename flag absent from public data: '+f.id);
+ if(f.hideOriginalFilename)assert(f.originalFilename,'spoiler-bearing source keeps its filename privately');
  for(const key of ['image','thumbnail']){assert(f[key].startsWith('/assets/collection/'));assert(fs.existsSync('.'+f[key]));}
  assert(fs.existsSync('dist/wiki/gallery-file-'+f.id+'/index.html'));
 }

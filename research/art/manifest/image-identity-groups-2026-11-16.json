@@ -1,0 +1,42 @@
+{
+ "date": "2026-11-16",
+ "method": "published derivative comparison: mean channel difference and correlation at 1600x900",
+ "rule": "same image when both hold: mean channel difference at most 5.0 of 765, and at most 0.25% of pixels differ beyond encoder noise",
+ "imageIdentityGroups": [
+  [
+   "art-0b118e3984cbb2e0",
+   "art-e6fbeb8016e48b94"
+  ],
+  [
+   "art-19739a416e6b5525",
+   "art-5170420ce41a7c63",
+   "art-c08770144256c082"
+  ],
+  [
+   "art-2902f2bd803e2b8b",
+   "art-bdd766f33fc01036"
+  ],
+  [
+   "art-3f3689ed2c922820",
+   "art-f41456514fcf5f93"
+  ],
+  [
+   "art-894d1aa389226676",
+   "art-eeabf9a5ffb4d351"
+  ],
+  [
+   "art-97d1065a94d70f0d",
+   "art-da2097c036beb913"
+  ],
+  [
+   "art-da754e1cf0be867a",
+   "art-db13e83333c6caf3"
+  ],
+  [
+   "art-e8dd2e59b7b15000",
+   "art-f2d2a67a7cf4b8c0"
+  ]
+ ],
+ "artworksInGroups": 17,
+ "note": "Copies stay as separate catalogue records; the grouping only lets the site say that the collection holds more than one copy of the same picture."
+}
