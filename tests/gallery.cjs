@@ -291,6 +291,18 @@ assert(/\.collection-blur img\{[^}]*filter:blur\(/.test(galleryStyles),'blur is 
 assert(!/repeating-linear-gradient\(135deg/.test(galleryStyles.split('Mature gate')[1]||''),'no hatching behind mature tiles');
 assert(/\.collection-blur\.is-revealed img\{filter:none/.test(galleryStyles),'revealing clears the filter rather than swapping the file');
 assert(!/\.collection-nsfw\{[^}]*b3261e/.test(galleryStyles),'the NSFW badge is not red');
+// A higher-specificity .collection-picture>span rule with inset:0 once stretched
+// .collection-nsfw (rgba(20,20,22,.7)) across the whole tile, dimming every NSFW
+// image both before and after reveal. Verify computed styles on the real DOM.
+{const st=w4.document.createElement('style');st.textContent=galleryStyles;w4.document.head.appendChild(st);
+ const badge=w4.getComputedStyle(N('.collection-card-mature .collection-nsfw'));
+ assert.equal(badge.top,'6px','NSFW badge stays pinned to top-left');
+ assert.equal(badge.left,'6px','NSFW badge stays pinned to top-left');
+ assert.equal(badge.right,'auto','NSFW badge does not stretch across the tile to dim the image');
+ assert.equal(badge.bottom,'auto','NSFW badge does not stretch down the tile to dim the image');
+ assert.equal(badge.color,'rgb(255, 255, 255)','NSFW badge text stays white');
+ const blurWrap=w4.getComputedStyle(N('.collection-card-mature .collection-blur'));
+ assert.equal(blurWrap.backgroundColor,'rgba(0, 0, 0, 0)','blur wrapper adds no dim background');}
 // Every mature record that is actually published must still reach the gallery
 // with the flag set, and be filtered into the NSFW route. A catalogue edit that
 // lost the flag would publish the picture unblurred, which the fixture above
