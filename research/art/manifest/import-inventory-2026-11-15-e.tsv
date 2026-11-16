@@ -1,0 +1,106 @@
+# Drive source inventory for artist-123 (少爷佳), inventoried 2026-11-15.
+# Columns: sourceId, filename, artistId, folderKey, md5, size, contentFlag
+# contentFlag is blank, 'mature' (gated) or 'excluded' (never published).
+1BCjGdADCm01arXs8xAEPig1ofDu16uDa	Fang Yuan (idk).jfif	artist-123	123r	2a42c175f965730682efbe575997b194	143710	
+1tDQRywWxEEZlUS6gslk0ATzNKKOpc0-P	Fang Yuan (p1).jpg	artist-123	123r	e2d69d16afe7c21856794766ed3dea15	172634	
+10zBaV1GX-Q1FaWCI4VWhhXvvgWMJqj_V	Fang Yuan (p2).jpg	artist-123	123r	fa1a059d86bdb27dcc84102ad9e9e7b5	166862	
+1lJn9_gc7g-qb58lWNUlYzkYSiPpCaYe2	Fang Yuan - Immortal Venerable Regrets, But I Do Not!.jpg	artist-123	123r	1db49c12f25d70435ec9e754b5c004a1	434140	
+18AJvD0fLgRGtnhIDerXf_1ZmUmYpUCuJ	Fang Yuan 2 (p1).jfif	artist-123	123r	eb0a3615b8929acefcdbd709f7348911	277555	
+1p3FMHjDvc42-4fVpX96sO4xQscVc3OSh	Fang Yuan 2 (p1).jpg	artist-123	123r	480051091bbc3040af76275c83c51ee6	506137	
+1_CwEO87g5fFsEdvc-oNTnswTHbuJOPLE	Fang Yuan 2 (p2).jfif	artist-123	123r	47987039b8408785aef478c705da279d	241546	
+164cn0wg3taaE-ginD1-ijgsD5FdfSPEU	Fang Yuan 2 (p2).jpg	artist-123	123r	b3acdd242a2b0739f8a303bd0e3bc15e	536743	
+1iGay4Eyax8-AHtQtrnaa2f0f3oZGMC4X	Fang Yuan 2.jfif	artist-123	123r	b55100028d5f72d5f47bd14dd810040d	276617	
+1fvkUC_17OQLGqT9NTTFP8ilJkWmi-a7V	Fang Yuan 3 (p1).jpg	artist-123	123r	ff7884cf6b95827ba99530ac1be3d4de	298743	
+1qa5Cppy3-Y0V602U1UeuOOEpSi37QgpO	Fang Yuan 3 (p2).jpg	artist-123	123r	76034609823eb820de8e70da48776ea6	328769	
+1nLHJzGbdfzTh3nfbfdpmhyeGMPaVCSeb	Fang Yuan 3.jfif	artist-123	123r	f7a6504f7c17e976c733ebb48fe7ec3d	336471	
+1354-mgh_QslSZrQepgtCKj8wosd6zsFi	Fang Yuan 4 (p1).jpg	artist-123	123r	36e3f45f7daf71f910a878380516fdb3	306970	
+1AmuX93uj9ggBYwsq0GCWHeC2dlKN-T6S	Fang Yuan 4 (p2).jpg	artist-123	123r	edee2cfe888f7c58b009b76395b3488f	315730	
+1XM8KIE-eURvlcds__5dgMXqVBe_cA0kw	Fang Yuan 5 (p1).jpg	artist-123	123r	3cb460b4916c6305056f49c167207206	407951	
+18zqMnbqLuYct5LIbu-ka5zrZumDR0J48	Fang Yuan 5 (p2).jpg	artist-123	123r	8a2580fa0aee9df67b49172689ae4cdd	411659	
+10CoR04oOd68vyjbjOb82kh2SMuKPSY1P	Fang Yuan 6 (p1).jpg	artist-123	123r	fe2f53762fe592af086f62b06bf51f7e	283579	
+1G8RfMEc-zGjPhv1R14-xEgE8mD9FbpGz	Fang Yuan 6 (p2).jpg	artist-123	123r	0f3ac78a91348ce70ab267a21938faed	268719	
+1ecAQFrpOj4peloVi3P9lZ6anJ61hjE-L	Fang Yuan and Fang Zheng (p1).jfif	artist-123	123r	4714426b3a00c6d4c51f451435c1d874	281558	
+1qXqOh-zo_a-huUvvGovwBsoMiNPwx5Sj	Fang Yuan and Fang Zheng (p1).png	artist-123	123r	9376ea09e576c6b2abe78e4a6acf36ba	2094256	
+1y4aqLlcHCx5SNGR7Dkkid_eNdcjpy7Bs	Fang Yuan and Fang Zheng (p2).jfif	artist-123	123r	2ff1035877d3d66859ad75a273750124	286892	
+1HJnn2tL5hh1KuY_nxX8Ub-Tl7qvV21cZ	Fang Yuan and Fang Zheng (p2).png	artist-123	123r	cfa4ffc3159e9fb89e38574b37d2bad6	2223108	
+1O9GayZh77btKrCnW_fneti2cvtgTNeVf	Fang Yuan and Fang Zheng 2 (p1).jfif	artist-123	123r	5c9149cc35b9af236495efbf628e0ec5	429389	
+1ZAW2Vqn0Ki98tHCgvT9QzYCjLD-7e40G	Fang Yuan and Fang Zheng 2 (p2).jfif	artist-123	123r	4478771641c8e50e0fe5e2ebc20b9b26	446930	
+1rw_ZEpwzWBdLKbemrmy3PxQdNYszWtHg	Fang Yuan and Fang Zheng 2.jfif	artist-123	123r	6f47b4bec3dfe818e5fe4ff5fb71c923	255866	
+1BWDtVYaRMDmxKlQWy8amcOSZqzceprZH	Fang Yuan and Fang Zheng 3.jfif	artist-123	123r	a23b54731b373cb7e72e729bc3ba2b09	190992	
+1nCB39vEBWU8HY9L8ovwww5O6hl0Mwr5a	Fang Yuan and Fang Zheng.jfif	artist-123	123r	9015a8ba565d7b242332ff93fda1ced4	239399	
+1SQ_cJBk0_OkQGqDlzhewwszhkCUU5Wa5	Fang Yuan and Fang Zheng.jpg	artist-123	123r	3ed136278efa866ab50a42f9a0ddddf4	266347	
+1d4QZVPKQRLPa944zC-ItdweXsT7TrOyj	Fang Yuan blood skull gu (p1).jpg	artist-123	123r	048a1f48f8301e2888087c5f5fc4367e	2251461	
+12xq0_fDvGKDhI3kfl4rjb-MrGMk0nXaf	Fang Yuan blood skull gu (p2).jpg	artist-123	123r	f87031b0dbc982834862e8ed3c4cf737	2212473	
+1nyhViXPXNvGAtGMW9_XU_XsFfc-2oTUY	Fang Yuan blood skull gu (p3).jpg	artist-123	123r	fe974aa06dabd4c03d95ee6be4282813	2096294	
+19s9yw4JOSxSg60C-XcJPJbb69yIdZN-t	Fang Yuan cat girl.jpg	artist-123	123r	817f4df178682aa4e187ba8192f24ea3	142940	
+14HA2GtnmXlCriAfiOw-ESI8KqNt9ASjZ	Fang Yuan cosplay.jpg	artist-123	123r	d5ca46e73c95c85a1533ea1ccbd8016c	295311	
+1Q9yap2QzGQZ6gkNiMek0xaD01yFGuhLD	Fang Yuan destroys Fate Gu.jpg	artist-123	123r	3c3b21a9f0b5abe64b263af86a6b3710	500392	
+1cTlsRUNk-NsIjvxH8AFe-rh3YZfiDmY9	Fang Yuan.jfif	artist-123	123r	e8ccdfaea736a33b11844fd6caa96cea	144284	
+14W_2hs12udvhv0Ro94DYPayKPRF2itzz	Fang Zheng (p1).jpg	artist-123	123r	867043c8e342afd7492bce9050cfbabd	444763	
+1UbljiJmxOpaN96QQj-ObR9_-d1zqtHyT	Fang Zheng (p1).png	artist-123	123r	e1504b8eb963c294aca126a81c9a4880	3281073	
+1XLy3oGtHURFvWzOcFPfUII8pmSlU_8_6	Fang Zheng (p2).jpg	artist-123	123r	2ef480316613b64ea0c194055b0955e4	431867	
+1FQqRzZkSYKaApNfX9s8Bdnj2UMdZk4AN	Fang Zheng (p2).png	artist-123	123r	f66b7aeb3d63796330d721dfe1a7dbcc	3391719	
+1qHQTHpmz1jVWR6SNc37ui6-l-vKQ2PgO	Fang Zheng (p3).jpg	artist-123	123r	acae4f0672514e86ff7b1e9adae9bf90	446460	
+1FhWaA0ooX3rejcJbndE5wYh2RzoD_I_2	Fang Zheng 2 (p1).jfif	artist-123	123r	c5a6244bec43b2dd9ccfbcab685063dc	284677	
+1-tlr6xozIeOKRGCVN_98b5YchhPe5Vnl	Fang Zheng 2 (p2).jfif	artist-123	123r	aa8253e52d4c970ba35c72d1adfe380b	284279	
+1bvTr-ZJYUnC7mRpk40c_o5JxnnpbyMCJ	Fang Zheng 2 (p3).jfif	artist-123	123r	ef6d3e63f35d717500d5868f3efaa128	285527	
+1KFK1gmJ6axhOLlgwv8r_gk9wGvhoymcv	Fang Zheng nurse (p1).jpg	artist-123	123r	f1a4492007d5dcffc78cbdb45cdfc1be	164504	
+15FTLlXlk8I0yyFVQhOXIJeCMViLkXzw_	Fang Zheng nurse (p2).jpg	artist-123	123r	07a845d0297596388d243d2fd7fbb4ab	166967	
+1k-C7TAWefgq8yvWybL7ON-mNkkKVHR8N	Fang Zheng on a leash (p1).jpg	artist-123	123r	2627e2e39f54928b9baeea769b7c79d2	204023	
+1m28qzOmCOV1HalaqKxRD_YiLGntD5ZFE	Fang Zheng on a leash (p2).jpg	artist-123	123r	f7ce9c623891688660ae18192b9ca3d5	146576	
+1dZG5JEAPdXPipb1pwKytyGNUxm6p7j9x	Fang Zheng's master (p1).jpg	artist-123	123r	526eec0b9f22966faa8b5a004587a0d8	127856	
+1tkh_OVFcsUb1SfzKqEfv_IJYbp96QACz	Fang Zheng's master (p2).jpg	artist-123	123r	fcb6a0e39ff36181fad83caf3ec3e299	146952	
+1Y0fVTWLo_ufyKvocZPZv9hyQL72Rmxba	Fang Zheng's master (p3).jpg	artist-123	123r	f9b0ebfdf5e73d68c1e1760e7111f7d0	129899	
+1NtFF5aCGwH9idM2vqviC_5-h2UH74H_g	Girlish Fang Zheng.jfif	artist-123	123r	c07c52cce2b4f461ed43dc18389264c3	300831	
+1bmHiXo8y5FjAWzECi2d4Sq0sVIYQJ64W	Great Love  2 (p1).jfif	artist-123	123r	1f47cd980712501a4afda3194b92e25a	232032	
+1Sohe7pl-3WvXmNRWHi8QJoOFeEOaVs6L	Great Love  2 (p2).jfif	artist-123	123r	78d53dfb72fd6b5f29db62209bbb1399	230229	
+1UX_pwxfbnBDBxY9kLrsC48TY8X6-u40M	Great Love (p1).jfif	artist-123	123r	bbb859a3993fc93a7abb27eadde637ce	420205	
+1exiO6y1xTfWCfORsPcpOrQeTrUdSKJzz	Great Love (p1).jpg	artist-123	123r	d9ed7b5dc7ce3e470fd96eb7d7d38b23	293598	
+1UN_5NYdHqYI2cX1dqCIoIknFPPa0quqo	Great Love (p2).jfif	artist-123	123r	ef17f5632a627dca5aad353ab4332cea	413236	
+1i1aasaMUnbpbPFVTnP9uoiuhcW8-8zbC	Great Love (p2).jpg	artist-123	123r	84992c4f81f1a70930ee5fde984189a7	297006	
+10nmsRAuhQmhK4kJt5-_qrEb2nurfFvJE	Great Love 10 (p1).jpg	artist-123	123r	3a66a4facfdaf52f768b57d900fb1649	290448	
+1YcB7DGKIjc6AGxrjrX6tojUTvYbD9son	Great Love 10 (p2).jpg	artist-123	123r	84b50faf384db29e059a3df6a00fe5a1	291698	
+1HgLdR97F4p7btFqKhHitE3QPs25SPrnv	Great Love 10 (p3).jpg	artist-123	123r	3c48f01fd6cacfac1392cb89f203effd	302506	
+1BWMkODNch_Mx5j8ADm_bPILy-vlxzn1M	Great Love 2 (p1).jpg	artist-123	123r	76e6d865e3e0c251a223f8f0e255a90f	464512	
+1ploZzJsdEFzgNx92Gyhc5ooI8qem9l9x	Great Love 2 (p2).jpg	artist-123	123r	02d1f30abe19e8218ca04e6dbdc580c8	459917	
+1jo1ZI_FcAIS_RQkEBoXR1nOcbGwxWqxs	Great Love 2.jfif	artist-123	123r	c42ae65064839086b1081e58ba9b5379	345184	
+16INTMYXCt54X5KhNoXGpUt1wMn7WKJp-	Great Love 3.jfif	artist-123	123r	d60ae3c547363986b7b5f9985b066d7f	393786	
+1bnrKi5a08zUvQpwATGhbvnpWtgA_1Au2	Great Love 3.jpg	artist-123	123r	6647deca17db8cba4f7499725050a50e	352499	
+1FmQJh4U086QfKMlzhe9HcVHXsH9c014M	Great Love 4.jpg	artist-123	123r	409b504075edbcfa67347525f9be524a	272423	
+1zmE8exWTqmhA76-xDLcKZVBJAMNjvtBs	Great Love 5.jpg	artist-123	123r	2401b9f2b2a0009926837c3e4495a910	178439	
+1FHavtzXSyRpXI_pBbTrZPfsIgYtkAh8z	Great Love 6.jpg	artist-123	123r	95b2df80dde62fedcc98a0e9b98cdba9	139490	
+1y1P9IKTTaxScj-kfRqmUkY9g0pW_JFr8	Great Love 7.jpg	artist-123	123r	53bee00b32af0be65a144f77841c955d	262636	
+1q6tW3TiwxaJPyX4ZOUr7zlIuFNFLwt3T	Great Love 8 (p1).jpg	artist-123	123r	e643b9928994c61b1bfe95ff6c2ad4ca	145708	
+1PojWXPFU2HmB3A908MA0vGd5MYpxYsi-	Great Love 8 (p2).jpg	artist-123	123r	c020076e0f24a5dfd725000d46ede7e0	158758	
+1pVMv8fOPYmY07sfKIDKf-rpuVYZH2Pqb	Great Love 9 (p1).jpg	artist-123	123r	44fa08ce897200819b4bf3e658aa011f	148660	
+14LZnGXcDhBNXC2fvgHVDp763Sj8rbVa2	Great Love 9 (p2).jpg	artist-123	123r	4626adfeff3affc67ceab639a3f78d22	147954	
+1YqMcbtDHnj9rtNwZ90XmyUy2oBO3x82F	Great Love.jfif	artist-123	123r	08051ff144ba2d19347f4d84eff9ea9c	184604	
+1Q21h4oVnl73aJzpgBjZgIr5x5R3ezGTB	Great Love.png	artist-123	123r	243d75d664c8f62e4950a343b3129b62	2541629	
+1VU_KZERXndkP66ovUcumj5p13Dr57gpv	Shang Xin Ci.jpg	artist-123	123r	7a125b9fd195238cd5c043ce1c471f5b	127587	
+15mn2MaSM-BeRVXi_IdWH7Jsua9LCHS8t	shy Fang Yuan (p1).jpg	artist-123	123r	8d9ce004b55e045727f849a492207839	156757	
+1AbNHk63WqgRKRZ46Ky6Mzib02lI62r6W	shy Fang Yuan (p2).jpg	artist-123	123r	c74f6bc428418fe1f9308304f22a3989	156724	
+11wBmzkuh3190uPwhwpIOHKCdSFjhnpzp	Bai Ning Bing (p1).jpg	artist-123	123c	c07c502f1eb32bcf692aa467acb13286	490943	
+1MORNsKnM1H6l4RXvtcrUA1HmjQSAaZW_	Bai Ning Bing (p2).jpg	artist-123	123c	b80dc1568efbed719e8d40f7c68c8108	492757	
+1Birb6Y94ZuErBUgpwsfN1_FDMK0a-Q2j	Fang Yuan (p1).jpg	artist-123	123c	1f702a2dbb566e50e4129e7255b2e94d	326546	
+1FpLNwqv8iJ896EEccixuy4AAOrv7c1et	Fang Yuan (p2).jpg	artist-123	123c	f946eb36f35a8333100054dc6c38da9a	331611	
+18w15iAFEbQmU-aT1PsIcE0upHOtiPVr4	Fang Yuan and Fang Zheng (p1).jpg	artist-123	123c	67b6bb8161dac22c42747c9175ee074e	109771	
+1C0BtzwbKh5SIV-ltfP9dvnb2fUcwB2pQ	Fang Yuan and Fang Zheng (p2).jpg	artist-123	123c	0375d1591099033aea47631fbe163c0f	178194	
+13iiE4AOrVO5VLEv06QWeVYKs2EKwe_xu	Fang Yuan and Fang Zheng 2.png	artist-123	123c	ebff6b1fb6d42e37f2a8333f4668ad45	612893	
+1fOREFxb3_SGu2wmN5ynlKj5soUIC5DRu	Fang Yuan and Fang Zheng.png	artist-123	123c	232436deeda89c90e93f42ab200d30c5	812225	
+1gZvO2ecykyKyUM7X81jqZifeRR6ATCRr	Fang Yuan fish 2.jpg	artist-123	123c	bf831fdabbf8e5cf52ef288e95b5dc7c	17497	
+1eiyev__3Z9OsXByei4W060yi-SKv3tYO	Fang Yuan fish 3.jpg	artist-123	123c	0beec360749308bfa27cb403ac317571	17918	
+1m8ulhcz3sXbflBeeEpZNuy1HnRCZLPiJ	Fang Yuan fish.jpg	artist-123	123c	378add66e78411bb1eea90b18ed13a28	24286	
+1U-PK_zDEWoR1foPkKfkEmMEmLkXgomdt	Fang Zheng and Fang Yuan.jpg	artist-123	123c	75bdb3dd79ee71311f2a580c597dbeb5	28049	
+1_7RG7H_0cKLMFK5RuZT4IqjU0SjN1y2Q	Fang Zheng fish 2.jpg	artist-123	123c	dafa3577c92c6c6b948af66799988002	18180	
+12gPU-ld66514WDVJNGzan5-kLDbXqTgy	Fang Zheng fish 3.jpg	artist-123	123c	3c752a3e519b11d7b8e8a9547c1b04ae	16902	
+1t2VqML6mTzYkCVvv2tcVwqTj0mbfPYI2	Fang Zheng fish 4.jpg	artist-123	123c	7f452b9a24f1291d8d7a76ab69e888d9	19270	
+1BQIOR3hEaM3qfnSEMkoa6avFMQy5DKvv	Fang Zheng fish.jpg	artist-123	123c	8d46fa64156964d339e310062464e74c	23945	
+1fDZln8RwkRmW1X3TdMznm8BBguunizyn	Great Love (p1).jpg	artist-123	123c	a1a3f0ca608fce3634ab0af0d2765637	119042	
+1qCVOQbFs9ie3QVNrYneVI6P7u0GzRahi	Great Love (p2).jpg	artist-123	123c	38611da21c03ebc0979a82447d31ac87	121093	
+1NkJ3iGok3Y6Cjwlveyh_wvXSJ_7JTYCk	Great Love fish.jpg	artist-123	123c	95aa4ad6902ddea57975e9e1651dd316	36216	
+1244WwCkjlpUn2VTM5rnSrjxMjM4VS7l1	Fang Yuan and Fang Zheng.jfif	artist-123	123o	fa0dd7aaf31d1394c4b0107bc439d89e	175508	
+12J8VpjpVFa9wvpEjz2fPtwM8ZFEDJEi7	corruption 2.jpg	artist-123	123w	950588483086d8f158c95856926d1112	98525	mature
+13Wp9VQVbFKOTT2axghbth3b1wxmlR6cd	corruption 3.jpg	artist-123	123w	b49dd2c049b07cb7bdb2281bce99529b	151599	mature
+1saB1mqO1ZFEodyB-79kc9Cxcd3ZXNayD	corruption 4 (p1).jpg	artist-123	123w	68efd21ce499e214baaa970728e3167a	106484	excluded
+1MrEzxpM18qwHkgV7dUq9vG0VJ9ttCHmJ	corruption 4 (p2).jpg	artist-123	123w	53134a697b4f623aab96fd1ed42e355c	109693	excluded
+1XnHE2T5NA9GJlXLRwejjoyvPUMBLf0cV	corruption.jpg	artist-123	123w	e19b89ed0dd5f17bd115f7b82e957914	422378	mature

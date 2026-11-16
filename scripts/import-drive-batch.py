@@ -20,12 +20,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 INVENTORY = ROOT / os.environ.get(
     'RI_INVENTORY', 'research/art/manifest/import-inventory-2026-11-15.tsv')
-CATALOGUE = ROOT / 'research/art/catalogue.json'
+CATALOGUE = ROOT / os.environ.get('RI_CATALOGUE', 'research/art/catalogue.json')
 RECONCILIATION = ROOT / os.environ.get(
     'RI_RECONCILIATION', 'research/art/manifest/import-reconciliation-2026-11-15.jsonl')
-STAGING = ROOT / '.cache/art-import-staging/google_drive'
-DOWNLOADS = ROOT / 'google_drive'
-ASSETS = ROOT / 'assets/collection'
+STAGING = ROOT / os.environ.get('RI_STAGING', '.cache/art-import-staging/google_drive')
+DOWNLOADS = ROOT / os.environ.get('RI_DOWNLOADS', 'google_drive')
+ASSETS = ROOT / os.environ.get('RI_ASSETS', 'assets/collection')
 
 FOLDERS = {
     '107': '1XMYEEVgk5cDYBEVSpTJpPX6ToJ2oCF-k',
@@ -45,7 +45,20 @@ FOLDERS = {
     '117': '1t4wqsk5Gz5HyC4vtNJ-6yyVxPAdctxow',
     '118': '1w-XkgmgDABMHsw_DleJRhbiryqpK32lt',
     '125': '12PBzhPfpj0U385IdzV9putXsnsy6dGtl',
+    # artist-123 (少爷佳): re-inventoried from Drive on 2026-11-15 because the
+    # queue manifest's entry count for this folder was stale.
+    '123r': '12XtdSEGTYQnYZ_IRjji4R9x4BMsonYCT',
+    '123c': '19q7XKcM5wcqILVR0kCky99HninWaYZVO',
+    '123o': '1iLvfZItvZy29uKHlmXwE4YUvuN7coMre',
+    '123w': '1ASVY5ZdJOw0643P7hFnHIpT33WvWm9V9',
 }
+# Folder keys whose imports carry the mature flag. An entry here is an
+# editorial decision, not an inference from the folder name: every file was
+# opened and reviewed before it was listed.
+MATURE_FOLDERS = {'123w'}
+# Files reviewed and refused publication outright. They are recorded so the
+# review is auditable, but no derivative, record or route is ever written.
+EXCLUDED = ROOT / 'research/art/manifest/excluded-artwork.json'
 # The occ source that blocked the previous checkpoint. Metadata and bytes were
 # re-checked in this session; it is recorded separately, not silently merged.
 OCC_BLOCKER = {
@@ -63,9 +76,12 @@ def read_inventory():
     for line in INVENTORY.read_text().splitlines():
         if not line.strip() or line.startswith('#'):
             continue
-        sid, name, artist, folder, md5, size = line.split('\t')
+        cols = line.split('\t')
+        sid, name, artist, folder, md5, size = cols[:6]
+        contentFlag = cols[6] if len(cols) > 6 else ''
         rows.append(dict(id=sid, name=name, artist=artist, folderKey=folder,
-                         parent=FOLDERS[folder], md5=md5, size=int(size)))
+                         parent=FOLDERS[folder], md5=md5, size=int(size),
+                         contentFlag=contentFlag))
     return rows
 
 
@@ -77,16 +93,28 @@ def md5_of(path):
     return h.hexdigest()
 
 
+def excluded_md5():
+    if not EXCLUDED.exists():
+        return set()
+    data = json.loads(EXCLUDED.read_text())
+    return {item['md5'] for item in data.get('files', [])}
+
+
 def stage():
     STAGING.mkdir(parents=True, exist_ok=True)
     rows = read_inventory()
     by_md5 = {r['md5']: r for r in rows}
     by_md5[OCC_BLOCKER['md5']] = OCC_BLOCKER
-    moved, skipped, errors = [], [], []
+    moved, skipped, errors, refused_names = [], [], [], []
+    refused = excluded_md5()
     for path in sorted(DOWNLOADS.iterdir()):
         if not path.is_file():
             continue
         digest = md5_of(path)
+        if digest in refused:
+            # Never stage bytes that failed review, even by accident.
+            refused_names.append(path.name)
+            continue
         row = by_md5.get(digest)
         if not row:
             skipped.append(path.name)
@@ -99,6 +127,10 @@ def stage():
         shutil.move(str(path), str(dest))
         moved.append(row['id'])
     print(f'staged {len(moved)} verified originals; skipped {len(skipped)} unrelated files; errors {len(errors)}')
+    if refused_names:
+        print(f'  refused (excluded from publication, not staged): {len(refused_names)} file(s)')
+        for name in refused_names:
+            print('   -', name)
     if skipped:
         print('  unrelated:', ', '.join(skipped[:8]))
     for err in errors:
@@ -121,6 +153,29 @@ def convert(src, dest, geometry, quality):
     ])
 
 
+# Creator credit cannot be taken from a folder name when the artwork itself
+# carries a different signature. Each entry here is a per-image observation.
+SIGNATURE_CREDITS = {
+    # Watermarked "私人稿件 — 燃海" on the Great Love 6 portrait: a private
+    # commission credited to 燃海, sitting inside 少爷佳's folder.
+    '1FHavtzXSyRpXI_pBbTrZPfsIgYtkAh8z': '燃海',
+}
+
+
+def credit_for(row):
+    """Return (creditLabel, creditBasis) for one imported file."""
+    custom = SIGNATURE_CREDITS.get(row['id'])
+    if custom:
+        return custom, 'artist signature/watermark on the artwork'
+    return None, 'source folder credit; not verified against creator posts'
+
+
+def mature_basis(row):
+    if row['folderKey'] in MATURE_FOLDERS or row.get('contentFlag') == 'mature':
+        return 'folder labelled mature by the collection owner; file reviewed before import'
+    return None
+
+
 def artwork_id(source_id, used):
     base = 'art-' + hashlib.sha256(source_id.encode()).hexdigest()[:16]
     candidate, n = base, 0
@@ -138,7 +193,11 @@ def build():
     used_ids = {f['id'] for f in catalogue['files']}
     results = []
     counters = {}
+    refused = excluded_md5()
     for row in rows:
+        if row['md5'] in refused:
+            results.append({**row, 'status': 'excluded', 'reason': 'failed content review; not publishable'})
+            continue
         src = None
         for ext in (Path(row['name']).suffix, '.jpg', '.webp', '.png', '.jfif', '.img'):
             candidate = STAGING / (row['id'] + ext)
@@ -187,6 +246,15 @@ def build():
             'hideOriginalFilename': True,
             'classificationEvidence': 'provisional collection filename; individual image review pending',
         }
+        basis = mature_basis(row)
+        if basis:
+            record['mature'] = True
+            record['matureBasis'] = basis
+            record['contentWarnings'] = ['mature content behind a gate']
+        credit, creditBasis = credit_for(row)
+        if credit:
+            record['creatorCredit'] = credit
+            record['creatorCreditBasis'] = creditBasis
         catalogue['files'].append(record)
         existing_sources.add(row['id'])
         results.append({

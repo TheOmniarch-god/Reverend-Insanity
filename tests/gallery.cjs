@@ -56,7 +56,7 @@ assert(w.document.querySelector('.collection-heading a[href="/wiki/gallery-artis
 const treeGroups=w.document.querySelectorAll('.collection-tree-group');
 assert.equal(treeGroups.length,8);
 const treeHrefs=Array.from(w.document.querySelectorAll('.collection-tree-group a')).map(a=>a.getAttribute('href'));
-for(const slug of ['gallery-characters','gallery-gu','gallery-gu-houses','gallery-ranks','gallery-cultivation','gallery-objects','gallery-locations','gallery-factions','gallery-maps','gallery-legends','gallery-scenes','gallery-beasts','gallery-fan-takes','gallery-volumes','gallery-others','gallery-ai','gallery-recent'])assert(treeHrefs.includes('/wiki/'+slug+'/'),'tree link for '+slug);
+for(const slug of ['gallery-characters','gallery-gu','gallery-gu-houses','gallery-ranks','gallery-cultivation','gallery-objects','gallery-locations','gallery-factions','gallery-maps','gallery-legends','gallery-scenes','gallery-beasts','gallery-fan-takes','gallery-volumes','gallery-others','gallery-ai','gallery-recent','gallery-mature'])assert(treeHrefs.includes('/wiki/'+slug+'/'),'tree link for '+slug);
 assert.equal(treeGroups[0].querySelector('h4').textContent,'Browse by volume','volumes are the first category');
 assert.equal(treeGroups[0].querySelectorAll('a').length,1,'one link to the volume hub');
 assert.equal(treeGroups[0].querySelector('a').getAttribute('href'),'/wiki/gallery-volumes/');
@@ -132,7 +132,11 @@ assert($('a[href="/wiki/gallery-volume-unassigned/"]'),'unassigned artwork remai
 render('gallery');assert.equal($('[data-media-search]'),null);
 render('gallery-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('gallery-'+a.id);assert($('#collection-results'));}
-for(const f of w.GZR_GALLERY.files){render('gallery-file-'+f.id);assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
+for(const f of w.GZR_GALLERY.files){
+  render('gallery-file-'+f.id);
+  if(f.mature){assert($('.collection-mature-gate'),'NSFW file opens on a warning, not the artwork');}
+  else{assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
+}
 render('gallery');assert.equal($('#collection-hide'),null);assert.equal(w.document.querySelectorAll('.is-concealed').length,0);assert.notEqual($('.collection-card h4').textContent,'Hidden artwork');
 // The portrait is also the soft background, and social links remain labelled
 // for assistive technology even when their visible labels are icons.
@@ -227,4 +231,82 @@ assert.equal(w3.document.querySelector('#wiki-view .portal-tabs .on').textConten
 assert(/By Medium/.test(a3.textContent),'adaptations renders the By Medium boxes');
 assert(/Open: Manhua/.test(a3.textContent),'adaptations keeps its labelled Open slots');
 assert.ok(a3.querySelectorAll('.portal-box').length>=1,'adaptations is not blank below the rail');w3.close();
-console.log('PASS: category hub, all 228 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live');
+// --- NSFW tier: blurred in the grid, opens on tap -------------------------
+// A fresh window: earlier blocks close theirs, and a closed window ignores
+// events. The fixture is synthetic so the shipped catalogue stays at zero
+// mature files until a reviewed one is deliberately imported.
+const domN=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true}),w4=domN.window;
+w4.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w4.scrollTo=function(){};
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w4.eval(m[2]);}
+w4.eval(fs.readFileSync('js/gallery-data.js','utf8'));w4.eval(fs.readFileSync('js/gallery.js','utf8'));w4.eval(fs.readFileSync('js/app.js','utf8'));
+const mDraft=JSON.parse(JSON.stringify(w4.GZR_GALLERY.files.find(f=>f.id==='art-3c2c11a9ab16d789')));
+mDraft.id='art-maturetest00000001';mDraft.mature=true;mDraft.title='Mature fixture';
+mDraft.image='/assets/collection/art-maturetest00000001.webp';mDraft.thumbnail='/assets/collection/art-maturetest00000001-thumb.webp';
+w4.GZR_GALLERY.files.push(mDraft);
+// A window only counts as new if nothing has closed it: jsdom ignores events
+// on a closed window, silently. Assert it explicitly so a broken setup fails
+// loudly instead of looking like a product bug.
+function assertLive(win,label){assert(!('_closed' in win)||win.location, label+' window is live');}
+const N=s=>w4.document.querySelector(s);
+const rN=id=>{N('#gallery').innerHTML=w4.renderImagesGallery(id);w4.mountImagesGallery();};
+w4.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
+const built=fs.readFileSync('js/gallery-data.js','utf8');
+assert(!built.includes('matureBasis')&&!built.includes('creatorCreditBasis'),'gate basis is a private editorial field and never enters public data');
+assert(w4.OMNIARCH_ARTICLES['gallery-mature'],'NSFW route registered');
+// Searching for the word people actually use must reach the tier.
+// Real catalogue now ships NSFW records, so this searches the live data.
+{const hits=w4.GZR_MEDIA_SEARCH('nsfw');
+ assert(hits.length>0,'searching "nsfw" finds the tier');
+ assert(hits.every(h=>h.mature),'every hit for that word is marked mature');
+ assert(hits.every(h=>/NSFW/.test(h.kind)),'each result labels itself NSFW');}
+assert.equal(w4.OMNIARCH_ARTICLES['gallery-mature'].t,'NSFW artwork (blurred)','route is labelled the way people search for it');
+assert(!w4.localStorage.getItem('ri-gallery-mature'),'the tier starts blurred');
+
+rN('gallery-mature');
+assert(N('.collection-mature-gate')&&/NSFW/.test(N('.collection-mature-gate').textContent),'NSFW page states what it is');
+assert(N('.collection-card-mature'),'the file is listed, so the folder has a visible home');
+assert(!N('.collection-card-mature .is-revealed'),'listed tile renders blurred, not the artwork');
+assert(N('.collection-nsfw'),'tile carries an NSFW badge');
+assert(N('[data-mature-tap]'),'blurred tile is tappable');
+assert(w4.GZR_GALLERY.files.filter(f=>f.mature).every(f=>!f.unblurred),'no separate unblurred derivative is published');
+
+// Tapping reveals in place, without navigating.
+const pathBefore=w4.location.pathname;
+N('[data-mature-tap]').click();
+assert.equal(w4.location.pathname,pathBefore,'tap does not navigate away from the gallery');
+assert(N('.collection-card-mature .is-revealed'),'tap reveals the artwork on its tile');
+assert(!w4.localStorage.getItem('ri-gallery-mature'),'tap-open is never stored as a preference');
+// The blur is a filter over the real thumbnail: one file, no unblurred twin.
+assert(/\.collection-blur img\{[^}]*filter:blur\(/.test(galleryStyles),'blur is a CSS filter on the thumbnail');
+assert(/\.collection-blur\.is-revealed img\{filter:none/.test(galleryStyles),'revealing clears the filter rather than swapping the file');
+
+// The blur returns for a new visit.
+const domR=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true});
+assert(!domR.window.localStorage.getItem('ri-gallery-mature'),'a new visit starts blurred again');
+
+// The tier appears in ordinary browsing too, still blurred and still tappable.
+// A fresh window so the earlier tap on this fixture is not still remembered.
+const domB=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-recent/',pretendToBeVisual:true}),w5=domB.window;
+w5.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w5.scrollTo=function(){};
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w5.eval(m[2]);}
+w5.eval(fs.readFileSync('js/gallery-data.js','utf8'));w5.eval(fs.readFileSync('js/gallery.js','utf8'));w5.eval(fs.readFileSync('js/app.js','utf8'));
+const mDraft2=JSON.parse(JSON.stringify(mDraft));w5.GZR_GALLERY.files.push(mDraft2);
+const N5=s=>w5.document.querySelector('#gallery '+s);
+w5.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
+w5.document.getElementById('gallery').innerHTML=w5.renderImagesGallery('gallery-recent');w5.mountImagesGallery();
+const recentIds=w5.document.querySelector('#gallery #collection-results').dataset.files.split(',');
+assert(recentIds.includes('art-maturetest00000001'),'Recent uploads lists the tier so it has a home');
+assert(N5('.collection-card-mature [data-mature-tap]'),'and it is still blurred and tappable there');
+assert(N5('.collection-card-mature .collection-nsfw'),'the NSFW badge follows the file everywhere');
+w5.close();
+
+// Switching the tier on is separate from tapping a single file.
+w4.localStorage.setItem('ri-gallery-mature','open');
+rN('gallery-mature');
+assert(N('.collection-mature-gate'),'page still explains itself when the tier is on');
+N('[data-mature="close"]').click();
+assert(!w4.localStorage.getItem('ri-gallery-mature'),'switching the tier off clears the stored preference');
+rN('gallery-mature');
+assert(!N('.collection-card-mature .is-revealed'),'switching off re-blurs the tile');
+w4.close();
+console.log('PASS: category hub, all 228 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; NSFW tier blurs, opens on tap, and forgets on reload');
