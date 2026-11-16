@@ -1,5 +1,6 @@
 """Check exported HTML's root-relative links and private-file exclusions."""
 from pathlib import Path
+import hashlib
 import re
 from urllib.parse import urlsplit, unquote
 
@@ -19,11 +20,28 @@ assert not missing, f'Missing local targets: {sorted(missing)}'
 for excluded in ['Read', 'sources', 'data', 'research', 'tests', 'scripts', 'google_drive', '.git', 'vercel.json', 'DEPLOY.md']:
     assert not (root / excluded).exists(), excluded
 public_catalogue = (root / 'js/gallery-data.js').read_text()
-for field in ['folderResolution', 'exactDerivativeAliasOf', 'aliasEvidence']:
+for field in ['folderResolution', 'exactDerivativeAliasOf', 'aliasEvidence', 'aliasSourceIds']:
     assert '"' + field + '"' not in public_catalogue, 'private field leaked into exported data: ' + field
 for route in ['chapter-1', 'category-men', 'atoz/A']:
     assert (root / 'wiki' / route / 'index.html').is_file(), route
 
+# A cached script or stylesheet is invisible in review: the deploy succeeds, the
+# bytes on the origin are correct, and a returning visitor keeps running last
+# week's file. Every js/css the shell loads must therefore carry a ?v= tag that
+# is the hash of the file actually written next to it.
+ASSET = re.compile(r'''(?:src|href)="/((?:js|css)/[^"?]+\.(?:js|css))\?v=([0-9a-f]{10})"''')
+stale = []
+tagged = set()
+for page in root.rglob('*.html'):
+    for rel, tag in ASSET.findall(page.read_text()):
+        local = root / rel
+        assert local.is_file(), f'{page} loads a missing file: {rel}'
+        expected = hashlib.sha256(local.read_bytes()).hexdigest()[:10]
+        if tag != expected:
+            stale.append(f'{rel} is served as ?v={tag} but its content hashes to {expected}')
+        tagged.add(rel)
+assert not stale, f'cache-busting tags do not match the served files: {sorted(stale)[:3]}'
+assert tagged, 'no versioned script or stylesheet was found; the export is not versioning'
 # Every page has to answer for itself in the HTML that is actually served.
 # A shared or unfurled link, or a crawler that does not run JavaScript, sees
 # only these tags, so a missing canonical or a copied hub title is a real fault.

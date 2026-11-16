@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 require('./build-gallery-data.cjs');
 const out = path.join(root, 'dist');
@@ -42,7 +43,7 @@ function metaShell(slug, override) {
   const title = esc(override ? override.t + ' | ' + BASE_TITLE : (a.t || slug) + ' | ' + BASE_TITLE);
   const desc = esc((override && override.d) || ((a.b && a.b[0]) ? String(a.b[0]).replace(/\s+/g, ' ').slice(0, 155) : '') || title);
   const url = SITE + '/wiki/' + (override ? override.slug : slug);
-  return html
+  return versionedShell(html)
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
     .replace(/(<meta name="description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
     .replace(/(<meta property="og:title" content=")[^"]*(")/i, (m, p, s) => p + title + s)
@@ -129,7 +130,29 @@ fs.writeFileSync(path.join(root, 'js/pending-queue.js'),
   '/* Files still waiting in the private archive, per artist. Generated. */\n' +
   'window.GZR_PENDING = ' + JSON.stringify(pending) + ';\n');
 const importedCount = publishedPerArtist;
-for (const name of ['index.html', 'chooser.html', 'assets', 'css', 'js', 'wiki', 'robots.txt', 'sitemap.xml']) {
+// Cache busting that cannot drift. The shell is cached by the browser and the
+// artwork data behind it is 1.6 MB, so a stale ?v= literal means a returning
+// visitor keeps an old gallery for as long as their cache lives: the deploy is
+// green and the change is invisible. Derive the tag from the bytes actually
+// being served, so editing a file always changes its own URL.
+//
+// The version is a hash of the file's content, not of a commit, and it is
+// written for every file that the shell loads. Anything the shell does not
+// load needs no tag.
+const VERSIONED = /^\/(js|css)\/[^?]+\.(js|css)$/;
+function contentVersion(relPath) {
+  const bytes = fs.readFileSync(path.join(root, relPath));
+  return crypto.createHash('sha256').update(bytes).digest('hex').slice(0, 10);
+}
+function versionedShell(source) {
+  return source.replace(/\b(src|href)="(\/(?:js|css)\/[^"?]+\.(?:js|css))(\?v=[^"]*)?"/g,
+    (whole, attr, url) => VERSIONED.test(url)
+      ? `${attr}="${url}?v=${contentVersion(url.slice(1))}"`
+      : whole);
+}
+const shellHtml = versionedShell(html);
+fs.writeFileSync(path.join(out, 'index.html'), shellHtml);
+for (const name of ['chooser.html', 'assets', 'css', 'js', 'wiki', 'robots.txt', 'sitemap.xml']) {
   fs.cpSync(path.join(root, name), path.join(out, name), {recursive: true});
 }
 let generated = 0;
