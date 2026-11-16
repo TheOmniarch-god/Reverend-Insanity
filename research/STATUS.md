@@ -329,3 +329,20 @@ data file.
 **Still blocked:** downloading the 854 originals, re-checksumming, reviewing and
 building derivatives needs a session with a network route to Drive. The
 inventory removes the guesswork from that step; it cannot perform it.
+
+### Follow-up: the exclusion and the mature gate are now cross-checked
+Two checks were added after the live verification above, because a passing
+build was not proving what it appeared to prove:
+
+- `verify-import-inventory.py` now reads the authoritative exclusion record
+  (`excluded-artwork.json`) and requires the inventory to agree with it on Drive
+  id, MD5, size and filename. Corrupting one checksum in the artist-123
+  inventory — while leaving the file count correct — now fails, where before it
+  would have slipped through because the excluded set was hardcoded in the
+  checker itself.
+- `tests/gallery.cjs` now names the three published mature records and asserts
+  each still carries the flag, has a blurred-derivative pair and appears on the
+  NSFW route. It counts only real records: the earlier fixture-based assertions
+  could not catch a lost flag, and the synthetic NSFW fixture in the same list
+  masked one when tested. Removing the flag from a published record now fails
+  the suite.
