@@ -52,11 +52,40 @@ function metaShell(slug, override) {
 }
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
+// Counts for the pages that explain why a collection is not on the site yet.
+const queue = JSON.parse(fs.readFileSync(path.join(root,
+  'research/art/manifest/queue-folder-resolution-2026-11-15.json'), 'utf8'));
+const pending = {};
+for (const artist of queue.artists) pending[artist.artistId] = {
+  files: artist.eligibleImageFiles,
+  folders: 1 + (artist.children ? artist.children.length : 0)
+};
+// Pictures the collection holds more than once, so the artwork page can say so.
+const identityPath = path.join(root,
+  'research/art/manifest/image-identity-groups-2026-11-16.json');
+const identity = fs.existsSync(identityPath)
+  ? JSON.parse(fs.readFileSync(identityPath, 'utf8')).imageIdentityGroups : [];
+const identityMap = {};
+for (const group of identity) {
+  for (const id of group) identityMap[id] = group.filter(x => x !== id);
+}
+fs.writeFileSync(path.join(root, 'js/gallery-identity.js'),
+  '/* Pictures the collection holds more than once. Generated. */\n' +
+  'window.GZR_IDENTICAL = ' + JSON.stringify(identityMap) + ';\n');
+// The browser needs the same numbers on client-side navigation.
+fs.writeFileSync(path.join(root, 'js/pending-queue.js'),
+  '/* Files still waiting in the private archive, per artist. Generated. */\n' +
+  'window.GZR_PENDING = ' + JSON.stringify(pending) + ';\n');
+const importedCount = {};
+for (const file of context.window.GZR_GALLERY.files) {
+  importedCount[file.artist] = (importedCount[file.artist] || 0) + 1;
+}
 for (const name of ['index.html', 'chooser.html', 'assets', 'css', 'js', 'wiki', 'robots.txt', 'sitemap.xml']) {
   fs.cpSync(path.join(root, name), path.join(out, name), {recursive: true});
 }
 let generated = 0;
 const written = new Set();
+const pendingPages = [];
 for (const slug of Object.keys(articles)) {
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Unsafe route: ${slug}`);
   const target = path.join(out, 'wiki', slug, 'index.html');
@@ -69,6 +98,27 @@ for (const slug of Object.keys(articles)) {
     // body, but still need a canonical and route-specific metadata.
     fs.writeFileSync(target, metaShell(slug));
     generated++;
+  }
+  // An artist page with nothing imported must say why, with the real count
+  // still waiting in Drive. A visitor should not read an empty collection as
+  // an artist who made no art.
+  const artistId = slug.replace(/^gallery-/, '');
+  if (pending[artistId] && !importedCount[artistId]) {
+    const p = pending[artistId];
+    const note = '<section class="collection-pending"><h3>Not imported yet</h3>' +
+      '<p>This collection holds ' + p.files + ' image ' + (p.files === 1 ? 'file' : 'files') +
+      ' across ' + p.folders + ' source ' + (p.folders === 1 ? 'folder' : 'folders') +
+      ' in the private Drive archive. None of them has been published yet.</p>' +
+      '<p>They are queued behind checksum verification, content review and rights review, ' +
+      'so they appear here one at a time as each file is accounted for. An artist with no ' +
+      'images below has not been assessed as having no work; the import has not reached them yet.</p>' +
+      '</section>';
+    const file = path.join(out, 'wiki', slug, 'index.html');
+    let text = fs.readFileSync(file, 'utf8');
+    if (text.includes('</body>')) text = text.replace('</body>', note + '</body>');
+    else text += note;
+    fs.writeFileSync(file, text);
+    pendingPages.push(slug);
   }
   written.add(slug);
 }
@@ -124,3 +174,4 @@ fs.writeFileSync(path.join(out, 'sitemap.xml'),
   urls + '\n</urlset>\n');
 console.log(`Exported ${Object.keys(articles).length} article routes (${generated} shells) and ${aliases} legacy Gallery redirects to dist/`);
 console.log(`Each route carries its own title, description and canonical; sitemap lists ${written.size + 1} URLs.`);
+console.log(`${pendingPages.length} artist pages state that their collection is still queued, not empty.`);

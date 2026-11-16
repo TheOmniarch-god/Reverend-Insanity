@@ -12,6 +12,7 @@ for(const file of ['index.html','js/gallery.js','js/gallery-data.js'])assert(!/f
 const dom=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery/',pretendToBeVisual:true}),w=dom.window;
 w.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w.scrollTo=function(){};
 for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w.eval(m[2]);}
+for(const extra of ['js/pending-queue.js','js/gallery-identity.js'])w.eval(fs.readFileSync(extra,'utf8'));
 w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));w.eval(fs.readFileSync('js/app.js','utf8'));
 w.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
 // Images route: the user wants the rail back (the Adaptations-style row) — gallery renders with it on top.
@@ -93,7 +94,7 @@ for(const [artistId,cover,count] of [['102','pakawad-limitless',124],['108','chu
 render('gallery-artist-103');assert.equal(w.document.querySelectorAll('.collection-card').length,63);assert($('.collection-artist-head a[href="https://space.bilibili.com/1253531330/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
 render('gallery-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,155);assert($('.collection-artist-head a[href="https://space.bilibili.com/488177956/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
 render('gallery-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
-render('gallery-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/Original filename withheld/.test($('#collection-body').textContent));
+render('gallery-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/original filename is kept in the private catalogue/.test($('#collection-body').textContent));
 render('gallery-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,51);
 render('gallery-artist-139');assert.equal(w.document.querySelectorAll('.collection-card').length,51);
 render('gallery-artist-099');assert.equal(w.document.querySelectorAll('.collection-card').length,415);
@@ -163,7 +164,7 @@ w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');
 w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
 render('gallery-artist-104');
 const creatorCard=$('[data-view-art="art-797144f9c9f3134a"]');
-assert.equal(creatorCard.querySelector('h4').textContent,'Reverend Insanity artwork 16');
+assert.equal(creatorCard.querySelector('h4').textContent,'Reverend Insanity artwork 16 — Ullasseu','shared source title is qualified by the credited artist');
 creatorCard.focus();const initialPath=w.location.pathname;creatorCard.click();assert.equal(w.location.pathname,initialPath,'opening viewer does not navigate away');
 assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan and Treasure lotus');
 assert(/Creator’s project title/.test($('.art-viewer-info').textContent));
@@ -299,7 +300,7 @@ assert(!/\.collection-nsfw\{[^}]*b3261e/.test(galleryStyles),'the NSFW badge is 
  assert(!/progressive/.test(btn),'gate button is not painted with the red accent');}
 // The tile says NSFW plainly; the caption is not a blurry run-on title.
 assert(!/NSFW · /.test(fs.readFileSync('js/gallery.js','utf8')),'card title is not "NSFW · <title>"');
-assert(/<h4>'\+e\(held\?'NSFW':f.title\)/.test(fs.readFileSync('js/gallery.js','utf8')),'mature card title is simply NSFW');
+assert(/<h4>'\+e\(held\?'NSFW':cardTitle\(f\)\)/.test(fs.readFileSync('js/gallery.js','utf8')),'mature card title is simply NSFW');
 
 // The blur returns for a new visit.
 const domR=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true});
@@ -331,3 +332,36 @@ rN('gallery-mature');
 assert(!N('.collection-card-mature .is-revealed'),'switching off re-blurs the tile');
 w4.close();
 console.log('PASS: category hub, all 228 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; NSFW tier blurs, opens on tap, and forgets on reload');
+
+// --- Shared source titles, queued collections and private filenames ---
+const domQ=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery/',pretendToBeVisual:true}),w6=domQ.window;
+w6.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w6.scrollTo=function(){};
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w6.eval(m[2]);}
+for(const extra of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/app.js'])w6.eval(fs.readFileSync(extra,'utf8'));
+w6.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
+const N6=s=>w6.document.querySelector('#gallery '+s);
+const r6=id=>{w6.document.getElementById('gallery').innerHTML=w6.renderImagesGallery(id);w6.mountImagesGallery();};
+// The collection reuses one source title for several different pictures, so two
+// cards must never read as the same work.
+r6('gallery-artist-118');
+const t118=Array.from(w6.document.querySelectorAll('#gallery .collection-card h4')).map(e=>e.textContent);
+assert(t118.includes('Artwork 1 — yiul'),'a shared source title is qualified by the credited artist');
+assert.equal(new Set(t118).size,t118.length,'artist page shows no two cards with the same caption');
+r6('gallery-file-art-4c380eb0890ef841');
+const shared=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
+assert(/gives this source title to 5 different artworks/.test(shared),'detail page states how many artworks share the title');
+assert(/none is invented/.test(shared),'and says the title is not invented');
+// An empty artist page must explain itself with the real queue count.
+r6('gallery-artist-098');
+const pending=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
+assert(/holds 119 image files across 3 source folders/.test(pending),'a queued collection states its real file count');
+assert(/queued behind checksum, content and rights review/.test(pending),'and says why nothing is published yet');
+// Images held more than once are reported as a fact about the collection.
+r6('gallery-file-art-0b118e3984cbb2e0');
+assert(/holds 2 copies of this same image/.test(w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ')),'a duplicated image says so once');
+// Source filenames are private evidence for every file, not only the flagged ones.
+assert(!/originalFilename/.test(fs.readFileSync('js/gallery-data.js','utf8')),'no source filename reaches public data');
+assert(!/hideOriginalFilename/.test(fs.readFileSync('js/gallery-data.js','utf8')),'nor the filename flag');
+assert(/"originalFilename":/.test(fs.readFileSync('research/art/catalogue.json','utf8')),'the research catalogue still keeps them');
+w6.close();
+console.log('PASS: shared source titles are qualified, queued collections state their real counts, duplicate images are declared, source filenames stay private');

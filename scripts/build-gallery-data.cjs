@@ -12,7 +12,11 @@ const privateFields=new Set([
   'exactDerivativeAliasOf',
   'aliasEvidence',
   'matureBasis',
-  'creatorCreditBasis'
+  'creatorCreditBasis',
+  // The original filename is private editorial evidence for every file, not
+  // only the ones flagged as spoilers. It stays in the research catalogue.
+  'originalFilename',
+  'hideOriginalFilename'
 ]);
 // Artwork refused publication must not reach the public tree even if a future
 // import writes it by mistake. Fail closed on the whole build.
@@ -36,8 +40,6 @@ function stripPrivate(value){
   }
 }
 stripPrivate(data);
-// Keep spoiler-bearing filenames in the research catalogue, not public data.
-for(const file of data.files)if(file.hideOriginalFilename)delete file.originalFilename;
 const publicJson=JSON.stringify(data);
 for(const field of privateFields){
   if(publicJson.includes('"'+field+'"'))throw new Error('Private field leaked into public data: '+field);
