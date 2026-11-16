@@ -7,6 +7,18 @@ This reads the inventory TSVs captured through the Drive connector, reconciles
 them with research/art/manifest/queue-folder-resolution-2026-11-15.json, and
 reports what is covered and what is still missing.
 
+It also enforces the two standing policies that a plain file count would miss:
+
+  * files whose Drive id is already in the catalogue are reported as already
+    live, not as work to redo — re-staging them would duplicate published art;
+  * the excluded `corruption 4` pair must be present in the inventory (so the
+    queue count reconciles) but must never appear in the catalogue at any
+    label.
+
+And it checks identity across the whole queue, not just within one artist: a
+repeated md5 or a repeated Drive id in two inventories means one file is being
+counted twice or was shared between folders.
+
 It proves the inventory is complete and internally consistent. It cannot prove
 the files are importable: the originals still have to be downloaded through a
 route that can reach Drive, checksummed again, and reviewed.
@@ -26,12 +38,35 @@ ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / 'research/art/manifest/queue-folder-resolution-2026-11-15.json'
 CATALOGUE = ROOT / 'research/art/catalogue.json'
 PATTERN = 'research/art/manifest/import-inventory-2026-11-16-artist-*.tsv'
+DEFECTS = ROOT / 'research/art/manifest/staging-defects-2026-11-16.json'
+
+# Excluded at any label: never blurred, never listed, never published. They stay
+# in the inventory so the queue's file count reconciles.
+EXCLUDED_MD5 = {
+    '68efd21ce499e214baaa970728e3167a': 'corruption 4 (p1).jpg',
+    '53134a697b4f623aab96fd1ed42e355c': 'corruption 4 (p2).jpg',
+}
 
 
 def read_inventory(path):
     rows = []
+    folders = {}
     for line in path.read_text().splitlines():
-        if not line.strip() or line.startswith('#'):
+        if not line.strip():
+            continue
+        if line.startswith('# folders:'):
+            # Each inventory declares its own folder key -> Drive folder name
+            # mapping, so the key a row carries can never be inferred wrongly
+            # from the folder's first letter (chibi/Chibi, Comic/other).
+            for part in line[len('# folders:'):].split(';'):
+                part = part.strip()
+                if not part:
+                    continue
+                key, _, rest = part.partition('=')
+                name = rest.rsplit(' (', 1)[0]
+                folders[key.strip()] = name.strip()
+            continue
+        if line.startswith('#'):
             continue
         parts = line.split('\t')
         if len(parts) != 5:
@@ -45,7 +80,57 @@ def read_inventory(path):
             raise SystemExit('%s: implausible size: %r' % (path.name, size))
         rows.append({'sourceId': source_id, 'md5': md5, 'size': int(size),
                      'folder': folder, 'name': name})
-    return rows
+    if not folders:
+        raise SystemExit('%s: no "# folders:" declaration' % path.name)
+    return rows, folders
+
+
+def check_staging_defects(rows, problems):
+    """Cross-check staging-defects-2026-11-16.json against the inventories.
+
+    The defect report is only useful if it still describes the files. A
+    truncated checksum or a renamed file makes it worse than nothing, so every
+    claim in it is verified against the rows it points at.
+    """
+    if not DEFECTS.exists():
+        problems.append('staging defect report missing: %s' % DEFECTS.name)
+        return 0
+    report = json.loads(DEFECTS.read_text())
+    by_id = {}
+    by_artist_name = {}
+    for r in rows:
+        by_id[r['sourceId']] = r
+        by_artist_name.setdefault((r['artist'], r['name']), []).append(r)
+
+    checked = 0
+    for item in report.get('whitespaceNormalisation', []):
+        hits = [r for r in by_artist_name.get((item['artistId'], item['from']), [])]
+        if not hits:
+            problems.append('defect report names a file that is not in the inventory: '
+                            '%s %r' % (item['artistId'], item['from']))
+        checked += 1
+    for item in report.get('byteIdenticalUnderTwoIds', []):
+        for source_id in item['sourceIds']:
+            r = by_id.get(source_id)
+            if not r:
+                problems.append('defect report names a missing Drive id: %s' % source_id)
+                continue
+            if r['md5'] != item['md5'] or r['size'] != item['size']:
+                problems.append('defect report disagrees with the inventory on %s'
+                                % item['filename'])
+        checked += 1
+    for item in report.get('nameReusedAcrossFolders', []):
+        for folder, detail in item['folders'].items():
+            if len(detail['md5']) != 8:
+                problems.append('defect report has a truncated md5 for %s %r'
+                                % (item['artistId'], item['filename']))
+                continue
+            if not any(r['name'] == item['filename'] and r['md5'].startswith(detail['md5'])
+                       and r['size'] == detail['size'] for r in rows):
+                problems.append('defect report pair not found: %s %r in %s'
+                                % (item['artistId'], item['filename'], folder))
+        checked += 1
+    return checked
 
 
 def main():
@@ -53,12 +138,19 @@ def main():
     expected = {a['artistId']: a for a in queue['artists']}
     catalogue = json.loads(CATALOGUE.read_text())
     imported_ids = {f.get('sourceId') for f in catalogue['files']}
+    catalogue_md5 = {f.get('md5') for f in catalogue['files'] if f.get('md5')}
+    excluded_artist = {}
 
     covered = {}
     problems = []
+    all_ids = collections.Counter()
+    all_md5 = collections.defaultdict(list)
+    all_rows = []
+    excluded_seen = set()
+
     for path in sorted(glob.glob(str(ROOT / PATTERN))):
         artist = re.search(r'artist-(\d+)', path).group(0)
-        rows = read_inventory(Path(path))
+        rows, folders = read_inventory(Path(path))
         want = expected.get(artist)
         if not want:
             problems.append('%s: artist not in the queue manifest' % artist)
@@ -66,35 +158,96 @@ def main():
         if len(rows) != want['eligibleImageFiles']:
             problems.append('%s: %d rows, manifest expects %d'
                             % (artist, len(rows), want['eligibleImageFiles']))
+        # Reconcile each folder, not just the artist total: a listing that
+        # returned a short page can still add up to the right count when a
+        # sibling folder over-reports.
+        number = artist.split('-')[1]
+        listed = collections.Counter(r['folder'] for r in rows)
+        unknown = set(listed) - set(folders)
+        if unknown:
+            problems.append('%s: rows use undeclared folder keys %s'
+                            % (artist, ','.join(sorted(unknown))))
+        declared = {folders[k] for k in folders}
+        expected_folders = {'root': want['rootImageFiles']}
+        for child in want.get('children', []):
+            expected_folders[child['name']] = child['imageFiles']
+        if declared != set(expected_folders):
+            problems.append('%s: declared folders %s, manifest has %s'
+                            % (artist, sorted(declared), sorted(expected_folders)))
+        for key, name in folders.items():
+            if name in expected_folders and listed.get(key, 0) != expected_folders[name]:
+                problems.append('%s: folder %r (%s) %d rows, manifest expects %d'
+                                % (artist, name, key, listed.get(key, 0),
+                                   expected_folders[name]))
         ids = [r['sourceId'] for r in rows]
         if len(set(ids)) != len(ids):
             problems.append('%s: duplicate Drive ids in the inventory' % artist)
+        for r in rows:
+            all_rows.append(dict(r, artist=artist))
+            all_ids[r['sourceId']] += 1
+            all_md5[r['md5']].append((artist, r))
+            if r['md5'] in EXCLUDED_MD5:
+                excluded_seen.add(r['md5'])
+                excluded_artist[r['md5']] = artist
+                if r['sourceId'] in imported_ids:
+                    problems.append('%s: excluded file is in the catalogue (%s)'
+                                    % (artist, r['name']))
         dupes = [k for k, v in collections.Counter(r['md5'] for r in rows).items() if v > 1]
         already = [r['sourceId'] for r in rows if r['sourceId'] in imported_ids]
         covered[artist] = {
             'files': len(rows),
             'folders': dict(collections.Counter(r['folder'] for r in rows)),
             'byteIdenticalPairs': len(dupes),
-            'alreadyImported': len(already),
+            'alreadyLive': len(already),
             'totalBytes': sum(r['size'] for r in rows),
         }
 
+    # Identity across the whole queue, not just within one artist.
+    for md5, hits in all_md5.items():
+        if len(hits) > 1:
+            artists = sorted({a for a, _ in hits})
+            if len(artists) > 1:
+                problems.append('md5 %s appears in several artists (%s) — one file '
+                                'counted twice or shared between folders'
+                                % (md5[:12], ', '.join(artists)))
+    for source_id, count in all_ids.items():
+        if count > 1:
+            problems.append('Drive id %s appears %d times across the inventories'
+                            % (source_id, count))
+
+    for md5 in EXCLUDED_MD5:
+        if md5 not in excluded_seen:
+            problems.append('excluded file %s is missing from the inventory'
+                            % EXCLUDED_MD5[md5])
+    if excluded_seen and excluded_seen & catalogue_md5:
+        problems.append('an excluded file is in the catalogue')
+
+    checked = check_staging_defects(all_rows, problems)
+
     total = sum(v['files'] for v in covered.values())
-    remaining = sum(a['eligibleImageFiles'] for a in queue['artists']) - total
-    print('Queue inventory coverage — %d of %d artists, %d of %d files'
-          % (len(covered), len(queue['artists']), total,
-             sum(a['eligibleImageFiles'] for a in queue['artists'])))
+    want_total = sum(a['eligibleImageFiles'] for a in queue['artists'])
+    remaining = want_total - total
+    live = sum(v['alreadyLive'] for v in covered.values())
+    to_stage = total - live - len(excluded_seen)
+
+    print('Queue inventory coverage — %d of %d artists, %d of %d files (%.0f%%)'
+          % (len(covered), len(queue['artists']), total, want_total,
+             100.0 * total / want_total if want_total else 0))
     for artist, info in sorted(covered.items()):
-        print('  %s  %3d files  %8.1f MB  folders=%s  duplicates=%d  already imported=%d'
+        marks = []
+        if info['byteIdenticalPairs']:
+            marks.append('duplicate md5=%d' % info['byteIdenticalPairs'])
+        if info['alreadyLive']:
+            marks.append('already live=%d' % info['alreadyLive'])
+        print('  %s  %3d files  %8.1f MB  folders=%-18s %s'
               % (artist, info['files'], info['totalBytes'] / 1e6,
-                 ','.join(sorted(info['folders'])), info['byteIdenticalPairs'],
-                 info['alreadyImported']))
-        if info['alreadyImported']:
-            problems.append('%s: %d files already in the catalogue; exclude them before staging'
-                            % (artist, info['alreadyImported']))
+                 ','.join(sorted(info['folders'])), '  '.join(marks)))
     todo = [a['artistId'] for a in queue['artists'] if a['artistId'] not in covered]
     print('Still to inventory: %d files across %d artists (%s)'
           % (remaining, len(todo), ', '.join(todo)))
+    print('State: %d already live, %d excluded by policy, %d waiting to be staged'
+          % (live, len(excluded_seen), to_stage))
+    print('Staging defect report: %d claims checked against the inventories' % checked)
     if problems:
         print('\nProblems:')
         for p in problems:

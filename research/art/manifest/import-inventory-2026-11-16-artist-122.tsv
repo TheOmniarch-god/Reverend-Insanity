@@ -1,0 +1,48 @@
+# Drive listing for artist-122 (大力村), captured 2026-11-16 through the Drive
+# connector.
+# Root 1hFUA1SSEHvddDdLAAmzip-sRUsethTNi returned 13 image files (plus the two
+# child folders below).
+# Child 'Call of the Ancient' (17FdAkDvIXzXAwY6uxjqLiXXYFGUcRGRN): 12.
+# Child 'Old Bai, Do You Still Remember Imperial Court Blessed Land'
+# (1eAjpL0H7w67xuC7qqlfDzHf-LA53WKei): 9.
+# 34 image files total, matching queue-folder-resolution-2026-11-15.json.
+# Note: the 'Call of the Ancient.' filenames carry the artist's own curly quotes
+# (U+201C / U+201D) and a trailing full stop before the page number. They are
+# kept exactly as Drive reports them; any import must not normalise them to
+# straight quotes or a page-title suffix will be invented.
+# Columns: sourceId, md5, size, folderKey, filename
+# folders: 122c=Call of the Ancient (12); 122o=Old Bai, Do You Still Remember Imperial Court Blessed Land (9); 122r=root (13)
+1KYB7CNeAhxGnulnQmTGX5aXTaXYTzX3J	1e87ce6a7cf53d7c3685ca8a0ee8327c	142090	122r	Suan Bu Jin.webp
+1etdhtuXMKqUMrRSVkMj_pxL3b2VVXoYq	afa1544a19740a1f7b6904135b2a7715	229138	122r	Fang Di Chang.webp
+1tqEnxW5dgY8AovSq8MTVKbq08tRs-ZrT	1366efe5b05194080bd8845d1c7d5d3d	243418	122r	Zombie Fang Yuan.webp
+1k6_m9HMVkcC1004dm4nggEG_gBc5hDzw	34134f04ca950faebb749a7b6d02c7f7	100286	122r	Fang Yuan.webp
+1VkA5_zwDXzsyf2NgdQemZMYn6R_e-0Wc	72edc29aec97da86d4f874b0dc22de90	130306	122r	Ying Wu Xie.webp
+1YRmxPcxHhxLHgdwO2S8cLzWvqOhKDXs-	88e054a113f616079911f576bcc1ee1e	286690	122r	Shadow Sect.webp
+1K4U5xsKUAeP1bYO9hfmeXheYs9oTRB_n	44098177c816e1e1aa2172d87e9af5d9	90674	122r	Thieving Heaven.webp
+1DT7BU9c3V0W1rE0kjaX_Jr3i5m8sYcNk	0198c973972f409bac4cab79defa4a3d	123190	122r	Genesis Lotus.webp
+1P2vAwQv2V9vLjvxqAVoP3IK-2tdd24PH	13cc8b3572dfe930b9471e65c82def1a	134840	122r	Great Love.webp
+1mM1VCunRZkpahqXlNl5WnWnksjM34Lv1	0037a8bda95a8a301fdfb025e8c874fb	199608	122r	Star Constellation .webp
+18Ka-tQ8aZhOPLo2Ly_yj-bIGveP0_aoB	4fa6f67f75f53e5eac2e5c96179eb57d	240634	122r	Giant Sun.webp
+1dzKYpVsudRoi7_VxUDxtkKYQoiz17upR	56864c028dbbf2ec3aa95a9757a867e8	435786	122r	Wu Yong (p2).webp
+1s60WS9pAApAa6K4ErNIE6X08Iun55qtz	7bc99dbac12245d8145e63e9365da1b4	625534	122r	Wu Yong (p1).webp
+1p3ckiCri77sYrzKxIirT7g9aOUHgFbnm	773e1131a35cc326c4f71fef94a3f9d6	231200	122c	“Call of the Ancient.” (p11).webp
+1bcbxA-j3sUcW5wkdezvdTnWkkWwE7y2H	f1a7c9c08bbff59d24c11ca1cd9e7ca6	288434	122c	“Call of the Ancient.” (p10).webp
+1xI7UqycXv1EkFIsKcByUifwl64hSA64y	2ed6bf94b1231a96c8ad629a1f03b0c4	656318	122c	“Call of the Ancient.” (p12).webp
+1uwDSQ8Iu2SgXQbVnjnyPCDnXd3McSCa2	24101adcc35aaeac77fecff387544b11	375006	122c	“Call of the Ancient.” (p5).webp
+1s5MA4S8qUcG63fgzybStzBGnEqdJfvVW	d952ed2553813897b717fd33567c5b3e	293154	122c	“Call of the Ancient.” (p8).webp
+1_S7PxebZnrvSR488RTgK7ZvLHyoUyuo6	2d3107d8f98cc03edb2952d01c3443f6	258730	122c	“Call of the Ancient.” (p7).webp
+1PLA6Xfz1ektfpUap1h2bgjElCIB7rzHI	b34bd03ff70de27d214e9b2ecd4a0ab3	322282	122c	“Call of the Ancient.” (p6).webp
+1FbSgxc79PRePlC2wBsWmjjhTtnGusEJn	3378392a3f85fa1d9df20bcdd2f4797b	368906	122c	“Call of the Ancient.” (p9).webp
+1Nz4uPd9q9z2amcUnaCd5z46vrcnMQK_M	b1fc2e1583f5c1496e2370b4943e0003	462846	122c	“Call of the Ancient.” (p4).webp
+1C2UG9W3y7WkBwmZ7XF0caoVqn_qsf-ua	f828caf09cd2c10e45debb3a36d4351d	456192	122c	“Call of the Ancient.” (p1).webp
+13JX_4VZotmbmi0i5HTVB5Hisz8ESEsuv	71f1dc6e5c83b19ad936685e01927ab1	170788	122c	“Call of the Ancient.” (p2).webp
+1E7E4Zff_KLSOSkvsmKZ42uaG63KavC-m	db302fea75604a8493b23be3601c51de	322276	122c	“Call of the Ancient.” (p3).webp
+1MPIFLpzAobXzYcv7t74ToZNji2Ax8ld3	95e136fa6ba31674d1bbfff52a11f558	726846	122o	Old Bai, Do You Still Remember Imperial Court Blessed Land (p8).webp
+1wT1OWB0EHWNeRYeFdvHqkek51GIUtUp2	6474ea1951b3dbbe00c81d55318e7af6	321912	122o	Old Bai, Do You Still Remember Imperial Court Blessed Land (p9).webp
+1KS7Zo1f44BmUFUuT5oWTLE-5gQqYFRd-	711bd333f60c8d3da52d6cfc24e66aa1	464562	122o	Old Bai, Do You Still Remember Imperial Court Blessed Land (p7).webp
+1KkJua55SDtkThiYztQnlM_lg2ROFjQzl	755e20a4fe622463b83a466513677a0e	479640	122o	Old Bai, Do You Still Remember Imperial Court Blessed Land (p4).webp
+1c1hoCKd0q-DSAQyqnR4kTAcP-jc0gAk2	5b17351b5cd2fda622e7c97767a5853d	401382	122o	Old Bai, Do You Still Remember Imperial Court Blessed Land (p6).webp
+1iehquLNiURf9Zzc2O4PqKvEBc8BQXgtn	798c39c2c2270cc583a0dd00df0abcf7	478230	122o	Old Bai, Do You Still Remember Imperial Court Blessed Land (p3).webp
+1JxI4uQu2pvXJ1kCuJ_iEGcXKQoAtF4Ih	b60674f886a24662dac3e9ad47f1176f	361460	122o	Old Bai, Do You Still Remember Imperial Court Blessed Land (p5).webp
+1JOTQFr2_WuvL3LnZlQ633IOyZi8o6LfK	94e26a4f5930324b7d15c82dca6c179f	441168	122o	Old Bai, Do You Still Remember Imperial Court Blessed Land (p1).webp
+1PKlgg7mBd_HtwH-757aWcf5rXP5ts9Fr	5ea69e6cece1984e62e0cbf09af374fc	560220	122o	Old Bai, Do You Still Remember Imperial Court Blessed Land (p2).webp

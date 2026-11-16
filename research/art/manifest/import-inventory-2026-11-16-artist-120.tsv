@@ -1,0 +1,50 @@
+# Drive listing for artist-120 (三点意思), captured 2026-11-16 through the Drive
+# connector.
+# Root 1RNXb60pPqLireuyxk2nXdtnwTieOzygi returned 13 image files (plus the
+# 'chibi' child folder).
+# Child 'chibi' (1RX5x4NRSF7fiexTNeMR64IGRsPxEyatO): 25.
+# 38 image files total, matching queue-folder-resolution-2026-11-15.json.
+# Note: this artist works almost entirely in cat/gag form, and several files in
+# the chibi folder are under 10 KB (Fang Yuan 2 5086 B, Fang Yuan 3 5943 B,
+# Fang Yuan 4 9768 B, Fang Yuan 8129 B). Those are small enough that the import
+# should check they are real pictures rather than thumbnails or broken uploads.
+# Columns: sourceId, md5, size, folderKey, filename
+# folders: 120c=chibi (25); 120r=root (13)
+18dD5GK-Hcof4Y2ivsnaCEiEodJ8GbviJ	0c01c5701fdd4844b213bc5b0bf924ef	78176	120r	Fang Yuan and Great Love 4 (1).jpg
+1MvONjrmZNc5vOrS2TaJN624T-3l5o1NH	ab93d0ac40db796d1f71cd7325ca73b2	91337	120r	Fang Yuan and Great Love 4 (2).jpg
+1ZQifMoBpzOgf15obfe6ChwEdbFVE7Qsx	9e4e745db092834d72af5023263a8917	48897	120r	Fang Yuan and Meng Qiu Zhen.jpg
+1nH4fD8xTo1Q0f_alIfln4ekXUvucSr4r	c2ab529cd1cfb3dad385a2aa2f258612	40229	120r	Great Love and Meng Qiu Zhen.jpg
+1k133c3QRgmv1dpBT1Q7uQkBSKM7wew0l	2e14c7c2b87ef7b4e138d8da1f9b466e	58331	120r	Great Love.jpg
+1YoqZZz2LpzVV4X5UPGzVHb3NDaSD_Zlx	4419f01acbb1daaef30f3c32c51d65a8	89997	120r	Fang Yuan and cat (p4).jpg
+14ESI6b-5XIWDLpJ5fG6DnN4GiQ4Dkl6J	9b5a48c04533c338c903a6937d9f7663	101313	120r	Fang Yuan and cat (p3).jpg
+1qTnag_SVwNXxuWoZc_QKTFjJU8jZDiVi	1705f20668eeee3d71bd31ba4b895d19	102183	120r	Fang Yuan and cat (p2).jpg
+1PmLA2wVwfvJLNoEIu80r1Pn6e5CUsqFn	3fe36a40d079870aae8492ec67cbdc28	103606	120r	Fang Yuan and cat (p1).jpg
+1LcgAbY7IRqmLzQRH-kAJPmIicOhJtxuj	1cec6752ccbb0d8b612cdffc8a03c335	103950	120r	Fang Yuan and Great Love 2.jpg
+1chJ8pdRqvpzp7sPoWhJitX_lVM2s3mbG	46468037200488443d74fc1559f98d2c	109952	120r	Fang Yuan and Great Love.jpg
+1T9ZBneq_ZDzREMAkd8oBZ7VVpLUiAtML	e82369382ba5f33696dbd4d44844dda4	52507	120r	Fang Yuan.jpg
+1Kge02_7hj0--FMMNfg-7uPM2zHtM3MhZ	2bb40025475af1ea7d8dc2d97a253cdd	38174	120r	Fang Yuan maid.jpg
+1QWkZBGCF9PHvGWOFsJQTa-hYmciHhg-s	615fc518a93e0c38c289ef62fb37a378	89979	120c	Great Love cat 2.jpg
+15wzEYPY9hlJJFR4Sk4DqK86BaxopPOcS	ac99a6acfb0c88fc1358eb16481f1e50	81928	120c	Fang Yuan cat 6.jpg
+1_DrSVsu6EzK0V6nYN3ah7_8ikT2xI95Q	9da7d25c18c19134456d11914fd29d76	85746	120c	Red Lotus and Great Love.jpg
+1n4qx6WRQ5hX4aSNWHSjbcEzWR3JWPDIH	7c8619b91881d3597cd7d34ea3f3d918	58320	120c	Fang Yuan and Great Love 4.jpg
+1eJGwCsE102uKknGwLelnDq6KDwmgsTq9	54e29f1ee2e6b4e696a2d0efab09a2e3	135611	120c	Fang Yuan and Great Love 3.jpg
+1PGHgrssX-72i7kJuJFWngNtS3RNhFfGX	c99aa9c299e16c4489614663800f8d67	35263	120c	Spectral Soul and Great Love 2.jpg
+1E7gzFMImukjI5ygLSadOH6TpkUfJNZXQ	e7447d17f3e8591f3bf2987df62dd5b1	117199	120c	Fang Yuan and Great Love 2 (p2).jpg
+11BrZ1CfvMFG-R8jRPoVOIOCusdI1ug9_	edc617961e0bdee71e03162aa984f0a4	122291	120c	Fang Yuan and Great Love 2 (p1).jpg
+1lUQTpeO631lt8rp-LrlhDybfcteQ4lj7	1fd615bc9fa8611da56c8d17ddafc8a8	80675	120c	Great Love cat.jpg
+1cNQglsRsFGCdOFLbAWXv7nGg_6MxV1YU	fd5725b8cb4f1e9db6099fecdb1b77af	60212	120c	Fang Yuan cat 5.jpg
+1Xx4mWTrbGFY1JPHjaLfvH_cZ9gyC_i02	69d28ddd23cbf388316406a7518f3ce4	82336	120c	Fang Yuan and Great Love cat.jpg
+1CgNPtGiJjS0Z3-41S-dgbvpDcncYSY_0	5a153c269763fe519563cfbbcd7f8a2f	24859	120c	Spectral Soul and Great Love.jpg
+1SxT-KTcn6hfaa7WbuXF9LsLpKHsK8zvH	14afd1f7bb2b5e5bd5afb5e835e6b530	23991	120c	Fang Yuan and Great Love.jpg
+1uT-iUdRubRESXX78DWva0BxOnHxQjAU3	5d335d6c2ec4eef8b2859cf6335fccb2	17184	120c	Spectral Soul.jpg
+1WF4LPB3WWfdxTarjt1F93y2Bgw5IN74M	bd12d7f913cc0657e3e5f710aba64dda	9768	120c	Fang Yuan 4.jpg
+1LsR6dWkZW8SiNMSl_1xjIvQUPrjHCqk7	7c3eb30ee73190d2a5a8e7bbe3a6d6fa	5943	120c	Fang Yuan 3.jpg
+1YlWR9ZpzkRsZm-uz0BpbrpB5GTtpBnPy	22014054e69846e8df8a297a1e10d978	5086	120c	Fang Yuan 2.jpg
+1jnDRwWtCR8p1ysGDhtzftdpXYq5vJK28	54c1f8b0547969314d1cdeec300d0fba	8129	120c	Fang Yuan.jpg
+1a0iUhFwmcNE6_wJhYCo-r6oB67EjGqCV	9d78e780b9efac134b001acd8a1c417e	70995	120c	Fang Yuan cat 4.jpg
+1_nmDEQxHBQUOeT_P9EfeQ_MET4rVRVuT	110933b771978ced0fb746c2fa493bf4	34829	120c	Fang Yuan cat 3.jpg
+1H585GOqczJW4NtyhUsvAbOtDmfShp0k5	bfadac5a012c608904e4e50e6c132220	68616	120c	Fang Yuan maid cat.jpg
+18-vGJVWLk6sQL2-Y8WkA_DAPSkrXgzHf	d44697e9977a8e8c773db9d83bce9484	93453	120c	Bai Ning Bing cat.png
+1O7YhHV1LRHJUwvAItF0ceZDubICZjx-N	7b0ecb3df32f512a136acef77065dfe6	77675	120c	Fang Yuan cat 2.png
+12FCnOubvarVIo9Riu9eXvTTbBTZ_T4du	a43bac3d946e65564a4d3ef85f2fd9e1	64147	120c	Fang Yuan cat.png
+1qroLIhlttmn4VY2BB2tJMtkcZRAUpChP	1c3909402e72986259e6ad034bdabbf5	149634	120c	Fang Yuan and Bai Ning Bing cat.png

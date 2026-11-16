@@ -1,0 +1,78 @@
+{
+  "snapshot": "2026-11-16",
+  "purpose": "Defects found while inventorying all 974 queue files. This is the checklist the staging import has to satisfy; it does not describe published artwork.",
+  "scope": "Private editorial tooling. Read by scripts/verify-import-inventory.py's authoring notes; never published by scripts/export-pages.cjs.",
+  "counts": {
+    "inventoryRows": 974,
+    "alreadyLive": 118,
+    "excluded": 2,
+    "stagingCandidates": 854
+  },
+  "rules": [
+    "Stage by Drive id, never by filename: 20 filenames are reused inside one artist and 1 is byte-identical under two Drive ids.",
+    "Keep the source folder in the staged path. Root and child folders reuse the same names for different pictures.",
+    "Normalise whitespace, then reject the file if the normalised name already exists in the same folder.",
+    "The two corruption 4 files are excluded at any label. They are inventoried only so the queue count reconciles."
+  ],
+  "whitespaceNormalisation": [
+    {"artistId": "artist-098", "folder": "root", "from": "Gu Yue First Ancestor [zombie]  (p2).jpeg", "to": "Gu Yue First Ancestor [zombie] (p2).jpeg"},
+    {"artistId": "artist-105", "folder": "root", "from": "Fang Yuan .jpeg", "to": "Fang Yuan.jpeg"},
+    {"artistId": "artist-110", "folder": "Chibi", "from": "Fang Yuan .png", "to": "Fang Yuan.png"},
+    {"artistId": "artist-111", "folder": "root", "from": "Fang Yuan -  ''There are no useless Gu worms, only useless Gu Masters.''.webp", "to": "Fang Yuan - ''There are no useless Gu worms, only useless Gu Masters.''.webp"},
+    {"artistId": "artist-114", "folder": "root", "from": "Snowman  (female) (p2).webp", "to": "Snowman (female) (p2).webp"},
+    {"artistId": "artist-122", "folder": "root", "from": "Star Constellation .webp", "to": "Star Constellation.webp"},
+    {"artistId": "artist-123", "folder": "root", "from": "Great Love  2 (p2).jfif", "to": "Great Love 2 (p2).jfif"},
+    {"artistId": "artist-123", "folder": "root", "from": "Great Love  2 (p1).jfif", "to": "Great Love 2 (p1).jfif"}
+  ],
+  "byteIdenticalUnderTwoIds": [
+    {
+      "artistId": "artist-106",
+      "folder": "root",
+      "filename": "Fang Yuan Blood Skull Gu (p4).jpg",
+      "md5": "14789dab858513eaba82c2d1ed991b85",
+      "size": 61052,
+      "sourceIds": ["1eXbH6RAAXl3ncAvHXdLGf3S7GJJ2ivEf", "1yChFMO-4ykJ_kY4e1Sl51IDdzSq9dH52"],
+      "action": "Keep both rows because the manifest counts both Drive files, but publish one artwork record and record the second Drive id as an alias. Do not silently drop a row from the inventory."
+    }
+  ],
+  "nameReusedAcrossFolders": [
+    {"artistId": "artist-105", "filename": "Feng Jiu Ge.jpg", "folders": {"root": {"size": 168870, "md5": "c6ca3b10"}, "Chibi": {"size": 156667, "md5": "5a58e1c3"}}},
+    {"artistId": "artist-105", "filename": "Great Love 2.jpg", "folders": {"root": {"size": 444071, "md5": "a0734ba7"}, "Chibi": {"size": 97682, "md5": "5adb04b8"}}},
+    {"artistId": "artist-105", "filename": "Great Love.jpg", "folders": {"root": {"size": 264286, "md5": "4c0c2cdf"}, "Chibi": {"size": 314275, "md5": "c42e2727"}}},
+    {"artistId": "artist-105", "filename": "Gu Yue Fang Yuan.jpg", "folders": {"root": {"size": 231874, "md5": "5a9c65e0"}, "other": {"size": 240181, "md5": "9910f81b"}}},
+    {"artistId": "artist-105", "filename": "Li Xiao Bai and Zhen Bu Du.jpg", "folders": {"root": {"size": 248345, "md5": "a9ccc195"}, "Chibi": {"size": 162253, "md5": "9a707316"}}},
+    {"artistId": "artist-110", "filename": "Fang Yuan and Little Hu.jpg", "folders": {"root": {"size": 280869, "md5": "b5cf7a01"}, "Chibi": {"size": 299310, "md5": "9817f2b7"}}},
+    {"artistId": "artist-110", "filename": "Fang Yuan vol 1.jpg", "folders": {"root": {"size": 253360, "md5": "036d43aa"}, "Chibi": {"size": 198354, "md5": "a1691249"}}},
+    {"artistId": "artist-110", "filename": "Meng Qiu Zhen.jpg", "folders": {"root": {"size": 447587, "md5": "346c6d18"}, "Chibi": {"size": 163669, "md5": "a34998ba"}}},
+    {"artistId": "artist-119", "filename": "Red Lotus.jpg", "folders": {"root": {"size": 122446, "md5": "85ee99ea"}, "chibi": {"size": 141900, "md5": "4e26e2fb"}}},
+    {"artistId": "artist-120", "filename": "Fang Yuan and Great Love.jpg", "folders": {"root": {"size": 109952, "md5": "46468037"}, "chibi": {"size": 23991, "md5": "14afd1f7"}}},
+    {"artistId": "artist-120", "filename": "Fang Yuan.jpg", "folders": {"root": {"size": 52507, "md5": "e8236938"}, "chibi": {"size": 8129, "md5": "54c1f8b0"}}},
+    {"artistId": "artist-121", "filename": "Fang Yuan.jpg", "folders": {"root": {"size": 431567, "md5": "46d81d13"}, "Chibi": {"size": 27924, "md5": "72e46b1a"}}},
+    {"artistId": "artist-121", "filename": "Hei Tu (Fang Yuan) and Bai Ning Bing 2.jpg", "folders": {"root": {"size": 122965, "md5": "ca53dfa8"}, "Chibi": {"size": 163471, "md5": "64573451"}}},
+    {"artistId": "artist-123", "filename": "Fang Yuan (p1).jpg", "folders": {"root": {"size": 172634, "md5": "e2d69d16"}, "chibi": {"size": 326546, "md5": "1f702a2d"}}},
+    {"artistId": "artist-123", "filename": "Fang Yuan (p2).jpg", "folders": {"root": {"size": 166862, "md5": "fa1a059d"}, "chibi": {"size": 331611, "md5": "f946eb36"}}},
+    {"artistId": "artist-123", "filename": "Fang Yuan and Fang Zheng.jfif", "folders": {"root": {"size": 239399, "md5": "9015a8ba"}, "random shit": {"size": 175508, "md5": "fa0dd7aa"}}},
+    {"artistId": "artist-123", "filename": "Great Love (p2).jpg", "folders": {"root": {"size": 297006, "md5": "84992c4f"}, "chibi": {"size": 121093, "md5": "38611da2"}}},
+    {"artistId": "artist-124", "filename": "Fang Yuan 2.jpg", "folders": {"root": {"size": 320243, "md5": "92aa2868"}, "chibi": {"size": 80380, "md5": "bcaffb3e"}}},
+    {"artistId": "artist-124", "filename": "Fang Yuan.jpg", "folders": {"root": {"size": 345594, "md5": "8d22ccaa"}, "chibi": {"size": 66669, "md5": "824aa97b"}}}
+  ],
+  "quotedNames": {
+    "artistId": "artist-122",
+    "folder": "Call of the Ancient",
+    "count": 12,
+    "note": "The folder's own titles use curly quotes (U+201C/U+201D) and a trailing stop before the page number: \u201cCall of the Ancient.\u201d (p1).webp. Keep them verbatim in the staged filename and in any caption; do not convert to straight quotes and do not strip the stop, or a page becomes indistinguishable from an invented title."
+  },
+  "suspiciouslySmall": {
+    "artistId": "artist-120",
+    "folder": "chibi",
+    "note": "Four files are under 10 KB (5086, 5943, 8129, 9768 bytes). They may be thumbnails or broken uploads. Check dimensions before publishing; a real picture should not be dropped just because it is small.",
+    "sizes": [5086, 5943, 8129, 9768]
+  },
+  "reviewOrder": [
+    {"artistId": "artist-123", "folder": "WARNING !!!", "why": "content-warning folder and the source of the excluded pair; three files (corruption, corruption 2, corruption 3) are already published as mature records"},
+    {"artistId": "artist-114", "why": "explicit Drive titles on a run of variant-human pieces; every record needs an impression review"},
+    {"artistId": "artist-123", "why": "largest mature register in the queue (leash and nurse series)"},
+    {"artistId": "artist-125", "why": "already live, so any review confirms rather than discovers"},
+    {"artistId": "artist-121", "why": "near-identical (p1)/(p2) pairs are the strongest re-render candidates: Great Love and Bai Ning Bing 359638/359603 bytes, Hei Tu (Fang Yuan) and Bai Ning Bing 208321/208318 bytes"}
+  ]
+}

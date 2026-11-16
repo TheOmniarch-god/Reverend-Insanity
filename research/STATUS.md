@@ -255,3 +255,77 @@ and build derivatives — which needs a session with Drive download access.
 Export 2,333 routes, `check-pages.py` PASS (358,750 references), both Node test
 suites PASS, private-field and excluded-artwork scans clean, 3 records behind
 the mature gate.
+
+## Session follow-up — queue inventory complete (2026-11-16)
+
+### All 974 files across 15 collections now have a per-file inventory
+The previous entry left 686 files across 12 artists uncaptured. Every one of
+those folders — roots and child folders — has now been listed through the Drive
+connector and written to `research/art/manifest/import-inventory-2026-11-16-artist-<n>.tsv`.
+Each file carries its Drive id, MD5, byte size, folder and filename, so the
+import is mechanical once bytes are reachable.
+
+| Artist | Files | Size | Folders |
+| --- | --- | --- | --- |
+| artist-098 饕餮童子 | 119 | 85.3 MB | root + `Fang Yuan A rank advancement` + `Gu` |
+| artist-105 十转净网蛊的漏网之鱼 | 125 | 40.9 MB | root + `Chibi` + `other` |
+| artist-106 卯月的理想世界 | 108 | 133.5 MB | root |
+| artist-110 灌木鸩 | 55 | 21.9 MB | root + `Chibi` + `other` |
+| artist-111 琼楼魔尊 | 74 | 29.7 MB | root + `Comic` + `Quote` |
+| artist-114 长生草 | 68 | 55.7 MB | root + `Chibi` + `other` |
+| artist-117 xiangqinxiangaiyijioren | 37 | 46.2 MB | root (already imported) |
+| artist-118 yiul | 42 | 14.3 MB | root (already imported) |
+| artist-119 zing | 41 | 6.2 MB | root + `chibi` |
+| artist-120 三点意思 | 38 | 2.6 MB | root + `chibi` |
+| artist-121 产品在天上飞 | 58 | 12.3 MB | root + `Chibi` |
+| artist-122 大力村 | 34 | 11.4 MB | root + `Call of the Ancient` + `Old Bai…` |
+| artist-123 少爷佳 | 103 | 44.6 MB | root + `chibi` + `random shit` + `WARNING !!!` |
+| artist-124 居林白桦间 | 40 | 11.1 MB | root + `chibi` |
+| artist-125 易闻年 | 32 | 4.2 MB | root (already imported) |
+
+State: **118 already live, 2 excluded by policy, 854 waiting to be staged.**
+
+Two rows are not artwork and were excluded rather than counted: artist-105's
+`1. info.txt` and artist-117's `desktop.ini` (102 bytes of Windows folder
+metadata). Both are recorded in the inventory headers so the root counts
+reconcile with the manifest's entry counts.
+
+### What the cross-check found
+`scripts/verify-import-inventory.py` now reconciles every folder separately
+against the manifest (not just the artist total), reads a per-file `# folders:`
+declaration so a key can never be inferred wrongly from a folder's first letter
+(`chibi`/`Chibi`, `Comic`/`other`), checks identity across the whole queue, and
+verifies every claim in `staging-defects-2026-11-16.json` against the rows it
+points at. Negative-tested: a dropped row, a duplicated Drive id and a removed
+exclusion all fail the check.
+
+- **No cross-artist duplicates.** Across all 974 files the only repeated MD5 is
+  still artist-106's `Fang Yuan Blood Skull Gu (p4).jpg` under two Drive ids —
+  one artwork, two source files, to be aliased not imported twice.
+- **20 filenames are reused inside one artist**, across root and child folders,
+  with different MD5s and different sizes. Staging must key on Drive id and keep
+  the folder in the path. Two more rows are the same name in the same folder
+  (the artist-106 pair above).
+- **8 filenames need whitespace normalisation** (double spaces, or a space
+  before the extension). Normalising introduces no new collision.
+- **19 pairs are prime re-render candidates** for the duplicate review,
+  including artist-121's `Great Love and Bai Ning Bing (p1)/(p2)` at
+  359,638/359,603 bytes and `Hei Tu (Fang Yuan) and Bai Ning Bing (p1)/(p2)` at
+  208,321/208,318 bytes.
+- **artist-114 carries explicit Drive titles** on a run of variant-human pieces,
+  and **artist-123's `WARNING !!!` folder is the source of the excluded pair**
+  (`corruption`, `corruption 2`, `corruption 3` are the 3 already-published
+  mature records; `corruption 4 (p1)` and `(p2)` stay excluded at any label).
+  Both need impression review before any of their files are published.
+- **artist-120 has four chibi files under 10 KB** (5,086–9,768 bytes) that may
+  be thumbnails or broken uploads; check dimensions before publishing.
+
+### Validation
+Export 2,333 routes, `check-pages.py` PASS (358,750 references, 2,360 sitemap
+URLs), `tests/catalogue.cjs` PASS, `tests/gallery.cjs` PASS, `corruption 4`
+appears nowhere in `dist/` or `js/`, and no new private field reaches the public
+data file.
+
+**Still blocked:** downloading the 854 originals, re-checksumming, reviewing and
+building derivatives needs a session with a network route to Drive. The
+inventory removes the guesswork from that step; it cannot perform it.

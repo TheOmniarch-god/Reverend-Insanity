@@ -1,7 +1,7 @@
 {
   "snapshot": "2026-11-15",
   "branch": "arena/8981fbff-reverend-insanity",
-  "status": "recursive inventory complete; 111 of 974 eligible sources imported for artist-117/118/125; 863 remain inventoried but unimported",
+  "status": "recursive inventory complete and per-file inventory captured on 2026-11-16 for all 974 eligible sources; 118 published (artist-117/118/125 plus 7 of artist-123), 2 excluded by policy, 854 staged-ready but unimported",
   "method": "Google Drive v3 search_files, one query per folder, page_size 1000, fields files(id,name,md5Checksum,size), nextPageToken null and incomplete_search false on every listing. A first pass with fuller fields was display-truncated, so every folder was re-queried with the compact field mask and the complete result was retained.",
   "scope": "Folder credits are provisional collection labels. This manifest resolves folder links and counts only. It does not import artwork, establish creator attribution, verify individual creator posts, confirm subjects, or infer publication rights. Creator-post/subject/rights research remains a separate phase.",
   "tierFolders": {
@@ -236,5 +236,5 @@
     "rootNonImageFiles": 3,
     "childFoldersWithReviewRequired": 1
   },
-  "nextAction": "Download and checksum the remaining 863 eligible source files in bounded batches, stage outside the repository, generate derivatives, reconcile against this manifest, then validate and checkpoint. Exclude the five 'WARNING !!!' corruption*.jpg files from import and public exposure until individual content/rights review. Do not mark any artist inventory/import reconciled until every eligible source has an accounted disposition."
+  "nextAction": "Download and checksum the remaining 854 staging-ready source files in bounded batches, stage outside the repository keyed on Drive id (20 filenames are reused inside one artist and must not be resolved by name), generate derivatives, reconcile against this manifest, then validate and checkpoint. Exclude only corruption 4 (p1) and (p2) — MD5 68efd21ce499e214baaa970728e3167a and 53134a697b4f623aab96fd1ed42e355c — from import and public exposure at any label; the other three WARNING !!! files (corruption, corruption 2, corruption 3) are already published behind the mature gate and must not be removed. Open every artist-114 and artist-123 record for impression review before publishing, since both carry a mature or explicit register. Do not mark any artist inventory/import reconciled until every eligible source has an accounted disposition."
 }
