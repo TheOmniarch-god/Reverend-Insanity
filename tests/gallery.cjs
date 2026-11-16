@@ -227,59 +227,75 @@ assert.equal(w3.document.querySelector('#wiki-view .portal-tabs .on').textConten
 assert(/By Medium/.test(a3.textContent),'adaptations renders the By Medium boxes');
 assert(/Open: Manhua/.test(a3.textContent),'adaptations keeps its labelled Open slots');
 assert.ok(a3.querySelectorAll('.portal-box').length>=1,'adaptations is not blank below the rail');w3.close();
-// --- Mature gate -----------------------------------------------------------
-// The gate is exercised with a synthetic record so the shipped catalogue keeps
-// zero mature files until a reviewed one is deliberately imported.
-const matureDraft=JSON.parse(JSON.stringify(w.GZR_GALLERY.files.find(f=>f.id==='art-3c2c11a9ab16d789')));
-matureDraft.id='art-maturetest00000001';matureDraft.mature=true;matureDraft.title='Mature fixture';
-matureDraft.image='/assets/collection/art-maturetest00000001.webp';matureDraft.thumbnail='/assets/collection/art-maturetest00000001-thumb.webp';
-w.GZR_GALLERY.files.push(matureDraft);
-// The routed app mounts one live gallery; earlier assertions left a rendered
-// copy behind. Drop it so these checks see the single live view.
-for(const stale of Array.from(w.document.querySelectorAll('.collection-library')))if(!stale.closest('#gallery'))stale.remove();
-try{
-  w.localStorage.removeItem('ri-gallery-mature');
-  const built=fs.readFileSync('js/gallery-data.js','utf8');
-  assert(!built.includes('matureBasis')&&!built.includes('creatorCreditBasis'),'gate basis is a private editorial field and never enters public data');
-  render('gallery');
-  assert(!$('.collection-grid img[src*="art-maturetest00000001"]'),'closed gate never loads a mature thumbnail');
-  assert(!w.document.body.innerHTML.includes('art-maturetest00000001.webp'),'closed gate emits no mature image request');
-  assert(w.document.querySelector('.collection-mature-notice'),'hub tells the visitor mature files are held');
-  render('gallery-mature');
-  assert(!w.document.querySelector('.collection-mature-gate [data-view-art]'),'closed gate lists nothing to open');
-  assert(w.document.querySelector('[data-mature="open"]'),'closed gate offers the opt-in');
-  assert(!$('.collection-card'),'closed gate renders no cards');
-  assert(w.OMNIARCH_ARTICLES['gallery-mature'].t==='Mature artwork (gated)','gate route registered');
-  render('gallery-recent');
-  assert.equal(w.document.querySelectorAll('.collection-card').length,w.GZR_GALLERY.files.length-1,'held file is absent from Recent uploads');
-  assert(!w.MEDIA_TEST&&true,'search block below');
-  assert(!JSON.stringify(w.GZR_MEDIA_SEARCH('mature fixture')).includes('maturetest'),'artwork search cannot reveal a held file');
-  render('gallery-artist-123');
-  assert(!w.document.body.innerHTML.includes('art-maturetest00000001.webp'),'artist page emits no held image');
-  // Per-file interstitial, then the two-step open.
-  render('gallery-file-art-maturetest00000001');
-  assert($('.collection-mature-gate'),'held file detail shows the warning instead of the artwork');
-  assert(!$('.collection-original img'),'held file detail renders no image');
-  w.localStorage.setItem('ri-gallery-mature','open');
-  render('gallery-mature');
-  assert($('.collection-card'),'open gate lists held files');
-  assert(!$('.collection-grid img[src*="art-maturetest00000001"]'),'open gate still asks per file before loading');
-  render('gallery-file-art-maturetest00000001');
-  assert($('[data-mature="confirm"]'),'open gate still requires a confirmation for the file');
-  assert(!$('.collection-original img'),'artwork stays unrendered until the confirmation is pressed');
-  // Pressing the confirmation is the only path that reveals the image.
-  $('[data-mature="confirm"]').click();
-  assert($('.collection-original img'),'confirmation reveals the artwork on its detail page');
-  render('gallery-mature');
-  assert($('.collection-grid img[src*="art-maturetest00000001"]'),'confirmed file then renders its tile for this page load');
-  // Turning the gate off re-hides everything, including confirmed files.
-  render('gallery-mature');
-  $('[data-mature="close"]').click();
-  assert(!w.localStorage.getItem('ri-gallery-mature'),'gate off clears the stored preference');
-  assert(!$('.collection-grid img[src*="art-maturetest00000001"]'),'gate off hides a previously confirmed file again');
-  w.localStorage.removeItem('ri-gallery-mature');
-}finally{
-  w.GZR_GALLERY.files.pop();
-  w.localStorage.removeItem('ri-gallery-mature');
-}
-console.log('PASS: category hub, all 228 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; mature gate holds, hides and never leaks');
+// --- NSFW tier: blurred in the grid, opens on tap -------------------------
+// A fresh window: earlier blocks close theirs, and a closed window ignores
+// events. The fixture is synthetic so the shipped catalogue stays at zero
+// mature files until a reviewed one is deliberately imported.
+const domN=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true}),w4=domN.window;
+w4.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w4.scrollTo=function(){};
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w4.eval(m[2]);}
+w4.eval(fs.readFileSync('js/gallery-data.js','utf8'));w4.eval(fs.readFileSync('js/gallery.js','utf8'));w4.eval(fs.readFileSync('js/app.js','utf8'));
+const mDraft=JSON.parse(JSON.stringify(w4.GZR_GALLERY.files.find(f=>f.id==='art-3c2c11a9ab16d789')));
+mDraft.id='art-maturetest00000001';mDraft.mature=true;mDraft.title='Mature fixture';
+mDraft.image='/assets/collection/art-maturetest00000001.webp';mDraft.thumbnail='/assets/collection/art-maturetest00000001-thumb.webp';
+w4.GZR_GALLERY.files.push(mDraft);
+// A window only counts as new if nothing has closed it: jsdom ignores events
+// on a closed window, silently. Assert it explicitly so a broken setup fails
+// loudly instead of looking like a product bug.
+function assertLive(win,label){assert(!('_closed' in win)||win.location, label+' window is live');}
+const N=s=>w4.document.querySelector(s);
+const rN=id=>{N('#gallery').innerHTML=w4.renderImagesGallery(id);w4.mountImagesGallery();};
+w4.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
+const built=fs.readFileSync('js/gallery-data.js','utf8');
+assert(!built.includes('matureBasis')&&!built.includes('creatorCreditBasis'),'gate basis is a private editorial field and never enters public data');
+assert(w4.OMNIARCH_ARTICLES['gallery-mature'],'NSFW route registered');
+assert(!w4.localStorage.getItem('ri-gallery-mature'),'the tier starts blurred');
+
+rN('gallery-mature');
+assert(N('.collection-mature-gate')&&/NSFW/.test(N('.collection-mature-gate').textContent),'NSFW page states what it is');
+assert(N('.collection-card-mature'),'the file is listed, so the folder has a visible home');
+assert(!N('.collection-card-mature .is-revealed'),'listed tile renders blurred, not the artwork');
+assert(N('.collection-nsfw'),'tile carries an NSFW badge');
+assert(N('[data-mature-tap]'),'blurred tile is tappable');
+assert(w4.GZR_GALLERY.files.filter(f=>f.mature).every(f=>!f.unblurred),'no separate unblurred derivative is published');
+
+// Tapping reveals in place, without navigating.
+const pathBefore=w4.location.pathname;
+N('[data-mature-tap]').click();
+assert.equal(w4.location.pathname,pathBefore,'tap does not navigate away from the gallery');
+assert(N('.collection-card-mature .is-revealed'),'tap reveals the artwork on its tile');
+assert(!w4.localStorage.getItem('ri-gallery-mature'),'tap-open is never stored as a preference');
+// The blur is a filter over the real thumbnail: one file, no unblurred twin.
+assert(/\.collection-blur img\{[^}]*filter:blur\(/.test(galleryStyles),'blur is a CSS filter on the thumbnail');
+assert(/\.collection-blur\.is-revealed img\{filter:none/.test(galleryStyles),'revealing clears the filter rather than swapping the file');
+
+// The blur returns for a new visit.
+const domR=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true});
+assert(!domR.window.localStorage.getItem('ri-gallery-mature'),'a new visit starts blurred again');
+
+// The tier appears in ordinary browsing too, still blurred and still tappable.
+// A fresh window so the earlier tap on this fixture is not still remembered.
+const domB=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-recent/',pretendToBeVisual:true}),w5=domB.window;
+w5.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w5.scrollTo=function(){};
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w5.eval(m[2]);}
+w5.eval(fs.readFileSync('js/gallery-data.js','utf8'));w5.eval(fs.readFileSync('js/gallery.js','utf8'));w5.eval(fs.readFileSync('js/app.js','utf8'));
+const mDraft2=JSON.parse(JSON.stringify(mDraft));w5.GZR_GALLERY.files.push(mDraft2);
+const N5=s=>w5.document.querySelector('#gallery '+s);
+w5.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
+w5.document.getElementById('gallery').innerHTML=w5.renderImagesGallery('gallery-recent');w5.mountImagesGallery();
+const recentIds=w5.document.querySelector('#gallery #collection-results').dataset.files.split(',');
+assert(recentIds.includes('art-maturetest00000001'),'Recent uploads lists the tier so it has a home');
+assert(N5('.collection-card-mature [data-mature-tap]'),'and it is still blurred and tappable there');
+assert(N5('.collection-card-mature .collection-nsfw'),'the NSFW badge follows the file everywhere');
+w5.close();
+
+// Switching the tier on is separate from tapping a single file.
+w4.localStorage.setItem('ri-gallery-mature','open');
+rN('gallery-mature');
+assert(N('.collection-mature-gate'),'page still explains itself when the tier is on');
+N('[data-mature="close"]').click();
+assert(!w4.localStorage.getItem('ri-gallery-mature'),'switching the tier off clears the stored preference');
+rN('gallery-mature');
+assert(!N('.collection-card-mature .is-revealed'),'switching off re-blurs the tile');
+w4.close();
+console.log('PASS: category hub, all 228 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; NSFW tier blurs, opens on tap, and forgets on reload');

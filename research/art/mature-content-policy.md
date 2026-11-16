@@ -18,25 +18,32 @@ folder is the owner's label; it is not a review, and in the `artist-123` case
 it covered three mild sketches and two files that had to be excluded outright.
 Every file in a folio like that gets opened and looked at before it is listed.
 
-## How the gate works
+## How the tier works
+
+The collection owner's model: **it's all art, it stays in the gallery, it is
+blurred, and tapping opens it.** That is what ships.
 
 - `mature: true` on a catalogue record is the only thing that gates a file.
   `matureBasis` is the private editorial reason and is stripped from public
   data by `scripts/build-gallery-data.cjs`.
-- Nothing loads while the gate is shut. Cards render a placeholder tile, not a
-  hidden image, so a withheld file costs no request and cannot be recovered
-  from a thumbnail cache.
-- Shut gate: the file is absent from the gallery home, Recent uploads, every
-  category, artist, subject and volume page, artwork search
-  (`GZR_MEDIA_SEARCH`), article art links, the artwork viewer and every
-  count shown to a visitor.
-- `/wiki/gallery-mature/` explains the gate and holds the opt-in. The opt-in is
-  stored under one localStorage key, `ri-gallery-mature`. It is never sent,
-  published, or attached to a record.
-- Even with the gate open, each file still opens behind its own confirmation.
-  That confirmation is held in memory only and is forgotten on reload.
-- Turning the gate off re-hides files that were already confirmed in the
-  current page load.
+- A mature file appears where it belongs — its artist page, its category,
+  Recent uploads, the NSFW page — as a blurred tile carrying an NSFW badge.
+  It is not hidden away in a corner.
+- The blur is a CSS `filter` over the real thumbnail, not a separate cover
+  image. The tile keeps the artwork's own proportions, and there is no second,
+  unblurred URL for a crawler to index.
+- Tapping a blurred tile reveals it in place, for that page load only. It does
+  not navigate, and the reveal is never written to storage.
+- Artwork search (`GZR_MEDIA_SEARCH`) and article art links do not surface
+  mature files, so a search result cannot open one. Those are the two surfaces
+  where a blurred tile cannot be shown and a plain link would give the file
+  away.
+- `/wiki/gallery-mature/` explains the tier and holds one optional switch,
+  stored under the single localStorage key `ri-gallery-mature`, which keeps the
+  tier revealed in this browser instead of re-blurring on every visit. It is
+  never sent, published, or attached to a record.
+- Switching the tier off re-blurs immediately, including files already tapped
+  in the current page load.
 
 ## Adding mature artwork
 
@@ -45,11 +52,11 @@ Every file in a folio like that gets opened and looked at before it is listed.
 3. Put the rest in `manifest/excluded-artwork.json` with a verdict and reason.
 4. Run `scripts/import-drive-batch.py stage`. Excluded bytes are refused at
    this step and named in the output; they are not silently skipped.
-5. Run `build`. Check that the count printed by
+5. Run `build`. Check the count printed by
    `scripts/build-gallery-data.cjs` matches what you expect to be gated.
-6. `npm test`-equivalent: `tests/gallery.cjs` covers the gate with a synthetic
-   fixture, and `tests/catalogue.cjs` fails the build if an excluded source ID
-   reaches the catalogue.
+6. `tests/gallery.cjs` covers blurred listing, tap-to-open, no navigation, no
+   stored reveal, and re-blur on switch-off. `tests/catalogue.cjs` fails the
+   build if an excluded source ID reaches the catalogue.
 
 ## Where this came from
 
