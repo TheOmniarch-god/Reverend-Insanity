@@ -2,54 +2,65 @@
   "summary": {
     "scope": "Record/asset consistency only. Not an authorship, subject-correctness, rights or placement audit.",
     "artists": 228,
-    "records": 1685,
-    "gated": 3,
+    "records": 2538,
+    "gated": 165,
     "excludedSourcesRefused": 2,
-    "referencedDerivatives": 3370,
-    "derivativesOnDisk": 3370,
+    "referencedDerivatives": 5076,
+    "derivativesOnDisk": 5076,
     "orphanDerivatives": 0,
     "recordsPerArtist": {
       "artist-099": 415,
       "artist-101": 172,
       "artist-112": 155,
+      "artist-105": 125,
       "artist-102": 124,
+      "artist-098": 119,
       "artist-104": 109,
+      "artist-106": 107,
+      "artist-123": 101,
       "artist-116": 92,
       "artist-100": 92,
       "artist-108": 79,
+      "artist-111": 74,
+      "artist-114": 68,
       "artist-097": 67,
       "artist-103": 63,
+      "artist-121": 58,
+      "artist-110": 55,
       "artist-139": 51,
       "artist-118": 42,
+      "artist-119": 41,
       "artist-115": 40,
+      "artist-124": 40,
       "artist-113": 39,
+      "artist-120": 38,
       "artist-117": 37,
       "artist-109": 34,
+      "artist-122": 34,
       "artist-125": 32,
       "artist-107": 27,
-      "artist-154": 8,
-      "artist-123": 7
+      "artist-154": 8
     },
     "recordsPerCategory": {
-      "characters": 715,
-      "scenes": 614,
-      "others": 380,
-      "gu": 143,
-      "beasts": 63,
+      "characters": 1739,
+      "scenes": 666,
+      "gu": 198,
+      "others": 171,
+      "locations": 84,
+      "fan-takes": 83,
+      "cultivation": 76,
+      "beasts": 72,
       "ai": 51,
-      "cultivation": 50,
-      "locations": 44,
-      "fan-takes": 34,
       "gu-houses": 21,
+      "volumes": 14,
       "legends": 4,
-      "objects": 1,
-      "volumes": 1
+      "objects": 1
     },
     "uncategorised": 0,
     "subjectKindConflicts": 0,
-    "subjectKindsResolved": 198,
+    "subjectKindsResolved": 230,
     "subjectsPendingReview": 98,
-    "recordsWithUnclassifiedSubject": 122,
+    "recordsWithUnclassifiedSubject": 161,
     "errors": 0,
     "warnings": 1
   },
@@ -58,7 +69,7 @@
     {
       "kind": "subject-awaiting-review",
       "subjects": 98,
-      "files": 122,
+      "files": 161,
       "detail": "named subjects with no kind yet; see PENDING_SUBJECT_REVIEW"
     }
   ],
@@ -205,157 +216,7 @@
     },
     {
       "kind": "unplaced",
-      "file": "art-20bc9d99addfd802",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-fed60cd30b7629a6",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-bc520218ffb86bc4",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-c1114051aee83efc",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-05bf9b0613507f97",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-31b0a67335892735",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9b27882bd300e9ba",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-910749d8edcfe770",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-c5e0124e960079df",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-e2dbf377d1c714e2",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-353dfc5a711cef83",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-453206d8c63425d8",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-5c13f5620732824a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-aac6d47cbf0a41e8",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-760e51566cf1e2b9",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b0f6cf5e1aa86fd3",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-74148eed6e9bed33",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-f41456514fcf5f93",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3f3689ed2c922820",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-25324f2cc47d6772",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-69e2d9ada6cdc5bf",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-194fd6a99de9b6bb",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3317b4ea90013839",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9733d061ae39250f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3aea5f2b40c2285f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
       "file": "art-c6257c633b886334",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b11ae1da2a9f8e2c",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-1919809678e5c9f5",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-bc5d4f7f55d6b02f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-bf6b7257595b858f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-2a923e3d78f942f1",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -365,37 +226,7 @@
     },
     {
       "kind": "unplaced",
-      "file": "art-3b8063218cdb38f1",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-89f7ab33fdc7b99f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-bfe70997def7065a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-4658829344557b7c",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-31810404c29ac89e",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
       "file": "art-893bf7e58ee207a8",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3584ed437263fb3c",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -405,27 +236,7 @@
     },
     {
       "kind": "unplaced",
-      "file": "art-c7d455a7e2133dac",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-181bb4ad6b156fed",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-4e9a5b7e02ef52f5",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
       "file": "art-c5cfde4cabb30d38",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-cd6e4b6c3082a64e",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -445,22 +256,7 @@
     },
     {
       "kind": "unplaced",
-      "file": "art-dd2af6edb5624926",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
       "file": "art-65bfcf7f2d02f5e5",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-ea392f24be3376d4",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-45ff90caf49cfdd7",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -475,242 +271,7 @@
     },
     {
       "kind": "unplaced",
-      "file": "art-ad966c93a4e040b0",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9b8ea41ff918bb03",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-c7a36f44a9561012",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
       "file": "art-9270976358db20c7",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-bd4d2b8b4c1960b0",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3342e5ecefdf0b84",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-f02c048b5f13fac1",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-39e868fdc6227752",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-f2d2a67a7cf4b8c0",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-e8dd2e59b7b15000",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-27095728f51e4bfd",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-47d9ed65c09f5b8f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-58fc8382be1d2c99",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-c8cc626ae5b341e1",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-29909b7d037b7e2a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-6a42f7ad2a406c61",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-f87ff94420ad2f9b",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-2865898fc114c466",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3a8a28a79f534021",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-190366dc6b157f61",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-7ad12593e6a50432",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-df9aca0c2f1a2a55",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-c0bd1a094178adbc",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-81feac27fb8d6f04",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3021a6f6b4230a45",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9ba9b46d92d2614f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-4957e8e18ba4e50f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-7bb4db6ead8a85d0",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-77790a277d89ebc1",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-ca442e4916b7ae33",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-29c6ae8214de4140",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-ed486b8fd4dcca17",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-c2e6a2e40a2e4b2b",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-fadf34b700b249b7",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-fcbfc1fb45760380",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b6f5487e769e9ded",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-6df9d6a716130c52",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-682331d4a345c04e",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3ad809e5a2c203ea",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9761b9ac084d546f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-0e33fdaee0db2420",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-0b0e78e96ac16715",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-68762b97de49b625",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-6d13f9752e547931",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-22eb03ebc7f3c6ff",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9c9d4648793b1f5a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-516439824686c315",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-6de68fadf435f371",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -721,196 +282,6 @@
     {
       "kind": "unplaced",
       "file": "art-f290b0b76d3951d2",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-6ea65538f2decbca",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-7d5abae9ed385ba6",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-df5ffc3b66641fae",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-887af6568c90031b",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-a7e318a43d0458bd",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-300e48abe2de5a8e",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-7f63aacc358fd5b4",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b7db2ab9fb8ff634",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-014d15ec91ac225a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-0c65f4d1c3e030f7",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-78b138a9a3daf76a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3a62e8abc7d7e04b",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9a464329378d542a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-640ef6a68c630b64",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-ce33f28198a85d39",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-719e811c70608165",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-a665cc395f7de137",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-dc97e3d5a30bf441",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-691a02319e21ecfe",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-77aead9325a78364",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-dc876b61aeb29166",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-058d04ba8e80d69f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-295d1098cad66888",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-7b4029951064c195",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-21d268f2c3f043b9",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-894d1aa389226676",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-eeabf9a5ffb4d351",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-6ef9e8a1ca400bc3",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b9a3ce05d795fa31",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-16fd934087ef823e",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-1049f969e2d59926",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-2f0354d2b6c5db8e",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-20cf11cb9ccd48bb",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-8957e75842aed633",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-51c8eed46d05fad4",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9ae0ce7d67c4397c",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-d365dc658481326b",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b6b77c1619cf4c57",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -930,41 +301,6 @@
     },
     {
       "kind": "unplaced",
-      "file": "art-42370f73dc448921",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-94f32ef0f488d1be",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-2ff564a4944263d4",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-e592ce934bc8bde2",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-89ec3d2587e1ca07",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-1dfbcc130fabfbe9",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-810a293adfd49153",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
       "file": "art-ce8965abc510a619",
       "detail": "other/others with no subject; needs a review decision"
     },
@@ -980,57 +316,12 @@
     },
     {
       "kind": "unplaced",
-      "file": "art-9a41cfbf7da29d6f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-a64d1951558a996c",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-09243c1044eedb3d",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-5ef4c97f32ab13c8",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9f1e6210027af2b7",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-818603cb18cc5c6d",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-23736f34c3d7cd21",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
       "file": "art-c87835cde4ea2026",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
       "kind": "unplaced",
       "file": "art-9d62e88c6b0e3106",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-22837c663732d18d",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b6fd6e94a453ac05",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -1050,17 +341,577 @@
     },
     {
       "kind": "unplaced",
-      "file": "art-c11c0613f59ff3c0",
+      "file": "art-ef3794d25eb5ecc4",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
       "kind": "unplaced",
-      "file": "art-649b58193b212d93",
+      "file": "art-9343a30f109ff04f",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
       "kind": "unplaced",
-      "file": "art-6356e6e194b4f0f8",
+      "file": "art-9e1dd822042a16b8",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-be6a57ae30c3e8c2",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b4e8ef6dd2912303",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-1213ef2a393070e3",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-c21c84dfb9f4e4db",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-170ddd5307e212d0",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-6ec074c1810f8a1c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-518ebe12cb19d79f",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b0644e014fa4004b",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-eda9e9e155c497d0",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-24b2b086e86e5761",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-92b63f1573f0c942",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-900bd72439788316",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-6e25a7a5c5143803",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-7154bee0ee358530",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-1729fa9aae05299c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-872c86d0de38808a",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ef6cb7409515065e",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-bd4b0fc75070447e",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-5e27987ef19dea79",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-fa9856485373bfed",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-33d2c2c8ae081ca7",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-9b044583a1c73a51",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-f21154dba348d9ae",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b8f5472872d20a9c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-789b9e63896fa789",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-c5d4bfd09a0a6f12",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-931144b91823471b",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-5d4fa9adea5e72ba",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-f18bb35cc2b74624",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-e946ebce395c6128",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-22c6d18c4038f55f",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-865091b8e9897b81",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b7f32aeb2196e944",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-3c7297b97e61c4a2",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-7a439e3d7b5828d9",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-e62bd0eb9441da63",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-f0f41dd598f3e1c0",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-078006c34e1ebfd0",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-5fe99adae7b78fc6",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-a322114a87727c91",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-2fe56f5eaea761a2",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-2c62908daf513884",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-dfd4d92c583cb456",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-e49713ea895d4917",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-3da4f07f73517b06",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ec00cd8a2739a09e",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-686234a7b02e2393",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-39ffe8a188e77afa",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-f55b65ad0b6fecaf",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-0f52218019285719",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-6255b13a6d809bc9",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-91bded735ff722a0",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-3af3a7a9070d2851",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-f36525d8fafe6047",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ab437b813179da4f",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-79bbdda0d9e90ba9",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-3267924f8f608fa7",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-35cb5b2e7cafd1a1",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-2f6ebaf41ed43ee9",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-caccc5e8ebef5db2",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-9919fad5eea20bb0",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-aab3aebda1c6bbe7",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b6b7f354ecaca553",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-e73c64134b6c7d31",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-eefc9462e852f2b9",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b180c971689387e1",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-c6cf1f4db9ca2f4e",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-5e6e9c618a908433",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-10a6713a77d67187",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-186a305f9e192de3",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-67507b721a57612c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-1db5373c0d49d8fc",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-634ef66a9e0f247c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-eb5407ae68f5f65a",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-fc45a6dd315fcf2a",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-40c588d6fdcca1c2",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-6cc771577f9e47ec",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-804e127b7b264a7c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ab5666a0b6b6f709",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-d35cf8944d92d8a4",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-6fae1677184d13ce",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-268235997833646e",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-a90c973f4906bf24",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-17d17bd626ab9d95",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-9d4d3d59308897ca",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-e697e1de18f40aad",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-85a20d462f7e42e9",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ca74264470bb0636",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-f0576acd8116e01e",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-74d37350c16b8d2b",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-f7ab7828441e65ba",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-bff19c20f1a5f644",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-22c1eb0610d9f41c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-4dc74410c4e6737d",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-cc07e7675eb7e3f2",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-5f31b57cd1467bed",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-d4286f556793e14f",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-4a2c3b50bd14a5a6",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-816cf494a017d9ab",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-123b22501d88c082",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-1696a171c7141f2c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-5bc3a69225ab92cc",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-9a3e6d2fb696576b",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b518092f96a2ed76",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-e39f7773cfb8bebc",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-a5d1e74e5b69de24",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-637379dce1051fa0",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-331655dc181988ac",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-2d59dbf29c9b54ff",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-261a8f40ea880187",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-d6b810890efe5183",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-d134ccd5e4d63003",
       "detail": "other/others with no subject; needs a review decision"
     }
   ],
@@ -1100,7 +951,12 @@
     ],
     "Desolate Ancient Moon": [
       "art-1f9a8b1d662c028c",
-      "art-960a1700d02b9a16"
+      "art-960a1700d02b9a16",
+      "art-6351122dd283d8d6",
+      "art-bd64b84dbacbbcb1",
+      "art-654a37926473acae",
+      "art-f61e5a2770acbb22",
+      "art-d57c6694269b1870"
     ],
     "Divine Hedgehog": [
       "art-e3b0871b01408fff"
@@ -1131,7 +987,12 @@
     ],
     "Gu Yue Qing Shu": [
       "art-279ff4ece1caf992",
-      "art-7cb8247e2c1b564b"
+      "art-7cb8247e2c1b564b",
+      "art-b6f5487e769e9ded",
+      "art-6df9d6a716130c52",
+      "art-682331d4a345c04e",
+      "art-3ad809e5a2c203ea",
+      "art-cb52feeb1f1a16f7"
     ],
     "Gu Yue Yao": [
       "art-2e04dd6eafe9d06a"
@@ -1160,7 +1021,8 @@
       "art-a60d9f577df27389"
     ],
     "Immortal Cemetery of Heavenly Court": [
-      "art-5ff92d9126f9441d"
+      "art-5ff92d9126f9441d",
+      "art-058d04ba8e80d69f"
     ],
     "Kong Ri Tian": [
       "art-3502b3f8c894c2d2"
@@ -1168,14 +1030,17 @@
     "Li Huang": [
       "art-928421109c50478f",
       "art-e38358fe62d25a75",
-      "art-10b6d8e0c0cf1f69"
+      "art-10b6d8e0c0cf1f69",
+      "art-11acba4b6f3082e1",
+      "art-a844a6e341c948ee"
     ],
     "Li Shan": [
       "art-01db264f8098cfa3",
       "art-3df8db7a9f200ef9"
     ],
     "Lin Jian Xing": [
-      "art-c771474493dd8342"
+      "art-c771474493dd8342",
+      "art-44ee4bd5440780e3"
     ],
     "Liu Guan Yi": [
       "art-e02a7153f2d76fb2"
@@ -1190,7 +1055,10 @@
       "art-a48f23edaf94ae15"
     ],
     "Ma Hong Yun": [
-      "art-e7fc0b9af537d238"
+      "art-e7fc0b9af537d238",
+      "art-33929e01794d5cc3",
+      "art-1938867b03f681aa",
+      "art-c3e91b21bd6a8cc1"
     ],
     "Ma Zun": [
       "art-90d78e47d19bae3e"
@@ -1201,7 +1069,18 @@
       "art-949f03b8ef6e9537",
       "art-cc562b5b82ecf71d",
       "art-922c070f868d372b",
-      "art-317763449523ba7e"
+      "art-317763449523ba7e",
+      "art-42370f73dc448921",
+      "art-94f32ef0f488d1be",
+      "art-2ff564a4944263d4",
+      "art-7232349e5b8c82e3",
+      "art-b8088128d8668658",
+      "art-121cf75ac86f9e14",
+      "art-48f1e9ad33d02f7a",
+      "art-1671af17bf58ec21",
+      "art-d33847c86bb2a324",
+      "art-f5d7795cc9b854a6",
+      "art-27adc66fe5da6f43"
     ],
     "Myriad Eyes Clear Bull": [
       "art-15cf8dcbbc5e3289"
@@ -1230,7 +1109,10 @@
       "art-5e85ab6917bffdd5"
     ],
     "Qi Sea Ancestor": [
-      "art-e86753cd254542d1"
+      "art-e86753cd254542d1",
+      "art-f445870e9ca552bf",
+      "art-1012c79045cd83d8",
+      "art-7bbad054807fd9d9"
     ],
     "Qin Ding Ling": [
       "art-f14a0abdd8c6cefc"
@@ -1285,7 +1167,11 @@
       "art-cd7caa2bc8b19fb2"
     ],
     "Tai Qin": [
-      "art-c9e4bbc6d025b4cf"
+      "art-c9e4bbc6d025b4cf",
+      "art-8957e75842aed633",
+      "art-275ceffeaf94026e",
+      "art-3724d5d52af18ed9",
+      "art-2b6fd7fa29abdcfe"
     ],
     "The Blue Sea of Life": [
       "art-af5238bdfbc8f59d"
@@ -1318,7 +1204,8 @@
       "art-b9a31637c279dc10"
     ],
     "Unfettered Scholar": [
-      "art-669b31301eb6717e"
+      "art-669b31301eb6717e",
+      "art-b2a489bd0d15f3b8"
     ],
     "Upper Extreme Heavenly Eagle": [
       "art-43c9249b85d7784f"
@@ -1356,7 +1243,10 @@
     ],
     "Ying Wu Xie": [
       "art-9a9c7b5fb987503b",
-      "art-d0e2f323862fceaa"
+      "art-d0e2f323862fceaa",
+      "art-0b0e78e96ac16715",
+      "art-22837c663732d18d",
+      "art-e72345c9063c200c"
     ],
     "You Tian Guang": [
       "art-3dc1575b4903f9fb"
@@ -1374,7 +1264,10 @@
       "art-af4fb309658400e9"
     ],
     "Zhao Lian Yun": [
-      "art-19736fe421d9210e"
+      "art-19736fe421d9210e",
+      "art-33929e01794d5cc3",
+      "art-1938867b03f681aa",
+      "art-c3e91b21bd6a8cc1"
     ],
     "Zhou Zhong": [
       "art-83cb02fb796585f4"

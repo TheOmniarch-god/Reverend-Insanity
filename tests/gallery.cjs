@@ -383,7 +383,8 @@ const r6=id=>{w6.document.getElementById('gallery').innerHTML=w6.renderImagesGal
 // cards must never read as the same work.
 r6('gallery-artist-118');
 const t118=Array.from(w6.document.querySelectorAll('#gallery .collection-card h4')).map(e=>e.textContent);
-assert(t118.includes('Artwork 1 — yiul'),'a shared source title is qualified by the credited artist');
+assert(t118.some(t=>/ — yiul$/.test(t)),'a shared source title is qualified by the credited artist');
+assert(!t118.some(t=>/^Artwork \d+$/.test(t)),'the artist\'s own filenames name their cards instead of the import numbering');
 assert.equal(new Set(t118).size,t118.length,'artist page shows no two cards with the same caption');
 r6('gallery-file-art-4c380eb0890ef841');
 const shared=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
