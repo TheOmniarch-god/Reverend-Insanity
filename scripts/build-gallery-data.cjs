@@ -16,7 +16,12 @@ const privateFields=new Set([
   // The original filename is private editorial evidence for every file, not
   // only the ones flagged as spoilers. It stays in the research catalogue.
   'originalFilename',
-  'hideOriginalFilename'
+  'hideOriginalFilename',
+  // Which Drive ids were folded into a record as byte-identical copies is
+  // reconciliation evidence. The published page says the collection keeps more
+  // than one copy (that is a fact about the collection); it does not name the
+  // other Drive files.
+  'aliasSourceIds'
 ]);
 // Artwork refused publication must not reach the public tree even if a future
 // import writes it by mistake. Fail closed on the whole build.
