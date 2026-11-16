@@ -26,20 +26,51 @@ if (!app.includes(marker)) throw new Error('Route generation boundary changed; r
 vm.runInContext(app.split(marker)[0] + '\n})();', context, {timeout: 1000});
 const articles = context.window.OMNIARCH_ARTICLES;
 if (!articles || !Object.keys(articles).length) throw new Error('No article routes found');
+const SITE = 'https://www.reverendinsanity.com.ng';
+const BASE_TITLE = 'Gu Zhen Ren Encyclopedia | Reverend Insanity';
+const today = new Date().toISOString().slice(0, 10);
+const esc = s => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+// Every route must answer for itself without JavaScript: its own <title>,
+// description and canonical in the served HTML. Until this existed, all 2,276
+// generated pages shipped the hub's title and no canonical at all, so search
+// engines saw thousands of identical documents and shared pages unfurled with
+// the wrong name. The client router still overwrites these on navigation.
+function metaShell(slug, override) {
+  const a = articles[slug] || {};
+  const title = esc(override ? override.t + ' | ' + BASE_TITLE : (a.t || slug) + ' | ' + BASE_TITLE);
+  const desc = esc((override && override.d) || ((a.b && a.b[0]) ? String(a.b[0]).replace(/\s+/g, ' ').slice(0, 155) : '') || title);
+  const url = SITE + '/wiki/' + (override ? override.slug : slug);
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
+    .replace(/(<meta name="description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/i, (m, p, s) => p + title + s)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/i, (m, p, s) => p + url + s)
+    .replace(/<\/head>/i, '<link rel="canonical" href="' + url + '"></head>');
+}
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
 for (const name of ['index.html', 'chooser.html', 'assets', 'css', 'js', 'wiki', 'robots.txt', 'sitemap.xml']) {
   fs.cpSync(path.join(root, name), path.join(out, name), {recursive: true});
 }
 let generated = 0;
+const written = new Set();
 for (const slug of Object.keys(articles)) {
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Unsafe route: ${slug}`);
   const target = path.join(out, 'wiki', slug, 'index.html');
   if (!fs.existsSync(target)) {
     fs.mkdirSync(path.dirname(target), {recursive: true});
-    fs.writeFileSync(target, html);
+    fs.writeFileSync(target, metaShell(slug));
+    generated++;
+  } else {
+    // Routes that ship a prebuilt article in the repository keep their authored
+    // body, but still need a canonical and route-specific metadata.
+    fs.writeFileSync(target, metaShell(slug));
     generated++;
   }
+  written.add(slug);
 }
 // GitHub Pages has no server-side redirect rules. Give every former Images
 // address a small redirect page, so existing deep links work on direct loads
@@ -62,7 +93,12 @@ for (const slug of Object.keys(articles)) {
 for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
   const directory = path.join(out, 'wiki', 'atoz', letter);
   fs.mkdirSync(directory, {recursive: true});
-  fs.writeFileSync(path.join(directory, 'index.html'), html);
+  written.add('atoz/' + letter);
+  fs.writeFileSync(path.join(directory, 'index.html'), metaShell(null, {
+    slug: 'atoz/' + letter,
+    t: 'Index · ' + letter,
+    d: 'Articles beginning with ' + letter + ' in the Gu Zhen Ren Encyclopedia, an index to the omnibus and its companion pages.'
+  }));
 }
 // Unknown routes still load the client router; GitHub returns HTTP 404 for these.
 fs.writeFileSync(path.join(out, '404.html'), html);
@@ -71,4 +107,20 @@ fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (process.argv.includes('--custom-domain')) {
   fs.writeFileSync(path.join(out, 'CNAME'), 'reverendinsanity.com.ng\n');
 }
-console.log(`Exported ${Object.keys(articles).length} article routes (${generated} new shells) and ${aliases} legacy Gallery redirects to dist/`);
+// The sitemap had drifted to 55 hand-written routes while the site served over
+// two thousand. Regenerate it from the routes that were actually written so a
+// page can never exist without being listed.
+const priority = slug => slug === 'reverend-insanity' ? '1.0'
+  : /^(chapter|volume)-/.test(slug) ? '0.7'
+  : /^gallery/.test(slug) ? '0.5' : '0.8';
+const urls = [...written].sort().map(slug =>
+  '  <url><loc>' + SITE + '/wiki/' + slug + '</loc>' +
+  '<lastmod>' + today + '</lastmod>' +
+  '<priority>' + priority(slug) + '</priority></url>').join('\n');
+fs.writeFileSync(path.join(out, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '  <url><loc>' + SITE + '/</loc><lastmod>' + today + '</lastmod><priority>1.0</priority></url>\n' +
+  urls + '\n</urlset>\n');
+console.log(`Exported ${Object.keys(articles).length} article routes (${generated} shells) and ${aliases} legacy Gallery redirects to dist/`);
+console.log(`Each route carries its own title, description and canonical; sitemap lists ${written.size + 1} URLs.`);
