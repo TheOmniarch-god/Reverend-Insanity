@@ -159,3 +159,39 @@ plan requires.
    verify publication intent and rights, then update the Drive checkpoint and
    project memory at the milestone. Rotate the plaintext GitHub PATs exposed in
    the older master-memory document; never echo, use or commit them.
+
+## Session follow-up — page metadata and sitemap (2026-11-16)
+
+The published site was serving **2,276 generated wiki pages with the home
+page's `<title>`, description and Open Graph tags, and no `<link rel=canonical>`
+at all**. Every artist, artwork, chapter, category and A–Z page was therefore
+an identical document to a crawler, and a shared link unfurled as the site
+name instead of the article. Found while surveying the queue; fixed before any
+further import work.
+
+`scripts/export-pages.cjs` now writes a per-route `<head>` for every exported
+shell (title, description, `og:title`, `og:description`, `og:url`, canonical),
+including the 58 prebuilt article pages, the A–Z letters and the redirect
+stubs. The client router still overwrites these tags on in-app navigation.
+
+The sitemap was a hand-maintained list of 55 URLs. It is now generated from
+the routes the export actually wrote: **2,360 URLs**, including all 228 artist
+pages and the NSFW page.
+
+`scripts/check-pages.py` fails the build if any published page lacks a
+canonical, claims an address another page also claims, or shows the bare site
+title; it also fails if a canonical address is missing from the sitemap. It
+reports, without failing, the **200 reused source titles** (the collection
+reuses names such as "Reverend Insanity artwork 38" for different pieces);
+giving those invented titles would break the no-fabrication rule, so they keep
+their own addresses instead.
+
+Validation after the fix: export 2,333 routes, `check-pages.py` PASS (354,028
+references, 2,359 unique canonicals, 1,699 unique titles), `tests/gallery.cjs`
+PASS, `tests/catalogue.cjs` PASS, private-field and excluded-artwork scans
+clean, 3 records behind the mature gate.
+
+Still open and unchanged: **863** eligible queue sources unimported (11 artist
+pages are live but empty), 246 near-variant pairs and 25 exact aliases
+unreviewed, and Drive originals cannot be downloaded in this sandbox (no
+egress), so the next bulk import needs a session with Drive download access.
