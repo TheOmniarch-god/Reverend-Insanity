@@ -52525,6 +52525,216 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-7f0958adcb46fa5b",
+      "title": "Artwork 1",
+      "originalFilename": "Fang Zheng (p3).jpg",
+      "artist": "artist-123",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1qHQTHpmz1jVWR6SNc37ui6-l-vKQ2PgO",
+      "image": "/assets/collection/art-7f0958adcb46fa5b.webp",
+      "thumbnail": "/assets/collection/art-7f0958adcb46fa5b-thumb.webp",
+      "dimensions": [
+        2939,
+        3918
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-827bd4359103a108",
+      "title": "Artwork 2",
+      "originalFilename": "Great Love (p1).jpg",
+      "artist": "artist-123",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1exiO6y1xTfWCfORsPcpOrQeTrUdSKJzz",
+      "image": "/assets/collection/art-827bd4359103a108.webp",
+      "thumbnail": "/assets/collection/art-827bd4359103a108-thumb.webp",
+      "dimensions": [
+        1080,
+        1527
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-2a7984d682ac661a",
+      "title": "Artwork 3",
+      "originalFilename": "Great Love 6.jpg",
+      "artist": "artist-123",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1FHavtzXSyRpXI_pBbTrZPfsIgYtkAh8z",
+      "image": "/assets/collection/art-2a7984d682ac661a.webp",
+      "thumbnail": "/assets/collection/art-2a7984d682ac661a-thumb.webp",
+      "dimensions": [
+        1024,
+        1366
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCredit": "燃海",
+      "creatorCreditBasis": "artist signature/watermark on the artwork"
+    },
+    {
+      "id": "art-8f6451022709a60d",
+      "title": "Artwork 4",
+      "originalFilename": "Fang Yuan and Fang Zheng.png",
+      "artist": "artist-123",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1fOREFxb3_SGu2wmN5ynlKj5soUIC5DRu",
+      "image": "/assets/collection/art-8f6451022709a60d.webp",
+      "thumbnail": "/assets/collection/art-8f6451022709a60d-thumb.webp",
+      "dimensions": [
+        1080,
+        1307
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-ab437b813179da4f",
+      "title": "Artwork 5",
+      "originalFilename": "corruption 2.jpg",
+      "artist": "artist-123",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12J8VpjpVFa9wvpEjz2fPtwM8ZFEDJEi7",
+      "image": "/assets/collection/art-ab437b813179da4f.webp",
+      "thumbnail": "/assets/collection/art-ab437b813179da4f-thumb.webp",
+      "dimensions": [
+        1080,
+        1464
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [
+        "mature content behind a gate"
+      ],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "mature": true,
+      "matureBasis": "folder labelled mature by the collection owner; file reviewed before import"
+    },
+    {
+      "id": "art-79bbdda0d9e90ba9",
+      "title": "Artwork 6",
+      "originalFilename": "corruption 3.jpg",
+      "artist": "artist-123",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "13Wp9VQVbFKOTT2axghbth3b1wxmlR6cd",
+      "image": "/assets/collection/art-79bbdda0d9e90ba9.webp",
+      "thumbnail": "/assets/collection/art-79bbdda0d9e90ba9-thumb.webp",
+      "dimensions": [
+        1080,
+        1620
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [
+        "mature content behind a gate"
+      ],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "mature": true,
+      "matureBasis": "folder labelled mature by the collection owner; file reviewed before import"
+    },
+    {
+      "id": "art-3267924f8f608fa7",
+      "title": "Artwork 7",
+      "originalFilename": "corruption.jpg",
+      "artist": "artist-123",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1XnHE2T5NA9GJlXLRwejjoyvPUMBLf0cV",
+      "image": "/assets/collection/art-3267924f8f608fa7.webp",
+      "thumbnail": "/assets/collection/art-3267924f8f608fa7-thumb.webp",
+      "dimensions": [
+        2924,
+        3964
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [
+        "mature content behind a gate"
+      ],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "mature": true,
+      "matureBasis": "folder labelled mature by the collection owner; file reviewed before import"
     }
   ],
   "categories": [

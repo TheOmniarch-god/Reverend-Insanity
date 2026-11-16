@@ -132,7 +132,11 @@ assert($('a[href="/wiki/gallery-volume-unassigned/"]'),'unassigned artwork remai
 render('gallery');assert.equal($('[data-media-search]'),null);
 render('gallery-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('gallery-'+a.id);assert($('#collection-results'));}
-for(const f of w.GZR_GALLERY.files){render('gallery-file-'+f.id);assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
+for(const f of w.GZR_GALLERY.files){
+  render('gallery-file-'+f.id);
+  if(f.mature){assert($('.collection-mature-gate'),'NSFW file opens on a warning, not the artwork');}
+  else{assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
+}
 render('gallery');assert.equal($('#collection-hide'),null);assert.equal(w.document.querySelectorAll('.is-concealed').length,0);assert.notEqual($('.collection-card h4').textContent,'Hidden artwork');
 // The portrait is also the soft background, and social links remain labelled
 // for assistive technology even when their visible labels are icons.
@@ -249,6 +253,13 @@ w4.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
 const built=fs.readFileSync('js/gallery-data.js','utf8');
 assert(!built.includes('matureBasis')&&!built.includes('creatorCreditBasis'),'gate basis is a private editorial field and never enters public data');
 assert(w4.OMNIARCH_ARTICLES['gallery-mature'],'NSFW route registered');
+// Searching for the word people actually use must reach the tier.
+// Real catalogue now ships NSFW records, so this searches the live data.
+{const hits=w4.GZR_MEDIA_SEARCH('nsfw');
+ assert(hits.length>0,'searching "nsfw" finds the tier');
+ assert(hits.every(h=>h.mature),'every hit for that word is marked mature');
+ assert(hits.every(h=>/NSFW/.test(h.kind)),'each result labels itself NSFW');}
+assert.equal(w4.OMNIARCH_ARTICLES['gallery-mature'].t,'NSFW artwork (blurred)','route is labelled the way people search for it');
 assert(!w4.localStorage.getItem('ri-gallery-mature'),'the tier starts blurred');
 
 rN('gallery-mature');

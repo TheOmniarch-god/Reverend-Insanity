@@ -56,7 +56,7 @@
       (f.collectionSeries?'<p class="collection-note">This names the collection’s series, not necessarily the exact moment or people shown in this frame.</p>':'')+
       '<p class="collection-note">Collection: '+e(f.title)+'</p>';
   }
-  function artworkSearch(f){return f.title+' '+(f.creatorTitle||'')+' '+(f.creatorAssetTitle||'')+' '+(f.creatorScene||'')+' '+(f.collectionSeries||'')+' '+f.subjects.join(' ')+' '+artist(f.artist).name;}
+  function artworkSearch(f){return (f.mature?'NSFW mature adult ':'')+f.title+' '+(f.creatorTitle||'')+' '+(f.creatorAssetTitle||'')+' '+(f.creatorScene||'')+' '+(f.collectionSeries||'')+' '+f.subjects.join(' ')+' '+artist(f.artist).name;}
   function image(f,full,style){return '<img src="'+e(full?f.image:f.thumbnail)+'" alt="'+e(full?artworkName(f).name+' — '+f.title:f.title)+'"'+(style?' style="'+style+'"':'')+' loading="lazy" decoding="async">';}
   // NSFW tiles follow the pattern the collection owner asked for: the artwork
   // is in the grid, blurred, and tapping opens it. The blur is a CSS filter on
@@ -138,7 +138,9 @@
     var el=mountedDirectory&&mountedDirectory.isConnected?mountedDirectory:(mountedBody||document).querySelector('#collection-directory');if(!el)return;
     var rows=D.artists.filter(function(a){return (a.name+' '+a.folderName).toLowerCase().includes((q||'').toLowerCase());}).sort(function(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true});});
     var groups={};rows.forEach(function(a){var letter=/^[a-z]/i.test(a.name)?a.name[0].toUpperCase():/^\d/.test(a.name)?'0–9':'Other scripts';(groups[letter]=groups[letter]||[]).push(a);});
-    el.innerHTML='<p role="status">'+rows.length+' matching artist folders</p><nav class="collection-az" aria-label="Artist letters">'+Object.keys(groups).map(function(g){return '<a href="#artists-'+e(g.replace(/\W/g,''))+'">'+e(g)+'</a>';}).join('')+'</nav>'+Object.keys(groups).map(function(g){return '<section class="collection-letter" id="artists-'+e(g.replace(/\W/g,''))+'"><h4>'+e(g)+'</h4><ul>'+groups[g].map(function(a){return '<li>'+link('gallery-'+a.id,a.name)+'<small>'+ (count(a.id)?count(a.id)+' imported':'Not yet imported')+'</small></li>';}).join('')+'</ul></section>';}).join('')+(rows.length?'':'<p>No artist matches that search.</p>');
+    var nsfwCount=D.files.filter(mature).length;
+    var nsfwHint=(q&&/^(nsfw|mature|adult)$/i.test(q.trim())&&nsfwCount)?'<p class="collection-note">No artist is named that. '+link('gallery-mature','NSFW artwork')+' is a tier, not an artist: '+nsfwCount+' '+(nsfwCount===1?'file is':'files are')+' blurred behind it.</p>':'';
+    el.innerHTML='<p role="status">'+rows.length+' matching artist folders</p>'+nsfwHint+'<nav class="collection-az" aria-label="Artist letters">'+Object.keys(groups).map(function(g){return '<a href="#artists-'+e(g.replace(/\W/g,''))+'">'+e(g)+'</a>';}).join('')+'</nav>'+Object.keys(groups).map(function(g){return '<section class="collection-letter" id="artists-'+e(g.replace(/\W/g,''))+'"><h4>'+e(g)+'</h4><ul>'+groups[g].map(function(a){return '<li>'+link('gallery-'+a.id,a.name)+'<small>'+ (count(a.id)?count(a.id)+' imported':'Not yet imported')+'</small></li>';}).join('')+'</ul></section>';}).join('')+(rows.length?'':'<p>No artist matches that search.</p>');
   }
   function home(){
     var featuredOrder=['轮回画室丶不修','OSOT','TOUZI','Ullasseu','diouer','瑞光Pro','pakawad','春天'];
@@ -169,7 +171,7 @@
         {id:'gallery-others',title:'Others',n:catN('others')},
         {id:'gallery-ai',title:'AI-labelled artwork',n:catN('ai')},
         {id:'gallery-recent',title:'All imported artwork',n:visible(D.files).length},
-        {id:'gallery-mature',title:'Mature artwork (gated)',n:D.files.filter(mature).length}
+        {id:'gallery-mature',title:'NSFW artwork (blurred)',n:D.files.filter(mature).length}
       ]}
     ];
     var tree='<div class="collection-tree-columns">'+groups.map(function(g){var head=g.id?link(g.id,g.title):e(g.title);return '<section class="collection-tree-group"><h4>'+head+'</h4>'+(g.children.length?'<ul>'+g.children.map(item).join('')+'</ul>':'')+'</section>';}).join('')+'</div>';
@@ -341,5 +343,5 @@
   },true);
   document.addEventListener('click',function(ev){var a=ev.target.closest('[data-view-art]');if(a&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){ev.preventDefault();openViewer(a.dataset.viewArt,a);}});
   window.addEventListener('popstate',closeViewer);
-  window.GZR_MEDIA_SEARCH=function(q){var query=(q||'').toLowerCase();return visible(D.files).filter(function(f){return artworkSearch(f).toLowerCase().includes(query);}).map(function(f){return {slug:'gallery-file-'+f.id,title:f.title,image:f.thumbnail,kind:'Artwork · '+artist(f.artist).name};});};
+  window.GZR_MEDIA_SEARCH=function(q){var query=(q||'').toLowerCase();return D.files.filter(function(f){return artworkSearch(f).toLowerCase().includes(query);}).map(function(f){return {slug:'gallery-file-'+f.id,title:f.title,image:f.thumbnail,mature:!!f.mature,kind:(f.mature?'NSFW artwork · ':'Artwork · ')+artist(f.artist).name};});};
 })();

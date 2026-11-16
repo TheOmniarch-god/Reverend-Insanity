@@ -1376,3 +1376,5 @@ html[data-theme="dark"] .collection-tree-group li a:hover{color:var(--tg-color-l
 .collection-mature-open:hover{filter:brightness(1.08)}
 .collection-mature-notice{border:1px dashed var(--collection-line);padding:14px 18px;margin:26px 0;font-size:13px;background:var(--tg-color-surface-2)}
 .collection-mature-notice h4{margin:0 0 8px;font:600 17px 'Poppins',sans-serif!important}
+.s-thumb-nsfw{position:relative}.s-thumb-nsfw img{filter:blur(9px) saturate(.5);transform:scale(1.1)}
+.s-nsfw{position:absolute;left:2px;bottom:2px;font:700 7px/1 'Poppins',sans-serif;letter-spacing:.08em;padding:2px 3px;border-radius:2px;background:#b3261e;color:#fff;z-index:2}
