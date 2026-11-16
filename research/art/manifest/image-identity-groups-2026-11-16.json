@@ -4,6 +4,10 @@
  "rule": "same image when both hold: mean channel difference at most 5.0 of 765, and at most 0.25% of pixels differ beyond encoder noise",
  "imageIdentityGroups": [
   [
+   "art-0521f10ea046aec9",
+   "art-719e811c70608165"
+  ],
+  [
    "art-0b118e3984cbb2e0",
    "art-e6fbeb8016e48b94"
   ],
@@ -17,8 +21,16 @@
    "art-bdd766f33fc01036"
   ],
   [
+   "art-3a1aa4145368f8d8",
+   "art-7f0958adcb46fa5b"
+  ],
+  [
    "art-3f3689ed2c922820",
    "art-f41456514fcf5f93"
+  ],
+  [
+   "art-52cedb7a769533da",
+   "art-cc098aa85ea36b91"
   ],
   [
    "art-894d1aa389226676",
@@ -29,6 +41,10 @@
    "art-da2097c036beb913"
   ],
   [
+   "art-9d781a648ae6a68f",
+   "art-b282712bb4d12e0b"
+  ],
+  [
    "art-da754e1cf0be867a",
    "art-db13e83333c6caf3"
   ],
@@ -37,6 +53,6 @@
    "art-f2d2a67a7cf4b8c0"
   ]
  ],
- "artworksInGroups": 17,
+ "artworksInGroups": 25,
  "note": "Copies stay as separate catalogue records; the grouping only lets the site say that the collection holds more than one copy of the same picture."
 }

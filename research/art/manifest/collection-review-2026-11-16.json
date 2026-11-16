@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-16",
+  "scope": "image review of the three collections the checkpoint required before publication: artist-114 (mature register, 68 imported files), artist-123 (mature register, 94 imported files after two refusals) and artist-120 (38 imported files, including five under 10 KB)",
+  "method": "contact sheets of every imported file from its published WebP derivative, one sheet per 25 files, read in order; no record, title, maturity label or category changed on the strength of the sheet alone. Individual stories and creator intent were not investigated.",
+  "sheets": "rendered locally from assets/collection (5x5 montage, 200px tiles); not committed, and regenerating them needs the derivatives, not the Drive originals",
+  "outcome": "no second refusal; no maturity label changed; no category changed",
+  "recording": [
+    {
+      "collection": "artist-114",
+      "finding": "Every file is a character illustration from the same hand: full-body portraits on black or on a grey wash, plus three wide group scenes. The collection owner's own filenames carry adult framing, and the folder keys in the mature list (114c, 114o, 114r) stay gated.",
+      "action": "kept as gated imports, no change"
+    },
+    {
+      "collection": "artist-123",
+      "finding": "Two registers in one collection. 123c/123r/123s are manhua-style Fang Yuan and Fang Zheng pages, several of them book-cover layouts with legible Chinese titling, and one file is a comic panel with English dialogue. 123w supplied the two refused corruption 4 files and is not part of this import.",
+      "action": "kept as gated imports, no change; the refusal record for corruption 4 (p1)/(p2) stands unchanged"
+    },
+    {
+      "collection": "artist-120",
+      "finding": "The five sub-10 KB files are real pictures, not placeholder thumbnails: they are small chibi/cat sketches on plain white at 380-600 px, consistent with the rest of the collection's rough-sketch register.",
+      "action": "kept, no change"
+    }
+  ],
+  "refusals_unchanged": [
+    {
+      "name": "corruption 4 (p1).jpg",
+      "sourceId": "1saB1mqO1ZFEodyB-79kc9Cxcd3ZXNayD",
+      "md5": "68efd21ce499e214baaa970728e3167a",
+      "verdict": "excluded",
+      "still_enforced_by": "scripts/verify-import-inventory.py, scripts/import-drive-batch.py, scripts/claim-download.py"
+    },
+    {
+      "name": "corruption 4 (p2).jpg",
+      "sourceId": "1MrEzxpM18qwHkgV7dUq9vG0VJ9ttCHmJ",
+      "md5": "53134a697b4f623aab96fd1ed42e355c",
+      "verdict": "excluded",
+      "still_enforced_by": "scripts/verify-import-inventory.py, scripts/import-drive-batch.py, scripts/claim-download.py"
+    }
+  ],
+  "note": "This file records what a human reviewer concluded from the pictures. It is editorial evidence, never published."
+}

@@ -209,6 +209,38 @@ def title_bases(rows):
         for row in artist_rows:
             if counts[bases[row['id']]] > 1:
                 bases[row['id']] = f"{bases[row['id']]} ({row['folderKey']})"
+
+    # A third pass across the whole queue: two different collections can hold a
+    # file of the same name and type (for example a character portrait kept by
+    # several collectors). The title still comes from the filename; the folder
+    # key only says which collection this copy came from, so no two published
+    # pages end up claiming to be the same subject by accident.
+    # Byte-identical copies are one artwork and count once: the alias follows
+    # whichever title its source record carries.
+    representatives, alias_of = [], {}
+    seen_md5 = {}
+    for row in rows:
+        if row['md5'] in seen_md5:
+            alias_of[row['id']] = seen_md5[row['md5']]
+            continue
+        seen_md5[row['md5']] = row['id']
+        representatives.append(row)
+    # The extension alone never separated these: a name reused across
+    # collections usually keeps the same extension (three portraits all called
+    # "Bai Ning Bing.jpg"). So the folder key goes on first, before the
+    # extension is ever consulted, which keeps every title naming its source
+    # collection instead of looking like a second page for the same subject.
+    counts = collections.Counter(bases[r['id']] for r in representatives)
+    for row in representatives:
+        if counts[bases[row['id']]] > 1:
+            bases[row['id']] = f"{bases[row['id']]} ({row['folderKey']})"
+    for suffix in ('folderKey', 'artist'):
+        counts = collections.Counter(bases[r['id']] for r in representatives)
+        for row in representatives:
+            if counts[bases[row['id']]] > 1:
+                bases[row['id']] = f"{bases[row['id']]} ({row[suffix]})"
+    for alias_id, source_id in alias_of.items():
+        bases[alias_id] = bases[source_id]
     return bases
 
 
