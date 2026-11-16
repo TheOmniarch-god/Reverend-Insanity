@@ -278,7 +278,18 @@ assert(N('.collection-card-mature .is-revealed'),'tap reveals the artwork on its
 assert(!w4.localStorage.getItem('ri-gallery-mature'),'tap-open is never stored as a preference');
 // The blur is a filter over the real thumbnail: one file, no unblurred twin.
 assert(/\.collection-blur img\{[^}]*filter:blur\(/.test(galleryStyles),'blur is a CSS filter on the thumbnail');
+// Light blur only: the artwork must stay recognisable, and the tile must not
+// be tinted, dimmed or desaturated. The collection is pencil work on white,
+// which a heavy blur erases completely.
+{const m=galleryStyles.match(/\.collection-blur img\{[^}]*filter:blur\((\d+)px\)/);
+ assert(m,'blur radius is a plain px value');
+ assert(Number(m[1])<=6,'blur stays light so the image is still visible (got '+m[1]+'px)');
+ const rule=galleryStyles.match(/\.collection-blur img\{[^}]*\}/)[0];
+ assert(!/saturate|brightness|grayscale|sepia|hue-rotate/.test(rule),'no colour tint or dimming on the blurred artwork');
+ assert(!/red|#[b-f]?[0-9a-f]?26|b3261e/.test(rule),'no red wash');}
+assert(!/repeating-linear-gradient\(135deg/.test(galleryStyles.split('Mature gate')[1]||''),'no hatching behind mature tiles');
 assert(/\.collection-blur\.is-revealed img\{filter:none/.test(galleryStyles),'revealing clears the filter rather than swapping the file');
+assert(!/\.collection-nsfw\{[^}]*b3261e/.test(galleryStyles),'the NSFW badge is not red');
 
 // The blur returns for a new visit.
 const domR=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true});
