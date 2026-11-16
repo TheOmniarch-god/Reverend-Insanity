@@ -163,8 +163,13 @@ render('gallery-file-art-a59dccf8ae1ad167');assert(!$('.collection-creator-sourc
 w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
 w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
 render('gallery-artist-104');
+// "Reverend Insanity artwork 17" is a source title two different artists used,
+// so its card carries the credited artist; the record that no longer shares a
+// title shows its own name instead.
+const sharedCard=$('[data-view-art="art-897af48333e6f1cc"]');
+assert.equal(sharedCard.querySelector('h4').textContent,'Reverend Insanity artwork 17 — Ullasseu','a shared source title is qualified by the credited artist');
 const creatorCard=$('[data-view-art="art-797144f9c9f3134a"]');
-assert.equal(creatorCard.querySelector('h4').textContent,'Reverend Insanity artwork 16 — Ullasseu','shared source title is qualified by the credited artist');
+assert.equal(creatorCard.querySelector('h4').textContent,'Reverend Insanity artwork 16','a title that is no longer shared is not qualified');
 creatorCard.focus();const initialPath=w.location.pathname;creatorCard.click();assert.equal(w.location.pathname,initialPath,'opening viewer does not navigate away');
 assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan and Treasure lotus');
 assert(/Creator’s project title/.test($('.art-viewer-info').textContent));
@@ -386,9 +391,11 @@ const t118=Array.from(w6.document.querySelectorAll('#gallery .collection-card h4
 assert(t118.some(t=>/ — yiul$/.test(t)),'a shared source title is qualified by the credited artist');
 assert(!t118.some(t=>/^Artwork \d+$/.test(t)),'the artist\'s own filenames name their cards instead of the import numbering');
 assert.equal(new Set(t118).size,t118.length,'artist page shows no two cards with the same caption');
-r6('gallery-file-art-4c380eb0890ef841');
+// `wu-shuai` shares its source title with eight other records across the
+// collection, so its page must state the count rather than imply a unique work.
+r6('gallery-file-wu-shuai');
 const shared=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
-assert(/gives this source title to 5 different artworks/.test(shared),'detail page states how many artworks share the title');
+assert(/gives this source title to 9 different artworks/.test(shared),'detail page states how many artworks share the title');
 assert(/none is invented/.test(shared),'and says the title is not invented');
 // Every collection in the queue has now been imported, so no artist page may
 // still describe its collection as waiting: a stale "not published yet" note on

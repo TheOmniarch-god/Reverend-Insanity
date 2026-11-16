@@ -622,8 +622,13 @@ SYNTHETIC = re.compile(
     r'|Reverend Insanity artwork \d+$'
     r'|Artwork by .+? — \d+$'
     r'|Untitled (work|study).*)')
-# A title that already states who it is by: the collection's own credit.
-CREDITED_TITLE = re.compile(r'^Artwork by \S')
+# The importer's numbering. "Artwork by pakawad — 92" is not a title: it is a
+# queue position, and the file it numbers is usually named ("Wu Shuai.jpeg").
+# A title like "Artwork by mc人祖 — Gu House 3" is different: it names a
+# category the collection grouped by, which the filename may not repeat.
+NUMBER_ONLY = re.compile(r'^(Artwork by .+?|Artwork|Reverend Insanity artwork)'
+                         r'\s*[—–-]\s*[A-Za-z]*\d+$'
+                         r'|^(Artwork|Reverend Insanity artwork)\s+\d+$')
 
 LEAKED_SUFFIX = re.compile(r'\(\d{3}[a-z]\)|\((jpg|jpeg|png|webp|jfif|PNG|JPG)\)')
 
@@ -782,7 +787,12 @@ def main(apply=False):
         # credited artist beside it and the creator's project title on the
         # artwork page. Replacing it with the filename would throw away a fact.
         never_named = (AWAITING_REVIEW == (f.get('classificationEvidence') or '')
-                       or bool(LEAKED_SUFFIX.search(f['title'])))
+                       or bool(LEAKED_SUFFIX.search(f['title']))
+                       or (bool(NUMBER_ONLY.match(f['title']))
+                           # A record whose creator project title is recorded
+                           # keeps its collection number on the card; the
+                           # gallery shows the creator's own title beside it.
+                           and not f.get('creatorTitle')))
         if never_named:
             new_title = display_title(base, page, comic, artist_name, folder)
         else:
