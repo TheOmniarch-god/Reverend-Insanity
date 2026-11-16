@@ -63,10 +63,29 @@
   ['Qin Bai Sheng','Duke Long','Chu Du','Bing Sai Chuan','Feng Jin Huang','Shen Cui','Ge Yao','Purple Mountain','Qiao Si Liu','Liu Shu Xian','Shen Cong Sheng','Tai Bai Yun Sheng','Thunder Ghost True Monarch','Verdant Great Sun','Fairy Zi Wei','Bai Zu','Blazing Heaven Demoness','Dong Fang Chang Fan','Fang Gong','Fang Di Chang','He Chun Qiu','Lady White Rabbit','Li Xiao Bai','Lu Wei Yin','Old Ancestor Xue Hu','Shen Shang','Zhan Bu Du'].forEach(function(n){subjectKinds[n]='characters';});
   ['Mao Li Qiu','Zuo Ye Hui','Di Zang Sheng','Qing Chou'].forEach(function(n){subjectKinds[n]='beasts';});
   subjectKinds['Yi Tian Mountain']='locations';subjectKinds['Eighty-Eight True Yang Building']='gu-houses';
+  // Fallback for the long tail of subjects that only appear on a handful of
+  // files. Without a kind, a subject gets no subcategory entry and its page
+  // is reachable only by direct link. This resolves only the cases the naming
+  // makes unambiguous and returns null for everything else, so a name is
+  // never classified on a guess. scripts/verify-art-catalogue.py lists every
+  // unresolved name for editorial review.
+  function subjectKindOf(name){
+    if(Object.prototype.hasOwnProperty.call(subjectKinds,name))return subjectKinds[name];
+    // "X Gu" names a Gu worm. The collection already treats creature-like Gu
+    // this way (Air Bubble Fish Gu is filed under Gu), so the suffix decides.
+    if(/Gu$/.test(name))return 'gu';
+    if(/ (Mountain|Valley|River|Cave|Pool|City|Pavilion|Tower|Hall|Palace|Realm|Cemetery|Battlefield|Door|Stage)$/.test(name))return 'locations';
+    if(/ (Blessed Land|Sacred Land)$/.test(name))return 'locations';
+    // Honorifics are unambiguous for a person in this setting.
+    if(/^(Fairy|Lady|Daoist|Old Ancestor|Great Grandmaster) /.test(name))return 'characters';
+    if(/ Land Spirit$/.test(name))return 'characters';
+    return null;
+  }
+  window.GZR_SUBJECT_KIND=subjectKindOf;
   function heading(title,extra,kind){return '<div class="collection-heading'+(kind?' '+e(kind):'')+'"><h3>'+e(title)+'</h3>'+(extra||'')+'</div>';}
   function subjects(files){return Array.from(new Set(files.flatMap(function(f){return f.subjects;}))).sort(function(a,b){return a.localeCompare(b);});}
   function subjectIndex(files,kind){
-    var names=subjects(files).filter(function(n){return !kind||subjectKinds[n]===kind;});
+    var names=subjects(files).filter(function(n){return !kind||subjectKindOf(n)===kind;});
     if(!names.length)return '';
     var groups={};names.forEach(function(n){var key=n[0].toUpperCase();(groups[key]=groups[key]||[]).push(n);});
     return '<section class="collection-subcategories"><h3>Subcategories</h3><p>This collection has '+names.length+' subject subcategories. Counts refer to available image files.</p><div class="collection-subcategory-columns">'+Object.keys(groups).sort().map(function(g){return '<section><h4>'+e(g)+'</h4><ul>'+groups[g].map(function(n){return '<li>'+link('gallery-subject-'+slug(n),'Images of '+n)+' <small>('+files.filter(function(f){return f.subjects.includes(n);}).length+' F)</small></li>';}).join('')+'</ul></section>';}).join('')+'</div></section>';
