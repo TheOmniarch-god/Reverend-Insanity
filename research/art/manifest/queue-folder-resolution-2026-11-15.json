@@ -191,12 +191,14 @@
       "children": [
         {"id": "19q7XKcM5wcqILVR0kCky99HninWaYZVO", "name": "chibi", "entries": 19, "imageFiles": 19},
         {"id": "1iLvfZItvZy29uKHlmXwE4YUvuN7coMre", "name": "random shit", "entries": 1, "imageFiles": 1},
-        {"id": "1ASVY5ZdJOw0643P7hFnHIpT33WvWm9V9", "name": "WARNING !!!", "entries": 5, "imageFiles": 5, "reviewRequired": "content/rights review before import or public exposure"}
+        {"id": "1ASVY5ZdJOw0643P7hFnHIpT33WvWm9V9", "name": "WARNING !!!", "entries": 5, "imageFiles": 5, "reviewRequired": "content/rights review before import or public exposure", "reviewOutcome": {"reviewed": "2026-11-15", "gated": ["corruption.jpg", "corruption 2.jpg", "corruption 3.jpg"], "excluded": ["corruption 4 (p1).jpg", "corruption 4 (p2).jpg"], "decision": "3 files import behind the mature gate; 2 files are not publishable at any label and are recorded in excluded-artwork.json", "policy": "research/art/mature-content-policy.md"}}
       ],
       "eligibleImageFiles": 103,
       "folderLinkResolved": true,
       "notes": [
-        "The 'WARNING !!!' child holds five files named corruption*.jpg. They are counted in the inventory but must not be imported into public assets without individual content and rights review."
+        "The 'WARNING !!!' child holds five files named corruption*.jpg. All five were opened and reviewed on 2026-11-15: three are gated as mature, two are excluded from publication entirely.",
+        "Re-inventoried from Drive on 2026-11-15: 103 eligible image files = 78 root images + chibi 19 + random shit 1 + WARNING !!! 5. The earlier 81 figure is the root entry count, which includes the three child folders.",
+        "The folder is not single-author work: the Great Love 6 portrait is watermarked 私人稿件 - 燃海, a private commission by 燃海. Per-image credits from the artwork override the folder credit."
       ]
     },
     {

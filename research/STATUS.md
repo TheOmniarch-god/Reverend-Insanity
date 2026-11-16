@@ -1,4 +1,13 @@
-# Project status — confirmed 2026-11-15 (version 4)
+# Project status — confirmed 2026-11-15 (version 5)
+
+> **Version 5 changes (this session).** The mature-content gate is built and
+> tested, and `artist-123` (少爷佳) is inventoried from Drive. Its `WARNING !!!`
+> folder was reviewed file by file: three files are gated as mature, two are
+> **excluded from publication at any label**. See
+> `research/art/mature-content-policy.md` and
+> `research/art/manifest/excluded-artwork.json`. Nothing is imported into the
+> published catalogue yet; the site still serves the 1,678 records of the
+> `c2487f52` deployment.
 
 Private editorial handoff. This file is deliberately outside the published
 website; `scripts/export-pages.cjs` exports only an allowlisted `dist/` tree.

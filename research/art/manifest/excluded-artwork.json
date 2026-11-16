@@ -1,0 +1,30 @@
+{
+  "note": "Artwork reviewed and refused publication. Files listed here are never staged, converted, catalogued or routed, at any maturity label. Kept so the review is auditable rather than silent. Private editorial record; never published.",
+  "scope": "content review of the artist-123 (少爷佳) source folder, 2026-11-15",
+  "files": [
+    {
+      "sourceId": "1saB1mqO1ZFEodyB-79kc9Cxcd3ZXNayD",
+      "name": "corruption 4 (p1).jpg",
+      "artist": "artist-123",
+      "folderKey": "123w",
+      "md5": "68efd21ce499e214baaa970728e3167a",
+      "size": 106484,
+      "dimensions": [1080, 1440],
+      "verdict": "excluded",
+      "reason": "Sexualised depiction of a childlike-coded figure: underwear with visible nipples, bodily fluid, sexualised expression, sex toy. Not publishable at any maturity label.",
+      "decided": "2026-11-15"
+    },
+    {
+      "sourceId": "1MrEzxpM18qwHkgV7dUq9vG0VJ9ttCHmJ",
+      "name": "corruption 4 (p2).jpg",
+      "artist": "artist-123",
+      "folderKey": "123w",
+      "md5": "53134a697b4f623aab96fd1ed42e355c",
+      "size": 109693,
+      "dimensions": [1080, 1440],
+      "verdict": "excluded",
+      "reason": "Same sequence as (p1) and more explicit. Sexualised depiction of a childlike-coded figure; not publishable at any maturity label.",
+      "decided": "2026-11-15"
+    }
+  ]
+}

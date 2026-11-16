@@ -14,7 +14,28 @@
   var url = function(id){return '/wiki/'+id+'/';};
   var link = function(id,title){return '<a href="'+url(id)+'">'+e(title)+'</a>';};
   var artist = function(id){return D.artists.find(function(a){return a.id===id;});};
-  var count = function(id){return D.files.filter(function(f){return f.artist===id;}).length;};
+  var count = function(id){return visible(D.files).filter(function(f){return f.artist===id;}).length;};
+  // Works imported from a mature room stay in the catalogue so the record is
+  // never lost, but they are not browsable anywhere by default. Enabling the
+  // gate is a deliberate, session-local act: the preference lives in
+  // localStorage under one key and never enters the published data.
+  var MATURE_KEY = 'ri-gallery-mature';
+  // Confirmation is deliberately in memory only: a reload forgets it.
+  var confirmed = {};
+  function mature(f){return !!(f && f.mature);}
+  function visible(files){return gateOpen()?files.slice():files.filter(function(f){return !mature(f);});}
+  function gateOpen(){
+    try{return window.localStorage.getItem(MATURE_KEY)==='open';}catch(err){return false;}
+  }
+  function setGate(open){
+    try{ if(open)window.localStorage.setItem(MATURE_KEY,'open'); else window.localStorage.removeItem(MATURE_KEY); }catch(err){}
+  }
+  function matureNotice(count,what){
+    if(!count)return '';
+    return '<section class="collection-mature-notice" aria-labelledby="mature-notice-title"><h4 id="mature-notice-title">'+count+' '+(what||'artwork files')+' held behind the mature gate</h4>'+
+      '<p>These were imported from a source folder the collection owner labelled as mature. They are kept out of ordinary browsing, search, counts and the artwork viewer until this browser opts in, and each file is still opened behind a confirmation.</p>'+
+      '<p><button type="button" class="collection-mature-open" data-mature="open">Show mature artwork in this browser</button></p></section>';
+  }
   // Collection numbers stay on cards. A creator project title or provisional
   // related subjects give the opened artwork useful context without inventing a scene.
   function artworkName(f){
@@ -34,7 +55,7 @@
   }
   function artworkSearch(f){return f.title+' '+(f.creatorTitle||'')+' '+(f.creatorAssetTitle||'')+' '+(f.creatorScene||'')+' '+(f.collectionSeries||'')+' '+f.subjects.join(' ')+' '+artist(f.artist).name;}
   function image(f,full,style){return '<img src="'+e(full?f.image:f.thumbnail)+'" alt="'+e(full?artworkName(f).name+' — '+f.title:f.title)+'"'+(style?' style="'+style+'"':'')+' loading="lazy" decoding="async">';}
-  function cards(files){return '<div class="collection-grid">'+files.map(function(f){var ratio=Math.max(.5,Math.min(2.4,f.dimensions[0]/f.dimensions[1]));return '<article class="collection-card" style="--art-ratio:'+ratio+'"><a class="collection-picture" data-view-art="'+e(f.id)+'" href="'+url('gallery-file-'+f.id)+'">'+image(f,false)+'<div class="collection-caption"><h4>'+e(f.title)+'</h4><p>'+e(artist(f.artist).name)+'</p><small>'+f.dimensions.join(' × ')+'</small>'+(f.method==='collection-labelled AI'?'<small>AI-labelled</small>':'')+(/^gallery-volume-[1-6]$/.test(current)?'<small>'+(f.volume===current.slice(8)?'Volume in collection filename':'Related subject · scene unverified')+'</small>':'')+'</div></a></article>';}).join('')+'</div>';}
+  function cards(files){return '<div class="collection-grid">'+files.map(function(f){var ratio=Math.max(.5,Math.min(2.4,f.dimensions[0]/f.dimensions[1]));var held=mature(f)&&!confirmed[f.id];return '<article class="collection-card'+(held?' collection-card-mature':'')+'" style="--art-ratio:'+ratio+'"><a class="collection-picture" data-view-art="'+e(f.id)+'" href="'+url('gallery-file-'+f.id)+'">'+(held?'<div class="collection-mature-tile"><span>Mature</span><small>Click for a warning and a confirmation</small></div>':image(f,false))+'<div class="collection-caption"><h4>'+e(held?'Mature artwork · '+f.title:f.title)+'</h4><p>'+e(f.creatorCredit||artist(f.artist).name)+'</p><small>'+f.dimensions.join(' × ')+'</small>'+(f.creatorCredit?'<small>Credit on the artwork</small>':'')+(f.method==='collection-labelled AI'?'<small>AI-labelled</small>':'')+(held?'<small>Requires confirmation</small>':'')+(/^gallery-volume-[1-6]$/.test(current)?'<small>'+(f.volume===current.slice(8)?'Volume in collection filename':'Related subject · scene unverified')+'</small>':'')+'</div></a></article>';}).join('')+'</div>';}
   function source(a){var id=a.folderId||a.tierFolderId;return '<a href="https://drive.google.com/drive/folders/'+e(id)+'" target="_blank" rel="noopener">'+(a.folderId?'Open artist source folder':'Find folder in source tier')+' ↗</a>';}
   function volumeFiles(v){return D.files.filter(function(f){return f.volume==='volume-'+v.number || (!f.volume && f.subjects.some(function(subject){return v.subjects.includes(subject);}));});}
   function volumeTitle(v){return 'Volume '+v.number+': '+v.title;}
@@ -73,7 +94,7 @@
   function home(){
     var featuredOrder=['轮回画室丶不修','OSOT','TOUZI','Ullasseu','diouer','瑞光Pro','pakawad','春天'];
     var covers={'轮回画室丶不修':'limitless','OSOT':'footless-bird','TOUZI':'volume-one-duel','Ullasseu':'ordinary-abyss','diouer':'bai-ning-bing-study','瑞光Pro':'art-119682e8c6894298','pakawad':'pakawad-limitless','春天':'chuntian-bai-ning-bing'};
-    var featured=featuredOrder.map(function(n){var a=D.artists.find(function(a){return a.name===n&&!a.ai;});var f=D.files.find(function(x){return a&&x.id===covers[n]&&x.artist===a.id;});if(!a||!f)return '';return '<a href="'+url('gallery-'+a.id)+'" class="collection-feature">'+image(f,false)+'<strong>Images by '+e(a.name)+'</strong></a>';}).join('');
+    var featured=featuredOrder.map(function(n){var a=D.artists.find(function(a){return a.name===n&&!a.ai;});var f=D.files.find(function(x){return a&&x.id===covers[n]&&x.artist===a.id&&!mature(x);});if(!a||!f)return '';return '<a href="'+url('gallery-'+a.id)+'" class="collection-feature">'+image(f,false)+'<strong>Images by '+e(a.name)+'</strong></a>';}).join('');
     var catN=function(id){return D.files.filter(function(f){return f.categories.includes(id);}).length;};
     var item=function(it){return '<li>'+link(it.id,it.title)+'<small>'+it.n+'</small></li>';};
     var groups=[
@@ -98,15 +119,43 @@
       {title:'Other collections',children:[
         {id:'gallery-others',title:'Others',n:catN('others')},
         {id:'gallery-ai',title:'AI-labelled artwork',n:catN('ai')},
-        {id:'gallery-recent',title:'All imported artwork',n:D.files.length}
+        {id:'gallery-recent',title:'All imported artwork',n:visible(D.files).length},
+        {id:'gallery-mature',title:'Mature artwork (gated)',n:D.files.filter(mature).length}
       ]}
     ];
     var tree='<div class="collection-tree-columns">'+groups.map(function(g){var head=g.id?link(g.id,g.title):e(g.title);return '<section class="collection-tree-group"><h4>'+head+'</h4>'+(g.children.length?'<ul>'+g.children.map(item).join('')+'</ul>':'')+'</section>';}).join('')+'</div>';
-    return heading('Featured artists',link('gallery-artists','All artists →'))+'<div class="collection-featured">'+featured+'</div>'+heading('Categories','','collection-categories-heading')+tree+heading('Recent uploads',link('gallery-recent','All uploads →'))+cards(D.files.slice(-6));
+    return heading('Featured artists',link('gallery-artists','All artists →'))+'<div class="collection-featured">'+featured+'</div>'+heading('Categories','','collection-categories-heading')+tree+heading('Recent uploads',link('gallery-recent','All uploads →'))+cards(visible(D.files).slice(-6))+matureNotice(D.files.filter(mature).length);
+  }
+  // A mature file is never rendered until this browser has both opened the
+  // gate page and pressed through a confirmation on this specific artwork.
+  function matureInterstitial(f){
+    var a=artist(f.artist);
+    return '<div class="collection-mature-gate"><p class="collection-overline">MATURE CONTENT</p><h3>This artwork is held behind the mature gate</h3>'+
+      '<p>It was imported from a source folder the collection owner labelled as mature. It may depict nudity, sexual content, or adult themes.</p>'+
+      '<dl><dt>Collection</dt><dd>'+e(f.title)+'</dd><dt>Credited collection</dt><dd>'+e(a?a.name:'Unresolved')+'</dd><dt>Original dimensions</dt><dd>'+f.dimensions.join(' × ')+'</dd></dl>'+
+      '<p>Opening it is a choice you make for this page load only. Nothing about your choice for this file is stored.</p>'+
+      (gateOpen()?'<p><button type="button" class="collection-mature-open" data-mature="confirm" data-file="'+e(f.id)+'">I understand — show this artwork</button> <button type="button" class="collection-mature-open" data-mature="close">Turn the mature gate off</button></p>'
+        :'<p><button type="button" class="collection-mature-open" data-mature="room">Open the mature gate settings</button></p>')+
+      '<p class="collection-note">'+link('gallery','Back to the gallery')+'</p></div>';
+  }
+  // The gate room: the only place mature files are listed, and even here the
+  // tiles stay inert until the browser has opted in.
+  function matureRoom(){
+    var held=D.files.filter(mature),open=gateOpen(),a;
+    var head='<section class="collection-mature-gate"><p class="collection-overline">MATURE GATE</p><h3>Mature artwork</h3>'+
+      '<p>'+held.length+' imported '+(held.length===1?'file sits':'files sit')+' behind this gate. They stay out of the gallery home, category and artist pages, subject pages, Recent uploads, artwork search and the artwork viewer unless you opt in here.</p>'+
+      '<p>This gate covers adult material only. It is not a general nuisance filter: artwork depicting sexualised minors is excluded from publication entirely and is not reachable from this page or any other.</p>'+
+      '<p class="collection-mature-state" role="status">'+(open?'This browser currently shows mature artwork.':'This browser is not showing mature artwork.')+'</p>'+
+      '<p>'+(open?'<button type="button" class="collection-mature-open" data-mature="close">Turn the mature gate off in this browser</button>':'<button type="button" class="collection-mature-open" data-mature="open">I am 18 or over — show mature artwork in this browser</button>')+'</p>'+
+      '<p class="collection-note">The choice is stored only in this browser’s local storage. It is never sent, published, or attached to any artwork record. Every mature file still opens behind its own confirmation.</p></section>';
+    if(!held.length)return head+'<p>No mature artwork has been imported yet. Source folders are still being reviewed.</p>'+heading('About this gate','')+'<p class="collection-note">When a source folder is found to contain adult material, its files are imported with a mature flag so nothing is lost from the record, and they appear here instead of in ordinary browsing.</p>';
+    if(!open)return head;
+    a=held.slice();
+    return head+heading('Files behind this gate','<span>'+a.length+' confirmed-eligible</span>')+cards(a);
   }
   function detail(f){
     var a=artist(f.artist);
-    return '<div class="collection-detail">'+('<a class="collection-original" data-view-art="'+e(f.id)+'" href="'+e(f.image)+'" target="_blank" rel="noopener">'+image(f,true)+'</a>')+'<aside><p class="collection-overline">REVEREND INSANITY · '+e(f.format)+'</p>'+artworkNaming(f)+'<p>Art: '+link('gallery-'+a.id,a.name)+'</p><dl><dt>Collection</dt><dd>Kolev/KolevXD</dd><dt>Volume</dt><dd>'+(f.volume?link('gallery-'+f.volume,'Volume '+f.volume.slice(7))+' · source filename; not text-verified':'Not yet assigned')+'</dd><dt>Creation method</dt><dd>'+e(f.method)+'</dd><dt>Source tier</dt><dd>'+e(a.tier)+' · collection label, not a quality rating</dd><dt>Original dimensions</dt><dd>'+f.dimensions.join(' × ')+'</dd><dt>Content notes</dt><dd>'+e(f.contentWarnings.join(', ')||'No warning recorded; review is not a safety guarantee')+'</dd></dl>'+(f.chapterLabel?'<p class="collection-note">Source filename references Chapter '+f.chapterLabel+'. Not text-verified; no chapter gallery is created.</p>':'')+'<p><a href="https://drive.google.com/file/d/'+e(f.sourceId)+'/view" target="_blank" rel="noopener">View original Drive file ↗</a></p><p>'+source(a)+'</p>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?'<p><a class="collection-creator-source" href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">View matched creator post ↗</a></p><p class="collection-note">The image has been visually matched to this creator post; other details may remain provisional.</p>':'')+'<p class="collection-note">Credit follows the source folder. Artwork rights remain with their respective holders; no new licence is asserted.</p>'+(f.hideOriginalFilename?'<p class="collection-note">Original filename withheld here to avoid spoilers.</p>':'<p class="collection-note">Original filename: '+e(f.originalFilename)+'</p>')+'</aside></div>'+heading('Related subjects')+(f.classificationEvidence?(f.creatorSource?'<p class="collection-note">Some subject and category labels may still be provisional, even where a creator post is matched.</p>':'<p class="collection-note">Subject and category labels are based on collection filenames or folder labels and image review; they are not independently verified against the artist’s original posts.</p>'):'')+subjectIndex([f])+(f.related.length?heading('Related versions & works')+cards(D.files.filter(function(x){return f.related.includes(x.id);})):'');
+    return '<div class="collection-detail">'+('<a class="collection-original" data-view-art="'+e(f.id)+'" href="'+e(f.image)+'" target="_blank" rel="noopener">'+image(f,true)+'</a>')+'<aside><p class="collection-overline">REVEREND INSANITY · '+e(f.format)+'</p>'+artworkNaming(f)+'<p>Art: '+link('gallery-'+a.id,a.name)+'</p>'+(f.creatorCredit?'<p><strong>Artist credit on the artwork: '+e(f.creatorCredit)+'</strong></p><p class="collection-note">The source folder files this under '+e(a.name)+', but the artwork itself is signed or watermarked to '+e(f.creatorCredit)+' as a private commission. The signature is used here; the folder credit is not treated as attribution.</p>':'')+'<dl><dt>Collection</dt><dd>Kolev/KolevXD</dd><dt>Volume</dt><dd>'+(f.volume?link('gallery-'+f.volume,'Volume '+f.volume.slice(7))+' · source filename; not text-verified':'Not yet assigned')+'</dd><dt>Creation method</dt><dd>'+e(f.method)+'</dd><dt>Source tier</dt><dd>'+e(a.tier)+' · collection label, not a quality rating</dd><dt>Original dimensions</dt><dd>'+f.dimensions.join(' × ')+'</dd><dt>Content notes</dt><dd>'+e(f.contentWarnings.join(', ')||'No warning recorded; review is not a safety guarantee')+'</dd></dl>'+(f.chapterLabel?'<p class="collection-note">Source filename references Chapter '+f.chapterLabel+'. Not text-verified; no chapter gallery is created.</p>':'')+'<p><a href="https://drive.google.com/file/d/'+e(f.sourceId)+'/view" target="_blank" rel="noopener">View original Drive file ↗</a></p><p>'+source(a)+'</p>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?'<p><a class="collection-creator-source" href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">View matched creator post ↗</a></p><p class="collection-note">The image has been visually matched to this creator post; other details may remain provisional.</p>':'')+'<p class="collection-note">Credit follows the source folder. Artwork rights remain with their respective holders; no new licence is asserted.</p>'+(f.hideOriginalFilename?'<p class="collection-note">Original filename withheld here to avoid spoilers.</p>':'<p class="collection-note">Original filename: '+e(f.originalFilename)+'</p>')+'</aside></div>'+heading('Related subjects')+(f.classificationEvidence?(f.creatorSource?'<p class="collection-note">Some subject and category labels may still be provisional, even where a creator post is matched.</p>':'<p class="collection-note">Subject and category labels are based on collection filenames or folder labels and image review; they are not independently verified against the artist’s original posts.</p>'):'')+subjectIndex([f])+(f.related.length?heading('Related versions & works')+cards(D.files.filter(function(x){return f.related.includes(x.id);})):'');
   }
   var emptyKnowledge={
     ranks:{h:'Gu Masters & ranks',p:'Power in 蛊真人 is measured in 转 (revolves/ranks) — from 一转 (first revolve, beyond which no one without an opened aperture qualifies as a Gu Master) through to 九转, with legendary powers (大道) and the world’s rarest masters above them, the Venerables (尊者). Each revolve deepens a Master’s primeval essence and the quality of Gu they can refine and control. The story itself introduces the ranking system and inherited ranks in its early chapters (this wiki’s Chapter 7 brief covers rank inheritances), but the full rank table has not yet been cited on this wiki.'},
@@ -119,10 +168,11 @@
   function page(sl){
     if(sl==='gallery')return home();
     if(sl==='gallery-artists')return artistDirectory();
-    if(sl.startsWith('gallery-file-')){var f=D.files.find(function(x){return 'gallery-file-'+x.id===sl;});return f?detail(f):'<p>Artwork not found.</p>';}
-    var files=D.files.slice(),intro='',a;
+    if(sl==='gallery-mature')return matureRoom();
+    if(sl.startsWith('gallery-file-')){var f=D.files.find(function(x){return 'gallery-file-'+x.id===sl;});return f?(mature(f)&&!confirmed[f.id]?matureInterstitial(f):detail(f)):'<p>Artwork not found.</p>';}
+    var files=visible(D.files),intro='',a;
     if(sl.startsWith('gallery-artist-')){
-      a=artist(sl.slice(8));files=files.filter(function(f){return f.artist===a.id;});
+      a=artist(sl.slice(8));files=visible(files).filter(function(f){return f.artist===a.id;});
       var cover=files[0], portrait=a.profileImage|| (cover&&cover.thumbnail), socials=(a.socials||[]).filter(function(s){return /^https:\/\//.test(s.url);}).map(socialLink).join('');
       // Profile images are local reviewed assets. Fallback artwork is labelled, never represented as a portrait.
       var visual=portrait?'<figure class="collection-artist-visual"><img src="'+e(portrait)+'" alt="'+e(a.profileImage?'Profile image for '+a.name:'Artwork from '+a.name+' collection')+'"><figcaption>'+ (a.profileImage?'Artist profile image':'Collection artwork · profile image unverified')+'</figcaption></figure>':'';
@@ -143,18 +193,18 @@
     }else if(D.eventCollections.some(function(c){return 'gallery-'+c.id===sl;})){
       var event=D.eventCollections.find(function(c){return 'gallery-'+c.id===sl;});files=files.filter(function(f){return event.files.includes(f.id);});intro='<p>'+e(event.description)+'</p>';
     }else if(sl.startsWith('gallery-subject-')){files=files.filter(function(f){return f.subjects.some(function(s){return 'gallery-subject-'+slug(s)===sl;});});
-    }else if(sl!=='gallery-recent'){var cat=D.categories.find(function(c){return 'gallery-'+c.id===sl;});if(cat){files=files.filter(function(f){return f.categories.includes(cat.id);});intro='<p>'+e(cat.description)+'.</p>'+(cat.id==='ai'?'<p class="collection-note">“AI” is a label supplied by the collection folder, not an independent judgement of the image. These files also appear under their depicted subjects.</p>':'')+(files.length===0?emptyBackground(cat.id):'');}}
+    }else if(sl==='gallery-recent'){files=visible(D.files);}else{var cat=D.categories.find(function(c){return 'gallery-'+c.id===sl;});if(cat){files=files.filter(function(f){return f.categories.includes(cat.id);});intro='<p>'+e(cat.description)+'.</p>'+(cat.id==='ai'?'<p class="collection-note">“AI” is a label supplied by the collection folder, not an independent judgement of the image. These files also appear under their depicted subjects.</p>':'')+(files.length===0?emptyBackground(cat.id):'');}}
     var isArtist=sl.startsWith('gallery-artist-');
     return intro+(isArtist?artistCategoryFilters(files):sl.startsWith('gallery-subject-')?'':subjectIndex(files,cat?cat.id:null))+heading(/^gallery-volume-[1-6]$/.test(sl)?'Related artwork':'Media in this collection')+'<label class="collection-search">Search this collection<input id="collection-file-search" type="search" placeholder="Title, subject or artist…"></label><p id="collection-result-count" role="status"></p><div id="collection-results" data-files="'+e(files.map(function(f){return f.id;}).join(','))+'"></div>'+(isArtist?artistNavigation(files):'');
   }
-  window.renderImagesGallery=function(sl){current=sl||'gallery';return '<section class="collection-library"><div class="collection-warning"><span>Art includes later-story scenes and fan interpretations.</span></div><div id="collection-body">'+page(current)+'</div><p class="collection-footer">KolevXD’s Art Collection · '+D.artists.length+' artist folders indexed · '+D.files.length+' images available. Importing is ongoing. '+ '<a href="https://drive.google.com/drive/folders/'+D.rootId+'" target="_blank" rel="noopener">Browse source collection ↗</a></p></section>';};
-  function fillFiles(q){var el=document.getElementById('collection-results');if(!el)return;var ids=el.dataset.files.split(',');var files=D.files.filter(function(f){return ids.includes(f.id)&&(!el.dataset.category||f.categories.includes(el.dataset.category))&&artworkSearch(f).toLowerCase().includes((q||'').toLowerCase());});document.getElementById('collection-result-count').textContent=files.length+' imported image files';el.innerHTML=files.length?cards(files):(q||el.dataset.category?'<div class="collection-empty"><h4>No artwork matches these filters</h4><p>Try another category or search term.</p></div>':'<div class="collection-empty"><h4>No imported artwork here yet</h4><p>The category is part of the agreed structure. Source review and importing are still in progress; this does not mean the source folder has no artwork.</p>'+link('gallery','Back to Gallery')+'</div>');}
+  window.renderImagesGallery=function(sl){current=sl||'gallery';return '<section class="collection-library"><div class="collection-warning"><span>Art includes later-story scenes and fan interpretations.</span></div><div id="collection-body">'+page(current)+'</div><p class="collection-footer">KolevXD’s Art Collection · '+D.artists.length+' artist folders indexed · '+visible(D.files).length+' images available.'+(D.files.length-visible(D.files).length?' ('+(D.files.length-visible(D.files).length)+' more behind the '+link('gallery-mature','mature gate')+')':'')+' Importing is ongoing. '+ '<a href="https://drive.google.com/drive/folders/'+D.rootId+'" target="_blank" rel="noopener">Browse source collection ↗</a></p></section>';};
+  function fillFiles(q){var el=document.getElementById('collection-results');if(!el)return;var ids=el.dataset.files.split(',');var files=visible(D.files).filter(function(f){return ids.includes(f.id)&&(!el.dataset.category||f.categories.includes(el.dataset.category))&&artworkSearch(f).toLowerCase().includes((q||'').toLowerCase());});document.getElementById('collection-result-count').textContent=files.length+' imported image files';el.innerHTML=files.length?cards(files):(q||el.dataset.category?'<div class="collection-empty"><h4>No artwork matches these filters</h4><p>Try another category or search term.</p></div>':'<div class="collection-empty"><h4>No imported artwork here yet</h4><p>The category is part of the agreed structure. Source review and importing are still in progress; this does not mean the source folder has no artwork.</p>'+link('gallery','Back to Gallery')+'</div>');}
   window.renderArticleArtLinks=function(article){
-    var files=D.files.filter(function(f){return f.subjects.some(function(s){return s.toLowerCase()===article.t.toLowerCase();});});
+    var files=visible(D.files).filter(function(f){return f.subjects.some(function(s){return s.toLowerCase()===article.t.toLowerCase();});});
     if(!files.length)return '';
     return '<section class="collection-article-link"><h3>Images</h3><p>'+link('gallery-subject-'+slug(article.t),'Browse '+files.length+' imported image files of '+article.t)+' <small>Artwork may reveal later-story events. Gallery coverage is separate from translation progress.</small></p></section>';
   };
-  window.mountImagesGallery=function(){fillDirectory('');fillFiles('');};
+  window.mountImagesGallery=function(){fillDirectory('');fillFiles('');bindMatureControls();};
   document.addEventListener('input',function(ev){if(ev.target.id==='collection-artist-search')fillDirectory(ev.target.value);if(ev.target.id==='collection-file-search')fillFiles(ev.target.value);});
   document.addEventListener('click',function(ev){var button=ev.target.closest('[data-artist-category]');if(!button)return;var results=document.getElementById('collection-results');if(!results)return;results.dataset.category=button.dataset.artistCategory;document.querySelectorAll('[data-artist-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});fillFiles((document.getElementById('collection-file-search')||{}).value||'');});
 
@@ -162,6 +212,7 @@
   function closeViewer(){if(!viewer)return;if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});viewer.close();viewer.remove();viewer=null;if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
   function showArtwork(){
     var f=D.files.find(function(f){return f.id===sequence[position];});if(!f)return;
+    if(mature(f)&&!confirmed[f.id]){viewer.querySelector('.art-viewer-stage').innerHTML='<div class="collection-mature-tile"><span>Mature</span><small>Open this file from its detail page to see the warning</small></div>';viewer.querySelector('.art-viewer-info').innerHTML='<h3>Mature artwork held</h3><p>'+link('gallery-mature','Open the mature gate settings')+'</p>';return;}
     viewer.querySelector('.art-viewer-stage').innerHTML='<img src="'+e(f.image)+'" alt="'+e(artworkName(f).name+' — '+f.title)+'">';
     viewer.querySelector('.art-viewer-info').innerHTML=artworkNaming(f)+'<p>Art: '+link('gallery-'+f.artist,artist(f.artist).name)+'</p><p>'+f.dimensions.join(' × ')+' · '+(position+1)+' / '+sequence.length+'</p><p>'+link('gallery-file-'+f.id,'Artwork details & source')+' · <a href="'+e(f.image)+'" target="_blank" rel="noopener">Open image</a>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?' · <a href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">Creator post ↗</a>':'')+'</p><p class="collection-note">Rights remain with their respective holders. No licence or permission is inferred.</p>';
     viewer.querySelector('[data-view-prev]').disabled=sequence.length<2;viewer.querySelector('[data-view-next]').disabled=sequence.length<2;
@@ -177,7 +228,39 @@
     viewer.addEventListener('click',function(ev){if(ev.target.closest('[data-view-close]'))closeViewer();else if(ev.target.closest('[data-view-prev],[data-view-next]')){position=(position+(ev.target.closest('[data-view-prev]')?-1:1)+sequence.length)%sequence.length;showArtwork();}else if(ev.target.closest('[data-view-full]')){if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen().catch(function(){});}else if(viewer.requestFullscreen)viewer.requestFullscreen().catch(function(){});}else if(ev.target.closest('a')&&!ev.target.closest('a[target]'))closeViewer();});
     viewer.showModal();viewer.querySelector('[data-view-close]').focus();
   }
+  // Mature gate controls. Re-rendering the current route keeps every other
+  // surface consistent instead of patching tiles one at a time.
+  function rerender(){
+    if(!window.renderImagesGallery)return;
+    var body=document.getElementById('collection-body');
+    if(body)body.innerHTML=page(current);
+    if(window.mountImagesGallery)window.mountImagesGallery();
+  }
+  function gateControl(ev){
+    var gate=ev.currentTarget;
+    ev.preventDefault();
+    var action=gate.getAttribute('data-mature');
+    if(action==='open'){setGate(true);rerender();return;}
+    if(action==='close'){setGate(false);rerender();return;}
+    if(action==='room'){if(window.go)window.go('gallery-mature');else location.href=url('gallery-mature');return;}
+    if(action==='confirm'){
+      var target=D.files.find(function(f){return f.id===gate.getAttribute('data-file');});
+      if(!target)return;
+      confirmed[target.id]=true;
+      rerender();
+    }
+  }
+  // Bind the gate controls to the nodes that actually exist after a render.
+  // Doing it here keeps the controls working whatever routed the page, instead
+  // of depending on one delegated listener catching the event.
+  function bindMatureControls(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mature]'),function(el){
+      if(el._matureBound)return;
+      el._matureBound=true;
+      el.addEventListener('click',gateControl);
+    });
+  }
   document.addEventListener('click',function(ev){var a=ev.target.closest('[data-view-art]');if(a&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){ev.preventDefault();openViewer(a.dataset.viewArt,a);}});
   window.addEventListener('popstate',closeViewer);
-  window.GZR_MEDIA_SEARCH=function(q){var query=(q||'').toLowerCase();return D.files.filter(function(f){return artworkSearch(f).toLowerCase().includes(query);}).map(function(f){return {slug:'gallery-file-'+f.id,title:f.title,image:f.thumbnail,kind:'Artwork · '+artist(f.artist).name};});};
+  window.GZR_MEDIA_SEARCH=function(q){var query=(q||'').toLowerCase();return visible(D.files).filter(function(f){return artworkSearch(f).toLowerCase().includes(query);}).map(function(f){return {slug:'gallery-file-'+f.id,title:f.title,image:f.thumbnail,kind:'Artwork · '+artist(f.artist).name};});};
 })();

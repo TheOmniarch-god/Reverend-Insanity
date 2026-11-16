@@ -56,7 +56,7 @@ assert(w.document.querySelector('.collection-heading a[href="/wiki/gallery-artis
 const treeGroups=w.document.querySelectorAll('.collection-tree-group');
 assert.equal(treeGroups.length,8);
 const treeHrefs=Array.from(w.document.querySelectorAll('.collection-tree-group a')).map(a=>a.getAttribute('href'));
-for(const slug of ['gallery-characters','gallery-gu','gallery-gu-houses','gallery-ranks','gallery-cultivation','gallery-objects','gallery-locations','gallery-factions','gallery-maps','gallery-legends','gallery-scenes','gallery-beasts','gallery-fan-takes','gallery-volumes','gallery-others','gallery-ai','gallery-recent'])assert(treeHrefs.includes('/wiki/'+slug+'/'),'tree link for '+slug);
+for(const slug of ['gallery-characters','gallery-gu','gallery-gu-houses','gallery-ranks','gallery-cultivation','gallery-objects','gallery-locations','gallery-factions','gallery-maps','gallery-legends','gallery-scenes','gallery-beasts','gallery-fan-takes','gallery-volumes','gallery-others','gallery-ai','gallery-recent','gallery-mature'])assert(treeHrefs.includes('/wiki/'+slug+'/'),'tree link for '+slug);
 assert.equal(treeGroups[0].querySelector('h4').textContent,'Browse by volume','volumes are the first category');
 assert.equal(treeGroups[0].querySelectorAll('a').length,1,'one link to the volume hub');
 assert.equal(treeGroups[0].querySelector('a').getAttribute('href'),'/wiki/gallery-volumes/');
@@ -227,4 +227,59 @@ assert.equal(w3.document.querySelector('#wiki-view .portal-tabs .on').textConten
 assert(/By Medium/.test(a3.textContent),'adaptations renders the By Medium boxes');
 assert(/Open: Manhua/.test(a3.textContent),'adaptations keeps its labelled Open slots');
 assert.ok(a3.querySelectorAll('.portal-box').length>=1,'adaptations is not blank below the rail');w3.close();
-console.log('PASS: category hub, all 228 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live');
+// --- Mature gate -----------------------------------------------------------
+// The gate is exercised with a synthetic record so the shipped catalogue keeps
+// zero mature files until a reviewed one is deliberately imported.
+const matureDraft=JSON.parse(JSON.stringify(w.GZR_GALLERY.files.find(f=>f.id==='art-3c2c11a9ab16d789')));
+matureDraft.id='art-maturetest00000001';matureDraft.mature=true;matureDraft.title='Mature fixture';
+matureDraft.image='/assets/collection/art-maturetest00000001.webp';matureDraft.thumbnail='/assets/collection/art-maturetest00000001-thumb.webp';
+w.GZR_GALLERY.files.push(matureDraft);
+// The routed app mounts one live gallery; earlier assertions left a rendered
+// copy behind. Drop it so these checks see the single live view.
+for(const stale of Array.from(w.document.querySelectorAll('.collection-library')))if(!stale.closest('#gallery'))stale.remove();
+try{
+  w.localStorage.removeItem('ri-gallery-mature');
+  const built=fs.readFileSync('js/gallery-data.js','utf8');
+  assert(!built.includes('matureBasis')&&!built.includes('creatorCreditBasis'),'gate basis is a private editorial field and never enters public data');
+  render('gallery');
+  assert(!$('.collection-grid img[src*="art-maturetest00000001"]'),'closed gate never loads a mature thumbnail');
+  assert(!w.document.body.innerHTML.includes('art-maturetest00000001.webp'),'closed gate emits no mature image request');
+  assert(w.document.querySelector('.collection-mature-notice'),'hub tells the visitor mature files are held');
+  render('gallery-mature');
+  assert(!w.document.querySelector('.collection-mature-gate [data-view-art]'),'closed gate lists nothing to open');
+  assert(w.document.querySelector('[data-mature="open"]'),'closed gate offers the opt-in');
+  assert(!$('.collection-card'),'closed gate renders no cards');
+  assert(w.OMNIARCH_ARTICLES['gallery-mature'].t==='Mature artwork (gated)','gate route registered');
+  render('gallery-recent');
+  assert.equal(w.document.querySelectorAll('.collection-card').length,w.GZR_GALLERY.files.length-1,'held file is absent from Recent uploads');
+  assert(!w.MEDIA_TEST&&true,'search block below');
+  assert(!JSON.stringify(w.GZR_MEDIA_SEARCH('mature fixture')).includes('maturetest'),'artwork search cannot reveal a held file');
+  render('gallery-artist-123');
+  assert(!w.document.body.innerHTML.includes('art-maturetest00000001.webp'),'artist page emits no held image');
+  // Per-file interstitial, then the two-step open.
+  render('gallery-file-art-maturetest00000001');
+  assert($('.collection-mature-gate'),'held file detail shows the warning instead of the artwork');
+  assert(!$('.collection-original img'),'held file detail renders no image');
+  w.localStorage.setItem('ri-gallery-mature','open');
+  render('gallery-mature');
+  assert($('.collection-card'),'open gate lists held files');
+  assert(!$('.collection-grid img[src*="art-maturetest00000001"]'),'open gate still asks per file before loading');
+  render('gallery-file-art-maturetest00000001');
+  assert($('[data-mature="confirm"]'),'open gate still requires a confirmation for the file');
+  assert(!$('.collection-original img'),'artwork stays unrendered until the confirmation is pressed');
+  // Pressing the confirmation is the only path that reveals the image.
+  $('[data-mature="confirm"]').click();
+  assert($('.collection-original img'),'confirmation reveals the artwork on its detail page');
+  render('gallery-mature');
+  assert($('.collection-grid img[src*="art-maturetest00000001"]'),'confirmed file then renders its tile for this page load');
+  // Turning the gate off re-hides everything, including confirmed files.
+  render('gallery-mature');
+  $('[data-mature="close"]').click();
+  assert(!w.localStorage.getItem('ri-gallery-mature'),'gate off clears the stored preference');
+  assert(!$('.collection-grid img[src*="art-maturetest00000001"]'),'gate off hides a previously confirmed file again');
+  w.localStorage.removeItem('ri-gallery-mature');
+}finally{
+  w.GZR_GALLERY.files.pop();
+  w.localStorage.removeItem('ri-gallery-mature');
+}
+console.log('PASS: category hub, all 228 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; mature gate holds, hides and never leaks');

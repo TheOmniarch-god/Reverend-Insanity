@@ -10,8 +10,22 @@ const data=JSON.parse(fs.readFileSync(path.join(root,'research/art/catalogue.jso
 const privateFields=new Set([
   'folderResolution',
   'exactDerivativeAliasOf',
-  'aliasEvidence'
+  'aliasEvidence',
+  'matureBasis',
+  'creatorCreditBasis'
 ]);
+// Artwork refused publication must not reach the public tree even if a future
+// import writes it by mistake. Fail closed on the whole build.
+const excluded=JSON.parse(fs.readFileSync(path.join(root,'research/art/manifest/excluded-artwork.json'),'utf8'));
+const excludedIds=new Set(excluded.files.map(f=>f.sourceId));
+for(const file of data.files){
+  if(excludedIds.has(file.sourceId))throw new Error('Excluded artwork present in catalogue: '+file.sourceId);
+}
+// The mature gate is a publication control: a mature record must carry the
+// flag the gallery reads, and must never be counted as ordinary artwork.
+for(const file of data.files){
+  if(file.mature!==undefined&&file.mature!==true)throw new Error('mature flag must be boolean true when present: '+file.id);
+}
 function stripPrivate(value){
   if(Array.isArray(value)){for(const item of value)stripPrivate(item);return;}
   if(value && typeof value==='object'){
@@ -30,4 +44,5 @@ for(const field of privateFields){
 }
 const register=fs.readFileSync(path.join(root,'research/art/register-pages.js'),'utf8');
 fs.writeFileSync(path.join(root,'js/gallery-data.js'),'/* Artist inventory and imported collection. */\nwindow.GZR_GALLERY = '+publicJson+';\n'+register);
-console.log(`Built catalogue: ${data.artists.length} artist entries, ${data.files.length} imported files`);
+const matureCount=data.files.filter(f=>f.mature).length;
+console.log(`Built catalogue: ${data.artists.length} artist entries, ${data.files.length} imported files (${matureCount} behind the mature gate)`);
