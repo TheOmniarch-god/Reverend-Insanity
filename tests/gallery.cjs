@@ -278,18 +278,28 @@ assert(N('.collection-card-mature .is-revealed'),'tap reveals the artwork on its
 assert(!w4.localStorage.getItem('ri-gallery-mature'),'tap-open is never stored as a preference');
 // The blur is a filter over the real thumbnail: one file, no unblurred twin.
 assert(/\.collection-blur img\{[^}]*filter:blur\(/.test(galleryStyles),'blur is a CSS filter on the thumbnail');
-// Light blur only: the artwork must stay recognisable, and the tile must not
+// Very light blur only: the artwork must stay readable, and the tile must not
 // be tinted, dimmed or desaturated. The collection is pencil work on white,
-// which a heavy blur erases completely.
-{const m=galleryStyles.match(/\.collection-blur img\{[^}]*filter:blur\((\d+)px\)/);
+// which any heavy blur erases completely.
+{const m=galleryStyles.match(/\.collection-blur img\{[^}]*filter:blur\(([\d.]+)px\)/);
  assert(m,'blur radius is a plain px value');
- assert(Number(m[1])<=6,'blur stays light so the image is still visible (got '+m[1]+'px)');
+ assert(Number(m[1])<=3,'blur stays very light so the art is visible (got '+m[1]+'px)');
  const rule=galleryStyles.match(/\.collection-blur img\{[^}]*\}/)[0];
  assert(!/saturate|brightness|grayscale|sepia|hue-rotate/.test(rule),'no colour tint or dimming on the blurred artwork');
- assert(!/red|#[b-f]?[0-9a-f]?26|b3261e/.test(rule),'no red wash');}
+ assert(!/red|b3261e/.test(rule),'no red wash');}
 assert(!/repeating-linear-gradient\(135deg/.test(galleryStyles.split('Mature gate')[1]||''),'no hatching behind mature tiles');
 assert(/\.collection-blur\.is-revealed img\{filter:none/.test(galleryStyles),'revealing clears the filter rather than swapping the file');
 assert(!/\.collection-nsfw\{[^}]*b3261e/.test(galleryStyles),'the NSFW badge is not red');
+// The gate container and its button must be ordinary surfaces. The site's
+// --tg-color-progressive is #8e2622 in the light theme, so using it here paints
+// a dark red panel; that is what the collection owner saw and rejected.
+{const gate=galleryStyles.match(/\.collection-mature-gate\{[^}]*\}/)[0];
+ assert(!/progressive/.test(gate),'gate container is not painted with the red accent');
+ const btn=galleryStyles.match(/\.collection-mature-open\{[^}]*\}/)[0];
+ assert(!/progressive/.test(btn),'gate button is not painted with the red accent');}
+// The tile says NSFW plainly; the caption is not a blurry run-on title.
+assert(!/NSFW · /.test(fs.readFileSync('js/gallery.js','utf8')),'card title is not "NSFW · <title>"');
+assert(/<h4>'\+e\(held\?'NSFW':f.title\)/.test(fs.readFileSync('js/gallery.js','utf8')),'mature card title is simply NSFW');
 
 // The blur returns for a new visit.
 const domR=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true});
