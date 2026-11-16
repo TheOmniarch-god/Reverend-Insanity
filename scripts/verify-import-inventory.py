@@ -39,6 +39,7 @@ QUEUE = ROOT / 'research/art/manifest/queue-folder-resolution-2026-11-15.json'
 CATALOGUE = ROOT / 'research/art/catalogue.json'
 PATTERN = 'research/art/manifest/import-inventory-2026-11-16-artist-*.tsv'
 DEFECTS = ROOT / 'research/art/manifest/staging-defects-2026-11-16.json'
+EXCLUDED_RECORD = ROOT / 'research/art/manifest/excluded-artwork.json'
 
 # Excluded at any label: never blurred, never listed, never published. They stay
 # in the inventory so the queue's file count reconciles.
@@ -133,6 +134,21 @@ def check_staging_defects(rows, problems):
     return checked
 
 
+def excluded_files(problems):
+    """Read the authoritative exclusion record.
+
+    The inventory also carries the excluded rows so the queue count reconciles,
+    but the record of *which* files are refused is excluded-artwork.json. Reading
+    it here means a mistyped MT or size in one of the inventories cannot quietly
+    excuse a refused picture: the two sources have to agree.
+    """
+    if not EXCLUDED_RECORD.exists():
+        problems.append('exclusion record missing: %s' % EXCLUDED_RECORD.name)
+        return {}
+    record = json.loads(EXCLUDED_RECORD.read_text())
+    return {f['md5']: f for f in record['files'] if f.get('verdict') == 'excluded'}
+
+
 def main():
     queue = json.loads(QUEUE.read_text())
     expected = {a['artistId']: a for a in queue['artists']}
@@ -215,12 +231,34 @@ def main():
             problems.append('Drive id %s appears %d times across the inventories'
                             % (source_id, count))
 
+    record = excluded_files(problems)
+    for md5, entry in record.items():
+        hits = all_md5.get(md5, [])
+        if not hits:
+            problems.append('refused file missing from the inventory: %s (%s)'
+                            % (entry['name'], md5[:12]))
+            continue
+        artist, row = hits[0]
+        if row['sourceId'] != entry['sourceId']:
+            problems.append('refused file %s has Drive id %s in the inventory but '
+                            '%s in the exclusion record'
+                            % (entry['name'], row['sourceId'], entry['sourceId']))
+        if row['size'] != entry['size']:
+            problems.append('refused file %s is %d bytes in the inventory but %d '
+                            'in the exclusion record'
+                            % (entry['name'], row['size'], entry['size']))
+        if row['name'] != entry['name']:
+            problems.append('refused file %s is named %r in the inventory'
+                            % (entry['name'], row['name']))
     for md5 in EXCLUDED_MD5:
         if md5 not in excluded_seen:
-            problems.append('excluded file %s is missing from the inventory'
+            problems.append('refused file %s is missing from the inventory'
                             % EXCLUDED_MD5[md5])
-    if excluded_seen and excluded_seen & catalogue_md5:
-        problems.append('an excluded file is in the catalogue')
+    for source_id, entry in [(e['sourceId'], e) for e in record.values()]:
+        if source_id in imported_ids:
+            problems.append('refused file is published: %s' % entry['name'])
+    if excluded_seen & catalogue_md5:
+        problems.append('a refused file is in the catalogue')
 
     checked = check_staging_defects(all_rows, problems)
 

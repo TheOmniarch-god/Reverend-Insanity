@@ -291,6 +291,21 @@ assert(/\.collection-blur img\{[^}]*filter:blur\(/.test(galleryStyles),'blur is 
 assert(!/repeating-linear-gradient\(135deg/.test(galleryStyles.split('Mature gate')[1]||''),'no hatching behind mature tiles');
 assert(/\.collection-blur\.is-revealed img\{filter:none/.test(galleryStyles),'revealing clears the filter rather than swapping the file');
 assert(!/\.collection-nsfw\{[^}]*b3261e/.test(galleryStyles),'the NSFW badge is not red');
+// Every mature record that is actually published must still reach the gallery
+// with the flag set, and be filtered into the NSFW route. A catalogue edit that
+// lost the flag would publish the picture unblurred, which the fixture above
+// cannot catch because it builds its own record.
+// The fixture above is added to the same list, so count only real records and
+// name the three reviewed ones: a lost flag has to fail even with the fixture
+// in place.
+{const real=w4.GZR_GALLERY.files.filter(f=>f.mature&&!f.id.startsWith('art-maturetest'));
+ const expected=['12J8VpjpVFa9wvpEjz2fPtwM8ZFEDJEi7','13Wp9VQVbFKOTT2axghbth3b1wxmlR6cd','1XnHE2T5NA9GJlXLRwejjoyvPUMBLf0cV'];
+ assert.equal(real.length,3,'the three reviewed records are still published behind the gate (got '+real.length+')');
+ for(const src of expected)assert(real.some(f=>f.sourceId===src),'reviewed record '+src.slice(0,8)+' still carries the mature flag');
+ assert(real.every(f=>f.image&&f.thumbnail&&!f.unblurred),'each gated record has a blurred-derivative pair, not an unblurred twin');
+ const nsfw=real.map(f=>f.id).sort();
+ const listed=(w4.OMNIARCH_ARTICLES['gallery-mature']&&w4.OMNIARCH_ARTICLES['gallery-mature'].ids)||[];
+ if(listed.length)assert.equal(listed.map(x=>typeof x==='string'?x:x.id).sort().join(','),nsfw.join(','),'the NSFW route lists exactly the gated records');}
 // The gate container and its button must be ordinary surfaces. The site's
 // --tg-color-progressive is #8e2622 in the light theme, so using it here paints
 // a dark red panel; that is what the collection owner saw and rejected.
