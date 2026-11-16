@@ -29,6 +29,7 @@ Private editorial tooling; never published by scripts/export-pages.cjs.
 """
 import collections
 import glob
+import hashlib
 import json
 import re
 import sys
@@ -40,6 +41,7 @@ CATALOGUE = ROOT / 'research/art/catalogue.json'
 PATTERN = 'research/art/manifest/import-inventory-2026-11-16-artist-*.tsv'
 DEFECTS = ROOT / 'research/art/manifest/staging-defects-2026-11-16.json'
 EXCLUDED_RECORD = ROOT / 'research/art/manifest/excluded-artwork.json'
+STAGING = ROOT / '.cache/art-import-staging/google_drive'
 
 # Excluded at any label: never blurred, never listed, never published. They stay
 # in the inventory so the queue's file count reconciles.
@@ -266,7 +268,49 @@ def main():
     want_total = sum(a['eligibleImageFiles'] for a in queue['artists'])
     remaining = want_total - total
     live = sum(v['alreadyLive'] for v in covered.values())
-    to_stage = total - live - len(excluded_seen)
+    alias_ids = {a for f in catalogue['files'] for a in f.get('aliasSourceIds', [])}
+    aliased = len(alias_ids & {r['sourceId'] for r in all_rows})
+    # Nothing is waiting to be staged once every row is either published, an
+    # alias of a published record, or refused at content review.
+    to_stage = total - live - len(excluded_seen) - aliased
+    # Whether the staged originals are actually here, and whether the ones that
+    # are here are the bytes the inventory promised. A file is settled when the
+    # staging area holds it under its Drive id and its MD5 and size match; the
+    # import build re-checks the same two values before converting anything.
+    staged = settled = 0
+    staged_mismatch = []
+    if STAGING.is_dir():
+        for row in all_rows:
+            if row['md5'] in EXCLUDED_MD5:
+                continue
+            path = next((STAGING / (row['sourceId'] + ext) for ext in
+                         ('.' + row['name'].rsplit('.', 1)[-1].lower(), '.jpg', '.webp',
+                          '.png', '.jfif', '.jpeg', '.img')
+                         if (STAGING / (row['sourceId'] + ext)).is_file()), None)
+            if path is None:
+                continue
+            staged += 1
+            digest = hashlib.md5(path.read_bytes()).hexdigest()
+            if digest == row['md5'] and path.stat().st_size == row['size']:
+                settled += 1
+            else:
+                staged_mismatch.append(row['name'])
+    published = total - live - len(excluded_seen) - aliased
+    missing_from_catalogue = sorted(
+        row['sourceId'] for row in all_rows
+        if row['md5'] not in EXCLUDED_MD5
+        and row['sourceId'] not in imported_ids
+        and row['sourceId'] not in {a for f in catalogue['files']
+                                    for a in f.get('aliasSourceIds', [])})
+    if staged_mismatch:
+        problems.append('staged originals do not match the inventory: %s'
+                        % ', '.join(staged_mismatch[:5]))
+    if STAGING.is_dir() and settled < to_stage:
+        problems.append('%d of %d originals are staged; %d are still missing'
+                        % (settled, to_stage, to_stage - settled))
+    if STAGING.is_dir() and missing_from_catalogue:
+        problems.append('%d staged files are not in the catalogue: %s'
+                        % (len(missing_from_catalogue), ', '.join(missing_from_catalogue[:3])))
 
     print('Queue inventory coverage — %d of %d artists, %d of %d files (%.0f%%)'
           % (len(covered), len(queue['artists']), total, want_total,
@@ -283,16 +327,24 @@ def main():
     todo = [a['artistId'] for a in queue['artists'] if a['artistId'] not in covered]
     print('Still to inventory: %d files across %d artists (%s)'
           % (remaining, len(todo), ', '.join(todo)))
-    print('State: %d already live, %d excluded by policy, %d waiting to be staged'
-          % (live, len(excluded_seen), to_stage))
+    print('State: %d of %d files published, %d excluded by policy, %d recorded as an '
+          'alias of another file, %d waiting to be staged, %d originals staged'
+          % (live, total, len(excluded_seen), aliased, to_stage, settled))
     print('Staging defect report: %d claims checked against the inventories' % checked)
     if problems:
         print('\nProblems:')
         for p in problems:
             print('  - ' + p)
         return 1
-    print('\nEvery captured inventory matches the manifest count and is internally '
-          'consistent. The originals are still not downloaded or reviewed.')
+    if STAGING.is_dir():
+        print('\nEvery captured inventory matches the manifest count and is internally '
+              'consistent, every staged original matches its recorded MD5 and size, '
+              'and every staged file has a catalogue record. Individual image review '
+              'is recorded separately (staging-defects, duplicate review, refusals).')
+    else:
+        print('\nEvery captured inventory matches the manifest count and is internally '
+              'consistent. No staging area is present in this checkout, so the '
+              'originals have not been checked here.')
     return 0
 
 

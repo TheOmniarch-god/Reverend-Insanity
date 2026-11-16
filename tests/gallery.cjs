@@ -299,9 +299,20 @@ assert(!/\.collection-nsfw\{[^}]*b3261e/.test(galleryStyles),'the NSFW badge is 
 // name the three reviewed ones: a lost flag has to fail even with the fixture
 // in place.
 {const real=w4.GZR_GALLERY.files.filter(f=>f.mature&&!f.id.startsWith('art-maturetest'));
- const expected=['12J8VpjpVFa9wvpEjz2fPtwM8ZFEDJEi7','13Wp9VQVbFKOTT2axghbth3b1wxmlR6cd','1XnHE2T5NA9GJlXLRwejjoyvPUMBLf0cV'];
- assert.equal(real.length,3,'the three reviewed records are still published behind the gate (got '+real.length+')');
- for(const src of expected)assert(real.some(f=>f.sourceId===src),'reviewed record '+src.slice(0,8)+' still carries the mature flag');
+ // The gated set is not a hand-written count: it is the three records reviewed
+ // before the import plus every file that came from a collection the source
+ // owner labelled mature. Read that list from the manifest so a catalogue edit
+ // that drops a flag fails here rather than publishing the picture unblurred.
+ const matureFolders=new Set(JSON.parse(fs.readFileSync('research/art/manifest/import-folders-2026-11-16.json','utf8')).matureFolderKeys);
+ const importedGated=new Set();
+ for(const line of fs.readFileSync('research/art/manifest/import-reconciliation-2026-11-15.jsonl','utf8').split('\n')){
+  if(!line.trim())continue;
+  const row=JSON.parse(line);
+  if(matureFolders.has(row.folderKey))(row.sourceId||row.id)&&importedGated.add(row.sourceId||row.id);}
+ const expected=['12J8VpjpVFa9wvpEjz2fPtwM8ZFEDJEi7','13Wp9VQVbFKOTT2axghbth3b1wxmlR6cd','1XnHE2T5NA9GJlXLRwejjoyvPUMBLf0cV',...importedGated];
+ const missing=expected.filter(src=>!real.some(f=>f.sourceId===src));
+ assert(!missing.length,'reviewed records still carry the mature flag (missing '+missing.length+': '+missing.slice(0,3).join(', ')+')');
+ assert.equal(real.length,expected.length,'only reviewed records are gated (got '+real.length+', expected '+expected.length+')');
  assert(real.every(f=>f.image&&f.thumbnail&&!f.unblurred),'each gated record has a blurred-derivative pair, not an unblurred twin');
  const nsfw=real.map(f=>f.id).sort();
  const listed=(w4.OMNIARCH_ARTICLES['gallery-mature']&&w4.OMNIARCH_ARTICLES['gallery-mature'].ids)||[];
@@ -366,11 +377,19 @@ r6('gallery-file-art-4c380eb0890ef841');
 const shared=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
 assert(/gives this source title to 5 different artworks/.test(shared),'detail page states how many artworks share the title');
 assert(/none is invented/.test(shared),'and says the title is not invented');
-// An empty artist page must explain itself with the real queue count.
-r6('gallery-artist-098');
-const pending=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
-assert(/holds 119 image files across 3 source folders/.test(pending),'a queued collection states its real file count');
-assert(/queued behind checksum, content and rights review/.test(pending),'and says why nothing is published yet');
+// Every collection in the queue has now been imported, so no artist page may
+// still describe its collection as waiting: a stale "not published yet" note on
+// a page full of pictures is worse than no note at all.
+for(const artistId of ['artist-098','artist-105','artist-121','artist-123']){
+  r6('gallery-'+artistId);
+  const text=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
+  assert(!/has been published yet|not been imported yet|queued behind/.test(text),
+    artistId+' publishes its images without claiming the collection is still queued');
+  assert(/Explore \d+ imported images?/.test(text),artistId+' states how many images it publishes');
+}
+assert(!/GZR_PENDING = \{[^}]/.test(fs.readFileSync('js/pending-queue.js','utf8'))||
+  Object.keys(JSON.parse(fs.readFileSync('js/pending-queue.js','utf8').replace(/^[^{]*/,'').replace(/;\s*$/,''))).length===0,
+  'the pending queue is empty once every queued collection is imported');
 // Images held more than once are reported as a fact about the collection.
 r6('gallery-file-art-0b118e3984cbb2e0');
 assert(/holds 2 copies of this same image/.test(w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ')),'a duplicated image says so once');

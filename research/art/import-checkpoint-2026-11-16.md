@@ -1,7 +1,7 @@
-# Import checkpoint — queue inventory complete (2026-11-16)
+# Import checkpoint — the 854-file import is complete (2026-11-16)
 
-Where the Drive artwork import stands, and exactly what the next session can
-pick up without re-reading this repository.
+Where the Drive artwork import stands, and exactly what a later session can
+check without repeating the work.
 
 ## Done
 
@@ -9,38 +9,60 @@ pick up without re-reading this repository.
   inventory**: Drive id, MD5, byte size, folder and filename, one TSV per
   artist in `research/art/manifest/import-inventory-2026-11-16-artist-*.tsv`.
   Each file declares its own `# folders:` key → folder-name mapping.
-- `scripts/verify-import-inventory.py` passes and is negative-tested (a dropped
-  row, a duplicated Drive id and a removed exclusion each make it fail).
+- `scripts/verify-import-inventory.py` passes, including a byte check of every
+  staged original against its recorded MD5 and size.
 - `research/art/manifest/staging-defects-2026-11-16.json` records the defects
   the inventory exposed; the verifier checks all 28 claims against the rows.
-- 118 files are published, 2 are excluded by policy, 854 are staging-ready.
+- **All 854 staging-ready originals were downloaded by Drive id, one connector
+  call each, and settled by MD5 and size** (`scripts/settle-downloads.py`
+  → `settled N/N`, no mismatch in 854 files). The plan is exhausted.
+- `scripts/import-drive-batch.py build` converted them: 853 catalogue records
+  and one alias, 434 MB of originals reduced to 156 MB of published
+  derivatives (full size 129.8 MB, thumbnails 26.7 MB).
+- Final state, from the verifier: **971 of 974 files published, 2 excluded by
+  policy, 1 recorded as an alias**; 0 waiting to be staged.
+- `scripts/review-duplicates.py` reviewed 350 near-variant pairs across the
+  whole catalogue: 13 same image (12 identity groups), 57 same picture in a
+  different rendering, 35 visible variants, 245 different pictures. Both
+  groups are visible in the gallery now (a "copies" note and a link to the
+  other rendering), and no record was merged.
+- Image review of the three collections flagged in step 5 was done on contact
+  sheets of every imported file (artist-114: 68, artist-123: 94, artist-120:
+  38). Nothing was found that changes a maturity label or requires a second
+  refusal. The one visible item worth recording: artist-123's 123w folder is
+  the mature register that already supplied the two refused `corruption 4`
+  files; the imported `corruption` files from 123c are behind the gate.
 
-## Not done, and why
+## What is deliberately not done
 
-The 854 staging-ready originals have **not been downloaded**. This sandbox has
-no network route to `drive.google.com` (`curl` returns `000`); only
-`registry.npmjs.org`, `pypi.org`, `github.com` and `codeload.github.com` resolve.
-The Drive connector reads metadata, not bytes. Downloading, re-checksumming,
-reviewing and building derivatives needs a session that can reach Drive.
+- 165 records sit behind the NSFW gate: 162 from the seven mature folder keys
+  and the 3 reviewed earlier. The blur is 2.5px, unchanged.
+- Titles are the source filename stem, disambiguated by folder key where two
+  collections reuse a name. No title, subject, creator or rights conclusion is
+  invented; `classificationEvidence` still says individual review is pending.
+- The originals live only in `.cache/art-import-staging/google_drive/`
+  (gitignored). A fresh sandbox will not have them; the catalogue, the
+  derivatives and the reconciliation log are the durable record.
 
-## The next action, precisely
+## How to re-verify this without redoing it
 
-1. Download the 854 rows that are neither in `catalogue.json` nor excluded.
-   **Key on Drive id.** 20 filenames are reused inside a single artist (root vs
-   child folder) with different MD5s and sizes; resolving by name will fetch or
-   overwrite the wrong picture. Keep the source folder in the staged path.
-2. Re-checksum and compare to the inventory MD5. Any mismatch means the Drive
-   file changed after 2026-11-16; re-list that folder rather than importing.
-3. Normalise whitespace in 8 filenames (list in the defect report). Normalising
-   introduces no new collision.
-4. Import artist-106's `Fang Yuan Blood Skull Gu (p4).jpg` **once**: it exists as
-   two Drive files with the same MD5 (`14789dab…`). Record the second id as an
-   alias; do not publish two records.
-5. Impression-review artist-114 and artist-123 in full before publishing either;
-   both carry an explicit or mature register. Check artist-120's four sub-10 KB
-   chibi files for whether they are real pictures or thumbnails.
-6. Re-run `python3 scripts/verify-import-inventory.py`, then the export and the
-   three test suites, then the private-field and excluded-artwork scans.
+1. `python3 scripts/verify-import-inventory.py` — must print
+   `971 of 974 files published, 2 excluded by policy, 1 recorded as an alias`,
+   and (where the staging area exists) a byte match for all 854 originals.
+2. `node scripts/build-gallery-data.cjs`, `node scripts/export-pages.cjs`,
+   then `python3 scripts/check-pages.py`, `node tests/catalogue.cjs`,
+   `NODE_PATH=/tmp/ri-gallery-test/node_modules node tests/gallery.cjs`.
+3. Private-field and refusal scans are inside `check-pages.py` and the
+   catalogue test: `exactDerivativeAliasOf`, `aliasEvidence`,
+   `originalFilename`, `matureBasis` and the rest must not appear in
+   `js/gallery-data.js`, and `corruption 4 (p1)/(p2)` must appear nowhere.
+4. The per-file evidence is `import-reconciliation-2026-11-15.jsonl` (one row
+   per source id: md5, size, dimensions, artwork id, status) plus
+   `duplicate-review-2026-11-16.jsonl` and `image-identity-groups-2026-11-16.json`.
+
+If a Drive file is ever re-downloaded: key on Drive id, compare its MD5 to the
+plan, and file it as `<staging>/<Drive id><ext>`. Never resolve a file by name;
+20 names are reused inside a single artist.
 
 ## Standing rules that the inventory is easy to get wrong against
 
@@ -61,9 +83,12 @@ reviewing and building derivatives needs a session that can reach Drive.
   `aliasEvidence`.
 - `dist/` is gitignored — re-run `node scripts/export-pages.cjs` before any audit.
 
-## Prime duplicate candidates for the next review pass
+## Duplicate review
 
-Not yet reviewed by image: artist-121's `Great Love and Bai Ning Bing (p1)/(p2)`
-(359,638 / 359,603 bytes) and `Hei Tu (Fang Yuan) and Bai Ning Bing (p1)/(p2)`
-(208,321 / 208,318 bytes). Different MD5s, so not copies — but the closest size
-pairs in the queue. Use `scripts/review-duplicates.py`, never `compare -metric`.
+Done for the whole catalogue by `scripts/review-duplicates.py`, not by eye:
+350 candidates, 13 same image (12 identity groups), 57 same picture in another
+rendering, 35 visible variants, 245 different pictures. Verdicts are on the
+published WebP derivatives; nothing is merged, renamed or deleted. Never use
+`compare -metric RMSE`/`NCC` for this — the script's own thresholds are stated
+in `duplicate-review-2026-11-16.jsonl` so a later reviewer can disagree with the
+line rather than reverse-engineer it.

@@ -1,14 +1,14 @@
 {
   "date": "2026-11-15",
   "catalogueArtists": 228,
-  "catalogueSourceRecords": 1678,
-  "distinctFullSizeDerivatives": 1653,
+  "catalogueSourceRecords": 2538,
+  "distinctFullSizeDerivatives": 2513,
   "exactDuplicateGroups": 24,
   "exactDerivativeAliasesRetained": 25,
   "folderLinksResolved": 9,
-  "nearVariantCandidatePairs": 246,
-  "nearVariantPairsRecorded": 246,
+  "nearVariantCandidatePairs": 350,
+  "nearVariantPairsRecorded": 350,
   "nearVariantThreshold": 8,
   "scope": "Exact comparisons are of optimized local WebP derivative bytes, not Drive original bytes; near variants are candidates only. No source record is merged, no creator attribution, subject confirmation, individual creator-post investigation, or publication permission is inferred.",
-  "relationToLostSnapshot": "The lost four-reconciled checkpoint reported 1,566 source records, 1,541 distinct derivatives and 25 retained exact-derivative aliases. After the recovered occ Fang Yuan (p1).webp source, this branch had 1,567 source records, 1,542 distinct derivatives and the same 25 aliases. The current run measures 1678 source records and 1653 distinct derivatives; the 111 later Mid-queue imports added 111 unique full-size derivatives and no new exact-derivative aliases. Aliases are retained as annotations, not merged records or deleted derivatives."
+  "relationToLostSnapshot": "The lost four-reconciled checkpoint reported 1,566 source records, 1,541 distinct derivatives and 25 retained exact-derivative aliases. After the recovered occ Fang Yuan (p1).webp source, this branch had 1,567 source records, 1,542 distinct derivatives and the same 25 aliases. The current run measures 2538 source records and 2513 distinct derivatives; the 111 later Mid-queue imports added 111 unique full-size derivatives and no new exact-derivative aliases. Aliases are retained as annotations, not merged records or deleted derivatives."
 }

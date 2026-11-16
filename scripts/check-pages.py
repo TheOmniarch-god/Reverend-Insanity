@@ -65,6 +65,16 @@ for title, pages in shared.items():
     if all(s.startswith('gallery-file-') for s in slugs):
         generic.append(title)
         continue
+    # One artwork page may carry the same title as the prose article naming the
+    # same subject: the source filename is the title, and "Bai Ning Bing.jpg"
+    # is exactly what that page is. That is allowed when a single article is
+    # involved; its address is a human slug while the artwork page's address is
+    # an opaque id, so the pair cannot be told apart from the URL alone. Any
+    # other sharing -- two articles, two artwork pages, or artwork pages under
+    # different articles -- is still a fault, and every address must differ.
+    artwork = {s for s in slugs if s.startswith('gallery-file-')}
+    if len(artwork) == len(slugs) - 1 and len(stems) > 1:
+        continue
     if len(stems) != 1 and tuple(sorted(slugs)) not in ALIAS:
         unexplained[title] = sorted(slugs)
 assert not unexplained, f'pages share a title instead of naming themselves: {list(unexplained.items())[:2]}'

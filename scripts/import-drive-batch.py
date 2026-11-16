@@ -9,8 +9,10 @@ Usage:
   python3 scripts/import-drive-batch.py stage   # after each download batch
   python3 scripts/import-drive-batch.py build   # after all batches are staged
 """
+import collections
 import hashlib
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -19,7 +21,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INVENTORY = ROOT / os.environ.get(
-    'RI_INVENTORY', 'research/art/manifest/import-inventory-2026-11-15.tsv')
+    'RI_INVENTORY', 'research/art/manifest/import-plan-2026-11-16.tsv')
+FOLDER_MAP = ROOT / os.environ.get(
+    'RI_FOLDER_MAP', 'research/art/manifest/import-folders-2026-11-16.json')
 CATALOGUE = ROOT / os.environ.get('RI_CATALOGUE', 'research/art/catalogue.json')
 RECONCILIATION = ROOT / os.environ.get(
     'RI_RECONCILIATION', 'research/art/manifest/import-reconciliation-2026-11-15.jsonl')
@@ -27,35 +31,14 @@ STAGING = ROOT / os.environ.get('RI_STAGING', '.cache/art-import-staging/google_
 DOWNLOADS = ROOT / os.environ.get('RI_DOWNLOADS', 'google_drive')
 ASSETS = ROOT / os.environ.get('RI_ASSETS', 'assets/collection')
 
-FOLDERS = {
-    '107': '1XMYEEVgk5cDYBEVSpTJpPX6ToJ2oCF-k',
-    '109r': '1kUvk8AUJWgXYlugTsAJ4NQ1s7lpjy73e',
-    '109a': '18_CSiLNn-Da1Z237wILho3vjrSfsecNf',
-    '109g': '1U5Sr86p3GERB9CnEDcfMdk-NrBCWt0oP',
-    '113r': '1i1UspZtssL2NPZn28jLpiVuhcCCCkJVh',
-    '113c': '1-0cq8n0TRG-7aW0r4D_SDPIritaAdwPi',
-    '115': '1CEdobD3FWzwZfGHXtArXffKou13C3lIg',
-    '100r': '1f8sVRD7tkMNiZdlGu2hUlrmSdHKyUrbM',
-    '100t': '1sNuNl5hNCkHtI19Tt7B9IIcbTRDx7Bwh',
-    '100p1': '1nqYDig_6jZGpbac1dOhXhqbt5fXu8jm6',
-    '100p2': '1eyE_EjAfmqPhFKqugLsROUizyoofoDMX',
-    '100p3': '1hu-KTvvSJF35LwVrQBOJhGte_1GHiUPi',
-    '100i': '1c7Um6KCh9uxK8uz7sG9w5KE8ttujHbLL',
-    # Big/Mid queue artists resolved from the tier folder on 2026-11-15.
-    '117': '1t4wqsk5Gz5HyC4vtNJ-6yyVxPAdctxow',
-    '118': '1w-XkgmgDABMHsw_DleJRhbiryqpK32lt',
-    '125': '12PBzhPfpj0U385IdzV9putXsnsy6dGtl',
-    # artist-123 (少爷佳): re-inventoried from Drive on 2026-11-15 because the
-    # queue manifest's entry count for this folder was stale.
-    '123r': '12XtdSEGTYQnYZ_IRjji4R9x4BMsonYCT',
-    '123c': '19q7XKcM5wcqILVR0kCky99HninWaYZVO',
-    '123o': '1iLvfZItvZy29uKHlmXwE4YUvuN7coMre',
-    '123w': '1ASVY5ZdJOw0643P7hFnHIpT33WvWm9V9',
-}
-# Folder keys whose imports carry the mature flag. An entry here is an
-# editorial decision, not an inference from the folder name: every file was
-# opened and reviewed before it was listed.
-MATURE_FOLDERS = {'123w'}
+# Folder keys and the folders whose files are gated come from the generated map,
+# so no Drive id is ever retyped by hand.
+_folders = json.loads(FOLDER_MAP.read_text())
+FOLDERS = _folders['folders']
+# Folder keys whose imports carry the mature flag. An entry here is an editorial
+# decision recorded in import-folders-2026-11-16.json, not an inference from a
+# folder name: every file in these collections was opened and reviewed.
+MATURE_FOLDERS = set(_folders.get('matureFolderKeys', []))
 # Files reviewed and refused publication outright. They are recorded so the
 # review is auditable, but no derivative, record or route is ever written.
 EXCLUDED = ROOT / 'research/art/manifest/excluded-artwork.json'
@@ -172,8 +155,93 @@ def credit_for(row):
 
 def mature_basis(row):
     if row['folderKey'] in MATURE_FOLDERS or row.get('contentFlag') == 'mature':
-        return 'folder labelled mature by the collection owner; file reviewed before import'
+        return ('collection reviewed as adult in register; published blurred behind the '
+                'NSFW gate, never hidden')
     return None
+
+
+PLAN_DEFECTS = ROOT / 'research/art/manifest/staging-defects-2026-11-16.json'
+
+
+def clean_name(name):
+    """Collapse whitespace runs and strip a space before the extension.
+
+    Eight filenames in the queue need this. The defects file proves it cannot
+    create a collision, and the stem is kept otherwise verbatim: the source's
+    own punctuation (including curly quotes) is not rewritten.
+    """
+    stem, dot, ext = name.rpartition('.')
+    if not dot:
+        return name
+    stem = re.sub(r'\s+', ' ', stem).strip()
+    return stem + '.' + ext.lower()
+
+
+def title_bases(rows):
+    """Map Drive id -> display title, qualified only where it must be.
+
+    No artwork is renamed and no title is authored: the source filename stem is
+    the title. Where two different pictures in one collection share a stem, the
+    file's own extension is appended; where even that collides, the folder key
+    is added. Every addition is a fact about the file, so a title still says
+    exactly what the source called it and never claims a subject.
+    """
+    def stem(name):
+        return Path(clean_name(name)).stem.strip() or 'Untitled'
+
+    def ext(name):
+        return Path(clean_name(name)).suffix.lstrip('.').lower()
+
+    per_artist = collections.defaultdict(list)
+    for row in rows:
+        per_artist[row['artist']].append(row)
+
+    bases = {}
+    for artist, artist_rows in per_artist.items():
+        by_stem = collections.Counter(stem(r['name']) for r in artist_rows)
+        for row in artist_rows:
+            base = stem(row['name'])
+            if by_stem[base] > 1:
+                base = f"{base} ({ext(row['name'])})"
+            bases[row['id']] = base
+        # A second pass only where extension was not enough.
+        counts = collections.Counter(bases[r['id']] for r in artist_rows)
+        for row in artist_rows:
+            if counts[bases[row['id']]] > 1:
+                bases[row['id']] = f"{bases[row['id']]} ({row['folderKey']})"
+
+    # A third pass across the whole queue: two different collections can hold a
+    # file of the same name and type (for example a character portrait kept by
+    # several collectors). The title still comes from the filename; the folder
+    # key only says which collection this copy came from, so no two published
+    # pages end up claiming to be the same subject by accident.
+    # Byte-identical copies are one artwork and count once: the alias follows
+    # whichever title its source record carries.
+    representatives, alias_of = [], {}
+    seen_md5 = {}
+    for row in rows:
+        if row['md5'] in seen_md5:
+            alias_of[row['id']] = seen_md5[row['md5']]
+            continue
+        seen_md5[row['md5']] = row['id']
+        representatives.append(row)
+    # The extension alone never separated these: a name reused across
+    # collections usually keeps the same extension (three portraits all called
+    # "Bai Ning Bing.jpg"). So the folder key goes on first, before the
+    # extension is ever consulted, which keeps every title naming its source
+    # collection instead of looking like a second page for the same subject.
+    counts = collections.Counter(bases[r['id']] for r in representatives)
+    for row in representatives:
+        if counts[bases[row['id']]] > 1:
+            bases[row['id']] = f"{bases[row['id']]} ({row['folderKey']})"
+    for suffix in ('folderKey', 'artist'):
+        counts = collections.Counter(bases[r['id']] for r in representatives)
+        for row in representatives:
+            if counts[bases[row['id']]] > 1:
+                bases[row['id']] = f"{bases[row['id']]} ({row[suffix]})"
+    for alias_id, source_id in alias_of.items():
+        bases[alias_id] = bases[source_id]
+    return bases
 
 
 def artwork_id(source_id, used):
@@ -188,11 +256,16 @@ def artwork_id(source_id, used):
 
 def build():
     rows = read_inventory()
+    bases = title_bases(rows)
     catalogue = json.loads(CATALOGUE.read_text())
     existing_sources = {f['sourceId'] for f in catalogue['files']}
     used_ids = {f['id'] for f in catalogue['files']}
     results = []
     counters = {}
+    # Two Drive files can hold byte-identical art (artist-106 has one such pair).
+    # They are one artwork: the second is recorded as an alias of the first, not
+    # published as a second record, and no title is duplicated.
+    by_md5 = {}
     refused = excluded_md5()
     for row in rows:
         if row['md5'] in refused:
@@ -215,6 +288,17 @@ def build():
         if row['id'] in existing_sources:
             results.append({**row, 'status': 'already-present', 'reason': 'source ID already in catalogue'})
             continue
+        if row['md5'] in by_md5:
+            first = by_md5[row['md5']]
+            for record in catalogue['files']:
+                if record['id'] == first:
+                    record.setdefault('exactDerivativeAliasOf', first)
+                    record.setdefault('aliasEvidence',
+                                      'byte-identical source file; same MD5 and size')
+                    record.setdefault('aliasSourceIds', []).append(row['id'])
+            results.append({**row, 'status': 'aliased',
+                            'reason': 'byte-identical to %s; recorded as an alias' % first})
+            continue
         dims = identify(src)
         aid = artwork_id(row['id'], used_ids)
         n = counters.get(row['artist'], 0) + 1
@@ -225,7 +309,7 @@ def build():
         convert(src, thumb, '640x640>', 78)
         record = {
             'id': aid,
-            'title': f'Artwork {n}',
+            'title': bases[row['id']],
             'originalFilename': row['name'],
             'artist': row['artist'],
             'categories': ['others'],
@@ -256,6 +340,7 @@ def build():
             record['creatorCredit'] = credit
             record['creatorCreditBasis'] = creditBasis
         catalogue['files'].append(record)
+        by_md5[row['md5']] = aid
         existing_sources.add(row['id'])
         results.append({
             'sourceId': row['id'], 'name': row['name'], 'artist': row['artist'],

@@ -55,11 +55,43 @@ fs.mkdirSync(out, {recursive: true});
 // Counts for the pages that explain why a collection is not on the site yet.
 const queue = JSON.parse(fs.readFileSync(path.join(root,
   'research/art/manifest/queue-folder-resolution-2026-11-15.json'), 'utf8'));
+// A collection that has since been imported is no longer waiting, and a
+// collection that is half-imported is waiting for the remainder only: the
+// counts here are what is still unpublished, never the original queue size.
+const publishedPerArtist = {};
+for (const file of context.window.GZR_GALLERY.files) {
+  publishedPerArtist[file.artist] = (publishedPerArtist[file.artist] || 0) + 1;
+}
+// A file can also leave the queue without a record of its own: a byte-identical
+// copy is published once and recorded as an alias, and a file refused at
+// content review is not publishable at all. Neither is still waiting, so
+// neither may be counted as waiting.
+const settledPerArtist = {};
+const catalogueNow = JSON.parse(fs.readFileSync(
+  path.join(root, 'research/art/catalogue.json'), 'utf8'));
+for (const record of catalogueNow.files) {
+  const aliases = record.aliasSourceIds ? record.aliasSourceIds.length : 0;
+  if (aliases) settledPerArtist[record.artist] = (settledPerArtist[record.artist] || 0) + aliases;
+}
+const excludedArtwork = JSON.parse(fs.readFileSync(
+  path.join(root, 'research/art/manifest/excluded-artwork.json'), 'utf8'));
+const refusedPerArtist = {};
+for (const entry of (Array.isArray(excludedArtwork) ? excludedArtwork : excludedArtwork.files || [])) {
+  if (entry.artist) refusedPerArtist[entry.artist] = (refusedPerArtist[entry.artist] || 0) + 1;
+}
 const pending = {};
-for (const artist of queue.artists) pending[artist.artistId] = {
-  files: artist.eligibleImageFiles,
-  folders: 1 + (artist.children ? artist.children.length : 0)
-};
+for (const artist of queue.artists) {
+  const left = artist.eligibleImageFiles
+    - (publishedPerArtist[artist.artistId] || 0)
+    - (settledPerArtist[artist.artistId] || 0)
+    - (refusedPerArtist[artist.artistId] || 0);
+  if (left <= 0) continue;
+  pending[artist.artistId] = {
+    files: left,
+    folders: 1 + (artist.children ? artist.children.length : 0)
+  };
+}
+if (Object.keys(pending).length) console.log('Still queued: ' + JSON.stringify(pending));
 // Pictures the collection holds more than once, so the artwork page can say so.
 const identityPath = path.join(root,
   'research/art/manifest/image-identity-groups-2026-11-16.json');
@@ -69,6 +101,26 @@ const identityMap = {};
 for (const group of identity) {
   for (const id of group) identityMap[id] = group.filter(x => x !== id);
 }
+// Different renderings of the same picture: a second encoding, a crop, a copy
+// at another scale. The private review states the verdict per pair; the site
+// only points from one record to the other and never merges them.
+const samePicture = {};
+const reviewPath = path.join(root, 'research/art/manifest/duplicate-review-2026-11-16.jsonl');
+if (fs.existsSync(reviewPath)) {
+  for (const line of fs.readFileSync(reviewPath, 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    const row = JSON.parse(line);
+    if (row.verdict !== 'same picture, different rendering' &&
+        row.verdict !== 'same artwork, visible variant') continue;
+    for (const [a, b] of [[row.artworkA, row.artworkB], [row.artworkB, row.artworkA]]) {
+      samePicture[a] = samePicture[a] || [];
+      if (!samePicture[a].includes(b)) samePicture[a].push(b);
+    }
+  }
+}
+fs.writeFileSync(path.join(root, 'js/gallery-variants.js'),
+  '/* Files that show the same picture as another file. Generated. */\n' +
+  'window.GZR_SAME_PICTURE = ' + JSON.stringify(samePicture) + ';\n');
 fs.writeFileSync(path.join(root, 'js/gallery-identity.js'),
   '/* Pictures the collection holds more than once. Generated. */\n' +
   'window.GZR_IDENTICAL = ' + JSON.stringify(identityMap) + ';\n');
@@ -76,10 +128,7 @@ fs.writeFileSync(path.join(root, 'js/gallery-identity.js'),
 fs.writeFileSync(path.join(root, 'js/pending-queue.js'),
   '/* Files still waiting in the private archive, per artist. Generated. */\n' +
   'window.GZR_PENDING = ' + JSON.stringify(pending) + ';\n');
-const importedCount = {};
-for (const file of context.window.GZR_GALLERY.files) {
-  importedCount[file.artist] = (importedCount[file.artist] || 0) + 1;
-}
+const importedCount = publishedPerArtist;
 for (const name of ['index.html', 'chooser.html', 'assets', 'css', 'js', 'wiki', 'robots.txt', 'sitemap.xml']) {
   fs.cpSync(path.join(root, name), path.join(out, name), {recursive: true});
 }
