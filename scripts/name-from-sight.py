@@ -151,11 +151,20 @@ def describe(decision, records, planned=None):
         else:
             old_title, old_subjects, old_categories = (
                 record['title'], record['subjects'], record['categories'])
-        # A review's subject and category are kept even when this pass has a
-        # better name for the picture. Titles describe; subjects assert who is
-        # in the frame, and only the reviewer saw it.
-        if decided_by_review(record) or decision.get('title_only'):
+        # A review's subject is kept even when this pass has a better name for
+        # the picture: titles describe, subjects assert who is in the frame, and
+        # only the reviewer saw it.
+        #
+        # `title_only` says the title and category are already right and this
+        # decision is only about who is in the picture. It must not be read as
+        # "nothing here counts" -- a folder whose titles the import had already
+        # numbered correctly resolved to a no-op that way, and the reviewed
+        # subject was quietly dropped.
+        if decided_by_review(record):
             subjects = old_subjects
+            categories = old_categories
+        if decision.get('title_only'):
+            title = old_title
             categories = old_categories
         if (old_title == title and old_subjects == subjects
                 and old_categories == categories):

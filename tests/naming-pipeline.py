@@ -94,6 +94,18 @@ stale = {'artist': 'artist-101', 'title': 'Red Lotus past {n}',
          'subjects': ['Red Lotus'], 'categories': ['scenes']}
 assert naming.describe(stale, [record], planned) == [], (
     'a later decision re-applied the earlier one instead of leaving it alone')
+# A decision that only settles a subject must still land when the title already
+# matches. `title_only` means "leave the title and category alone", not "nothing
+# here counts": a folder whose titles were already right used to resolve to a
+# no-op and the reviewed subject was silently dropped.
+paged = dict(record, title='Spectral Soul Past Manhua — part 5', subjects=[], categories=['scenes'])
+only = {'artist': 'artist-101', 'title': paged['title'], 'subjects': ['Spectral Soul'],
+        'title_only': True, 'ids': [paged['id']]}
+made = naming.describe(only, [paged])
+assert made and made[0][2] == paged['title'], 'a title_only decision must not rewrite the title'
+assert made[0][4] == ['Spectral Soul'], 'a title_only decision must still write the subject'
+assert made[0][6] == ['scenes'], 'a title_only decision must not touch the category'
+
 print(f'PASS: empty subject lists no longer count as decisions; '
       f'{len(covered)} Red Lotus frames carry their subject; '
       f're-running the pipeline reports no phantom changes')

@@ -124,13 +124,35 @@ const ullaseuSourceUpdates={
  'art-a05bc6fee7c8ef8c':{subjects:[],categories:['scenes','fan-takes']},
  'art-a058a960dcd92942':{subjects:[],categories:['scenes','fan-takes']}
 };
+// Every subject a visual-naming decision asserts, by record id. Later first-party
+// evidence is read from the decisions themselves so a new pass does not need a
+// hand-maintained exemption list here.
+const visualNamingSubjects={};
+for(const file of fs.readdirSync('research/art/manifest')){
+ if(!/^visual-naming.*\.jsonl$/.test(file)||file==='visual-naming-applied.jsonl')continue;
+ for(const line of fs.readFileSync('research/art/manifest/'+file,'utf8').split('\n')){
+  if(!line.trim())continue;
+  const row=JSON.parse(line);
+  if(!row.subjects||!row.subjects.length)continue;
+  for(const id of (row.ids||[]))visualNamingSubjects[id]=row.subjects;
+ }
+}
 const ullaseuReview=fs.readFileSync('research/art/manifest/ullaseu-categorization.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(ullaseuReview.length,106);
 assert.equal(new Set(ullaseuReview.map(item=>item.id)).size,106);
 for(const item of ullaseuReview){
  const f=data.files.find(x=>x.id===item.id);
  assert(f && f.artist==='artist-104' && f.sourceId===item.sourceId && f.originalFilename===item.sourceFilename);
- const expected=ullaseuSourceUpdates[item.id]||item;assert.deepEqual(f.subjects,expected.subjects);assert.deepEqual(f.categories,expected.categories);
+ const expected=ullaseuSourceUpdates[item.id]||item;
+ // Same rule as the OSOT pass below: a classification manifest records what a
+ // filename and a thumbnail settled, and a later visual review of the artwork
+ // can settle more. It may fill a subject the pass had to leave empty; it may
+ // never delete one. The initial snapshot's evidence string stays as written,
+ // because evidence is what the pass looked at, not what the record says now.
+ const visual=visualNamingSubjects[f.id];
+ if(visual){for(const s of expected.subjects)assert(visual.includes(s),f.id+' dropped a reviewed subject');assert(visual.length>=expected.subjects.length);assert.deepEqual(f.categories,expected.categories);}
+ else assert.deepEqual(f.subjects,expected.subjects);
+ assert.deepEqual(f.categories,visual?f.categories:expected.categories);
  assert.equal(f.classificationEvidence,item.evidence);
  assert(!f.volume && f.placementEvidence==='unassigned');
  assert(f.categories.length && !f.categories.includes('others'));
