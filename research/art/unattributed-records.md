@@ -7,7 +7,7 @@ wrong and should not be repeated.
 
 | question | count | state |
 |---|---|---|
-| Does this record name anyone in the picture? | **527** unnamed of 2,538 | Reviewed and left blank on purpose, not a backlog |
+| Does this record name anyone in the picture? | **298** unnamed of 2,538 | Reviewed and left blank on purpose, not a backlog |
 | Is this record tied to a creator's own post? | **2,489** unattributed of 2,538 | 49 attributed; blocked, see below |
 | Does this record have a machine placeholder title? | **85** | Fixable now, see below |
 
@@ -41,9 +41,11 @@ So the honest position: **2,489 records cannot be attributed from here.** What
    name. The artwork page already prints the source state beside it, but the
    title itself says nothing. 75 of the 85 already carry reviewed subjects, so
    the picture has been looked at and only the label was never written.
-2. **The 527 unnamed subjects**, concentrated: pakawad 108/124, OSOT 98/172,
-   diouer 76/92 — together 282 of the 527. These need a person to look, and the
-   surfaces now exist (`scripts/review-sheets.py`).
+2. **The 298 remaining unnamed subjects**, concentrated in a handful of artists
+   (OSOT 37, Ullasseu 29, mc人祖 28, 瑞光Pro 27, 春天 27). These need a person to
+   look, and the surfaces now exist (`scripts/review-sheets.py`). The three
+   largest collections that were in this list — pakawad, diouer and most of OSOT —
+   are done; see "Working the queue artist by artist" below.
 
 ## Naming rules that constrain how either is fixed
 
@@ -79,6 +81,48 @@ subject is assigned.
 Some artists also incise a vertical name plate into the canvas
 (天元大仙分魄, 苍白仙姑, 虫祖, 三庚童子). Those are the artwork's own names, which is
 the strongest title evidence available apart from a creator post.
+
+### Working the queue artist by artist
+
+Two passes have taken it from 446 to 298 unnamed.
+
+**pakawad (artist-102), 108 → 0 unnamed.** The frames are one English-lettered
+comic. It prints its own cast list in narration — "Xue San Si also had rank four
+middle stage cultivation, she felt that her strength was about the same as
+Tyrant Heng Mei and Fai Li" — carries a caption block on the Fai Li pages
+("*Fang Yuan vs Fai Li"), and names the antagonist in dialogue ("Sky Tiger Xue
+San Si isn't here?"). The 83-frame Xue San Si run is asserted on Fang Yuan alone:
+most of its frames are close-ups and impacts, so the opponent stays for a pass
+that can confirm him frame by frame.
+
+**diouer (artist-116), 54 → 0 unnamed.** The collection filed one 53-image Fate
+War comic under two different names by alternating files. The comic plates its
+own cast instead: 陸畏因 (Lu Wei Yin), 方源分魂 (Fang Yuan's divided soul),
+氣海老祖 (Qi Sea Ancestor), 樂土傳人. Duke Long is in none of the frames. Both
+folders number from 1 and their fingerprints sit 24–68 bits apart, so the two
+sequences are not duplicates of each other and each keeps its own numbering.
+Eighteen of the frames are lettering cards (我要站起來, 我要再戰) and carry no
+subject: a card states a line, not who is in the frame.
+
+**OSOT (artist-101), 39 → 37 unnamed.** Two of its frames are the same *pixels*
+as records already named from the caption, one bit apart in a 256-bit difference
+hash: a conflicting folder label loses to an identical image. The rest stay
+blank, because the series' purple-tentacled figure is never named on the canvas
+and each "Find The Siren" part shows a different character. Guessing there would
+be exactly the silhouette-naming the rules forbid.
+
+Two bugs in the naming pass surfaced while doing this, both now fixed and
+covered by `tests/naming-pipeline.py`:
+
+- `resolve()` applied "only unnamed records are renamed" to folder-scoped
+  decisions and returned early for id-scoped ones, so a decision listing
+  explicit ids rewrote records a later review had already settled.
+- `describe()` compared against the catalogue on disk rather than against what
+  the run had already decided, so an applied decision was re-reported as a
+  change on every run and two decisions touching one record fought over it.
+
+A decision may also carry a per-record `titles` map, alongside `numbers`, for a
+retitle whose new name cannot be derived from the source's own count.
 
 ## Current tooling
 
