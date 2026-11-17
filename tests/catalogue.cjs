@@ -92,13 +92,37 @@ for(const item of touziNew){
  assert(f && f.artist==='artist-103' && f.originalFilename===item.name);
  assert(f.hideOriginalFilename && !f.volume && /^[0-9a-f]{32}$/.test(item.md5));
 }
+const visualNamingSubjects={};
+for(const file of fs.readdirSync('research/art/manifest')){
+ if(!/^visual-naming.*\.jsonl$/.test(file)||file==='visual-naming-applied.jsonl')continue;
+ for(const line of fs.readFileSync('research/art/manifest/'+file,'utf8').split('\n')){
+  if(!line.trim())continue;
+  const row=JSON.parse(line);
+  if(!row.subjects||!row.subjects.length)continue;
+  for(const id of (row.ids||[]))visualNamingSubjects[id]=row.subjects;
+ }
+}
 const touziReview=fs.readFileSync('research/art/manifest/touzi-categorization.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(touziReview.length,60);assert.equal(new Set(touziReview.map(item=>item.id)).size,60);
+// Same contract as the Ullasseu and OSOT passes below: the classification
+// manifest records what a filename and a thumbnail settled, and a later visual
+// review of the artwork can settle more. It may fill a subject the pass had to
+// leave empty; it may never delete one. The evidence string stays as the
+// classification pass wrote it, because evidence is what that pass looked at.
 for(const item of touziReview){
  const f=data.files.find(x=>x.id===item.id);
  assert(f && f.artist==='artist-103' && f.sourceId===item.sourceId && f.originalFilename===item.sourceFilename);
- assert.deepEqual(f.subjects,item.subjects);assert.deepEqual(f.categories,item.categories);
- assert.equal(f.classificationEvidence,item.evidence);assert(f.categories.length && !f.categories.includes('others'));
+ const visual=visualNamingSubjects[f.id];
+ if(visual){
+  for(const s of item.subjects)assert(visual.includes(s),f.id+' dropped a reviewed subject');
+  assert(f.subjects.length>=item.subjects.length);
+  assert(f.classificationEvidence&&f.classificationEvidence.startsWith('visual review of the individual image'),'a re-decided record must say it was reviewed visually: '+f.id);
+ }else{
+  assert.deepEqual(f.subjects,item.subjects);
+  assert.equal(f.classificationEvidence,item.evidence);
+ }
+ assert.deepEqual(f.categories,item.categories);
+ assert(f.categories.length && !f.categories.includes('others'));
  assert(!f.volume && f.placementEvidence==='unassigned');
 }
 assert.deepEqual(data.files.find(f=>f.id==='art-bed26080c50ed82d').subjects,[],'sequence title must not assign Wu Shuai to every frame');
@@ -127,16 +151,6 @@ const ullaseuSourceUpdates={
 // Every subject a visual-naming decision asserts, by record id. Later first-party
 // evidence is read from the decisions themselves so a new pass does not need a
 // hand-maintained exemption list here.
-const visualNamingSubjects={};
-for(const file of fs.readdirSync('research/art/manifest')){
- if(!/^visual-naming.*\.jsonl$/.test(file)||file==='visual-naming-applied.jsonl')continue;
- for(const line of fs.readFileSync('research/art/manifest/'+file,'utf8').split('\n')){
-  if(!line.trim())continue;
-  const row=JSON.parse(line);
-  if(!row.subjects||!row.subjects.length)continue;
-  for(const id of (row.ids||[]))visualNamingSubjects[id]=row.subjects;
- }
-}
 const ullaseuReview=fs.readFileSync('research/art/manifest/ullaseu-categorization.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(ullaseuReview.length,106);
 assert.equal(new Set(ullaseuReview.map(item=>item.id)).size,106);
@@ -150,10 +164,16 @@ for(const item of ullaseuReview){
  // never delete one. The initial snapshot's evidence string stays as written,
  // because evidence is what the pass looked at, not what the record says now.
  const visual=visualNamingSubjects[f.id];
- if(visual){for(const s of expected.subjects)assert(visual.includes(s),f.id+' dropped a reviewed subject');assert(visual.length>=expected.subjects.length);assert.deepEqual(f.categories,expected.categories);}
- else assert.deepEqual(f.subjects,expected.subjects);
+ if(visual){
+  for(const s of expected.subjects)assert(visual.includes(s),f.id+' dropped a reviewed subject');
+  assert(visual.length>=expected.subjects.length);
+  assert.deepEqual(f.categories,expected.categories);
+  assert(f.classificationEvidence&&f.classificationEvidence.startsWith('visual review of the individual image'),'a re-decided record must say it was reviewed visually: '+f.id);
+ }else{
+  assert.deepEqual(f.subjects,expected.subjects);
+  assert.equal(f.classificationEvidence,item.evidence);
+ }
  assert.deepEqual(f.categories,visual?f.categories:expected.categories);
- assert.equal(f.classificationEvidence,item.evidence);
  assert(!f.volume && f.placementEvidence==='unassigned');
  assert(f.categories.length && !f.categories.includes('others'));
 }
@@ -268,7 +288,15 @@ assert.deepEqual(data.files.find(f=>f.id==='art-b2ad05fea3aa20f5').subjects,['Xi
 const ai=data.files.filter(f=>f.method==='collection-labelled AI');assert(ai.length);assert(ai.every(f=>f.categories.includes('ai')));
 const mao=fs.readFileSync('research/art/manifest/maomin-completion.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(mao.length,50);assert.equal(new Set(mao.map(x=>x.id)).size,50);
-for(const item of mao){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.id===item.artworkId && f.artist==='artist-139' && f.originalFilename===item.name);assert.deepEqual(f.categories,item.categories);assert.deepEqual(f.subjects,item.subjects);assert(f.categories.includes('ai') && f.method==='collection-labelled AI' && f.hideOriginalFilename && !f.volume);assert(/^[0-9a-f]{32}$/.test(item.md5));assert(['1IOsfbxfyACTh3c9H4632pTvEfov8ZIGh','1T1R7asaIvOQLi-W_Cmp5H67vy3ChHRTf'].includes(item.parents[0]));}
+// Same rule as the Ullasseu, TOUZI and OSOT passes: maomin-completion is the
+// import snapshot, and a later visual review of the artwork may fill a subject
+// it had to leave empty. It may never delete one, and a record it re-decided
+// must say so in its evidence.
+for(const item of mao){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.id===item.artworkId && f.artist==='artist-139' && f.originalFilename===item.name);assert.deepEqual(f.categories,item.categories);
+ const visual=visualNamingSubjects[f.id];
+ if(visual){for(const s of item.subjects)assert(visual.includes(s),f.id+' dropped a reviewed subject');assert(f.subjects.length>=item.subjects.length);assert(f.classificationEvidence&&f.classificationEvidence.startsWith('visual review of the individual image'),'a re-decided record must say it was reviewed visually: '+f.id);}
+ else assert.deepEqual(f.subjects,item.subjects);
+ assert(f.categories.includes('ai') && f.method==='collection-labelled AI' && f.hideOriginalFilename && !f.volume);assert(/^[0-9a-f]{32}$/.test(item.md5));assert(['1IOsfbxfyACTh3c9H4632pTvEfov8ZIGh','1T1R7asaIvOQLi-W_Cmp5H67vy3ChHRTf'].includes(item.parents[0]));}
 assert.equal(data.files.filter(f=>f.artist==='artist-139').length,51);
 const maoSnapshot=JSON.parse(fs.readFileSync('research/art/manifest/maomin-current-ids.json','utf8'));
 const maoIds=Object.values(maoSnapshot.imageIdsByParent).flat();
@@ -286,8 +314,13 @@ for(const [name,count] of [['gu-domains',14],['beasts',22],['other',16],['killer
   // and often no subject at all. A later read of the artwork may fill a subject --
   // it may never drop one the manifest found. The category stays the manifest's.
   const visual=visualNamingSubjects[f.id];
-  if(visual){for(const s of item.subjects)assert(visual.includes(s),f.id+' dropped a reviewed subject');assert(visual.length>=item.subjects.length);}
-  else assert.deepEqual(f.subjects,item.subjects);assert(f.hideOriginalFilename && !f.volume);assert(/^[0-9a-f]{32}$/.test(item.md5));}
+  if(visual){
+   for(const s of item.subjects)assert(visual.includes(s),f.id+' dropped a reviewed subject');
+   assert(visual.length>=item.subjects.length);
+   assert(f.classificationEvidence&&f.classificationEvidence.startsWith('visual review of the individual image'),'a re-decided record must say it was reviewed visually: '+f.id);
+  }
+  else assert.deepEqual(f.subjects,item.subjects);
+  assert(f.hideOriginalFilename && !f.volume);assert(/^[0-9a-f]{32}$/.test(item.md5));}
 }
 assert.equal(data.files.filter(f=>f.artist==='artist-099').length,415);
 assert(data.files.some(f=>f.volume==='volume-1'&&f.placementEvidence==='source filename'));

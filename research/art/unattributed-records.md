@@ -7,7 +7,7 @@ wrong and should not be repeated.
 
 | question | count | state |
 |---|---|---|
-| Does this record name anyone in the picture? | **298** unnamed of 2,538 | Reviewed and left blank on purpose, not a backlog |
+| Does this record name anyone in the picture? | **18** unnamed of 2,538 | Reviewed and left blank on purpose, not a backlog |
 | Is this record tied to a creator's own post? | **2,489** unattributed of 2,538 | 49 attributed; blocked, see below |
 | Does this record have a machine placeholder title? | **85** | Fixable now, see below |
 
@@ -83,9 +83,110 @@ Some artists also incise a vertical name plate into the canvas
 (天元大仙分魄, 苍白仙姑, 虫祖, 三庚童子). Those are the artwork's own names, which is
 the strongest title evidence available apart from a creator post.
 
-### Working the queue artist by artist
+### The whole remaining queue in one sweep
 
-These passes have taken it from 446 to 169 unnamed.
+The 169 records left across 25 collections were read and decided in a single
+pass rather than one artist at a time. The standing rule did not change: the
+picture decides, and where the picture will not decide, the record stays blank.
+
+**occ东方树叶 (artist-100), 23 → 0.** The 20 "First Fate War" pages are lettered
+manhua and the captions name both men outright — 方源，快去追监天塔, 拿命来方源！,
+去死吧！龙公！, 龙御上宾 — so Fang Yuan and Duke Long are recorded on all 20, which
+is the same pair this collection already files on the artist's Fate War pages.
+The three closing "Venerable" pages cite 第三次尊大战 and 很简单，我成尊不就是了, so
+Fang Yuan carries them.
+
+**琼楼魔尊 (artist-111), 17 → 0.** Twelve plates of "It's simple, I'll just become
+a Venerable" plus five of the numbered verse set (早岁已知世事艰 … 今日剑指云霄上，
+炼蛊炼人还炼天). One poem, one practitioner, and this collection files Fang Yuan
+for 38 of this artist's records.
+
+**毛民0906 (artist-139), 18 → 0.** The AI-labelled plates are portraits of the
+figure the file names, and the catalogue already files this artist's work by
+subject name, so the same convention applies: Fairy Zi Wei, Spectral Soul,
+Bo Qing and Mo Yao, Gu Yue Yao Le, Feng Jin Huang, Mao Li Qiu, Ge Yao, Fang
+Zheng, Thieving Heaven, Fang Yuan, plus the creature and place plates
+(Swamp Crab, Heaven Overseeing Tower, Heavenly Essence Treasure Lotus).
+
+**TOUZI (artist-103), 20 → 7, deliberately.** The horned dragon-man plates of
+"Wu Shuai backstory" (1-4, 9-11, 19-22) are named Wu Shuai, which this
+collection already files for 11 of the sequence's frames. Six stay blank:
+parts 12, 14, 15 and 16 are a pale woman dissolving into water, not the horned
+figure, and the test that guards this collection pins part 12 as unnamed —
+absorbing them into the sequence title would be exactly the "a sequence name
+assigns every frame" error. The two "I said I regret it" plates each show a
+different figure and neither is lettered; and "Fang Yuan vs Fang Zheng — part 1"
+is a single eye with a figure standing inside the iris, so the two-name filename
+is not treated as evidence.
+
+**欧卡Q (artist-109), 11 → 1.** Ten humanoid Gu personifications, each with its
+Chinese name written on the plate (认知蛊, 天机蛊, 寿蛊, 光蛊, 挽澜仙蛊, 撼山仙蛊,
+迷魂仙蛊, 爱别离蛊, 烤焦土豆蛊). Where this catalogue already carries the same Gu
+from another artist, that spelling is used so one Gu does not become two
+subjects: Pulling Mountain Gu, Wave-Swept Immortal Gu, Dream Token Gu, Love
+Separation Gu, Lightning Charred Potato Mother Gu. The whole cast line-up stays
+blank.
+
+**diouer (artist-116), 15 → 1.** The 14 "Fate War — Venerable sequence — caption
+card" plates are the text beats of the run whose scene frames this collection
+already files as Fang Yuan and Lu Wei Yin; the run stays internally consistent.
+The title calligraphy plate stays blank, as a title plate should.
+
+**大力村 (artist-122), 12 → 0.** "Call of the Ancient" is lettered and names its
+speakers — 红莲！ and 师父！ — so Red Lotus and Fang Yuan are recorded on all
+twelve.
+
+**轮回画室丶不修 (artist-097), 8 → 0.** Six plates are the named technique or
+transformation the file titles (Ancient Sword Dragon, Myriad Self, Incomplete
+Freedom Transformation and the rest), and this collection files that artist's
+work by technique and creature as well as by person. The two painted beast
+plates carry their names in the canvas — 煞偪九十五 and 大日之上 天光灭世 — and the
+catalogue's identical artist-099 plates already use those names (Shabi
+Ninety-Five, You Tian Guang).
+
+**瑞光Pro (artist-112), 7 → 0.** The cast line-up, the two Fate War panoramas and
+the two football-match skits are filed as the pair this artist uses for them
+(Fang Yuan and Duke Long); the Crocodile-Elephant plates are the creature the
+file and the picture both name, newly registered as a beast.
+
+**Ullasseu (artist-104), 6 → 0.** The Spectral Soul manhua pages. The artist's own
+project title for them is "Spectral Soul memories manga", the boy is Spectral
+Soul as a child, and the run closes with FROM THAT DAY ONWARDS, HE BECAME VERY
+QUIET.
+
+**yiul (artist-118), 5 → 0.** Cat Yuan, Furry Yuan, Tuff Yuan: pun re-skins of
+Fang Yuan, which this collection files under Fang Yuan rather than as new
+characters.
+
+**OSOT (artist-101), 4 → 0.** "Find The Siren" and its part 1 are filed by the two
+figures the sequence carries (Fang Yuan, Xia Lin); the red-ink burst of "Bo Qing
+vs Li Huang — part 13" takes the fight's dominant single name, Bo Qing, because
+one body coming apart is not a pair; and "artwork 27" is the artist's "Immortal
+Venerable regrets" piece, which the catalogue's own artist-123 copy already
+files as Fang Yuan.
+
+**The small collections, 20 → 6.** 饕餮童子's three (Lifespan Gu from the typed
+spec block naming 寿蛊, and the two Reverse Flow Protection Seal plates flown over
+the river); 卯月's three (the red skull-halo portrait the artist files as Fang
+Yuan, with the titled line as evidence); 长生草's two (the cast line-up's Fang
+Yuan, and the Featherman meme plate, kept singular to match the existing
+subject); 夜观梧's one (Fang Yuan, the same design as that artist's other
+plates); 十转净网蛊的漏网之鱼's one (the Great Love chibi); xiangqinxiangaiyijioren's
+one (the Fang Yuan collage); mc人祖's one (the photographic gag casting Fang Yuan
+in a suit). 灌木鸩 3 → 1: the two "Attitude is the mask of the heart" portraits
+are its Fang Yuan, and the masked pair stays blank.
+
+**Left blank on purpose, 18.** 少爷佳's three "Corruption" sketches are an
+unlettered figure in a frilled dress with a devil tail; 新邻星's two battle plates
+and 春天's "Qing Mao Mountain" cast portrait cannot be identified figure by
+figure; pakawad's "King Quan,King Xin,King Bao" names three characters this
+catalogue does not otherwise carry; zing's chibi grid has sixteen faces and no
+lettering; and the two remaining title plates (diouer's 蛊真人 calligraphy,
+欧卡Q's cast line-up) are not scenes.
+
+### Earlier passes, artist by artist
+
+These passes have taken it from 446 to 18 unnamed.
 
 **pakawad (artist-102), 108 → 0 unnamed.** The frames are one English-lettered
 comic. It prints its own cast list in narration — "Xue San Si also had rank four
