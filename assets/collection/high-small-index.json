@@ -1,5 +1,19 @@
 {
  "files": {
+  "1--Jesw_GecJX4Wzm4jl2fyJTNxHIBFZo": {
+   "artist": "artist-162",
+   "artworkId": "art-95c15e95f4d9166d",
+   "dimensions": [
+    2008,
+    3155
+   ],
+   "driveSize": 623928,
+   "folderKey": "162s",
+   "md5": "3ca8e42cee1de2d1369c0e88c409a76b",
+   "name": "Fang Zheng.jpg",
+   "size": 166930,
+   "thumbnailSize": 32988
+  },
   "1-FKf-gMUZwVVBa3uiEh2ZFt4BTHhYYb0": {
    "artist": "artist-151",
    "artworkId": "art-93f6bbadb42955dc",
@@ -224,6 +238,20 @@
    "size": 152728,
    "thumbnailSize": 30180
   },
+  "12iqXn0qdvzckavWuBB3nUYHZujzJ-dF5": {
+   "artist": "artist-163",
+   "artworkId": "art-7d04776491065bfd",
+   "dimensions": [
+    1746,
+    1080
+   ],
+   "driveSize": 564295,
+   "folderKey": "163s",
+   "md5": "dfe0e8028dd3f722535a71fc7d2d4c7c",
+   "name": "Crazed Demon Cave Star Constellation and Fang Yuan.jpg",
+   "size": 275590,
+   "thumbnailSize": 53010
+  },
   "12wtbewCcLhk2PPc0SDWvBV-mtyAUL-0c": {
    "artist": "artist-160",
    "artworkId": "art-07a3d4764bef98b7",
@@ -447,6 +475,20 @@
    "name": "Fang Yuan (Myriad Ghost Sword Dragon).jpg",
    "size": 148016,
    "thumbnailSize": 36096
+  },
+  "1745CcSqWEaFBTCj-InGXjq9CZ6mU7RJu": {
+   "artist": "artist-163",
+   "artworkId": "art-6a645f563095948c",
+   "dimensions": [
+    1693,
+    1080
+   ],
+   "driveSize": 323132,
+   "folderKey": "163s",
+   "md5": "968883f43f9d0434f01427f1719fc7c4",
+   "name": "Fang Yuan blood skull (p3).jpg",
+   "size": 122346,
+   "thumbnailSize": 26436
   },
   "176b2p_DuVIFmi3V_Vfs-X1C6Qqdkyn_Y": {
    "artist": "artist-141",
@@ -840,6 +882,20 @@
    "size": 119814,
    "thumbnailSize": 15858
   },
+  "1EglWwtUzp9jTjZWS-LousACnUPsz4ylR": {
+   "artist": "artist-163",
+   "artworkId": "art-66a054407eff3df8",
+   "dimensions": [
+    1080,
+    1746
+   ],
+   "driveSize": 492498,
+   "folderKey": "163s",
+   "md5": "680a5ae07ade1768197e338d20871660",
+   "name": "Fang Yuan (Liu Guan Yi).jpg",
+   "size": 217872,
+   "thumbnailSize": 43020
+  },
   "1F7DkcVeWMdCwQSQk9fjI17fe5jaT5Jqf": {
    "artist": "artist-141",
    "artworkId": "art-fe4360bb832ff537",
@@ -1105,6 +1161,20 @@
    "name": "Fang Yuan.png",
    "size": 96750,
    "thumbnailSize": 20214
+  },
+  "1Kv-Bxl55UYqIstfGhYvW35Hmdb4qaH4t": {
+   "artist": "artist-162",
+   "artworkId": "art-60ccc2f7e9b9b24c",
+   "dimensions": [
+    2320,
+    4096
+   ],
+   "driveSize": 927960,
+   "folderKey": "162s",
+   "md5": "8392b245b64e228b5264222fb9a4f6d0",
+   "name": "Fang Zheng and Fang Yuan.jpg",
+   "size": 149364,
+   "thumbnailSize": 26204
   },
   "1LH6nLC7qKiDOTsEBDH_6FUwB1wqwMzNR": {
    "artist": "artist-143",
@@ -1554,6 +1624,20 @@
    "size": 63550,
    "thumbnailSize": 23924
   },
+  "1Qop9kue0InwQkp1EmnkJfS-Ml5uS4GXZ": {
+   "artist": "artist-163",
+   "artworkId": "art-a3feda73f9449a65",
+   "dimensions": [
+    1761,
+    1080
+   ],
+   "driveSize": 102446,
+   "folderKey": "163s",
+   "md5": "bca27bc8623602193ead6a0e53879e1a",
+   "name": "Fang Yuan blood skull (p1).jpg",
+   "size": 34726,
+   "thumbnailSize": 7976
+  },
   "1R6Z0i-PcIlj21FX4cdNxc43tZ0jCSCGM": {
    "artist": "artist-141",
    "artworkId": "art-96afdeec27d5e2bd",
@@ -1806,6 +1890,34 @@
    "size": 150758,
    "thumbnailSize": 30256
   },
+  "1VNtWTfgGDTeSA-PbRbxaMi8NF5konVHi": {
+   "artist": "artist-163",
+   "artworkId": "art-8ed2f54cf7fa0c58",
+   "dimensions": [
+    1080,
+    1570
+   ],
+   "driveSize": 975453,
+   "folderKey": "163s",
+   "md5": "9a8da96ca9e194cf248fce64e21dfacb",
+   "name": "Fang Yuan 3.jpg",
+   "size": 666720,
+   "thumbnailSize": 113018
+  },
+  "1VTHVhJl3b5emMv1rgXeGIXggLQ7eaCrh": {
+   "artist": "artist-163",
+   "artworkId": "art-27d0a4d1eaa34b22",
+   "dimensions": [
+    1080,
+    1536
+   ],
+   "driveSize": 250948,
+   "folderKey": "163s",
+   "md5": "ee360ef67752c62ce8a500c86f9674c0",
+   "name": "Fang Yuan and Paradise Earth.jpg",
+   "size": 88116,
+   "thumbnailSize": 26326
+  },
   "1W265old4EFGGTmUoeONiHOGMr39rANuD": {
    "artist": "artist-144",
    "artworkId": "art-15f9ff6d3dd078a0",
@@ -1833,6 +1945,20 @@
    "name": "Fang Yuan - Reverse Flow Protective Seal.jpeg",
    "size": 310188,
    "thumbnailSize": 44484
+  },
+  "1WVw6t8rYO1iJzEayOhYHtDkSMnoO8XrB": {
+   "artist": "artist-163",
+   "artworkId": "art-96b7bd1763f49306",
+   "dimensions": [
+    1080,
+    1920
+   ],
+   "driveSize": 230510,
+   "folderKey": "163s",
+   "md5": "ab7b191302f48b0cc0fd3851986c5e1b",
+   "name": "Fang Yuan kills Paradise Earth.jpg",
+   "size": 72836,
+   "thumbnailSize": 13334
   },
   "1X7nDKc1WRUv6RSlFnMOVsCOAvysGr2kW": {
    "artist": "artist-142",
@@ -2015,6 +2141,20 @@
    "name": "Fang Yuan and Bai Ning Bing.jpg",
    "size": 89176,
    "thumbnailSize": 25438
+  },
+  "1bYauCyLgZLzT7-tzo8e5ZtTJ0Y4mZeap": {
+   "artist": "artist-163",
+   "artworkId": "art-0fb8521fd1927ee0",
+   "dimensions": [
+    1761,
+    1080
+   ],
+   "driveSize": 133794,
+   "folderKey": "163s",
+   "md5": "774e01c462bd2ce814878feb9f5229ab",
+   "name": "Fang Yuan blood skull (p2).jpg",
+   "size": 47128,
+   "thumbnailSize": 11276
   },
   "1bsV4OZVG_6LxsvZ8ieJsA8X8FH2eBqCZ": {
    "artist": "artist-159",
@@ -2422,6 +2562,20 @@
    "size": 402158,
    "thumbnailSize": 43430
   },
+  "1hDb4Ok1NzWv5C8qXXRkwcqHzUAG2HHkp": {
+   "artist": "artist-162",
+   "artworkId": "art-ce7ca9b25f0c90b4",
+   "dimensions": [
+    3046,
+    4776
+   ],
+   "driveSize": 528189,
+   "folderKey": "162s",
+   "md5": "d840703e0b74e151bdd1093c6f97c776",
+   "name": "Fang Yuan.jpeg",
+   "size": 73938,
+   "thumbnailSize": 13222
+  },
   "1hhAYuRvkIUuVAF2NLhbZA3oFqwjF_rSa": {
    "artist": "artist-141",
    "artworkId": "art-16285020d8be2038",
@@ -2702,6 +2856,20 @@
    "size": 126802,
    "thumbnailSize": 26616
   },
+  "1mXl4MDNJjLra9O6WTHQuFlUOUNPflUOB": {
+   "artist": "artist-163",
+   "artworkId": "art-da772ed71992f9cc",
+   "dimensions": [
+    1786,
+    1080
+   ],
+   "driveSize": 329390,
+   "folderKey": "163s",
+   "md5": "35b68a3daf52cb71fff0773e4bd0582b",
+   "name": "Fang Yuan - ''Don’t you like Shen Cui Don’t worry; I didn’t do anything to her.''.jpg",
+   "size": 119512,
+   "thumbnailSize": 24770
+  },
   "1mfZqQ3Lz8n5Tsa-bSQXiucIV0gDodccy": {
    "artist": "artist-156",
    "artworkId": "art-6ccc2a79f86fdfa7",
@@ -2799,6 +2967,20 @@
    "name": "Duke Long.jpg",
    "size": 179368,
    "thumbnailSize": 27184
+  },
+  "1pSExEuziUZExkNAV7AP0bgQ0m72p5tyK": {
+   "artist": "artist-162",
+   "artworkId": "art-6fa0b27dd7e62bdd",
+   "dimensions": [
+    1080,
+    1920
+   ],
+   "driveSize": 200298,
+   "folderKey": "162s",
+   "md5": "d0b98b425fc0d414b5dc46372db0f085",
+   "name": "Fang Yuan blood skull gu (p2).jpeg",
+   "size": 139044,
+   "thumbnailSize": 24034
   },
   "1pXEgPfQHj__22xD-orAhK_0LAuPEdqv0": {
    "artist": "artist-153",
@@ -3289,6 +3471,20 @@
    "name": "Fang Yuan 3.webp",
    "size": 134344,
    "thumbnailSize": 27150
+  },
+  "1xr2Wu9qidRPUa9DX2gQxs8UfYtYdoZpK": {
+   "artist": "artist-162",
+   "artworkId": "art-4a9e7634f04bdc5e",
+   "dimensions": [
+    1536,
+    2560
+   ],
+   "driveSize": 325361,
+   "folderKey": "162s",
+   "md5": "ea693b645de9229d435c294ac6c701f3",
+   "name": "Fang Yuan.jpg",
+   "size": 142140,
+   "thumbnailSize": 30086
   },
   "1xwElqcdP-nS4EiAkezDL0OjlHi6M-Sfb": {
    "artist": "artist-140",
