@@ -83573,6 +83573,398 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-aa43a8392a57e9c5",
+      "title": "Di Zhang Sheng vs Duke Long",
+      "originalFilename": "Di Zhang Sheng vs Duke Long.jpeg",
+      "artist": "artist-152",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1joyvnUJQaOEjtm4ksOu0aBJtYRm1J_Ef",
+      "image": "/assets/collection/art-aa43a8392a57e9c5.webp",
+      "thumbnail": "/assets/collection/art-aa43a8392a57e9c5-thumb.webp",
+      "dimensions": [
+        2128,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-f3e7ec771957ba0a",
+      "title": "Fang Yuan and Bai Ning Bing - Footless Bird",
+      "originalFilename": "Fang Yuan and Bai Ning Bing - Footless Bird.png",
+      "artist": "artist-152",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1vm08PWqcdbhsNkjmxx5OcmO4pUWkLseE",
+      "image": "/assets/collection/art-f3e7ec771957ba0a.webp",
+      "thumbnail": "/assets/collection/art-f3e7ec771957ba0a-thumb.webp",
+      "dimensions": [
+        1874,
+        1068
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-7df07bdd611dae1b",
+      "title": "Fang Yuan and Bai Ning Bing",
+      "originalFilename": "Fang Yuan and Bai Ning Bing.jpg",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1bBpxhK27CGeH8FEAyJrBgWiNHDqn9NwF",
+      "image": "/assets/collection/art-7df07bdd611dae1b.webp",
+      "thumbnail": "/assets/collection/art-7df07bdd611dae1b-thumb.webp",
+      "dimensions": [
+        1080,
+        1527
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-89603b722267eaee",
+      "title": "Fang Yuan and Fang Zheng (p1)",
+      "originalFilename": "Fang Yuan and Fang Zheng (p1).jpg",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1NZdnCs1k9wf-MTYMeU1P54F-VX5v9qMK",
+      "image": "/assets/collection/art-89603b722267eaee.webp",
+      "thumbnail": "/assets/collection/art-89603b722267eaee-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-6efc408db663202b",
+      "title": "Fang Yuan and Fang Zheng (p2)",
+      "originalFilename": "Fang Yuan and Fang Zheng (p2).jpg",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1XY79J8_8TVCmZlPmgr5Gj6AYvSose8BB",
+      "image": "/assets/collection/art-6efc408db663202b.webp",
+      "thumbnail": "/assets/collection/art-6efc408db663202b-thumb.webp",
+      "dimensions": [
+        1054,
+        1492
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-b997ef8e3431292c",
+      "title": "Fang Yuan maid",
+      "originalFilename": "Fang Yuan maid.jpg",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "10_QqAF4tYAUDbPG8qYBRIQgFqrSQ3cqE",
+      "image": "/assets/collection/art-b997ef8e3431292c.webp",
+      "thumbnail": "/assets/collection/art-b997ef8e3431292c-thumb.webp",
+      "dimensions": [
+        1080,
+        1529
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-8c919397b2de0698",
+      "title": "Fang Yuan with Lady White Rabbit",
+      "originalFilename": "Fang Yuan with Lady White Rabbit.jpg",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1qCetaruE7-49fI4qb66l37CMEmyYDIrt",
+      "image": "/assets/collection/art-8c919397b2de0698.webp",
+      "thumbnail": "/assets/collection/art-8c919397b2de0698-thumb.webp",
+      "dimensions": [
+        1080,
+        1529
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-5e7c715b60aa549a",
+      "title": "Fang Yuan",
+      "originalFilename": "Fang Yuan.jpg",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12Jrj0VqzyzE8sr4neOYrrySocLiDHZtk",
+      "image": "/assets/collection/art-5e7c715b60aa549a.webp",
+      "thumbnail": "/assets/collection/art-5e7c715b60aa549a-thumb.webp",
+      "dimensions": [
+        1080,
+        1528
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-ce61db816ea037b2",
+      "title": "Fang Yuan",
+      "originalFilename": "Fang Yuan.png",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1fgjtPit46FlwFA_W-kLatLVeDrX-jw-D",
+      "image": "/assets/collection/art-ce61db816ea037b2.webp",
+      "thumbnail": "/assets/collection/art-ce61db816ea037b2-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-914f8e5ea0373dca",
+      "title": "Fang Yuan",
+      "originalFilename": "Fang Yuan.webp",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1kaAPy2eaUteM7cAl4O84kLc-S8MzFhzY",
+      "image": "/assets/collection/art-914f8e5ea0373dca.webp",
+      "thumbnail": "/assets/collection/art-914f8e5ea0373dca-thumb.webp",
+      "dimensions": [
+        1240,
+        2254
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-37e8be4fab1c5ff4",
+      "title": "Fang Yuan—Perseverance",
+      "originalFilename": "Fang Yuan—Perseverance.webp",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1VNKpqhZW40Lnf51kga5DtiitWu4Li-U7",
+      "image": "/assets/collection/art-37e8be4fab1c5ff4.webp",
+      "thumbnail": "/assets/collection/art-37e8be4fab1c5ff4-thumb.webp",
+      "dimensions": [
+        1286,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-1c758018410b0b49",
+      "title": "Feng Jiu Ge and Fang Yuan",
+      "originalFilename": "Feng Jiu Ge and Fang Yuan.png",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1-oa0tATd2S7Rw8Kpn7PRWeaOvf1OH0Qj",
+      "image": "/assets/collection/art-1c758018410b0b49.webp",
+      "thumbnail": "/assets/collection/art-1c758018410b0b49-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-682ca2bba8d92a4b",
+      "title": "Great Love with the eagle",
+      "originalFilename": "Great Love with the eagle.webp",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1BIDd3LbCoMhRnOfqrP8wur93RxD15Suo",
+      "image": "/assets/collection/art-682ca2bba8d92a4b.webp",
+      "thumbnail": "/assets/collection/art-682ca2bba8d92a4b-thumb.webp",
+      "dimensions": [
+        1240,
+        2253
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
+    },
+    {
+      "id": "art-8dd1fc7968809b0e",
+      "title": "Spectral Soul",
+      "originalFilename": "Spectral Soul.webp",
+      "artist": "artist-151",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1UqcNFd7jjeKg4907KvBtUFPws_hTyhcK",
+      "image": "/assets/collection/art-8dd1fc7968809b0e.webp",
+      "thumbnail": "/assets/collection/art-8dd1fc7968809b0e-thumb.webp",
+      "dimensions": [
+        1240,
+        2254
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "provisional collection filename; individual image review pending"
     }
   ],
   "categories": [
