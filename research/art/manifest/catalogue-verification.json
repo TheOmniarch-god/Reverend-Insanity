@@ -42,8 +42,8 @@
       "artist-154": 8
     },
     "recordsPerCategory": {
-      "characters": 1793,
-      "scenes": 701,
+      "characters": 1792,
+      "scenes": 703,
       "gu": 198,
       "others": 116,
       "fan-takes": 90,
@@ -53,23 +53,198 @@
       "ai": 51,
       "gu-houses": 21,
       "volumes": 14,
-      "legends": 4,
+      "legends": 3,
       "objects": 1
     },
     "uncategorised": 0,
     "subjectKindConflicts": 0,
     "subjectKindsResolved": 236,
     "subjectsPendingReview": 98,
-    "recordsWithUnclassifiedSubject": 162,
-    "errors": 0,
+    "recordsWithUnclassifiedSubject": 227,
+    "errors": 29,
     "warnings": 1
   },
-  "errors": [],
+  "errors": [
+    {
+      "kind": "subject-unclassified",
+      "subject": "Fai Li",
+      "files": 8,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Xue San Si",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Tyrant Heng Mei",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Renzu",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Chest Bones Jing Lan",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Fate Gu has been destroyed",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Ghost Faced Red Lotus",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Heaven Refining Demon Venerable",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Limitless, please turn around!",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Ancient Sword Dragon Transformation 2",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Ancient Sword Dragon Transformation",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Battlefield Killer Move - Fetus Earth Maze",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move - Angry Bird",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move - Formless Hand",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move - Great Thief Ghost Hand",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move - Karma Divine Tree 2",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move - Karma Divine Tree",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move - Spring Scissors",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move - Summer Fan 2",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move - Summer Fan",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move - Time Cutting Edge",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Mortal Killer Move - White Bone Chariot",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Totem Killer Move",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move Autumn Perception",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Immortal Killer Move Contented Lifestyle",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Food Path Creator-Beastman",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Four Great Obscenities",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Myriad Gold Wondrous Essence",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    },
+    {
+      "kind": "subject-unclassified",
+      "subject": "Tu Shi Cheng's son",
+      "files": 1,
+      "detail": "new subject with no kind and no review entry"
+    }
+  ],
   "warnings": [
     {
       "kind": "subject-awaiting-review",
       "subjects": 98,
-      "files": 162,
+      "files": 191,
       "detail": "named subjects with no kind yet; see PENDING_SUBJECT_REVIEW"
     }
   ],
@@ -81,87 +256,7 @@
     },
     {
       "kind": "unplaced",
-      "file": "art-5cd07d974010e8df",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
       "file": "art-65d58833b913751a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-e6fbeb8016e48b94",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-04090cfaca5dbdb4",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-ee251bb35455481f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-e3cc784dbcf99849",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-d0b3af602df571e5",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-a85bcd15ef39cc78",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-70195d1ab34399a4",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b6c61409fb31bdf6",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-51942a38373678dd",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-a2da2aab61dbee4a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-6b4245e67620f8aa",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-f902ab84781d8dce",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-331d097eb4e87ff8",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-a8d9318d702e9a97",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-c4e30de8f3d34229",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -182,31 +277,6 @@
     {
       "kind": "unplaced",
       "file": "art-43b2d8631b2c8064",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-2bd1f22b3f6304c4",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-1b5367a0ae6a8964",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-58cb88475352cc36",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-7864576b76010c16",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-fec02ac77a011872",
       "detail": "other/others with no subject; needs a review decision"
     },
     {
@@ -753,6 +823,35 @@
       "art-3502b3f8c894c2d2"
     ],
     "Li Huang": [
+      "art-04f156f1bb8d5f89",
+      "art-252c650bb24440bc",
+      "art-45e7f8a28469b7e6",
+      "art-423f49b7ec00c016",
+      "art-f9c7251990cdb608",
+      "art-8165827ecb95a800",
+      "art-96d3764e20dea146",
+      "art-e75556185314bd32",
+      "art-3e6eed7632b94978",
+      "art-f91c47404ed9da79",
+      "art-618b21bc5527a893",
+      "art-0eb8ab35201d3233",
+      "art-a4e462dd145f54a7",
+      "art-93c78daece335c80",
+      "art-95b8f35cbac908fd",
+      "art-d1ef2239471ad406",
+      "art-c4363a16b07dabe6",
+      "art-5a13590255d4454d",
+      "art-b6e5968dda7a72e3",
+      "art-3bb75b656bd3a4f8",
+      "art-259b44a2ecb668f3",
+      "art-deedf2274d6e3a92",
+      "art-8d0621a04c913b03",
+      "art-8eb9ca5e219102db",
+      "art-bfef93d69905249b",
+      "art-0705382ad433b71f",
+      "art-2d4ed08ae740f7b6",
+      "art-5cebb160eec399be",
+      "art-b372fac77840624a",
       "art-928421109c50478f",
       "art-e38358fe62d25a75",
       "art-10b6d8e0c0cf1f69",

@@ -43,6 +43,12 @@ FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 
 
 def gaps(files, reason):
+    if reason == 'all':
+        # A whole collection, not just its gaps. Naming an artist's work is a
+        # review of what is there, not only of what is missing: a record whose
+        # subject the import guessed from a filename can be wrong, and nobody
+        # will notice while the sheet only ever shows the blanks.
+        return list(files)
     if reason == 'unnamed':
         return [f for f in files if not f.get('subjects')]
     if reason == 'placeholder':
@@ -143,7 +149,7 @@ def main():
     parser.add_argument('--artist', help='one artist id, e.g. artist-102')
     parser.add_argument('--all', action='store_true', help='every artist with gaps')
     parser.add_argument('--reason', default='unnamed',
-                        choices=['unnamed', 'placeholder', 'untitled'])
+                        choices=['unnamed', 'placeholder', 'untitled', 'all'])
     parser.add_argument('--per-sheet', type=int, default=36)
     parser.add_argument('--columns', type=int, default=6)
     parser.add_argument('--tile', type=int, default=210)

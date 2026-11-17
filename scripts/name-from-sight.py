@@ -131,12 +131,12 @@ def describe(decision, records, planned=None):
         # The source's own number wins; a record that carries none is numbered
         # by its position so the sequence still reads in order.
         n = page_number(record) or number
-        title = decision['title'].format(n=n, page=n)
+        title = (decision.get('title') or '#{n}').format(n=n, page=n)
         # A per-record map fixes the numbers a retitle cannot read back from the
         # old title (the import's own count is not a part number).
         if decision.get('numbers') and record['id'] in decision['numbers']:
             n = decision['numbers'][record['id']]
-            title = decision['title'].format(n=n, page=n)
+            title = (decision.get('title') or '#{n}').format(n=n, page=n)
         # A decision that corrects what a record is called needs to say the whole
         # title per record: the import's own count ("frame 12") is not a part
         # number, and the two folders it drew from number their files separately.
@@ -228,7 +228,8 @@ def main(apply=False):
         for cid, _, title, _, subjects, _, categories, _ in made:
             planned[cid] = (title, subjects, categories)
         changes.extend(made)
-        print(f'{len(records):4}  {decision["title"][:52]:52}  <- {decision.get("note", "")[:56]}')
+        label = decision.get('title') or '; '.join(sorted(decision.get('titles', {}).values()))
+        print(f'{len(records):4}  {label[:52]:52}  <- {decision.get("note", "")[:56]}')
 
     print(f'\n{len(claimed)} records covered, {len(changes)} to change')
     for cid, old, new, _, _, _, _, _ in changes[:12]:

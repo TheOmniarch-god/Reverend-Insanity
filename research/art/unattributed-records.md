@@ -41,11 +41,12 @@ So the honest position: **2,489 records cannot be attributed from here.** What
    name. The artwork page already prints the source state beside it, but the
    title itself says nothing. 75 of the 85 already carry reviewed subjects, so
    the picture has been looked at and only the label was never written.
-2. **The 248 remaining unnamed subjects**, concentrated in a handful of artists
-   (OSOT 37, 瑞光Pro 27, 春天 27, occ东方树叶 23, TOUZI 20, 毛民0906 18). These need a person to
-   look, and the surfaces now exist (`scripts/review-sheets.py`). The three
-   largest collections that were in this list — pakawad, diouer and most of OSOT —
-   are done; see "Working the queue artist by artist" below.
+2. **The 221 remaining unnamed subjects**, concentrated in a handful of artists
+   (瑞光Pro 27, 春天 27, occ东方树叶 23, TOUZI 20, 毛民0906 18, OSOT 10). These need a person to
+   look, and the surfaces now exist (`scripts/review-sheets.py`, including
+   `--reason all` to sheet a whole collection rather than only its gaps). The
+   largest collections that were in this list — pakawad, diouer and OSOT — are
+   done; see "Working the queue artist by artist" below.
 
 ## Naming rules that constrain how either is fixed
 
@@ -84,7 +85,7 @@ the strongest title evidence available apart from a creator post.
 
 ### Working the queue artist by artist
 
-These passes have taken it from 446 to 248 unnamed.
+These passes have taken it from 446 to 221 unnamed.
 
 **pakawad (artist-102), 108 → 0 unnamed.** The frames are one English-lettered
 comic. It prints its own cast list in narration — "Xue San Si also had rank four
@@ -113,6 +114,23 @@ so they are titled for what they are and carry no subject.
 techniques and objects (Immortal Killer Move — Summer Fan, Ancient Sword Dragon
 Transformation), and the artwork carries the creator's caption line across the
 bottom edge. The one left is the collection's cover image.
+
+**OSOT (artist-101), 37 → 10 unnamed.** Every one of the collection's 172 records
+was put on a numbered contact sheet (`--artist artist-101 --reason all`, six
+sheets, index at `manifest/review-sheets/osot-index.md`) and the 37 gaps were
+read at full size. What settled them was the sequence each frame belongs to, not
+resemblance: difference hashes put every one of the 37 at least 38 bits of 256
+from its nearest already-named picture, so no duplicate carried a name across.
+The subjects are the figures the pieces are about, and where the drawing fixes
+one — the purple-haired giant of the five-part Duke Long fight, the bearded Li
+Huang of the captioned 厉煌 sequence, the chibi holding the lotus, the Ascension
+pair whose artist-post title is *"The Immortal Regrets, But I Do Not"* — the
+sequence's own naming is what is recorded. Ten are still open: seven are
+close-ups of one of two men in the Wu Yong / Chen Yi friendship sequence, where
+the art never says which of them it is; one is a splash of blood and blades with
+no figure; one is the interior-cover credit card with no figure; and
+`Reverend Insanity artwork 27` already carries the artist's own title from a
+curated creator-post match, so the naming pass deliberately left it alone.
 
 **OSOT (artist-101), 39 → 37 unnamed.** Two of its frames are the same *pixels*
 as records already named from the caption, one bit apart in a 256-bit difference
