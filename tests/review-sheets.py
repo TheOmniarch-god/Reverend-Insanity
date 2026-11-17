@@ -69,21 +69,45 @@ for decision in decisions:
         assert rid in by_id, f'{rid} is not a catalogue record'
 assert seen == {r['id'] for r in rows}, 'the decisions do not cover exactly the queued records'
 
-# 4. The clustering must keep finding conflicts worth a reviewer's attention.
-# It is checked on a queue that still contains one, rather than on the OSOT
-# Bo Qing / Li Huang case, because that case has since been resolved: the frames
-# were re-decided from their own captions and left the queue. A test pinned to a
-# resolved conflict would fail the moment the work succeeded.
+# 4. Groups in the queue are consistent with the catalogue.
+#
+# Deliberately not "the queue contains a group": the queue is the set of records
+# nobody has named yet, so it shrinks, and once the duplicates in it get named
+# the clustering has nothing left to group. A test that demands a group fails
+# the moment the review succeeds -- which is exactly what happened, twice.
 group_of = {}
 for row in rows:
     group_of.setdefault(row['group'], []).append(row)
 grouped = {g: members for g, members in group_of.items() if len(members) > 1}
-assert grouped, 'the clustering finds no near-identical group at all -- check the thresholds'
-# Every member of a group must be a real record that is still unnamed; a group
-# that pairs two different pictures would waste a reviewer's time.
 for members in grouped.values():
     assert len({m['id'] for m in members}) == len(members), 'a group lists the same record twice'
     assert all(not by_id[m['id']].get('subjects') for m in members), 'a group pairs named records'
+    for member in members:
+        assert len(members) == int(member['group_size']), 'group_size disagrees with the grouping'
 
+# 5. The grouping itself must keep working, checked on pictures rather than on
+# the queue. duplicate-review-2026-11-16.jsonl is the human verdict set: each
+# row is a pair a reviewer looked at and called the same picture. Clustering
+# those ids must still find them, whatever the queue happens to hold. This is
+# the property the thresholds exist for, and it does not decay as work lands.
+dup = ROOT / 'research/art/manifest/duplicate-review-2026-11-16.jsonl'
+assert dup.is_file(), 'the duplicate verdict set is missing'
+verdicts = [json.loads(line) for line in dup.read_text().splitlines() if line.strip()]
+same = [(r['artworkA'], r['artworkB']) for r in verdicts
+        if r.get('verdict', '').startswith('same picture')]
+assert same, 'the verdict set has no confirmed same-picture pairs'
+# A sample rather than all 350: each pair is one comparison, and the point is
+# that the gate still fires, not that every historical verdict is replayed.
+sample = []
+for a, b in same:
+    if a not in sample and b not in sample:
+        sample += [a, b]
+    if len(sample) >= 12:
+        break
+clusters = review.fingerprint_clusters(sample)
+for a, b in same:
+    if a in sample and b in sample:
+        assert clusters[a] == clusters[b], f'clustering split a confirmed pair: {a} {b}'
 print(f'PASS: {len(rows)} queued records all unnamed; {len(group_of)} groups '
-      f'({len(grouped)} multi-tile) mapped 1:1 to decisions; every group is unnamed records only')
+      f'({len(grouped)} multi-tile) mapped 1:1 to decisions; every group is unnamed records only; '
+      f'{len(sample) // 2} human-confirmed duplicate pairs still cluster together')
