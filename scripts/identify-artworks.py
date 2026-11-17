@@ -339,13 +339,15 @@ def display_title(base, page, comic=None, artist_name=None, folder=None):
         page = page or extra_page
         title = sentence_case(tidy(base))
         # The page marker is written before shortening, so the ellipsis never
-        # swallows it.
-        if page and not re.search(r'\bpart \d+$', title):
-            title = f'{title} — part {page}'
-        if len(title) > MAX_TITLE:
+        # swallows it. A quoted-down title keeps the marker at the end, where a
+        # reader still learns which panel this is.
+        marker = f' — part {page}' if (page and not re.search(r'\bpart \d+$', title)) else ''
+        if len(title + marker) > MAX_TITLE:
             # A long source title is quoted down to its opening words; the full
             # text stays in the private catalogue and on the artwork page.
-            title = title[:MAX_TITLE - 1].rstrip(' -–—,').rstrip('“') + '…'
+            room = MAX_TITLE - len(marker) - 1
+            title = title[:max(room, 20)].rstrip(' -–—,').rstrip('“') + '…'
+        title += marker
         for pattern, replacement in SPOILER_REDACTIONS:
             title = pattern.sub(replacement, title)
     return title
@@ -606,6 +608,19 @@ def reviewed_artists(files):
     return reviewed
 
 
+# A filename that names something, as opposed to `file-12`, `IMG_0004`, or a
+# CDN's `oQ8M8CZKAcdjCiiPnzIA5y8BahIyPJEwAIAAz~tplv-dy-aweme-images_q75`.
+NAMELESS_STEM = re.compile(
+    r'^(file|image|img|unnamed|untitled|photo|download|picture|artwork)[-_ ]?\d*$'
+    r'|^[a-z0-9]{20,}$'
+    r'|^o[A-Za-z0-9]{20,}', re.I)
+
+
+def named_stem(text):
+    """True when the source's own filename says what the picture is."""
+    return bool(text) and not NAMELESS_STEM.match(text.strip())
+
+
 # A title that is a number, an artist's sequence number or a raw filename is
 # not a name. Everything matching this is rebuilt from the source filename.
 # The 2026-11-16 batches were imported with this exact evidence string and no
@@ -622,8 +637,22 @@ SYNTHETIC = re.compile(
     r'|Reverend Insanity artwork \d+$'
     r'|Artwork by .+? — \d+$'
     r'|Untitled (work|study).*)')
-# A title that already states who it is by: the collection's own credit.
-CREDITED_TITLE = re.compile(r'^Artwork by \S')
+# The importer's numbering. "Artwork by pakawad — 92" is not a title: it is a
+# queue position, and the file it numbers is usually named ("Wu Shuai.jpeg").
+# A title like "Artwork by mc人祖 — Gu House 3" is different: it names a
+# category the collection grouped by, which the filename may not repeat.
+NUMBER_ONLY = re.compile(r'^(Artwork by .+?|Artwork|Reverend Insanity artwork)'
+                         r'\s*[—–-]\s*[A-Za-z ]*?\d+$'
+                         # The importer also salted its numbering with a short
+                         # hex id ("Artwork by mc人祖 — a34c52"), which is the
+                         # same queue position written differently.
+                         r'|^(Artwork by .+?|Artwork|Reverend Insanity artwork)'
+                         r'\s*[—–-]\s*[0-9a-f]{6,8}\s*$'
+                         r'|^(Artwork|Reverend Insanity artwork)\s+\d+$')
+
+# A short hex fragment of a catalogue id, which an earlier pass appended to
+# tell two same-named files apart. It is not a fact about the artwork.
+INTERNAL_ID_SUFFIX = re.compile(r'\s*[—–-]\s*[0-9a-f]{6,8}\s*$')
 
 LEAKED_SUFFIX = re.compile(r'\(\d{3}[a-z]\)|\((jpg|jpeg|png|webp|jfif|PNG|JPG)\)')
 
@@ -685,6 +714,14 @@ def cleanup_title(title):
     "Bo Qing — blue study" or "An encounter in the snow" has no page marker and
     is returned unchanged.
     """
+    # An earlier version of this pass separated two same-named files with a
+    # fragment of their catalogue id. That was an internal key in a reader's
+    # title; it is removed here and the readable separator is applied below.
+    title = INTERNAL_ID_SUFFIX.sub('', title).rstrip(' -–—')
+    # Nor is a file format ever part of a name: "Fang Zheng — part 1 — png" is
+    # the same picture described twice. The copies are separated below, by
+    # their place in the collection rather than by their extension.
+    title = re.sub(r'\s*[—–-]\s*(jpe?g|png|jfif|webp|gif)\s*$', '', title, flags=re.I)
     base, page = split_page(title)
     if page:
         title = f'{base} — part {page}'
@@ -718,10 +755,21 @@ def disambiguate(rows, artists):
     def plain(level):
         return lambda row: (level(row), 'append')
 
-    levels = [folder_level,
-              plain(lambda row: row['ext']),
-              plain(lambda row: artists.get(row['artist'], {}).get('name', '')),
-              plain(lambda row: row['id'].replace('art-', '')[:8])]
+    def levels_for(members):
+        """The separators that apply, given the files that actually collide."""
+        def order_level(row):
+            # Two files can agree on the folder, the format and the credit and
+            # still be different pictures. The collection's own order tells
+            # them apart: "Fang Zheng 2" and "Fang Zheng 2 — copy 2" is a
+            # reader's statement, where a hex id is an internal one.
+            if len(members) < 2:
+                return ''
+            position = members.index(row) + 1
+            return '' if position == 1 else f'copy {position}'
+
+        return [folder_level,
+                plain(order_level),
+                plain(lambda row: artists.get(row['artist'], {}).get('name', ''))]
 
     for _ in range(4):
         collisions = {}
@@ -731,7 +779,7 @@ def disambiguate(rows, artists):
         if not collisions:
             break
         for members in collisions:
-            for level in levels:
+            for level in levels_for(members):
                 options = [level(row) for row in members]
                 if len({text for text, _ in options}) != len(members):
                     continue
@@ -741,8 +789,11 @@ def disambiguate(rows, artists):
                     row['title'] = text if mode == 'replace' else f"{row['title']} — {text}"
                 break
             else:
-                for row in members:
-                    row['title'] = f"{row['title']} — {row['id'].replace('art-', '')[:8]}"
+                # Nothing factual is left to separate them, so the only honest
+                # thing to print is that the collection holds more than one:
+                # "— copy 2" says what it is, where a hex id said nothing.
+                for position, row in enumerate(members[1:], start=2):
+                    row['title'] = f"{row['title']} — copy {position}"
     return rows
 
 
@@ -782,8 +833,17 @@ def main(apply=False):
         # credited artist beside it and the creator's project title on the
         # artwork page. Replacing it with the filename would throw away a fact.
         never_named = (AWAITING_REVIEW == (f.get('classificationEvidence') or '')
-                       or bool(LEAKED_SUFFIX.search(f['title'])))
-        if never_named:
+                       or bool(LEAKED_SUFFIX.search(f['title']))
+                       or (bool(NUMBER_ONLY.match(f['title']))
+                           # A record whose creator project title is recorded
+                           # keeps its collection number on the card; the
+                           # gallery shows the creator's own title beside it.
+                           and not f.get('creatorTitle')))
+        if never_named and named_stem(base):
+            # The collection's numbering buried a real name: "Artwork by mc人祖
+            # — Gu House 01" is `Demon Judgment Board.jpg`. The name wins.
+            new_title = display_title(base, page, comic, artist_name, folder)
+        elif never_named:
             new_title = display_title(base, page, comic, artist_name, folder)
         else:
             new_title = cleanup_title(f['title'])
@@ -829,6 +889,11 @@ def main(apply=False):
             # the named person is in this frame. The category still says "scene".
             subjects = []
 
+        if not subjects:
+            # The title is the other naming the record already carries, and for
+            # records imported under a code filename it is the only one. If it
+            # names a known subject, that is the same evidence a filename gives.
+            subjects = unique(match_subjects(f['title']))
         if not subjects:
             unresolved.append((fid, 'no-name-in-filename'))
             continue
