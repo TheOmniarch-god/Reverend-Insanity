@@ -170,10 +170,17 @@ for(const item of osotReview){
 }
 // The one conflict the caption settles: the frame filed as both "Bo Qing vs Li
 // Huang" and "Fang Yuan vs Li Huang" is one fight, and the lettering addresses
-// Li Huang. Bo Qing is therefore not in it. The sibling whose picture was never
-// re-examined keeps the blank the earlier review left.
+// Li Huang. Bo Qing is therefore not in it.
 assert.deepEqual(data.files.find(f=>f.id==='art-252c650bb24440bc').subjects,['Fang Yuan','Li Huang'],'the captioned frame names Li Huang, not Bo Qing');
-assert.deepEqual(data.files.find(f=>f.id==='art-04f156f1bb8d5f89').subjects,[],'contradictory collection labels must not assign an uncertain character');
+// The sibling used to keep the blank the earlier review left, because its
+// picture had not been re-examined and its filename contradicted its
+// neighbour's. It has been now: art-04f156f1bb8d5f89 is the same image as
+// art-0705382ad433b71f (one bit apart in a 256-bit difference hash, tone
+// correlation 1.000), and that copy was named from the caption. A conflicting
+// label loses to identical pixels, so the guard now pins that instead of the
+// old blank -- what it exists to stop is a character assigned from a filename.
+assert.deepEqual(data.files.find(f=>f.id==='art-04f156f1bb8d5f89').subjects,['Fang Yuan','Li Huang'],'the duplicated picture carries the caption-named subjects');
+assert.deepEqual(data.files.find(f=>f.id==='art-e75556185314bd32').subjects,['Fang Yuan','Li Huang'],'the duplicated picture carries the caption-named subjects');
 assert.deepEqual(data.files.find(f=>f.id==='art-9459d108eb656b6c').subjects,['Feng Tian Yu']);
 assert.deepEqual(data.files.find(f=>f.id==='art-5cd07d974010e8df').categories,['others'],'unverified chibi attribution remains unclassified');
 const ruiguangInventory=JSON.parse(fs.readFileSync('research/art/manifest/ruiguang-inventory.json','utf8'));

@@ -5709,13 +5709,16 @@
     },
     {
       "id": "art-04f156f1bb8d5f89",
-      "title": "Bo Qing — artwork 15",
+      "title": "Fang Yuan vs Li Huang — part 17",
       "originalFilename": "Bo Qing vs Li Huang.png",
       "artist": "artist-101",
       "categories": [
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Li Huang"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -5733,7 +5736,7 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "visual review of the individual image; the same picture as art-0705382ad433b71f, which the caption pass named Fang Yuan vs Li Huang part 17 from the on-canvas lettering. Filed here as \"Bo Qing — artwork 15\"; the identical image, not the conflicting filenames, decides which name belongs to it."
     },
     {
       "id": "art-e005f414e46a10fd",
@@ -13523,13 +13526,16 @@
     },
     {
       "id": "art-e75556185314bd32",
-      "title": "Bo Qing vs Li Huang — part 3",
+      "title": "Fang Yuan vs Li Huang — part 1",
       "originalFilename": "Bo Qing vs Li Huang (p3).png",
       "artist": "artist-101",
       "categories": [
         "scenes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Li Huang"
+      ],
       "format": "artwork",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -13547,7 +13553,7 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename and thumbnail review"
+      "classificationEvidence": "visual review of the individual image; this file is the same picture as art-618b21bc552a893, which the caption pass named from the on-canvas lettering 厉煌！你是在给自己披麻戴孝吧！ (\"Li Huang! You are putting on mourning robes for yourself!\"): the two differ by one bit of a 256-bit difference hash and correlate at 1.000, so they are one artwork under two filenames. The record was filed as \"Bo Qing vs Li Huang\" and the review log left the conflict standing; the identical picture settles it, because the copy it duplicates was named from the caption rather than from a filename."
     },
     {
       "id": "art-d557300add6d064e",
