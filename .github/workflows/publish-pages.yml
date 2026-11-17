@@ -83,19 +83,35 @@ jobs:
           rm -rf public-site/previews/gallery
           mkdir -p public-site/assets/collection
           reused=0; copied=0
-          for f in source/dist/assets/collection/*; do
-            [ -f "$f" ] || continue
-            name=$(basename "$f")
-            if [ -f "public-site/assets/collection/$name" ] && \
-               [ "$(stat -c%s "$f")" = "$(stat -c%s "public-site/assets/collection/$name")" ] && \
-               cmp -s "$f" "public-site/assets/collection/$name"; then
+          # Walk the whole tree, not just the top level: assets/collection also
+          # holds subdirectories such as profiles/, and a flat loop would silently
+          # never publish a new file inside one.
+          while IFS= read -r -d '' f; do
+            rel="${f#source/dist/assets/collection/}"
+            target="public-site/assets/collection/$rel"
+            mkdir -p "$(dirname "$target")"
+            if [ -f "$target" ] && cmp -s "$f" "$target"; then
               reused=$((reused+1))
             else
-              cp "$f" "public-site/assets/collection/$name"
+              cp "$f" "$target"
               copied=$((copied+1))
             fi
-          done
+          done < <(find source/dist/assets/collection -type f -print0)
           echo "collection derivatives: $reused unchanged, $copied new or changed"
+          # rsync below cannot delete inside the excluded collection directory, so
+          # drop published derivatives the export no longer contains. Otherwise a
+          # withdrawn image would stay served forever.
+          removed=0
+          while IFS= read -r -d '' f; do
+            rel="${f#public-site/assets/collection/}"
+            if [ ! -f "source/dist/assets/collection/$rel" ]; then
+              rm -f "$f"
+              removed=$((removed+1))
+            fi
+          done < <(find public-site/assets/collection -type f -print0)
+          if [ "$removed" -gt 0 ]; then
+            echo "collection derivatives removed: $removed"
+          fi
           # Everything except the derivatives, which are already in place.
           rsync -a --delete \
             --exclude='.git/' --exclude='/previews/' --exclude='/assets/collection/' \
