@@ -23,7 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / 'research/art/catalogue.json'
-DECISIONS = ROOT / 'research/art/manifest/visual-naming.jsonl'
+MANIFEST_DIR = ROOT / 'research/art/manifest'
+DECISIONS = MANIFEST_DIR / 'visual-naming.jsonl'
 LOG = ROOT / 'research/art/manifest/visual-naming-applied.jsonl'
 
 EVIDENCE = 'visual review of the individual image'
@@ -58,7 +59,18 @@ def resolve(decision, files, folder_of):
 
     if 'ids' in decision:
         wanted = set(decision['ids'])
-        return [f for f in pool if f['id'] in wanted]
+        pool = [f for f in pool if f['id'] in wanted]
+        # An id-scoped decision says what it names. What it must not do is reach
+        # back over a record a later decision already settled: a folder-wide
+        # contact-sheet row lists 19 ids and was written before the per-frame
+        # review of the same sequence, and without this the older row rewrote the
+        # newer one's numbers and titles. `redescribe` remains the opt-in for a
+        # decision that really does supersede what a record already carries.
+        if not decision.get('redescribe'):
+            pool = [f for f in pool
+                    if not f.get('creatorTitle') and not f.get('creatorSource')
+                    and not f['subjects']]
+        return sorted(pool, key=natural_key)
     if 'folder' in decision:
         want = decision['folder']
         pool = [f for f in pool if folder_of(f) == want]
@@ -84,21 +96,34 @@ def resolve(decision, files, folder_of):
 
 
 def decided_by_review(record):
-    """True when a review manifest already recorded a subject for this record.
+    """True when a review manifest already recorded a *subject* for this record.
 
-    Background and no subject both count: a reviewer who wrote "Fang Yuan
-    backstory, frame 12, nobody named" made a call. A title can still be
-    improved, but the subject and category are theirs to change, not this
-    pass's.
+    A recorded subject is a decision and this pass must not overwrite it. A blank
+    entry is not: the classification manifests write `subjects: []` to mean "the
+    filename and a thumbnail did not settle who is in the frame", which is the
+    absence of a decision, not a decision that nobody is there. Treating the two
+    the same silently voided every later decision for 303 records -- including
+    the 32-frame Red Lotus sequence, whose decision was written, resolved to the
+    right ids, and then discarded because an earlier pass had left the list
+    empty.
     """
-    return record['id'] in DECIDED
+    state = DECIDED.get(record['id'])
+    return bool(state)
 
 
-DECIDED = set()
+# id -> the subjects a review recorded. Only a non-empty list is a decision.
+DECIDED = {}
 
 
-def describe(decision, records):
-    """Apply a decision to its records and return the changes."""
+def describe(decision, records, planned=None):
+    """Apply a decision to its records and return the changes.
+
+    `planned` is the state this run has already decided on, so a decision that
+    was applied by an earlier run is not re-reported as a change on every run.
+    It is also what stops a later decision from undoing an earlier one in the
+    same run: without it the catalogue each decision compares against is the
+    one on disk, and the last decision to touch a record wins by accident.
+    """
     changes = []
     start = decision.get('number_from', 1)
     for offset, record in enumerate(records):
@@ -106,22 +131,47 @@ def describe(decision, records):
         # The source's own number wins; a record that carries none is numbered
         # by its position so the sequence still reads in order.
         n = page_number(record) or number
-        title = decision['title'].format(n=n, page=n)
+        title = (decision.get('title') or '#{n}').format(n=n, page=n)
+        # A per-record map fixes the numbers a retitle cannot read back from the
+        # old title (the import's own count is not a part number).
+        if decision.get('numbers') and record['id'] in decision['numbers']:
+            n = decision['numbers'][record['id']]
+            title = (decision.get('title') or '#{n}').format(n=n, page=n)
+        # A decision that corrects what a record is called needs to say the whole
+        # title per record: the import's own count ("frame 12") is not a part
+        # number, and the two folders it drew from number their files separately.
+        if decision.get('titles') and record['id'] in decision['titles']:
+            title = decision['titles'][record['id']]
         subjects = decision.get('subjects') or []
         categories = decision.get('categories') or record['categories']
         title = title.strip()
-        # A review's subject and category are kept even when this pass has a
-        # better name for the picture. Titles describe; subjects assert who is
-        # in the frame, and only the reviewer saw it.
-        if decided_by_review(record) or decision.get('title_only'):
-            subjects = record['subjects']
-            categories = record['categories']
-        if (record['title'] == title and record['subjects'] == subjects
-                and record['categories'] == categories):
+        before = (planned or {}).get(record['id'])
+        if before:
+            old_title, old_subjects, old_categories = before
+        else:
+            old_title, old_subjects, old_categories = (
+                record['title'], record['subjects'], record['categories'])
+        # A review's subject is kept even when this pass has a better name for
+        # the picture: titles describe, subjects assert who is in the frame, and
+        # only the reviewer saw it.
+        #
+        # `title_only` says the title and category are already right and this
+        # decision is only about who is in the picture. It must not be read as
+        # "nothing here counts" -- a folder whose titles the import had already
+        # numbered correctly resolved to a no-op that way, and the reviewed
+        # subject was quietly dropped.
+        if decided_by_review(record):
+            subjects = old_subjects
+            categories = old_categories
+        if decision.get('title_only'):
+            title = old_title
+            categories = old_categories
+        if (old_title == title and old_subjects == subjects
+                and old_categories == categories):
             continue
-        changes.append((record['id'], record['title'], title,
-                        record['subjects'], subjects,
-                        record['categories'], categories,
+        changes.append((record['id'], old_title, title,
+                        old_subjects, subjects,
+                        old_categories, categories,
                         decision))
     return changes
 
@@ -143,7 +193,13 @@ def main(apply=False):
     def folder_of(record):
         return folders.get(parents.get(record['sourceId']), '')
 
+    # Decisions may be filed as their own reviewed manifest, which is how a
+    # review of one collection is kept separate from the file this pass freezes.
     decisions = [json.loads(line) for line in DECISIONS.read_text().splitlines() if line.strip()]
+    for extra in sorted(MANIFEST_DIR.glob('visual-naming-*.jsonl')):
+        if extra.name == 'visual-naming-applied.jsonl':
+            continue
+        decisions.extend(json.loads(line) for line in extra.read_text().splitlines() if line.strip())
 
     for path in sorted(ROOT.glob('research/art/manifest/*.jsonl')):
         if path.name.startswith(('identification-', 'visual-naming')):
@@ -155,10 +211,10 @@ def main(apply=False):
                 continue
             if isinstance(row, dict) and isinstance(row.get('subjects'), list):
                 ident = row.get('artworkId') or row.get('id')
-                if ident:
-                    DECIDED.add(ident)
+                if ident and row['subjects']:
+                    DECIDED[ident] = row['subjects']
 
-    changes, claimed = [], set()
+    changes, claimed, planned = [], set(), {}
     for decision in decisions:
         records = resolve(decision, files, folder_of)
         if not records:
@@ -168,8 +224,12 @@ def main(apply=False):
         if overlap:
             print(f'!! {len(overlap)} records already claimed by an earlier decision')
         claimed |= {r['id'] for r in records}
-        changes.extend(describe(decision, records))
-        print(f'{len(records):4}  {decision["title"][:52]:52}  <- {decision.get("note", "")[:56]}')
+        made = describe(decision, records, planned)
+        for cid, _, title, _, subjects, _, categories, _ in made:
+            planned[cid] = (title, subjects, categories)
+        changes.extend(made)
+        label = decision.get('title') or '; '.join(sorted(decision.get('titles', {}).values()))
+        print(f'{len(records):4}  {label[:52]:52}  <- {decision.get("note", "")[:56]}')
 
     print(f'\n{len(claimed)} records covered, {len(changes)} to change')
     for cid, old, new, _, _, _, _, _ in changes[:12]:
@@ -204,9 +264,15 @@ def main(apply=False):
         record['title'] = title
         if subjects or decision.get('subjects'):
             record['subjects'] = subjects
-        record['categories'] = categories
-        record['classificationEvidence'] = (EVIDENCE + '; '
-                                            + decision.get('note', '')).strip('; ')
+            # A decision that finds nobody in the picture (an epigraph, a
+            # calligraphy plate) keeps the categories a review gave it; the
+            # decision's own categories are a default for records that had none.
+            record['categories'] = categories
+            # Only an assertion about who is in the picture is a visual review.
+            # Retitling to the source's own name does not re-decide that, and
+            # overwriting the classification evidence would claim it did.
+            record['classificationEvidence'] = (EVIDENCE + '; '
+                                                + decision.get('note', '')).strip('; ')
 
     LOG.write_text(''.join(json.dumps({
         'id': cid, 'before': {'title': old, 'subjects': olds, 'categories': oldc},

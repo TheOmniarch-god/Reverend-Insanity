@@ -88,8 +88,13 @@ for(const group of w.GZR_GALLERY.eventCollections){render('gallery-'+group.id);a
 render('gallery-subject-star-constellation');assert($('[data-view-art="art-a59dccf8ae1ad167"]'),'classified work appears on subject page');
 render('gallery-subject-feng-tian-yu');assert($('[data-view-art="art-9459d108eb656b6c"]'),'reviewed OSOT close-up appears under its provisional subject');
 render('gallery-subject-feng-jiu-ge');assert($('[data-view-art="art-53017bc177408226"]'),'reviewed TOUZI artwork appears under its provisional subject');
-render('gallery-file-art-bed26080c50ed82d');assert(!$('#collection-body a[href="/wiki/gallery-subject-wu-shuai/"]'),'sequence frames do not automatically inherit every named participant');
-render('gallery-file-art-252c650bb24440bc');assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));assert(!$('#collection-body a[href="/wiki/gallery-subject-fang-yuan/"]'),'contradictory image is not assigned to Fang Yuan');
+render('gallery-file-art-bed26080c50ed82d');assert($('#collection-body a[href="/wiki/gallery-subject-wu-shuai/"]'),'a Wu Shuai backstory frame is reachable under Wu Shuai, as the collection files it');
+render('gallery-file-art-252c650bb24440bc');assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));// This frame was filed under both "Bo Qing vs Li Huang" and "Fang Yuan vs Li
+// Huang". For a long time that meant no subject at all. The captions in the
+// same fight address Li Huang by name, so the label that names him is the one
+// the picture supports; the artwork page must still say the attribution is not
+// independently verified.
+assert($('#collection-body a[href="/wiki/gallery-subject-li-huang/"]'),'the captioned fight names Li Huang');
 for(const [artistId,cover,count] of [['102','pakawad-limitless',124],['108','chuntian-bai-ning-bing',79]]){render('gallery-artist-'+artistId);assert.equal(w.document.querySelectorAll('.collection-card').length,count);assert($('[data-view-art="'+cover+'"]'));assert($('.collection-artist-copy').textContent.includes(count+' imported image'));}
 render('gallery-artist-103');assert.equal(w.document.querySelectorAll('.collection-card').length,63);assert($('.collection-artist-head a[href="https://space.bilibili.com/1253531330/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
 render('gallery-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,155);assert($('.collection-artist-head a[href="https://space.bilibili.com/488177956/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
@@ -428,4 +433,26 @@ assert(!/originalFilename/.test(fs.readFileSync('js/gallery-data.js','utf8')),'n
 assert(!/hideOriginalFilename/.test(fs.readFileSync('js/gallery-data.js','utf8')),'nor the filename flag');
 assert(/"originalFilename":/.test(fs.readFileSync('research/art/catalogue.json','utf8')),'the research catalogue still keeps them');
 w6.close();
-console.log('PASS: shared source titles are qualified, queued collections state their real counts, duplicate images are declared, source filenames stay private');
+// The skip link is one control serving two mutually exclusive views. Aimed at a
+// fixed view it lands on a hidden element on every page of the other kind.
+{
+  const dom=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/',pretendToBeVisual:true}),w=dom.window;
+  w.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};
+  w.scrollTo=function(){};
+  for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w.eval(m[2]);}
+  w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));w.eval(fs.readFileSync('js/app.js','utf8'));
+  const skip=w.document.querySelector('.skip-link');
+  assert(skip,'the shell carries a skip link');
+  assert(skip.textContent.trim(),'the skip link has text');
+  assert.equal(skip.getAttribute('href'),'#main-view','on the landing page it aims at the landing view');
+  w.history.pushState(null,'','/wiki/chapter-1');
+  w.dispatchEvent(new w.Event('route'));
+  assert(!w.document.getElementById('wiki-view').hidden,'the article view is the one on screen');
+  assert.equal(skip.getAttribute('href'),'#wiki-view','on an article it aims at the article view');
+  assert(!w.document.querySelector(skip.getAttribute('href')).hidden,'the target is visible, so the link actually moves focus');
+  w.history.pushState(null,'','/');
+  w.dispatchEvent(new w.Event('route'));
+  assert.equal(skip.getAttribute('href'),'#main-view','and back to the landing view');
+  dom.window.close();
+}
+console.log('PASS: shared source titles are qualified, queued collections state their real counts, duplicate images are declared, source filenames stay private, the skip link follows the visible view');

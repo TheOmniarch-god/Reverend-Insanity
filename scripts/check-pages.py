@@ -104,8 +104,43 @@ published = {url.split('reverendinsanity.com.ng/', 1)[1] for url in canonicals}
 listed_norm = {l.rstrip('/') for l in listed}
 missing_from_sitemap = {p for p in published if p and p.rstrip('/') not in listed_norm}
 assert not missing_from_sitemap, f'routes missing from the sitemap: {sorted(missing_from_sitemap)[:5]}'
+
+# An icon-only control reads as the word "link" to a screen reader, and a
+# fragment that nothing declares is a dead click for everyone else. Both faults
+# are invisible in a browser, so they are asserted here rather than reviewed.
+nameless = set()
+dead_fragment = set()
+skip_missing = set()
+# '#main' is the application's own route token -- goTo() in js/app.js sends it
+# to '/' -- so it deliberately names no element. Every other fragment must
+# resolve to an id on the page it is written in.
+ROUTE_TOKENS = {'main'}
+for page in root.rglob('*.html'):
+    body = page.read_text()
+    anchor_ids = set(re.findall(r'\sid="([^"]*)"', body))
+    for attrs, inner in re.findall(r'<a\b([^>]*)>(.*?)</a>', body, re.S | re.I):
+        if re.search(r'aria-hidden="true"', attrs, re.I):
+            continue
+        text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', inner)).strip()
+        if not text and not re.search(r'aria-label|title=', attrs, re.I):
+            nameless.add((str(page.relative_to(root)), attrs.strip()))
+        href = re.search(r'href="([^"]*)"', attrs, re.I)
+        if href and href.group(1).startswith('#') and len(href.group(1)) > 1:
+            fragment = href.group(1)[1:]
+            if fragment not in anchor_ids and fragment not in ROUTE_TOKENS:
+                dead_fragment.add((str(page.relative_to(root)), href.group(1)))
+    # chooser.html is a backdrop contact sheet, not a reading page: it has a
+    # single h1 and nothing to skip.
+    if ('http-equiv="refresh"' not in body and 'class="skip-link"' not in body
+            and page.name != 'chooser.html'):
+        skip_missing.add(str(page.relative_to(root)))
+assert not nameless, f'links with no accessible name: {sorted(nameless)[:2]}'
+assert not dead_fragment, f'links waiting on a fragment that does not exist: {sorted(dead_fragment)[:2]}'
+assert not skip_missing, f'pages with no skip link: {sorted(skip_missing)[:2]}'
+
 print(f'PASS: {checked} HTML references; {len(canonicals)} unique canonicals; '
-      f'{len(titles)} unique titles; {len(listed)} sitemap URLs; private-file isolation')
+      f'{len(titles)} unique titles; {len(listed)} sitemap URLs; private-file isolation; '
+      f'named controls and resolved fragments')
 if generic:
     print(f'NOTE: {len(generic)} source titles are shared by several artwork files '
           f'(the collection reused names such as "Reverend Insanity artwork 38"); '

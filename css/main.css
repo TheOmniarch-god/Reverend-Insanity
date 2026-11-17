@@ -1382,6 +1382,8 @@ html[data-theme="dark"] .collection-tree-group li a:hover{color:var(--tg-color-l
 .s-thumb-nsfw{position:relative}.s-thumb-nsfw img{filter:blur(3px);transform:scale(1.03)}
 .s-nsfw{position:absolute;left:2px;bottom:2px;font:700 7px/1 'Poppins',sans-serif;letter-spacing:.08em;padding:2px 3px;border-radius:2px;background:rgba(16,16,18,.8);color:#fff;z-index:2}
 
+.skip-link{position:fixed;left:-9999px;top:0;z-index:200;padding:10px 16px;background:var(--tg-color-surface-0,#fff);color:var(--tg-color-emphasized,#1a1a1a);font:600 .85rem/1 'Poppins',sans-serif;border:1px solid var(--tg-color-emphasized,#1a1a1a);border-radius:0 0 4px 0;text-decoration:none}
+.skip-link:focus{left:0}
 /* Landing wordmark: the transparent canvas is cropped to the artwork, so the logo reads larger on phones. */
 .tg-mainpage-header .wordmark-img{width:min(84vw,458px) !important;height:auto !important;margin:0 auto !important}
 /* The text path sits at 80% of the SVG viewBox; size it so the circular track clears the lettering. */

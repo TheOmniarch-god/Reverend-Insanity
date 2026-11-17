@@ -3,3 +3,7 @@ dist/
 google_drive/
 __pycache__/
 *.py[cod]
+
+# Generated contact sheets: regenerable with scripts/review-sheets.py, and the
+# queue TSV beside them records exactly what each run covered.
+research/art/manifest/review-sheets/*.png

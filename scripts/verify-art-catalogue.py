@@ -250,6 +250,7 @@ def main():
     unexpected = {s: ids for s, ids in unresolved.items() if s not in PENDING_SUBJECT_REVIEW}
     if subject_conflicts:
         warnings.append({'kind': 'subject-category-mismatch', 'count': len(subject_conflicts),
+                         'files': subject_conflicts[:6],
                          'detail': 'category and subject kind are different axes; review only'})
     if pending:
         warnings.append({'kind': 'subject-awaiting-review', 'subjects': len(pending),
