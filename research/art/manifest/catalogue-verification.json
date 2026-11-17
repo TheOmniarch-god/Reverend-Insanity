@@ -2,11 +2,11 @@
   "summary": {
     "scope": "Record/asset consistency only. Not an authorship, subject-correctness, rights or placement audit.",
     "artists": 228,
-    "records": 2550,
+    "records": 2584,
     "gated": 25,
     "excludedSourcesRefused": 2,
-    "referencedDerivatives": 5100,
-    "derivativesOnDisk": 5100,
+    "referencedDerivatives": 5168,
+    "derivativesOnDisk": 5168,
     "orphanDerivatives": 0,
     "recordsPerArtist": {
       "artist-099": 415,
@@ -39,15 +39,18 @@
       "artist-122": 34,
       "artist-125": 32,
       "artist-107": 27,
+      "artist-141": 19,
       "artist-154": 8,
       "artist-140": 8,
-      "artist-143": 4
+      "artist-144": 8,
+      "artist-143": 7,
+      "artist-142": 4
     },
     "recordsPerCategory": {
       "characters": 1793,
       "scenes": 701,
       "gu": 198,
-      "others": 128,
+      "others": 162,
       "fan-takes": 90,
       "locations": 84,
       "cultivation": 76,
@@ -699,6 +702,176 @@
     {
       "kind": "unplaced",
       "file": "art-56ca310d9110f919",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-16285020d8be2038",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-046bc9ce35bbc9fd",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-9bed319d649c9252",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-f949505018b8557c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-97aec3ef552896fd",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-403e148e630d419c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-e56fe631d43f9f90",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-68b4888b8e5292ec",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-edbfde16ba6322c7",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-068f6ec4fd74febb",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-96afdeec27d5e2bd",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-10b174d696ebf23d",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-a0db4af1a9f4d7d1",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-12c95388e83ecbcd",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-6ceedf701b66d21f",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-30409808c99c27f8",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ce2d802859ebaba8",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-fe4360bb832ff537",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-9a914c82f9314212",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-a7d87c679089ee47",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-bd50d8fb3f7476e2",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-8781eeb2b5a5958f",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-a950216855c54ab3",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-efb7d71246b21056",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-3db001beaf40f424",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ee4acf1cb378228b",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-932e5372fd23a70d",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ad3f0c205a21f087",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-49f4c8dcff999507",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-9aeb4d7580a0bf4b",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-bad0c202736d7d9e",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-eb99848d0053a42c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-0b654faafe5143f6",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-4287d5c3725e5e38",
       "detail": "other/others with no subject; needs a review decision"
     }
   ],

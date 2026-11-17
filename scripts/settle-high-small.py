@@ -30,6 +30,9 @@ LISTING = ROOT / os.environ.get('RI_LISTING_DIR',
                                 'research/art/manifest/high-small-2026-11-16')
 DOWNLOADS = ROOT / os.environ.get('RI_DOWNLOADS', 'google_drive')
 STAGING = ROOT / os.environ.get('RI_STAGING', '.cache/art-import-staging/google_drive')
+# The durable record of what has been published. The staging area is a cache and
+# does not survive a sandbox reset; this index does, because it is committed.
+INDEX = ROOT / os.environ.get('RI_INDEX', 'assets/collection/high-small-index.json')
 
 
 def rows():
@@ -48,8 +51,14 @@ def staged_path(row):
     return STAGING / (row['id'] + (Path(row['name']).suffix or '.img'))
 
 
+def imported_ids():
+    if not INDEX.exists():
+        return set()
+    return set(json.loads(INDEX.read_text())['files'])
+
+
 def is_settled(row):
-    return staged_path(row).exists()
+    return row['id'] in imported_ids()
 
 
 def next_batch(n):
