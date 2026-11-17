@@ -316,18 +316,19 @@ assert(!/\.collection-nsfw\{[^}]*b3261e/.test(galleryStyles),'the NSFW badge is 
 // name the three reviewed ones: a lost flag has to fail even with the fixture
 // in place.
 {const real=w4.GZR_GALLERY.files.filter(f=>f.mature&&!f.id.startsWith('art-maturetest'));
- // The gated set is not a hand-written count: it is the three records reviewed
- // before the import plus every file that came from a collection the source
- // owner labelled mature. Read that list from the manifest so a catalogue edit
- // that drops a flag fails here rather than publishing the picture unblurred.
- const matureFolders=new Set(JSON.parse(fs.readFileSync('research/art/manifest/import-folders-2026-11-16.json','utf8')).matureFolderKeys);
- const importedGated=new Set();
- for(const line of fs.readFileSync('research/art/manifest/import-reconciliation-2026-11-15.jsonl','utf8').split('\n')){
-  if(!line.trim())continue;
-  const row=JSON.parse(line);
-  if(matureFolders.has(row.folderKey))(row.sourceId||row.id)&&importedGated.add(row.sourceId||row.id);}
- const expected=['12J8VpjpVFa9wvpEjz2fPtwM8ZFEDJEi7','13Wp9VQVbFKOTT2axghbth3b1wxmlR6cd','1XnHE2T5NA9GJlXLRwejjoyvPUMBLf0cV',...importedGated];
- const missing=expected.filter(src=>!real.some(f=>f.sourceId===src));
+ // The gated set is not a hand-written count and not a folder label: it is the
+ // per-image review. A collection's owner marking a folder adult says nothing
+ // about an individual picture -- both gated collections turned out to mix
+ // adult work with ordinary studies -- so the manifest of reviewed verdicts is
+ // the source of truth, and a catalogue edit that drops a flag on a reviewed
+ // image fails here rather than publishing the picture unblurred.
+ const review=fs.readFileSync('research/art/manifest/mature-review-2026-11-17.jsonl','utf8')
+   .split('\n').filter(l=>l.trim()).map(l=>JSON.parse(l));
+ const expected=review.filter(r=>r.verdict==='gated').map(r=>r.id);
+ const unexpectedly=review.filter(r=>r.verdict==='ordinary').map(r=>r.id)
+   .filter(id=>real.some(f=>f.id===id));
+ assert(!unexpectedly.length,'a record reviewed as ordinary is not still gated ('+unexpectedly.length+')');
+ const missing=expected.filter(id=>!real.some(f=>f.id===id));
  assert(!missing.length,'reviewed records still carry the mature flag (missing '+missing.length+': '+missing.slice(0,3).join(', ')+')');
  assert.equal(real.length,expected.length,'only reviewed records are gated (got '+real.length+', expected '+expected.length+')');
  assert(real.every(f=>f.image&&f.thumbnail&&!f.unblurred),'each gated record has a blurred-derivative pair, not an unblurred twin');
@@ -394,9 +395,17 @@ assert.equal(new Set(t118).size,t118.length,'artist page shows no two cards with
 // `wu-shuai` shares its source title with nine other records across the
 // collection (the same filenames, by six different credited artists), so its
 // page must state the count rather than imply a unique work.
+// The count is read from the catalogue, not hardcoded: importing another
+// collection that reuses the filename must not break the assertion, and a page
+// that stops counting must still fail it.
+const catalogueJson=JSON.parse(fs.readFileSync('research/art/catalogue.json','utf8'));
+const sharedTitles={};
+for(const r of catalogueJson.files){sharedTitles[r.title]=(sharedTitles[r.title]||0)+1;}
+const wuShuaiCount=sharedTitles['Wu Shuai'];
+assert(wuShuaiCount>1,'the catalogue reuses the source title "Wu Shuai"');
 r6('gallery-file-wu-shuai');
 const shared=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
-assert(/gives this source title to 10 different artworks/.test(shared),'detail page states how many artworks share the title');
+assert(new RegExp('gives this source title to '+wuShuaiCount+' different artworks').test(shared),'detail page states how many artworks share the title ('+wuShuaiCount+')');
 assert(/none is invented/.test(shared),'and says the title is not invented');
 // Every collection in the queue has now been imported, so no artist page may
 // still describe its collection as waiting: a stale "not published yet" note on

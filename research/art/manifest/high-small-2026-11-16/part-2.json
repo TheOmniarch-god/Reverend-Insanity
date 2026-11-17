@@ -1,0 +1,146 @@
+{
+  "note": "Drive listing captured 2026-11-16 through the google_drive connector for the High/Small tier folders that had never been imported. Same format as part-1.json.",
+  "artists": [
+    {
+      "artistId": "artist-146",
+      "artist": "Kodoku Studio",
+      "folderKey": "146s",
+      "folderId": "1zzhQQNArSwNAKW5kTTMXr-eWUTkL_Yyy",
+      "files": [
+        ["1T7xTZQjRld9wBifd6fCYDcKG5f0ojsWY", "Bai Ning Bing.png", 15397028],
+        ["1uqhP_TE_YX0Q_vK0YCH-gObpM49ULAAT", "Fang Yuan 500 years.png", 14739327],
+        ["1r2m4qyDmpj3LYME8u5kB4BLSvkQAV90p", "Fang Yuan and Little Hu Dang Hun Mountain.png", 87310284],
+        ["121WH53znClszsbGa7hIZbRjOe44jz2UL", "Fang Yuan End of Volume 2.png", 30500652],
+        ["1M6ecCMHUgYNmWg8H18z-Go_uBA1OvPTV", "Fang Yuan First Chapter.png", 16388028],
+        ["1j0QoGjxjLk7Ag_mf1Y0GhntIX7MSYvl0", "Fang Yuan in the body of Ying Wu Xie and Spectral Soul holding the Gu of the Immortal Sovereign.png", 17230242],
+        ["1KOjUeWMH8Y9NzX74SOZa0dR0VOFDeq8J", "Fang Yuan.png", 8840628],
+        ["1veRQRQm4G3gOerzXQZUqUdeOCxSCFtsq", "Fang Zheng.png", 24886174],
+        ["18l1l5oKtcaeuECA3ImIpY9c0hcZ8s__g", "Ren Zu.png", 48282718],
+        ["1U9Z8lGQx7YGbQIkkzthvC6M6-LooflnH", "Reverend Insanity Cover.png", 15067305],
+        ["1OyvprqcpiGg0clrXB19MjaOEpcq4zfVq", "The Legends of Ren Zu.png", 20490949]
+      ],
+      "skipped": []
+    },
+    {
+      "artistId": "artist-147",
+      "artist": "lian76",
+      "folderKey": "147s",
+      "folderId": "1OcfIK-d-NQaahoy_zV0yj2YoLPwLDO-l",
+      "files": [
+        ["1MNDJ5Hb-TLTCHSixiiGYNXmX3-00rEfy", "Bai Ning Bing dragonman.jpg", 580256],
+        ["1cFhxtevST_HwVz4Yl0J4hnQWDoBWe5pt", "Fang Yuan 500 years refines SAC.jpg", 396238],
+        ["1fQgutAUtuA5j1LhzZyIl5vaLrwgj1u8t", "Fang Yuan Blood skull gu.jpg", 3224230],
+        ["1apaH0scwWsIC2P2u8mTtQh_oAtrA38CS", "Fang Yuan destroys fate gu.jpg", 666745],
+        ["1AStv9GzGKRpyEFxEL62-IdxIF-giQwUJ", "Fang Yuan refines fixed immortal.jpg", 3105001],
+        ["1mCc1D7y3K_9Y43uM65btggWo8_snYXGT", "Limitless' death - ''Eternal life does not exist.''.jpg", 4361087],
+        ["1eZp34PqfpMZhbMcEYV5b0Numo4zTvUE9", "Red Lotus and Liu Shu Xian.jpg", 5080251],
+        ["1uROZTeXaYK_w_pmiJ9wRpWYanReM4IOo", "Red Lotus.jpg", 2101193],
+        ["1dJnUASisTx7oBIb7Dp2-P2GX235BYCo-", "Star Constellation Immortal Venerable.jpg", 5857678]
+      ],
+      "skipped": []
+    },
+    {
+      "artistId": "artist-148",
+      "artist": "obliviotinary",
+      "folderKey": "148s",
+      "folderId": "1C2mVBySIl87093qyuFAJsPhMGw2sxMgG",
+      "files": [
+        ["1sY1KhnM7kQ0_t_kyaLAUP9KkEgFNBLto", "Bai Cheng and Sha Huang.png", 6260919],
+        ["1BypdHXA9Y3smRFk84xZ_DF0GYqSpPnDc", "Bai Ning Bing dragonman.png", 5598795],
+        ["182w_icND45tMasbRsnsGk-we87duGSbI", "Chang Shan Yin (Fang Yuan) betrays Ge Yao.webp", 120552],
+        ["1Pxp4eXQP6cfijscui9Y3cAYhp1y4EY5A", "Fang Yuan 500 years.webp", 73428],
+        ["1jH2VYOCxIC7460_RBWsyqwx81aZQwl_L", "Fang Yuan 88 True Yang Building - Ascension to Rank 6.png", 19085919],
+        ["19tJPNam0Miufl2uwss28Ra1B9FldW04m", "Fang Yuan Reverse Flow River.png", 16913911],
+        ["1PwJfQKVagNYFYOqiB93xB3hGKsY3inx_", "Fang Yuan Sovereign Immortal Fetus Body.png", 4028140],
+        ["1P0_x8YY1AxQ3YMH5w6yyNXR1iFgrPuYj", "Fang yuan x Hei Lou Lan Bro Dab.webp", 42554],
+        ["107p5BW5GDe7WBaUV7lpwxNYdnZ58gC2U", "Fang Yuan.png", 33648261],
+        ["14ohXY-oR9nEjzO1g95yQZcaLgBX-FC5k", "Great Love.png", 6240065],
+        ["1vdSRfCXSFjl56xo1gOypJUXOwdqAL_HJ", "Paradise Earth.png", 3776111],
+        ["1aZ0C-NzM9dK2wbU-5heSWfvRR3Er84BQ", "Perseverance Gu.png", 44594270],
+        ["1lTz8tEf1HWB1KKChzwVQfUbhjYax97rE", "Reverse Flow Rive Fight.png", 16119547],
+        ["1evk89Ia31qmvG41VXpx7jGkX5jHZb8xL", "Spectral Soul Yi Tian arc.png", 15112605],
+        ["1alhW4MUCasQCWUrZSRkDS37gCLvT1zrL", "Thieving Heaven.png", 5977949],
+        ["1PP7w_gypaFZu80f_3vjBVCqpMWddv3e2", "Wu Shuai.png", 8853332],
+        ["1nJv5fwknL9VXL6Mpl9WNCyq9y_7eOM3e", "Zombie Fang Yuan (p1).png", 3025416],
+        ["19zC3lGFAr00gJKZL5L5FFt46L7Uf-R6t", "Zombie Fang Yuan (p2).webp", 105380]
+      ],
+      "skipped": []
+    },
+    {
+      "artistId": "artist-149",
+      "artist": "Skiddy",
+      "folderKey": "149s",
+      "folderId": "1KxV0zDQOUxG2Bdqj2gLuqF7XxwTDcE4K",
+      "files": [
+        ["1GkMrK87qJ0YYiS2LL7rewVXkysNR728e", "Fang Yuan 2.png", 36412122],
+        ["1CkxxaDOSD6Z469fXVBefVdVqGOIxoYiS", "Fang Yuan and Little Hu (p1).webp", 7071894],
+        ["1J5mrVtwGRC3Fl5zQszxit5oO2FslyI0u", "Fang Yuan and Little Hu (p2).jpg", 146437],
+        ["1Bm-gBdxGaxMdCd7xAe6xqZwHDGxEErKF", "Fang Yuan Refines Fixed Immortal Travel Gu.jpg", 77674],
+        ["1O28Qi4i2WP50RMTae4YMAAcXJ9W9jxUW", "Fang yuan Reverse Flow River Lord.jpg", 204617],
+        ["1HoIAov4jGwybnH-jOO0D_7LUINWIBn0U", "Fang Yuan Zombie.png", 3084546],
+        ["1J2IS3BxugAZGarIZ9rl7w_0P97rGmOsp", "Fang Yuan.jpg", 222482],
+        ["1b06XOpESP--Hc1UQFvVBSOGzUuHgxnfw", "Fang Zheng.png", 36221435],
+        ["1MSMggkOVDFmf-cVU7FYSongfMCrSn1gL", "Great Love with Dang Hun Mountain.png", 316853],
+        ["1Ss2wZ2byuPMqxq7luvfAC5fIl6aZS4zN", "Reckless Savage Demon Venerable.jpg", 81200],
+        ["1kcoFBWv3rdkneC7OwfphZ9o71UqojCse", "Red Lotus Demon Venerable.jpeg", 1459471],
+        ["1FDsY75UpgtbLuHMulxXVPPaR2ZkVFPgo", "Ren Zu.jpg", 213700],
+        ["1tQlRUvVlWulWc_wbfu3Z5iI7Ju4jOHWf", "Star Constellation Immortal Venerable (xing su) & Limitless Demon Venerable.jpg", 1245299],
+        ["1NkvstP8YHtkl0HYdkMC9-la3xt97uwcf", "Star Constellation Immortal Venerable.jpg", 144376],
+        ["1eQcq58hb_Hp-p258PasB1mjvFyukNTcb", "Thieving Heaven Immortal Venerable  (p1).jpg", 152453],
+        ["1ohv6hq5g0pZpDWtB63Bzkqw--3hcQGCj", "Thieving Heaven Immortal Venerable  (p2).jpg", 237983]
+      ],
+      "skipped": []
+    },
+    {
+      "artistId": "artist-150",
+      "artist": "唐牛牛",
+      "folderKey": "150s",
+      "folderId": "1ggP3EKo4OzqwnO2LCCAd96hu-HaPO0Gx",
+      "files": [
+        ["16M4ERYCDRQ0PTGa83IZfgODxEbaduKid", "Fang Yuan (p1).jfif", 121497],
+        ["1qsrzEe62-H8Du6q4fpPzW1W0KAovDUF2", "Fang Yuan (p2).jfif", 121713],
+        ["1zrxzU4uQA3Fus1VeHNS7BORvhLaSXQo_", "Fang Yuan 2.jfif", 256797],
+        ["1uZa6hTF5RT9aKdvq6soUrtHujMTBl-wh", "Fang Yuan 3 (p1).jfif", 265817],
+        ["18NqGl8ffkTiP1KWrdHlyam0zfK2wgxJt", "Fang Yuan 3 (p2).jfif", 100673],
+        ["1gJWOTe9VozcwJL_Ya2BGnLZO7VJAVOpV", "Fang Yuan zombie (p1).jfif", 703328],
+        ["1Nfhi2FX6SeZ5B3DJlZTR-ElavxJtdWRn", "Fang Yuan zombie (p2).jfif", 557487],
+        ["1g0ko9oa0H9ObTPRSHzwYj-N-lZVc4uSw", "Fang Yuan zombie (p3).jfif", 3542375]
+      ],
+      "skipped": []
+    },
+    {
+      "artistId": "artist-151",
+      "artist": "奇人爱我",
+      "folderKey": "151s",
+      "folderId": "1oTLKiTD8hZTaaPj7p1xcBc8e8ZLnJUFN",
+      "files": [
+        ["19PQU1OEJZIhD4GtCCeHXIKH4Bpx0g2TR", "Bai Ning Bing betrays Fang Yuan (p1).webp", 117804],
+        ["1PQE8RJPfvhMM0Zd1Js5VzlM6079f3osm", "Bai Ning Bing betrays Fang Yuan (p2).webp", 83546],
+        ["1zaG5rhMYW1DkUoKt0pUHeIw7tZDoNxzA", "Bai Ning Bing.webp", 106124],
+        ["1fBAU1voXbAf_DlEeIqqvwJXrwVKeg9tJ", "Dancer Fang Yuan.jpg", 395906],
+        ["1lF_NsR5ApSgn_18PlP7tYvy9XBDpYD8r", "Fang Yuan (500 years).webp", 81120],
+        ["1L__6sPS-KnhycSvg843RwRRNvlUupexr", "Fang Yuan (blood skull) (p1).webp", 92266],
+        ["1dsH_eLT1tzhBRafhVh8RiN_UI2DLv4jr", "Fang Yuan (blood skull) (p2).webp", 96164],
+        ["1-FKf-gMUZwVVBa3uiEh2ZFt4BTHhYYb0", "Fang Yuan (Liu Guan Yi).webp", 132900],
+        ["1gEpFdUiIBN7fa41A1EsnsMIECZROPapm", "Fang Yuan (Reverse Flow River).webp", 135174],
+        ["17LmAhGK2a_UNQGZyaYUU-GwCnmBxdQsk", "Fang Yuan 2.png", 368459],
+        ["1tgLdxAqxdaXvFtfSNONZS6x-sDOUZSQR", "Fang Yuan 2.webp", 114012],
+        ["1ItrirfnGeoNQ6pdWLTPWw-2ir-hnZ-zB", "Fang Yuan 3.png", 593789],
+        ["1xGeBWhhU81Q61EZlLu9B6RRcAk7B3Q3L", "Fang Yuan 3.webp", 275950],
+        ["1bBpxhK27CGeH8FEAyJrBgWiNHDqn9NwF", "Fang Yuan and Bai Ning Bing.jpg", 265953],
+        ["1NZdnCs1k9wf-MTYMeU1P54F-VX5v9qMK", "Fang Yuan and Fang Zheng (p1).jpg", 335243],
+        ["1XY79J8_8TVCmZlPmgr5Gj6AYvSose8BB", "Fang Yuan and Fang Zheng (p2).jpg", 1486544],
+        ["10_QqAF4tYAUDbPG8qYBRIQgFqrSQ3cqE", "Fang Yuan maid.jpg", 182132],
+        ["1qCetaruE7-49fI4qb66l37CMEmyYDIrt", "Fang Yuan with Lady White Rabbit.jpg", 272525],
+        ["12Jrj0VqzyzE8sr4neOYrrySocLiDHZtk", "Fang Yuan.jpg", 106618],
+        ["1fgjtPit46FlwFA_W-kLatLVeDrX-jw-D", "Fang Yuan.png", 469377],
+        ["1kaAPy2eaUteM7cAl4O84kLc-S8MzFhzY", "Fang Yuan.webp", 100318],
+        ["1VNKpqhZW40Lnf51kga5DtiitWu4Li-U7", "Fang Yuan\u2014Perseverance.webp", 165682],
+        ["1-oa0tATd2S7Rw8Kpn7PRWeaOvf1OH0Qj", "Feng Jiu Ge and Fang Yuan.png", 546155],
+        ["1BIDd3LbCoMhRnOfqrP8wur93RxD15Suo", "Great Love with the eagle.webp", 158548],
+        ["1UqcNFd7jjeKg4907KvBtUFPws_hTyhcK", "Spectral Soul.webp", 128826]
+      ],
+      "skipped": []
+    }
+  ]
+}
