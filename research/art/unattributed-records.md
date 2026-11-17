@@ -61,6 +61,25 @@ So the honest position: **2,489 records cannot be attributed from here.** What
   which makes those frames reviewable from the sheet alone — but the panel title
   must come from the artwork, not from a speech bubble.
 
+## The lettering inside the artwork
+
+OSOT (and others) letter the artwork itself: a quoted line of dialogue along the
+bottom, and a credit line naming the illustrator. That is evidence a filename
+cannot supply, and it settles cases the folder labels contradicted.
+
+The clearest one: OSOT's frames were filed under both `Bo Qing vs Li Huang` and
+`Fang Yuan vs Li Huang`, and the review left all 28 unnamed rather than choose.
+The caption in that sequence reads 厉煌！你是在给自己披麻戴孝吧！ — *"Li Huang! You
+are putting on mourning robes for yourself!"* — spoken **to** Li Huang. So the
+bearded figure is Li Huang and the silhouette he fights is Fang Yuan. 20 decisions
+now record what was read, each citing the tile. Where a frame says nothing — a
+winged rider over a sea of pale eyes — the source's own title is used and no
+subject is assigned.
+
+Some artists also incise a vertical name plate into the canvas
+(天元大仙分魄, 苍白仙姑, 虫祖, 三庚童子). Those are the artwork's own names, which is
+the strongest title evidence available apart from a creator post.
+
 ## Current tooling
 
 ```bash
