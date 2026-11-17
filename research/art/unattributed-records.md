@@ -41,8 +41,8 @@ So the honest position: **2,489 records cannot be attributed from here.** What
    name. The artwork page already prints the source state beside it, but the
    title itself says nothing. 75 of the 85 already carry reviewed subjects, so
    the picture has been looked at and only the label was never written.
-2. **The 298 remaining unnamed subjects**, concentrated in a handful of artists
-   (OSOT 37, Ullasseu 29, mc人祖 28, 瑞光Pro 27, 春天 27). These need a person to
+2. **The 277 remaining unnamed subjects**, concentrated in a handful of artists
+   (OSOT 37, mc人祖 28, 瑞光Pro 27, 春天 27, occ东方树叶 23, TOUZI 20). These need a person to
    look, and the surfaces now exist (`scripts/review-sheets.py`). The three
    largest collections that were in this list — pakawad, diouer and most of OSOT —
    are done; see "Working the queue artist by artist" below.
@@ -84,7 +84,7 @@ the strongest title evidence available apart from a creator post.
 
 ### Working the queue artist by artist
 
-Two passes have taken it from 446 to 298 unnamed.
+These passes have taken it from 446 to 277 unnamed.
 
 **pakawad (artist-102), 108 → 0 unnamed.** The frames are one English-lettered
 comic. It prints its own cast list in narration — "Xue San Si also had rank four
@@ -103,6 +103,11 @@ folders number from 1 and their fingerprints sit 24–68 bits apart, so the two
 sequences are not duplicates of each other and each keeps its own numbering.
 Eighteen of the frames are lettering cards (我要站起來, 我要再戰) and carry no
 subject: a card states a line, not who is in the frame.
+
+**Ullasseu (artist-104), 29 → 0 unnamed.** The "Spectral Soul Past Manhua"
+run, English-lettered, following the Spectral Soul Demon Venerable; one page
+incises the plate 幽魂魔尊 3. Two of the four are a title plate and a landscape,
+so they are titled for what they are and carry no subject.
 
 **OSOT (artist-101), 39 → 37 unnamed.** Two of its frames are the same *pixels*
 as records already named from the caption, one bit apart in a 256-bit difference
