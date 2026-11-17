@@ -3,7 +3,7 @@
     "scope": "Record/asset consistency only. Not an authorship, subject-correctness, rights or placement audit.",
     "artists": 228,
     "records": 2538,
-    "gated": 165,
+    "gated": 25,
     "excludedSourcesRefused": 2,
     "referencedDerivatives": 5076,
     "derivativesOnDisk": 5076,
