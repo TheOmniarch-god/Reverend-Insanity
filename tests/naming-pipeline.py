@@ -59,5 +59,41 @@ assert not unnamed, (
     f'{len(unnamed)} record(s) covered by the Red Lotus decision still have no subject -- '
     f'the decision is being discarded again')
 
+# Every decision a run resolves must actually change something. A folder-scoped
+# decision that was already applied used to be re-reported as a change, because
+# describe() compared against the catalogue on disk rather than against what the
+# run had already decided -- so the second run would quietly rewrite the record
+# it had just named, and a stale decision could undo a fresh one.
+import importlib.machinery
+import io
+import contextlib
+
+naming = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(naming)
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    naming.main(apply=False)
+out = buf.getvalue()
+assert 'no records matched' in out, (
+    'the Red Lotus decision is already applied, so it must resolve to nothing now')
+# describe() must report a change only when something actually changes. A record
+# that already carries the decision's title and subjects is a no-op, whether it
+# got them from this run or from an earlier one.
+record = dict(by_id[covered[0]])
+already = dict(record, title='Red Lotus past 1', subjects=['Red Lotus'], categories=['scenes'])
+decision = {'artist': 'artist-101', 'title': 'Red Lotus past {n}', 'subjects': ['Red Lotus']}
+assert naming.describe(decision, [already]) == [], (
+    'a decision that matches the record exactly is not a change')
+half = dict(already, subjects=[])
+assert naming.describe(decision, [half]), (
+    'a decision that adds the missing subject is still a change')
+# And decisions applied earlier in the same run must not be undone by a later
+# one: describe() compares against the run's own plan, not the catalogue on disk.
+planned = {record['id']: ('Red Lotus past 1', ['Red Lotus'], ['scenes'])}
+stale = {'artist': 'artist-101', 'title': 'Red Lotus past {n}',
+         'subjects': ['Red Lotus'], 'categories': ['scenes']}
+assert naming.describe(stale, [record], planned) == [], (
+    'a later decision re-applied the earlier one instead of leaving it alone')
 print(f'PASS: empty subject lists no longer count as decisions; '
-      f'{len(covered)} Red Lotus frames carry their subject')
+      f'{len(covered)} Red Lotus frames carry their subject; '
+      f're-running the pipeline reports no phantom changes')

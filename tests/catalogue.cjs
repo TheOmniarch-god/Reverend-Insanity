@@ -263,12 +263,12 @@ const chunReview=fs.readFileSync('research/art/manifest/chuntian-editorial-revie
 const reviewedPortraitIds=new Set([...pakPortraitReview,...chunReview].map(item=>item.id));
 const pakRoot=fs.readFileSync('research/art/manifest/pakawad-root-batch.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(pakRoot.length,32);assert.equal(new Set(pakRoot.map(x=>x.id)).size,32);
-for(const item of pakRoot){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.artist==='artist-102' && f.id===item.artworkId && f.originalFilename===item.name);assert(f.hideOriginalFilename && !f.volume);if(!reviewedPortraitIds.has(f.id))assert.equal(f.subjects.length,0);assert.equal(item.parents[0],'1oy1qMKiUihY39hkS2z8EYaz1zKk82X1z');assert(/^[0-9a-f]{32}$/.test(item.md5));}
+for(const item of pakRoot){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.artist==='artist-102' && f.id===item.artworkId && f.originalFilename===item.name);assert(f.hideOriginalFilename && !f.volume);assert.equal(item.parents[0],'1oy1qMKiUihY39hkS2z8EYaz1zKk82X1z');assert(f.subjects.length===0 || reviewedPortraitIds.has(f.id) || f.classificationEvidence.startsWith('visual review of the individual image'),`${f.id} claims a subject with no reviewer evidence`);assert(/^[0-9a-f]{32}$/.test(item.md5));}
 assert.equal(data.files.filter(f=>f.artist==='artist-102').length,124);
 
 const completed=fs.readFileSync('research/art/manifest/pakawad-chuntian-completion.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(completed.length,169);assert.equal(new Set(completed.map(x=>x.id)).size,169);
-for(const item of completed){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.artist===item.artist && f.id===item.artworkId && f.originalFilename===item.name);assert(f.hideOriginalFilename && !f.volume);if(!reviewedPortraitIds.has(f.id))assert.equal(f.subjects.length,0);assert(/^[0-9a-f]{32}$/.test(item.md5));}
+for(const item of completed){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.artist===item.artist && f.id===item.artworkId && f.originalFilename===item.name);assert(f.hideOriginalFilename && !f.volume);assert(f.subjects.length===0 || reviewedPortraitIds.has(f.id) || f.classificationEvidence.startsWith('visual review of the individual image'),`${f.id} claims a subject with no reviewer evidence`);assert(/^[0-9a-f]{32}$/.test(item.md5));}
 assert.equal(completed.filter(x=>x.artist==='artist-102').length,91);assert.equal(completed.filter(x=>x.artist==='artist-108').length,78);
 assert.equal(data.files.filter(f=>f.artist==='artist-108').length,79);
 

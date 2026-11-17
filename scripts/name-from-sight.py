@@ -59,7 +59,18 @@ def resolve(decision, files, folder_of):
 
     if 'ids' in decision:
         wanted = set(decision['ids'])
-        return [f for f in pool if f['id'] in wanted]
+        pool = [f for f in pool if f['id'] in wanted]
+        # An id-scoped decision says what it names. What it must not do is reach
+        # back over a record a later decision already settled: a folder-wide
+        # contact-sheet row lists 19 ids and was written before the per-frame
+        # review of the same sequence, and without this the older row rewrote the
+        # newer one's numbers and titles. `redescribe` remains the opt-in for a
+        # decision that really does supersede what a record already carries.
+        if not decision.get('redescribe'):
+            pool = [f for f in pool
+                    if not f.get('creatorTitle') and not f.get('creatorSource')
+                    and not f['subjects']]
+        return sorted(pool, key=natural_key)
     if 'folder' in decision:
         want = decision['folder']
         pool = [f for f in pool if folder_of(f) == want]
@@ -104,8 +115,15 @@ def decided_by_review(record):
 DECIDED = {}
 
 
-def describe(decision, records):
-    """Apply a decision to its records and return the changes."""
+def describe(decision, records, planned=None):
+    """Apply a decision to its records and return the changes.
+
+    `planned` is the state this run has already decided on, so a decision that
+    was applied by an earlier run is not re-reported as a change on every run.
+    It is also what stops a later decision from undoing an earlier one in the
+    same run: without it the catalogue each decision compares against is the
+    one on disk, and the last decision to touch a record wins by accident.
+    """
     changes = []
     start = decision.get('number_from', 1)
     for offset, record in enumerate(records):
@@ -122,18 +140,24 @@ def describe(decision, records):
         subjects = decision.get('subjects') or []
         categories = decision.get('categories') or record['categories']
         title = title.strip()
+        before = (planned or {}).get(record['id'])
+        if before:
+            old_title, old_subjects, old_categories = before
+        else:
+            old_title, old_subjects, old_categories = (
+                record['title'], record['subjects'], record['categories'])
         # A review's subject and category are kept even when this pass has a
         # better name for the picture. Titles describe; subjects assert who is
         # in the frame, and only the reviewer saw it.
         if decided_by_review(record) or decision.get('title_only'):
-            subjects = record['subjects']
-            categories = record['categories']
-        if (record['title'] == title and record['subjects'] == subjects
-                and record['categories'] == categories):
+            subjects = old_subjects
+            categories = old_categories
+        if (old_title == title and old_subjects == subjects
+                and old_categories == categories):
             continue
-        changes.append((record['id'], record['title'], title,
-                        record['subjects'], subjects,
-                        record['categories'], categories,
+        changes.append((record['id'], old_title, title,
+                        old_subjects, subjects,
+                        old_categories, categories,
                         decision))
     return changes
 
@@ -176,7 +200,7 @@ def main(apply=False):
                 if ident and row['subjects']:
                     DECIDED[ident] = row['subjects']
 
-    changes, claimed = [], set()
+    changes, claimed, planned = [], set(), {}
     for decision in decisions:
         records = resolve(decision, files, folder_of)
         if not records:
@@ -186,7 +210,10 @@ def main(apply=False):
         if overlap:
             print(f'!! {len(overlap)} records already claimed by an earlier decision')
         claimed |= {r['id'] for r in records}
-        changes.extend(describe(decision, records))
+        made = describe(decision, records, planned)
+        for cid, _, title, _, subjects, _, categories, _ in made:
+            planned[cid] = (title, subjects, categories)
+        changes.extend(made)
         print(f'{len(records):4}  {decision["title"][:52]:52}  <- {decision.get("note", "")[:56]}')
 
     print(f'\n{len(claimed)} records covered, {len(changes)} to change')
