@@ -1394,3 +1394,33 @@ html[data-theme="dark"] .collection-tree-group li a:hover{color:var(--tg-color-l
 /* Keep the circular inscription just outside the logo as the masthead scales down. */
 .tg-mainpage-header .ring svg{width:min(84vw,578px) !important;height:auto !important;opacity:0.38 !important}
 html[data-theme="dark"] .tg-mainpage-header .ring svg{opacity:0.5 !important}
+
+/* Pass 34: one clear button, and no gold in the light theme.
+   A `type="search"` field draws the browser's own cancel glyph, so the panel
+   showed our close button beside it -- two X in one field. The native one is
+   suppressed and every search field keeps the single control the markup
+   provides. */
+.header-searchbox input[type="search"],
+.collection-search input[type="search"],
+#search-box input[type="search"]{-webkit-appearance:none;appearance:none}
+.header-searchbox input[type="search"]::-webkit-search-cancel-button,
+.header-searchbox input[type="search"]::-webkit-search-decoration,
+.collection-search input[type="search"]::-webkit-search-cancel-button,
+.collection-search input[type="search"]::-webkit-search-decoration,
+#search-box input[type="search"]::-webkit-search-cancel-button,
+#search-box input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+#search-close{display:flex;align-items:center;justify-content:center;color:var(--tg-color-subtle);font-size:26px;line-height:1}
+html:not([data-theme="dark"]) #search-close{color:var(--tg-color-progressive)}
+#search-close:hover{color:var(--tg-color-link)}
+
+/* The gallery category tree and its headings were drawn in gold-brown on the
+   light theme; gold is the dark theme's accent, so light mode takes the
+   site red. Dark mode is untouched. */
+html:not([data-theme="dark"]) .collection-categories-heading{border-bottom:1px solid rgba(142,38,34,.32)!important}
+html:not([data-theme="dark"]) .collection-tree-group,
+html:not([data-theme="dark"]) .collection-tree-group:last-child{border-color:rgba(142,38,34,.22);background:rgba(142,38,34,.035)}
+html:not([data-theme="dark"]) .collection-tree-group h4{color:var(--tg-color-progressive);border-bottom-color:rgba(142,38,34,.26)}
+html:not([data-theme="dark"]) .collection-tree-group h4 a,
+html:not([data-theme="dark"]) .collection-tree-group li a{color:var(--tg-color-link)}
+html:not([data-theme="dark"]) .collection-feature .collection-directory-mark{background:linear-gradient(145deg,#6d1416,#a12c2f);color:#fff4ea}
+html:not([data-theme="dark"]) .collection-caption p{color:#f0cdc9}

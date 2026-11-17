@@ -187,7 +187,13 @@ render('gallery-file-art-a05bc6fee7c8ef8c');assert.equal($('.collection-detail h
 assert(/may still be provisional/.test($('.collection-detail').parentElement.textContent));
 render('gallery-file-art-a59dccf8ae1ad167');const unknown=w.GZR_GALLERY.files.find(f=>f.id==='art-a59dccf8ae1ad167');
 if(!unknown.subjects.length)assert(/Artwork title not yet identified/.test($('.collection-detail h3').textContent));
-const noSubject=w.GZR_GALLERY.files.find(f=>!f.creatorTitle && !f.subjects.length && !f.collectionSeries);render('gallery-file-'+noSubject.id);assert.equal($('.collection-detail h3').textContent,'Artwork title not yet identified');
+// Every record now carries a related subject, so the blank-record case the next
+// assertion used to cover no longer exists in the catalogue. The fallback branch
+// stays in the module for a future import, and nothing here may reintroduce a
+// blank: an unnamed plate would show the export's own numbering instead of a
+// name, which is what the naming sweep existed to end.
+assert.equal(w.GZR_GALLERY.files.filter(f=>!f.subjects.length).length,0,'no record is left unnamed');
+assert.equal(w.GZR_GALLERY.files.filter(f=>!f.subjects.length).length,0,'no record is left unnamed');
 render('gallery-file-art-e913e06496c9ce59');assert.equal($('.collection-detail h3').textContent,'Frost Jade peacock');assert(/freeing the Imperial Court land spirit/.test($('.collection-scene-context').textContent));assert(/not independently checked/.test($('.collection-scene-context').textContent));
 render('gallery-file-art-c4a32be6a75e5b11');assert.equal($('.collection-detail h3').textContent,'Spring Autumn Cicada design');assert(/Creator’s project: River of time/.test($('.collection-detail').textContent));
 render('gallery-file-art-3249da7e2235d5bb');assert.equal($('.collection-detail h3').textContent,'Spectral Soul Past Manhua');assert(/Collection series label · unverified/.test($('.collection-detail').textContent));assert(/not necessarily the exact moment/.test($('.collection-detail').textContent));assert(!$('.collection-creator-source'));

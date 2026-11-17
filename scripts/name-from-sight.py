@@ -280,7 +280,7 @@ def main(apply=False):
         'evidence': decision.get('note'),
     }, ensure_ascii=False) + '\n'
         for cid, old, new, olds, news, oldc, newc, decision in changes))
-    CATALOGUE.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + '\n')
+    CATALOGUE.write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + '\n')
     print(f'\ncatalogue written; {len(changes)} records logged to {LOG.name}')
     return 0
 

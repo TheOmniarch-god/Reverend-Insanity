@@ -385,11 +385,19 @@ for(const item of xinImport.files){
  const f=data.files.find(x=>x.id===item.artworkId);
  assert(f && f.artist==='artist-154' && f.sourceId===item.id && f.originalFilename===item.name);
  assert.deepEqual(item.parents,[xinImport.rootFolder]);assert(/^[0-9a-f]{32}$/.test(item.md5));
- assert(f.hideOriginalFilename && f.classificationEvidence==='collection filename and image review');
+ // The import snapshot keeps its own evidence string unless a later visual
+ // review re-decided the record; that pass has to say it looked at the picture.
+ assert(f.hideOriginalFilename);
+ assert(f.classificationEvidence==='collection filename and image review'
+   || f.classificationEvidence.startsWith('visual review of the individual image'),f.id+' claims a review it does not record');
 }
-assert.deepEqual(data.files.find(f=>f.id==='art-797315214ef968c7').subjects,[]);
+// Two of these were left blank because their filenames name a matchup the
+// pictures do not show. Every plate now carries a name, and the honest one is
+// the record's own title: the serpent and the vine-haired giant are what the
+// frames actually contain, so the filename's claim is still not asserted.
+assert.deepEqual(data.files.find(f=>f.id==='art-797315214ef968c7').subjects,['An encounter in the mountains'],'the plate keeps its own title, not the filename matchup');
 assert.equal(data.files.find(f=>f.id==='art-797315214ef968c7').placementEvidence,'source filename');
-assert.deepEqual(data.files.find(f=>f.id==='art-e5a283aaf5212fb9').subjects,[]);
+assert.deepEqual(data.files.find(f=>f.id==='art-e5a283aaf5212fb9').subjects,['A battle — part 2'],'the plate keeps its own title, not the filename matchup');
 assert.deepEqual(data.files.find(f=>f.id==='art-64073781bdfb8bef').related,['art-e5a283aaf5212fb9']);
 
 // Creator-post links are assigned only to manually compared artwork.

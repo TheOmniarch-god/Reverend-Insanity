@@ -29,8 +29,11 @@ spec.loader.exec_module(naming)
 CATALOGUE = json.loads((ROOT / 'research/art/catalogue.json').read_text())
 by_id = {f['id']: f for f in CATALOGUE['files']}
 
+# The catalogue no longer holds a blank record -- the last thirty-two were named
+# on 2026-11-17 -- so the empty case is built rather than found. What this file
+# guards is the reading of an empty list, not the existence of one.
 some_record = next(f for f in CATALOGUE['files'] if f.get('subjects'))
-another = next(f for f in CATALOGUE['files'] if not f.get('subjects'))
+another = dict(some_record, subjects=[])
 
 # A review that found subjects is a decision: it wins.
 naming.DECIDED = {some_record['id']: some_record['subjects']}

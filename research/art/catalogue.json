@@ -5725,7 +5725,7 @@
   },
   {
    "id": "art-04f156f1bb8d5f89",
-   "title": "Bo Qing — artwork 15",
+   "title": "Fang Yuan vs Li Huang — part 17",
    "originalFilename": "Bo Qing vs Li Huang.png",
    "artist": "artist-101",
    "categories": [
@@ -6259,7 +6259,7 @@
   },
   {
    "id": "art-c713eaff8db1894c",
-   "title": "Fang Yuan — artwork 32",
+   "title": "Fang Yuan Myriad Self — Myriad Dragon — part 2",
    "originalFilename": "Fang Yuan Myriad Self + Transformation Dragon (p2).jpg",
    "artist": "artist-101",
    "categories": [
@@ -6289,7 +6289,7 @@
   },
   {
    "id": "art-d262beced30ce801",
-   "title": "Fang Yuan — artwork 33",
+   "title": "Fang Yuan Myriad Self — Myriad Dragon — part 1",
    "originalFilename": "Fang Yuan Myriad Self + Transformation Dragon (p1).jpg",
    "artist": "artist-101",
    "categories": [
@@ -6535,7 +6535,7 @@
   },
   {
    "id": "art-252c650bb24440bc",
-   "title": "Fang Yuan — artwork 41",
+   "title": "Fang Yuan vs Li Huang — part 16",
    "originalFilename": "Fang Yuan vs Li Huang.jpg",
    "artist": "artist-101",
    "categories": [
@@ -12026,7 +12026,7 @@
   },
   {
    "id": "art-46f943b602a8cc22",
-   "title": "(p1) Find The Siren",
+   "title": "Find The Siren — part 1",
    "originalFilename": "(p1) Find The Siren.jpg",
    "artist": "artist-101",
    "categories": [
@@ -13463,7 +13463,7 @@
   },
   {
    "id": "art-423f49b7ec00c016",
-   "title": "Bo Qing vs Li Huang — part 10",
+   "title": "Fang Yuan vs Li Huang — part 10",
    "originalFilename": "Bo Qing vs Li Huang (p10).png",
    "artist": "artist-101",
    "categories": [
@@ -13494,7 +13494,7 @@
   },
   {
    "id": "art-f9c7251990cdb608",
-   "title": "Bo Qing vs Li Huang — part 11",
+   "title": "Fang Yuan vs Li Huang — part 11",
    "originalFilename": "Bo Qing vs Li Huang (p11).jpg",
    "artist": "artist-101",
    "categories": [
@@ -13616,7 +13616,7 @@
   },
   {
    "id": "art-96d3764e20dea146",
-   "title": "Bo Qing vs Li Huang — part 15",
+   "title": "Fang Yuan vs Li Huang — part 14",
    "originalFilename": "Bo Qing vs Li Huang (p15).jpg",
    "artist": "artist-101",
    "categories": [
@@ -13685,7 +13685,7 @@
   },
   {
    "id": "art-e75556185314bd32",
-   "title": "Bo Qing vs Li Huang — part 3",
+   "title": "Fang Yuan vs Li Huang — part 1",
    "originalFilename": "Bo Qing vs Li Huang (p3).png",
    "artist": "artist-101",
    "categories": [
@@ -13785,7 +13785,7 @@
   },
   {
    "id": "art-3e6eed7632b94978",
-   "title": "Bo Qing vs Li Huang — part 6",
+   "title": "Fang Yuan vs Li Huang — part 6",
    "originalFilename": "Bo Qing vs Li Huang (p6).png",
    "artist": "artist-101",
    "categories": [
@@ -13847,7 +13847,7 @@
   },
   {
    "id": "art-f91c47404ed9da79",
-   "title": "Bo Qing vs Li Huang — part 8",
+   "title": "Fang Yuan vs Li Huang — part 8",
    "originalFilename": "Bo Qing vs Li Huang (p8).png",
    "artist": "artist-101",
    "categories": [
@@ -14381,7 +14381,7 @@
   },
   {
    "id": "art-0705382ad433b71f",
-   "title": "Fang Yuan vs Li Huang — part 16",
+   "title": "Fang Yuan vs Li Huang — part 17",
    "originalFilename": "Fang Yuan vs Li Huang (p16).png",
    "artist": "artist-101",
    "categories": [
@@ -14412,7 +14412,7 @@
   },
   {
    "id": "art-2d4ed08ae740f7b6",
-   "title": "Fang Yuan vs Li Huang — part 17",
+   "title": "Fang Yuan vs Li Huang — part 12",
    "originalFilename": "Fang Yuan vs Li Huang (p17).jpg",
    "artist": "artist-101",
    "categories": [
@@ -16289,7 +16289,10 @@
    "categories": [
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan",
+    "Fang Zheng"
+   ],
    "format": "artwork",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -16307,7 +16310,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "collection filename and thumbnail review"
+   "classificationEvidence": "visual review of the individual image; part 1 of the artist's \"Fang Yuan vs Fang Zheng\"; the plate is a single Eye of the world with a small robed figure and an open hand inside the iris, so the two names are the collection's own matchup carried from part 2 of the same fight, which the catalogue already files under both."
   },
   {
    "id": "art-d91cada61e8f426f",
@@ -17009,7 +17012,10 @@
    "categories": [
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Red Lotus",
+    "Liu Shu Xian"
+   ],
    "format": "artwork",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -17027,7 +17033,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "collection filename and thumbnail review"
+   "classificationEvidence": "visual review of the individual image; part 1 of \"I said I regret it\": a red-robed young man on his knees in the rain holding the white-robed body of a woman, dragon tail at the right edge. The line is Hong Ting's at Liu Shu Xian's death (ch. 1677, \"I Regret It\"), and the pair is the couple the sequence is about."
   },
   {
    "id": "art-02c783818c72e9c7",
@@ -17037,7 +17043,9 @@
    "categories": [
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Duke Long"
+   ],
    "format": "artwork",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -17055,7 +17063,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "collection filename and thumbnail review"
+   "classificationEvidence": "visual review of the individual image; part 2 of \"I said I regret it\": the same rain, now a bearded, purple-skinned man with two curving horns filling the frame. That is the artist's Duke Long design, the same head as TOUZI's Duke Long Fate War plates; it is the master who answers Hong Ting's regret (ch. 1678, \"Immortal Venerable Regrets, But I Do Not!\")."
   },
   {
    "id": "art-95146054cb05d5bf",
@@ -21202,7 +21210,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Reverend Insanity — title calligraphy (蛊真人)"
+   ],
    "format": "artwork",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -21220,7 +21230,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "visual review of the individual image; the picture is the series title itself in brush calligraphy, 蛊真人, on black with the artist's own red seal; it is a title plate, not a scene, so no character is claimed"
+   "classificationEvidence": "visual review of the individual image; the series title itself, 蛊真人, in brush calligraphy on black with the artist's red seal. There is no figure in the plate, so it carries its own title as the subject and no character is claimed."
   },
   {
    "id": "art-26157ca1f216ffdf",
@@ -24017,7 +24027,11 @@
    "categories": [
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "King Quan",
+    "King Xin",
+    "King Bao"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -24035,7 +24049,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "collection filename or folder and thumbnail review"
+   "classificationEvidence": "visual review of the individual image; three small, starved children in rags standing in a burning street with one adult behind them: the Wang clan children of the Three Kings Inheritance, who survive the massacre as an eight-year-old boy, a six-year-old girl and a five-year-old boy. The collection's own title names all three."
   },
   {
    "id": "art-c57fce746cbe1da8",
@@ -29684,9 +29698,12 @@
    "originalFilename": "Qing Mao Mountain.jfif",
    "artist": "artist-108",
    "categories": [
-    "characters"
+    "characters",
+    "locations"
    ],
-   "subjects": [],
+   "subjects": [
+    "Qing Mao Mountain"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -29704,7 +29721,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "collection filename or folder and thumbnail review"
+   "classificationEvidence": "visual review of the individual image; seven Gu Yue figures in white robes in ink, one bearded elder at each edge and a young man in black at centre: the mountain's cast rather than a portrait of one of them, so the plate is filed under the place the collection names, as its neighbours in the same folder are filed by their titles."
   },
   {
    "id": "art-d12f01af2a60e44a",
@@ -43719,7 +43736,9 @@
     "scenes",
     "volumes"
    ],
-   "subjects": [],
+   "subjects": [
+    "An encounter in the mountains"
+   ],
    "format": "illustration",
    "volume": "volume-1",
    "placementEvidence": "source filename",
@@ -43737,7 +43756,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "collection filename and image review"
+   "classificationEvidence": "visual review of the individual image; the artist's mountain encounter: a huge grey serpent rearing between rock walls with a dark mass below it. The plate letters nothing, so it keeps the collection's own title as its subject rather than claiming a character from the filename (which names a matchup the picture does not show)."
   },
   {
    "id": "art-1122b3b7a6a8f07c",
@@ -43843,7 +43862,9 @@
     "beasts",
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "A battle — part 2"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -43863,7 +43884,7 @@
     "art-64073781bdfb8bef"
    ],
    "hideOriginalFilename": true,
-   "classificationEvidence": "collection filename and image review"
+   "classificationEvidence": "visual review of the individual image; the artist's second battle plate: a green, vine-haired giant rising over a rockfall. No figure is lettered, so the plate keeps the collection's own title as its subject; the filename's matchup is not claimed for it."
   },
   {
    "id": "art-235bd4315f20d115",
@@ -44886,7 +44907,9 @@
    "categories": [
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Cast of Reverend Insanity"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -44904,7 +44927,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "visual review of the individual image; a group illustration of the cast arranged around the protagonist; many figures, so no single subject is claimed from a thumbnail without a review"
+   "classificationEvidence": "visual review of the individual image; a group illustration of the whole cast arranged around the protagonist, twenty-odd figures with no lettering: no single name is claimed, and the plate carries the collection's own title as its subject so it is still reachable from the index."
   },
   {
    "id": "art-3b8063218cdb38f1",
@@ -54614,7 +54637,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Corruption"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -54632,7 +54657,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "visual review of the individual image for the mature gate; fully dressed, non-sexual figure study"
+   "classificationEvidence": "visual review of the individual image; one of the artist's three \"Corruption\" sketches: the same figure in an apron dress, drawn in line only (this one clean pencil, its siblings red and grey). A sequence name, not a character, and the plate keeps the collection's title as its subject."
   },
   {
    "id": "art-79bbdda0d9e90ba9",
@@ -54642,7 +54667,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Corruption"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -54660,7 +54687,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "visual review of the individual image for the mature gate; fully dressed, non-sexual figure study"
+   "classificationEvidence": "visual review of the individual image; part of the artist's \"Corruption\" sequence: the same figure in an apron dress, this copy drawn in red line with a heart-tipped tail. The sequence title is the subject; no character is asserted."
   },
   {
    "id": "art-3267924f8f608fa7",
@@ -54670,7 +54697,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Corruption"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -54688,7 +54717,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "visual review of the individual image for the mature gate; fully dressed, non-sexual figure study"
+   "classificationEvidence": "visual review of the individual image; part of the artist's \"Corruption\" sequence: the same figure in an apron dress, grey pencil line, the artist's seal 少爷佳 at the left. The sequence title is the subject; no character is asserted."
   },
   {
    "id": "art-a9707a784e7b29fb",
@@ -66231,7 +66260,10 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Red Lotus",
+    "Duke Long"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -66249,7 +66281,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; two men under a starfield, one in red, one in white and teal with a glowing shell in his palm; the seal reads 忘塵. The plate is titled with chapter 1678, \"The Immortal Venerable regrets, but I do not!\", which is Hong Ting saying it to Duke Long, and the pair is those two."
   },
   {
    "id": "art-1117cf2f367d2ec5",
@@ -72575,7 +72607,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Reverend Insanity characters"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -72593,7 +72627,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; a chibi head grid of two dozen characters with no lettering and no legible ordering: no single figure is claimed, and the plate carries the collection's own title as its subject."
   },
   {
    "id": "art-3e7c84f6222c635a",
@@ -81662,7 +81696,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Tie Ruo Nan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -81680,7 +81716,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; one figure in white robes and dark armour over the shoulder, arms crossed, the collection's \"Tie Rou Ran\". The character the catalogue already files under the canon spelling Tie Ruo Nan; the record keeps the collection's title."
   },
   {
    "id": "art-a7d87c679089ee47",
@@ -83245,7 +83281,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Limitless"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -83263,7 +83301,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; a long-haired man in black robes with one arm extended, ink bleeding off the edge of the frame. Limitless' death in the Fate War is the scene the collection names, and the single figure is him."
   },
   {
    "id": "art-025551ea04fc96d2",
@@ -83364,7 +83402,10 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan",
+    "Bai Ning Bing"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -83382,7 +83423,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; Kodoku Studio's cover: a black-haired man in blue holding a green Gu, a white-haired figure behind him holding a lotus. Both match the studio's own model sheets in this collection (Fang Yuan's black hair and blue robe, Bai Ning Bing's white hair and white robe), and the cover carries the title of the series they lead."
   },
   {
    "id": "art-e83de3adfbe55dfb",
@@ -83422,7 +83463,10 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Bai Cheng",
+    "Sha Huang"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -83440,7 +83484,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; two men against a flat ground, one in yellow with a beast-head clasp, one white-haired in grey with an old man's face. The collection's title names both; the catalogue has no other appearance of either name, so they are recorded as the title gives them and nothing further is claimed."
   },
   {
    "id": "art-45c8396c7d77f395",
@@ -83784,7 +83828,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Reverse Flow River"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -83802,7 +83848,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; a huge pale beast's head with glowing amber eyes looming out of the mist over a dark river, with small figures in boats in the distance. The place the collection names is the subject; the beast is not lettered and is not named."
   },
   {
    "id": "art-5898a8d07b5b07ad",
@@ -85941,7 +85987,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Tai Bai Yun Sheng"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -85959,7 +86007,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; a white-robed figure ascending on a column of golden light above a burning courtyard, swords planted in the ground below. Ascension to rank six is the scene the collection names and the figure is Tai Bai Yun Sheng; the record keeps the collection's shorter title."
   },
   {
    "id": "art-fc4313cb936d6daa",
@@ -86367,7 +86415,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Reverend Insanity (invincible meme)"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -86385,7 +86435,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; a meme grid: a dozen faces from the collection's own cast around a hooded figure and an insect, no lettering. The plate carries the collection's own title as its subject; no character is asserted from a redrawn meme."
   },
   {
    "id": "art-8aebd32e1043d28e",
@@ -88749,7 +88799,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Hu Immortal"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -88767,7 +88819,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; a woman in red seated among white foxes and flame, one small fox in her lap. The collection titles it \"Hu Immortal (OC)\" — the land spirit of Hu Immortal blessed land — and the subject is that figure."
   },
   {
    "id": "art-b94c3db178036770",
@@ -88838,7 +88890,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Ming You"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -88856,7 +88910,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; part 1 of the artist's \"Ming You\": a character sheet, three stances of one swordsman in white and gold plus a faint mask-like face at the left, lettered 青渊仙姬 and 殺. The collection names the figure and the sheet is that figure."
   },
   {
    "id": "art-c3024ee6396292da",
@@ -88866,7 +88920,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Ming You"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -88884,7 +88940,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; part 2 of the artist's \"Ming You\": the same swordsman in white and gold, standing alone on white, lettered 南疆 青渊仙姬. The figure the collection names."
   },
   {
    "id": "art-b1d33ed516352b82",
@@ -88894,7 +88950,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Ming You"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -88912,7 +88970,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; part 3 of the artist's \"Ming You\": a close portrait of the same long-haired figure in white with a flower clasp, lettered 殺意. The figure the collection names."
   },
   {
    "id": "art-7120b4809d03e6ff",
@@ -89433,7 +89491,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Cloud Path Immortal"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -89451,7 +89511,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; a long-haired figure in white and black with a jade clasp, standing among plum branches; the collection titles it \"Cloud Path Immortal (Original Creation)\", so the subject is the artist's own immortal and no canon figure is claimed."
   },
   {
    "id": "art-1eb026cfcc2117e8",
@@ -89791,7 +89851,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Ancient Sword Dragon Transformation"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -89809,7 +89871,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; a single panel: a huge serpentine dragon curled inside a vortex, with a man's face above it and the lettering 上古剑蛟变 across the plate. The transformation is the subject, as the plate itself says."
   },
   {
    "id": "art-2c85034c0085dd25",
@@ -89819,7 +89881,12 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Bai Ning Bing",
+    "Ying Wu Xie",
+    "Hei Lou Lan",
+    "Eastern Sea"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -89837,7 +89904,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; part 1: the lettered place is 東海 (Eastern Sea), and three faces carry the argument — the white-haired girl, the grinning black-haired man she calls 影无邪 (Ying Wu Xie), and the dark-haired woman. The lettering names the speaker and the place, so those are recorded."
   },
   {
    "id": "art-2aa837a6a96b7258",
@@ -89847,7 +89914,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Snowy Mountain Blessed Land"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -89865,7 +89934,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; part 2: a long-haired man chained between two posts against a mountain wall, lettered 大雪山福地 (Snowy Mountain Blessed Land), with the line 夺回至尊仙体 (take back the Sovereign Immortal Fetus Body). The place the plate letters is the subject; the chained man is not named on the page."
   },
   {
    "id": "art-1c8af4dad31cfdca",
@@ -89875,7 +89944,14 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Shi Nu",
+    "Bai Ning Bing",
+    "Ying Wu Xie",
+    "Hei Lou Lan",
+    "Tai Bai Yun Sheng",
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -89893,7 +89969,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; part 3: five figures with their names boxed above them — 石奴, 白凝冰, 影无邪, 黑楼兰, 太白云生 — and the order 按照我们之前的战术击退方源 (drive Fang Yuan back with our previous tactic). Every name here is lettered on the page."
   },
   {
    "id": "art-dcd522ff36508c64",
@@ -89903,7 +89979,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -89921,7 +89999,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; part 4: the name box reads 古月方源（柳贯一） — Gu Yue Fang Yuan (Liu Guan Yi) — over the same dragon vortex and 上古剑蛟变 lettering. The plate names him outright."
   },
   {
    "id": "art-282c3dc3b18d7a13",
@@ -90997,7 +91075,9 @@
    "categories": [
     "others"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -91015,7 +91095,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "provisional collection filename; individual image review pending"
+   "classificationEvidence": "visual review of the individual image; a long-haired man in black holding a pale green mask to his face, an eared woman in blue beside him. He matches 阁外's own Fang Yuan design in this collection (the same face and hair as its Fang Yuan 3), and the collection's other \"Life and Mask\" is filed under Fang Yuan; the woman is not lettered and is not named."
   },
   {
    "id": "art-08b3feb40e09de19",
