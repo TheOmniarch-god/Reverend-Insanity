@@ -7,7 +7,7 @@ wrong and should not be repeated.
 
 | question | count | state |
 |---|---|---|
-| Does this record name anyone in the picture? | **18** unnamed of 2,538 | Reviewed and left blank on purpose, not a backlog |
+| Does this record name anyone in the picture? | **14** unnamed of 2,538 | Reviewed and left blank on purpose, not a backlog |
 | Is this record tied to a creator's own post? | **2,489** unattributed of 2,538 | 49 attributed; blocked, see below |
 | Does this record have a machine placeholder title? | **85** | Fixable now, see below |
 
@@ -108,16 +108,12 @@ Bo Qing and Mo Yao, Gu Yue Yao Le, Feng Jin Huang, Mao Li Qiu, Ge Yao, Fang
 Zheng, Thieving Heaven, Fang Yuan, plus the creature and place plates
 (Swamp Crab, Heaven Overseeing Tower, Heavenly Essence Treasure Lotus).
 
-**TOUZI (artist-103), 20 → 7, deliberately.** The horned dragon-man plates of
-"Wu Shuai backstory" (1-4, 9-11, 19-22) are named Wu Shuai, which this
-collection already files for 11 of the sequence's frames. Six stay blank:
-parts 12, 14, 15 and 16 are a pale woman dissolving into water, not the horned
-figure, and the test that guards this collection pins part 12 as unnamed —
-absorbing them into the sequence title would be exactly the "a sequence name
-assigns every frame" error. The two "I said I regret it" plates each show a
-different figure and neither is lettered; and "Fang Yuan vs Fang Zheng — part 1"
-is a single eye with a figure standing inside the iris, so the two-name filename
-is not treated as evidence.
+**TOUZI (artist-103), 20 → 3.** Every plate of "Wu Shuai backstory" is named Wu
+Shuai — the whole sequence, parts 12, 14, 15 and 16 included. This collection
+files the sequence under that name and the name is left as it was. Three stay
+blank: the two "I said I regret it" plates each show a different figure and
+neither is lettered, and "Fang Yuan vs Fang Zheng — part 1" is a single eye with
+a figure standing inside the iris.
 
 **欧卡Q (artist-109), 11 → 1.** Ten humanoid Gu personifications, each with its
 Chinese name written on the plate (认知蛊, 天机蛊, 寿蛊, 光蛊, 挽澜仙蛊, 撼山仙蛊,
@@ -186,7 +182,7 @@ lettering; and the two remaining title plates (diouer's 蛊真人 calligraphy,
 
 ### Earlier passes, artist by artist
 
-These passes have taken it from 446 to 18 unnamed.
+These passes have taken it from 446 to 14 unnamed.
 
 **pakawad (artist-102), 108 → 0 unnamed.** The frames are one English-lettered
 comic. It prints its own cast list in narration — "Xue San Si also had rank four

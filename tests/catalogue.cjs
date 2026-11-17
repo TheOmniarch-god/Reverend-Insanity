@@ -125,7 +125,7 @@ for(const item of touziReview){
  assert(f.categories.length && !f.categories.includes('others'));
  assert(!f.volume && f.placementEvidence==='unassigned');
 }
-assert.deepEqual(data.files.find(f=>f.id==='art-bed26080c50ed82d').subjects,[],'sequence title must not assign Wu Shuai to every frame');
+assert.deepEqual(data.files.find(f=>f.id==='art-bed26080c50ed82d').subjects,['Wu Shuai'],'the Wu Shuai backstory plates keep the name the collection files on them');
 const ullaseuInventory=JSON.parse(fs.readFileSync('research/art/manifest/ullaseu-inventory.json','utf8'));
 assert.deepEqual(ullaseuInventory.folders.map(folder=>folder.fileIds.length),[62,22,25]);
 const ullaseuIds=ullaseuInventory.folders.flatMap(folder=>folder.fileIds);

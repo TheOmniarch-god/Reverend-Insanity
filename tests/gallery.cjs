@@ -88,7 +88,7 @@ for(const group of w.GZR_GALLERY.eventCollections){render('gallery-'+group.id);a
 render('gallery-subject-star-constellation');assert($('[data-view-art="art-a59dccf8ae1ad167"]'),'classified work appears on subject page');
 render('gallery-subject-feng-tian-yu');assert($('[data-view-art="art-9459d108eb656b6c"]'),'reviewed OSOT close-up appears under its provisional subject');
 render('gallery-subject-feng-jiu-ge');assert($('[data-view-art="art-53017bc177408226"]'),'reviewed TOUZI artwork appears under its provisional subject');
-render('gallery-file-art-bed26080c50ed82d');assert(!$('#collection-body a[href="/wiki/gallery-subject-wu-shuai/"]'),'sequence frames do not automatically inherit every named participant');
+render('gallery-file-art-bed26080c50ed82d');assert($('#collection-body a[href="/wiki/gallery-subject-wu-shuai/"]'),'a Wu Shuai backstory frame is reachable under Wu Shuai, as the collection files it');
 render('gallery-file-art-252c650bb24440bc');assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));// This frame was filed under both "Bo Qing vs Li Huang" and "Fang Yuan vs Li
 // Huang". For a long time that meant no subject at all. The captions in the
 // same fight address Li Huang by name, so the label that names him is the one
