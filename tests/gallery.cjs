@@ -395,9 +395,17 @@ assert.equal(new Set(t118).size,t118.length,'artist page shows no two cards with
 // `wu-shuai` shares its source title with nine other records across the
 // collection (the same filenames, by six different credited artists), so its
 // page must state the count rather than imply a unique work.
+// The count is read from the catalogue, not hardcoded: importing another
+// collection that reuses the filename must not break the assertion, and a page
+// that stops counting must still fail it.
+const catalogueJson=JSON.parse(fs.readFileSync('research/art/catalogue.json','utf8'));
+const sharedTitles={};
+for(const r of catalogueJson.files){sharedTitles[r.title]=(sharedTitles[r.title]||0)+1;}
+const wuShuaiCount=sharedTitles['Wu Shuai'];
+assert(wuShuaiCount>1,'the catalogue reuses the source title "Wu Shuai"');
 r6('gallery-file-wu-shuai');
 const shared=w6.document.querySelector('#gallery').textContent.replace(/\s+/g,' ');
-assert(/gives this source title to 10 different artworks/.test(shared),'detail page states how many artworks share the title');
+assert(new RegExp('gives this source title to '+wuShuaiCount+' different artworks').test(shared),'detail page states how many artworks share the title ('+wuShuaiCount+')');
 assert(/none is invented/.test(shared),'and says the title is not invented');
 // Every collection in the queue has now been imported, so no artist page may
 // still describe its collection as waiting: a stale "not published yet" note on
