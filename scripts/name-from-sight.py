@@ -137,6 +137,11 @@ def describe(decision, records, planned=None):
         if decision.get('numbers') and record['id'] in decision['numbers']:
             n = decision['numbers'][record['id']]
             title = decision['title'].format(n=n, page=n)
+        # A decision that corrects what a record is called needs to say the whole
+        # title per record: the import's own count ("frame 12") is not a part
+        # number, and the two folders it drew from number their files separately.
+        if decision.get('titles') and record['id'] in decision['titles']:
+            title = decision['titles'][record['id']]
         subjects = decision.get('subjects') or []
         categories = decision.get('categories') or record['categories']
         title = title.strip()
