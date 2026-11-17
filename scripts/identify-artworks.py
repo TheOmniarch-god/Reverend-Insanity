@@ -248,10 +248,12 @@ CULTIVATION_WORDS = (
     'transformation', 'advancement', 'separation song', 'immortal killer',
     'aperture', 'primeval', 'cultivation', 'dao',
 )
-# A label that describes a story rather than a single moment. Naming the person
-# in the title does not put that person in every frame, so no subject is
-# assigned. The reviewed batches applied the same rule to Wu Shuai's backstory
-# and to the diouer comic.
+# A label that describes a story rather than a single moment. The import does
+# not assign a subject from it on its own, because a story label is not proof of
+# who is in a given frame. The reviewed batches settle these by hand: Wu Shuai's
+# backstory was named Wu Shuai for the whole sequence at the collection owner's
+# direction, so this pass must not guess either way and leaves the record for the
+# visual review, which records its own evidence.
 SEQUENCE_WORDS = re.compile(
     r'\b(backstory|backsotry|past life|past and present|memories|manhua)\b',
     re.I)
