@@ -1385,7 +1385,7 @@ html[data-theme="dark"] .collection-tree-group li a:hover{color:var(--tg-color-l
 /* Shrink the masthead group and reclaim its vertical space so the 12 category bars rise with it. */
 .tg-mainpage-content{zoom:0.82;margin-top:-7rem !important}
 .tg-mainpage-header{padding-top:2.5rem !important;padding-bottom:1rem !important}
-.tg-mainpage-navigation{margin-top:-36rem !important}
+.tg-mainpage-navigation{margin-top:-9rem !important}
 .tg-mainpage-header .wordmark-img{width:min(64vw,440px) !important;height:auto !important;margin:0 auto !important}
 .tg-mainpage-header .ring{position:absolute !important;top:50% !important;left:50% !important;transform:translate(-50%,-50%) !important}
 /* Keep the circular inscription just outside the logo as the masthead scales down. */
