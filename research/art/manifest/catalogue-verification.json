@@ -57,12 +57,12 @@
       "objects": 1
     },
     "uncategorised": 0,
-    "subjectKindConflicts": 0,
+    "subjectKindConflicts": 1,
     "subjectKindsResolved": 236,
     "subjectsPendingReview": 98,
-    "recordsWithUnclassifiedSubject": 228,
+    "recordsWithUnclassifiedSubject": 229,
     "errors": 29,
-    "warnings": 1
+    "warnings": 2
   },
   "errors": [
     {
@@ -242,9 +242,14 @@
   ],
   "warnings": [
     {
+      "kind": "subject-category-mismatch",
+      "count": 1,
+      "detail": "category and subject kind are different axes; review only"
+    },
+    {
       "kind": "subject-awaiting-review",
       "subjects": 98,
-      "files": 192,
+      "files": 193,
       "detail": "named subjects with no kind yet; see PENDING_SUBJECT_REVIEW"
     }
   ],
@@ -710,7 +715,17 @@
       "detail": "other/others with no subject; needs a review decision"
     }
   ],
-  "subjectKindConflicts": [],
+  "subjectKindConflicts": [
+    {
+      "file": "art-24d2f37bc746825a",
+      "subject": "Qing Mao Mountain",
+      "kind": "locations",
+      "categories": [
+        "characters"
+      ],
+      "title": "Qing Mao Mountain"
+    }
+  ],
   "subjectsAwaitingReview": {
     "Air Bubble Fish": [
       "art-ce3ad285fe41d12b"
@@ -970,6 +985,7 @@
       "art-89f5aeafad3bca15"
     ],
     "Shi Lei (rockman)": [
+      "art-407e36dd37d5c937",
       "art-980dc802f43339b1",
       "art-113c2e09a4177612"
     ],

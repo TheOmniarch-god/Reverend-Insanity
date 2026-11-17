@@ -41,8 +41,8 @@ So the honest position: **2,489 records cannot be attributed from here.** What
    name. The artwork page already prints the source state beside it, but the
    title itself says nothing. 75 of the 85 already carry reviewed subjects, so
    the picture has been looked at and only the label was never written.
-2. **The 195 remaining unnamed subjects**, concentrated in a handful of artists
-   (春天 27, occ东方树叶 23, TOUZI 20, 毛民0906 18, 瑞光Pro 7, OSOT 4). These need a person to
+2. **The 169 remaining unnamed subjects**, concentrated in a handful of artists
+   (occ东方树叶 23, TOUZI 20, 毛民0906 18, 瑞光Pro 7, OSOT 4, 春天 1). These need a person to
    look, and the surfaces now exist (`scripts/review-sheets.py`, including
    `--reason all` to sheet a whole collection rather than only its gaps). The
    largest collections that were in this list — pakawad, diouer and OSOT — are
@@ -85,7 +85,7 @@ the strongest title evidence available apart from a creator post.
 
 ### Working the queue artist by artist
 
-These passes have taken it from 446 to 195 unnamed.
+These passes have taken it from 446 to 169 unnamed.
 
 **pakawad (artist-102), 108 → 0 unnamed.** The frames are one English-lettered
 comic. It prints its own cast list in narration — "Xue San Si also had rank four
@@ -114,6 +114,26 @@ so they are titled for what they are and carry no subject.
 techniques and objects (Immortal Killer Move — Summer Fan, Ancient Sword Dragon
 Transformation), and the artwork carries the creator's caption line across the
 bottom edge. The one left is the collection's cover image.
+
+**春天 (artist-108), 27 → 1 unnamed.** This collection's frames are a monochrome
+manhua, and for most of them the subject is the *sequence's*, not a figure legible
+in the panel: the chosen run is a cocoon splitting and a butterfly emerging, and
+the neighbouring panels are boots, bamboo, a crow and a pair of open palms. The
+collection already records its own convention — the same "Fang Yuan" sequences
+carry Fang Yuan on (p1), (p3), (p5), (p7), (p9), (p11) — so the same cast was
+recorded on the frames that were missing it, which is the rule used for the
+Farewell Friend Wind sequence. Where a title names two people (Fang Yuan and Chu
+Du), both are recorded, matching the part of that sequence already named.
+
+The one left open is `Qing Mao Mountain`, and it is worth saying why: it is a
+cast portrait — seven or eight faces against black, the central figure in a dark
+robe — and the file names a *place*, not a person. The central figure was checked
+against this artist's named Fang Yuan drawings and does not match them cleanly, so
+no subject was recorded. Naming him would mean asserting a face nobody lettered
+and the artist draws differently elsewhere; naming Qing Mao Mountain instead would
+put a location subject on a `characters` record and leave a standing
+category-mismatch warning. Both are wrong, so the record waits for a person who
+knows the cast.
 
 **瑞光Pro (artist-112), 27 → 7 unnamed.** Its filenames are already descriptive and
 name the subject, so this pass mostly recorded what the collection had settled
