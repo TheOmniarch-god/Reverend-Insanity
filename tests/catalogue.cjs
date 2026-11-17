@@ -281,7 +281,13 @@ for(const item of mcHouses){const f=data.files.find(x=>x.sourceId===item.id);ass
 for(const [name,count] of [['gu-domains',14],['beasts',22],['other',16],['killer-moves',25],['gu-a',16],['gu-b',9],['gu-c',24],['gu-d',25],['gu-e',25],['gu-f',16],['characters-a',20],['characters-b',20],['characters-c',20],['characters-d',20],['characters-e',20],['characters-f',20],['characters-g',20],['characters-h',20],['characters-i',20],['characters-j',20],['characters-k',6]]){
  const rows=fs.readFileSync(`research/art/manifest/mcrenzu-${name}.jsonl`,'utf8').trim().split('\n').map(JSON.parse);
  assert.equal(rows.length,count);assert.equal(new Set(rows.map(x=>x.id)).size,count);
- for(const item of rows){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.id===item.artworkId && f.artist==='artist-099' && f.originalFilename===item.name);assert.deepEqual(f.categories,item.categories);assert.deepEqual(f.subjects,item.subjects);assert(f.hideOriginalFilename && !f.volume);assert(/^[0-9a-f]{32}$/.test(item.md5));}
+ for(const item of rows){const f=data.files.find(x=>x.sourceId===item.id);assert(f && f.id===item.artworkId && f.artist==='artist-099' && f.originalFilename===item.name);assert.deepEqual(f.categories,item.categories);
+  // These manifests recorded what a filename and a thumbnail settled: a category,
+  // and often no subject at all. A later read of the artwork may fill a subject --
+  // it may never drop one the manifest found. The category stays the manifest's.
+  const visual=visualNamingSubjects[f.id];
+  if(visual){for(const s of item.subjects)assert(visual.includes(s),f.id+' dropped a reviewed subject');assert(visual.length>=item.subjects.length);}
+  else assert.deepEqual(f.subjects,item.subjects);assert(f.hideOriginalFilename && !f.volume);assert(/^[0-9a-f]{32}$/.test(item.md5));}
 }
 assert.equal(data.files.filter(f=>f.artist==='artist-099').length,415);
 assert(data.files.some(f=>f.volume==='volume-1'&&f.placementEvidence==='source filename'));
