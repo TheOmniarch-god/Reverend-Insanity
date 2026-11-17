@@ -1385,3 +1385,12 @@ html[data-theme="dark"] .collection-tree-group li a:hover{color:var(--tg-color-l
 /* Skip link: keyboard users land on content instead of re-tabbing the whole rail. */
 .skip-link{position:fixed;left:-9999px;top:0;z-index:200;padding:10px 16px;background:var(--tg-color-surface-0,#fff);color:var(--tg-color-emphasized,#1a1a1a);font:600 .85rem/1 'Poppins',sans-serif;border:1px solid var(--tg-color-emphasized,#1a1a1a);border-radius:0 0 4px 0;text-decoration:none}
 .skip-link:focus{left:0}
+/* Shrink the masthead group and reclaim its vertical space so the 12 category bars rise with it. */
+.tg-mainpage-content{zoom:0.82;margin-top:-7rem !important}
+.tg-mainpage-header{padding-top:2.5rem !important;padding-bottom:1rem !important}
+.tg-mainpage-navigation{margin-top:-5rem !important}
+.tg-mainpage-header .wordmark-img{width:min(64vw,440px) !important;height:auto !important;margin:0 auto !important}
+.tg-mainpage-header .ring{position:absolute !important;top:50% !important;left:50% !important;transform:translate(-50%,-50%) !important}
+/* Keep the circular inscription just outside the logo as the masthead scales down. */
+.tg-mainpage-header .ring svg{width:min(84vw,578px) !important;height:auto !important;opacity:0.38 !important}
+html[data-theme="dark"] .tg-mainpage-header .ring svg{opacity:0.5 !important}

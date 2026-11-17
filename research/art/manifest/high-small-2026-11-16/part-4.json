@@ -1,0 +1,124 @@
+{
+  "note": "Drive listing captured 2026-11-16 through the google_drive connector for the High/Small tier folders that had never been imported. Same format as part-1.json.",
+  "artists": [
+    {
+      "artistId": "artist-159",
+      "artist": "殷殷",
+      "folderKey": "159s",
+      "folderId": "1o0XxyNEAyQtNKXzyleTpJISSsiMLis-K",
+      "files": [
+        ["1uMpGQ4Mk2POHK5p3jcrp52qaE53VhH_1", "Fang Yuan 2.jpg", 257445],
+        ["1bsV4OZVG_6LxsvZ8ieJsA8X8FH2eBqCZ", "Fang Yuan 3.jpg", 220223],
+        ["16ot9EDOYiKWeDc13qTlDnfLjdthTxlQ3", "Fang Yuan and Great Love.jpg", 287961],
+        ["1vgr43pqYJFnWSYyFx1-RE_cS_L77JFxS", "Fang Yuan.jpg", 189184]
+      ],
+      "skipped": [
+        ["1V_34DXvkUVed_JBzy3mDRbB0LYBFxL3x", "child folder 'chibi' - not imported in this pass"],
+        ["19xKjuXFrslw_anW6crNDEQqsHA5ROl45", "child folder 'commissioned' - not imported in this pass"]
+      ]
+    },
+    {
+      "artistId": "artist-160",
+      "artist": "沉没尘本",
+      "folderKey": "160s",
+      "folderId": "1eRpCOOdn29n8gfCjG4zuzMMWzjj22Ucl",
+      "files": [
+        ["1kEBtFDXzq6pn5aZcxo26fDIXfEKsyxYP", "Fang Yuan (p1).jpg", 139481],
+        ["1OteZQWmHOWvf8eZz7dFr4oK4WrOeihDi", "Fang Yuan (p2).jpg", 128465],
+        ["1M37zKuF7jAH05lQGQdblbqqG-UA8fDkB", "Fang Yuan and Fang Zheng 2.png", 229511],
+        ["1RzJZoGtPc3xeZh59h_-3xLTpoOgGJCwm", "Fang Yuan and Fang Zheng 4.png", 409674],
+        ["1fEc6hu0uFXkrhzgKs7Oy8cYVXOmY3XKs", "Fang Yuan and Fang Zheng 5 (p1).png", 899693],
+        ["1epdLnIaxtvmxYZCuOKOAwpk8WDJAeqrZ", "Fang Yuan and Fang Zheng 5 (p2).png", 674907],
+        ["12wtbewCcLhk2PPc0SDWvBV-mtyAUL-0c", "Fang Yuan and Fang Zheng 5 (p3).png", 287327],
+        ["12OoLLS62r8LUWdKPlFoz-a8awxSOazca", "Fang Yuan and Fang Zheng ch 6.png", 392951],
+        ["1y0ZOS6UMpv9dnecy5hm8pZBS-O7aDNnv", "Fang Yuan and Fang Zheng cosplay.png", 377032],
+        ["1RjyJ3Ts4Yl7g56_fMSlK_c4X6Qa-J5X_", "Fang Yuan and Fang Zheng.png", 485156],
+        ["1fMXWNu8Oopu0zmlFy8un24SwE4V2nT1r", "Fang Yuan and Fixed Immortal Travel Gu.png", 197491],
+        ["1SZIDPR7JKmDr5dsFF5oKJhMsvkkEQerg", "Fang Yuan chained by Search And Lock Gu - ch 398.png", 261431],
+        ["1-YFwRe2OTSfpw3SLogp8Ckwz-iNM4rC0", "Fang Yuan model (p1).png", 91545],
+        ["1OyQevhSZ9vATqePKpnhFDuunRgP9-mmk", "Fang Yuan model (p2).png", 89527],
+        ["1KNjZkfHdB7D_QvFVOyFf6SY36uadKh8L", "Fang Yuan model (p3).png", 91716],
+        ["1zCDvGd5i6vsv-PPt3HOMsDt2UEuyigDM", "Fang Yuan's past.jpg", 87265],
+        ["1w2HegEHtJMCjJbOmbjus4oZHfv1Mp7NO", "Fang Zheng watching Fang Yuan.png", 672434]
+      ],
+      "skipped": [
+        ["1nv55kcLA1fSOvn8lPG3pRs-2NPP5mq7Z", "child folder 'Chibi' - not imported in this pass"]
+      ]
+    },
+    {
+      "artistId": "artist-161",
+      "artist": "為何薄情待我",
+      "folderKey": "161s",
+      "folderId": "1YAF2Z1kERezYa99jBUnC771valBaTckn",
+      "files": [
+        ["1BiiYn14Trn7o9222EkKMrHAPoAOhoj-f", "Fang Yuan 2.jpg", 156479],
+        ["1Q7HSwbaLs3FbyqDINl9xaYc69GHTzxb_", "Fang Yuan 3 (p1).jpg", 123309],
+        ["14VilJvq33AJzOIJCQtfQmAIs9R35mcYX", "Fang Yuan 3 (p2).jpg", 119537],
+        ["1eMeHrMBFI94U8fvpPPcEWZmle4Sxw1Xe", "Fang Yuan 4.jpg", 136497],
+        ["1ta8Eu1vGV03iYA-T-hL8HvKRIn40smMU", "Fang Yuan.jpg", 217133]
+      ],
+      "skipped": [
+        ["18SayjGFMJD9XPlrqZ_a9VOX_i823-_9Y", "child folder 'other' - not imported in this pass"]
+      ]
+    },
+    {
+      "artistId": "artist-162",
+      "artist": "烛熠真君",
+      "folderKey": "162s",
+      "folderId": "1NAme3gjFsUd-5Q9K5g6Ri-j8p3itiFKD",
+      "files": [
+        ["13QyMmtYBdtZgM5wKO0zn1fg4VSKKnAlj", "Bai Ning Bing.jpg", 254852],
+        ["1pwyh_3UZ-PULadGVaWd4IJdV56aiz4Yq", "Fang Yuan (p1).jpeg", 379961],
+        ["1mq61Zvufy3YcEHt_bGT-FHbEytFkkf_a", "Fang Yuan (p2).jpeg", 378250],
+        ["14hD5ppQq_urBKCP4N_0wwsQHIaw45-_h", "Fang Yuan (some movie reference).jpg", 1545401],
+        ["1kkrx59eIjzqpolUic8eQCoEgWocyx19H", "Fang Yuan 2.jpg", 206246],
+        ["1ruwd6e8OxLajLfnU9Wq3Rioa064NhRHo", "Fang Yuan and Bai Ning Bing (p1).jpeg", 341739],
+        ["1f-XEruVT0Q02mzMRulh56NvGMd5x_dlh", "Fang Yuan and Bai Ning Bing (p2).jpeg", 466226],
+        ["1u-8D3SCRyXwiAmsqEzD6OaYjip0vgjy4", "Fang Yuan and Bai Ning Bing 2.jpeg", 621465],
+        ["1pnZ6DCwwj14mISibbG9rHjsK8XFvlxk5", "Fang Yuan and Bai Ning Bing.jpg", 422446],
+        ["1yd9lDPcAHLLeGnU8f4mhO9beMhe48vqf", "Fang Yuan and Little Hu (p1).jpg", 338593],
+        ["1peplt0tXZOikaagqsGkSkNn6NrLwAeKQ", "Fang Yuan and Little Hu (p2).jpg", 420452],
+        ["1eeWM8jkX6A5jqbtR4PPVU3Jh1tSNLHcX", "Fang Yuan and sac.jpg", 899022],
+        ["1tFHAbv0O3qdeRInejg3EXinjVmlYWOXa", "Fang Yuan blood skull gu (p1).jpeg", 220768],
+        ["1pSExEuziUZExkNAV7AP0bgQ0m72p5tyK", "Fang Yuan blood skull gu (p2).jpeg", 200298],
+        ["1hDb4Ok1NzWv5C8qXXRkwcqHzUAG2HHkp", "Fang Yuan.jpeg", 528189],
+        ["1xr2Wu9qidRPUa9DX2gQxs8UfYtYdoZpK", "Fang Yuan.jpg", 325361],
+        ["1Kv-Bxl55UYqIstfGhYvW35Hmdb4qaH4t", "Fang Zheng and Fang Yuan.jpg", 927960],
+        ["1--Jesw_GecJX4Wzm4jl2fyJTNxHIBFZo", "Fang Zheng.jpg", 623928]
+      ],
+      "skipped": []
+    },
+    {
+      "artistId": "artist-163",
+      "artist": "蛊人小麦",
+      "folderKey": "163s",
+      "folderId": "1pXYC1avJPLtpmGhS309vRJRcvBUT14_c",
+      "files": [
+        ["12iqXn0qdvzckavWuBB3nUYHZujzJ-dF5", "Crazed Demon Cave Star Constellation and Fang Yuan.jpg", 564295],
+        ["1EglWwtUzp9jTjZWS-LousACnUPsz4ylR", "Fang Yuan (Liu Guan Yi).jpg", 492498],
+        ["1mXl4MDNJjLra9O6WTHQuFlUOUNPflUOB", "Fang Yuan - ''Don\u2019t you like Shen Cui Don\u2019t worry; I didn\u2019t do anything to her.''.jpg", 329390],
+        ["1VNtWTfgGDTeSA-PbRbxaMi8NF5konVHi", "Fang Yuan 3.jpg", 975453],
+        ["1VTHVhJl3b5emMv1rgXeGIXggLQ7eaCrh", "Fang Yuan and Paradise Earth.jpg", 250948],
+        ["1Qop9kue0InwQkp1EmnkJfS-Ml5uS4GXZ", "Fang Yuan blood skull (p1).jpg", 102446],
+        ["1bYauCyLgZLzT7-tzo8e5ZtTJ0Y4mZeap", "Fang Yuan blood skull (p2).jpg", 133794],
+        ["1745CcSqWEaFBTCj-InGXjq9CZ6mU7RJu", "Fang Yuan blood skull (p3).jpg", 323132],
+        ["1WVw6t8rYO1iJzEayOhYHtDkSMnoO8XrB", "Fang Yuan kills Paradise Earth.jpg", 230510],
+        ["1MtaCdTimBjxWfFRtIc7Dovr0FcqR4g-9", "Fang Yuan Refine Fixed Immortal Travel Gu.jpg", 448174],
+        ["1PyznmG63ZNA65ZdcDj5OwvSaHLUUk0U_", "Fang Yuan with SAC (p1).jpeg", 299804],
+        ["1Ge2kSRIDNByF9GzQ7qIm5G_hpSM5mvmc", "Fang Yuan with SAC (p2).jpeg", 104528],
+        ["15QNj5Tii4tjqd3hidO0yQw79EmZwBrxK", "Genesis Lotus and Spectral Soul.jpg", 559664],
+        ["1lSlOB73S1flZpcIcVsd3_GAa8jNJvcBA", "Genesis Lotus fate war.jpg", 545591],
+        ["1fwTZreHuzi51VfVi8iWaM5U-0yAIVvUM", "Great Love.jpg", 296323],
+        ["1VIKA_hQKH17tcsHofY3ur05b3ch13wQ4", "Hei Fan.jpg", 523894],
+        ["1EXF-DZaoV_vcdDCwv0zQKuec6Jugy2ai", "Hu Immortal (OC).jpg", 528946],
+        ["1skrx1We6HYjC0wdSVpzYepJpr4QdRxxw", "Limitless fate war.jpg", 617548],
+        ["1he8Goy6I6ccihRInv3AHKIArm5ozwQ_w", "Limitless.jpg", 480153],
+        ["1YHVHzv-xKpmViV30fvjhQzh4wFqW8QPc", "Ming You (p1).jpeg", 281646],
+        ["1l_rxgFtpdRr2wFJeIvnYtPoNL0NwroNa", "Ming You (p2).jpeg", 196362],
+        ["1G_eC8CFifGK9x1uYvs_rm6pDpPJXPgeZ", "Ming You (p3).jpeg", 219116],
+        ["1dCN3dugwjZ9srxMN7lnUOJP_M1fOCT-0", "Thieving Heaven.jpg", 464818]
+      ],
+      "skipped": []
+    }
+  ]
+}

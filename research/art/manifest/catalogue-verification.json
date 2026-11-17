@@ -2,11 +2,11 @@
   "summary": {
     "scope": "Record/asset consistency only. Not an authorship, subject-correctness, rights or placement audit.",
     "artists": 228,
-    "records": 2538,
-    "gated": 165,
+    "records": 2905,
+    "gated": 25,
     "excludedSourcesRefused": 2,
-    "referencedDerivatives": 5076,
-    "derivativesOnDisk": 5076,
+    "referencedDerivatives": 5810,
+    "derivativesOnDisk": 5810,
     "orphanDerivatives": 0,
     "recordsPerArtist": {
       "artist-099": 415,
@@ -39,217 +39,114 @@
       "artist-122": 34,
       "artist-125": 32,
       "artist-107": 27,
-      "artist-154": 8
+      "artist-151": 25,
+      "artist-168": 24,
+      "artist-163": 23,
+      "artist-145": 20,
+      "artist-141": 19,
+      "artist-148": 18,
+      "artist-162": 18,
+      "artist-155": 17,
+      "artist-160": 17,
+      "artist-149": 16,
+      "artist-165": 15,
+      "artist-166": 15,
+      "artist-164": 14,
+      "artist-167": 14,
+      "artist-144": 11,
+      "artist-146": 11,
+      "artist-156": 10,
+      "artist-147": 9,
+      "artist-169": 9,
+      "artist-154": 8,
+      "artist-140": 8,
+      "artist-150": 8,
+      "artist-143": 7,
+      "artist-152": 7,
+      "artist-170": 6,
+      "artist-153": 5,
+      "artist-158": 5,
+      "artist-161": 5,
+      "artist-142": 4,
+      "artist-159": 4,
+      "artist-157": 3
     },
     "recordsPerCategory": {
-      "characters": 1792,
-      "scenes": 703,
-      "gu": 198,
-      "others": 116,
-      "fan-takes": 90,
-      "locations": 84,
-      "cultivation": 76,
-      "beasts": 72,
+      "characters": 2141,
+      "scenes": 715,
+      "gu": 217,
+      "others": 134,
+      "locations": 93,
+      "fan-takes": 91,
+      "cultivation": 82,
+      "beasts": 75,
       "ai": 51,
       "gu-houses": 21,
-      "volumes": 14,
-      "legends": 3,
+      "volumes": 19,
+      "legends": 4,
       "objects": 1
     },
     "uncategorised": 0,
-    "subjectKindConflicts": 1,
-    "subjectKindsResolved": 242,
+    "subjectKindConflicts": 0,
+    "subjectKindsResolved": 270,
     "subjectsPendingReview": 98,
-    "recordsWithUnclassifiedSubject": 234,
-    "errors": 29,
-    "warnings": 2
+    "recordsWithUnclassifiedSubject": 204,
+    "errors": 1,
+    "warnings": 3
   },
   "errors": [
     {
-      "kind": "subject-unclassified",
-      "subject": "Fai Li",
-      "files": 8,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Xue San Si",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Tyrant Heng Mei",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Renzu",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Chest Bones Jing Lan",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Fate Gu has been destroyed",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Ghost Faced Red Lotus",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Heaven Refining Demon Venerable",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Limitless, please turn around!",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Ancient Sword Dragon Transformation 2",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Ancient Sword Dragon Transformation",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Battlefield Killer Move - Fetus Earth Maze",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move - Angry Bird",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move - Formless Hand",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move - Great Thief Ghost Hand",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move - Karma Divine Tree 2",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move - Karma Divine Tree",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move - Spring Scissors",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move - Summer Fan 2",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move - Summer Fan",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move - Time Cutting Edge",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Mortal Killer Move - White Bone Chariot",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Totem Killer Move",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move Autumn Perception",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Immortal Killer Move Contented Lifestyle",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Food Path Creator-Beastman",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Four Great Obscenities",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Myriad Gold Wondrous Essence",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
-    },
-    {
-      "kind": "subject-unclassified",
-      "subject": "Tu Shi Cheng's son",
-      "files": 1,
-      "detail": "new subject with no kind and no review entry"
+      "kind": "derivative-larger-than-source",
+      "file": "art-6fa0b27dd7e62bdd",
+      "detail": {
+        "recorded": [
+          1080,
+          1920
+        ],
+        "derivative": [
+          1920,
+          1080
+        ]
+      }
     }
   ],
   "warnings": [
     {
-      "kind": "subject-category-mismatch",
-      "count": 1,
-      "detail": "category and subject kind are different axes; review only"
+      "kind": "aspect-mismatch",
+      "file": "art-b8d61e81231555f0",
+      "detail": {
+        "recorded": [
+          2108,
+          3000
+        ],
+        "derivative": [
+          1920,
+          1349
+        ],
+        "recordedRatio": 0.7027,
+        "derivativeRatio": 1.4233
+      }
+    },
+    {
+      "kind": "aspect-mismatch",
+      "file": "art-6fa0b27dd7e62bdd",
+      "detail": {
+        "recorded": [
+          1080,
+          1920
+        ],
+        "derivative": [
+          1920,
+          1080
+        ],
+        "recordedRatio": 0.5625,
+        "derivativeRatio": 1.7778
+      }
     },
     {
       "kind": "subject-awaiting-review",
       "subjects": 98,
-      "files": 198,
+      "files": 204,
       "detail": "named subjects with no kind yet; see PENDING_SUBJECT_REVIEW"
     }
   ],
@@ -283,19 +180,99 @@
       "kind": "unplaced",
       "file": "art-4a2c3b50bd14a5a6",
       "detail": "other/others with no subject; needs a review decision"
-    }
-  ],
-  "subjectKindConflicts": [
+    },
     {
-      "file": "ancient-sword-dragon",
-      "subject": "Fang Yuan",
-      "kind": "characters",
-      "categories": [
-        "beasts"
-      ],
-      "title": "Ancient Sword Dragon"
+      "kind": "unplaced",
+      "file": "art-9a914c82f9314212",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-0adb298aa82cd148",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-5c74a5ce3b04e09d",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ce464f6f8c10b9a5",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-51e50e6db3dc2b48",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-98b82dc99ecd1fdc",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-f6c344d38c1d00c7",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-59aeaf9184dfef0e",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b4647e5cdf8ba875",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-c3024ee6396292da",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b1d33ed516352b82",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-5607d87135bab774",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-c3bbcf48ffb77880",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-2c85034c0085dd25",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-2aa837a6a96b7258",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-1c8af4dad31cfdca",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-dcd522ff36508c64",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-bc1d60a835d39894",
+      "detail": "other/others with no subject; needs a review decision"
     }
   ],
+  "subjectKindConflicts": [],
   "subjectsAwaitingReview": {
     "Air Bubble Fish": [
       "art-ce3ad285fe41d12b"
@@ -372,7 +349,8 @@
       "art-6df9d6a716130c52",
       "art-682331d4a345c04e",
       "art-3ad809e5a2c203ea",
-      "art-cb52feeb1f1a16f7"
+      "art-cb52feeb1f1a16f7",
+      "art-fbce3d4ba2180fcf"
     ],
     "Gu Yue Yao": [
       "art-2e04dd6eafe9d06a"
@@ -491,7 +469,11 @@
       "art-1671af17bf58ec21",
       "art-d33847c86bb2a324",
       "art-f5d7795cc9b854a6",
-      "art-27adc66fe5da6f43"
+      "art-27adc66fe5da6f43",
+      "art-6ceedf701b66d21f",
+      "art-e6cac7f2392f1f36",
+      "art-a6577d8b863b418f",
+      "art-c23192539217f589"
     ],
     "Myriad Eyes Clear Bull": [
       "art-15cf8dcbbc5e3289"
@@ -662,7 +644,8 @@
       "art-d0e2f323862fceaa",
       "art-0b0e78e96ac16715",
       "art-22837c663732d18d",
-      "art-e72345c9063c200c"
+      "art-e72345c9063c200c",
+      "art-d210bccdc2e1b71f"
     ],
     "You Tian Guang": [
       "art-fd60991da23e9486",

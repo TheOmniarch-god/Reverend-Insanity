@@ -158,6 +158,24 @@
    'Boundless Forest Samsara','Carefree Wisdom Heart','Great Strength True Martial',
    'Jing Lan','Suan Bu Jin','Plump Lady'].forEach(function(n){subjectKinds[n]='characters';});
   ['Heavenly Court','Refinement Path Convention','Northern Plains','Eastern Sea'].forEach(function(n){subjectKinds[n]='locations';});
+  // The visual naming pass's own subject names, each with the kind its own
+  // record carries: figures and variants, the Gu and killer moves the canvases
+  // letter, and the two places named on a map or a title card.
+  ['Fai Li','Xue San Si','Tyrant Heng Mei','Chest Bones Jing Lan',
+   'Ghost Faced Red Lotus','Heaven Refining Demon Venerable','Food Path Creator-Beastman',
+   'Four Great Obscenities','Tu Shi Cheng\'s son'].forEach(function(n){subjectKinds[n]='characters';});
+  ['Fate Gu has been destroyed','Myriad Gold Wondrous Essence','Battlefield Killer Move - Fetus Earth Maze',
+   'Immortal Killer Move - Angry Bird','Immortal Killer Move - Formless Hand',
+   'Immortal Killer Move - Great Thief Ghost Hand','Immortal Killer Move - Karma Divine Tree',
+   'Immortal Killer Move - Karma Divine Tree 2','Immortal Killer Move - Spring Scissors',
+   'Immortal Killer Move - Summer Fan','Immortal Killer Move - Summer Fan 2',
+   'Immortal Killer Move - Time Cutting Edge','Mortal Killer Move - White Bone Chariot',
+   'Totem Killer Move','Immortal Killer Move Autumn Perception',
+   'Immortal Killer Move Contented Lifestyle','Ancient Sword Dragon Transformation',
+   'Ancient Sword Dragon Transformation 2'].forEach(function(n){subjectKinds[n]='cultivation';});
+  // A line a plate says, not a person: the caption names no figure, so the
+  // record is filed as a scene and its subject is filed with it.
+  subjectKinds['Limitless, please turn around!']='scenes';
   // Fallback for the long tail of subjects that only appear on a handful of
   // files. Without a kind, a subject gets no subcategory entry and its page
   // is reachable only by direct link. This resolves only the cases the naming

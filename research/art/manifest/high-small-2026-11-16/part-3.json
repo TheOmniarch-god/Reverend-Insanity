@@ -1,0 +1,112 @@
+{
+  "note": "Drive listing captured 2026-11-16 through the google_drive connector for the High/Small tier folders that had never been imported. Same format as part-1.json.",
+  "artists": [
+    {
+      "artistId": "artist-152",
+      "artist": "徒有羡鱼情",
+      "folderKey": "152s",
+      "folderId": "1LNEsG0qKOhoqR6sRqnMU1DJcjqEtvYB8",
+      "files": [
+        ["1joyvnUJQaOEjtm4ksOu0aBJtYRm1J_Ef", "Di Zhang Sheng vs Duke Long.jpeg", 181830],
+        ["1vm08PWqcdbhsNkjmxx5OcmO4pUWkLseE", "Fang Yuan and Bai Ning Bing - Footless Bird.png", 3588731],
+        ["1EUtNx-dFhG0y2mva9kOm-PkMutrQpTXB", "Fang Yuan Reverse Flow River.jpeg", 209180],
+        ["10La1BQlz0W7mKXoCLfFkJcKv6oprGw55", "Fang Yuan vs Duke Long [Dragon Claw Strike].jpeg", 157420],
+        ["1dnmE9kDkSufl_8tMfGO0Y3Y9l_48vz0J", "Feng Jiu Ge - ''Fang Yuan, I am here to help you.''.jpeg", 181078],
+        ["1J60zEU0b65D6IhIj3n9nFzG6itXAT7cO", "Qin Bai Sheng vs Feng Jiu Ge.jpeg", 227382],
+        ["1q00Vx9HIu0c2cRk7ORxr3Ixvo99MGJxK", "Tai Bai Sheng ascending to rank 6.jpeg", 153114]
+      ],
+      "skipped": []
+    },
+    {
+      "artistId": "artist-153",
+      "artist": "扣F痛击宿命蛊",
+      "folderKey": "153s",
+      "folderId": "193KmdUtz3R0TXekxPjUIFYVOF2ZqH006",
+      "files": [
+        ["1f0tS5UsTKcRYqsp7EHis28g-riVY6khw", "Red Lotus 2.jfif", 135426],
+        ["1OB1oBSgFVJZpuc1u_AOcUGQZfAfXy0bE", "Red Lotus 3.jfif", 953489],
+        ["1pXEgPfQHj__22xD-orAhK_0LAuPEdqv0", "Red Lotus 4.jfif", 263127],
+        ["1qqFZ3gjebFz_-oIJ9-Iic-jBibZSWsWO", "Red Lotus 5.jfif", 887545],
+        ["1r7MbEGNRV6eX6FnowT4JolQokXqWX5KE", "Red Lotus.jfif", 158472]
+      ],
+      "skipped": [
+        ["19wtDMH_q5gRik73lbTPkjRELNIbDoazy", "child folder 'chibi' - not imported in this pass; listing it would add a second subfolder to review"]
+      ]
+    },
+    {
+      "artistId": "artist-155",
+      "artist": "方大头儿",
+      "folderKey": "155s",
+      "folderId": "1uu1UwZmOhnQNzIiIxlAcwNlFZfHf5r7M",
+      "files": [
+        ["1kNAN0uj02KNHgmd2X7hqnY0W7K3kdI73", "Bai Ning Bing.jfif", 457076],
+        ["1cefOIK6PwUBK1_15VX0y502v0IzZ3RGO", "Fang Yuan 2.jfif", 1373690],
+        ["1d4XdRgBs6b9pJvF-vUDMkpJBFalPP-1t", "Fang Yuan 3 (p1).jfif", 1591940],
+        ["10KVu50dumUdHPSZBy1g6KrKOXsxhcOk5", "Fang Yuan 3 (p2).jfif", 1590202],
+        ["1CYp5krFpdj2WYseO2JWYaxC_k7S-fBVt", "Fang Yuan and Bai Ning Bing 2.jfif", 1405318],
+        ["1opcTEtq-FuRuKOoxCRpzv4_axSgQyT1d", "Fang Yuan and Bai Ning Bing 3 (p1).jfif", 1426435],
+        ["1JNpJPc2pkmrwJNHzLvf8S8KzRrVNsOet", "Fang Yuan and Bai Ning Bing 3 (p2).jfif", 1434561],
+        ["1An7_vl8aELmqQtYE0o8ODT_6HBNyvvZW", "Fang Yuan and Bai Ning Bing 4.jfif", 1735227],
+        ["1YUQVPOpaTsQyaVn0DDJa4NaX7wxkXo9i", "Fang Yuan and Bai Ning Bing 5.jfif", 1597991],
+        ["1dJ7WkJuRAJGXyoeNYKA0RWoTkdjnYZ78", "Fang Yuan and Bai Ning Bing 6.jfif", 2059979],
+        ["1Pjsae6PL6jQji3VjD8MEw0-yXcpOoSuD", "Fang Yuan and Bai Ning Bing.jfif", 1582017],
+        ["1kDoJz9wfvxcIUbfC70oVU4ZYrWzFEfc-", "Fang Yuan and Xie Han Mo.jfif", 1333176],
+        ["14X36aUi_KlABMoI8ER6gPiZRqt4RnkqK", "Fang Yuan.jfif", 1172348],
+        ["14uH66JNxc_yhA1X482JDUbqE6-3kitMa", "Great Love (p1).jfif", 592081],
+        ["1-kHY5LWEib2QkevvDY7BCKmclgFLnpu4", "Great Love (p2).jfif", 604287],
+        ["1IpHlIxr-gFztmfmGxbBi2kXfjPLdf1A9", "Great Love (p3).jfif", 608376],
+        ["1wQP14WaoqRD4ILKsrDRdw3hTVFoZ4WJL", "Reverend Insanity (invincible meme).jfif", 2887829]
+      ],
+      "skipped": []
+    },
+    {
+      "artistId": "artist-156",
+      "artist": "既然如此先吃药吧",
+      "folderKey": "156s",
+      "folderId": "106xvs3_lvsfBiktYcueklP7_pAITRzwI",
+      "files": [
+        ["1sHV3JiqeI3OoGnfEDm77D9wM5URv3lKA", "Fang Yuan 2.jpeg", 766726],
+        ["1I1Ih1xZnU60NI1gE-jp4nSoKEic8jlCd", "Fang Yuan and Fang Zheng 2.jpeg", 629694],
+        ["1mfZqQ3Lz8n5Tsa-bSQXiucIV0gDodccy", "Fang Yuan and Fang Zheng 3.jpeg", 1646538],
+        ["1T-8kZfj6kPIHpKzvfh-Rn4_GjvoZpinU", "Fang Yuan and Fang Zheng 4.jpeg", 1162726],
+        ["1i25siol_ItiHGQ8o0KJJ0s520mAwZP70", "Fang Yuan and Fang Zheng 5.jpeg", 639351],
+        ["11mZlg9kj9iA1VCRSqNKFlsnJ1qolFVWy", "Fang Yuan and Fang Zheng.jpeg", 939366],
+        ["1gITJJQXQRK4kZ57XHGe5B2kbyvX01UDU", "Fang Yuan.jpeg", 603350],
+        ["1EBXhMcxEFGeT057vVLBpi-lrhk7eZKmW", "Fang Zheng.jpeg", 536931],
+        ["1TRFZiJz9toS1yJ6A8nLr0GYEwu4AtmOh", "Meng Qiu Zhen and Fang Zheng.jpeg", 416767],
+        ["1drffncJbfjzMMwFrVTamSSk3ASpAti31", "Meng Qiu Zhen.jpeg", 1280958]
+      ],
+      "skipped": []
+    },
+    {
+      "artistId": "artist-157",
+      "artist": "歪道人",
+      "folderKey": "157s",
+      "folderId": "1prRakZchnZj1nh0tSkPApOhG5DrHkwZw",
+      "files": [
+        ["1nkrLwUVLO1nLMFJVlOCI27lE53Bx0W3U", "Fang Yuan after using Fixed Immortal Travel Gu.jpg", 1672131],
+        ["1532-A7K_RkRl-oJ4QcMjMGTkJ2KojZie", "Fang Yuan Zombie.jpg", 1189174],
+        ["1mGojNha_hN79tfRLV1DXrB_SNUqnZ8Q3", "Old Bai, Do You Still Remember Imperial Court Blessed Land.jpg", 1040156]
+      ],
+      "skipped": [
+        ["1ehpbwfaJ-VodxKcJcMpGoH5VK1LHMQ2A", "child folder 'other' - not imported in this pass"]
+      ]
+    },
+    {
+      "artistId": "artist-158",
+      "artist": "残灯怜雨",
+      "folderKey": "158s",
+      "folderId": "18uQNhI7n0K7WgCZk4jSWYxJ5ABmu0a8r",
+      "files": [
+        ["1ijBcH3BfFCMdjUGvU6uGF5A7YKO7bnQB", "Bai Ning and Fang Yuan (p1).jfif", 171867],
+        ["1XCjwo0Rj51LC-Zlxk7ajduy0JG7hIpCF", "Bai Ning and Fang Yuan (p2).jfif", 142487],
+        ["10Rz7cXIyWnGZECHK_72I2Rp4xQQiNjlF", "Bai Ning and Fang Yuan (p3).jfif", 1238241],
+        ["1N7Goc2msaGX3MCUHK7UwCjt1dGJ1kF7n", "Fang Yuan and Fang Zheng.jfif", 608382],
+        ["1Tq_46NmDtn0U5Ibe2IZuaR1KVhJJSLYd", "Gu Yue Qing Shu.jfif", 157359]
+      ],
+      "skipped": [
+        ["1pmpSo-Okpbaf_AfSs-1VbcJjvnWBKMQa", "child folder 'chibi' - not imported in this pass"]
+      ]
+    }
+  ]
+}
