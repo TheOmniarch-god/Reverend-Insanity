@@ -23,7 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / 'research/art/catalogue.json'
-DECISIONS = ROOT / 'research/art/manifest/visual-naming.jsonl'
+MANIFEST_DIR = ROOT / 'research/art/manifest'
+DECISIONS = MANIFEST_DIR / 'visual-naming.jsonl'
 LOG = ROOT / 'research/art/manifest/visual-naming-applied.jsonl'
 
 EVIDENCE = 'visual review of the individual image'
@@ -84,17 +85,23 @@ def resolve(decision, files, folder_of):
 
 
 def decided_by_review(record):
-    """True when a review manifest already recorded a subject for this record.
+    """True when a review manifest already recorded a *subject* for this record.
 
-    Background and no subject both count: a reviewer who wrote "Fang Yuan
-    backstory, frame 12, nobody named" made a call. A title can still be
-    improved, but the subject and category are theirs to change, not this
-    pass's.
+    A recorded subject is a decision and this pass must not overwrite it. A blank
+    entry is not: the classification manifests write `subjects: []` to mean "the
+    filename and a thumbnail did not settle who is in the frame", which is the
+    absence of a decision, not a decision that nobody is there. Treating the two
+    the same silently voided every later decision for 303 records -- including
+    the 32-frame Red Lotus sequence, whose decision was written, resolved to the
+    right ids, and then discarded because an earlier pass had left the list
+    empty.
     """
-    return record['id'] in DECIDED
+    state = DECIDED.get(record['id'])
+    return bool(state)
 
 
-DECIDED = set()
+# id -> the subjects a review recorded. Only a non-empty list is a decision.
+DECIDED = {}
 
 
 def describe(decision, records):
@@ -107,6 +114,11 @@ def describe(decision, records):
         # by its position so the sequence still reads in order.
         n = page_number(record) or number
         title = decision['title'].format(n=n, page=n)
+        # A per-record map fixes the numbers a retitle cannot read back from the
+        # old title (the import's own count is not a part number).
+        if decision.get('numbers') and record['id'] in decision['numbers']:
+            n = decision['numbers'][record['id']]
+            title = decision['title'].format(n=n, page=n)
         subjects = decision.get('subjects') or []
         categories = decision.get('categories') or record['categories']
         title = title.strip()
@@ -143,7 +155,13 @@ def main(apply=False):
     def folder_of(record):
         return folders.get(parents.get(record['sourceId']), '')
 
+    # Decisions may be filed as their own reviewed manifest, which is how a
+    # review of one collection is kept separate from the file this pass freezes.
     decisions = [json.loads(line) for line in DECISIONS.read_text().splitlines() if line.strip()]
+    for extra in sorted(MANIFEST_DIR.glob('visual-naming-*.jsonl')):
+        if extra.name == 'visual-naming-applied.jsonl':
+            continue
+        decisions.extend(json.loads(line) for line in extra.read_text().splitlines() if line.strip())
 
     for path in sorted(ROOT.glob('research/art/manifest/*.jsonl')):
         if path.name.startswith(('identification-', 'visual-naming')):
@@ -155,8 +173,8 @@ def main(apply=False):
                 continue
             if isinstance(row, dict) and isinstance(row.get('subjects'), list):
                 ident = row.get('artworkId') or row.get('id')
-                if ident:
-                    DECIDED.add(ident)
+                if ident and row['subjects']:
+                    DECIDED[ident] = row['subjects']
 
     changes, claimed = [], set()
     for decision in decisions:
@@ -204,9 +222,15 @@ def main(apply=False):
         record['title'] = title
         if subjects or decision.get('subjects'):
             record['subjects'] = subjects
-        record['categories'] = categories
-        record['classificationEvidence'] = (EVIDENCE + '; '
-                                            + decision.get('note', '')).strip('; ')
+            # A decision that finds nobody in the picture (an epigraph, a
+            # calligraphy plate) keeps the categories a review gave it; the
+            # decision's own categories are a default for records that had none.
+            record['categories'] = categories
+            # Only an assertion about who is in the picture is a visual review.
+            # Retitling to the source's own name does not re-decide that, and
+            # overwriting the classification evidence would claim it did.
+            record['classificationEvidence'] = (EVIDENCE + '; '
+                                                + decision.get('note', '')).strip('; ')
 
     LOG.write_text(''.join(json.dumps({
         'id': cid, 'before': {'title': old, 'subjects': olds, 'categories': oldc},

@@ -89,7 +89,12 @@ render('gallery-subject-star-constellation');assert($('[data-view-art="art-a59dc
 render('gallery-subject-feng-tian-yu');assert($('[data-view-art="art-9459d108eb656b6c"]'),'reviewed OSOT close-up appears under its provisional subject');
 render('gallery-subject-feng-jiu-ge');assert($('[data-view-art="art-53017bc177408226"]'),'reviewed TOUZI artwork appears under its provisional subject');
 render('gallery-file-art-bed26080c50ed82d');assert(!$('#collection-body a[href="/wiki/gallery-subject-wu-shuai/"]'),'sequence frames do not automatically inherit every named participant');
-render('gallery-file-art-252c650bb24440bc');assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));assert(!$('#collection-body a[href="/wiki/gallery-subject-fang-yuan/"]'),'contradictory image is not assigned to Fang Yuan');
+render('gallery-file-art-252c650bb24440bc');assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));// This frame was filed under both "Bo Qing vs Li Huang" and "Fang Yuan vs Li
+// Huang". For a long time that meant no subject at all. The captions in the
+// same fight address Li Huang by name, so the label that names him is the one
+// the picture supports; the artwork page must still say the attribution is not
+// independently verified.
+assert($('#collection-body a[href="/wiki/gallery-subject-li-huang/"]'),'the captioned fight names Li Huang');
 for(const [artistId,cover,count] of [['102','pakawad-limitless',124],['108','chuntian-bai-ning-bing',79]]){render('gallery-artist-'+artistId);assert.equal(w.document.querySelectorAll('.collection-card').length,count);assert($('[data-view-art="'+cover+'"]'));assert($('.collection-artist-copy').textContent.includes(count+' imported image'));}
 render('gallery-artist-103');assert.equal(w.document.querySelectorAll('.collection-card').length,63);assert($('.collection-artist-head a[href="https://space.bilibili.com/1253531330/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));
 render('gallery-artist-112');assert.equal(w.document.querySelectorAll('.collection-card').length,155);assert($('.collection-artist-head a[href="https://space.bilibili.com/488177956/"]'));assert(/profile image unverified/.test($('.collection-artist-visual').textContent));

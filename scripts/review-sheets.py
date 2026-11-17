@@ -49,9 +49,12 @@ def gaps(files, reason):
         return [f for f in files
                 if re.match(r'^(Reverend Insanity artwork|Fang Yuan — artwork|Artwork by .* —) \d+$',
                             f['title'])]
-    if reason == 'image-only':
-        # Unnamed AND the picture, not a filename, is the only evidence left.
-        return [f for f in files if not f.get('subjects')]
+    if reason == 'untitled':
+        # A machine placeholder standing in for a name, whether or not the
+        # figure in the picture has already been identified.
+        return [f for f in files
+                if re.match(r'^(Reverend Insanity artwork|Fang Yuan — artwork|Artwork by .* —) \d+$',
+                            f['title'])]
     raise SystemExit(f'unknown --reason {reason}')
 
 
@@ -140,7 +143,7 @@ def main():
     parser.add_argument('--artist', help='one artist id, e.g. artist-102')
     parser.add_argument('--all', action='store_true', help='every artist with gaps')
     parser.add_argument('--reason', default='unnamed',
-                        choices=['unnamed', 'placeholder', 'image-only'])
+                        choices=['unnamed', 'placeholder', 'untitled'])
     parser.add_argument('--per-sheet', type=int, default=36)
     parser.add_argument('--columns', type=int, default=6)
     parser.add_argument('--tile', type=int, default=210)

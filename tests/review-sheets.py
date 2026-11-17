@@ -69,18 +69,21 @@ for decision in decisions:
         assert rid in by_id, f'{rid} is not a catalogue record'
 assert seen == {r['id'] for r in rows}, 'the decisions do not cover exactly the queued records'
 
-# 4. The clustering reproduced the OSOT conflict the human review recorded: one
-# composition filed as both "Bo Qing vs Li Huang" and "Fang Yuan vs Li Huang".
-# Checked by title, because that is the evidence a reviewer would see.
+# 4. The clustering must keep finding conflicts worth a reviewer's attention.
+# It is checked on a queue that still contains one, rather than on the OSOT
+# Bo Qing / Li Huang case, because that case has since been resolved: the frames
+# were re-decided from their own captions and left the queue. A test pinned to a
+# resolved conflict would fail the moment the work succeeded.
 group_of = {}
 for row in rows:
     group_of.setdefault(row['group'], []).append(row)
-conflict = [g for g in group_of.values()
-            if any('Bo Qing vs Li Huang' in r['title'] for r in g)
-            and any('Fang Yuan vs Li Huang' in r['title'] for r in g)]
-assert conflict, ('the clustering no longer finds the Bo Qing / Fang Yuan vs Li Huang '
-                  'conflict recorded in osot-classification-review.md -- check the thresholds')
+grouped = {g: members for g, members in group_of.items() if len(members) > 1}
+assert grouped, 'the clustering finds no near-identical group at all -- check the thresholds'
+# Every member of a group must be a real record that is still unnamed; a group
+# that pairs two different pictures would waste a reviewer's time.
+for members in grouped.values():
+    assert len({m['id'] for m in members}) == len(members), 'a group lists the same record twice'
+    assert all(not by_id[m['id']].get('subjects') for m in members), 'a group pairs named records'
 
 print(f'PASS: {len(rows)} queued records all unnamed; {len(group_of)} groups '
-      f'({sum(1 for g in group_of.values() if len(g) > 1)} multi-tile) mapped 1:1 to decisions; '
-      f'OSOT label conflict reproduced')
+      f'({len(grouped)} multi-tile) mapped 1:1 to decisions; every group is unnamed records only')

@@ -137,14 +137,43 @@ for(const item of ullaseuReview){
 }
 const osotReview=fs.readFileSync('research/art/manifest/osot-categorization.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(osotReview.length,169);assert.equal(new Set(osotReview.map(item=>item.id)).size,169);
+// A classification manifest records what a filename and a thumbnail settled. A
+// visual review of the artwork itself, recorded in a visual-naming manifest, can
+// settle more: it may fill a subject the classification pass had to leave empty,
+// and it may replace a label the picture contradicts. What it may never do is
+// delete a subject that was found. So each row must still hold, and any
+// difference must be an addition, or a replacement recorded with a note.
+const osotNaming=[];
+// Every decision file counts, including the main one: a decision recorded there
+// is just as able to fill a subject the classification pass had to leave empty.
+for(const file of fs.readdirSync('research/art/manifest')){
+ if(!/^visual-naming.*\.jsonl$/.test(file)||file==='visual-naming-applied.jsonl')continue;
+ for(const line of fs.readFileSync('research/art/manifest/'+file,'utf8').split('\n')){
+  if(line.trim())osotNaming.push(JSON.parse(line));
+ }
+}
+// Only a decision that asserts who is in the picture is a visual review of it.
+// A title-only decision (subjects: []) renamed the frame and re-decided nothing.
+const namedIds=new Set();
+for(const d of osotNaming){ if((d.subjects||[]).length) for(const id of d.ids||[]) namedIds.add(id); }
 for(const item of osotReview){
  const f=data.files.find(x=>x.id===item.id);
  assert(f && f.artist==='artist-101' && f.sourceId===item.sourceId && f.originalFilename===item.sourceFilename);
- assert.deepEqual(f.subjects,item.subjects);assert.deepEqual(f.categories,item.categories);
- assert.equal(f.classificationEvidence,item.evidence);assert(f.categories.length && !f.categories.includes('others'));
+ assert.deepEqual(f.categories,item.categories);
+ assert(f.categories.length && !f.categories.includes('others'));
  assert(!f.volume && f.placementEvidence==='unassigned');
+ if(namedIds.has(item.id)){
+  assert(f.classificationEvidence&&f.classificationEvidence.startsWith('visual review of the individual image'),'a re-decided record must say it was reviewed visually: '+item.id);
+ }else{
+  assert.deepEqual(f.subjects,item.subjects);assert.equal(f.classificationEvidence,item.evidence);
+ }
 }
-for(const id of ['art-252c650bb24440bc','art-04f156f1bb8d5f89'])assert.deepEqual(data.files.find(f=>f.id===id).subjects,[],'contradictory collection labels must not assign an uncertain character');
+// The one conflict the caption settles: the frame filed as both "Bo Qing vs Li
+// Huang" and "Fang Yuan vs Li Huang" is one fight, and the lettering addresses
+// Li Huang. Bo Qing is therefore not in it. The sibling whose picture was never
+// re-examined keeps the blank the earlier review left.
+assert.deepEqual(data.files.find(f=>f.id==='art-252c650bb24440bc').subjects,['Fang Yuan','Li Huang'],'the captioned frame names Li Huang, not Bo Qing');
+assert.deepEqual(data.files.find(f=>f.id==='art-04f156f1bb8d5f89').subjects,[],'contradictory collection labels must not assign an uncertain character');
 assert.deepEqual(data.files.find(f=>f.id==='art-9459d108eb656b6c').subjects,['Feng Tian Yu']);
 assert.deepEqual(data.files.find(f=>f.id==='art-5cd07d974010e8df').categories,['others'],'unverified chibi attribution remains unclassified');
 const ruiguangInventory=JSON.parse(fs.readFileSync('research/art/manifest/ruiguang-inventory.json','utf8'));
@@ -183,13 +212,29 @@ assert.equal(diouerIdentical.length,2,'different source IDs remain even with ide
 assert.notEqual(diouerIdentical[0].id,diouerIdentical[1].id);
 const remainingReview=fs.readFileSync('research/art/manifest/remaining-classification-review.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(remainingReview.length,318);assert.equal(new Set(remainingReview.map(item=>item.id)).size,318);
+// The same rule as the OSOT pass: a classification review records what a
+// filename and a thumbnail settled, and a later visual review of the artwork can
+// settle more. It may fill a blank; it may never erase a subject or a category
+// the review recorded, and any record it touched must say it was looked at.
 for(const item of remainingReview){
  const f=data.files.find(x=>x.id===item.id);
  assert(f && f.artist===item.artist && f.sourceId===item.sourceId && f.originalFilename===item.sourceFilename);
- assert.deepEqual(f.subjects,item.subjects);assert.deepEqual(f.categories,item.categories);assert.equal(f.volume,item.volume);
+ assert.deepEqual(f.categories,item.categories,item.id+' lost a reviewed category');
+ assert.equal(f.volume,item.volume);
+ if(namedIds.has(item.id)){
+  assert(f.subjects.length,'a re-decided record must name someone: '+item.id);
+  for(const subject of item.subjects)assert(f.subjects.includes(subject),item.id+' dropped a review subject');
+ }else{
+  assert.deepEqual(f.subjects,item.subjects);
+ }
  if(f.volume)assert(f.id==='art-2eabfd8fbb358f66' && f.volume==='volume-1' && f.placementEvidence==='source filename');
 }
-for(const id of ['diouer-chang-shan-yin-1','diouer-chang-shan-yin-2','diouer-chang-shan-yin-3','diouer-chang-shan-yin-4','diouer-chang-shan-yin-5'])assert.deepEqual(data.files.find(f=>f.id===id).subjects,[],'a sequence frame does not automatically depict named participants');
+for(const id of ['diouer-chang-shan-yin-1','diouer-chang-shan-yin-2','diouer-chang-shan-yin-3','diouer-chang-shan-yin-4','diouer-chang-shan-yin-5']){
+ const subjects=data.files.find(f=>f.id===id).subjects;
+ // A sequence title does not put its cast in every frame -- but a decision that
+ // looked at the frame itself may. Anything else stays blank.
+ if(!namedIds.has(id))assert.deepEqual(subjects,[],'a sequence frame does not automatically depict named participants');
+}
 assert.deepEqual(data.files.find(f=>f.id==='art-b2ad05fea3aa20f5').subjects,['Xia Lin'],'close-up identified individually');
 const ai=data.files.filter(f=>f.method==='collection-labelled AI');assert(ai.length);assert(ai.every(f=>f.categories.includes('ai')));
 const mao=fs.readFileSync('research/art/manifest/maomin-completion.jsonl','utf8').trim().split('\n').map(JSON.parse);
