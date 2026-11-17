@@ -1,10 +1,9 @@
 # OSOT (artist-101) — all 172 records, numbered for naming
 
-Named: **162**. Still unnamed: **10**.
+Named: **168**. Still unnamed: **4**.
 
 Numbering matches `python3 scripts/review-sheets.py --artist artist-101 --reason all`
-and the six contact sheets `artist-101-sheet-01..06.png` in this folder. The
-number is the only handle; it is stable only against the catalogue as committed.
+and the six contact sheets `artist-101-sheet-01..06.png` in this folder.
 
 | # | title | subject | source filename |
 |---|---|---|---|
@@ -162,21 +161,21 @@ number is the only handle; it is stable only against the catalogue as committed.
 | 152 | The Love of Shang Xin Ci — part 1 | Shang Xin Ci | `The Love of Shang Xin Ci (p1).jpeg` |
 | 153 | The Love of Shang Xin Ci — part 2 | Shang Xin Ci | `The Love of Shang Xin Ci (p2).jpeg` |
 | 154 | The Love of Shang Xin Ci — part 3 | Shang Xin Ci | `The Love of Shang Xin Ci (p3).jpeg` |
-| 155 | Wu Yong and Chen Yi - Farewell Friend Wind — part 1 | **—** | `Wu Yong and Chen Yi - Farewell Friend Wind (p1).jpg` |
+| 155 | Wu Yong and Chen Yi - Farewell Friend Wind — part 1 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p1).jpg` |
 | 156 | Wu Yong and Chen Yi - Farewell Friend Wind — part 1 — This is farewell my good friend, let me send you off | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p1).png` |
 | 157 | Wu Yong and Chen Yi - Farewell Friend Wind — part 2 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p2).jpg` |
 | 158 | Wu Yong and Chen Yi - Farewell Friend Wind — part 2 — This is farewell my good friend, let me send you off | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p2).png` |
 | 159 | Wu Yong and Chen Yi - Farewell Friend Wind — part 3 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p3).jpg` |
-| 160 | Wu Yong and Chen Yi - Farewell Friend Wind — part 3 — This is farewell my good friend, let me send you off | **—** | `Wu Yong and Chen Yi - Farewell Friend Wind (p3).jpg` |
+| 160 | Wu Yong and Chen Yi - Farewell Friend Wind — part 3 — This is farewell my good friend, let me send you off | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p3).jpg` |
 | 161 | Wu Yong and Chen Yi - Farewell Friend Wind — part 4 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p4).jpg` |
 | 162 | Wu Yong and Chen Yi - Farewell Friend Wind — part 4 — This is farewell my good friend, let me send you off | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p4).jpg` |
 | 163 | Wu Yong and Chen Yi - Farewell Friend Wind — part 5 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p5).jpg` |
-| 164 | Wu Yong and Chen Yi - Farewell Friend Wind — part 6 | **—** | `Wu Yong and Chen Yi - Farewell Friend Wind (p6).png` |
+| 164 | Wu Yong and Chen Yi - Farewell Friend Wind — part 6 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p6).png` |
 | 165 | Wu Yong and Chen Yi - Farewell Friend Wind — part 7 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p7).jpg` |
 | 166 | Wu Yong and Chen Yi - Farewell Friend Wind — part 8 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p8).png` |
 | 167 | Wu Yong and Chen Yi - Farewell Friend Wind — part 9 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p9).png` |
-| 168 | Wu Yong and Chen Yi - Farewell Friend Wind — part 10 | **—** | `Wu Yong and Chen Yi - Farewell Friend Wind (p10).png` |
-| 169 | Wu Yong and Chen Yi - Farewell Friend Wind — part 11 | **—** | `Wu Yong and Chen Yi - Farewell Friend Wind (p11).png` |
-| 170 | Wu Yong and Chen Yi - Farewell Friend Wind — part 12 | **—** | `Wu Yong and Chen Yi - Farewell Friend Wind (p12).png` |
+| 168 | Wu Yong and Chen Yi - Farewell Friend Wind — part 10 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p10).png` |
+| 169 | Wu Yong and Chen Yi - Farewell Friend Wind — part 11 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p11).png` |
+| 170 | Wu Yong and Chen Yi - Farewell Friend Wind — part 12 | Wu Yong, Chen Yi | `Wu Yong and Chen Yi - Farewell Friend Wind (p12).png` |
 | 171 | Xie Han Mo | Xie Han Mo | `Xie Han Mo.jpg` |
 | 172 | Ye Fan Stands by His Side | Ye Fan | `Ye Fan Stands by His Side.jpg` |
