@@ -60,7 +60,7 @@
     "subjectKindConflicts": 0,
     "subjectKindsResolved": 236,
     "subjectsPendingReview": 98,
-    "recordsWithUnclassifiedSubject": 227,
+    "recordsWithUnclassifiedSubject": 228,
     "errors": 29,
     "warnings": 1
   },
@@ -244,7 +244,7 @@
     {
       "kind": "subject-awaiting-review",
       "subjects": 98,
-      "files": 191,
+      "files": 192,
       "detail": "named subjects with no kind yet; see PENDING_SUBJECT_REVIEW"
     }
   ],
@@ -970,6 +970,7 @@
       "art-89f5aeafad3bca15"
     ],
     "Shi Lei (rockman)": [
+      "art-980dc802f43339b1",
       "art-113c2e09a4177612"
     ],
     "Shui Ni": [
