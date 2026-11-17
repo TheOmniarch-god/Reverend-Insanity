@@ -419,4 +419,26 @@ assert(!/originalFilename/.test(fs.readFileSync('js/gallery-data.js','utf8')),'n
 assert(!/hideOriginalFilename/.test(fs.readFileSync('js/gallery-data.js','utf8')),'nor the filename flag');
 assert(/"originalFilename":/.test(fs.readFileSync('research/art/catalogue.json','utf8')),'the research catalogue still keeps them');
 w6.close();
-console.log('PASS: shared source titles are qualified, queued collections state their real counts, duplicate images are declared, source filenames stay private');
+// The skip link is one control serving two mutually exclusive views. Aimed at a
+// fixed view it lands on a hidden element on every page of the other kind.
+{
+  const dom=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/',pretendToBeVisual:true}),w=dom.window;
+  w.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};
+  w.scrollTo=function(){};
+  for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w.eval(m[2]);}
+  w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));w.eval(fs.readFileSync('js/app.js','utf8'));
+  const skip=w.document.querySelector('.skip-link');
+  assert(skip,'the shell carries a skip link');
+  assert(skip.textContent.trim(),'the skip link has text');
+  assert.equal(skip.getAttribute('href'),'#main-view','on the landing page it aims at the landing view');
+  w.history.pushState(null,'','/wiki/chapter-1');
+  w.dispatchEvent(new w.Event('route'));
+  assert(!w.document.getElementById('wiki-view').hidden,'the article view is the one on screen');
+  assert.equal(skip.getAttribute('href'),'#wiki-view','on an article it aims at the article view');
+  assert(!w.document.querySelector(skip.getAttribute('href')).hidden,'the target is visible, so the link actually moves focus');
+  w.history.pushState(null,'','/');
+  w.dispatchEvent(new w.Event('route'));
+  assert.equal(skip.getAttribute('href'),'#main-view','and back to the landing view');
+  dom.window.close();
+}
+console.log('PASS: shared source titles are qualified, queued collections state their real counts, duplicate images are declared, source filenames stay private, the skip link follows the visible view');
