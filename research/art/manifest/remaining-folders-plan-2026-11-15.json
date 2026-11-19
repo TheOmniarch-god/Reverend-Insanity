@@ -1,0 +1,33 @@
+{
+  "snapshot": "2026-11-15",
+  "purpose": "Capture every source folder that holds an artist the gallery lists but has never shown, so the remaining collections can be inventoried folder by folder and imported on the same checksum-first pipeline as the first 15.",
+  "status": "capture in progress: 6 of 9 tier folders listed",
+  "why": "165 artists in research/art/catalogue.json carry folderId:null. The gallery prints them as queued in the private archive, so the remaining folders the reader asked for are exactly those 165 collections. The 2 remaining artists with a null folderId are 饕餮童子 (already imported as artist-098) and one Big/Low record whose tier folder holds no artist folder.",
+  "method": "Google Drive v3 list_files, one query per tier folder, corpora=user, page_size 1000, fields id,name,mimeType,size,md5Checksum. next_page_token null and incomplete_search false on every listing. Compact field masks only: a fuller mask truncates the connector's answer.",
+  "tierFolders": {
+    "0/High": "1Ylq1cKMMWBAIffZUFHmUeW3K9wovWC2_",
+    "0/Mid": "1vfjFD91GjWZPzuArHMDgYzvedD1k1gVh",
+    "0/Low": "1IyYgDFRCQXXs9MUK76DfhgTDdbL34WKm",
+    "Big/High": "1kya0IJNbXxDts54bwNWBWH3cd_aQGhln",
+    "Big/Mid": "1AsZm0H220vuS-iiC9kU7PQ0CygjUa43M",
+    "Big/Low": "1ARTUOPq4lKIOt7OwFFKLLS_dcVCRbp9K",
+    "Small/High": "1kAqFxFkBotZHtqGnomwJakmdGp-qnlI1",
+    "Small/Mid": "1o--ajYchTzBhYf86qrec3hpz7Z76-4YL",
+    "Small/Low": "1Y0f97jO4K5m_VRWPls7Y9AuPGGcpoHmq"
+  },
+  "listingCounts": {
+    "0/High": {"folders": 43, "artistsInCatalogue": 35, "listing": "captured, no pagination"},
+    "0/Mid": {"folders": 59, "artistsInCatalogue": 54, "listing": "captured, no pagination"},
+    "0/Low": {"folders": 9, "artistsInCatalogue": 7, "listing": "captured, no pagination"},
+    "Big/Low": {"folders": 0, "artistsInCatalogue": 1, "listing": "captured, empty: the one Big/Low artist record has no source folder"},
+    "Big/Mid": {"folders": 26, "artistsInCatalogue": 23, "listing": "captured, no pagination"},
+    "Small/Mid": {"folders": 54, "artistsInCatalogue": 50, "listing": "captured, no pagination"},
+    "Small/Low": {"folders": 9, "artistsInCatalogue": 8, "listing": "captured, no pagination"}
+  },
+  "namingNote": "Quarter folders hold more entries than the catalogue has artist records, so an artist record's Drive folder cannot be matched to its credit by position or by name alone. The catalogue name is the credit the reader approved; the drive folder id is a separate fact to be resolved per folder, and no folder is guessed from its title.",
+  "openTierFolders": [
+    "Big/High 1kya0IJNbXxDts54bwNWBWH3cd_aQGhln",
+    "Small/High 1kAqFxFkBotZHtqGnomwJakmdGp-qnlI1"
+  ],
+  "nextAction": "List Big/High and Small/High, then resolve each of the 165 null-folderId artist records to a source folder id, list every artist folder recursively for image counts, download each image by Drive id, verify MD5 and size, and import with scripts/import-drive-batch.py."
+}

@@ -76,7 +76,7 @@
       "scenes": 715,
       "gu": 217,
       "others": 134,
-      "locations": 93,
+      "locations": 94,
       "fan-takes": 91,
       "cultivation": 82,
       "beasts": 75,
@@ -88,9 +88,9 @@
     },
     "uncategorised": 0,
     "subjectKindConflicts": 0,
-    "subjectKindsResolved": 270,
-    "subjectsPendingReview": 98,
-    "recordsWithUnclassifiedSubject": 204,
+    "subjectKindsResolved": 288,
+    "subjectsPendingReview": 96,
+    "recordsWithUnclassifiedSubject": 194,
     "errors": 1,
     "warnings": 3
   },
@@ -145,133 +145,12 @@
     },
     {
       "kind": "subject-awaiting-review",
-      "subjects": 98,
-      "files": 204,
+      "subjects": 96,
+      "files": 194,
       "detail": "named subjects with no kind yet; see PENDING_SUBJECT_REVIEW"
     }
   ],
-  "info": [
-    {
-      "kind": "unplaced",
-      "file": "art-65d58833b913751a",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-ab437b813179da4f",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-79bbdda0d9e90ba9",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-3267924f8f608fa7",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-67507b721a57612c",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-4a2c3b50bd14a5a6",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-9a914c82f9314212",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-0adb298aa82cd148",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-5c74a5ce3b04e09d",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-ce464f6f8c10b9a5",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-51e50e6db3dc2b48",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-98b82dc99ecd1fdc",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-f6c344d38c1d00c7",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-59aeaf9184dfef0e",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b4647e5cdf8ba875",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-c3024ee6396292da",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-b1d33ed516352b82",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-5607d87135bab774",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-c3bbcf48ffb77880",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-2c85034c0085dd25",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-2aa837a6a96b7258",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-1c8af4dad31cfdca",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-dcd522ff36508c64",
-      "detail": "other/others with no subject; needs a review decision"
-    },
-    {
-      "kind": "unplaced",
-      "file": "art-bc1d60a835d39894",
-      "detail": "other/others with no subject; needs a review decision"
-    }
-  ],
+  "info": [],
   "subjectKindConflicts": [],
   "subjectsAwaitingReview": {
     "Air Bubble Fish": [
@@ -583,12 +462,6 @@
       "art-6285e2421122253a",
       "art-d54987458cdea112"
     ],
-    "Tie Ruo Nan": [
-      "art-fc6a4ad7d81fe6e8",
-      "art-70a4d9652cf64bec",
-      "art-bd7bb246e5878cca",
-      "art-91a44c5acc8c3cd1"
-    ],
     "Tie Xue Leng": [
       "art-0479d601af059f47"
     ],
@@ -638,14 +511,6 @@
     ],
     "Yao Huang": [
       "art-733c7cbb48502875"
-    ],
-    "Ying Wu Xie": [
-      "art-9a9c7b5fb987503b",
-      "art-d0e2f323862fceaa",
-      "art-0b0e78e96ac16715",
-      "art-22837c663732d18d",
-      "art-e72345c9063c200c",
-      "art-d210bccdc2e1b71f"
     ],
     "You Tian Guang": [
       "art-fd60991da23e9486",
