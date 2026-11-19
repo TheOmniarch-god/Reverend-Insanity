@@ -104467,6 +104467,36 @@
       "md5": "a50a39d1be2803254f80ee3ee827c4c4",
       "classificationEvidence": "provisional collection filename; individual image review pending",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-31dd23a0c2b3814a",
+      "title": "Fang Yuan and Bai Ning Bing (mb2f2m) (vet4te) (mb2f2m) (vet4te) (mb2f2m) (vet4te) (mb2f2m) (vet4te)",
+      "originalFilename": "Fang Yuan and Bai Ning Bing.png",
+      "artist": "artist-014",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1dpC-mCtHo6fsCGUoAWLk1q1exzpHWaZT",
+      "image": "/assets/collection/art-31dd23a0c2b3814a.webp",
+      "thumbnail": "/assets/collection/art-31dd23a0c2b3814a-thumb.webp",
+      "dimensions": [
+        1080,
+        1620
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "ec1db72760b46d5e613dcf48d5bce69a",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
     }
   ],
   "categories": [
