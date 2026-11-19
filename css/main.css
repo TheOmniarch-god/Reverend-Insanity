@@ -813,7 +813,9 @@ html[data-theme="dark"] .omni-art-light{display:none}
 .read-hero-bg{position:absolute;inset:-40px;z-index:-2;background-size:cover;background-position:center 30%;filter:blur(18px) saturate(1.5);transform:scale(1.1);opacity:.9}
 .read-hero-veil{position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 0%,rgba(255,250,240,.35) 0%,rgba(255,250,240,0) 60%),linear-gradient(180deg,rgba(250,244,232,.18) 0%,rgba(246,236,218,.42) 55%,rgba(240,228,206,.72) 100%)}
 .read-hero-body{position:relative;padding:1.9rem 1.6rem 1.6rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.55rem}
-.read-hero-cover{width:min(150px,44%);aspect-ratio:3/4;border-radius:12px;padding:4px;background:linear-gradient(145deg,#f3d88f 0%,#c99a3a 28%,#8a5a12 52%,#e9c765 78%,#fbe9ad 100%);box-shadow:0 22px 42px -12px rgba(40,18,0,.6),0 0 0 1px rgba(90,50,10,.25);margin-bottom:.5rem;transform:translateY(-4px)}
+.read-hero-cover{width:min(150px,44%);aspect-ratio:3/4;border-radius:12px;padding:4px;background:linear-gradient(145deg,#d98a8c 0%,#a12c2f 28%,#6d1416 52%,#b8434a 78%,#e8a9ab 100%);box-shadow:0 22px 42px -12px rgba(40,10,10,.6),0 0 0 1px rgba(90,18,20,.25);margin-bottom:.5rem;transform:translateY(-4px)}
+/* the foil edge is red in the light theme and gold on the dark one, like every other metallic edge here */
+html[data-theme="dark"] .read-hero-cover{background:linear-gradient(145deg,#f3d88f 0%,#c99a3a 28%,#8a5a12 52%,#e9c765 78%,#fbe9ad 100%);box-shadow:0 22px 42px -12px rgba(40,18,0,.6),0 0 0 1px rgba(90,50,10,.25)}
 .read-hero-cover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
 .read-hero-kicker{font-family:var(--tg-font-family-heading);font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:#9b2a2a;font-weight:700}
 .read-hero-title{margin:0;font-family:var(--tg-font-family-heading);font-size:clamp(1.45rem,3.2vw,1.85rem);font-weight:700;letter-spacing:.01em;color:#2a1a10;text-shadow:0 1px 0 rgba(255,255,255,.5)}
@@ -1278,7 +1280,7 @@ html[data-theme="dark"] .pf-chip{color:#c89a3e;border-color:rgba(200,154,62,.4);
 body:has(.art-viewer[open]){overflow:hidden}
 body.search-active::after{content:'';position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(5px);z-index:79}
 
-#search-suggest .s-thumb img{width:100%;height:100%;object-fit:cover;border-radius:6px}#search-suggest mark{background:none;color:#edc886;font-weight:700}#search-suggest .s-empty{padding:35px 20px;text-align:center}#search-suggest .s-thumb{display:grid;place-items:center}#search-box .search-suggest{max-height:65dvh}
+#search-suggest .s-thumb img{width:100%;height:100%;object-fit:cover;border-radius:6px}#search-suggest mark{background:none;color:#a12c2f;font-weight:700}#search-suggest .s-empty{padding:35px 20px;text-align:center}#search-suggest .s-thumb{display:grid;place-items:center}#search-box .search-suggest{max-height:65dvh}
 @media(max-width:800px){.collection-featured{grid-template-columns:repeat(3,minmax(0,1fr))}.collection-feature>img{width:100%;height:auto}.collection-subcategory-columns{columns:2}}
 @media(max-width:600px){.collection-featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.collection-feature strong{font-size:15px!important}.collection-feature>img{width:100%;height:auto;aspect-ratio:1}.collection-panel ul{font-size:16px}.collection-subcategory-columns{columns:1}.collection-card{flex-basis:calc(var(--art-ratio)*125px);min-width:85px}.collection-picture{height:180px}.collection-caption{padding:7px}.collection-caption h4{font-size:13px!important}.collection-caption p,.collection-caption small{font-size:11px}.art-viewer-stage{height:68dvh;padding:55px 8px 15px}.art-viewer-info{min-height:32dvh;padding:20px}.art-viewer-prev,.art-viewer-next{top:33dvh}.collection-heading>a{font-size:11px}}
 #search-close{position:absolute;right:12px;top:12px;width:42px;height:42px;border:0;background:transparent;color:#bdbdc8;font-size:32px;line-height:1;cursor:pointer}
@@ -1424,3 +1426,49 @@ html:not([data-theme="dark"]) .collection-tree-group h4 a,
 html:not([data-theme="dark"]) .collection-tree-group li a{color:var(--tg-color-link)}
 html:not([data-theme="dark"]) .collection-feature .collection-directory-mark{background:linear-gradient(145deg,#6d1416,#a12c2f);color:#fff4ea}
 html:not([data-theme="dark"]) .collection-caption p{color:#f0cdc9}
+
+/* Pass 35: gold is the dark theme's alone.
+   Light mode had gold in four places: the search pill (overridden twice, the
+   last override gold), the search panel's field text, keycap row and magnifier
+   glyph, the read-the-story cover's foil edge, and the category boxes' warm
+   borders. Each takes the site's own red here, so the light theme reads as one
+   palette. Everything below is scoped to light mode; the dark rules above it,
+   and the ring's gold gradient in the shell, are untouched. */
+html:not([data-theme="dark"]) #search-trigger{background:linear-gradient(180deg,#c2453f,#8e2622) !important;color:#fff4ea !important;border:1px solid rgba(120,20,20,.35) !important;box-shadow:0 2px 10px rgba(120,20,20,.22) !important}
+html:not([data-theme="dark"]) #search-box input{color:#2a1d12}
+html:not([data-theme="dark"]) #search-box input::placeholder{color:#8a6d3b}
+html:not([data-theme="dark"]) #search-box::before{background:#a12c2f}
+html:not([data-theme="dark"]) #search-box::after{color:#8a6d3b}
+html:not([data-theme="dark"]) #search-suggest:not(:has(*))::before{color:#2a1d12}
+html:not([data-theme="dark"]) #search-suggest:not(:has(*))::after{color:#8a6d3b}
+html:not([data-theme="dark"]) #search-suggest .s-kind,
+html:not([data-theme="dark"]) #search-suggest .s-empty{color:#8a6d3b}
+html:not([data-theme="dark"]) #search-suggest mark{color:#a12c2f}
+html:not([data-theme="dark"]) .wiki-view.is-index .portal-box{border-color:#e2cdcb}
+html:not([data-theme="dark"]) .wiki-view.is-index .portal-box h4{background:#f7ecea;border-bottom-color:#e2cdcb}
+html:not([data-theme="dark"]) .pf-chip{border-color:#e6c9c6}
+html:not([data-theme="dark"]) .tabs-wrap{border-bottom-color:#ecdbd9}
+html:not([data-theme="dark"]) .tab-arrow{background:#fbf1ef;border-color:#e6c9c6;color:#8e2622}
+html:not([data-theme="dark"]) .tab-arrow{background:#fbf1ef !important;border-color:#dcbcba !important;box-shadow:0 2px 6px rgba(90,20,20,.14);color:#8e2622 !important}
+html:not([data-theme="dark"]) .tab-arrow:hover:not(:disabled){background:#f6e2e0 !important}
+html:not([data-theme="dark"]) .portal-grid .open-tile .sq{border-color:#e2cdcb}
+/* The five remaining warm-brown accents the light theme still carried: the
+   artist placeholder tile's copper gradient and gold letter, the caption's gold
+   subtitle line, the sticky bar's and the empty-tile's warm borders, and the
+   neutral surface that was tinting tan. Warm beige surfaces stay -- they are the
+   paper the site is built on -- but every gold-brown accent is now red. */
+html:not([data-theme="dark"]){--tg-color-surface-5:#e9d5d1}
+html:not([data-theme="dark"]) .sticky-head{border-bottom-color:#e6c9c6}
+html:not([data-theme="dark"]) .collection-feature .collection-directory-mark{background:linear-gradient(145deg,#5d1214,#a12c2f);color:#f6d9d7}
+html:not([data-theme="dark"]) .collection-caption p{color:#f0cdc9}
+/* The shadowed borders finish the set: each rule below pairs with a light-theme
+   rule that sets the same property on the same element. */
+html:not([data-theme="dark"]) .portal-grid .open-tile .sq{border:1px dashed #e2cdcb;background:transparent}
+html:not([data-theme="dark"]) .sticky-head{border-bottom:1px solid #e6c9c6}
+html:not([data-theme="dark"]) .pf-chip{border:1px solid #e6c9c6}
+html:not([data-theme="dark"]) .wiki-view.is-index .portal-box{border:1px solid #e2cdcb}
+html:not([data-theme="dark"]) .wiki-view.is-index .portal-box h4{border-bottom:1px solid #e2cdcb}
+html:not([data-theme="dark"]) .tab-arrow{border:1px solid #dcbcba;background:#fbf1ef !important}
+html:not([data-theme="dark"]) .collection-tree-group,
+html:not([data-theme="dark"]) .collection-tree-group:last-child{border:1px solid #eccfcc;background:rgba(142,38,34,.035)}
+html:not([data-theme="dark"]) .collection-tree-group h4{border-bottom:1px solid #eccfcc}
