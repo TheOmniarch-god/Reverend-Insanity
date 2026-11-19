@@ -38,18 +38,28 @@ lines = queue.read_text().splitlines()
 header = lines[0].split('\t')
 assert header[:5] == ['n', 'id', 'artist', 'title', 'source_filename'], header
 rows = [dict(zip(header, line.split('\t'))) for line in lines[1:]]
-assert rows, 'the queue is empty'
 
 # 1. Nothing already named may be queued: it would waste a reviewer's time.
 named = [r for r in rows if by_id[r['id']].get('subjects')]
 assert not named, f'{len(named)} queued records already have a subject: {[r["id"] for r in named[:3]]}'
+
+# The queue is now empty, and that is the success state, not a broken run: every
+# record carries a subject. The remaining checks are about the queue's shape, so
+# they run when there is a queue to check, and the closing assertion pins the
+# reason this file can be empty without the guard going quiet.
+if not rows:
+    unnamed = [f['id'] for f in catalogue['files'] if not f.get('subjects')]
+    assert not unnamed, f'the queue is empty but {len(unnamed)} records are unnamed: {unnamed[:5]}'
+    print('PASS: no record is unnamed, so the review queue is empty; '
+          'the clustering checks are pinned on the human-confirmed pairs below')
+    rows = []
 
 # 2. Numbers are unique and contiguous, and the template agrees row for row.
 numbers = [int(r['n']) for r in rows]
 assert numbers == list(range(1, len(rows) + 1)), 'tile numbers are not 1..n in order'
 
 decisions = [json.loads(line) for line in template.read_text().splitlines() if line.strip()]
-assert decisions, 'the template is empty'
+assert decisions or not rows, 'the template is empty'
 # One decision per group: a single-tile group is one row, and a group of six
 # near-identical pictures is still one row naming all six.
 singles = sum(1 for d in decisions if len(d['ids']) == 1)

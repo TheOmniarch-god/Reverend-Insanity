@@ -1,12 +1,12 @@
 {
   "summary": {
     "scope": "Record/asset consistency only. Not an authorship, subject-correctness, rights or placement audit.",
-    "artists": 228,
-    "records": 2905,
+    "artists": 248,
+    "records": 3560,
     "gated": 25,
     "excludedSourcesRefused": 2,
-    "referencedDerivatives": 5810,
-    "derivativesOnDisk": 5810,
+    "referencedDerivatives": 7120,
+    "derivativesOnDisk": 7120,
     "orphanDerivatives": 0,
     "recordsPerArtist": {
       "artist-099": 415,
@@ -22,32 +22,43 @@
       "artist-100": 92,
       "artist-108": 79,
       "artist-111": 74,
+      "artist-133": 74,
       "artist-114": 68,
       "artist-097": 67,
+      "artist-132": 65,
       "artist-103": 63,
       "artist-121": 58,
       "artist-110": 55,
       "artist-139": 51,
+      "artist-135": 51,
       "artist-118": 42,
       "artist-119": 41,
       "artist-115": 40,
       "artist-124": 40,
       "artist-113": 39,
+      "artist-136": 39,
       "artist-120": 38,
       "artist-117": 37,
+      "artist-134": 37,
       "artist-109": 34,
       "artist-122": 34,
+      "artist-243": 34,
+      "artist-137": 33,
       "artist-125": 32,
+      "artist-240": 32,
+      "artist-138": 28,
       "artist-107": 27,
       "artist-151": 25,
       "artist-168": 24,
       "artist-163": 23,
       "artist-145": 20,
+      "artist-223": 20,
       "artist-141": 19,
       "artist-148": 18,
       "artist-162": 18,
       "artist-155": 17,
       "artist-160": 17,
+      "artist-221": 17,
       "artist-149": 16,
       "artist-165": 15,
       "artist-166": 15,
@@ -64,25 +75,134 @@
       "artist-143": 7,
       "artist-152": 7,
       "artist-170": 6,
+      "artist-055": 6,
+      "artist-241": 6,
+      "artist-225": 6,
       "artist-153": 5,
       "artist-158": 5,
       "artist-161": 5,
+      "artist-011": 5,
+      "artist-068": 5,
+      "artist-064": 5,
+      "artist-077": 5,
       "artist-142": 4,
       "artist-159": 4,
-      "artist-157": 3
+      "artist-234": 4,
+      "artist-023": 4,
+      "artist-027": 4,
+      "artist-088": 4,
+      "artist-247": 4,
+      "artist-003": 4,
+      "artist-226": 4,
+      "artist-157": 3,
+      "artist-032": 3,
+      "artist-073": 3,
+      "artist-061": 3,
+      "artist-051": 3,
+      "artist-047": 3,
+      "artist-237": 3,
+      "artist-244": 3,
+      "artist-019": 3,
+      "artist-005": 3,
+      "artist-246": 3,
+      "artist-053": 3,
+      "artist-052": 3,
+      "artist-229": 3,
+      "artist-082": 3,
+      "artist-079": 3,
+      "artist-007": 3,
+      "artist-065": 3,
+      "artist-067": 3,
+      "artist-031": 3,
+      "artist-037": 3,
+      "artist-075": 2,
+      "artist-048": 2,
+      "artist-036": 2,
+      "artist-248": 2,
+      "artist-096": 2,
+      "artist-090": 2,
+      "artist-058": 2,
+      "artist-059": 2,
+      "artist-078": 2,
+      "artist-095": 2,
+      "artist-239": 2,
+      "artist-070": 2,
+      "artist-093": 2,
+      "artist-230": 2,
+      "artist-009": 2,
+      "artist-057": 2,
+      "artist-046": 2,
+      "artist-045": 2,
+      "artist-086": 2,
+      "artist-050": 2,
+      "artist-042": 2,
+      "artist-038": 2,
+      "artist-236": 2,
+      "artist-035": 2,
+      "artist-017": 1,
+      "artist-028": 1,
+      "artist-085": 1,
+      "artist-080": 1,
+      "artist-056": 1,
+      "artist-054": 1,
+      "artist-040": 1,
+      "artist-006": 1,
+      "artist-002": 1,
+      "artist-008": 1,
+      "artist-001": 1,
+      "artist-238": 1,
+      "artist-094": 1,
+      "artist-092": 1,
+      "artist-087": 1,
+      "artist-242": 1,
+      "artist-071": 1,
+      "artist-245": 1,
+      "artist-091": 1,
+      "artist-231": 1,
+      "artist-235": 1,
+      "artist-074": 1,
+      "artist-063": 1,
+      "artist-039": 1,
+      "artist-025": 1,
+      "artist-049": 1,
+      "artist-066": 1,
+      "artist-062": 1,
+      "artist-084": 1,
+      "artist-060": 1,
+      "artist-014": 1,
+      "artist-081": 1,
+      "artist-024": 1,
+      "artist-076": 1,
+      "artist-072": 1,
+      "artist-041": 1,
+      "artist-010": 1,
+      "artist-089": 1,
+      "artist-004": 1,
+      "artist-033": 1,
+      "artist-044": 1,
+      "artist-233": 1,
+      "artist-030": 1,
+      "artist-069": 1,
+      "artist-043": 1,
+      "artist-034": 1,
+      "artist-022": 1,
+      "artist-029": 1,
+      "artist-083": 1,
+      "artist-026": 1,
+      "artist-013": 1
     },
     "recordsPerCategory": {
-      "characters": 2141,
-      "scenes": 715,
-      "gu": 217,
-      "others": 134,
-      "locations": 94,
-      "fan-takes": 91,
-      "cultivation": 82,
-      "beasts": 75,
+      "characters": 2738,
+      "scenes": 728,
+      "gu": 230,
+      "others": 159,
+      "locations": 124,
+      "fan-takes": 118,
+      "beasts": 85,
+      "cultivation": 83,
       "ai": 51,
       "gu-houses": 21,
-      "volumes": 19,
+      "volumes": 21,
       "legends": 4,
       "objects": 1
     },
@@ -90,26 +210,11 @@
     "subjectKindConflicts": 0,
     "subjectKindsResolved": 288,
     "subjectsPendingReview": 96,
-    "recordsWithUnclassifiedSubject": 194,
-    "errors": 1,
-    "warnings": 3
+    "recordsWithUnclassifiedSubject": 210,
+    "errors": 0,
+    "warnings": 2
   },
-  "errors": [
-    {
-      "kind": "derivative-larger-than-source",
-      "file": "art-6fa0b27dd7e62bdd",
-      "detail": {
-        "recorded": [
-          1080,
-          1920
-        ],
-        "derivative": [
-          1920,
-          1080
-        ]
-      }
-    }
-  ],
+  "errors": [],
   "warnings": [
     {
       "kind": "aspect-mismatch",
@@ -128,29 +233,139 @@
       }
     },
     {
-      "kind": "aspect-mismatch",
-      "file": "art-6fa0b27dd7e62bdd",
-      "detail": {
-        "recorded": [
-          1080,
-          1920
-        ],
-        "derivative": [
-          1920,
-          1080
-        ],
-        "recordedRatio": 0.5625,
-        "derivativeRatio": 1.7778
-      }
-    },
-    {
       "kind": "subject-awaiting-review",
       "subjects": 96,
-      "files": 194,
+      "files": 210,
       "detail": "named subjects with no kind yet; see PENDING_SUBJECT_REVIEW"
     }
   ],
-  "info": [],
+  "info": [
+    {
+      "kind": "unplaced",
+      "file": "art-cd194582b293985c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-315bf60fefbac2e8",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-758ccfa3d724b790",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-465ed0c31570dc7c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-d1fbc00badf7b3a2",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-9d7eed52fa5f3757",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-19c7e9e9cb86d9a1",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-6e2df4c43d2d3bdb",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-207001dce7925bc4",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b96ded3ceeb9d01f",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-00e5d840f307821d",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-4d798e2314619df2",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-3523b2832253207e",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-0a01e83c86294e68",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ed34d5439f191555",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-b621da658968132a",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-35d88b5dd4d97458",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-a5186e269399b777",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-d6a77e5a3a1b44dd",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-dc917e19c95de647",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-49d84aec6a9eda1c",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-ff980b9efd7331f4",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-3a62a2c3d4b8b533",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-8772fd36792bea83",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-c7805c0d714015da",
+      "detail": "other/others with no subject; needs a review decision"
+    }
+  ],
   "subjectKindConflicts": [],
   "subjectsAwaitingReview": {
     "Air Bubble Fish": [
@@ -192,7 +407,10 @@
       "art-bd64b84dbacbbcb1",
       "art-654a37926473acae",
       "art-f61e5a2770acbb22",
-      "art-d57c6694269b1870"
+      "art-d57c6694269b1870",
+      "art-24f4bf9b791b8490",
+      "art-addf34c41e3c0993",
+      "art-a9826f82ffa5aec0"
     ],
     "Divine Hedgehog": [
       "art-e3b0871b01408fff"
@@ -298,7 +516,10 @@
       "art-e38358fe62d25a75",
       "art-10b6d8e0c0cf1f69",
       "art-11acba4b6f3082e1",
-      "art-a844a6e341c948ee"
+      "art-a844a6e341c948ee",
+      "art-84dc771c937c7298",
+      "art-dfcb9cfbbe08cb8c",
+      "art-e9a6aebec0f8759b"
     ],
     "Li Shan": [
       "art-01db264f8098cfa3",
@@ -352,7 +573,9 @@
       "art-6ceedf701b66d21f",
       "art-e6cac7f2392f1f36",
       "art-a6577d8b863b418f",
-      "art-c23192539217f589"
+      "art-c23192539217f589",
+      "art-423bb30d9cbc5e7d",
+      "art-5c918e8d55b69aff"
     ],
     "Myriad Eyes Clear Bull": [
       "art-15cf8dcbbc5e3289"
@@ -375,10 +598,15 @@
     ],
     "Prince Feng Xian": [
       "art-d222b8f3d6554ddf",
-      "art-7c69d544fd275083"
+      "art-7c69d544fd275083",
+      "art-159502b4f5076bd3"
     ],
     "Qi Jue": [
-      "art-5e85ab6917bffdd5"
+      "art-5e85ab6917bffdd5",
+      "art-8c5d6c3fca457e57",
+      "art-6543afa2114ef321",
+      "art-05682b4ce9e1778f",
+      "art-b81c832125241dcc"
     ],
     "Qi Sea Ancestor": [
       "art-e86753cd254542d1",
@@ -498,7 +726,10 @@
     ],
     "Wu Du Xiu": [
       "art-2c765638f064d6ca",
-      "art-9ea65a9689454eb4"
+      "art-9ea65a9689454eb4",
+      "art-17a3caa00ce7f678",
+      "art-656a6b7a9776876c",
+      "art-c513fb82b53049ff"
     ],
     "Xiao Mang": [
       "art-0a15e6639c9a6f79"

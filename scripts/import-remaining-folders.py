@@ -129,9 +129,21 @@ def artwork_id(source_id, used):
 
 
 def identify(path):
+    """The size the picture is displayed at, which is the size after rotation.
+
+    A phone photo often stores its pixels one way round and an EXIF orientation
+    that turns them. Both derivatives are written with -auto-orient, so recording
+    the raw pixel count here would describe a picture this collection never shows:
+    the verifier then sees a derivative larger than its source, and the gallery
+    lays the plate out along the wrong axis. Orientation 5-8 swap the axes.
+    """
     out = subprocess.check_output(
-        ['identify', '-format', '%w %h', str(path) + '[0]'], text=True).strip()
-    w, h = (int(x) for x in out.split()[:2])
+        ['identify', '-format', '%w %h %[orientation]', str(path) + '[0]'],
+        text=True).strip().split()
+    w, h = int(out[0]), int(out[1])
+    orientation = out[2] if len(out) > 2 else 'Undefined'
+    if orientation in ('LeftTop', 'RightTop', 'RightBottom', 'LeftBottom'):
+        w, h = h, w
     return [w, h]
 
 

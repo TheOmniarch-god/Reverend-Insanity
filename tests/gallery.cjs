@@ -73,7 +73,7 @@ for(const a of w.document.querySelectorAll('.collection-tree-group a[href^="/wik
 assert(!w.document.querySelector('.art-intro'),'old large intro removed');
 assert(!w.document.querySelector('.collection-panel small'),'No import-count clutter in category headings');
 assert(!w.document.querySelector('.collection-pending'),'No repeated review-status labels on index');
-render('gallery-artists');assert.equal(w.document.querySelectorAll('.collection-letter li').length,228);
+render('gallery-artists');assert.equal(w.document.querySelectorAll('.collection-letter li').length,248);
 $('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-letter li').length,1);
 render('gallery-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,w.GZR_GALLERY.files.length);assert.equal(w.OMNIARCH_ARTICLES['gallery-recent'].t,'Recent uploads','sub-page registered as Recent uploads');
 $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
@@ -183,11 +183,18 @@ assert($('.art-viewer-stage img').alt.includes('Fang Yuan and Treasure lotus'));
 $('.art-viewer [data-view-next]').click();assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan and Xie Han Mo');
 $('.art-viewer [data-view-close]').click();assert(!$('.art-viewer'));assert(creatorCard.isConnected);assert.equal(w.document.activeElement,creatorCard);
 render('gallery-file-art-f840d2230087fb37');assert.equal($('.collection-detail h3').textContent,'Bai Ning Bing');assert(/Related subjects · provisional/.test($('.collection-detail').textContent));
+const PENDING_SUBJECT_IDS=new Set(fs.readFileSync('research/art/manifest/identification-pending-2026-11-16.jsonl','utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l).id));
 render('gallery-file-art-a05bc6fee7c8ef8c');assert.equal($('.collection-detail h3').textContent,'Page 2');assert(/Creator’s project: Spectral Soul memories manga part 1/.test($('.collection-detail').textContent));
 assert(/may still be provisional/.test($('.collection-detail').parentElement.textContent));
 render('gallery-file-art-a59dccf8ae1ad167');const unknown=w.GZR_GALLERY.files.find(f=>f.id==='art-a59dccf8ae1ad167');
 if(!unknown.subjects.length)assert(/Artwork title not yet identified/.test($('.collection-detail h3').textContent));
-const noSubject=w.GZR_GALLERY.files.find(f=>!f.creatorTitle && !f.subjects.length && !f.collectionSeries);render('gallery-file-'+noSubject.id);assert.equal($('.collection-detail h3').textContent,'Artwork title not yet identified');
+// The naming sweep left no plate blank. Importing a new collection can, until
+// its own naming pass runs, so this guards the set that is already named: a
+// reviewed record may not lose its subject, and any blank must be one of the
+// plates the catalogue has flagged as awaiting review rather than an oversight.
+const unnamed=w.GZR_GALLERY.files.filter(f=>!f.subjects.length);
+for(const f of unnamed)assert(PENDING_SUBJECT_IDS.has(f.id),'unnamed plate must be on the review list: '+f.id);
+assert.equal(unnamed.filter(f=>!PENDING_SUBJECT_IDS.has(f.id)).length,0,'no record is left unnamed without review');
 render('gallery-file-art-e913e06496c9ce59');assert.equal($('.collection-detail h3').textContent,'Frost Jade peacock');assert(/freeing the Imperial Court land spirit/.test($('.collection-scene-context').textContent));assert(/not independently checked/.test($('.collection-scene-context').textContent));
 render('gallery-file-art-c4a32be6a75e5b11');assert.equal($('.collection-detail h3').textContent,'Spring Autumn Cicada design');assert(/Creator’s project: River of time/.test($('.collection-detail').textContent));
 render('gallery-file-art-3249da7e2235d5bb');assert.equal($('.collection-detail h3').textContent,'Spectral Soul Past Manhua');assert(/Collection series label · unverified/.test($('.collection-detail').textContent));assert(/not necessarily the exact moment/.test($('.collection-detail').textContent));assert(!$('.collection-creator-source'));
@@ -380,7 +387,7 @@ assert(!w4.localStorage.getItem('ri-gallery-mature'),'switching the tier off cle
 rN('gallery-mature');
 assert(!N('.collection-card-mature .is-revealed'),'switching off re-blurs the tile');
 w4.close();
-console.log('PASS: category hub, all 228 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; NSFW tier blurs, opens on tap, and forgets on reload');
+console.log('PASS: category hub, all 248 artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; NSFW tier blurs, opens on tap, and forgets on reload');
 
 // --- Shared source titles, queued collections and private filenames ---
 const domQ=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery/',pretendToBeVisual:true}),w6=domQ.window;
