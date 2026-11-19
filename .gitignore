@@ -7,3 +7,6 @@ __pycache__/
 # Generated contact sheets: regenerable with scripts/review-sheets.py, and the
 # queue TSV beside them records exactly what each run covered.
 research/art/manifest/review-sheets/*.png
+
+# Vendored tooling for the page guards (jsdom for tests/gallery.cjs); never shipped.
+node_modules/
