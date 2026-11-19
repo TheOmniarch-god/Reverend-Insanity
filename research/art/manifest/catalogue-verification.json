@@ -2,11 +2,11 @@
   "summary": {
     "scope": "Record/asset consistency only. Not an authorship, subject-correctness, rights or placement audit.",
     "artists": 248,
-    "records": 3560,
+    "records": 3665,
     "gated": 25,
     "excludedSourcesRefused": 2,
-    "referencedDerivatives": 7120,
-    "derivativesOnDisk": 7120,
+    "referencedDerivatives": 7330,
+    "derivativesOnDisk": 7330,
     "orphanDerivatives": 0,
     "recordsPerArtist": {
       "artist-099": 415,
@@ -29,6 +29,8 @@
       "artist-103": 63,
       "artist-121": 58,
       "artist-110": 55,
+      "artist-131": 53,
+      "artist-130": 52,
       "artist-139": 51,
       "artist-135": 51,
       "artist-118": 42,
@@ -192,12 +194,12 @@
       "artist-013": 1
     },
     "recordsPerCategory": {
-      "characters": 2738,
+      "characters": 2842,
       "scenes": 728,
-      "gu": 230,
-      "others": 159,
+      "gu": 232,
+      "others": 160,
       "locations": 124,
-      "fan-takes": 118,
+      "fan-takes": 120,
       "beasts": 85,
       "cultivation": 83,
       "ai": 51,
@@ -363,6 +365,11 @@
     {
       "kind": "unplaced",
       "file": "art-c7805c0d714015da",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-43f1b59cc4a553ce",
       "detail": "other/others with no subject; needs a review decision"
     }
   ],
