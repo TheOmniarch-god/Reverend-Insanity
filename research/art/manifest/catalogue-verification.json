@@ -2,11 +2,11 @@
   "summary": {
     "scope": "Record/asset consistency only. Not an authorship, subject-correctness, rights or placement audit.",
     "artists": 248,
-    "records": 3745,
+    "records": 3866,
     "gated": 25,
     "excludedSourcesRefused": 2,
-    "referencedDerivatives": 7490,
-    "derivativesOnDisk": 7490,
+    "referencedDerivatives": 7732,
+    "derivativesOnDisk": 7732,
     "orphanDerivatives": 0,
     "recordsPerArtist": {
       "artist-099": 415,
@@ -26,6 +26,7 @@
       "artist-114": 68,
       "artist-097": 67,
       "artist-132": 65,
+      "artist-126": 64,
       "artist-103": 63,
       "artist-121": 58,
       "artist-110": 55,
@@ -34,6 +35,7 @@
       "artist-128": 52,
       "artist-139": 51,
       "artist-135": 51,
+      "artist-200": 47,
       "artist-118": 42,
       "artist-119": 41,
       "artist-115": 40,
@@ -71,6 +73,7 @@
       "artist-144": 11,
       "artist-146": 11,
       "artist-156": 10,
+      "artist-127": 10,
       "artist-147": 9,
       "artist-169": 9,
       "artist-154": 8,
@@ -196,12 +199,12 @@
       "artist-013": 1
     },
     "recordsPerCategory": {
-      "characters": 2914,
-      "scenes": 728,
-      "gu": 232,
-      "others": 168,
+      "characters": 3034,
+      "scenes": 729,
+      "gu": 234,
+      "others": 169,
       "locations": 124,
-      "fan-takes": 120,
+      "fan-takes": 123,
       "beasts": 85,
       "cultivation": 83,
       "ai": 51,
@@ -412,6 +415,11 @@
     {
       "kind": "unplaced",
       "file": "art-1341a9f7200f4dd1",
+      "detail": "other/others with no subject; needs a review decision"
+    },
+    {
+      "kind": "unplaced",
+      "file": "art-5ae0ea6d638c8e50",
       "detail": "other/others with no subject; needs a review decision"
     }
   ],
