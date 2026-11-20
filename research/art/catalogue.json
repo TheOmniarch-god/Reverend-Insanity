@@ -63617,8 +63617,6 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
-      "exactDerivativeAliasOf": "art-6c39a562cf64a7e0",
-      "aliasEvidence": "byte-identical source file; same MD5 and size",
       "aliasSourceIds": [
         "1yChFMO-4ykJ_kY4e1Sl51IDdzSq9dH52"
       ]
@@ -97220,13 +97218,15 @@
     },
     {
       "id": "art-cd194582b293985c",
-      "title": "Spectral Sopul 3",
+      "title": "Spectral Soul 3",
       "originalFilename": "Spectral Sopul 3.webp",
       "artist": "artist-135",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -97245,7 +97245,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "5ebf7b007c4c5eba0e48176914fd21f9",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; black-maned figure with red eyes on a blood-red field; 'Sopul' is the filename's misspelling",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -97992,7 +97992,7 @@
       "originalFilename": "Embroidered Tower Cannot Block the Demonic Might (p3).webp",
       "artist": "artist-133",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -98013,7 +98013,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "58105acc7d04f4089db20e012655bdf4",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; an immortal's red eye and a white-bearded elder over a cloud-borne vessel; the source names the scene, not a figure",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -98438,7 +98438,7 @@
       "originalFilename": "Fate War.jfif",
       "artist": "artist-138",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -98459,7 +98459,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "14e56d83ccf683b3928827e1d0570bf6",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; immortal silhouettes inside a firestorm; the filename names the war and no face in it is identifiable",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -99172,11 +99172,11 @@
     },
     {
       "id": "art-465ed0c31570dc7c",
-      "title": "Untitled study from the 菩提 collection",
+      "title": "Battlefield killer move — plate 1",
       "originalFilename": "6.webp",
       "artist": "artist-133",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -99197,16 +99197,16 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "3db97de0caabe75d7f684b350ee458c3",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
       "id": "art-d1fbc00badf7b3a2",
-      "title": "Untitled study from the 菩提 collection — copy 2",
+      "title": "Battlefield killer move — plate 3",
       "originalFilename": "3.webp",
       "artist": "artist-133",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -99227,7 +99227,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "ee8d47b3f57b64e6da34bf1a9294c165",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -100622,11 +100622,11 @@
     },
     {
       "id": "art-9d7eed52fa5f3757",
-      "title": "Untitled study from the 菩提 collection — copy 3",
+      "title": "Battlefield killer move — plate 4",
       "originalFilename": "4.webp",
       "artist": "artist-133",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -100647,7 +100647,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "d25f9d562efe2c507d29c1c79c4410c5",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -102335,7 +102335,7 @@
       "originalFilename": "Sovereign Immortal Fetus Body.jpg",
       "artist": "artist-243",
       "categories": [
-        "others"
+        "gu"
       ],
       "subjects": [],
       "format": "illustration",
@@ -102356,7 +102356,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "b78b3680d69d926bc688f6e5022133ec",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -102554,13 +102554,15 @@
     },
     {
       "id": "art-6e2df4c43d2d3bdb",
-      "title": "Regret Pavilion",
+      "title": "Imperfection Regret Pavilion",
       "originalFilename": "Regret Pavilion.jfif",
       "artist": "artist-138",
       "categories": [
-        "others"
+        "gu-houses"
       ],
-      "subjects": [],
+      "subjects": [
+        "Imperfection Regret Pavilion"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -102579,7 +102581,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "29729432cf08b7e08ada0b8409f58ce0",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; ornate pavilion between two great beasts, the way this artist draws the pavilion",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -102782,7 +102784,7 @@
       "originalFilename": "Embroidered Tower Cannot Block the Demonic Might (p2).webp",
       "artist": "artist-133",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -102803,7 +102805,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "3a71fde602fa24d66ee3cc9c450626c6",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; an immortal's red eye and a white-bearded elder over a cloud-borne vessel; the source names the scene, not a figure",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -103135,11 +103137,11 @@
     },
     {
       "id": "art-b96ded3ceeb9d01f",
-      "title": "Untitled study from the 菩提 collection — copy 4",
+      "title": "Battlefield killer move — plate 2",
       "originalFilename": "2.webp",
       "artist": "artist-133",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -103160,18 +103162,21 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "dac7187d711b07718c915fc3eebf4918",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
       "id": "art-00e5d840f307821d",
-      "title": "Untitled study from the 菩提 collection — copy 5",
+      "title": "Bai Ning Bing and Hei Lou Lan with the fairy envoys",
       "originalFilename": "1.webp",
       "artist": "artist-133",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bai Ning Bing",
+        "Hei Lou Lan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -103190,7 +103195,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "f30da3a2d4f98585018a00fca64d6cc2",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; four women in a row and two of them sealed by the artist: 白凝冰 (Bai Ning Bing) and 黑楼兰 (Hei Lou Lan). The other seals name fairy envoys the catalogue has no entry for, so only the two I could match are claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -103419,11 +103424,11 @@
     },
     {
       "id": "art-4d798e2314619df2",
-      "title": "Embroidered Tower Cannot Block the Demonic Might — part 1",
+      "title": "Battlefield killer move — plate 6",
       "originalFilename": "Embroidered Tower Cannot Block the Demonic Might (p1).webp",
       "artist": "artist-133",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -103444,7 +103449,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "1dd92a67f7288b0b6a31819ca5ee9f8c",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -104288,11 +104293,11 @@
     },
     {
       "id": "art-3523b2832253207e",
-      "title": "Untitled study from the 菩提 collection — copy 6",
+      "title": "Battlefield killer move — plate 5",
       "originalFilename": "5.webp",
       "artist": "artist-133",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -104313,7 +104318,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "e1d8d1217fbaa98ca342c539b086c943",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -106399,7 +106404,7 @@
       "originalFilename": "Sovereign Immortal Fetus Body 2 (p2).jpg",
       "artist": "artist-243",
       "categories": [
-        "others"
+        "gu"
       ],
       "subjects": [],
       "format": "illustration",
@@ -106420,7 +106425,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "6608dcb2ed4cdf9efa5bddd07de40646",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -106429,7 +106434,7 @@
       "originalFilename": "Sovereign Immortal Fetus Body 2 (p1).jpg",
       "artist": "artist-243",
       "categories": [
-        "others"
+        "gu"
       ],
       "subjects": [],
       "format": "illustration",
@@ -106450,7 +106455,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "cee2a46d393d9b02ab3ef64878fcaf7a",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -110220,13 +110225,15 @@
     },
     {
       "id": "art-b621da658968132a",
-      "title": "Myriad Dragon! — part 1",
+      "title": "Myriad Dragon — part 1",
       "originalFilename": "Myriad Dragon! (p1).webp",
       "artist": "artist-137",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -110245,7 +110252,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "ad87ccebbbbd1230ef6f3a9b784f23bd",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the plate carries 万我 (myriad selves) over the same long-haired man this folder draws throughout",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -110671,13 +110678,15 @@
     },
     {
       "id": "art-35d88b5dd4d97458",
-      "title": "Duke Log",
+      "title": "Duke Long",
       "originalFilename": "Duke Log.jfif",
       "artist": "artist-138",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -110696,7 +110705,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "f0deb44d19e9ecd908efcf451bb7d169",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; armoured, purple-maned man wearing a dragon crown; 'Duke Log' is the filename's spelling",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -110765,13 +110774,15 @@
     },
     {
       "id": "art-a5186e269399b777",
-      "title": "Myriad Dragon! — part 2",
+      "title": "Myriad Dragon — part 2",
       "originalFilename": "Myriad Dragon! (p2).webp",
       "artist": "artist-137",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -110790,7 +110801,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "b7d822146d59d8f84b0bfd9ea44d539c",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the plate carries 万我 (myriad selves) over the same long-haired man this folder draws throughout",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -110927,13 +110938,15 @@
     },
     {
       "id": "art-d6a77e5a3a1b44dd",
-      "title": "Fag Yuan's life",
+      "title": "Fang Yuan's life",
       "originalFilename": "Fag Yuan's life.PNG",
       "artist": "artist-011",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -110952,7 +110965,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "e1861864b77f82bd9dc47f311d61e0a6",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; a row of the same long-haired man's expressions; the filename calls the set Fang Yuan's life",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -110990,13 +111003,15 @@
     },
     {
       "id": "art-dc917e19c95de647",
-      "title": "Hu Immortal (idk)",
+      "title": "Hu Immortal",
       "originalFilename": "Hu Immortal (idk).webp",
       "artist": "artist-221",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Little Hu"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -111015,7 +111030,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "5b06b402eaa6d1843269c6b57405859f",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; blonde, fox-eared immortal; Hu Immortal is Little Hu's immortal form, which the filename already named",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -111710,7 +111725,7 @@
       "originalFilename": "Angry Bird (p2).webp",
       "artist": "artist-137",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -111731,7 +111746,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "637d142bb4ec4ebe11a04e85a73895fc",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the plate writes 愤怒的小鸟 ('angry little bird') and shows a wild-haired figure in a dust cloud; the text is a joke title, not a name",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -112065,7 +112080,7 @@
       "originalFilename": "Angry Bird (p1).webp",
       "artist": "artist-137",
       "categories": [
-        "others"
+        "scenes"
       ],
       "subjects": [],
       "format": "illustration",
@@ -112086,7 +112101,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "27c1fbc09fa64d1f3ba5c1fff46bbd2d",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the plate writes 愤怒的小鸟 ('angry little bird') and shows a wild-haired figure in a dust cloud; the text is a joke title, not a name",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -112191,13 +112206,15 @@
     },
     {
       "id": "art-3a62a2c3d4b8b533",
-      "title": "Fag Yuan 2",
+      "title": "Fang Yuan 2",
       "originalFilename": "Fag Yuan 2.png",
       "artist": "artist-236",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -112216,7 +112233,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "184317e70fe7510229eaedf43a202fc6",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; red-eyed figure behind an ink-brushed mask; 'Fag Yuan' is the filename's misspelling of Fang Yuan",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -113010,13 +113027,15 @@
     },
     {
       "id": "art-8772fd36792bea83",
-      "title": "Fang Yuans life",
+      "title": "Fang Yuan's life",
       "originalFilename": "Fang Yuans life.jfif",
       "artist": "artist-077",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -113035,7 +113054,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "7d841aaa72f0bfa8fc270345776d995c",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; black-and-white strip of one long-haired man at several ages; the filename names him",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -113334,13 +113353,15 @@
     },
     {
       "id": "art-c7805c0d714015da",
-      "title": "Shadowl Sect",
+      "title": "Shadow Sect",
       "originalFilename": "Shadowl Sect.png",
       "artist": "artist-090",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Shadow Sect"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -113359,7 +113380,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "b9ef656b33beb35780e71425dec0ed24",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; red banner with a horned white figure, a red-haired man and dark-clad followers; the filename names the faction",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -113562,9 +113583,11 @@
       "originalFilename": "Maid Yuan.jfif",
       "artist": "artist-130",
       "categories": [
-        "others"
+        "fan-takes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -113583,7 +113606,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "102f0af52499f7a0c11c5cbddbd0a88d",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; Fang Yuan in a maid's headdress holding a placard that reads 那咋了 ('and so what?')",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -117137,13 +117160,15 @@
     },
     {
       "id": "art-5ebf4812678a9a43",
-      "title": "Sif 4",
+      "title": "Sovereign Immortal Fetus Body 4",
       "originalFilename": "SIF 4.jpeg",
       "artist": "artist-129",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -117162,7 +117187,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "aae1aab7976e0ab727b519b2641404d5",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -118031,7 +118056,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "7021569b50e1b41d95e9d23e1e6a2629",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; profile studies of a pale man and a dark-haired one; neither is named on the plate and the filename's word for the pair is the only name, so nobody is claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -118132,13 +118157,15 @@
     },
     {
       "id": "art-a1f8f8e661b09307",
-      "title": "Sif 3",
+      "title": "Sovereign Immortal Fetus Body 3",
       "originalFilename": "SIF 3.jpeg",
       "artist": "artist-129",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -118157,18 +118184,20 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "56d1396f527070e8e9f1fa7038ee4595",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
       "id": "art-d8555b5dd46434ed",
-      "title": "Sif 2",
+      "title": "Sovereign Immortal Fetus Body 2",
       "originalFilename": "SIF 2.jpeg",
       "artist": "artist-129",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -118187,7 +118216,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "d2ff74a2a820034840325de342138608",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -118802,13 +118831,15 @@
     },
     {
       "id": "art-3b4aa9766945a6d4",
-      "title": "SIF",
+      "title": "Sovereign Immortal Fetus Body",
       "originalFilename": "SIF.jpeg",
       "artist": "artist-129",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -118827,7 +118858,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "ca4b442bbaacb9ad4a8646b95975aa52",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -118896,13 +118927,16 @@
     },
     {
       "id": "art-04b9435643700005",
-      "title": "Shaodw Sect — part 3",
+      "title": "Bai Ning Bing and Hei Lou Lan with the fairy envoys — part 3",
       "originalFilename": "Shaodw Sect (p3).webp",
       "artist": "artist-128",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bai Ning Bing",
+        "Hei Lou Lan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -118921,18 +118955,21 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "70af62f72f049dab35a68c078b843bc8",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; four women in a row and two of them sealed by the artist: 白凝冰 (Bai Ning Bing) and 黑楼兰 (Hei Lou Lan). The other seals name fairy envoys the catalogue has no entry for, so only the two I could match are claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
       "id": "art-111ccd499a86aad8",
-      "title": "Shaodw Sect — part 2",
+      "title": "Bai Ning Bing and Hei Lou Lan with the fairy envoys — part 2",
       "originalFilename": "Shaodw Sect (p2).webp",
       "artist": "artist-128",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bai Ning Bing",
+        "Hei Lou Lan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -118951,18 +118988,21 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "d6f39c59ae7ec93940790ae27bb00007",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; four women in a row and two of them sealed by the artist: 白凝冰 (Bai Ning Bing) and 黑楼兰 (Hei Lou Lan). The other seals name fairy envoys the catalogue has no entry for, so only the two I could match are claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
       "id": "art-1341a9f7200f4dd1",
-      "title": "Shaodw Sect — part 1",
+      "title": "Bai Ning Bing and Hei Lou Lan with the fairy envoys — part 1",
       "originalFilename": "Shaodw Sect (p1).webp",
       "artist": "artist-128",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bai Ning Bing",
+        "Hei Lou Lan"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -118981,7 +119021,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "c8b1d3ea684550105108ddbe3f606d38",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; four women in a row and two of them sealed by the artist: 白凝冰 (Bai Ning Bing) and 黑楼兰 (Hei Lou Lan). The other seals name fairy envoys the catalogue has no entry for, so only the two I could match are claimed",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -121209,13 +121249,15 @@
     },
     {
       "id": "art-5ae0ea6d638c8e50",
-      "title": "Bai Ning Big",
+      "title": "Bai Ning Bing",
       "originalFilename": "Bai Ning Big.jfif",
       "artist": "artist-200",
       "categories": [
-        "others"
+        "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -121234,7 +121276,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "5273037e4d7c10bd558bc75315fcfd0b",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; long-haired man in black holding a green pendant; 'Bai Ning Big' is a truncated 'Bai Ning Bing'",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -123637,13 +123679,17 @@
     },
     {
       "id": "art-1d4a1a7cae9fdf73",
-      "title": "Fang Yaun with SAC",
+      "title": "Fang Yuan with Spring Autumn Cicada",
       "originalFilename": "Fang Yaun with SAC.jpg",
       "artist": "artist-224",
       "categories": [
-        "others"
+        "characters",
+        "gu"
       ],
-      "subjects": [],
+      "subjects": [
+        "Fang Yuan",
+        "Spring Autumn Cicada"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -123662,7 +123708,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "32b0ab910b72aeb205883abf70f21c5f",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; long-haired man holding a glowing green cicada; SAC in the filename is Spring Autumn Cicada",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
@@ -124448,9 +124494,11 @@
       "originalFilename": "Spectral Frog.jfif",
       "artist": "artist-227",
       "categories": [
-        "others"
+        "fan-takes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Spectral Soul"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -124469,7 +124517,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "md5": "374bec84d3c0f8a03c1f16436a20eb55",
-      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "classificationEvidence": "visual review of the individual image; a frog's body carrying Spectral Soul's black mane and red eye; the joke is the plate's whole point",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {

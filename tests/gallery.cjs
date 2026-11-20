@@ -191,10 +191,21 @@ if(!unknown.subjects.length)assert(/Artwork title not yet identified/.test($('.c
 // The naming sweep left no plate blank. Importing a new collection can, until
 // its own naming pass runs, so this guards the set that is already named: a
 // reviewed record may not lose its subject, and any blank must be one of the
-// plates the catalogue has flagged as awaiting review rather than an oversight.
+// plates a review looked at and found no figure in rather than an oversight.
+//
+// "No figure" is a decision, not a gap: a landscape, a manhua strike plate or a
+// crimson field carries no person, and claiming one to clear the count would be
+// inventing a subject. What the review wrote for those is a real title plus an
+// empty cast, so the list they sit on is authoritative.
 const unnamed=w.GZR_GALLERY.files.filter(f=>!f.subjects.length);
 for(const f of unnamed)assert(PENDING_SUBJECT_IDS.has(f.id),'unnamed plate must be on the review list: '+f.id);
 assert.equal(unnamed.filter(f=>!PENDING_SUBJECT_IDS.has(f.id)).length,0,'no record is left unnamed without review');
+// A plate on the review list must still have been looked at: the naming pass
+// gives every one of them a title of its own, so a leftover import placeholder
+// next to an empty cast is an unreviewed plate hiding in the reviewed set.
+for(const f of w.GZR_GALLERY.files.filter(f=>PENDING_SUBJECT_IDS.has(f.id))){
+  assert(!/^Untitled study|not yet identified/i.test(f.title),'reviewed plate keeps a placeholder title: '+f.id);
+}
 render('gallery-file-art-e913e06496c9ce59');assert.equal($('.collection-detail h3').textContent,'Frost Jade peacock');assert(/freeing the Imperial Court land spirit/.test($('.collection-scene-context').textContent));assert(/not independently checked/.test($('.collection-scene-context').textContent));
 render('gallery-file-art-c4a32be6a75e5b11');assert.equal($('.collection-detail h3').textContent,'Spring Autumn Cicada design');assert(/Creator’s project: River of time/.test($('.collection-detail').textContent));
 render('gallery-file-art-3249da7e2235d5bb');assert.equal($('.collection-detail h3').textContent,'Spectral Soul Past Manhua');assert(/Collection series label · unverified/.test($('.collection-detail').textContent));assert(/not necessarily the exact moment/.test($('.collection-detail').textContent));assert(!$('.collection-creator-source'));
