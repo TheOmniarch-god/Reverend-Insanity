@@ -3023,6 +3023,66 @@
    "tierFolderId": "1IyYgDFRCQXXs9MUK76DfhgTDdbL34WKm",
    "evidence": "tier folder listing 2026-11-15; no prior gallery record",
    "folderSource": "captured 2026-11-15 from the tier folder listing"
+  },
+  {
+   "id": "artist-249",
+   "name": "长生无你怎成仙",
+   "folderName": "Art by 长生无你怎成仙",
+   "bucket": "Small",
+   "tier": "Mid",
+   "folderId": "1nQT5yilaVUwXg41g6rvjChvLlrLzuOj9",
+   "tierFolderId": "1o--ajYchTzBhYf86qrec3hpz7Z76-4YL",
+   "evidence": "tier folder listing 2026-11-15; no prior gallery record",
+   "folderSource": "captured 2026-11-15 from the Small/Mid tier folder listing",
+   "ai": false
+  },
+  {
+   "id": "artist-250",
+   "name": "lili",
+   "folderName": "Art by lili",
+   "bucket": "Small",
+   "tier": "Mid",
+   "folderId": "1gizqGr6J5Kn8SUVG-lm104jwVtFUbrZm",
+   "tierFolderId": "1o--ajYchTzBhYf86qrec3hpz7Z76-4YL",
+   "evidence": "tier folder listing 2026-11-15; no prior gallery record",
+   "folderSource": "captured 2026-11-15 from the Small/Mid tier folder listing",
+   "ai": false
+  },
+  {
+   "id": "artist-251",
+   "name": "dh",
+   "folderName": "Art by dh",
+   "bucket": "Small",
+   "tier": "Mid",
+   "folderId": "1dGjYhSqQgIKUdQrGCJ5OEaq4uZI3Ieo-",
+   "tierFolderId": "1o--ajYchTzBhYf86qrec3hpz7Z76-4YL",
+   "evidence": "tier folder listing 2026-11-15; no prior gallery record",
+   "folderSource": "captured 2026-11-15 from the Small/Mid tier folder listing",
+   "ai": false
+  },
+  {
+   "id": "artist-252",
+   "name": "对立",
+   "folderName": "Art by 对立",
+   "bucket": "Small",
+   "tier": "Mid",
+   "folderId": "1ZdfsVI2_V00P4t3X9PQZAZn8rUXYfaup",
+   "tierFolderId": "1o--ajYchTzBhYf86qrec3hpz7Z76-4YL",
+   "evidence": "tier folder listing 2026-11-15; no prior gallery record",
+   "folderSource": "captured 2026-11-15 from the Small/Mid tier folder listing",
+   "ai": false
+  },
+  {
+   "id": "artist-253",
+   "name": "夕阳的刻痕",
+   "folderName": "Art by 夕阳的刻痕",
+   "bucket": "Small",
+   "tier": "Mid",
+   "folderId": "1xJgq_HHNeZ6sYXMWp8hIbxtOsl678Zq7",
+   "tierFolderId": "1o--ajYchTzBhYf86qrec3hpz7Z76-4YL",
+   "evidence": "tier folder listing 2026-11-15; no prior gallery record",
+   "folderSource": "captured 2026-11-15 from the Small/Mid tier folder listing",
+   "ai": false
   }
  ],
  "files": [
