@@ -187,6 +187,12 @@
   subjectKinds['A battle — part 2']='beasts';
   subjectKinds['Reverend Insanity — title calligraphy (蛊真人)']='scenes';
   subjectKinds['Limitless, please turn around!']='scenes';
+  // Two subjects the naming pass reached from the plates themselves: a Gu worm
+  // the source files and names, and the Immortal Gu the monkey carries. Both
+  // are creatures before they are anything else, so they are filed with the
+  // beings they are rather than left with no kind at all.
+  subjectKinds['Wu Du Xie']='gu';
+  subjectKinds['Spring Scissors']='gu';
   // Fallback for the long tail of subjects that only appear on a handful of
   // files. Without a kind, a subject gets no subcategory entry and its page
   // is reachable only by direct link. This resolves only the cases the naming

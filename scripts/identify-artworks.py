@@ -106,6 +106,7 @@ GU = [
     'Heavenly Essence Treasure Lotus Gu', 'Blood Skull Gu',
     'Spring Autumn Cicada', 'Attitude Gu', 'Star Thought Gu', 'Fate Gu',
     'Fixed Immortal Travel Gu', 'Regret Gu', 'Love Gu', 'Wisdom Gu',
+    'Wu Du Xie',
     'Wisdom Sword Gu', 'Affection Gu', 'After Immortal Gu', 'Autumn Immortal Gu',
     'Bamboo Gentleman Gu', 'Battle Bone Wheel Gu', 'Big Strength Defecate Gu',
     'Blood Curtain Skyflower Gu', 'Blood Handprint Gu', 'Bloodline Gu',
@@ -214,6 +215,13 @@ ALIASES = {
     'Furry Yuan': 'Fang Yuan',
     'Tuff Yuan': 'Fang Yuan',
     'Great Lovee': 'Fang Yuan',         # a typo in the source filename
+    # The source types these names differently from the story's own spelling.
+    # Each is the same person or thing, not a second one: the plates are the
+    # artist's own credits, and a typo is not evidence of a new character.
+    'Bai Nig Bing': 'Bai Ning Bing',
+    'Xie Ha Mo': 'Xie Han Mo',
+    'Shag Xin Ci': 'Shang Xin Ci',
+    'Santa Soul': 'Spectral Soul',       # the source's joke rewrite of the name
     'Renzu': 'Ren Zu',
     'Feathermen': 'Featherman',
 }
@@ -364,8 +372,14 @@ def match_subjects(text):
     subject first ("Fang Yuan and Bai Ning Bing", not the reverse).
     """
     hay = normalise(text)
+    # A source spelling in ALIASES has to be searched for before it can be read
+    # as the name it stands for: "Xie Ha Mo" must match the filename, and only
+    # then resolve to Xie Han Mo. Searching KIND alone would never see it.
+    spellings = dict(KIND)
+    for _alias, _canonical in ALIASES.items():
+        spellings.setdefault(_alias, KIND.get(_canonical, 'characters'))
     hits = []
-    for name in sorted(KIND, key=len, reverse=True):
+    for name in sorted(spellings, key=len, reverse=True):
         needle = normalise(name)
         if not needle:
             continue
