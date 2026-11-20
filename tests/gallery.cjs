@@ -409,7 +409,7 @@ assert(!w4.localStorage.getItem('ri-gallery-mature'),'switching the tier off cle
 rN('gallery-mature');
 assert(!N('.collection-card-mature .is-revealed'),'switching off re-blurs the tile');
 w4.close();
-console.log('PASS: category hub, all ${w.GZR_GALLERY.artists.length} artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; NSFW tier blurs, opens on tap, and forgets on reload');
+console.log(`PASS: category hub, all ${w.GZR_GALLERY.artists.length} artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; NSFW tier blurs, opens on tap, and forgets on reload`);
 
 // --- Shared source titles, queued collections and private filenames ---
 const domQ=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery/',pretendToBeVisual:true}),w6=domQ.window;
