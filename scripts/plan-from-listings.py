@@ -14,11 +14,14 @@ Two rules, both learned the hard way:
     folders; it enters the plan once.
 
   python3 scripts/plan-from-listings.py collect <tier> <folderId> "<credit>" <files.json>
+  python3 scripts/plan-from-listings.py record <tier> "<credit>" <batch.json>   # {folderId: [[id, name, size], ...]}
   python3 scripts/plan-from-listings.py plan <out.json> <listing.jsonl>... <catalogue.json>
 """
 import json
 import sys
 from pathlib import Path
+
+IMAGE_EXTS = {'.jpg', '.jpeg', '.jfif', '.jpe', '.png', '.webp', '.gif', '.bmp', '.avif'}
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / 'research/art/manifest/remaining-folders-2026-11-15'
@@ -70,6 +73,57 @@ def collect(tier, folder_id, credit, files_path):
     print(f'{out.name}: +{len(files)} images ({len(children)} subfolders) for {credit}')
     if other:
         print('  no size reported:', ', '.join(other[:6]))
+
+
+TIER_LISTING = {
+    'Big/Mid': 'listing-big-mid.jsonl',
+    'Small/Mid': 'listing-small-mid.jsonl',
+    'Small/Low': 'listing-small-low.jsonl',
+}
+
+
+def record(tier, credit, batch_path):
+    """Record listings read off the connector, replacing what an earlier read wrote.
+
+    `collect` takes one folder's own response; reading fifty folders that way
+    means saving fifty response bodies, when the same facts fit in one object
+    keyed by folder id holding [id, name, byteCount] triples.
+
+    A collection folder also holds `info.txt` and its own subfolders, and only a
+    picture can be imported: a non-image that reached the plan would be staged
+    against a plan row and then fail the convert step.
+    """
+    batch = json.loads(Path(batch_path).read_text())
+    out = MANIFEST / TIER_LISTING[tier]
+    existing = read_rows(out) if out.exists() else []
+    by_folder = {r['folder']: r for r in existing}
+
+    added = images = 0
+    skipped, empty = [], []
+    for folder, entry in batch.items():
+        # A batch names one credit for every folder it holds, but the folders in
+        # a tier are different artists: an entry can carry its own credit, and
+        # the call's credit is the fallback for the folders that do not.
+        files, credit = (entry['files'], entry.get('credit') or credit) \
+            if isinstance(entry, dict) else (entry, credit)
+        keep = [f for f in files if Path(f[1]).suffix.lower() in IMAGE_EXTS]
+        skipped.extend(f'{f[1]}' for f in files if f not in keep)
+        clean = [[f[0], f[1], int(f[2])] for f in keep]
+        for row in clean:
+            assert len(row) == 3 and isinstance(row[1], str) and row[1], f'bad row for {folder}: {row}'
+        if not clean:
+            empty.append(folder)
+            continue
+        by_folder[folder] = {'folder': folder, 'credit': credit, 'tier': tier, 'files': clean}
+        added += 1
+        images += len(clean)
+
+    out.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in by_folder.values()))
+    print(f'{out.name}: {added} folder(s) recorded, {images} image(s), {len(by_folder)} folder(s) total')
+    if skipped:
+        print(f'  skipped {len(skipped)} non-image(s): {", ".join(sorted(set(skipped))[:4])}')
+    for folder in empty:
+        print(f'  {folder}: holds no image, not recorded')
 
 
 def plan(out_path, listing_paths, catalogue_path):
@@ -135,6 +189,8 @@ def main(argv):
     cmd = argv[0]
     if cmd == 'collect':
         collect(*argv[1:5])
+    elif cmd == 'record':
+        record(*argv[1:4])
     elif cmd == 'plan':
         plan(argv[1], argv[2:-1], argv[-1])
     else:
