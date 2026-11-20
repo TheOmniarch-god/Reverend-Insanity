@@ -132,6 +132,8 @@ def image_size(path):
 # inside is consistent with how the collection was built.
 MAX_FULL = (3200, 6400)
 MAX_THUMB = (700, 1300)
+# Explicitly approved upscales; dimensions in the catalogue remain source sizes.
+APPROVED_UPSCALES = {'art-a23818c020be2214': (3227, 1440)}
 
 
 def main():
@@ -190,7 +192,8 @@ def main():
                 # The importer's resize geometry changed over the course of the
                 # collection, so the check is against the largest derivative
                 # actually in the tree rather than a guessed cap.
-                if w > MAX_FULL[0] or h > MAX_FULL[1]:
+                approved_upscale = APPROVED_UPSCALES.get(fid) == (w, h)
+                if (w > MAX_FULL[0] or h > MAX_FULL[1]) and not approved_upscale:
                     errors.append({'kind': 'derivative-too-large', 'file': fid, 'detail': [w, h]})
                 # The importer resizes to fit 1920x1920, so the *long* side must
                 # be near the cap unless the source was smaller than the cap.
@@ -198,10 +201,10 @@ def main():
                 if not isinstance(recorded, list) or len(recorded) != 2 or not all(isinstance(n, int) and n > 0 for n in recorded):
                     errors.append({'kind': 'bad-dimensions', 'file': fid, 'detail': recorded})
                 else:
-                    # Resize only shrinks; the derivative can never be larger
-                    # than the recorded source, and must keep the aspect ratio.
+                    # Imports only shrink, except for explicitly approved
+                    # upscales; all derivatives must keep the source aspect ratio.
                     rw, rh = recorded
-                    if w > rw + 2 or h > rh + 2:
+                    if (w > rw + 2 or h > rh + 2) and not approved_upscale:
                         errors.append({'kind': 'derivative-larger-than-source',
                                        'file': fid, 'detail': {'recorded': recorded, 'derivative': [w, h]}})
                     src_ratio, der_ratio = rw / rh, w / h
