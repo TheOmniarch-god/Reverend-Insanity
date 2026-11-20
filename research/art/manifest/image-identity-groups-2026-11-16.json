@@ -21,12 +21,20 @@
    "art-bdd766f33fc01036"
   ],
   [
+   "art-33593beaa7b429bd",
+   "art-57e2fae2d13c58ec"
+  ],
+  [
    "art-3a1aa4145368f8d8",
    "art-7f0958adcb46fa5b"
   ],
   [
    "art-3f3689ed2c922820",
    "art-f41456514fcf5f93"
+  ],
+  [
+   "art-4281f4563b26d8ae",
+   "art-eaadc22285fafb3a"
   ],
   [
    "art-52cedb7a769533da",
@@ -49,10 +57,14 @@
    "art-db13e83333c6caf3"
   ],
   [
+   "art-e29e70f6dd47ae39",
+   "art-ebb033229d3d81f4"
+  ],
+  [
    "art-e8dd2e59b7b15000",
    "art-f2d2a67a7cf4b8c0"
   ]
  ],
- "artworksInGroups": 25,
+ "artworksInGroups": 31,
  "note": "Copies stay as separate catalogue records; the grouping only lets the site say that the collection holds more than one copy of the same picture."
 }

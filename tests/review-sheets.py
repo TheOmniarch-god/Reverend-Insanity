@@ -38,18 +38,33 @@ lines = queue.read_text().splitlines()
 header = lines[0].split('\t')
 assert header[:5] == ['n', 'id', 'artist', 'title', 'source_filename'], header
 rows = [dict(zip(header, line.split('\t'))) for line in lines[1:]]
-assert rows, 'the queue is empty'
 
 # 1. Nothing already named may be queued: it would waste a reviewer's time.
 named = [r for r in rows if by_id[r['id']].get('subjects')]
 assert not named, f'{len(named)} queued records already have a subject: {[r["id"] for r in named[:3]]}'
+
+# The queue can be empty, and that is a success state, not a broken run -- but
+# only when nothing left unnamed is still waiting to be looked at. A plate can
+# legitimately end a review with no cast: a landscape, a caption card or a
+# manhua strike panel shows nobody, and saying otherwise would invent a subject.
+# Those records carry the review's evidence; anything unnamed without it is a
+# plate that merely has not been opened yet, and that is what this fails on.
+if not rows:
+    unnamed = [f for f in catalogue['files'] if not f.get('subjects')]
+    unopened = [f['id'] for f in unnamed
+                if not f.get('creatorTitle')
+                and 'visual review of the individual image' not in (f.get('classificationEvidence') or '')]
+    assert not unopened, f'the queue is empty but {len(unopened)} records were never reviewed: {unopened[:5]}'
+    print(f'PASS: the review queue is empty; {len(unnamed)} reviewed plates show no figure by decision; '
+          'the clustering checks are pinned on the human-confirmed pairs below')
+    rows = []
 
 # 2. Numbers are unique and contiguous, and the template agrees row for row.
 numbers = [int(r['n']) for r in rows]
 assert numbers == list(range(1, len(rows) + 1)), 'tile numbers are not 1..n in order'
 
 decisions = [json.loads(line) for line in template.read_text().splitlines() if line.strip()]
-assert decisions, 'the template is empty'
+assert decisions or not rows, 'the template is empty'
 # One decision per group: a single-tile group is one row, and a group of six
 # near-identical pictures is still one row naming all six.
 singles = sum(1 for d in decisions if len(d['ids']) == 1)

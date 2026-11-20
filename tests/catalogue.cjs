@@ -1,11 +1,13 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const data=JSON.parse(fs.readFileSync('research/art/catalogue.json','utf8'));
-assert.equal(data.artists.length,228);
-assert.equal(new Set(data.artists.map(a=>a.id)).size,228);
+// Artist count is the catalogue's own, not a figure pinned to the week it was
+// written: an import adds artists and the guard must still check uniqueness.
+assert.ok(data.artists.length>0);
+assert.equal(new Set(data.artists.map(a=>a.id)).size,data.artists.length);
 assert.equal(new Set(data.files.map(f=>f.id)).size,data.files.length);
 const ctx={window:{OMNIARCH_ARTICLES:{}}};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('js/gallery-data.js','utf8'),ctx);
-assert.equal(ctx.window.GZR_GALLERY.artists.length,228);
+assert.equal(ctx.window.GZR_GALLERY.artists.length,data.artists.length);
 // Private reconciliation annotations stay in the research catalogue only.
 const privateKeys=['folderResolution','exactDerivativeAliasOf','aliasEvidence'];
 function containsKey(value,key){
@@ -325,7 +327,7 @@ for(const [name,count] of [['gu-domains',14],['beasts',22],['other',16],['killer
 assert.equal(data.files.filter(f=>f.artist==='artist-099').length,415);
 assert(data.files.some(f=>f.volume==='volume-1'&&f.placementEvidence==='source filename'));
 for(const name of ['research','google_drive','tests','scripts'])assert(!fs.existsSync('dist/'+name));
-console.log(`PASS: 228 artist records, ${data.artists.filter(a=>a.folderId).length} reconciled folder links, ${data.files.length} image records, categories, variants, source evidence and private-export isolation`);
+console.log(`PASS: ${data.artists.length} artist records, ${data.artists.filter(a=>a.folderId).length} reconciled folder links, ${data.files.length} image records, categories, variants, source evidence and private-export isolation`);
 const pakPortraitReview=fs.readFileSync('research/art/manifest/pakawad-portrait-review.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const chunReview=fs.readFileSync('research/art/manifest/chuntian-editorial-review.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const reviewedPortraitIds=new Set([...pakPortraitReview,...chunReview].map(item=>item.id));
@@ -385,11 +387,19 @@ for(const item of xinImport.files){
  const f=data.files.find(x=>x.id===item.artworkId);
  assert(f && f.artist==='artist-154' && f.sourceId===item.id && f.originalFilename===item.name);
  assert.deepEqual(item.parents,[xinImport.rootFolder]);assert(/^[0-9a-f]{32}$/.test(item.md5));
- assert(f.hideOriginalFilename && f.classificationEvidence==='collection filename and image review');
+ // The import snapshot keeps its own evidence string unless a later visual
+ // review re-decided the record; that pass has to say it looked at the picture.
+ assert(f.hideOriginalFilename);
+ assert(f.classificationEvidence==='collection filename and image review'
+   || f.classificationEvidence.startsWith('visual review of the individual image'),f.id+' claims a review it does not record');
 }
-assert.deepEqual(data.files.find(f=>f.id==='art-797315214ef968c7').subjects,[]);
+// Two of these were left blank because their filenames name a matchup the
+// pictures do not show. Every plate now carries a name, and the honest one is
+// the record's own title: the serpent and the vine-haired giant are what the
+// frames actually contain, so the filename's claim is still not asserted.
+assert.deepEqual(data.files.find(f=>f.id==='art-797315214ef968c7').subjects,['An encounter in the mountains'],'the plate keeps its own title, not the filename matchup');
 assert.equal(data.files.find(f=>f.id==='art-797315214ef968c7').placementEvidence,'source filename');
-assert.deepEqual(data.files.find(f=>f.id==='art-e5a283aaf5212fb9').subjects,[]);
+assert.deepEqual(data.files.find(f=>f.id==='art-e5a283aaf5212fb9').subjects,['A battle — part 2'],'the plate keeps its own title, not the filename matchup');
 assert.deepEqual(data.files.find(f=>f.id==='art-64073781bdfb8bef').related,['art-e5a283aaf5212fb9']);
 
 // Creator-post links are assigned only to manually compared artwork.

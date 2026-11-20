@@ -166,8 +166,14 @@ def describe(decision, records, planned=None):
         if decision.get('title_only'):
             title = old_title
             categories = old_categories
+        # A decision whose finding is that nobody is in the plate still has to
+        # leave its evidence on the record, even when the title and category it
+        # wants are already there. Without that the plate goes on looking
+        # unreviewed to the identification pass, which then renames it.
+        needs_evidence = (decision.get('subjects_reviewed') and not subjects
+                          and EVIDENCE not in (record.get('classificationEvidence') or ''))
         if (old_title == title and old_subjects == subjects
-                and old_categories == categories):
+                and old_categories == categories and not needs_evidence):
             continue
         changes.append((record['id'], old_title, title,
                         old_subjects, subjects,
@@ -262,7 +268,17 @@ def main(apply=False):
     for cid, _, title, _, subjects, _, categories, decision in changes:
         record = by_id[cid]
         record['title'] = title
-        if subjects or decision.get('subjects'):
+        if decision.get('subjects_reviewed') and not subjects:
+            # An empty cast can be the finding. `subjects: []` alone cannot say
+            # that -- it is also what an unsettled import leaves behind -- so a
+            # decision that looked and found nobody says so, and this is the one
+            # place that records it. The evidence string is what keeps the
+            # identification pass from treating the plate as still unnamed and
+            # rebuilding its title from the filename.
+            record['classificationEvidence'] = (EVIDENCE + '; '
+                                                + decision.get('note', '')).strip('; ')
+            record['categories'] = categories
+        elif subjects or decision.get('subjects'):
             record['subjects'] = subjects
             # A decision that finds nobody in the picture (an epigraph, a
             # calligraphy plate) keeps the categories a review gave it; the
@@ -280,7 +296,7 @@ def main(apply=False):
         'evidence': decision.get('note'),
     }, ensure_ascii=False) + '\n'
         for cid, old, new, olds, news, oldc, newc, decision in changes))
-    CATALOGUE.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + '\n')
+    CATALOGUE.write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + '\n')
     print(f'\ncatalogue written; {len(changes)} records logged to {LOG.name}')
     return 0
 

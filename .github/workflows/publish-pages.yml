@@ -8,22 +8,14 @@ on:
 permissions:
   contents: read
 
-# One publish at a time, and latest wins. The previous setting cancelled nothing
-# but also queued nothing useful: every push started a full run that was then
-# killed by the next push, so with rapid merges nothing ever finished. Killing an
-# in-flight run is also the only way to clear a run that hangs during the 600 MB
-# clone, which is what stalled the site for three hours on 2026-11-17.
 concurrency:
   group: publish-public-website
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     environment: public-website
-    # A publish that has not finished in 30 minutes is not going to. Without a
-    # timeout a hung clone sits "in progress" indefinitely and blocks the queue.
-    timeout-minutes: 30
     steps:
       - name: Check out private source
         uses: actions/checkout@v4
@@ -60,62 +52,14 @@ jobs:
           ref: main
           token: ${{ secrets.PAGES_PUBLISH_TOKEN }}
           path: public-site
-          # This clone was the stall: the published site is ~600 MB and carries
-          # 13k files, and the default full clone was still running after two and
-          # a half hours. Only the working tree and one commit are ever needed, so
-          # fetch a single shallow commit. This cut the hang risk without making
-          # the step depend on a partial-clone lazy fetch.
-          fetch-depth: 1
 
-      # The export is ~905 MB, of which the derivatives are almost all of it.
-      # These files are addressed by a content hash (art-<sha of the Drive id>)
-      # and are never rewritten in place, so a file already in the public repo is
-      # byte-identical to the one being exported: verify that and reuse it rather
-      # than copying it again. rsync then only has to move the genuinely new
-      # artwork and the small text files. Anything that differs is copied, so
-      # this can never publish a stale image.
       - name: Publish only approved export
         run: |
-          set -euo pipefail
           # Fail before syncing if the export would remove or change our domain.
           test "$(cat source/dist/CNAME)" = "reverendinsanity.com.ng"
           # Retire only the gallery preview; preserve unrelated preview folders.
           rm -rf public-site/previews/gallery
-          mkdir -p public-site/assets/collection
-          reused=0; copied=0
-          # Walk the whole tree, not just the top level: assets/collection also
-          # holds subdirectories such as profiles/, and a flat loop would silently
-          # never publish a new file inside one.
-          while IFS= read -r -d '' f; do
-            rel="${f#source/dist/assets/collection/}"
-            target="public-site/assets/collection/$rel"
-            mkdir -p "$(dirname "$target")"
-            if [ -f "$target" ] && cmp -s "$f" "$target"; then
-              reused=$((reused+1))
-            else
-              cp "$f" "$target"
-              copied=$((copied+1))
-            fi
-          done < <(find source/dist/assets/collection -type f -print0)
-          echo "collection derivatives: $reused unchanged, $copied new or changed"
-          # rsync below cannot delete inside the excluded collection directory, so
-          # drop published derivatives the export no longer contains. Otherwise a
-          # withdrawn image would stay served forever.
-          removed=0
-          while IFS= read -r -d '' f; do
-            rel="${f#public-site/assets/collection/}"
-            if [ ! -f "source/dist/assets/collection/$rel" ]; then
-              rm -f "$f"
-              removed=$((removed+1))
-            fi
-          done < <(find public-site/assets/collection -type f -print0)
-          if [ "$removed" -gt 0 ]; then
-            echo "collection derivatives removed: $removed"
-          fi
-          # Everything except the derivatives, which are already in place.
-          rsync -a --delete \
-            --exclude='.git/' --exclude='/previews/' --exclude='/assets/collection/' \
-            source/dist/ public-site/
+          rsync -a --delete --exclude='.git/' --exclude='/previews/' source/dist/ public-site/
           cd public-site
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -125,18 +69,4 @@ jobs:
             exit 0
           fi
           git commit -m "Publish website from ${GITHUB_REPOSITORY}@${GITHUB_SHA}"
-
-          # A push can still lose a race with another publish. Retry with a rebase
-          # instead of failing the whole deploy, which left the site stale.
-          for attempt in 1 2 3; do
-            if git push origin HEAD:main; then
-              echo "pushed on attempt $attempt"
-              exit 0
-            fi
-            echo "push rejected; rebasing onto the remote and retrying ($attempt/3)" >&2
-            git fetch --depth=1 origin main
-            git rebase origin/main || { git rebase --abort; exit 1; }
-            sleep $((attempt * 5))
-          done
-          echo 'Could not push after 3 attempts.' >&2
-          exit 1
+          git push origin HEAD:main

@@ -106,6 +106,7 @@ GU = [
     'Heavenly Essence Treasure Lotus Gu', 'Blood Skull Gu',
     'Spring Autumn Cicada', 'Attitude Gu', 'Star Thought Gu', 'Fate Gu',
     'Fixed Immortal Travel Gu', 'Regret Gu', 'Love Gu', 'Wisdom Gu',
+    'Wu Du Xie',
     'Wisdom Sword Gu', 'Affection Gu', 'After Immortal Gu', 'Autumn Immortal Gu',
     'Bamboo Gentleman Gu', 'Battle Bone Wheel Gu', 'Big Strength Defecate Gu',
     'Blood Curtain Skyflower Gu', 'Blood Handprint Gu', 'Bloodline Gu',
@@ -214,6 +215,13 @@ ALIASES = {
     'Furry Yuan': 'Fang Yuan',
     'Tuff Yuan': 'Fang Yuan',
     'Great Lovee': 'Fang Yuan',         # a typo in the source filename
+    # The source types these names differently from the story's own spelling.
+    # Each is the same person or thing, not a second one: the plates are the
+    # artist's own credits, and a typo is not evidence of a new character.
+    'Bai Nig Bing': 'Bai Ning Bing',
+    'Xie Ha Mo': 'Xie Han Mo',
+    'Shag Xin Ci': 'Shang Xin Ci',
+    'Santa Soul': 'Spectral Soul',       # the source's joke rewrite of the name
     'Renzu': 'Ren Zu',
     'Feathermen': 'Featherman',
 }
@@ -364,8 +372,14 @@ def match_subjects(text):
     subject first ("Fang Yuan and Bai Ning Bing", not the reverse).
     """
     hay = normalise(text)
+    # A source spelling in ALIASES has to be searched for before it can be read
+    # as the name it stands for: "Xie Ha Mo" must match the filename, and only
+    # then resolve to Xie Han Mo. Searching KIND alone would never see it.
+    spellings = dict(KIND)
+    for _alias, _canonical in ALIASES.items():
+        spellings.setdefault(_alias, KIND.get(_canonical, 'characters'))
     hits = []
-    for name in sorted(KIND, key=len, reverse=True):
+    for name in sorted(spellings, key=len, reverse=True):
         needle = normalise(name)
         if not needle:
             continue
@@ -629,6 +643,20 @@ def named_stem(text):
 # title, subject or category. A record that still carries it was never named.
 AWAITING_REVIEW = 'provisional collection filename; individual image review pending'
 
+# The evidence a visual review writes when it has looked at the plate and named
+# no figure in it. It is a decision, not a gap: a landscape, a caption card or a
+# manhua strike panel genuinely shows nobody, and the review says so with its
+# own evidence string. Without this, a reviewed plate with an empty cast looks
+# exactly like an unreviewed one and this pass rebuilds the title the review
+# had just replaced.
+VISUAL_REVIEW = 'visual review of the individual image'
+
+
+def seen_by_review(record):
+    """True when a reviewer looked at this plate and decided what it shows."""
+    return (VISUAL_REVIEW in (record.get('classificationEvidence') or '')
+            or bool(record.get('creatorTitle')))
+
 # Titles the importer minted when the source gave it nothing to name the file
 # by. They are pure numbering -- "Artwork 12", "Reverend Insanity artwork 41",
 # "Artwork by yiul — 7" -- and nothing in them describes a picture. A title that
@@ -841,6 +869,12 @@ def main(apply=False):
                            # keeps its collection number on the card; the
                            # gallery shows the creator's own title beside it.
                            and not f.get('creatorTitle')))
+        if seen_by_review(f):
+            # A reviewer already decided what this plate shows. A blank cast is
+            # one of that decision's outcomes, so the title it wrote is the
+            # record's name and rebuilding it from the filename would undo the
+            # review.
+            never_named = False
         if never_named and named_stem(base):
             # The collection's numbering buried a real name: "Artwork by mc人祖
             # — Gu House 01" is `Demon Judgment Board.jpg`. The name wins.

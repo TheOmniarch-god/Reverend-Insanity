@@ -162,7 +162,13 @@ def main():
         'status': 'near-variant-candidate',
         'scope': 'dHash 64-bit candidate for individual visual review; '
                  'not a merge decision, not original-byte identity',
-    } for rank, (distance, a, b) in enumerate(near[:400], 1)]
+    } for rank, (distance, a, b) in enumerate(near, 1)]
+    # Every candidate is written, not the closest 400. A cap drops the pairs
+    # that tie at the threshold, and a real duplicate can sit in that tail: the
+    # SIF portrait held at 2480x3508 and again at 1080x1528 is the same drawing
+    # at two scales, and it was one of the 92 candidates the old cut discarded.
+    # A candidate costs one review row and no decision; an unlisted one is a
+    # duplicate the collection never gets told about.
 
     summary = {
         'date': '2026-11-15',
