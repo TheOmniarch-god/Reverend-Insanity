@@ -134693,6 +134693,1356 @@
       "md5": "04f047c72c5d6c0a284c1741a7e20c11",
       "classificationEvidence": "provisional collection filename; individual image review pending",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-2cf0afe7b6648939",
+      "title": "Great Love 2 (678zq7)",
+      "originalFilename": "Great Love 2.jpg",
+      "artist": "artist-253",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1EQiYZDjk4H5NB-FLt6IvLHMJzcK8KbRG",
+      "image": "/assets/collection/art-2cf0afe7b6648939.webp",
+      "thumbnail": "/assets/collection/art-2cf0afe7b6648939-thumb.webp",
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "b480911d37a4dd92ced9cd2e544d5b65",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-ac6cbf954a9a52f0",
+      "title": "Fang Yuan 2 (p2) (owrtuk)",
+      "originalFilename": "Fang Yuan 2 (p2).jpg",
+      "artist": "artist-212",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1xT7opXHSPyfhMFzK5jPWeRYn-zlVD9g-",
+      "image": "/assets/collection/art-ac6cbf954a9a52f0.webp",
+      "thumbnail": "/assets/collection/art-ac6cbf954a9a52f0-thumb.webp",
+      "dimensions": [
+        1080,
+        1619
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "09be14dc4f6318a8edbd79293ef6a821",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-88ef0aab01555811",
+      "title": "Fang Yuan 2 (p1) (owrtuk)",
+      "originalFilename": "Fang Yuan 2 (p1).jpg",
+      "artist": "artist-212",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1swSWnPy4r4KHDI088iSgw0szWA1UxV8H",
+      "image": "/assets/collection/art-88ef0aab01555811.webp",
+      "thumbnail": "/assets/collection/art-88ef0aab01555811-thumb.webp",
+      "dimensions": [
+        1080,
+        1884
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "c4f2446927af3b8cbf61425c7b385e91",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-01d11437ec4044fa",
+      "title": "Shag Xin Ci 2 (p2)",
+      "originalFilename": "Shag Xin Ci 2 (p2).jfif",
+      "artist": "artist-193",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1OcYomElLFY7vB_cnpJQO8NQ4s6NXYfKP",
+      "image": "/assets/collection/art-01d11437ec4044fa.webp",
+      "thumbnail": "/assets/collection/art-01d11437ec4044fa-thumb.webp",
+      "dimensions": [
+        1440,
+        1523
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "52fdca171b16f60f1560be627af8bee1",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-cd1ca1c7e3b9ed7c",
+      "title": "Shag Xin Ci 2 (p1)",
+      "originalFilename": "Shag Xin Ci 2 (p1).jfif",
+      "artist": "artist-193",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Z2DpHEnswCyinZXOXfHKy7CtWnDxSSqe",
+      "image": "/assets/collection/art-cd1ca1c7e3b9ed7c.webp",
+      "thumbnail": "/assets/collection/art-cd1ca1c7e3b9ed7c-thumb.webp",
+      "dimensions": [
+        1440,
+        1523
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "017e28110b71c53664bb5c1e8ec2a4e1",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-60209c0b55baa2a9",
+      "title": "Great Love (y8oegd)",
+      "originalFilename": "Great Love.jpg",
+      "artist": "artist-217",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "18P2bdkvbXlRd1lpqjTQ5Jm7asflYHPFX",
+      "image": "/assets/collection/art-60209c0b55baa2a9.webp",
+      "thumbnail": "/assets/collection/art-60209c0b55baa2a9-thumb.webp",
+      "dimensions": [
+        1080,
+        1620
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "7e79bb77dd8fa0900a66ad8932f08bb3",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-01c421a369d31f36",
+      "title": "Fang Yuan 5 (zolumj)",
+      "originalFilename": "Fang Yuan 5.jpg",
+      "artist": "artist-201",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1HUdCAFDcu7xwt-UZxSPz4TxxUwX4nu2r",
+      "image": "/assets/collection/art-01c421a369d31f36.webp",
+      "thumbnail": "/assets/collection/art-01c421a369d31f36-thumb.webp",
+      "dimensions": [
+        1080,
+        1627
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "2bf9efdde4f79aa93040d18e7e01a3bb",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-89689419c0a2f08a",
+      "title": "Bai Ning Bing and Fang Yuan (zolumj)",
+      "originalFilename": "Bai Ning Bing and Fang Yuan.jpg",
+      "artist": "artist-201",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1MmJsrJmmzMIXwPruf2E50Q0I3SOWnwx0",
+      "image": "/assets/collection/art-89689419c0a2f08a.webp",
+      "thumbnail": "/assets/collection/art-89689419c0a2f08a-thumb.webp",
+      "dimensions": [
+        1554,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "a331b84a0cbcaacb95ddbee3319ce28a",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-8dde9155bea204a7",
+      "title": "Fang Yuan perseverance",
+      "originalFilename": "Fang Yuan perseverance.jpg",
+      "artist": "artist-201",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1tX1d_qWzkqrNvmD1tcCa_bRSbrYappDV",
+      "image": "/assets/collection/art-8dde9155bea204a7.webp",
+      "thumbnail": "/assets/collection/art-8dde9155bea204a7-thumb.webp",
+      "dimensions": [
+        1554,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "57d81702475c807814a92f201563ba33",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-f4fd4be0583c8281",
+      "title": "Fang Yuan 3 (zolumj)",
+      "originalFilename": "Fang Yuan 3.jpg",
+      "artist": "artist-201",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1i2hEmxfjYebD9gLur1S-MQCpkJA_3vCO",
+      "image": "/assets/collection/art-f4fd4be0583c8281.webp",
+      "thumbnail": "/assets/collection/art-f4fd4be0583c8281-thumb.webp",
+      "dimensions": [
+        1554,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "3448a011f11a1fd58d52d45b9888b38d",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-a2373c11b6727521",
+      "title": "Fang Yuan eating apple (p2)",
+      "originalFilename": "Fang Yuan eating apple (p2).jpg",
+      "artist": "artist-198",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1-h1upfFYUkD_HFDDQnQE8rGQU4bfuRRT",
+      "image": "/assets/collection/art-a2373c11b6727521.webp",
+      "thumbnail": "/assets/collection/art-a2373c11b6727521-thumb.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "4b4dde71dd1c63caedfc301d9a742e6d",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-416e99bb076afc0b",
+      "title": "Fang Yuan eating apple (p1)",
+      "originalFilename": "Fang Yuan eating apple (p1).jpg",
+      "artist": "artist-198",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1sH9jsfl9Zp2FEG5qytgntKv0lpw3wQvY",
+      "image": "/assets/collection/art-416e99bb076afc0b.webp",
+      "thumbnail": "/assets/collection/art-416e99bb076afc0b-thumb.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "345feb0d7e6cf1e802055215672d84fc",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-1ba12b2c71df0946",
+      "title": "Bai Ning Bing (p2) (55mvjy)",
+      "originalFilename": "Bai Ning Bing  (p2).jpg",
+      "artist": "artist-198",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1exaRXZRSivSbiWAMaY2lVb6x1RlxZnQY",
+      "image": "/assets/collection/art-1ba12b2c71df0946.webp",
+      "thumbnail": "/assets/collection/art-1ba12b2c71df0946-thumb.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "f2fe8fd2cfdb06fb17d6964f945f732a",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-216ea1e71091e4bd",
+      "title": "Bai Ning Bing (p1) (55mvjy)",
+      "originalFilename": "Bai Ning Bing  (p1).jpg",
+      "artist": "artist-198",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1JSqT2d7kF10QXvPqCYkJkSiAuxnQwCt_",
+      "image": "/assets/collection/art-216ea1e71091e4bd.webp",
+      "thumbnail": "/assets/collection/art-216ea1e71091e4bd-thumb.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "4ceb423a1d4b0e9be9953643ea68d65e",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-8888571fba78c9d2",
+      "title": "Fang Yuan 2 (55mvjy)",
+      "originalFilename": "Fang Yuan 2.jpg",
+      "artist": "artist-198",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1dPgEIx_arrhrNQ0nYNyJDfBzncsZpLXL",
+      "image": "/assets/collection/art-8888571fba78c9d2.webp",
+      "thumbnail": "/assets/collection/art-8888571fba78c9d2-thumb.webp",
+      "dimensions": [
+        2000,
+        2000
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "de9f24c4c19cd4311e0b824221875185",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-423cc42e057c764b",
+      "title": "Bai Ning Bing 2 (55mvjy)",
+      "originalFilename": "Bai Ning Bing 2.jpg",
+      "artist": "artist-198",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1fwXWzR_IpV8gR0PXwreJWHqZZdbyetMo",
+      "image": "/assets/collection/art-423cc42e057c764b.webp",
+      "thumbnail": "/assets/collection/art-423cc42e057c764b-thumb.webp",
+      "dimensions": [
+        2000,
+        2000
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "33b97f96943fab87d0eee7e54a88cc6b",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-28f3d6b2bcb3b678",
+      "title": "Fang Yuan (phu5wf)",
+      "originalFilename": "Fang Yuan.jpg",
+      "artist": "artist-190",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Rge66Mqs1045tuYEDDPRNRXgdoLVJ76R",
+      "image": "/assets/collection/art-28f3d6b2bcb3b678.webp",
+      "thumbnail": "/assets/collection/art-28f3d6b2bcb3b678-thumb.webp",
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "19683cf448932a11ef3164adee6a8c0a",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-a85d9115f78fd08b",
+      "title": "Meng Qiu Zhen (w3lmtt)",
+      "originalFilename": "Meng Qiu Zhen.jpeg",
+      "artist": "artist-199",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1CiA5YnbYvzupUiyNJ_fov4sYXQ1M4IeW",
+      "image": "/assets/collection/art-a85d9115f78fd08b.webp",
+      "thumbnail": "/assets/collection/art-a85d9115f78fd08b-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "9e93c2969a6d2d60510c0e45bbac2f16",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-6ffaf8662097abd4",
+      "title": "Liu Guan Yi (w3lmtt)",
+      "originalFilename": "Liu Guan Yi.jpeg",
+      "artist": "artist-199",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1dbugcawHG33uu1p1RzC15QTuHA7PdsLn",
+      "image": "/assets/collection/art-6ffaf8662097abd4.webp",
+      "thumbnail": "/assets/collection/art-6ffaf8662097abd4-thumb.webp",
+      "dimensions": [
+        2560,
+        1810
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "c74d0a5b86fe6c53e4078b7916119202",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-c51edc09bbe272f5",
+      "title": "Bai Ning Bing (46jbik)",
+      "originalFilename": "Bai Ning Bing.jpg",
+      "artist": "artist-181",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1XLbEeNY3x8HPSwXTNGXHP00ckMqyHARm",
+      "image": "/assets/collection/art-c51edc09bbe272f5.webp",
+      "thumbnail": "/assets/collection/art-c51edc09bbe272f5-thumb.webp",
+      "dimensions": [
+        2100,
+        1575
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "082e1d38c19ba85ce3c3a60c7c2bcd2d",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-c4f4227d20546106",
+      "title": "Bai Ning Bing dragonman (46jbik)",
+      "originalFilename": "Bai Ning Bing dragonman.jpg",
+      "artist": "artist-181",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1ahao9yZNklSaSrYm2ZmfugkGeQ2SteTZ",
+      "image": "/assets/collection/art-c4f4227d20546106.webp",
+      "thumbnail": "/assets/collection/art-c4f4227d20546106-thumb.webp",
+      "dimensions": [
+        1900,
+        2530
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "646867ee194049a8a5115964d2344ee2",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-24eb1594e6cf4306",
+      "title": "Bo Qing and Mo Yao (p3)",
+      "originalFilename": "Bo Qing and Mo Yao (p3).jpg",
+      "artist": "artist-181",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1IgmKNtAAp5Opsb0VYdaEoZwL4QwBy8pH",
+      "image": "/assets/collection/art-24eb1594e6cf4306.webp",
+      "thumbnail": "/assets/collection/art-24eb1594e6cf4306-thumb.webp",
+      "dimensions": [
+        2360,
+        1770
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "495bdffc7bf3ba4b03eaecdae7201441",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-04b71d634852bbe9",
+      "title": "Fang Yuan refining FIT",
+      "originalFilename": "Fang Yuan refining FIT.jpg",
+      "artist": "artist-176",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1YkuHYu5S3J9vJ1KfcAA_41NWQ_qjIQVz",
+      "image": "/assets/collection/art-04b71d634852bbe9.webp",
+      "thumbnail": "/assets/collection/art-04b71d634852bbe9-thumb.webp",
+      "dimensions": [
+        1080,
+        1190
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "fb7123c8faf9b6ebdcad4eef80f9d02f",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-b306dfa35da4c1a9",
+      "title": "Fang Yuan with Regret Gu",
+      "originalFilename": "Fang Yuan with Regret Gu.jfif",
+      "artist": "artist-218",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1PmhtDHsz89cLkHtr0megbFZA_s6qDDB2",
+      "image": "/assets/collection/art-b306dfa35da4c1a9.webp",
+      "thumbnail": "/assets/collection/art-b306dfa35da4c1a9-thumb.webp",
+      "dimensions": [
+        1668,
+        2388
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "ef6a2d7faf85719c6b017dbad621accc",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-6f08d8b9df4f2063",
+      "title": "Gu Yue Fang Zheng",
+      "originalFilename": "Gu Yue Fang Zheng.jfif",
+      "artist": "artist-218",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12HnYnIk9tavwFXpvM2xQMcpcGRGXLkna",
+      "image": "/assets/collection/art-6f08d8b9df4f2063.webp",
+      "thumbnail": "/assets/collection/art-6f08d8b9df4f2063-thumb.webp",
+      "dimensions": [
+        1833,
+        2560
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "864c065f1c22c51adb48f8543279e9a8",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-099ee58fb8e5a7af",
+      "title": "Fang Yuan and Bai Ning Bing (80ll08)",
+      "originalFilename": "Fang Yuan and Bai Ning Bing.jfif",
+      "artist": "artist-183",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "17x0kuTmLhtYhfxq87CvRAg5SU8pk8ElF",
+      "image": "/assets/collection/art-099ee58fb8e5a7af.webp",
+      "thumbnail": "/assets/collection/art-099ee58fb8e5a7af-thumb.webp",
+      "dimensions": [
+        2160,
+        3056
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "8a490478c066dc9cf699a5120d71b2f4",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-3ed7ab9232f075d1",
+      "title": "Fang Yuan and Little Hu (hwbog0)",
+      "originalFilename": "Fang Yuan and Little Hu.jfif",
+      "artist": "artist-191",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1mkoyZJlCW34oSj5AyYPtW1t0v7zM4LiQ",
+      "image": "/assets/collection/art-3ed7ab9232f075d1.webp",
+      "thumbnail": "/assets/collection/art-3ed7ab9232f075d1-thumb.webp",
+      "dimensions": [
+        2041,
+        2228
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "9f5222fbd3906d9e1d49ab95c93c83dd",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-39ad66979ff90576",
+      "title": "Fang Yuan and Bai Ning Bing 2 (hwbog0)",
+      "originalFilename": "Fang Yuan and Bai Ning Bing 2.jfif",
+      "artist": "artist-191",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1dqaznk56BGwW30XVkCSaQiSADFkvww-M",
+      "image": "/assets/collection/art-39ad66979ff90576.webp",
+      "thumbnail": "/assets/collection/art-39ad66979ff90576-thumb.webp",
+      "dimensions": [
+        2070,
+        1840
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "f557845883151f5dccd71829e2a5226f",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-ed681b41eede4091",
+      "title": "Fang Yuan genderbend (bhcpdo)",
+      "originalFilename": "Fang Yuan genderbend.jpg",
+      "artist": "artist-214",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1CBjB1ZWmq0Vg2awSHCRyAY6MqJjfRw_e",
+      "image": "/assets/collection/art-ed681b41eede4091.webp",
+      "thumbnail": "/assets/collection/art-ed681b41eede4091-thumb.webp",
+      "dimensions": [
+        1600,
+        2133
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "d0ef57792104f30b8370a2549fc9dee5",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-f9baaa95ef167d3b",
+      "title": "Fang Yuan and Fang Zheng (bhcpdo)",
+      "originalFilename": "Fang Yuan and Fang Zheng.jpg",
+      "artist": "artist-214",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "15SP3bgPGVnGxwxaWJZ_mDb5sHJ0C7nlK",
+      "image": "/assets/collection/art-f9baaa95ef167d3b.webp",
+      "thumbnail": "/assets/collection/art-f9baaa95ef167d3b-thumb.webp",
+      "dimensions": [
+        1600,
+        2133
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "0e6f81aec6abe12c5480bf819b8b3518",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-984e6eb468a88cdf",
+      "title": "Star Constellation (p1)",
+      "originalFilename": "Star Constellation (p1).jfif",
+      "artist": "artist-215",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1K6x41bAPn0FZKwzXrVSXxa0jByG0NZma",
+      "image": "/assets/collection/art-984e6eb468a88cdf.webp",
+      "thumbnail": "/assets/collection/art-984e6eb468a88cdf-thumb.webp",
+      "dimensions": [
+        864,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "e1e5ae98693acc03d2b7111ded651b28",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-c71278945fd5e43b",
+      "title": "Fang Yuan 2 (-dnd0k)",
+      "originalFilename": "Fang Yuan 2.jfif",
+      "artist": "artist-215",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1K9cqFb-ZSwRPtqPofTOglNGbVffwIxHr",
+      "image": "/assets/collection/art-c71278945fd5e43b.webp",
+      "thumbnail": "/assets/collection/art-c71278945fd5e43b-thumb.webp",
+      "dimensions": [
+        1200,
+        2133
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "8591a4286a026d0f8521e760ce41f6c2",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-72c1c5a9aafdc5fb",
+      "title": "Spectral Soul 10 (p2)",
+      "originalFilename": "Spectral Soul 10 (p2).jfif",
+      "artist": "artist-216",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1LQ7nMhyCRX_0MNr21n_IBdSvCdPXZrLN",
+      "image": "/assets/collection/art-72c1c5a9aafdc5fb.webp",
+      "thumbnail": "/assets/collection/art-72c1c5a9aafdc5fb-thumb.webp",
+      "dimensions": [
+        2722,
+        3609
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "3c5b31ab563d18242fd31df37ef835c6",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-2c81d1af96867a2b",
+      "title": "Spectral Soul 10 (p1)",
+      "originalFilename": "Spectral Soul 10 (p1).jfif",
+      "artist": "artist-216",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "11ecZdFFzdN8W2sHeA3oAYVD6ahRnUlib",
+      "image": "/assets/collection/art-2c81d1af96867a2b.webp",
+      "thumbnail": "/assets/collection/art-2c81d1af96867a2b-thumb.webp",
+      "dimensions": [
+        2722,
+        3609
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "9595d05b7d26438a948f991f24ede41b",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-5a95c26437e6757f",
+      "title": "Fang Yuan (collab)",
+      "originalFilename": "Fang Yuan (collab).webp",
+      "artist": "artist-192",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1sKyPk0AHIR1VjG0jhcEcgn3WMXPE6Vas",
+      "image": "/assets/collection/art-5a95c26437e6757f.webp",
+      "thumbnail": "/assets/collection/art-5a95c26437e6757f-thumb.webp",
+      "dimensions": [
+        2160,
+        3342
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "69cdb796e04dbafed4c7723a9e6e6166",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-d4f09f66d1c705d1",
+      "title": "Fang Yuan (bj9u6a)",
+      "originalFilename": "Fang Yuan.jfif",
+      "artist": "artist-182",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1BRBtS6KQR5YVrJRItP8BEz7JtmPzQg34",
+      "image": "/assets/collection/art-d4f09f66d1c705d1.webp",
+      "thumbnail": "/assets/collection/art-d4f09f66d1c705d1-thumb.webp",
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "293dd62d99c263ff6cbd4f9de1ad8fc9",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-51614d049c339a83",
+      "title": "Wu Shuai (p3)",
+      "originalFilename": "Wu Shuai (p3).jfif",
+      "artist": "artist-180",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1qRAsN2AqtOlzPGmwmoKeL7AA1WY_8O5J",
+      "image": "/assets/collection/art-51614d049c339a83.webp",
+      "thumbnail": "/assets/collection/art-51614d049c339a83-thumb.webp",
+      "dimensions": [
+        1498,
+        2406
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "627ea1ef2e60a47360a7c5fcc836119a",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-5a4ac69ffad27b31",
+      "title": "Fang Yuan 2 (p1) (vx5_ac)",
+      "originalFilename": "Fang Yuan 2 (p1).jfif",
+      "artist": "artist-180",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1J4-Wswk-GPUcYCDAnCg3ZfMxyxALCI77",
+      "image": "/assets/collection/art-5a4ac69ffad27b31.webp",
+      "thumbnail": "/assets/collection/art-5a4ac69ffad27b31-thumb.webp",
+      "dimensions": [
+        2313,
+        2313
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "d32b7fbeb1ebace4aee35604ae5ccf78",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-568477664e2c2f7e",
+      "title": "Gu Yue Fang Yuan (ukeydf)",
+      "originalFilename": "Gu Yue Fang Yuan.jfif",
+      "artist": "artist-186",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1TQI17o1zdgiveeKkmSuV24AS8Z4gMDAO",
+      "image": "/assets/collection/art-568477664e2c2f7e.webp",
+      "thumbnail": "/assets/collection/art-568477664e2c2f7e-thumb.webp",
+      "dimensions": [
+        1613,
+        2031
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "95b9ab006e71bf9ea97dbf777a2d8a14",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-2a9e3f2dca5e135c",
+      "title": "Great Love and Wu Shuai",
+      "originalFilename": "Great Love and Wu Shuai.jfif",
+      "artist": "artist-188",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1vVV1DzikhWEm7qepqMI_NiMfia5PrHdB",
+      "image": "/assets/collection/art-2a9e3f2dca5e135c.webp",
+      "thumbnail": "/assets/collection/art-2a9e3f2dca5e135c-thumb.webp",
+      "dimensions": [
+        1080,
+        1637
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "00ff809296d5ac9c50e809e48da537b6",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-0287ddafc6c7e63f",
+      "title": "Limitless 2 (_scb1d)",
+      "originalFilename": "Limitless 2.jfif",
+      "artist": "artist-188",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1A3n_rxPG5yFjZeGuRi39cCiJmilyhR2d",
+      "image": "/assets/collection/art-0287ddafc6c7e63f.webp",
+      "thumbnail": "/assets/collection/art-0287ddafc6c7e63f-thumb.webp",
+      "dimensions": [
+        1080,
+        1530
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "5699a3bb1cdc25865bb05496c81bf581",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-67eea458c413be59",
+      "title": "Limitless (_scb1d)",
+      "originalFilename": "Limitless.jfif",
+      "artist": "artist-188",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1fqeaQzT_eNYNxw-zStu8MrNTXOKWFUag",
+      "image": "/assets/collection/art-67eea458c413be59.webp",
+      "thumbnail": "/assets/collection/art-67eea458c413be59-thumb.webp",
+      "dimensions": [
+        1080,
+        1862
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "3091e80ef4edc0af905047d9c019a453",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-b98b9a7f7dc1083f",
+      "title": "Cat girl Fang Yuan (p1)",
+      "originalFilename": "Cat girl Fang Yuan (p1).jfif",
+      "artist": "artist-189",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Lj8x-U_Ifavqs65T7p1395Eg5F_mISsV",
+      "image": "/assets/collection/art-b98b9a7f7dc1083f.webp",
+      "thumbnail": "/assets/collection/art-b98b9a7f7dc1083f-thumb.webp",
+      "dimensions": [
+        1920,
+        2560
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "f10e211bec4b44fb02fb0a2557c52816",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-8e3f4a54b4ce3fb5",
+      "title": "Great Love (wuv8c8)",
+      "originalFilename": "Great Love.jfif",
+      "artist": "artist-202",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "11jPowlZel4oRv5_wwS7H0L1FXry0Gktv",
+      "image": "/assets/collection/art-8e3f4a54b4ce3fb5.webp",
+      "thumbnail": "/assets/collection/art-8e3f4a54b4ce3fb5-thumb.webp",
+      "dimensions": [
+        1272,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "a96e5bcda877eb3b742d939ceb708732",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-0289e56e31842e1e",
+      "title": "Fang Yuan 2 (p2) (lckbxk)",
+      "originalFilename": "Fang Yuan 2 (p2).jfif",
+      "artist": "artist-203",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1p6O1yyFx-1YrrX_gmOvSv8AAWi8N4XXe",
+      "image": "/assets/collection/art-0289e56e31842e1e.webp",
+      "thumbnail": "/assets/collection/art-0289e56e31842e1e-thumb.webp",
+      "dimensions": [
+        1438,
+        2036
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "md5": "b90666473902fa09670e31082eb6ce2d",
+      "classificationEvidence": "provisional collection filename; individual image review pending",
+      "creatorCreditBasis": "source folder credit; not verified against creator posts"
     }
   ],
   "categories": [
