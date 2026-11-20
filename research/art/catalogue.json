@@ -98550,9 +98550,12 @@
    "originalFilename": "Fate War.jfif",
    "artist": "artist-138",
    "categories": [
+    "characters",
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -98571,7 +98574,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "14e56d83ccf683b3928827e1d0570bf6",
-   "classificationEvidence": "visual review of the individual image; immortal silhouettes inside a firestorm; the filename names the war and no face in it is identifiable",
+   "classificationEvidence": "visual review of the individual image; the plate shows one small red-cloaked figure standing before a rank of towering silhouettes, which is the Fate War's shape (chapter 1971): Fang Yuan against the assembled venerables, whose faces are not theirs but a firestorm's. The one figure who is identifiable is the one in the foreground, so only he is claimed; the line of silhouettes is named in the title rather than attributed",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -99284,13 +99287,16 @@
   },
   {
    "id": "art-465ed0c31570dc7c",
-   "title": "Battlefield killer move — plate 1",
+   "title": "Ten Year Seal — part 1",
    "originalFilename": "6.webp",
    "artist": "artist-133",
    "categories": [
+    "characters",
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -99309,18 +99315,21 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "3db97de0caabe75d7f684b350ee458c3",
-   "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
+   "classificationEvidence": "visual review of the individual image; the plate letters its own killer move, 十年印 (Ten Year Seal), and the panel beside it reads \"two of those rank-seven Gu Immortals are not fakes -- so what about the rest?\"; the white-haired man working the seal is the one the artist draws as Fang Yuan throughout this folder, so the name comes from the plate, not a guess",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
    "id": "art-d1fbc00badf7b3a2",
-   "title": "Battlefield killer move — plate 3",
+   "title": "Battlefield killer move of illusions — part 3",
    "originalFilename": "3.webp",
    "artist": "artist-133",
    "categories": [
+    "characters",
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -99339,7 +99348,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "ee8d47b3f57b64e6da34bf1a9294c165",
-   "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
+   "classificationEvidence": "visual review of the individual image; perhaps these are only the phantoms a battlefield killer move conjures\" (这只是战场杀招营造的诸多幻象) over 剑痕索命 (Sword Mark Targeting Death); the silhouettes in the panel are the illusions the caption describes, and the swordsman is Fang Yuan",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -100734,13 +100743,16 @@
   },
   {
    "id": "art-9d7eed52fa5f3757",
-   "title": "Battlefield killer move — plate 4",
+   "title": "Sword Mark Targeting Death countered — part 4",
    "originalFilename": "4.webp",
    "artist": "artist-133",
    "categories": [
+    "characters",
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -100759,7 +100771,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "d25f9d562efe2c507d29c1c79c4410c5",
-   "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
+   "classificationEvidence": "visual review of the individual image; the caption reads \"this Gu Immortal's methods hard-counter my Sword Mark Targeting Death\" (十分克制我的剑痕索命) over 冰镜 (ice mirrors); the speaker who owns that killer move is Fang Yuan, and the ice-mirror Gu Immortal he faces is unnamed on the plate",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -102443,13 +102455,16 @@
   },
   {
    "id": "art-19c7e9e9cb86d9a1",
-   "title": "Sovereign Immortal Fetus Body",
+   "title": "Sovereign Immortal Fetus Body — part 1",
    "originalFilename": "Sovereign Immortal Fetus Body.jpg",
    "artist": "artist-243",
    "categories": [
-    "gu"
+    "gu",
+    "characters"
    ],
-   "subjects": [],
+   "subjects": [
+    "Sovereign Immortal Fetus Gu"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -102468,7 +102483,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "b78b3680d69d926bc688f6e5022133ec",
-   "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
+   "classificationEvidence": "visual review of the individual image; the source names the plate Sovereign Immortal Fetus Body; the figure is the white-robed body the rank nine Sovereign Immortal Fetus Gu produces, so the record keeps the collection's own name and is part-numbered with its siblings, which is what makes all three searchable together",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -102892,13 +102907,17 @@
   },
   {
    "id": "art-207001dce7925bc4",
-   "title": "Embroidered Tower Cannot Block the Demonic Might — part 2",
+   "title": "Luopo Valley and Heaven Overseeing Tower — part 6",
    "originalFilename": "Embroidered Tower Cannot Block the Demonic Might (p2).webp",
    "artist": "artist-133",
    "categories": [
+    "locations",
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Heaven Overseeing Tower",
+    "Luo Po Valley"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -102917,7 +102936,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "3a71fde602fa24d66ee3cc9c450626c6",
-   "classificationEvidence": "visual review of the individual image; an immortal's red eye and a white-bearded elder over a cloud-borne vessel; the source names the scene, not a figure",
+   "classificationEvidence": "visual review of the individual image; the plaque reads 天 (Heaven) on an Immortal Gu House roof, and the lettering names 落魄谷 (Luopo Valley), 该死的红莲魔尊 (damn Red Lotus Demon Venerable) and 这些人都逃过了宿命的制裁 (these people all escaped fate's sanction): this is chapter 780, the elder climbing Heaven Overseeing Tower whose walls show the escapees; the figures in the panels are the pictures on those walls",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -103249,13 +103268,16 @@
   },
   {
    "id": "art-b96ded3ceeb9d01f",
-   "title": "Battlefield killer move — plate 2",
+   "title": "Lang Ya Blessed Land ambush — part 2",
    "originalFilename": "2.webp",
    "artist": "artist-133",
    "categories": [
+    "characters",
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -103274,7 +103296,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "dac7187d711b07718c915fc3eebf4918",
-   "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
+   "classificationEvidence": "visual review of the individual image; the speech reads 我几乎缩在琅琊福地，避免推算 (\"I have been hiding in Lang Ya Blessed Land to avoid divination\") beside a dragon and an arrow volley; Lang Ya Blessed Land is Fang Yuan's own base and he is the man kneeling under the dragon, so the plate names its speaker",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -103536,13 +103558,16 @@
   },
   {
    "id": "art-4d798e2314619df2",
-   "title": "Battlefield killer move — plate 6",
+   "title": "Embroidered Tower Cannot Block the Demonic Might — part 1",
    "originalFilename": "Embroidered Tower Cannot Block the Demonic Might (p1).webp",
    "artist": "artist-133",
    "categories": [
+    "gu-houses",
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Heaven Overseeing Tower"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -103561,7 +103586,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "1dd92a67f7288b0b6a31819ca5ee9f8c",
-   "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
+   "classificationEvidence": "visual review of the individual image; the plaque reads 天 (Heaven) over an ornate tiled roof, then a white-bearded elder walking the hall below it: this is Heaven Overseeing Tower, the rank nine Immortal Gu House the elder climbs in chapter 780, and the plate belongs to the source's own 'Embroidered Tower Cannot Block the Demonic Might' sequence. The tower is the subject the plate names; the elder is stacked twice in the same panel and is not lettered",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -104405,13 +104430,16 @@
   },
   {
    "id": "art-3523b2832253207e",
-   "title": "Battlefield killer move — plate 5",
+   "title": "Ice mirrors — part 5",
    "originalFilename": "5.webp",
    "artist": "artist-133",
    "categories": [
+    "characters",
     "scenes"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -104430,7 +104458,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "e1d8d1217fbaa98ca342c539b086c943",
-   "classificationEvidence": "visual review of the individual image; one continuous manhua fight: sword-qi arcs, a spear volley answered by a hand, and an immortal's red eye. The captions (战场杀招, 剑痕索命) describe a battlefield killer move; nobody is named, so the title describes the plate and no subject is claimed",
+   "classificationEvidence": "visual review of the individual image; a hooded immortal throws a spear (掷出) and it is met by 冰镜, ice mirrors, the defence the previous plate names; the folder is one fight, and the plate carries no name of its own, so only the sequence's own protagonist is claimed",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -106512,13 +106540,16 @@
   },
   {
    "id": "art-0a01e83c86294e68",
-   "title": "Sovereign Immortal Fetus Body 2 — part 2",
+   "title": "Sovereign Immortal Fetus Body — part 3",
    "originalFilename": "Sovereign Immortal Fetus Body 2 (p2).jpg",
    "artist": "artist-243",
    "categories": [
-    "gu"
+    "gu",
+    "characters"
    ],
-   "subjects": [],
+   "subjects": [
+    "Sovereign Immortal Fetus Gu"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -106537,18 +106568,21 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "6608dcb2ed4cdf9efa5bddd07de40646",
-   "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
+   "classificationEvidence": "visual review of the individual image; as part 1: the third plate of the same body, differing only by the red-eyed variant; numbered so the search for the name returns the whole set",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
    "id": "art-ed34d5439f191555",
-   "title": "Sovereign Immortal Fetus Body 2 — part 1",
+   "title": "Sovereign Immortal Fetus Body — part 2",
    "originalFilename": "Sovereign Immortal Fetus Body 2 (p1).jpg",
    "artist": "artist-243",
    "categories": [
-    "gu"
+    "gu",
+    "characters"
    ],
-   "subjects": [],
+   "subjects": [
+    "Sovereign Immortal Fetus Gu"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -106567,7 +106601,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "cee2a46d393d9b02ab3ef64878fcaf7a",
-   "classificationEvidence": "visual review of the individual image; the caption's SIF is the Sovereign Immortal Fetus; the plate shows the body it refines, which is Fang Yuan's",
+   "classificationEvidence": "visual review of the individual image; as part 1: the source's own name for the collection, a second plate of the same body, differing by the flower over the brow; numbered so the search for the name returns the whole set",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -111833,13 +111867,17 @@
   },
   {
    "id": "art-49d84aec6a9eda1c",
-   "title": "Angry Bird — part 2",
+   "title": "Angry Little Bird — part 2",
    "originalFilename": "Angry Bird (p2).webp",
    "artist": "artist-137",
    "categories": [
-    "scenes"
+    "characters",
+    "scenes",
+    "cultivation"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -111858,7 +111896,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "637d142bb4ec4ebe11a04e85a73895fc",
-   "classificationEvidence": "visual review of the individual image; the plate writes 愤怒的小鸟 ('angry little bird') and shows a wild-haired figure in a dust cloud; the text is a joke title, not a name",
+   "classificationEvidence": "visual review of the individual image; the plate letters the killer move outright: 仙道杀招 愤·怒·的·小·鸟 (\"immortal killer move: Angry Little Bird\"); the same move is the title of the novel's chapter 919 (愤怒的小鸟), and the wild-haired figure inside the ring of iridescent light is the one casting it",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {
@@ -112188,13 +112226,17 @@
   },
   {
    "id": "art-ff980b9efd7331f4",
-   "title": "Angry Bird — part 1",
+   "title": "Angry Little Bird — part 1",
    "originalFilename": "Angry Bird (p1).webp",
    "artist": "artist-137",
    "categories": [
-    "scenes"
+    "characters",
+    "scenes",
+    "cultivation"
    ],
-   "subjects": [],
+   "subjects": [
+    "Fang Yuan"
+   ],
    "format": "illustration",
    "volume": null,
    "placementEvidence": "unassigned",
@@ -112213,7 +112255,7 @@
    "related": [],
    "hideOriginalFilename": true,
    "md5": "27c1fbc09fa64d1f3ba5c1fff46bbd2d",
-   "classificationEvidence": "visual review of the individual image; the plate writes 愤怒的小鸟 ('angry little bird') and shows a wild-haired figure in a dust cloud; the text is a joke title, not a name",
+   "classificationEvidence": "visual review of the individual image; the plate letters 三招。 and 三招之内，解决你们。 (\"three moves. Within three moves, I will settle you all\"), the wild-haired figure being the one who says it; the same two-plate set is titled on its second plate with the immortal killer move 愤怒的小鸟, so this is the first frame of that move",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
   },
   {

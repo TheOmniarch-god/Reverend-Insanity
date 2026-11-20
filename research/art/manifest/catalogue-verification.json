@@ -257,17 +257,17 @@
       "artist-013": 1
     },
     "recordsPerCategory": {
-      "characters": 3678,
+      "characters": 3689,
       "scenes": 748,
       "gu": 255,
       "others": 134,
       "fan-takes": 134,
-      "locations": 125,
+      "locations": 126,
       "beasts": 88,
-      "cultivation": 85,
+      "cultivation": 87,
       "ai": 51,
+      "gu-houses": 23,
       "volumes": 23,
-      "gu-houses": 22,
       "legends": 4,
       "objects": 1
     },
