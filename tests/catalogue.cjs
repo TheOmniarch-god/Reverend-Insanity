@@ -5,6 +5,12 @@ const data=JSON.parse(fs.readFileSync('research/art/catalogue.json','utf8'));
 assert.ok(data.artists.length>0);
 assert.equal(new Set(data.artists.map(a=>a.id)).size,data.artists.length);
 assert.equal(new Set(data.files.map(f=>f.id)).size,data.files.length);
+// Owner-reviewed corrections remain searchable and the ordinary portrait is not gated.
+assert.equal(data.files.find(f=>f.id==='art-beab1cc3c64e3584').title,'Gu in Human Form');
+assert.equal(data.files.find(f=>f.id==='art-a23818c020be2214').title,'Main Casts');
+const ordinaryPortrait=data.files.find(f=>f.id==='art-66e272500c956d50');
+assert(!ordinaryPortrait.mature && !ordinaryPortrait.contentWarnings.includes('mature content behind a gate'));
+
 const ctx={window:{OMNIARCH_ARTICLES:{}}};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('js/gallery-data.js','utf8'),ctx);
 assert.equal(ctx.window.GZR_GALLERY.artists.length,data.artists.length);

@@ -10787,7 +10787,7 @@
   },
   {
    "id": "art-a23818c020be2214",
-   "title": "A Great Era Is Coming",
+   "title": "Main Casts",
    "originalFilename": "A Great Era Is Coming.png",
    "artist": "artist-112",
    "categories": [
@@ -10813,7 +10813,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "visual review of the individual image; the artist's cast line-up on white: a dozen figures in ceremonial dress, with the white-and-red robed man at centre foreground being Fang Yuan — the figure this collection files 50 times for this artist. The others are not lettered and no name can be read off them, so only the figure the collection already knows is recorded."
+   "classificationEvidence": "Visual review and owner correction: a group cast illustration with Fang Yuan in the foreground; source filename is A Great Era Is Coming."
   },
   {
    "id": "art-4557e2993ad89747",
@@ -45355,14 +45355,14 @@
   },
   {
    "id": "art-beab1cc3c64e3584",
-   "title": "Cast of Reverend Insanity",
+   "title": "Gu in Human Form",
    "originalFilename": "collection.jpg",
    "artist": "artist-109",
    "categories": [
     "scenes"
    ],
    "subjects": [
-    "Cast of Reverend Insanity"
+    "Gu in Human Form"
    ],
    "format": "illustration",
    "volume": null,
@@ -45381,7 +45381,7 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "visual review of the individual image; a group illustration of the whole cast arranged around the protagonist, twenty-odd figures with no lettering: no single name is claimed, and the plate carries the collection's own title as its subject so it is still reachable from the index."
+   "classificationEvidence": "Visual review and owner correction: a group of Gu depicted in human form, with names written beside figures."
   },
   {
    "id": "art-3b8063218cdb38f1",
@@ -80005,15 +80005,11 @@
    ],
    "work": "reverend-insanity",
    "spoiler": "unassessed",
-   "contentWarnings": [
-    "mature content behind a gate"
-   ],
+   "contentWarnings": [],
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
-   "mature": true,
-   "matureBasis": "collection reviewed as adult in register; published blurred behind the NSFW gate, never hidden"
+   "classificationEvidence": "visual review of the individual image for the mature gate; Owner correction and visual review: a candlelit display of two portraits, with no visible explicit content."
   },
   {
    "id": "art-86d4837ae338bd7a",
