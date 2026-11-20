@@ -209,8 +209,15 @@ for(const f of unnamed){
   assert(PENDING_SUBJECT_IDS.has(f.id)||f.method==='not assessed',
     'unnamed plate must be on the review list or never reviewed: '+f.id);
 }
+// The review list may be emptied in full: when every plate on it has since been
+// named, there is no no-figure plate left to represent, and asserting one exists
+// would force a plate to stay blank. What must hold either way is that no id on
+// the list has quietly been given a subject, or a decided "nobody" was reversed
+// without a decision saying so.
 const reviewedBlank=unnamed.filter(f=>PENDING_SUBJECT_IDS.has(f.id));
-assert(reviewedBlank.length>0,'the reviewed no-figure plates are still represented');
+for(const f of w.GZR_GALLERY.files.filter(f=>PENDING_SUBJECT_IDS.has(f.id))){
+  assert(!f.subjects.length,'a plate on the no-figure review list now claims a subject: '+f.id);
+}
 // A plate on the review list must still have been looked at: the naming pass
 // gives every one of them a title of its own, so a leftover import placeholder
 // next to an empty cast is an unreviewed plate hiding in the reviewed set.
