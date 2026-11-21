@@ -7,6 +7,8 @@ const redirect = fs.readFileSync('wiki/the-omniarch/index.html', 'utf8');
 assert.equal((html.match(/class="template-navpill"/g) || []).length, 12, 'the twelve portal tiles stay');
 assert(html.includes('id="search-trigger"'), 'hero search remains');
 assert(html.includes('Explore the Gu World') && !html.includes('On Earth</span>') && !html.includes('In the Gu World</span>'));
+for(const section of ['Inside the encyclopedia','Refine · Nurture · Use','Qing Mao Mountain','The Legends of Ren Zu','Follow the story, chapter by chapter']) assert(html.includes(section), 'homepage section: '+section);
+assert(html.includes('CHAPTERS 1–11'), 'homepage features stay within the published story');
 assert(!/\bthe omniarch\b/i.test(html + app), 'no personal branding in public shell or app');
 assert(!html.includes('"the-omniarch":'), 'former translator profile is not searchable');
 assert(redirect.includes('/wiki/community/'), 'former profile redirects to community');
