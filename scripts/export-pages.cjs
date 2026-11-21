@@ -152,9 +152,14 @@ function versionedShell(source) {
 }
 const shellHtml = versionedShell(html);
 fs.writeFileSync(path.join(out, 'index.html'), shellHtml);
-for (const name of ['chooser.html', 'assets', 'css', 'js', 'wiki', 'robots.txt', 'sitemap.xml']) {
+for (const name of ['chooser.html', 'assets', 'css', 'js', 'wiki', 'reader', 'robots.txt', 'sitemap.xml']) {
   fs.cpSync(path.join(root, name), path.join(out, name), {recursive: true});
 }
+// Version reader assets independently so updates are not hidden by browser caches.
+const readerIndex = path.join(out, 'reader', 'index.html');
+fs.writeFileSync(readerIndex, fs.readFileSync(readerIndex, 'utf8').replace(
+  /\/(reader\/(?:reader\.css|reader\.js|chapters\.js))\?v=[^"']+/g,
+  (_, rel) => '/' + rel + '?v=' + contentVersion(rel)));
 let generated = 0;
 const written = new Set();
 const pendingPages = [];

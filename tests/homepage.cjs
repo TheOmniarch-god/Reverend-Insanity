@@ -17,6 +17,7 @@ assert(!html.includes('"the-omniarch":'), 'former translator profile is not sear
 assert(redirect.includes('/wiki/community/'), 'former profile redirects to community');
 assert(html.includes('href="/wiki/about"') && html.includes('href="/wiki/privacy"'));
 assert(html.includes('"about":{') && html.includes('"privacy":{'));
-assert(html.includes('https://ri.theomniarch.com.ng/chapter-1'), 'reader remains linked');
+assert(html.includes('/reader/?chapter=1'), 'the reading room is linked');
+assert(fs.readFileSync('reader/index.html','utf8').includes('https://ri.theomniarch.com.ng/chapter-1'), 'the original reader edition remains linked');
 assert(css.includes('#wiki-view[hidden]{display:none !important}'), 'unused article view stays hidden on home');
 console.log('PASS: homepage, neutral branding, information pages and reader links');
