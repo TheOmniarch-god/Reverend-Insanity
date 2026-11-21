@@ -13,6 +13,14 @@ function open(query, saved){
 }
 const w=open('?chapter=1');
 assert.equal(w.READER_DATA.chapters.length,11);
+assert.equal(w.document.querySelector('.hero-caption'),null,'chapter headings do not add an invented tagline');
+for (let n=1;n<=11;n++){
+  const chapter=open('?chapter='+n);
+  assert.equal(chapter.document.getElementById('wiki-guide').getAttribute('href'),'/wiki/chapter-'+n+'/');
+  assert.equal(chapter.document.getElementById('source-chapter').getAttribute('href'),'https://ri.theomniarch.com.ng/chapter-'+n);
+  assert.equal(chapter.document.getElementById('chapter-title').textContent,chapter.READER_DATA.chapters[n-1].title);
+}
+
 assert.deepEqual(Array.from(w.READER_DATA.chapters,c=>c.paragraphs.length),[53,36,28,30,31,51,56,46,76,31,42]);
 assert.equal(w.document.querySelectorAll('#chapter-prose p').length,53);
 assert(w.document.querySelector('#chapter-prose').textContent.startsWith('“Fang Yuan!'));
