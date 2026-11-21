@@ -133,7 +133,7 @@ def image_size(path):
 MAX_FULL = (3200, 6400)
 MAX_THUMB = (700, 1300)
 # Explicitly approved upscales; dimensions in the catalogue remain source sizes.
-APPROVED_UPSCALES = {'art-a23818c020be2214': (3227, 1440)}
+APPROVED_UPSCALES = {'art-a23818c020be2214': (3840, 1923)}
 
 
 def main():

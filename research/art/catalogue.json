@@ -10804,8 +10804,8 @@
    "image": "/assets/collection/art-a23818c020be2214.webp",
    "thumbnail": "/assets/collection/art-a23818c020be2214-thumb.webp",
    "dimensions": [
-    2420,
-    1080
+    2876,
+    1440
    ],
    "work": "reverend-insanity",
    "spoiler": "unassessed",
@@ -10813,7 +10813,10 @@
    "method": "not assessed",
    "related": [],
    "hideOriginalFilename": true,
-   "classificationEvidence": "Visual review and owner correction: a group cast illustration with Fang Yuan in the foreground; source filename is A Great Era Is Coming."
+   "classificationEvidence": "Owner-supplied wider cast image, credited by the owner to 瑞光Pro; Fang Yuan is identified in the foreground. Other individual identities are not verified.",
+   "editorialTitle": "Main Casts",
+   "editorialDescription": "An ensemble of Reverend Insanity characters surrounds Fang Yuan in the foreground, with figures, creatures and dramatic scenes filling the background. The other individual identities have not yet been verified.",
+   "imageProvenance": "This wider image was supplied by the collection owner. The Drive link below points to an earlier, different version of the composition."
   },
   {
    "id": "art-4557e2993ad89747",

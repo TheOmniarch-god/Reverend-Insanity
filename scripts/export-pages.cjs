@@ -223,7 +223,8 @@ for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
   }));
 }
 // Unknown routes still load the client router; GitHub returns HTTP 404 for these.
-fs.writeFileSync(path.join(out, '404.html'), html);
+// Use the same versioned assets as every other exported shell.
+fs.writeFileSync(path.join(out, '404.html'), shellHtml);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 // Enable only at custom-domain cutover, not for the github.io smoke test.
 if (process.argv.includes('--custom-domain')) {

@@ -82,12 +82,23 @@ left = []
 for selector, prop, hits in base_gold:
     element = selector.split(',')[0].strip().split()[-1]
     element = re.sub(r'::?[a-z-]+$', '', element)
-    family = {'border', 'border-bottom', 'border-color', 'border-top', 'border-left', 'border-right'}
+    family = {'border', 'border-bottom', 'border-color', 'border-top', 'border-left', 'border-right', 'border-bottom-color', 'border-top-color', 'border-left-color', 'border-right-color'}
     covered = any(o_prop == prop or (o_prop in family and prop in family)
                   for o_sel, o_prop in light_overrides
                   if element and element in o_sel)
     if not covered:
         left.append(f'{selector} {{{prop}}}: {", ".join(hits)}')
+
+# The search panel is light in light mode, despite its shared dark styles.
+# Explicit light-only rules must never introduce gold there (or anywhere else).
+for selector, prop, value in rules(CSS):
+    if 'html:not([data-theme="dark"])' in selector:
+        assert not is_gold(value), f'gold in light-only rule: {selector} {{{prop}}}: {value}'
+
+# The search highlight has a shared gold rule, so require its light override.
+assert any('#search-suggest mark' in selector and prop == 'color' and not is_gold(value)
+           for selector, prop, value in rules(CSS)
+           if 'html:not([data-theme="dark"])' in selector), 'search highlights need a light red override'
 
 # And the dark theme must keep its gold: a palette test that washed both themes
 # red would pass the check above and be just as wrong.
