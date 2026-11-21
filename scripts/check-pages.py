@@ -52,7 +52,8 @@ for page in root.rglob('*.html'):
     text = page.read_text()
     # A redirect page is not a destination, and the root shell is the front
     # page itself, which carries its own tags in index.html.
-    is_redirect = 'http-equiv="refresh"' in text or page.name == '404.html' or page.parent == root
+    is_redirect = ('http-equiv="refresh"' in text or page.name == '404.html'
+                   or page.parent == root or re.search(r'<meta\s+name=["\']robots["\']\s+content=["\']noindex', text, re.I))
     title = TITLE.search(text)
     canon = CANON.search(text)
     assert title, f'page has no title: {page}'
