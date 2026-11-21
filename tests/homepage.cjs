@@ -1,0 +1,17 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync('index.html', 'utf8');
+const app = fs.readFileSync('js/app.js', 'utf8');
+const css = fs.readFileSync('css/main.css', 'utf8');
+const redirect = fs.readFileSync('wiki/the-omniarch/index.html', 'utf8');
+assert.equal((html.match(/class="template-navpill"/g) || []).length, 12, 'the twelve portal tiles stay');
+assert(html.includes('id="search-trigger"'), 'hero search remains');
+assert(html.includes('Explore the Gu World') && !html.includes('On Earth</span>') && !html.includes('In the Gu World</span>'));
+assert(!/\bthe omniarch\b/i.test(html + app), 'no personal branding in public shell or app');
+assert(!html.includes('"the-omniarch":'), 'former translator profile is not searchable');
+assert(redirect.includes('/wiki/community/'), 'former profile redirects to community');
+assert(html.includes('href="/wiki/about"') && html.includes('href="/wiki/privacy"'));
+assert(html.includes('"about":{') && html.includes('"privacy":{'));
+assert(html.includes('https://ri.theomniarch.com.ng/chapter-1'), 'reader remains linked');
+assert(css.includes('#wiki-view[hidden]{display:none !important}'), 'unused article view stays hidden on home');
+console.log('PASS: homepage, neutral branding, information pages and reader links');
