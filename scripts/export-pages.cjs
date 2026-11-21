@@ -160,6 +160,15 @@ const readerIndex = path.join(out, 'reader', 'index.html');
 fs.writeFileSync(readerIndex, fs.readFileSync(readerIndex, 'utf8').replace(
   /\/(reader\/(?:reader\.css|reader\.js|chapters\.js))\?v=[^"']+/g,
   (_, rel) => '/' + rel + '?v=' + contentVersion(rel)));
+// Static hosts need a real document for every shareable, clean reader URL.
+// Keep the query-string entry point working for existing links.
+vm.runInContext(fs.readFileSync(path.join(root, 'reader/chapters.js'), 'utf8'), context, {timeout: 1000});
+for (const chapter of context.window.READER_DATA.chapters) {
+  if (!Number.isSafeInteger(chapter.number) || chapter.number < 1) throw new Error('Invalid reader chapter number');
+  const target = path.join(out, 'reader', `chapter-${chapter.number}`, 'index.html');
+  fs.mkdirSync(path.dirname(target), {recursive: true});
+  fs.copyFileSync(readerIndex, target);
+}
 let generated = 0;
 const written = new Set();
 const pendingPages = [];
