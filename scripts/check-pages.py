@@ -22,6 +22,8 @@ for excluded in ['Read', 'sources', 'data', 'research', 'tests', 'scripts', 'goo
 public_catalogue = (root / 'js/gallery-data.js').read_text()
 for field in ['folderResolution', 'exactDerivativeAliasOf', 'aliasEvidence', 'aliasSourceIds']:
     assert '"' + field + '"' not in public_catalogue, 'private field leaked into exported data: ' + field
+for n in range(1, 12):
+    assert (root / 'reader' / f'chapter-{n}' / 'index.html').is_file(), f'reader chapter {n}'
 for route in ['chapter-1', 'category-men', 'atoz/A']:
     assert (root / 'wiki' / route / 'index.html').is_file(), route
 
