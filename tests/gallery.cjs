@@ -264,12 +264,10 @@ assert.equal(w2.document.querySelectorAll('#wiki-view .portal-tabs a').length,12
 assert.equal(w2.document.querySelector('#wiki-view .portal-tabs .on').textContent,'Community Hub');
 assert.equal(cw.firstElementChild.className,'tabs-wrap','rail is the first thing on the page, like every other portal');
 assert(!cw.querySelector('.infobox'),'community portal renders no article infobox');
-assert(/Readers of the translation gather/.test(cw.querySelector('.lead').textContent),'welcome lead kept');
-assert(/Get involved/.test(cw.textContent)&&/Community channels/.test(cw.textContent),'Get involved section present');
-for(const href of ['https://discord.gg/UgwTKn4sQf','https://www.youtube.com/@Oudenarch','https://x.com/Oudenarch','https://www.tiktok.com/@godoffictionofficial'])assert(cw.querySelector('a[href="'+href+'"]'),'channel link '+href);
-assert(cw.querySelector('a[href="https://www.youtube.com/watch?v=lSFNtn0N0_s"]') && cw.querySelector('a[href="https://kodokustudio.com/manga-artist/kodoku-studio/"]'), 'independent community projects linked');
-assert.equal(cw.querySelectorAll('.tabs-wrap').length,1,'single rail (no duplicate strip)');
-assert(cw.querySelector('#sec-see'),'See also section kept');w2.close();
+assert(cw.querySelector('.community-hub') && cw.querySelectorAll('.community-tile').length >= 10,'visual community directory');
+for(const href of ['https://www.webnovel.com/book/7996858406002505/','https://www.webnovel.com/comic/16914029906866101','https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/','https://ri.theomniarch.com.ng/','https://www.reddit.com/r/ReverendInsanity/','https://discord.com/channels/1533739700941095036/1564533989736456244','https://discord.com/channels/1408047207575453796/1408076789582135307','https://discord.com/channels/344030613663252481/390202548121894912','https://discord.com/channels/1542846232815341569/1549502947027583046','https://zelskytranslations.wordpress.com/novels/reverend-insanity/','/wiki/gallery-artists/'])assert(cw.querySelector('a[href="'+href+'"]'),'community link '+href);
+const details=cw.querySelector('.community-tile-expand');assert(details && !details.open,'community cards start closed');details.open=true;assert(details.open && details.querySelector('a'),'expanded card contains usable links');
+assert.equal(cw.querySelectorAll('.tabs-wrap').length,1,'single rail');w2.close();
 // Adaptations route: the page was nearly blank (rail only) — keyless portals now render their labelled boxes.
 const dom3=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/adaptations/',pretendToBeVisual:true}),w3=dom3.window;
 w3.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w3.scrollTo=function(){};

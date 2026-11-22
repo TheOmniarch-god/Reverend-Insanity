@@ -15,6 +15,9 @@ assert(html.includes('href="/reader/" title="Open the reading room">Reader</a>')
 assert(html.includes('independently maintained') && html.includes('may contain spoilers'), 'community projects are identified and spoilers flagged');
 assert(html.includes('/assets/collection/art-5c74a5ce3b04e09d.webp') && html.includes('https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/'), 'Kodoku cover and project link');
 assert(html.includes('https://discord.com/channels/1542846232815341569/1549502947027583046') && html.includes('Discord channel requires server access'), 'project Discord access is clearly described');
+assert(html.indexOf('class="template-flexbox featured-row"') < html.indexOf('class="editorial-home"'), 'featured article and spotlight lead the community feature');
+assert(html.includes('https://www.youtube.com/@Oudenarch') && html.includes('e8SkqCzoqDs/maxresdefault.jpg'), 'YouTube channel and high-quality episode thumbnail');
+assert(!html.includes('A world worth') && !html.includes('A story that refuses to fade'), 'shortened spotlight copy');
 assert(html.includes('纵横AIGC') && html.includes('AI-generated') && html.includes('EPISODE 05'), 'fan animation credits and AI disclosure');
 assert(fs.readFileSync('js/ui.js','utf8').includes('youtube-nocookie.com/embed/e8SkqCzoqDs'), 'video loads on demand');
 assert.equal((html.match(/class="home-panel-image"/g) || []).length, 3, 'all three subject panels feature artwork');
