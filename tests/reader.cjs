@@ -11,11 +11,28 @@ function open(query, saved){
   w.eval(data);w.eval(script);
   return w;
 }
+const library=open('');
+assert.equal(library.document.getElementById('reader-library').hidden,false,'reader root opens the volume library');
+assert.equal(library.document.getElementById('chapter-layout').hidden,true,'chapter prose is not shown in the library');
+assert.equal(library.document.querySelectorAll('.library-chapter').length,11,'library lists all published chapters');
+assert.equal(library.document.querySelector('.library-chapter').getAttribute('href'),'/reader/chapter-1/');
+library.document.getElementById('show-guide').click();
+assert.equal(library.document.getElementById('library-guide').hidden,false);
+assert.equal(library.document.getElementById('library-chapters').hidden,true);
+assert.equal(library.document.getElementById('show-guide').getAttribute('aria-pressed'),'true');
+library.document.getElementById('show-chapters').click();
+assert.equal(library.document.getElementById('library-chapters').hidden,false);
+const resumeDom=new JSDOM(html,{url:'https://www.reverendinsanity.com.ng/reader/',runScripts:'outside-only'});
+resumeDom.window.localStorage.setItem('gzr-reading-room-progress',JSON.stringify({chapter:7,percent:45}));
+resumeDom.window.eval(data);resumeDom.window.eval(script);
+assert.equal(resumeDom.window.document.getElementById('library-resume').getAttribute('href'),'/reader/chapter-7/');
+assert.deepEqual(JSON.parse(resumeDom.window.localStorage.getItem('gzr-reading-room-progress')),{chapter:7,percent:45},'visiting library does not overwrite reading progress');
 const w=open('?chapter=1');
 assert.equal(w.READER_DATA.chapters.length,11);
 assert.equal(w.document.querySelector('.hero-caption'),null,'chapter headings do not add an invented tagline');
 for (let n=1;n<=11;n++){
   const chapter=open('chapter-'+n+'/');
+  assert.equal(chapter.document.getElementById('chapter-layout').hidden,false);
   assert.equal(chapter.document.getElementById('wiki-guide').getAttribute('href'),'/wiki/chapter-'+n+'/');
   assert.equal(chapter.document.getElementById('source-chapter').getAttribute('href'),'https://ri.theomniarch.com.ng/chapter-'+n);
   assert.equal(chapter.document.getElementById('chapter-title').textContent,chapter.READER_DATA.chapters[n-1].title);
