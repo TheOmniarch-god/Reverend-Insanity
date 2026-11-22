@@ -10,10 +10,13 @@ assert(html.includes('Explore the Gu World') && !html.includes('On Earth</span>'
 for(const section of ['Inside the encyclopedia','Refine · Nurture · Use','Qing Mao Mountain','The Legends of Ren Zu','Follow the story, chapter by chapter']) assert(html.includes(section), 'homepage section: '+section);
 assert(html.includes('CHAPTERS 1–11'), 'homepage features stay within the published story');
 assert.equal((html.match(/class="home-visual-card"/g) || []).length, 6, 'image-led article shelf has six linked cards');
-assert(html.includes('class="community-feed"') && html.includes('Infinite Aperture') && html.includes('Kodoku Studio'), 'homepage leads with community projects');
+assert(html.includes('class="editorial-home"') && html.includes('Infinite Aperture') && html.includes('Kodoku Studio'), 'homepage leads with community projects');
 assert(html.includes('href="/reader/" title="Open the reading room">Reader</a>'), 'reader has its own portal');
-assert(html.includes('not a live feed') && html.includes('may contain spoilers'), 'feed is transparent and warns about spoilers');
-assert(fs.readFileSync('js/ui.js','utf8').includes('youtube-nocookie.com/embed/lSFNtn0N0_s'), 'video loads on demand');
+assert(html.includes('independently maintained') && html.includes('may contain spoilers'), 'community projects are identified and spoilers flagged');
+assert(html.includes('/assets/collection/art-5c74a5ce3b04e09d.webp') && html.includes('https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/'), 'Kodoku cover and project link');
+assert(html.includes('https://discord.com/channels/1542846232815341569/1549502947027583046') && html.includes('Discord channel requires server access'), 'project Discord access is clearly described');
+assert(html.includes('纵横AIGC') && html.includes('AI-generated') && html.includes('EPISODE 05'), 'fan animation credits and AI disclosure');
+assert(fs.readFileSync('js/ui.js','utf8').includes('youtube-nocookie.com/embed/e8SkqCzoqDs'), 'video loads on demand');
 assert.equal((html.match(/class="home-panel-image"/g) || []).length, 3, 'all three subject panels feature artwork');
 assert(!/\bthe omniarch\b/i.test(html + app), 'no personal branding in public shell or app');
 assert(!html.includes('"the-omniarch":'), 'former translator profile is not searchable');
