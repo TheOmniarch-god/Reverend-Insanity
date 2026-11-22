@@ -1,6 +1,8 @@
 dist/
 .cache/
 google_drive/
+previews/
+image-search/
 __pycache__/
 *.py[cod]
 
