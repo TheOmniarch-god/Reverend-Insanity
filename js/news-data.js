@@ -1,22 +1,24 @@
 /* ======================================================================
- * NEWS / ARTICLES DATA
+ * ARTICLES DATA
  * ======================================================================
- * This is the encyclopedia's "news desk": long-read dispatches that are
- * distinct from the wiki/gallery article types. They get their own card
- * on the homepage (newest first, older ones pushed behind "See more"),
- * their own /wiki/<slug>/ route, and their own magazine-style layout.
+ * This is the encyclopedia's "articles desk": long-read dispatches that
+ * are distinct from the wiki/gallery article types. They get their own
+ * card on the homepage (newest first, older ones pushed behind "See
+ * more"), their own /wiki/<slug>/ route, and their own magazine-style
+ * layout.
  *
  * TO ADD A NEW ARTICLE: copy the template object below, fill it in, and
- * push it into NEWS_ARTICLES (anywhere in the array — ordering here does
+ * push it into OMNIARCH_NEWS (anywhere in the array — ordering here does
  * not matter, display order is computed from `date`). No other file needs
- * to change: the route, the homepage card and the /wiki/news/ listing are
- * all generated automatically from this array.
+ * to change: the route, the homepage card and the /wiki/articles/ listing
+ * are all generated automatically from this array.
  *
  * TEMPLATE
  * --------
  * {
- *   slug: 'news-your-slug-here',        // route becomes /wiki/news-your-slug-here/
+ *   slug: 'articles-your-slug-here',    // route becomes /wiki/articles-your-slug-here/
  *   title: 'Headline',
+ *   author: 'The Omniarch',             // byline shown on the article and its cards
  *   dek: 'One-sentence standfirst shown under the headline.',
  *   date: '2026-11-16',                 // ISO yyyy-mm-dd, drives sort order
  *   dateLabel: 'November 16, 2026',     // human-readable date shown on the page
@@ -24,7 +26,7 @@
  *   cover: '/assets/inline/example.jpg',
  *   coverCredit: 'Art: credit line or misattribution note',
  *   coverCaption: 'Short caption under the hero image.',
- *   excerpt: 'One or two sentences used on homepage and /wiki/news/ cards.',
+ *   excerpt: 'One or two sentences used on homepage and /wiki/articles/ cards.',
  *   body: [                             // array of HTML strings, rendered as-is
  *     '<p>First paragraph…</p>',
  *     '<h3>A subheading</h3>',
@@ -40,8 +42,9 @@
  * ====================================================================== */
 window.OMNIARCH_NEWS = [
   {
-    slug: 'news-legendary-chair-guy',
+    slug: 'articles-legendary-chair-guy',
     title: 'The Legendary Chair Guy',
+    author: 'The Omniarch',
     dek: 'The internet’s single most reposted picture of Fang Yuan has never, not once, been a picture of Fang Yuan. Here is Sun Tuo — and why the theft might be the most accurate portrait of Fang Yuan ever drawn.',
     date: '2026-11-16',
     dateLabel: 'November 16, 2026',
@@ -87,7 +90,7 @@ window.OMNIARCH_NEWS = [
       {label: 'TikTok \u2014 @embershade94, "The viral Chair Guy meme"', url: 'https://www.tiktok.com/@embershade94/video/7601257022264298774'},
       {label: 'TikTok \u2014 "Fang Yuan True Fan Art" (discover page, incl. @peak__seeker and @kayrinn__)', url: 'https://www.tiktok.com/discover/fang-yuan-true-fan-art'}
     ],
-    related: ['fang-yuan', 'gallery']
+    related: ['fang-yuan', 'gallery', 'community-omniarch']
   }
   /* Add future articles above this line, following the template at the top of this file. */
 ];
@@ -98,7 +101,7 @@ window.OMNIARCH_NEWS = [
   window.OMNIARCH_NEWS.forEach(function(n){
     A[n.slug] = {
       t: n.title,
-      k: 'News',
+      k: 'Article',
       ib: [],
       see: n.related || [],
       cat: [],
@@ -106,8 +109,8 @@ window.OMNIARCH_NEWS = [
       news: n
     };
   });
-  if(!A['news']) A['news'] = {
-    t: 'News',
+  if(!A['articles']) A['articles'] = {
+    t: 'Articles',
     k: 'Index',
     ib: [], see: [], cat: [],
     index: 'news-portal',

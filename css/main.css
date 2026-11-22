@@ -3390,7 +3390,7 @@ body.home-glow-active:has(#wiki-view[hidden])::after{content:"";position:fixed;i
 html[data-theme="dark"] body.home-glow-active:has(#wiki-view[hidden])::after{background:radial-gradient(ellipse 70% 70% at 23% 46%,rgba(28,46,72,.72),transparent 74%),radial-gradient(ellipse 65% 65% at 86% 60%,rgba(142,112,54,.19),transparent 74%)}
 @media(prefers-reduced-motion:reduce){body.home-glow-active:has(#wiki-view[hidden])::after{opacity:.3}}
 
-/* ===================== News / Dispatches ===================== */
+/* ===================== Articles (internal class names still say "news") ===================== */
 .home-news{margin:1.5rem 0}
 .news-portal{display:flex;flex-direction:column;gap:1rem;margin-top:.9rem}
 .news-lead{display:block}
@@ -3408,7 +3408,11 @@ html[data-theme="dark"] body.home-glow-active:has(#wiki-view[hidden])::after{bac
 .news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .news-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .3rem}
 .news-tag{font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--tg-color-progressive);background:color-mix(in srgb,var(--tg-color-progressive) 10%,transparent);border:1px solid color-mix(in srgb,var(--tg-color-progressive) 30%,transparent);border-radius:999px;padding:.15rem .55rem}
+.news-meta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 .news-meta time{font-size:.72rem;color:var(--tg-color-subtle)}
+.news-byline{font-size:.72rem;font-weight:600;color:var(--tg-color-progressive)!important;text-decoration:none!important}
+.news-byline:hover{text-decoration:underline!important}
+.news-meta-sep{color:var(--tg-color-subtle);font-size:.72rem}
 .news-see-more{display:inline-flex;align-self:center;margin-top:.25rem;border:1px solid var(--tg-border-color-base);background:var(--tg-color-surface-1);border-radius:999px;padding:.6rem 1.4rem;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--tg-color-emphasized)}
 .news-see-more:hover{border-color:var(--tg-color-progressive);color:var(--tg-color-progressive)}
 .news-see-all{text-align:center;margin:.2rem 0 0}

@@ -280,13 +280,16 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
   function chapterRefs(text){return esc(text).replace(/\b(Chapter|Chp\.?|Ch\.)\s*(\d+)\b/gi,function(match,kind,num){return S.chapters.some(function(c){return c.n===Number(num);})?'<a class="chapter-reference" href="/reader/chapter-'+Number(num)+'/">'+match+'</a>':match;});}
 
-  /* News desk: long-read dispatches distinct from wiki/gallery articles. Data
-     lives in js/news-data.js, which merges News-kind entries straight into A
-     (OMNIARCH_ARTICLES) and registers the 'news' portal slug; this section is
-     just the rendering for those two shapes, newest-first throughout. */
+  /* Articles desk: long-read dispatches distinct from wiki/gallery articles.
+     Data lives in js/news-data.js, which merges Article-kind entries straight
+     into A (OMNIARCH_ARTICLES) and registers the 'articles' portal slug; this
+     section is just the rendering for those two shapes, newest-first
+     throughout. (Internal identifiers below still say "news" — only the
+     slugs and on-page labels are branded as "Articles".) */
   function newsList(){ return (window.OMNIARCH_NEWS||[]).slice().sort(function(x,y){ return (y.date||'').localeCompare(x.date||''); }); }
   function newsTagChips(tags){ return (tags&&tags.length) ? '<div class="news-tags">'+tags.map(function(t){return '<span class="news-tag">'+esc(t)+'</span>';}).join('')+'</div>' : ''; }
-  function newsMetaHTML(n){ return '<div class="news-meta"><time datetime="'+esc(n.date||'')+'">'+esc(n.dateLabel||n.date||'')+'</time></div>'; }
+  function newsByline(n){ return n.author ? '<a class="news-byline" href="/wiki/community-omniarch/">By '+esc(n.author)+'</a>' : ''; }
+  function newsMetaHTML(n){ return '<div class="news-meta">'+newsByline(n)+(n.author?'<span class="news-meta-sep">·</span>':'')+'<time datetime="'+esc(n.date||'')+'">'+esc(n.dateLabel||n.date||'')+'</time></div>'; }
   function newsCardHTML(n,featured){
     return '<a class="news-card'+(featured?' news-card-featured':'')+'" href="/wiki/'+esc(n.slug)+'/">'
       +(n.cover?'<span class="news-card-image"><img src="'+esc(n.cover)+'" alt="" loading="lazy"></span>':'')
@@ -302,12 +305,12 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         +(n.coverCredit?'<small class="news-cover-credit">'+esc(n.coverCredit)+'</small>':'')+'</figure>':'')
       +'<div class="news-body">'+(n.body||[]).join('')+'</div>'
       +((n.sources&&n.sources.length)?'<section class="news-sources"><h2>Sources &amp; further reading</h2><ul>'+n.sources.map(function(s){return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+' ↗</a></li>';}).join('')+'</ul></section>':'')
-      +'<p class="news-back"><a href="/wiki/news/">← Back to News</a></p>'
+      +'<p class="news-back"><a href="/wiki/articles/">← Back to Articles</a></p>'
       +'</article>';
   }
   function renderNewsPortal(){
     var items=newsList();
-    if(!items.length) return '<p class="stub-note">No dispatches yet. Check back soon.</p>';
+    if(!items.length) return '<p class="stub-note">No articles yet. Check back soon.</p>';
     var lead=items[0], rest=items.slice(1), visible=rest.slice(0,5), more=rest.slice(5);
     return '<div class="news-portal">'
       +'<section class="news-lead">'+newsCardHTML(lead,true)+'</section>'
@@ -322,7 +325,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return '<div class="news-portal home-news-portal">'
       +'<section class="news-lead">'+newsCardHTML(lead,true)+'</section>'
       +(rest.length?'<section class="news-grid">'+rest.map(function(n){return newsCardHTML(n,false);}).join('')+'</section>':'')
-      +(items.length>1?'<p class="news-see-all"><a href="/wiki/news/">See more news →</a></p>':'')
+      +(items.length>1?'<p class="news-see-all"><a href="/wiki/articles/">See more articles →</a></p>':'')
       +'</div>';
   }
   window.renderHomeNewsHTML = renderHomeNewsHTML;
@@ -433,7 +436,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     else{
       if(/^chapter-\d+$/.test(slug)) html += '<p class="read-cta"><a href="/reader/chapter-'+slug.slice(8)+'/">Read '+esc(a.t.split(":")[0])+' in the reading room →</a></p>';
       if(slug==='chapters') html += '<p class="read-cta"><a href="/reader/chapter-1/">Begin reading in the reading room →</a></p>';
-      var isNews = a.k==='News';
+      var isNews = a.k==='Article';
       var lean = a.k==='Index' || a.k==='Category' || a.index || isNews;
       var isArt = a.k!=='Index' && a.k!=='Category' && !isNews;
       if(isNews){
@@ -536,11 +539,11 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(render(slug)){
         setPageMeta(slug);
         mainView.hidden = true; wikiView.hidden = false; setSkipTarget(wikiView);
-        wikiView.classList.toggle('wide', (A[slug].k==='Index' || A[slug].k==='Category') && A[slug].k!=='News');
+        wikiView.classList.toggle('wide', (A[slug].k==='Index' || A[slug].k==='Category') && A[slug].k!=='Article');
         wikiView.classList.toggle('is-index', A[slug].k==='Index' && A[slug].index!=='news-portal');
         wikiView.classList.toggle('is-news-portal', A[slug].index==='news-portal');
         wikiView.classList.toggle('is-article', A[slug].k!=='Index' && A[slug].k!=='Category');
-        wikiView.classList.toggle('is-news', A[slug].k==='News');
+        wikiView.classList.toggle('is-news', A[slug].k==='Article');
         window.scrollTo(0,0);
         return;
       }
