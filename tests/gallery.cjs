@@ -102,7 +102,7 @@ render('gallery-artist-112');assert.equal(w.document.querySelectorAll('.collecti
 render('gallery-file-art-a23818c020be2214');assert.equal($('.collection-detail h3').textContent,'Main Casts');assert(/ensemble of Reverend Insanity characters/.test($('.collection-detail').textContent));assert(/View earlier Drive version/.test($('.collection-detail').textContent));
 render('gallery-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('gallery-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/original filename is kept in the private catalogue/.test($('#collection-body').textContent));
-render('gallery-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,51);
+render('gallery-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,52);
 render('gallery-artist-139');assert.equal(w.document.querySelectorAll('.collection-card').length,51);
 render('gallery-artist-099');assert.equal(w.document.querySelectorAll('.collection-card').length,415);
 const wikipediaTitles=['Demonic Nature Never Changes','The Demonic Youth Leaves the Mountain','The Demon Plunges the World into Chaos','The Demon Lord Roams Unfettered','The Demon King Reigns Supreme','The Demon Venerable Lives Eternal'];
@@ -143,6 +143,7 @@ for(const a of w.GZR_GALLERY.artists){render('gallery-'+a.id);assert($('#collect
 for(const f of w.GZR_GALLERY.files){
   render('gallery-file-'+f.id);
   if(f.mature){assert($('.collection-mature-gate'),'NSFW file opens on a warning, not the artwork');}
+  else if(/^https?:\/\//.test(f.sourceId)){assert($('.collection-original img'));assert($('.collection-detail a[href="'+f.sourceId+'"]'),'non-Drive source links straight to its origin');}
   else{assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
 }
 render('gallery');assert.equal($('#collection-hide'),null);assert.equal(w.document.querySelectorAll('.is-concealed').length,0);assert.notEqual($('.collection-card h4').textContent,'Hidden artwork');

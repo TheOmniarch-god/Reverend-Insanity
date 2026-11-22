@@ -4,7 +4,7 @@ const html = fs.readFileSync('index.html', 'utf8');
 const app = fs.readFileSync('js/app.js', 'utf8');
 const css = fs.readFileSync('css/main.css', 'utf8');
 const redirect = fs.readFileSync('wiki/the-omniarch/index.html', 'utf8');
-assert.equal((html.match(/class="template-navpill"/g) || []).length, 12, 'the twelve portal tiles stay');
+assert.equal((html.match(/class="template-navpill"/g) || []).length, 13, 'the thirteen portal tiles stay (12 original + Articles)');
 assert(html.includes('>Glossary</a>') && html.includes('t:"Glossary",k:"Index"'), 'one consistent glossary label');
 assert(!html.includes('Glossary &amp; Concepts') && !app.includes('Glossary & Concepts'), 'old conflicting labels are absent');
 assert(html.includes('id="search-trigger"'), 'hero search remains');

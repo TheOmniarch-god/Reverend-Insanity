@@ -3083,6 +3083,36 @@
    "evidence": "tier folder listing 2026-11-15; no prior gallery record",
    "folderSource": "captured 2026-11-15 from the Small/Mid tier folder listing",
    "ai": false
+  },
+  {
+   "id": "artist-254",
+   "name": "Unknown artist (Reddit)",
+   "folderName": "Reddit import — r/ReverendInsanity (uncredited)",
+   "bucket": "0",
+   "tier": "Low",
+   "folderId": null,
+   "evidence": "Reddit import 2026-11-16; artist not identifiable from post, signature, or flair",
+   "ai": false
+  },
+  {
+   "id": "artist-255",
+   "name": "AB",
+   "folderName": "Reddit import — r/ReverendInsanity (credited as \"AB\")",
+   "bucket": "0",
+   "tier": "Low",
+   "folderId": null,
+   "evidence": "Reddit import 2026-11-16; credited via \"AB\" signature visible on the artwork",
+   "ai": false
+  },
+  {
+   "id": "artist-256",
+   "name": "Unknown artist (Reddit, AI-assisted)",
+   "folderName": "Reddit import — r/ReverendInsanity (uncredited, AI-assisted)",
+   "bucket": "0",
+   "tier": "Low",
+   "folderId": null,
+   "evidence": "Reddit import 2026-11-16; artist not identifiable; rendering style indicates AI-assisted generation",
+   "ai": true
   }
  ],
  "files": [
@@ -143805,6 +143835,320 @@
    "md5": "c795e6c6444d785a84b10aaf203a4dac",
    "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
    "creatorCreditBasis": "source folder credit; not verified against creator posts"
+  },
+  {
+   "id": "art-dcbf408780bedcfc",
+   "title": "Fang Yuan — chibi version",
+   "artist": "artist-254",
+   "categories": [
+    "characters"
+   ],
+   "subjects": [
+    "Fang Yuan"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1cbbz12/fang_yuan_official_art/",
+   "image": "/assets/collection/art-dcbf408780bedcfc.webp",
+   "thumbnail": "/assets/collection/art-dcbf408780bedcfc-thumb.webp",
+   "dimensions": [
+    640,
+    651
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"Fang yuan official art\" (title disputed by commenters; treated as fan-made chibi illustration, not confirmed publisher art)"
+  },
+  {
+   "id": "art-ff88b847eab49cb6",
+   "title": "Fang Yuan — seated portrait",
+   "artist": "artist-254",
+   "categories": [
+    "characters"
+   ],
+   "subjects": [
+    "Fang Yuan"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1glnig5/give_me_your_best_illustrations_of_fang_yuan/",
+   "image": "/assets/collection/art-ff88b847eab49cb6.webp",
+   "thumbnail": "/assets/collection/art-ff88b847eab49cb6-thumb.webp",
+   "dimensions": [
+    1079,
+    961
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"Give me your best illustrations of Fang Yuan\""
+  },
+  {
+   "id": "art-bd355b522adaf1e9",
+   "title": "Fang Yuan — river silhouette",
+   "artist": "artist-254",
+   "categories": [
+    "characters",
+    "scenes"
+   ],
+   "subjects": [
+    "Fang Yuan"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1tf5uk2/fang_yuan_wallpaper",
+   "image": "/assets/collection/art-bd355b522adaf1e9.webp",
+   "thumbnail": "/assets/collection/art-bd355b522adaf1e9-thumb.webp",
+   "dimensions": [
+    6000,
+    3375
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"Fang Yuan Wallpaper\""
+  },
+  {
+   "id": "art-dde63bce5847f401",
+   "title": "Young Fang Yuan — sketch turnaround",
+   "artist": "artist-254",
+   "categories": [
+    "characters"
+   ],
+   "subjects": [
+    "Fang Yuan"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1iwmvzp/young_fang_yuan_sketch/",
+   "image": "/assets/collection/art-dde63bce5847f401.webp",
+   "thumbnail": "/assets/collection/art-dde63bce5847f401-thumb.webp",
+   "dimensions": [
+    640,
+    485
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"Young Fang Yuan sketch\""
+  },
+  {
+   "id": "art-182e755907c1d64b",
+   "title": "Fang Yuan — blood skull composition",
+   "artist": "artist-254",
+   "categories": [
+    "characters",
+    "scenes"
+   ],
+   "subjects": [
+    "Fang Yuan"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1k71bgz/fang_yuan_fan_art_which_is_better_before_fix_or_after/",
+   "image": "/assets/collection/art-182e755907c1d64b.webp",
+   "thumbnail": "/assets/collection/art-182e755907c1d64b-thumb.webp",
+   "dimensions": [
+    3200,
+    1772
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread comparing before/after versions of a blood-skull Fang Yuan painting; signed with initials only, no artist identifiable"
+  },
+  {
+   "id": "art-8cf0ac9e683e19c8",
+   "title": "Fang Yuan — under the tree",
+   "artist": "artist-254",
+   "categories": [
+    "characters",
+    "scenes"
+   ],
+   "subjects": [
+    "Fang Yuan"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1etou6d/fang_yuan_fan_art/",
+   "image": "/assets/collection/art-8cf0ac9e683e19c8.webp",
+   "thumbnail": "/assets/collection/art-8cf0ac9e683e19c8-thumb.webp",
+   "dimensions": [
+    640,
+    905
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"Fang Yuan fan art\""
+  },
+  {
+   "id": "art-3c0517a26fa9b638",
+   "title": "Fang Yuan and Bai Ning Bing — character sketch",
+   "artist": "artist-255",
+   "categories": [
+    "characters"
+   ],
+   "subjects": [
+    "Fang Yuan",
+    "Bai Ning Bing"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1esvc97/fang_yuan_fan_art_depicting_certain_events_of_the/",
+   "image": "/assets/collection/art-3c0517a26fa9b638.webp",
+   "thumbnail": "/assets/collection/art-3c0517a26fa9b638-thumb.webp",
+   "dimensions": [
+    2852,
+    3632
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"Fang Yuan fan art depicting certain events of the novel\"; signed \"AB\" on the artwork"
+  },
+  {
+   "id": "art-8cea8b90ae3d3771",
+   "title": "Blazing Heaven Demoness",
+   "artist": "artist-256",
+   "categories": [
+    "characters",
+    "ai"
+   ],
+   "subjects": [
+    "Blazing Heaven Demoness"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://www.reddit.com/r/ReverendInsanity/comments/z2ozvh/blazing_heaven_demoness/",
+   "image": "/assets/collection/art-8cea8b90ae3d3771.webp",
+   "thumbnail": "/assets/collection/art-8cea8b90ae3d3771-thumb.webp",
+   "dimensions": [
+    524,
+    903
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"Blazing Heaven Demoness\"; stylized hyper-smooth rendering consistent with AI-assisted generation; mature content gated per site policy (suggestive attire)",
+   "mature": true
+  },
+  {
+   "id": "art-66d02e7eff867fd6",
+   "title": "Fang Yuan — blood rain",
+   "artist": "artist-254",
+   "categories": [
+    "characters",
+    "scenes"
+   ],
+   "subjects": [
+    "Fang Yuan"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/11r56bq/fan_art",
+   "image": "/assets/collection/art-66d02e7eff867fd6.webp",
+   "thumbnail": "/assets/collection/art-66d02e7eff867fd6-thumb.webp",
+   "dimensions": [
+    320,
+    251
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"Fan Art\""
+  },
+  {
+   "id": "art-fa5d5c4454e9b38c",
+   "title": "Fang Yuan — ink sketch portrait",
+   "artist": "artist-254",
+   "categories": [
+    "characters"
+   ],
+   "subjects": [
+    "Fang Yuan"
+   ],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1paqpr2/fang_yuan_fanart",
+   "image": "/assets/collection/art-fa5d5c4454e9b38c.webp",
+   "thumbnail": "/assets/collection/art-fa5d5c4454e9b38c-thumb.webp",
+   "dimensions": [
+    640,
+    868
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"Fang Yuan Fanart by Me\"; self-attributed by the original poster but no artist name/handle given"
+  },
+  {
+   "id": "art-31ad05a98d858b40",
+   "title": "Reverend Insanity — Fate War (digital painting)",
+   "artist": "artist-254",
+   "categories": [
+    "scenes",
+    "legends"
+   ],
+   "subjects": [],
+   "format": "illustration",
+   "volume": null,
+   "placementEvidence": "unassigned",
+   "chapterLabel": null,
+   "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1jueh4x/fate_war",
+   "image": "/assets/collection/art-31ad05a98d858b40.webp",
+   "thumbnail": "/assets/collection/art-31ad05a98d858b40-thumb.webp",
+   "dimensions": [
+    2400,
+    3800
+   ],
+   "work": "reverend-insanity",
+   "spoiler": "unassessed",
+   "contentWarnings": [],
+   "method": "not assessed",
+   "related": [],
+   "classificationEvidence": "Reddit r/ReverendInsanity thread \"digital art selected for the #.\" (Fate War); wide allegorical multi-figure composition, artist not identifiable"
   }
  ],
  "categories": [

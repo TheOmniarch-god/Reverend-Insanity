@@ -21,6 +21,7 @@ for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
   }
 }
 vm.runInContext(fs.readFileSync(path.join(root, 'js/gallery-data.js'), 'utf8'), context, {timeout: 1000});
+vm.runInContext(fs.readFileSync(path.join(root, 'js/news-data.js'), 'utf8'), context, {timeout: 1000});
 // Run the same chapter/category generation as the browser, before DOM rendering.
 const marker = '  /* ---- growth counters on the main page ---- */';
 if (!app.includes(marker)) throw new Error('Route generation boundary changed; review exporter.');
