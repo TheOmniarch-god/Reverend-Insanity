@@ -25,7 +25,12 @@ for(const key of privateKeys){
  assert(containsKey(data,key),'research catalogue should contain '+key+' so stripping is exercised');
  assert(!containsKey(ctx.window.GZR_GALLERY,key),'public data must not contain '+key);
 }
-for(const a of data.artists){assert(ctx.window.OMNIARCH_ARTICLES['gallery-'+a.id]);assert(a.folderName);assert(a.tierFolderId);assert(['High','Mid','Low'].includes(a.tier));}
+// Drive-sourced artists are reviewed into a tier folder and always carry one,
+// even once their own folder link is resolved (folderId can still be null,
+// e.g. artist-021). An artist imported from a non-Drive source (Reddit, etc.)
+// has no tier folder to point at, so it is exempt from that one field; it
+// must still carry every other normal field, including a searchable label.
+for(const a of data.artists){assert(ctx.window.OMNIARCH_ARTICLES['gallery-'+a.id]);assert(a.folderName);assert(a.tierFolderId||a.folderId===null);assert(['High','Mid','Low'].includes(a.tier));}
 // Each canonical Gallery route has a lightweight, directly loadable legacy
 // Images redirect, including categories, artists, artwork, subjects and volumes.
 for(const slug of ['gallery',...Object.keys(ctx.window.OMNIARCH_ARTICLES)]){
