@@ -291,6 +291,22 @@ w2.history.pushState({},'', '/wiki/community-infinite-aperture/');w2.dispatchEve
 assert(cw.querySelector('#load-tiktok') && cw.querySelector('a[href="https://www.tiktok.com/@infiniteaperturee"]'),'TikTok showcase');
 w2.history.pushState({},'', '/wiki/fang-yuan/');w2.dispatchEvent(new w2.Event('route'));
 assert(cw.querySelector('a.chapter-reference[href="/reader/chapter-1/"]'),'chapter citations link to reader');
+// The encyclopedia index is populated, searchable and its category pages have members.
+w2.history.pushState({},'', '/wiki/contents/');w2.dispatchEvent(new w2.Event('route'));
+assert.equal(w2.document.getElementById('wiki-title').textContent,'Encyclopedia Index');
+assert.equal(cw.querySelectorAll('.index-subject').length,8,'visual subject cards');
+assert(cw.querySelectorAll('.index-feature').length>=6,'featured article shelf');
+assert(cw.querySelector('.index-letter a[href="/wiki/fang-yuan"]'),'A–Z contains story pages');
+assert(cw.querySelector('a[href="/wiki/gallery/"]') && /spoilers/i.test(cw.querySelector('.index-more').textContent),'gallery is separate with spoiler warning');
+const filter=cw.querySelector('#index-filter');filter.value='fang yuan';filter.dispatchEvent(new w2.Event('input'));
+assert(cw.querySelectorAll('.index-letter li:not([hidden])').length>=1 && [...cw.querySelectorAll('.index-letter li:not([hidden])')].every(el=>el.textContent.toLowerCase().includes('fang yuan')),'filter narrows directory');
+filter.value='not an entry';filter.dispatchEvent(new w2.Event('input'));assert(!cw.querySelector('#index-no-results').hidden,'filter empty state');
+filter.value='';filter.dispatchEvent(new w2.Event('input'));assert(cw.querySelectorAll('.index-letter li:not([hidden])').length>10,'clearing filter restores index');
+w2.history.pushState({},'', '/wiki/category-indexes/');w2.dispatchEvent(new w2.Event('route'));
+assert(/Indexes are lists/.test(cw.textContent),'category description visible');
+assert(cw.querySelector('#sec-members') && cw.querySelector('a[href="/wiki/contents"]'),'category lists its members');
+w2.history.pushState({},'', '/wiki/category-characters/');w2.dispatchEvent(new w2.Event('route'));
+assert(cw.querySelector('a[href="/wiki/fang-yuan"]'),'other category pages list members too');
 w2.close();
 // Adaptations route: the page was nearly blank (rail only) — keyless portals now render their labelled boxes.
 const dom3=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/adaptations/',pretendToBeVisual:true}),w3=dom3.window;
