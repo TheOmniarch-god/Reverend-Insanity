@@ -20,7 +20,7 @@ const binary=require('@sparticuz/chromium').default;
       const photo=box?.querySelector('.ib-img img'), cap=box?.querySelector('.ib-cap');
       return {header:rect(header),title:document.querySelector('#site-header-title').textContent, expected:document.querySelector('#wiki-title').textContent,sticky:document.querySelectorAll('.sticky-head').length,sections,photo:photo&&rect(photo),cap:cap&&rect(cap),overflow:document.documentElement.scrollWidth};
      });
-     assert.equal(data.header.top,0,`${width} ${slug}: header flush with top`);
+     assert.equal(await page.locator('.site-header').isVisible(),false,`${width} ${slug}: header hidden at the top`);
      assert.equal(data.title,data.expected,`${slug}: current title`);
      assert.equal(data.sticky,0,'no duplicate sticky header');
      assert(data.overflow<=width+1,`${width} ${slug}: page overflow`);
@@ -30,7 +30,10 @@ const binary=require('@sparticuz/chromium').default;
    }
   }
   await page.evaluate(()=>{window.scrollTo(0,800)});await page.waitForTimeout(200);await page.evaluate(()=>window.scrollTo(0,200));await page.waitForTimeout(300);
-  assert.equal(await page.locator('.site-header').isVisible(),true,'header returns on upward scroll');
+  assert.equal(await page.locator('.site-header').isVisible(),true,'header appears on upward scroll');
+  assert.equal(await page.locator('.site-header').evaluate(e=>Math.round(e.getBoundingClientRect().top)),0,'visible header is flush with top');
+  await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(350);
+  assert.equal(await page.locator('.site-header').isVisible(),false,'header hides again at the top');
   assert.equal(await page.locator('.sticky-head').count(),0);
   console.log('PASS: one top-aligned, titled header and non-overlapping article cards across widths and themes');
  }finally{await browser.close()}

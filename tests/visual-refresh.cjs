@@ -19,7 +19,7 @@ const binary=require('@sparticuz/chromium').default;
      const result=await page.locator('#wiki-hero').evaluate(e=>{let c=getComputedStyle(e,'::before');return [c.width,c.height,c.backgroundImage]});
      assert.equal(parseFloat(result[0]),width);assert.equal(result[1],'360px');assert(result[2].includes(theme==='dark'?'bg-dark-4k':'bg-light-4k'));
      assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width,'page overflow');
-     assert.equal(await page.locator('.site-header').isVisible(),true,'inner page navigation is visible at the top');
+     assert.equal(await page.locator('.site-header').isVisible(),false,'inner page navigation is hidden at the top');
      assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::after').content),'none','no homepage glow on wiki pages');
      if(theme==='dark')assert.notEqual(await page.locator('.wiki-source').evaluate(e=>getComputedStyle(e).color),'rgb(239, 138, 136)','dark mode has gold attribution');
     }
@@ -34,9 +34,9 @@ const binary=require('@sparticuz/chromium').default;
   await page.evaluate(()=>{history.pushState(null,'','/wiki/glossary/');dispatchEvent(new Event('route'))});
   assert.equal(await page.locator('#wiki-title').textContent(),'Glossary');
   await page.evaluate(()=>scrollTo(0,600));await page.waitForTimeout(120);
-  assert(await page.locator('.site-header').evaluate(e=>e.classList.contains('is-scrolling-away')),'header clears on downward scroll');
+  assert(await page.locator('.site-header').isVisible(),'header appears on downward scroll');
   await page.evaluate(()=>scrollTo(0,200));await page.waitForTimeout(120);
-  assert(!(await page.locator('.site-header').evaluate(e=>e.classList.contains('is-scrolling-away'))),'header returns on upward scroll');
+  assert(await page.locator('.site-header').isVisible(),'header stays visible on upward scroll');
   assert.notEqual(await page.locator('.site-header').evaluate(e=>getComputedStyle(e).backdropFilter),'none','inner header is blurred');
   console.log('PASS: viewport-aligned wiki backdrops, theme, mobile width, shelf controls and reduced motion');
  }finally{await browser.close()}
