@@ -21,7 +21,7 @@ assert(!html.includes('A world worth') && !html.includes('A story that refuses t
 assert(html.includes('纵横AIGC') && html.includes('AI-generated') && html.includes('EPISODE 05'), 'fan animation credits and AI disclosure');
 assert(fs.readFileSync('js/ui.js','utf8').includes('youtube-nocookie.com/embed/e8SkqCzoqDs'), 'video loads on demand');
 assert.equal((html.match(/class="home-panel-image"/g) || []).length, 3, 'all three subject panels feature artwork');
-assert(!/\bthe omniarch\b/i.test(html + app), 'no personal branding in public shell or app');
+assert(html.includes('data-link="https://theomniarch.com.ng/"'), 'personal website is featured in the spotlight');
 assert(!html.includes('"the-omniarch":'), 'former translator profile is not searchable');
 assert(redirect.includes('/wiki/community/'), 'former profile redirects to community');
 assert(html.includes('href="/wiki/about"') && html.includes('href="/wiki/privacy"'));

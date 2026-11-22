@@ -264,10 +264,20 @@ assert.equal(w2.document.querySelectorAll('#wiki-view .portal-tabs a').length,12
 assert.equal(w2.document.querySelector('#wiki-view .portal-tabs .on').textContent,'Community Hub');
 assert.equal(cw.firstElementChild.className,'tabs-wrap','rail is the first thing on the page, like every other portal');
 assert(!cw.querySelector('.infobox'),'community portal renders no article infobox');
-assert(cw.querySelector('.community-hub') && cw.querySelectorAll('.community-tile').length >= 10,'visual community directory');
-for(const href of ['https://www.webnovel.com/book/7996858406002505/','https://www.webnovel.com/comic/16914029906866101','https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/','https://ri.theomniarch.com.ng/','https://www.reddit.com/r/ReverendInsanity/','https://discord.com/channels/1533739700941095036/1564533989736456244','https://discord.com/channels/1408047207575453796/1408076789582135307','https://discord.com/channels/344030613663252481/390202548121894912','https://discord.com/channels/1542846232815341569/1549502947027583046','https://zelskytranslations.wordpress.com/novels/reverend-insanity/','/wiki/gallery-artists/'])assert(cw.querySelector('a[href="'+href+'"]'),'community link '+href);
-const details=cw.querySelector('.community-tile-expand');assert(details && !details.open,'community cards start closed');details.open=true;assert(details.open && details.querySelector('a'),'expanded card contains usable links');
-assert.equal(cw.querySelectorAll('.tabs-wrap').length,1,'single rail');w2.close();
+assert(cw.querySelector('.community-hub') && cw.querySelectorAll('.community-tile').length === 10,'community profiles and artist card');
+assert(!cw.querySelector('#community-directory-title'),'no duplicate hub heading');
+assert.equal(cw.querySelectorAll('.community-art-grid img').length,4,'featured artists appear as a grid in one card');
+for(const slug of ['community-webnovel','community-omniarch','community-kodoku','community-reddit','community-infinite-aperture','community-saga-of-gu','community-gu-art','community-immortal-gu-land','community-readers-discord'])assert(cw.querySelector('a[href="/wiki/'+slug+'/"]'),'profile route '+slug);
+assert(cw.querySelector('img[src="/assets/community/webnovel-logo.png"]') && cw.querySelector('img[src="/assets/community/reddit-logo.png"]'),'recognisable platform logos');
+assert.equal(cw.querySelectorAll('.tabs-wrap').length,1,'single rail');
+for(const slug of ['community-webnovel','community-omniarch','community-kodoku','community-reddit','community-infinite-aperture','community-saga-of-gu','community-gu-art','community-immortal-gu-land','community-readers-discord']){
+ w2.history.pushState({},'', '/wiki/'+slug+'/');w2.dispatchEvent(new w2.Event('route'));
+ assert(cw.querySelector('.community-profile-head') && cw.querySelector('.community-project'), 'profile opens with project cards: '+slug);
+}
+w2.history.pushState({},'', '/wiki/community-webnovel/');w2.dispatchEvent(new w2.Event('route'));
+assert(cw.querySelector('a[href="https://www.webnovel.com/comic/reverend-insanity_16914029906866101"] img[src*="bookcover/16914029906866101"]'),'webnovel comic links with its own cover');
+w2.history.pushState({},'', '/wiki/community-omniarch/');w2.dispatchEvent(new w2.Event('route'));assert(cw.querySelector('a[href="https://theomniarch.com.ng/"]'),'personal archive prominently linked');
+w2.close();
 // Adaptations route: the page was nearly blank (rail only) — keyless portals now render their labelled boxes.
 const dom3=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/adaptations/',pretendToBeVisual:true}),w3=dom3.window;
 w3.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w3.scrollTo=function(){};
