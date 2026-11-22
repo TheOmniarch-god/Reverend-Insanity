@@ -14,8 +14,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238e2622'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23fff' font-family='serif'%3E%E8%9B%8A%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/main.css?v=59a5cb7d49">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/main.css?v=ecbc15dd57">
+
 </head>
 <body>
 <a class="skip-link" href="#main-view">Skip to content</a>
@@ -33,7 +34,7 @@
 <nav class="omni-nav" id="omni-nav" aria-label="Primary">
   <a class="omni-nav-brand" href="/" aria-label="Home"><span>蛊</span></a>
   <a class="nv nv-main on" href="/">Main</a>
-  <a class="nv nv-read" href="https://ri.theomniarch.com.ng/" target="_blank" rel="noopener">Read</a>
+  <a class="nv nv-read" href="/reader/">Read</a>
   <a class="nv nv-explore" href="#explore">Explore</a>
   <span class="nv nv-page" id="omni-page">Main</span>
   <a class="omni-nav-cta" href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noopener">Discord ↗</a>
@@ -148,7 +149,7 @@
 
   <nav class="tg-mainpage-navigation" aria-label="Portals" id="explore">
     <div class="template-navpills">
-      <div class="template-navpill" style="--pill:#3a3230;--img:url('/assets/inline/tile-chapters.webp')"><div class="pill-bg"><svg><use href="#glyph-book"/></svg></div><a href="/wiki/chapters" title="Published chapter guide">Volumes &amp; Chapters</a></div>
+      <div class="template-navpill" style="--pill:#3a3230;--img:url('/assets/inline/tile-chapters.webp')"><div class="pill-bg"><svg><use href="#glyph-book"/></svg></div><a href="/reader/" title="Open the reading room">Reader</a></div>
       <div class="template-navpill" style="--pill:#33402c;--img:url('/assets/inline/tile-characters.webp')"><div class="pill-bg"><svg><use href="#glyph-person"/></svg></div><a href="/wiki/characters" title="Characters of the translation">Characters</a></div>
       <div class="template-navpill" style="--pill:#2f3a3f;--img:url('/assets/inline/tile-gu.webp')"><div class="pill-bg"><svg><use href="#glyph-gu-jar"/></svg></div><a href="/wiki/gu" title="Gu of the translation">Gu Worms</a></div>
       <div class="template-navpill" style="--pill:#403a45;--img:url('/assets/inline/tile-cultivation.webp')"><div class="pill-bg"><svg><use href="#glyph-ranks"/></svg></div><a href="/wiki/cultivation" title="Ranks and paths of the translation">Cultivation System</a></div>
@@ -162,6 +163,73 @@
       <div class="template-navpill" style="--pill:#43332b;--img:url('/assets/inline/tile-community.webp')"><div class="pill-bg"><svg><use href="#glyph-community"/></svg></div><a href="/wiki/community" title="Readers, discussion and the Discord">Community Hub</a></div>
     </div>
   </nav>
+
+  <div class="template-flexbox" style="--template-flexbox-columns:3;--template-flexbox-gap:0.5rem">
+    <div class="template-flexbox-item span-2">
+      <section class="community-feed" aria-labelledby="community-feed-title">
+        <div class="feed-heading"><div><span class="feed-kicker">BEYOND THE PAGE · COMMUNITY FEED</span><h2 id="community-feed-title">The world is still creating</h2><p>Fan projects, conversations and creative work from across the community.</p></div><a href="/wiki/community">EXPLORE THE HUB →</a></div>
+        <p class="feed-note">A hand-picked selection, not a live feed. External projects are independent; some links may contain spoilers beyond chapter 11.</p>
+        <div class="feed-grid">
+          <article class="feed-feature">
+            <div class="feed-media" id="infinite-video"><div class="feed-media-inner"><span class="feed-media-label">FAN GAME · VIDEO PREVIEW</span><strong>Infinite<br>Aperture</strong><button type="button" id="play-infinite-video" aria-label="Load Infinite Aperture video from YouTube">▶ <span>Watch the preview</span></button><small>Illustration · artist uncredited · not gameplay footage</small></div></div>
+            <div class="feed-feature-copy"><span class="feed-tag">SPOTLIGHT · ROBLOX</span><h3>Infinite Aperture: a world in the making</h3><p>A video preview shared by Dostoevsky, Fyodor offers a look at the fan-made Roblox project inspired by Reverend Insanity.</p><div class="feed-links"><a href="https://www.youtube.com/watch?v=lSFNtn0N0_s" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><span>Preview uploaded 4 Sep 2026 · Status may have changed</span></div></div>
+          </article>
+          <div class="feed-side">
+            <article class="feed-item"><span class="feed-tag">FAN MANHUA · KODOKU STUDIO</span><h3>A story retold in panels</h3><p>Kodoku Studio shares its fan-made adaptation and chapter releases on its own site.</p><a href="https://kodokustudio.com/manga-artist/kodoku-studio/" target="_blank" rel="noopener noreferrer">Visit the studio ↗</a><small>Independent project · check the source for current releases</small></article>
+            <article class="feed-item"><span class="feed-tag">CONVERSATION · REDDIT</span><h3>Readers on the adaptation</h3><p>Explore a community discussion about the remake and the experience of reading it.</p><a href="https://www.reddit.com/r/ReverendInsanity/comments/1qmw2bv/what_do_you_think_of_the_new_ri_manhua_so_far/" target="_blank" rel="noopener noreferrer">Read the discussion ↗</a><small>External discussion · may contain spoilers</small></article>
+            <article class="feed-item"><span class="feed-tag">ARTISTS · COMMUNITY</span><h3>Behind the images</h3><p>Find artists and their work in the encyclopedia’s collection.</p><a href="/wiki/gallery-artists/">Explore the artists →</a><small>Gallery may contain later-story spoilers</small></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="template-flexbox-item">
+      <div class="template-flexbox" style="--template-flexbox-columns:2;--template-flexbox-direction:column;--template-flexbox-gap:0.5rem">
+        <div class="template-flexbox-item">
+          <div class="tg-card tg-mainpage-editing read-hero">
+            <div class="read-hero-bg" style="background-image:url('/assets/inline/ri-cover.jpg')" aria-hidden="true"></div>
+            <div class="read-hero-veil" aria-hidden="true"></div>
+            <div class="read-hero-body">
+              <div class="read-hero-cover"><img src="/assets/inline/ri-cover.jpg" alt="Gu Zhen Ren, official cover art"></div>
+              <div class="read-hero-kicker">Read the story</div>
+              <h3 class="read-hero-title">Gu Zhen Ren</h3>
+              <p class="read-hero-cap">Begin with the opening chapter and explore the story at your own pace.</p>
+              <div class="read-hero-actions">
+                <a class="read-btn read-btn--primary" href="/reader/chapter-1/">Begin with Chapter 1</a>
+                <a class="read-btn" href="https://ri.theomniarch.com.ng/preface" target="_blank" rel="noopener">Author’s Preface</a>
+                <a class="read-btn" href="/wiki/chapters">Chapter guides</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-flexbox-item">
+          <div class="tg-card tg-mainpage-social" id="community-card">
+            <div class="glyph-watermark" aria-hidden="true">蛊</div>
+            <div class="tg-card-content">
+              <div class="tg-card-body">
+                <div class="tg-card-title">Refine. Nurture. Use.</div>
+                <div class="tg-button plainlinks tg-mainpage-social-discord">
+                  <a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noreferrer noopener">
+                    <span class="tg-button-icon"><svg><use href="#glyph-discord"/></svg></span>
+                    Join our Discord
+                  </a>
+                </div>
+                <div class="tg-section-divider"><span>Follow us</span></div>
+                <div class="tg-mainpage-social-followus">
+                  <div class="tg-button tg-button--icon"><a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noreferrer noopener" aria-label="Discord" title="Discord"><svg><use href="#glyph-discord"/></svg></a></div>
+                  <div class="tg-button tg-button--icon"><a href="https://www.youtube.com/@Oudenarch" target="_blank" rel="noreferrer noopener" aria-label="YouTube" title="YouTube"><svg><use href="#glyph-youtube"/></svg></a></div>
+                  <div class="tg-button tg-button--icon"><a href="https://x.com/Oudenarch" target="_blank" rel="noreferrer noopener" aria-label="X" title="X"><svg><use href="#glyph-x"/></svg></a></div>
+                  <div class="tg-button tg-button--icon"><a href="https://www.tiktok.com/@godoffictionofficial" target="_blank" rel="noreferrer noopener" aria-label="TikTok, @godoffictionofficial" title="TikTok, @godoffictionofficial"><svg><use href="#glyph-tiktok"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <div class="tg-section-divider"><span>Featured</span></div>
 
@@ -187,18 +255,8 @@
       <div class="tg-card">
         <div class="tg-card-label"><a href="/wiki/community" title="Community spotlight">Spotlight</a></div>
         <div class="slide-card" id="slide-card">
-          <div class="slide on" data-link="https://sagaofgu.com">
-            <div class="tg-card-image" style="--slot:#20241c">
-              <div class="slot-art"><img src="/assets/inline/saga-of-gu.svg" alt="Saga of Gu emblem"></div>
-              <div class="tg-card-afterImage" style="--slot:#2a2d24">
-                <div class="grad"></div>
-                <div class="inner">
-                  <div class="bigcap">Saga of Gu</div>
-                  <div class="smallcap">Friend of the encyclopedia, a wholesome, carefully structured companion wiki, cited to the chapter. Wander it at <b>sagaofgu.com</b>.</div>
-                  <div class="credit">Saga of Gu</div>
-                </div>
-              </div>
-            </div>
+          <div class="slide on" data-link="https://www.youtube.com/watch?v=lSFNtn0N0_s">
+            <div class="tg-card-image" style="--slot:#20241c"><div class="slot-art"><img src="/assets/inline/tile-volume-1.webp" alt="Illustrative encyclopedia artwork"></div><div class="tg-card-afterImage" style="--slot:#2a2d24"><div class="grad"></div><div class="inner"><div class="bigcap"><a href="https://www.youtube.com/watch?v=lSFNtn0N0_s" target="_blank" rel="noopener noreferrer">Infinite Aperture</a></div><div class="smallcap">A fan-made Roblox project inspired by Reverend Insanity. Watch a community video preview.</div><div class="credit">Illustrative art · artist uncredited</div></div></div></div>
           </div>
           <div class="slide" data-link="https://discord.gg/UgwTKn4sQf">
             <div class="tg-card-image" style="--slot:#20241c">
@@ -239,73 +297,73 @@
 
   <hr>
 
-  <div class="template-flexbox" style="--template-flexbox-columns:3;--template-flexbox-gap:0.5rem">
-    <div class="template-flexbox-item span-2">
-      <section class="tg-card explore-world">
-        <div class="tg-card-content">
-          <div class="tg-card-title">Explore the Gu World</div>
-          <p class="tg-card-caption">Begin with the people, places and ideas introduced in the published chapters.</p>
-          <div class="explore-world-grid">
-            <a href="/wiki/fang-yuan"><strong>Fang Yuan</strong><span>Meet the story’s protagonist.</span></a>
-            <a href="/wiki/spring-autumn-cicada"><strong>Spring Autumn Cicada</strong><span>Discover the Gu at the heart of the opening.</span></a>
-            <a href="/wiki/aperture-opening-ceremony"><strong>Aperture Opening Ceremony</strong><span>Explore the clan’s test of aptitude.</span></a>
-            <a href="/wiki/qing-mao-mountain"><strong>Qing Mao Mountain</strong><span>Visit the setting of the opening volume.</span></a>
-            <a href="/wiki/moonlight-gu"><strong>Moonlight Gu</strong><span>Learn about the Gu Yue Clan’s emblem.</span></a>
-            <a href="/wiki/the-legends-of-ren-zu"><strong>The Legends of Ren Zu</strong><span>Explore the parables and their characters.</span></a>
-          </div>
-          <p class="explore-world-more"><a href="/wiki/contents">Browse the encyclopedia →</a></p>
-        </div>
-      </section>
+  <section class="home-visual-shelf" aria-labelledby="visual-shelf-title">
+    <div class="home-visual-heading"><div><span class="home-visual-kicker">THE ENCYCLOPEDIA · CHAPTERS 1–11</span><h2 id="visual-shelf-title">Explore the Gu World</h2></div><a href="#discover">BROWSE THE INDEX <span aria-hidden="true">→</span></a></div>
+    <p class="home-visual-intro">Characters, Gu and places from the opening chapters</p>
+    <div class="home-visual-grid">
+      <a class="home-visual-card" href="/wiki/fang-yuan"><span class="home-visual-image"><img src="/assets/inline/liu-guanyi-fang-yuan.webp" alt="" loading="lazy"><span class="home-image-credit">Art: Liu Guanyi</span></span><strong>Fang Yuan</strong><small>Character · Gu Yue Clan</small></a>
+      <a class="home-visual-card" href="/wiki/fang-zheng"><span class="home-visual-image"><img src="/assets/inline/art-fang-zheng.webp" alt="" loading="lazy"><span class="home-image-credit">Art: mc人祖</span></span><strong>Fang Zheng</strong><small>Character · Gu Yue Clan</small></a>
+      <a class="home-visual-card" href="/wiki/bai-ning-bing"><span class="home-visual-image"><img src="/assets/inline/art-bai-ning-bing.webp" alt="" loading="lazy"><span class="home-image-credit">Art: 灌木鸩</span></span><strong>Bai Ning Bing</strong><small>Character · Bai Clan</small></a>
+      <a class="home-visual-card" href="/wiki/spring-autumn-cicada"><span class="home-visual-image"><img src="/assets/inline/art-spring-autumn-cicada.webp" alt="" loading="lazy"><span class="home-image-credit">Art: mc人祖</span></span><strong>Spring Autumn Cicada</strong><small>Gu · Time</small></a>
+      <a class="home-visual-card" href="/wiki/ren-zu"><span class="home-visual-image"><img src="/assets/inline/art-ren-zu.webp" alt="" loading="lazy"><span class="home-image-credit">Art: mc人祖</span></span><strong>Ren Zu</strong><small>Legends · First human</small></a>
+      <a class="home-visual-card" href="/wiki/qing-mao-mountain"><span class="home-visual-image"><img src="/assets/inline/qing-mao-mountain.webp" alt="" loading="lazy"><span class="home-image-credit">Artist not credited</span></span><strong>Qing Mao Mountain</strong><small>Location · Gu Yue Village</small></a>
     </div>
+  </section>
 
-    <div class="template-flexbox-item">
-      <div class="template-flexbox" style="--template-flexbox-columns:2;--template-flexbox-direction:column;--template-flexbox-gap:0.5rem">
-        <div class="template-flexbox-item">
-          <div class="tg-card tg-mainpage-editing read-hero">
-            <div class="read-hero-bg" style="background-image:url('/assets/inline/ri-cover.jpg')" aria-hidden="true"></div>
-            <div class="read-hero-veil" aria-hidden="true"></div>
-            <div class="read-hero-body">
-              <div class="read-hero-cover"><img src="/assets/inline/ri-cover.jpg" alt="Gu Zhen Ren, official cover art"></div>
-              <div class="read-hero-kicker">Read the story</div>
-              <h3 class="read-hero-title">Gu Zhen Ren</h3>
-              <p class="read-hero-cap">Begin with the opening chapter and explore the story at your own pace.</p>
-              <div class="read-hero-actions">
-                <a class="read-btn read-btn--primary" href="https://ri.theomniarch.com.ng/chapter-1" target="_blank" rel="noopener">Begin with Chapter 1</a>
-                <a class="read-btn" href="https://ri.theomniarch.com.ng/preface" target="_blank" rel="noopener">Author’s Preface</a>
-                <a class="read-btn" href="/wiki/chapters">Chapters at the bench</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="template-flexbox-item">
-          <div class="tg-card tg-mainpage-social" id="community-card">
-            <div class="glyph-watermark" aria-hidden="true">蛊</div>
-            <div class="tg-card-content">
-              <div class="tg-card-body">
-                <div class="tg-card-title">Refine. Nurture. Use.</div>
-                <div class="tg-button plainlinks tg-mainpage-social-discord">
-                  <a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noreferrer noopener">
-                    <span class="tg-button-icon"><svg><use href="#glyph-discord"/></svg></span>
-                    Join our Discord
-                  </a>
-                </div>
-                <div class="tg-section-divider"><span>Follow us</span></div>
-                <div class="tg-mainpage-social-followus">
-                  <div class="tg-button tg-button--icon"><a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noreferrer noopener" aria-label="Discord" title="Discord"><svg><use href="#glyph-discord"/></svg></a></div>
-                  <div class="tg-button tg-button--icon"><a href="https://www.youtube.com/@Oudenarch" target="_blank" rel="noreferrer noopener" aria-label="YouTube" title="YouTube"><svg><use href="#glyph-youtube"/></svg></a></div>
-                  <div class="tg-button tg-button--icon"><a href="https://x.com/Oudenarch" target="_blank" rel="noreferrer noopener" aria-label="X" title="X"><svg><use href="#glyph-x"/></svg></a></div>
-                  <div class="tg-button tg-button--icon"><a href="https://www.tiktok.com/@godoffictionofficial" target="_blank" rel="noreferrer noopener" aria-label="TikTok, @godoffictionofficial" title="TikTok, @godoffictionofficial"><svg><use href="#glyph-tiktok"/></svg></a></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <hr>
+
+  <section class="home-encyclopedia" aria-labelledby="home-library-title">
+    <div class="home-section-head home-section-head--wide"><div><span class="home-eyebrow">A guide to the opening chapters</span><h2 id="home-library-title">Inside the encyclopedia</h2></div><a href="/wiki/contents">Explore all →</a></div>
+    <div class="home-library-grid">
+      <section class="home-library-panel" aria-labelledby="home-gu-title">
+        <a class="home-panel-image" href="/wiki/gu"><img src="/assets/inline/art-spring-autumn-cicada.webp" alt="Spring Autumn Cicada artwork" loading="lazy"><span>Art: mc人祖</span></a>
+        <div class="home-panel-heading"><span>01 / Gu &amp; cultivation</span><h3 id="home-gu-title">Refine · Nurture · Use</h3></div>
+        <p>From the Gu Yue Clan’s emblem to the Gu that opens an aperture, discover the creatures and principles introduced in the story.</p>
+        <ul class="home-link-list">
+          <li><a href="/wiki/spring-autumn-cicada">Spring Autumn Cicada</a><small>Time &amp; rebirth · Ch. 1</small></li>
+          <li><a href="/wiki/moonlight-gu">Moonlight Gu</a><small>The clan emblem · Ch. 8</small></li>
+          <li><a href="/wiki/liquor-worm">Liquor Worm</a><small>A hidden inheritance · Ch. 7</small></li>
+          <li><a href="/wiki/hope-gu">Hope Gu</a><small>Ren Zu’s companion · Ch. 5</small></li>
+        </ul>
+        <p class="home-panel-more"><a href="/wiki/gu">Browse Gu →</a> <a href="/wiki/cultivation">Cultivation →</a></p>
+      </section>
+      <section class="home-library-panel" aria-labelledby="home-people-title">
+        <a class="home-panel-image" href="/wiki/qing-mao-mountain"><img src="/assets/inline/qing-mao-mountain.webp" alt="Qing Mao Mountain ink painting" loading="lazy"><span>Artist not credited</span></a>
+        <div class="home-panel-heading"><span>02 / People &amp; places</span><h3 id="home-people-title">Qing Mao Mountain</h3></div>
+        <p>Begin in Gu Yue Village, where the clan’s youths gather for the Aperture Opening Ceremony and Fang Yuan’s story unfolds.</p>
+        <ul class="home-link-list">
+          <li><a href="/wiki/fang-yuan">Fang Yuan</a><small>Gu Yue Clan · Ch. 1</small></li>
+          <li><a href="/wiki/fang-zheng">Fang Zheng</a><small>Fang Yuan’s younger brother · Ch. 2</small></li>
+          <li><a href="/wiki/gu-yue-clan">Gu Yue Clan</a><small>The clan of Qing Mao Mountain</small></li>
+          <li><a href="/wiki/gu-yue-village">Gu Yue Village</a><small>The opening setting</small></li>
+        </ul>
+        <p class="home-panel-more"><a href="/wiki/characters">Characters →</a> <a href="/wiki/locations">Locations →</a></p>
+      </section>
+      <section class="home-library-panel" aria-labelledby="home-legends-title">
+        <a class="home-panel-image" href="/wiki/the-legends-of-ren-zu"><img src="/assets/inline/art-the-legends-of-ren-zu.webp" alt="The Legends of Ren Zu artwork" loading="lazy"><span>Art: Kodoku Studio</span></a>
+        <div class="home-panel-heading"><span>03 / Stories &amp; ideas</span><h3 id="home-legends-title">The Legends of Ren Zu</h3></div>
+        <p>Follow the tale of the first human and explore the Gu and ideas that appear in his story.</p>
+        <ul class="home-link-list">
+          <li><a href="/wiki/ren-zu">Ren Zu</a><small>The first human · Ch. 5</small></li>
+          <li><a href="/wiki/hope-gu">Hope Gu</a><small>Hope opens the aperture</small></li>
+          <li><a href="/wiki/ancestral-path">The Ancestral Path</a><small>Explore the companion scripture</small></li>
+          <li><a href="/wiki/the-legends-of-ren-zu">The Legends of Ren Zu</a><small>Stories, figures and themes</small></li>
+        </ul>
+        <p class="home-panel-more"><a href="/wiki/the-legends-of-ren-zu">Explore the legends →</a></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="home-chapter-guide" aria-labelledby="home-chapter-title">
+    <div class="home-chapter-intro"><span class="home-eyebrow">Start reading</span><h2 id="home-chapter-title">Follow the story, chapter by chapter</h2><p>Find chapter guides and explore the characters, Gu and places introduced along the way.</p><a href="/wiki/chapters">Browse chapters →</a></div>
+    <div class="home-chapter-list">
+      <a href="/wiki/chapter-1"><span>01</span><strong>Though the Flesh Perish, the Demonic Heart Knows No Regret</strong></a>
+      <a href="/wiki/chapter-5"><span>05</span><strong>Ren Zu’s Three Gu, Hope Opens the Aperture</strong></a>
+      <a href="/wiki/chapter-8"><span>08</span><strong>Things Remain, People Have Changed</strong></a>
+      <a href="/wiki/chapter-11"><span>11</span><strong>Nothing but a Honey Trap</strong></a>
+    </div>
+  </section>
 
   <div class="tg-card tg-card--discover" id="discover">
     <div class="tg-card-content">
@@ -388,7 +446,7 @@
         </a>
         <div class="tg-footer-actions">
           <a class="tg-footer-pill is-ghost" href="/wiki/contents">The Encyclopedia</a>
-          <a class="tg-footer-pill" href="https://ri.theomniarch.com.ng/chapter-1" target="_blank" rel="noopener">Begin with Chapter 1</a>
+          <a class="tg-footer-pill" href="/reader/chapter-1/">Begin with Chapter 1</a>
         </div>
       </div>
       <div class="tg-footer-cols">
@@ -481,7 +539,7 @@ window.OMNIARCH_ARTICLES = {
  b:["The reader publishes the novel chapter by chapter. This index lists every chapter published so far, in order; it grows automatically from the Growth Ledger as the bench clears new chapters.","Each chapter entry carries its number and the translator’s title. Articles for typeset chapters collect what the encyclopedia knows of them; articles beyond the bench await the keeper’s hand."],
  see:["volume-1","reverend-insanity"],cat:["Indexes","Chapters"],index:"chapters"},
 "about":{t:"About the Encyclopedia",k:"Information",ib:[],b:["The Gu Zhen Ren Encyclopedia is a reader-built guide to the novel, its world and its community. Its story articles aim to follow the terminology and progress of the linked reader; the artwork gallery may contain later-story spoilers.","The encyclopedia is an independent fan project. The original novel and artwork belong to their respective rights holders."],see:["community","contents"],cat:[]},
-"privacy":{t:"Privacy Policy",k:"Information",ib:[],b:["This site uses browser storage to remember settings such as the selected theme and mature-gallery preference. Your browser and the hosting provider may process technical information such as your IP address when serving the site.","The site loads fonts from Google. External links, including the reader and community services, are governed by those services’ own policies. This site does not currently include Google advertising code. If advertising or analytics is added, this notice and any required consent controls will be updated."],see:["about","community"],cat:[]},
+"privacy":{t:"Privacy Policy",k:"Information",ib:[],b:["This site uses browser storage to remember settings such as the selected theme and mature-gallery preference. Your browser and the hosting provider may process technical information such as your IP address when serving the site.","The site loads fonts from Google. External links, including the reader and community services, are governed by those services’ own policies. Playing the community video loads an embedded YouTube player, which may process technical information under YouTube’s policies. This site does not currently include Google advertising code. If advertising or analytics is added, this notice and any required consent controls will be updated."],see:["about","community"],cat:[]},
 "community":{t:"Community Hub",k:"Index",index:"community",ib:[],
  b:["Readers of the translation gather to discuss chapters, lore nuances and phrasing feedback. The Discord server is the clan hall; philosophical video breakdowns and novel analysis flow through the YouTube and TikTok channels.","Speak friend and read."],
  see:["gallery"],cat:["Portals","Community"]},
@@ -639,7 +697,7 @@ window.OMNIARCH_ARTICLES = {
 <script src="/js/gallery-variants.js?v=4055cdc40a"></script>
 <script src="/js/gallery-data.js?v=3392967884"></script>
 <script src="/js/gallery.js?v=cda062b929"></script>
-<script src="/js/app.js?v=ddf70216a0"></script>
-<script src="/js/ui.js?v=e00f7c67ed"></script>
+<script src="/js/app.js?v=5326c2253d"></script>
+<script src="/js/ui.js?v=c097a767b0"></script>
 </body>
 </html>

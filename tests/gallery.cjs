@@ -265,8 +265,9 @@ assert.equal(w2.document.querySelector('#wiki-view .portal-tabs .on').textConten
 assert.equal(cw.firstElementChild.className,'tabs-wrap','rail is the first thing on the page, like every other portal');
 assert(!cw.querySelector('.infobox'),'community portal renders no article infobox');
 assert(/Readers of the translation gather/.test(cw.querySelector('.lead').textContent),'welcome lead kept');
-assert(/Get involved/.test(cw.textContent)&&/Official channels/.test(cw.textContent),'Get involved section present');
+assert(/Get involved/.test(cw.textContent)&&/Community channels/.test(cw.textContent),'Get involved section present');
 for(const href of ['https://discord.gg/UgwTKn4sQf','https://www.youtube.com/@Oudenarch','https://x.com/Oudenarch','https://www.tiktok.com/@godoffictionofficial'])assert(cw.querySelector('a[href="'+href+'"]'),'channel link '+href);
+assert(cw.querySelector('a[href="https://www.youtube.com/watch?v=lSFNtn0N0_s"]') && cw.querySelector('a[href="https://kodokustudio.com/manga-artist/kodoku-studio/"]'), 'independent community projects linked');
 assert.equal(cw.querySelectorAll('.tabs-wrap').length,1,'single rail (no duplicate strip)');
 assert(cw.querySelector('#sec-see'),'See also section kept');w2.close();
 // Adaptations route: the page was nearly blank (rail only) — keyless portals now render their labelled boxes.

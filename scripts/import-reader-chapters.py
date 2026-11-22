@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Import published chapter prose from locally downloaded reader HTML.
+
+Usage: python3 scripts/import-reader-chapters.py /path/to/reader-html
+Source: TheOmniarch-god/ri-public-site; download the published chapter-N.html
+files separately. Only prose paragraphs and emphasis are copied. Interactive
+art controls remain on the original reader, which stays linked from each page.
+"""
+import html
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class ProseParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.paragraph = None
+        self.rows = []
+        self.title = None
+        self.in_title = False
+        self.poem_depth = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = attrs.get('class', '').split()
+        if tag == 'p' and 'ch-title' in classes:
+            self.in_title = True
+            self.title = ''
+        if not self.depth:
+            if tag == 'div' and 'prose' in classes:
+                self.depth = 1
+            return
+        if tag == 'div':
+            self.depth += 1
+            if 'prose-poem' in classes:
+                self.poem_depth = self.depth
+        if tag == 'p':
+            if self.paragraph is not None:
+                raise ValueError('nested paragraph')
+            self.paragraph = {'html': '', 'scene': 'scene-break' in classes, 'poem': self.poem_depth is not None}
+        elif self.paragraph is not None and tag in ('em', 'strong', 'i', 'b'):
+            self.paragraph['html'] += '<' + tag + '>'
+        elif self.paragraph is not None and tag == 'br':
+            self.paragraph['html'] += '<br>'
+
+    def handle_endtag(self, tag):
+        if self.in_title and tag == 'p':
+            self.in_title = False
+        if not self.depth:
+            return
+        if tag == 'p' and self.paragraph is not None:
+            self.paragraph['html'] = self.paragraph['html'].strip()
+            if self.paragraph['html']:
+                self.rows.append(self.paragraph)
+            self.paragraph = None
+        elif self.paragraph is not None and tag in ('em', 'strong', 'i', 'b'):
+            self.paragraph['html'] += '</' + tag + '>'
+        if tag == 'div':
+            if self.poem_depth == self.depth:
+                self.poem_depth = None
+            self.depth -= 1
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        if self.paragraph is not None:
+            self.paragraph['html'] += html.escape(data)
+
+
+def main():
+    directory = Path(sys.argv[1])
+    chapters = []
+    for n in range(1, 12):
+        source = (directory / f'chapter-{n}.html').read_text(encoding='utf8')
+        parser = ProseParser()
+        parser.feed(source)
+        expected = len(re.findall(r'<p\b[^>]*\bid="p', source))
+        if not parser.title or len(parser.rows) != expected:
+            raise SystemExit(f'chapter {n}: found {len(parser.rows)} paragraphs, expected {expected}')
+        chapters.append({'number': n, 'title': parser.title.strip(), 'paragraphs': parser.rows})
+        print(f'chapter {n}: {len(parser.rows)} paragraphs')
+    payload = {'source': 'TheOmniarch-god/ri-public-site', 'revision': '18793eecd03fa537e6ad531f6849112b7f9819b2', 'chapters': chapters}
+    (ROOT / 'reader/chapters.js').write_text('window.READER_DATA = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf8')
+
+if __name__ == '__main__':
+    main()

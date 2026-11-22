@@ -22,6 +22,8 @@ for excluded in ['Read', 'sources', 'data', 'research', 'tests', 'scripts', 'goo
 public_catalogue = (root / 'js/gallery-data.js').read_text()
 for field in ['folderResolution', 'exactDerivativeAliasOf', 'aliasEvidence', 'aliasSourceIds']:
     assert '"' + field + '"' not in public_catalogue, 'private field leaked into exported data: ' + field
+for n in range(1, 12):
+    assert (root / 'reader' / f'chapter-{n}' / 'index.html').is_file(), f'reader chapter {n}'
 for route in ['chapter-1', 'category-men', 'atoz/A']:
     assert (root / 'wiki' / route / 'index.html').is_file(), route
 
@@ -52,7 +54,8 @@ for page in root.rglob('*.html'):
     text = page.read_text()
     # A redirect page is not a destination, and the root shell is the front
     # page itself, which carries its own tags in index.html.
-    is_redirect = 'http-equiv="refresh"' in text or page.name == '404.html' or page.parent == root
+    is_redirect = ('http-equiv="refresh"' in text or page.name == '404.html'
+                   or page.parent == root or re.search(r'<meta\s+name=["\']robots["\']\s+content=["\']noindex', text, re.I))
     title = TITLE.search(text)
     canon = CANON.search(text)
     assert title, f'page has no title: {page}'
