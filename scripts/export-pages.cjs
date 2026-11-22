@@ -159,7 +159,7 @@ for (const name of ['chooser.html', 'assets', 'css', 'js', 'wiki', 'reader', 'ro
 // Version reader assets independently so updates are not hidden by browser caches.
 const readerIndex = path.join(out, 'reader', 'index.html');
 fs.writeFileSync(readerIndex, fs.readFileSync(readerIndex, 'utf8').replace(
-  /\/(reader\/(?:reader\.css|reader\.js|chapters\.js))\?v=[^"']+/g,
+  /\/(reader\/(?:reader\.css|reader\.js|chapters\.js|preface\.js))\?v=[^"']+/g,
   (_, rel) => '/' + rel + '?v=' + contentVersion(rel)));
 // Static hosts need a real document for every shareable, clean reader URL.
 // Keep the query-string entry point working for existing links.
@@ -168,8 +168,17 @@ for (const chapter of context.window.READER_DATA.chapters) {
   if (!Number.isSafeInteger(chapter.number) || chapter.number < 1) throw new Error('Invalid reader chapter number');
   const target = path.join(out, 'reader', `chapter-${chapter.number}`, 'index.html');
   fs.mkdirSync(path.dirname(target), {recursive: true});
-  fs.copyFileSync(readerIndex, target);
+  const chapterShell = fs.readFileSync(readerIndex, 'utf8')
+    .replace('<title>Reader · Gu Zhen Ren Encyclopedia</title>', '<title>Chapter ' + chapter.number + ': ' + chapter.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' · Reader</title>')
+    .replace('href="https://www.reverendinsanity.com.ng/reader/"', 'href="https://www.reverendinsanity.com.ng/reader/chapter-' + chapter.number + '/"');
+  fs.writeFileSync(target, chapterShell);
 }
+const prefaceDir = path.join(out, 'reader', 'preface');
+fs.mkdirSync(prefaceDir, {recursive:true});
+const prefaceShell=fs.readFileSync(readerIndex,'utf8')
+  .replace('<title>Reader · Gu Zhen Ren Encyclopedia</title>', '<title>Author’s Preface · Reader</title>')
+  .replace('href="https://www.reverendinsanity.com.ng/reader/"', 'href="https://www.reverendinsanity.com.ng/reader/preface/"');
+fs.writeFileSync(path.join(prefaceDir,'index.html'),prefaceShell);
 let generated = 0;
 const written = new Set();
 const pendingPages = [];

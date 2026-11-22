@@ -114,11 +114,12 @@
   if(!button)return;
   button.addEventListener('click',function(){
     var frame=document.createElement('iframe');
-    frame.title='Gu Zhen Ren fan-made donghua episode 5 on YouTube';
-    frame.src='https://www.youtube-nocookie.com/embed/e8SkqCzoqDs?autoplay=1';
+    frame.title='Gu Zhen Ren fan-made donghua episode 23 on YouTube';
+    frame.src='https://www.youtube-nocookie.com/embed/KBN76u1Z3YI?autoplay=1';
     frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     frame.allowFullscreen=true;
     document.getElementById('donghua-video').replaceChildren(frame);
+    document.querySelector('.editorial-watch').classList.add('is-playing');
   });
 })();
 
@@ -144,7 +145,7 @@
   var home=document.getElementById('main-view'),wiki=document.getElementById('wiki-view'),header=document.querySelector('.site-header');
   if(!home||!wiki||!header)return;
   var media=window.matchMedia('(prefers-reduced-motion: reduce)'),pending=false,lastY=window.scrollY;
-  var moments=home.querySelectorAll('.editorial-heading,.home-visual-shelf,.home-chapter-guide');
+  var moments=home.querySelectorAll('.tg-mainpage-header,.editorial-heading,.home-visual-shelf,.home-chapter-guide');
   function paint(){
     pending=false;var onHome=!home.hidden;document.body.classList.toggle('home-glow-active',onHome);
     if(onHome){
@@ -154,19 +155,22 @@
       document.body.style.setProperty('--glow-opacity',(level*.85).toFixed(3));
     }else{
       document.body.style.removeProperty('--glow-opacity');
-      if(window.scrollY<30) header.classList.remove('is-scrolling-away');
-      else if(window.scrollY>lastY+2) header.classList.add('is-scrolling-away');
-      else if(window.scrollY<lastY-2) header.classList.remove('is-scrolling-away');
+      header.classList.remove('is-scrolling-away');
+      header.classList.toggle('is-at-top',window.scrollY<30);
     }
     lastY=window.scrollY;
   }
   function request(){if(!pending){pending=true;requestAnimationFrame(paint)}}
   window.addEventListener('scroll',request,{passive:true});window.addEventListener('resize',request,{passive:true});
-  window.addEventListener('route',function(){header.classList.remove('is-scrolling-away');lastY=window.scrollY;request()});
+  window.addEventListener('route',function(){header.classList.remove('is-scrolling-away');header.classList.toggle('is-at-top',window.scrollY<30);lastY=window.scrollY;request()});
   if(media.addEventListener)media.addEventListener('change',request);request();
 })();
 (function(){
   var shelf=document.getElementById('home-visual-grid');if(!shelf)return;
+  var hint=shelf.parentElement.querySelector('.shelf-drag-hint');
+  if(hint && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var hintObserver=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){hint.classList.add('show');setTimeout(function(){hint.classList.remove('show')},1000);hintObserver.disconnect();}},{threshold:.4});hintObserver.observe(shelf);
+  }
   document.querySelectorAll('[data-shelf-dir]').forEach(function(button){button.addEventListener('click',function(){var card=shelf.querySelector('.home-visual-card');var step=card?card.getBoundingClientRect().width+16:240;shelf.scrollBy({left:step*Number(button.dataset.shelfDir),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});
   var start=null,dragged=false;
   shelf.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;start={x:e.clientX,left:shelf.scrollLeft};dragged=false;});
