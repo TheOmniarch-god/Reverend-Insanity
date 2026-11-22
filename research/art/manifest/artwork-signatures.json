@@ -6,7 +6,7 @@
 "tone": "16x16 greyscale levels",
 "source": "published thumbnail derivatives"
 },
-"count": 4506,
+"count": 4504,
 "records": [
 {
 "id": "bo-qing-1",
@@ -44999,16 +44999,6 @@
 "tone": "fffffffffefffb6da2fffef8dadff3fffefffefefcffd72b37f9ffddf6f4ddfefefefefffcffd27e26e2fdc4eff9e4f3fefff2f0fbffc0682ecafad8d4f5e3eaffe1cbdfd8ffc21f176cf8bfc6e7e8e8efedfffcdfe6d4311500ace6e6e3e3edc4c1fbf1f0e0dd590c0087f1dae1dde5bfd2ecf8f7dbeb49020054e8e4dee6e6ccf4cbf5f6d9c80a00002be0f3efebe0adc7a2e1fbd2c3839a8300defffdf8f5c6d1e3d6f9ded1430d5c048efffbfdfdcee6eed5f3e1b5100033166bfffbfefed6e2d9dfe7dd9605001138c5fffdfefed0f0dfd8d1e195000300a3ecfcfefeffcbeed7c2cceca10004007ffffbfeffffc0e6d9d6dfefbe1000003dfffdfeffff"
 },
 {
-"id": "art-182e755907c1d64b",
-"artist": "artist-254",
-"title": "Fang Yuan \u2014 blood skull composition",
-"image": "/assets/collection/art-182e755907c1d64b.webp",
-"mtime": 1795358516488583646,
-"v": 2,
-"dhash": "edffd9f659e3a6e3d2f8a3f451fc09bc41b421b24b72cf7a9f9c9fdcd7dafbef",
-"tone": "e5dcbca0b86d829c8958513e33241d1aecd9cbd49875b0b975624a4646251421faf9e2e2ced1e0cfaa6251547376571bfaf9fbf9fdfeeee3e8cc715a72d8a03ffbfaf9f9f8f9f6eff5c591654a3f8696fbfafaf9fafafbfaf5e2c8736f1b3583fafbfaf9f9fafafaf5ede2973a172470fafafafaf9f9fafbf4f2ee732a1b3261fbfbf9fafafafafaf8f6e74d403a384dfafafaf9fafafafaf6f9ed352d4c3c3dfafaf9fafafafaf8f7eab14d325f4757faf8f7f7f6f4f1edeed971563c544d76f1f0f1f0ede8e1d8cdccd68e514a4b6fe4e2e4e4e1d9cfc5c3bdc8a05f3f4055d8d3d2d1d0ccc0b984677d7b464a475acdc6c4bea7a1b29b7e5b586666575049"
-},
-{
 "id": "art-8cf0ac9e683e19c8",
 "artist": "artist-254",
 "title": "Fang Yuan \u2014 under the tree",
@@ -45057,16 +45047,6 @@
 "v": 2,
 "dhash": "30146f8a5904b1a2b0c2b1dab1d8327170f1f878a0d062d362b0e25262b272b4",
 "tone": "fefefffefffffffffffffffefefffefffefffeffffb26b575556a2fffdfefffffefefef14a00000400000078fffcfefefefbff8a0054b1a029010801c3fefcfffefdff3802d7ffffc90b00006bfffbfefefffd240770e9c1713f3d7f2ffbfefefdfef30f2ccaf0f7cf838d6a09ebfffdfdfeea082af4c8e1ffb63a0301d4fefcfcffdd06045cc4d2e4b33f1101c2fefafdfbd4000f0082cce0c79b3a0092ffffd4cfac00135a93d4ffacd96d83a5cae2bedc5e0035ded3e6f4dffe6b9efff6e3fafb270029f1e9f4f2fbfe6d79fcfcffffe00e001bf7fffffffaff586dfffafdfdf72b0022eefefdfefcfd489cfefbfefbff9a0f24f0fffdfefff2b5fffefeff"
-},
-{
-"id": "art-31ad05a98d858b40",
-"artist": "artist-254",
-"title": "Reverend Insanity \u2014 Fate War (digital painting)",
-"image": "/assets/collection/art-31ad05a98d858b40.webp",
-"mtime": 1795358521780644084,
-"v": 2,
-"dhash": "f18d3e6ae463e089292d2c2e167c21f931a216312c2360d268726313e19086a7",
-"tone": "433b2e272427373d30475561533b676822324039332522257cc1574b495a526943322c2b3a413b46575b393f5256544f705c23171b355172432c426b4c53674653797b5753324a534f5f52535a4d63567dc2c8abb86544776c7f75766a514979508baba785815f5ba9d19c9b7f6b80c47d8b8f6284c2d3c1928f736e4872d0c47297978c7e91a8ad7380776791c1acb838539d999d9f8a7c96ad9f81a9c1c2c1477d7e5e7a5c5d7a7c898d8fa8c6a27c5f7f6245597573888e7a817a83c955616c7149507f5e7d90a89490578cda99a05b612f37777878614774a06547b6b7a95d5d495064787c94696e919ea0bdc3da6b67789aabc198b6c4b9acbbdee0d9d7"
 }
 ]
 }
