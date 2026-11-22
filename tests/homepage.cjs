@@ -13,7 +13,7 @@ for(const section of ['Inside the encyclopedia','Refine · Nurture · Use','Qing
 assert(html.includes('CHAPTERS 1–11'), 'homepage features stay within the published story');
 assert.equal((html.match(/class="home-visual-card"/g) || []).length, 6, 'image-led article shelf has six linked cards');
 assert(html.includes('class="editorial-home"') && html.includes('Infinite Aperture') && html.includes('Kodoku Studio'), 'homepage leads with community projects');
-assert(html.includes('href="/reader/" title="Open the reading room">Reader</a>'), 'reader has its own portal');
+assert(html.includes('href="/reader/" title="Open the reader">Reader</a>'), 'reader has its own portal');
 assert(html.includes('independently maintained') && html.includes('may contain spoilers'), 'community projects are identified and spoilers flagged');
 assert(html.includes('/assets/collection/art-5c74a5ce3b04e09d.webp') && html.includes('https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/'), 'Kodoku cover and project link');
 assert(html.includes('https://discord.com/channels/1542846232815341569/1549502947027583046') && html.includes('Discord channel requires server access'), 'project Discord access is clearly described');

@@ -172,7 +172,7 @@ for (const chapter of context.window.READER_DATA.chapters) {
 const prefaceDir = path.join(out, 'reader', 'preface');
 fs.mkdirSync(prefaceDir, {recursive:true});
 const prefaceShell=fs.readFileSync(readerIndex,'utf8')
-  .replace('<title>Reader · Gu Zhen Ren Encyclopedia</title>', '<title>Author’s Preface · Reading Room</title>')
+  .replace('<title>Reader · Gu Zhen Ren Encyclopedia</title>', '<title>Author’s Preface · Reader</title>')
   .replace('href="https://www.reverendinsanity.com.ng/reader/"', 'href="https://www.reverendinsanity.com.ng/reader/preface/"');
 fs.writeFileSync(path.join(prefaceDir,'index.html'),prefaceShell);
 let generated = 0;
