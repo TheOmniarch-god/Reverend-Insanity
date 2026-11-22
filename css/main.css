@@ -3426,3 +3426,20 @@ body:has(.wiki-view.is-information:not([hidden])) .sticky-head{display:none!impo
 
 /* Incremental volume and chapter companions */
 .volume-guide,.chapter-summary{clear:both;margin:2.5rem 0}.guide-status{padding:1rem 1.2rem;border-left:3px solid var(--tg-color-progressive);background:var(--tg-color-surface-2);font-size:.84rem;line-height:1.7}.volume-guide-actions{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin:1.5rem 0;font-weight:600}.volume-guide section{margin:2.5rem 0}.volume-guide section h2,.chapter-summary h2{font-size:1.35rem}.volume-guide section p,.chapter-summary>p{line-height:1.8}.volume-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:1rem}.volume-chapter-grid>div{display:flex;flex-direction:column;gap:.5rem;padding:1rem;border:1px solid var(--tg-border-color-base);border-radius:6px;background:var(--tg-color-surface-1)}.volume-chapter-grid span{color:var(--tg-color-link);font-size:.62rem;font-weight:700;letter-spacing:.08em}.volume-chapter-grid strong{font-size:.85rem}.volume-chapter-grid>div>div{display:flex;gap:1rem;font-size:.75rem;margin-top:auto}@media(max-width:500px){.volume-chapter-grid{grid-template-columns:1fr}}
+
+/* One edge-to-edge page header; the persistent rail already carries the brand. */
+.site-header{top:0;left:56px;right:0;min-height:56px;border-width:0 0 1px;border-radius:0;padding:.65rem clamp(1rem,2.5vw,2rem)}
+.site-header-title{min-width:0;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tg-color-emphasized);font-size:.86rem;font-weight:600;letter-spacing:.01em}
+@media(max-width:720px){.site-header{top:0;left:0;right:0;min-height:52px;padding:.65rem 1rem}.site-header-title{max-width:100%}.site-header-links{display:none}}
+
+/* The image and its caption belong in normal flow, not a fixed-height flex box. */
+.infobox{padding:1.15rem;overflow:hidden;overflow-wrap:anywhere}
+.infobox .ib-name{font-size:1.35rem;line-height:1.25}
+.infobox .ib-kind{position:static;margin:.3rem 0 1rem;line-height:1.4}
+.infobox .ib-img{display:block;height:auto;margin:0 0 1rem;background:transparent;border:0;color:var(--tg-color-subtle)}
+.infobox .ib-img img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:5px;background:var(--tg-color-surface-3)}
+.infobox .ib-cap{margin:.55rem .25rem 0;font-size:.7rem;line-height:1.5}
+.infobox .ib-gen{margin:1rem 0 .3rem;padding:.55rem 0;border-top:var(--tg-border-subtle);border-bottom:var(--tg-border-subtle);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.infobox .ib-table th,.infobox .ib-table td{padding:.6rem .35rem;line-height:1.5;overflow-wrap:anywhere}
+.infobox .ib-table th{width:36%;padding-left:0}.infobox .ib-table td{padding-right:0}
+@media(max-width:760px){.infobox{margin:0 0 1.5rem}.infobox .ib-img img{max-height:450px}}
