@@ -274,6 +274,12 @@ for(const slug of ['community-webnovel','community-omniarch','community-kodoku',
  w2.history.pushState({},'', '/wiki/'+slug+'/');w2.dispatchEvent(new w2.Event('route'));
  assert(cw.querySelector('.community-profile-head') && cw.querySelector('.community-project'), 'profile opens with project cards: '+slug);
 }
+for(const [slug,label] of [['community-infinite-aperture','Discord channel'],['community-gu-art','Discord channel'],['community-immortal-gu-land','Discord channel'],['community-readers-discord','Join Discord']]){
+ w2.history.pushState({},'', '/wiki/'+slug+'/');w2.dispatchEvent(new w2.Event('route'));
+ const links=[...cw.querySelectorAll('.community-profile-links a')];
+ assert(links[0].textContent.includes(label),'accurate Discord destination: '+slug);
+ assert.equal(new Set(links.map(a=>a.href)).size,links.length,'no duplicate profile links: '+slug);
+}
 w2.history.pushState({},'', '/wiki/community-webnovel/');w2.dispatchEvent(new w2.Event('route'));
 assert(cw.querySelector('a[href="https://www.webnovel.com/comic/reverend-insanity_16914029906866101"] img[src*="bookcover/16914029906866101"]'),'webnovel comic links with its own cover');
 w2.history.pushState({},'', '/wiki/community-omniarch/');w2.dispatchEvent(new w2.Event('route'));assert(cw.querySelector('a[href="https://theomniarch.com.ng/"]'),'personal archive prominently linked');
