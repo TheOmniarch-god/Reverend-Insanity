@@ -16,7 +16,8 @@ assert(html.includes('class="editorial-home"') && html.includes('Infinite Apertu
 assert(html.includes('href="/reader/" title="Open the reader">Reader</a>'), 'reader has its own portal');
 assert(html.includes('independently maintained') && html.includes('may contain spoilers'), 'community projects are identified and spoilers flagged');
 assert(html.includes('/assets/collection/art-5c74a5ce3b04e09d.webp') && html.includes('https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/'), 'Kodoku cover and project link');
-assert(html.includes('https://discord.com/channels/1542846232815341569/1549502947027583046') && html.includes('Discord channel requires server access'), 'project Discord access is clearly described');
+assert(html.includes('https://discord.com/channels/1542846232815341569/1549502947027583046'), 'project Discord link remains available');
+assert(!html.includes('Discord channel requires server access'), 'no unnecessary Discord access notice');
 assert(html.indexOf('class="template-flexbox featured-row"') < html.indexOf('class="editorial-home"'), 'featured article and spotlight lead the community feature');
 assert(html.includes('https://www.youtube.com/@Oudenarch') && html.includes('KBN76u1Z3YI/maxresdefault.jpg'), 'YouTube channel and high-quality episode thumbnail');
 assert(!html.includes('A world worth') && !html.includes('A story that refuses to fade'), 'shortened spotlight copy');
