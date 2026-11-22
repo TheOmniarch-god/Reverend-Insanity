@@ -14,6 +14,9 @@ function open(query, saved){
 }
 const library=open('');
 assert.equal(library.document.getElementById('reader-library').hidden,false,'reader root opens the volume library');
+assert(library.document.querySelector('.book-cover img[src="/assets/inline/ri-cover.jpg"]'),'reader presents book cover');
+assert(library.document.querySelector('.book-introduction').textContent.includes('About the story'),'reader presents synopsis');
+assert(library.document.querySelector('.book-introduction').textContent.includes('Translated by The Omniarch'),'translation credit is present');
 assert.equal(library.document.getElementById('chapter-layout').hidden,true,'chapter prose is not shown in the library');
 assert.equal(library.document.querySelectorAll('.library-chapter').length,11,'library lists all published chapters');
 assert.equal(library.document.querySelector('.library-chapter').getAttribute('href'),'/reader/chapter-1/');
