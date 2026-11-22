@@ -2899,15 +2899,18 @@ html[data-theme="dark"] .tg-footer-progress .n{color:#b8862a !important}
    two-colour duotone of the site's own garnet and gold - every value in the
    illustration survives, it is just recoloured from its photographic range
    onto a single brand gradient (deep garnet in the shadows, pale gold in the
-   highlights for light mode; near-black to brand gold for dark mode). This
-   is done with an exact SVG filter (#footer-duotone-light/-dark, defined
-   once near the top of the document and inherited by every page): grayscale
-   by luminance, then a two-stop component-transfer table that linearly maps
-   black->shadow colour and white->highlight colour, which is the real
-   duotone-print technique rather than an approximate CSS filter chain. The
-   masked logo sits on top at its own full, un-recoloured strength, so it
-   reads as the one bright "window" of true colour against the duotone
-   field, lifted further by its own drop-shadow. */
+   highlights for light mode; near-black to brand gold for dark mode). The
+   duotone is baked into the image itself at build time (assets/inline/
+   footer-duotone-light.webp / -dark.webp, generated once from the source
+   art - see scripts note in the repo history) rather than applied as a live
+   CSS/SVG filter: large background images run through a runtime filter get
+   rasterised by the browser at a reduced internal resolution in several
+   engines, which reads as unwanted softening/blur even with no blur
+   primitive in the filter chain. Baking the recolour into a real file keeps
+   every brushstroke pixel-sharp with zero runtime filter cost. The masked
+   logo sits on top at its own full, un-recoloured strength, so it reads as
+   the one bright "window" of true colour against the duotone field, lifted
+   further by its own drop-shadow. */
 .tg-footer-panel{position:relative !important;z-index:1 !important;
   margin-top:0 !important;background-color:#6d1416 !important;overflow:hidden !important;
   border-top:1px solid rgba(0,0,0,.12) !important;
@@ -2918,10 +2921,9 @@ html[data-theme="dark"] .tg-footer-panel{background-color:#0c0604 !important;
   border-top-color:rgba(255,255,255,.1) !important}
 .tg-footer-panel::before{content:"" !important;position:absolute !important;inset:0 !important;
   z-index:0 !important;pointer-events:none !important;
-  background-image:url("/assets/collection/art-a23818c020be2214.webp") !important;
-  background-size:cover !important;background-position:center 28% !important;background-repeat:no-repeat !important;
-  filter:url(#footer-duotone-light) !important}
-html[data-theme="dark"] .tg-footer-panel::before{filter:url(#footer-duotone-dark) !important}
+  background-image:url("/assets/inline/footer-duotone-light.webp") !important;
+  background-size:cover !important;background-position:center 28% !important;background-repeat:no-repeat !important}
+html[data-theme="dark"] .tg-footer-panel::before{background-image:url("/assets/inline/footer-duotone-dark.webp") !important}
 
 .sr-only{position:absolute !important;width:1px !important;height:1px !important;
   padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0,0,0,0) !important;
