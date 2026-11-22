@@ -267,7 +267,8 @@ assert(!cw.querySelector('.infobox'),'community portal renders no article infobo
 assert(cw.querySelector('.community-hub') && cw.querySelectorAll('.community-tile').length === 10,'community profiles and artist card');
 assert(!cw.querySelector('#community-directory-title'),'no duplicate hub heading');
 assert.equal(cw.querySelectorAll('.community-art-grid img').length,4,'featured artists appear as a grid in one card');
-for(const slug of ['community-webnovel','community-omniarch','community-kodoku','community-reddit','community-infinite-aperture','community-saga-of-gu','community-gu-art','community-immortal-gu-land','community-readers-discord'])assert(cw.querySelector('a[href="/wiki/'+slug+'/"]'),'profile route '+slug);
+for(const slug of ['community-webnovel','community-omniarch','community-kodoku','community-reddit','community-infinite-aperture','community-saga-of-gu'])assert(cw.querySelector('a[href="/wiki/'+slug+'/"]'),'profile route '+slug);
+for(const url of ['https://discord.com/channels/1408047207575453796/1408076789582135307','https://discord.com/channels/344030613663252481/390202548121894912','https://discord.gg/UgwTKn4sQf'])assert(cw.querySelector('a[href="'+url+'"]'),'Discord-only community goes directly to Discord');
 assert(cw.querySelector('img[src="/assets/community/webnovel-logo.png"]') && cw.querySelector('img[src="/assets/community/reddit-logo.png"]'),'recognisable platform logos');
 assert.equal(cw.querySelectorAll('.tabs-wrap').length,1,'single rail');
 for(const slug of ['community-webnovel','community-omniarch','community-kodoku','community-reddit','community-infinite-aperture','community-saga-of-gu','community-gu-art','community-immortal-gu-land','community-readers-discord']){
@@ -283,6 +284,13 @@ for(const [slug,label] of [['community-infinite-aperture','Discord channel'],['c
 w2.history.pushState({},'', '/wiki/community-webnovel/');w2.dispatchEvent(new w2.Event('route'));
 assert(cw.querySelector('a[href="https://www.webnovel.com/comic/reverend-insanity_16914029906866101"] img[src*="bookcover/16914029906866101"]'),'webnovel comic links with its own cover');
 w2.history.pushState({},'', '/wiki/community-omniarch/');w2.dispatchEvent(new w2.Event('route'));assert(cw.querySelector('a[href="https://theomniarch.com.ng/"]'),'personal archive prominently linked');
+w2.history.pushState({},'', '/wiki/community-reddit/');w2.dispatchEvent(new w2.Event('route'));
+assert(cw.querySelector('a[href="https://www.reddit.com/r/NeverEndInsanity/"]'),'alternate subreddit');
+assert(cw.querySelector('#reddit-week') && cw.querySelector('#reddit-all'),'two Reddit ranking shelves');
+w2.history.pushState({},'', '/wiki/community-infinite-aperture/');w2.dispatchEvent(new w2.Event('route'));
+assert(cw.querySelector('#load-tiktok') && cw.querySelector('a[href="https://www.tiktok.com/@infiniteaperturee"]'),'TikTok showcase');
+w2.history.pushState({},'', '/wiki/fang-yuan/');w2.dispatchEvent(new w2.Event('route'));
+assert(cw.querySelector('a.chapter-reference[href="/reader/chapter-1/"]'),'chapter citations link to reader');
 w2.close();
 // Adaptations route: the page was nearly blank (rail only) — keyless portals now render their labelled boxes.
 const dom3=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/adaptations/',pretendToBeVisual:true}),w3=dom3.window;
