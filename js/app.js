@@ -358,6 +358,25 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       + '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Start a discussion about '+esc(a.t)+'</h2><div class="sec-body"><p>Discussion pages are where readers weigh how to make the encyclopedia the best it can be, corrections, glossary notes, theories. The bench gathers on Discord; pull up a chair and start the thread for '+link(slug)+'.</p><a class="tg-button" href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noreferrer noopener">Start a discussion</a></div>';
   }
 
+  // Information pages are documents, not encyclopedia articles with infoboxes.
+  function informationHTML(slug){
+    var sections = slug==='privacy' ? [
+      ['storage','Browser storage','This site uses browser storage to remember settings such as the selected theme, reading preferences and mature-gallery preference. You can clear this information in your browser settings.'],
+      ['hosting','Hosting','Your browser and the hosting provider may process technical information such as your IP address when serving the site.'],
+      ['external-services','External services','The site loads fonts from Google, video thumbnails from YouTube and a comic cover from Webnovel. Playing the community video loads an embedded YouTube player. Reddit rankings request data from Reddit and may be cached in browser storage for a week. Loading the TikTok profile connects to TikTok; the Immortal Gu Land image is served by Discord. These services may process technical information under their own policies. External links, including the reader and community services, are governed by those services’ own policies.'],
+      ['advertising','Advertising and analytics','This site does not currently include Google advertising code. If advertising or analytics is added, this notice and any required consent controls will be updated.'],
+      ['privacy-contact','Questions','Contact the project via its Discord community.']
+    ] : [
+      ['our-project','Our project','The Gu Zhen Ren Encyclopedia is a reader-built guide to the novel, its world and its community. Its story articles aim to follow the terminology and progress of the linked reader; the artwork gallery may contain later-story spoilers.'],
+      ['sources','Sources and coverage','Story entries refer to the available translation. The reading room and chapter guides are separate: guides connect readers to people, places and ideas from the story.'],
+      ['rights','Rights and credits','This is an independent fan project. The original novel and artwork belong to their respective rights holders. Artwork credits are shown alongside images where known.'],
+      ['get-in-touch','Get in touch','Questions or corrections? Contact the project through its Discord community.']
+    ];
+    var title=slug==='privacy'?'Privacy Policy':'About the Encyclopedia';
+    var intro=slug==='privacy'?'How this site uses browser storage and connects to other services.':'A guide to the story, its world and the community around it.';
+    return '<div class="info-page"><div class="info-heading"><span>GU ZHEN REN ENCYCLOPEDIA / INFORMATION</span><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></div><div class="info-layout"><nav class="info-toc" aria-label="On this page"><strong>ON THIS PAGE</strong>'+sections.map(function(x){return '<a href="#'+x[0]+'">'+esc(x[1])+'</a>';}).join('')+'</nav><div class="info-content">'+sections.map(function(x){return '<section id="'+x[0]+'"><h2>'+esc(x[1])+'</h2><p>'+esc(x[2])+'</p>'+((x[0]==='privacy-contact'||x[0]==='get-in-touch')?'<a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noopener noreferrer">Contact via Discord ↗</a>':'')+'</section>';}).join('')+'<div class="info-more"><a href="/wiki/'+(slug==='privacy'?'about':'privacy')+'/">'+(slug==='privacy'?'About the encyclopedia':'Privacy policy')+' →</a><a href="/wiki/contents/">Encyclopedia index →</a></div></div></div></div>';
+  }
+
   function render(slug){
     var a = A[slug];
     if(!a){ // A-to-Z or unknown
@@ -382,6 +401,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
     var html='';
+    if(!talk && (slug==='about' || slug==='privacy')){
+      articleEl.innerHTML=informationHTML(slug);sideEl.innerHTML='';retrievedEl.innerHTML='';return true;
+    }
     if(talk){ html = talkHTML(a,slug); }
     else{
       if(/^chapter-\d+$/.test(slug)) html += '<p class="read-cta"><a href="/reader/chapter-'+slug.slice(8)+'/">Read '+esc(a.t.split(":")[0])+' in the reading room →</a></p>';
@@ -482,6 +504,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         wikiView.classList.toggle('wide', A[slug].k==='Index' || A[slug].k==='Category');
         wikiView.classList.toggle('is-index', A[slug].k==='Index');
         wikiView.classList.toggle('is-article', A[slug].k!=='Index' && A[slug].k!=='Category');
+        wikiView.classList.toggle('is-information', (slug==='about' || slug==='privacy') && routeMode!=='talk');
         window.scrollTo(0,0);
         return;
       }
