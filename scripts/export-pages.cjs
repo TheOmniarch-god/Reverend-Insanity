@@ -167,7 +167,10 @@ for (const chapter of context.window.READER_DATA.chapters) {
   if (!Number.isSafeInteger(chapter.number) || chapter.number < 1) throw new Error('Invalid reader chapter number');
   const target = path.join(out, 'reader', `chapter-${chapter.number}`, 'index.html');
   fs.mkdirSync(path.dirname(target), {recursive: true});
-  fs.copyFileSync(readerIndex, target);
+  const chapterShell = fs.readFileSync(readerIndex, 'utf8')
+    .replace('<title>Reader · Gu Zhen Ren Encyclopedia</title>', '<title>Chapter ' + chapter.number + ': ' + chapter.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' · Reader</title>')
+    .replace('href="https://www.reverendinsanity.com.ng/reader/"', 'href="https://www.reverendinsanity.com.ng/reader/chapter-' + chapter.number + '/"');
+  fs.writeFileSync(target, chapterShell);
 }
 const prefaceDir = path.join(out, 'reader', 'preface');
 fs.mkdirSync(prefaceDir, {recursive:true});
