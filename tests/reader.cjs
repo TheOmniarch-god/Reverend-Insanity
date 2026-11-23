@@ -64,7 +64,12 @@ resumeDom.window.localStorage.setItem('gzr-reading-room-progress',JSON.stringify
 resumeDom.window.eval(data);resumeDom.window.eval(prefaceData);resumeDom.window.eval(script);
 assert.equal(resumeDom.window.document.getElementById('library-resume').getAttribute('href'),'/reader/chapter-7/');
 assert.deepEqual(JSON.parse(resumeDom.window.localStorage.getItem('gzr-reading-room-progress')),{chapter:7,percent:45},'visiting library does not overwrite reading progress');
-assert.equal(library.document.querySelector('.library-preface').getAttribute('href'),'/reader/preface/');
+assert.deepEqual(Array.from(library.document.querySelectorAll('.book-introduction a')).map(a=>a.getAttribute('href')), ['/reader/preface/'], 'only the preface is linked before Volume I');
+assert.equal(library.document.querySelectorAll('#reader-library a[href="/reader/chapter-1/"]').length,1,'chapter one has one link in the chapter list');
+assert.equal(library.document.querySelectorAll('#reader-library a[href="/reader/preface/"]').length,1,'preface is not repeated');
+library.document.getElementById('show-guide').click();
+library.document.getElementById('volume-read').click();
+assert.equal(library.document.getElementById('library-chapters').hidden,false,'volume reading link opens the chapter list from the guide tab');
 const preface=open('preface/');
 assert.equal(preface.document.getElementById('reader-library').hidden,true);
 assert.equal(preface.document.getElementById('chapter-layout').hidden,false);
