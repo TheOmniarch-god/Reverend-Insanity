@@ -265,7 +265,7 @@ assert.equal(w2.document.querySelectorAll('#wiki-view .portal-tabs a').length,12
 assert.equal(w2.document.querySelector('#wiki-view .portal-tabs .on').textContent,'Community Hub');
 assert.equal(cw.firstElementChild.className,'tabs-wrap','rail is the first thing on the page, like every other portal');
 assert(!cw.querySelector('.infobox'),'community portal renders no article infobox');
-assert(cw.querySelector('.community-hub') && cw.querySelectorAll('.community-tile').length === 10,'community profiles and artist card');
+assert(cw.querySelector('.community-hub') && cw.querySelectorAll('.community-tile').length === 20,'community profiles, creators and artist card');
 assert(!cw.querySelector('#community-directory-title'),'no duplicate hub heading');
 assert.equal(cw.querySelectorAll('.community-art-grid img').length,4,'featured artists appear as a grid in one card');
 for(const slug of ['community-webnovel','community-omniarch','community-kodoku','community-reddit','community-infinite-aperture','community-saga-of-gu'])assert(cw.querySelector('a[href="/wiki/'+slug+'/"]'),'profile route '+slug);

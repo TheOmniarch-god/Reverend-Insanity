@@ -36,6 +36,19 @@ const siteDark=new JSDOM(html,{url:'https://www.reverendinsanity.com.ng/reader/'
 siteDark.window.localStorage.setItem('omniarch-prefs',JSON.stringify({color:'dark'}));
 siteDark.window.eval(data);siteDark.window.eval(prefaceData);siteDark.window.eval(script);
 assert.equal(siteDark.window.document.documentElement.dataset.readerTheme,'night','reader inherits site dark mode when no reader choice exists');
+// Regression: a reader theme saved only because it was the ambient default on a
+// past (light-mode) visit must not strand later dark-mode visits on the red
+// "paper" accent. Only an explicit in-panel pick should stick across visits.
+const staleLight=new JSDOM(html,{url:'https://www.reverendinsanity.com.ng/reader/',runScripts:'outside-only'});
+staleLight.window.localStorage.setItem('omniarch-prefs',JSON.stringify({color:'dark'}));
+staleLight.window.localStorage.setItem('gzr-reading-room-settings',JSON.stringify({theme:'paper'}));
+staleLight.window.eval(data);staleLight.window.eval(prefaceData);staleLight.window.eval(script);
+assert.equal(staleLight.window.document.documentElement.dataset.readerTheme,'night','a non-explicit stored theme keeps following the site into dark mode');
+const explicitLight=new JSDOM(html,{url:'https://www.reverendinsanity.com.ng/reader/',runScripts:'outside-only'});
+explicitLight.window.localStorage.setItem('omniarch-prefs',JSON.stringify({color:'dark'}));
+explicitLight.window.localStorage.setItem('gzr-reading-room-settings',JSON.stringify({theme:'paper',themeExplicit:true}));
+explicitLight.window.eval(data);explicitLight.window.eval(prefaceData);explicitLight.window.eval(script);
+assert.equal(explicitLight.window.document.documentElement.dataset.readerTheme,'paper','an explicit reader theme choice overrides site dark mode');
 assert(library.document.querySelector('.book-introduction').textContent.includes('Translated by The Omniarch'),'translation credit is present');
 assert.equal(library.document.getElementById('chapter-layout').hidden,true,'chapter prose is not shown in the library');
 assert.equal(library.document.querySelectorAll('.library-chapter').length,11,'library lists all published chapters');
@@ -98,7 +111,7 @@ assert.equal(JSON.parse(w.localStorage.getItem('gzr-reading-room-settings')).the
 w.document.querySelector('[data-font="sans"]').click();assert.equal(w.document.documentElement.dataset.readerFont,'sans');
 w.document.getElementById('settings-reset').click();assert.equal(w.document.documentElement.dataset.readerTheme,'paper');
 w.document.getElementById('settings-close').click();assert(w.document.getElementById('reader-settings').hidden);
-const last=open('?chapter=11',{theme:'night',font:'serif',size:24,width:60,leading:2});
+const last=open('?chapter=11',{theme:'night',themeExplicit:true,font:'serif',size:24,width:60,leading:2});
 assert.equal(last.document.documentElement.dataset.readerTheme,'night');
 assert.equal(last.document.getElementById('next-chapter').getAttribute('aria-disabled'),'true');
 assert.equal(last.document.getElementById('previous-chapter').getAttribute('href'),'/reader/chapter-10/');
