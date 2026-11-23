@@ -15,7 +15,27 @@ function open(query, saved){
 const library=open('');
 assert.equal(library.document.getElementById('reader-library').hidden,false,'reader root opens the volume library');
 assert(library.document.querySelector('.book-cover img[src="/assets/inline/ri-cover.jpg"]'),'reader presents book cover');
-assert(library.document.querySelector('.book-introduction').textContent.includes('About the story'),'reader presents synopsis');
+assert.equal(library.document.querySelector('.book-introduction h2').textContent,'Synopsis');
+const synopsis=library.document.querySelector('.book-synopsis');
+assert.deepEqual(Array.from(synopsis.children).slice(0,7).map(p=>p.textContent),[
+  'Man is the spirit of all things; Gu are the true essence of heaven and earth.',
+  'Three views warped; the demon lord is reborn.',
+  'An old dream of yesteryear, a new work bearing the same name.',
+  'This is the story of a transmigrator continuously reborn through time.',
+  'A bizarre world of nurturing, refining, and using Gu.',
+  'A peerless demonic overlord who acts as he pleases and roams the world unfettered!',
+  'Spring Autumn Cicada, Moonlight Gu, Liquor Worm, One Qi Golden Light Worm, Black Hair Gu, Hope Gu...'
+]);
+assert(synopsis.querySelector('blockquote').textContent.includes('My heart, as ever, gazes at the Heavens.'));
+library.document.getElementById('settings-toggle').click();
+assert.equal(library.document.getElementById('reader-settings').hidden,false,'settings are available at the reader entrance');
+library.document.querySelector('[data-theme="night"]').click();
+assert.equal(library.document.documentElement.dataset.readerTheme,'night');
+library.document.getElementById('settings-close').click();
+const siteDark=new JSDOM(html,{url:'https://www.reverendinsanity.com.ng/reader/',runScripts:'outside-only'});
+siteDark.window.localStorage.setItem('omniarch-prefs',JSON.stringify({color:'dark'}));
+siteDark.window.eval(data);siteDark.window.eval(prefaceData);siteDark.window.eval(script);
+assert.equal(siteDark.window.document.documentElement.dataset.readerTheme,'night','reader inherits site dark mode when no reader choice exists');
 assert(library.document.querySelector('.book-introduction').textContent.includes('Translated by The Omniarch'),'translation credit is present');
 assert.equal(library.document.getElementById('chapter-layout').hidden,true,'chapter prose is not shown in the library');
 assert.equal(library.document.querySelectorAll('.library-chapter').length,11,'library lists all published chapters');

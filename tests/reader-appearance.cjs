@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),{chromium}=require('playwright-core'),binary=require('@sparticuz/chromium').default;
+(async()=>{const browser=await chromium.launch({executablePath:await binary.executablePath(),args:binary.args.filter(a=>!a.startsWith('--blink-settings='))});try{
+ const page=await browser.newPage({viewport:{width:320,height:850}});
+ for(const width of [320,375,768,1350]){
+  await page.setViewportSize({width,height:850});
+  await page.goto('http://127.0.0.1:8000/reader/');
+  await page.evaluate(()=>localStorage.removeItem('gzr-reading-room-settings'));
+  await page.goto('http://127.0.0.1:8000/reader/');
+  assert(await page.locator('#settings-toggle').isVisible(),'settings visible in library');
+  assert.equal(await page.locator('.book-synopsis > p').count(),7);
+  assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'no horizontal overflow at '+width);
+  await page.locator('#settings-toggle').click();await page.locator('[data-theme="night"]').click();
+  assert.equal(await page.locator('html').getAttribute('data-reader-theme'),'night');
+  assert.equal(await page.locator('[data-theme="night"]').getAttribute('aria-pressed'),'true');
+  await page.locator('#settings-close').click();await page.goto('http://127.0.0.1:8000/reader/chapter-1/');
+  assert.equal(await page.locator('html').getAttribute('data-reader-theme'),'night','theme persists into chapter');
+  assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'chapter overflow at '+width);
+ }
+ console.log('PASS: reader synopsis, visible settings, theme persistence and responsive layouts');
+ }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
