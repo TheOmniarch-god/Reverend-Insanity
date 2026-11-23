@@ -26,6 +26,13 @@ CSS = (ROOT / 'css/main.css').read_text()
 # light theme's gold.
 DARK_SURFACE = re.compile(r'search-box|search-suggest|art-viewer|tg-omniarch|^:root$')
 
+# Rules carrying a brand's own colour (YouTube red, an external community
+# logo's own backing colour) or a caption chip overlaid on photography/video
+# thumbnails (white text on a fixed dark-maroon plate for legibility over any
+# image). These are independent of the site's red/gold theme switch by
+# design, in both directions, so the red-in-dark check below skips them.
+BRAND_OR_OVERLAY = re.compile(r'aria-label\^=|editorial-image-label|saga-of-gu')
+
 
 def is_gold(value):
     """True for a gold, gold-brown or warm-copper colour, hex or rgb()."""
@@ -38,6 +45,25 @@ def is_gold(value):
     for m in re.finditer(r'rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)', value):
         r, g, b = (int(x) for x in m.groups())
         if r > g > b and (r - b) > 35 and 100 < r < 235 and 70 < g < 200 and b < 160:
+            found.append(m.group(0) + ')')
+    return found
+
+
+def is_red(value):
+    """True for the light theme's maroon/red accent family, hex or rgb().
+
+    Distinguished from gold by a low, red-dominant green channel (gold's
+    green channel tracks close to its red channel; red's sits well below it).
+    """
+    found = []
+    for m in re.finditer(r'#([0-9a-fA-F]{6})\b', value):
+        h = m.group(1).lower()
+        r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+        if r > g and r > b and abs(g - b) < 40 and (r - g) > 40 and r > 90 and g < 110:
+            found.append('#' + h)
+    for m in re.finditer(r'rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)', value):
+        r, g, b = (int(x) for x in m.groups())
+        if r > g and r > b and abs(g - b) < 40 and (r - g) > 40 and r > 90 and g < 110:
             found.append(m.group(0) + ')')
     return found
 
@@ -106,12 +132,53 @@ dark_gold = [(s, p, is_gold(v)) for s, p, v in rules(CSS)
              if 'data-theme="dark"' in s and is_gold(v)]
 assert dark_gold, 'the dark theme has lost its gold entirely'
 
-if left:
-    print('FAIL: gold still reaches the light theme in '
-          f'{len(left)} rule(s):')
-    for item in left:
-        print('  ' + item)
+# --- The mirror bug: light theme's red bleeding into dark mode ------------
+# This is the direction that actually kept recurring in practice: a shared
+# rule (or a focus ring, a badge, a category box) carries the literal red
+# hex with no `html[data-theme="dark"]` override anywhere, so it stays red
+# even once the page is switched to dark/gold. Same cascade-aware approach
+# as the gold check above, mirrored: collect every dark-scoped override,
+# then flag any red base rule whose element+property isn't covered by one.
+dark_overrides = []
+for selector, prop, value in rules(CSS):
+    if 'data-theme="dark"' in selector and 'html:not(' not in selector:
+        dark_overrides.append((clean_selector(selector.replace('html[data-theme="dark"]', '').strip()), prop))
+
+def applies_in_dark(selector):
+    return 'html:not([data-theme="dark"])' not in selector
+
+base_red = []
+for selector, prop, value in rules(CSS):
+    if 'data-theme="dark"' in selector:
+        continue  # this rule IS the dark-mode scoping, not a base rule
+    if is_red(value) and applies_in_dark(selector) and not BRAND_OR_OVERLAY.search(selector) \
+            and not DARK_SURFACE.search(selector):
+        base_red.append((selector, prop, is_red(value)))
+
+left_red = []
+for selector, prop, hits in base_red:
+    element = selector.split(',')[0].strip().split()[-1]
+    element = re.sub(r'::?[a-z-]+$', '', element)
+    family = {'border', 'border-bottom', 'border-color', 'border-top', 'border-left', 'border-right', 'border-bottom-color', 'border-top-color', 'border-left-color', 'border-right-color'}
+    covered = any(o_prop == prop or (o_prop in family and prop in family)
+                  for o_sel, o_prop in dark_overrides
+                  if element and element in o_sel)
+    if not covered:
+        left_red.append(f'{selector} {{{prop}}}: {", ".join(hits)}')
+
+if left or left_red:
+    if left:
+        print('FAIL: gold still reaches the light theme in '
+              f'{len(left)} rule(s):')
+        for item in left:
+            print('  ' + item)
+    if left_red:
+        print('FAIL: red still reaches the dark theme (no dark override) in '
+              f'{len(left_red)} rule(s):')
+        for item in left_red:
+            print('  ' + item)
     sys.exit(1)
 
 print(f'PASS: {len(light_overrides)} light-theme rules carry red over the shared '
-      f'palette; no gold reaches light mode; {len(dark_gold)} dark-theme rules keep theirs')
+      f'palette; no gold reaches light mode; {len(dark_gold)} dark-theme rules keep theirs; '
+      f'no red reaches dark mode uncovered ({len(dark_overrides)} dark overrides checked)')
