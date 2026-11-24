@@ -1,6 +1,6 @@
 # Accounts, comments and community discussions: implementation plan
 
-**Status: planning only.** The site does not yet provide accounts or on-site posting. This plan supersedes the earlier Q&A-only proposal. It covers article comments, a separate Discussion space, accounts and the moderation needed to run them safely. It does not authorize creating a service, making accounts, collecting user data or opening posting without the owner's decisions and launch approval.
+**Status: foundation in progress; not live.** The owner has approved the forum-style direction, Supabase as the intended backend, and an article-comments pilot. The site does not yet provide accounts or on-site posting. This plan supersedes the earlier Q&A-only proposal. It covers article comments, a separate Discussion space, accounts and the moderation needed to run them safely. It does not authorize creating a service, making accounts, collecting user data or opening posting without the owner's decisions and launch approval.
 
 ## 1. The experience we are building
 
@@ -110,4 +110,4 @@ Each phase should have a small reviewable change, automated tests, accessible/re
 
 ## 7. Next concrete step
 
-Ask the owner to choose the Discussion presentation and approve the recommended backend and pilot scope. Then inventory page identities and produce a reviewed schema/permission design in the repository. Do not provision production, request credentials in chat, or collect real account data until those decisions and operational responsibilities are agreed.
+The first proposed pilot identities and route-resolution tests are in `community/`. Next, review the backend schema and permissions, decide the exact pilot pages and operational ownership, and prepare isolated staging. Do not provision production, request credentials in chat, or collect real account data before the remaining operating decisions are agreed.
