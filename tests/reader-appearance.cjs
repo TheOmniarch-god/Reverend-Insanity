@@ -9,7 +9,15 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright-core')
   assert(await page.locator('#settings-toggle').isVisible(),'settings visible in library');
   assert.equal(await page.locator('.book-synopsis > p').count(),7);
   assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'no horizontal overflow at '+width);
-  await page.locator('#settings-toggle').click();await page.locator('[data-theme="night"]').click();
+  const openingColor=()=>page.locator('.book-opening').evaluate(el=>({background:getComputedStyle(el).backgroundColor, color:getComputedStyle(el).color}));
+  const paper=await openingColor();
+  await page.locator('#settings-toggle').click();await page.locator('[data-theme="light"]').click();
+  const light=await openingColor();
+  assert.notEqual(light.background,paper.background,'light and paper entrances have distinct backgrounds');
+  await page.locator('[data-theme="night"]').click();
+  const night=await openingColor();
+  assert.notEqual(night.background,light.background,'night entrance differs from light');
+  assert.notEqual(night.color,light.color,'entrance text changes with the theme');
   assert.equal(await page.locator('html').getAttribute('data-reader-theme'),'night');
   assert.equal(await page.locator('[data-theme="night"]').getAttribute('aria-pressed'),'true');
   await page.locator('#settings-close').click();await page.goto('http://127.0.0.1:8000/reader/chapter-1/');
