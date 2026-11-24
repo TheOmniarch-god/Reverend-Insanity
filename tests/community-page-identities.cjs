@@ -1,0 +1,18 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {buildIndex, resolvePage, pages} = require('../scripts/community-page-identities.cjs');
+for (const page of pages) {
+  const {id, canonicalPath} = page;
+  assert.deepEqual(resolvePage(canonicalPath), {id, canonicalPath});
+  assert.deepEqual(resolvePage(canonicalPath.slice(0, -1) + '?utm=test#comments'), {id, canonicalPath});
+  assert.deepEqual(resolvePage('https://www.reverendinsanity.com.ng' + canonicalPath), {id, canonicalPath});
+  assert.deepEqual(resolvePage('https://reverendinsanity.com.ng' + canonicalPath), {id, canonicalPath});
+  assert(fs.existsSync('dist' + canonicalPath + 'index.html'), 'pilot path must exist in the static export: ' + canonicalPath);
+}
+for (const path of ['/wiki/fang-yuan/../qing-mao-mountain/', '/wiki/%66ang-yuan/', '//evil.example/wiki/fang-yuan/', 'https://evil.example/wiki/fang-yuan/', 'https://www.reverendinsanity.com.ng.evil.example/wiki/fang-yuan/', 'http://www.reverendinsanity.com.ng/wiki/fang-yuan/', '/reader/chapter-1/', '/wiki/not-in-pilot/', '/wiki/Fang-Yuan/', '/wiki/fang-yuan//', '/wiki\\fang-yuan/', ' /wiki/fang-yuan/']) assert.equal(resolvePage(path), null, path);
+assert.throws(() => buildIndex([{id:'wiki-one', canonicalPath:'/wiki/a/', aliases:[]},{id:'wiki-two', canonicalPath:'/wiki/a/', aliases:[]}]), /duplicate/);
+assert.throws(() => buildIndex([{id:'wiki-one', canonicalPath:'/wiki/a/', aliases:[]},{id:'wiki-one', canonicalPath:'/wiki/b/', aliases:[]}]), /duplicate/);
+assert.throws(() => buildIndex([{id:'wiki-one', canonicalPath:'/wiki/a/', aliases:['/wiki/../b/']}]), /Invalid/);
+assert.deepEqual(buildIndex([{id:'wiki-one', canonicalPath:'/wiki/a/', aliases:['/wiki/old-a/']}]).get('/wiki/old-a/'), {id:'wiki-one', canonicalPath:'/wiki/a/'});
+console.log('PASS: pilot identities, canonical resolution, aliases and rejected paths');

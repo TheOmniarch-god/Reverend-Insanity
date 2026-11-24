@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "status": "proposed-pilot-not-enabled",
+  "pages": [
+    {"id": "wiki-fang-yuan", "canonicalPath": "/wiki/fang-yuan/", "aliases": []},
+    {"id": "wiki-spring-autumn-cicada", "canonicalPath": "/wiki/spring-autumn-cicada/", "aliases": []},
+    {"id": "wiki-qing-mao-mountain", "canonicalPath": "/wiki/qing-mao-mountain/", "aliases": []}
+  ]
+}
