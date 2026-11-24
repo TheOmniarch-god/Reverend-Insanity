@@ -15,6 +15,9 @@ function open(query, saved){
 const library=open('');
 assert.equal(library.document.getElementById('reader-library').hidden,false,'reader root opens the volume library');
 assert(library.document.querySelector('.book-cover img[src="/assets/inline/ri-cover.jpg"]'),'reader presents book cover');
+assert.equal(library.document.getElementById('book-title').textContent.replace(/\s+/g,' ').trim(), 'Gu Zhen Ren.');
+assert(library.document.querySelector('.opening-chinese').textContent.includes('REVEREND INSANITY'));
+assert(!library.document.querySelector('.book-introduction').textContent.includes('/ 01'), 'intro labels are not numbered as volumes');
 assert.equal(library.document.querySelector('.book-introduction h2').textContent,'Synopsis');
 const synopsis=library.document.querySelector('.book-synopsis');
 assert.deepEqual(Array.from(synopsis.children).slice(0,7).map(p=>p.textContent),[
