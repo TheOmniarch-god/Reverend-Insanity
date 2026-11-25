@@ -1,6 +1,6 @@
 # Community foundation: not live
 
-The owner approved moving forward with a forum-style Discussion Center and Supabase as the intended backend, with Google sign-in and an article-comments pilot. This directory is **private source material**, not a deployed comments system. The site continues to use its existing external-community fallback. No Supabase project, account, OAuth provider or database has been configured by this change.
+The owner approved a forum-style Discussion Center, image-capable participation, Google sign-in, an article-comments pilot and privately reviewed article suggestions. Supabase is a candidate, not a final provider decision; the budget is zero. This directory is **private source material**, not a deployed comments system. The site continues to use its existing external-community fallback. No Supabase project, account, OAuth provider or database has been configured by this change.
 
 ## First implementation slice: article identity
 
@@ -25,8 +25,9 @@ The test checks pilot paths exist in the actual static export, aliases/duplicate
 - Separate public profiles from private authentication data. Public reads return only visible comments/posts and public fields; reports, restrictions, roles, email, provider identifiers and moderation events are never public. Avoid granting unrestricted access to base tables when views or explicit functions are needed to protect columns.
 - An author may create or change only their own eligible content, within server-side rules. Only trusted moderators may change moderation state; only trusted administrators can manage roles or approved identities. Parent replies must reference the same thread, with a bounded depth, and visibility must be checked across parent/child records.
 - Writes remain disabled until server-side abuse controls, a write-disable switch, moderation workflows, privacy and safety policies, account-deletion handling, backup/restore, and role-specific adversarial tests have all passed. No UI-only permission or rate limiting.
+- Design reviewed edit suggestions with private proposer/moderator access, stale-revision detection, and a distinct published state set only after an editor applies and deploys a real source revision. Image attachments require an interchangeable storage adapter, moderation, spoiler protection, secure processing and zero-cost quota controls.
 - Review public spoiler-safe listing behavior, stable IDs, deletion/tombstones, pagination and shareable static-host-compatible URLs before schema is finalized. The canonical mapping stays independent from the forum presentation.
 
 ## Next work
 
-Write and test migrations and RLS in an isolated staging environment, then build read-only article threads before authenticated posting. Configuration and real publishing require an owner-controlled backend project and Google OAuth setup; never ask for passwords, tokens or secrets in chat. Agree on moderation staffing, policy, budget and pilot pages before a public launch. See `COMMUNITY-QNA-PLAN.md` for the complete phased plan.
+Choose a zero-budget-capable backend and image storage after verification, then write and test migrations and access controls in an isolated staging environment. Build read-only article threads before authenticated posting. Configuration and real publishing require an owner-controlled backend project and Google OAuth setup; never ask for passwords, tokens or secrets in chat. Agree on moderation staffing, policy, budget and pilot pages before a public launch. See `COMMUNITY-QNA-PLAN.md` for the complete phased plan.
