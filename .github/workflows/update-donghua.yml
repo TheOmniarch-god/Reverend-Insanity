@@ -1,11 +1,13 @@
 name: Refresh donghua & community videos
 
-# Keeps the homepage's fan-donghua / community video carousel current.
+# Keeps the homepage's fan-donghua / community video carousel, and the full
+# 50+ video pool behind "See all videos" at /wiki/videos/, current.
 #
 # Runs once a day (comfortably within the requested 18-24 hour refresh
-# window; GitHub Actions cron cannot express an uneven "every 20 hours"
-# cleanly on a fixed clock without sometimes firing only a few hours apart,
-# which would waste YouTube API quota for no benefit) plus on demand via
+# window, and well inside the 3-5 day cadence the full video pool needs;
+# GitHub Actions cron cannot express an uneven "every N hours" cleanly on a
+# fixed clock without sometimes firing only a few hours apart, which would
+# waste YouTube API quota for no benefit) plus on demand via
 # workflow_dispatch, e.g. right after a new episode is added to the playlist.
 #
 # Needs a YOUTUBE_API_KEY repository secret (Settings -> Secrets and
