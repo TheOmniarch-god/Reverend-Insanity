@@ -153,7 +153,7 @@ function versionedShell(source) {
 }
 const shellHtml = versionedShell(html);
 fs.writeFileSync(path.join(out, 'index.html'), shellHtml);
-for (const name of ['chooser.html', 'assets', 'css', 'js', 'wiki', 'reader', 'robots.txt', 'sitemap.xml']) {
+for (const name of ['chooser.html', 'assets', 'css', 'js', 'wiki', 'reader', 'robots.txt', 'sitemap.xml', 'favicon.ico']) {
   fs.cpSync(path.join(root, name), path.join(out, name), {recursive: true});
 }
 // Version reader assets independently so updates are not hidden by browser caches.
