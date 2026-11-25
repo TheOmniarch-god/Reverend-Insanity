@@ -22,17 +22,18 @@ const binary=require('@sparticuz/chromium').default;
   await page.getByRole('button',{name:'Continue editing'}).click();assert.equal(await page.locator('#cp-title').inputValue(),'A secret title');assert.equal(await page.locator('#cp-body').inputValue(),'A draft to keep');assert.equal(await page.locator('#cp-images img').count(),2);
   await page.locator('[data-remove="0"]').click();assert.equal(await page.locator('#cp-images img').count(),1);
   assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'no overflow at '+width);
-  await page.goto(base+'/wiki/community/');assert.equal(await page.locator('.concept-community .discussion-card').count(),2);
+  await page.goto(base+'/wiki/community/');assert.equal(await page.locator('.concept-community .discussion-card').count(),2);assert.equal(await page.locator('#cp-comment-form').count(),1);
   await page.goto(base+'/wiki/category-bai-clan/');assert.equal(await page.locator('#wiki-article a[href="/wiki/bai-ning-bing"]').count(),1);
   await page.goto(base+'/wiki/category-gu-yue-clan/');assert.equal(await page.locator('#wiki-article a[href="/wiki/bai-ning-bing"]').count(),0);
   await page.goto(base+'/wiki/bai-ning-bing/');await page.waitForSelector('#cp-comment-form');
   assert((await page.locator('#wiki-retrieved .pf-chips').innerText()).includes('Bai Clan'));
   assert(!(await page.locator('#wiki-retrieved .pf-chips').innerText()).includes('Gu Yue Clan'));
   await page.locator('#cp-comment-text').fill('Bai clan comment');await page.locator('#cp-comment-form').getByRole('button',{name:'Preview comment'}).click();
+  await page.evaluate(()=>goTo('/wiki/fang-yuan/'));await page.waitForSelector('#cp-comment-form');assert(!(await page.locator('#cp-comment-list').innerText()).includes('Bai clan comment'));await page.evaluate(()=>goTo('/wiki/bai-ning-bing/'));await page.waitForFunction(()=>document.querySelector('#cp-comment-list')?.textContent.includes('Bai clan comment'));
   assert((await page.locator('#cp-comment-list').innerText()).includes('Bai clan comment'));await page.locator('#cp-comment-list').getByRole('button',{name:'Reply'}).click();await page.locator('#cp-comment-text').fill('A reply');await page.locator('#cp-comment-form').getByRole('button',{name:'Preview comment'}).click();assert.equal(await page.locator('.concept-comment-reply').count(),1);
   await page.goto(base+'/wiki/fang-yuan/');await page.waitForSelector('#cp-comment-form');assert(!(await page.locator('#cp-comment-list').innerText()).includes('Bai clan comment'));
-  await page.goto(base+'/wiki/hope-gu/');await page.waitForSelector('#cp-comment-form');
-  await page.goto(base+'/wiki/fang-yuan/');await page.waitForSelector('#cp-edit');await page.locator('#cp-section').fill('Background');await page.locator('#cp-proposal').fill('A correction');await page.locator('#cp-source').fill('A source');await page.getByRole('button',{name:'Preview suggestion'}).click();assert((await page.locator('#cp-review').textContent()).includes('A correction'));
+  for(const slug of ['hope-gu','category-bai-clan','chapters','about','articles','gallery']){await page.goto(base+'/wiki/'+slug+'/');await page.waitForSelector('#cp-comment-form');assert.equal(await page.locator('#cp-edit').isVisible(),false,slug+' starts with edit collapsed');}
+  await page.goto(base+'/wiki/fang-yuan/');await page.waitForSelector('#cp-edit',{state:'attached'});assert.equal(await page.locator('#cp-edit-disclosure').getAttribute('open'),null);assert.equal(await page.locator('#cp-edit').isVisible(),false);assert.equal(await page.locator('#cp-comment-form').isVisible(),true);await page.locator('#cp-edit-disclosure > summary').click();await page.locator('#cp-section').fill('Background');await page.locator('#cp-proposal').fill('A correction');await page.locator('#cp-source').fill('A source');await page.getByRole('button',{name:'Preview suggestion'}).click();assert((await page.locator('#cp-review').textContent()).includes('A correction'));
  }
  console.log('PASS: integrated prototype, multiple images including >2MB, editing, spoiler, responsive and article routes');
  }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
