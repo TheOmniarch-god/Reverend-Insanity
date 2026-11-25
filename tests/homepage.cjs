@@ -22,12 +22,20 @@ assert(html.includes('/assets/collection/art-5c74a5ce3b04e09d.webp') && html.inc
 assert(html.includes('https://discord.com/channels/1542846232815341569/1549502947027583046'), 'project Discord link remains available');
 assert(!html.includes('Discord channel requires server access'), 'no unnecessary Discord access notice');
 assert(html.indexOf('class="template-flexbox featured-row"') < html.indexOf('class="editorial-home"'), 'featured article and spotlight lead the community feature');
-assert(html.includes('https://www.youtube.com/@Oudenarch') && html.includes('KBN76u1Z3YI/maxresdefault.jpg'), 'YouTube channel and high-quality episode thumbnail');
+assert(html.includes('https://www.youtube.com/@Oudenarch'), 'YouTube channel link remains in the header socials');
 assert(!html.includes('A world worth') && !html.includes('A story that refuses to fade'), 'shortened spotlight copy');
-assert(html.includes('纵横AIGC') && html.includes('AI-generated') && html.includes('EPISODE 23') && html.includes('Spoilers beyond the first 11 chapters'), 'fan animation credits and spoiler disclosure');
-assert(html.includes('playlist?list=PLMSNfaCG3cUk'), 'verified fan donghua playlist');
+// The donghua/community watch section is rendered from window.OMNIARCH_DONGHUA
+// at runtime (js/donghua-data.js), not baked into the static HTML, so a scheduled
+// workflow can refresh it without touching markup; see js/donghua-data.js.
+const donghuaData = fs.readFileSync('js/donghua-data.js', 'utf8');
+assert(html.includes('id="donghua-carousel"') && app.includes('window.OMNIARCH_DONGHUA'), 'the homepage renders the donghua/community carousel from data at runtime');
+assert(app.includes('纵横AIGC') && app.includes('AI-generated') && app.includes('Spoilers beyond the first 11 chapters'), 'fan animation credits and spoiler disclosure');
+assert(/episode 23/i.test(donghuaData), 'seed data names the current featured episode');
+assert(donghuaData.includes('KBN76u1Z3YI/maxresdefault.jpg'), 'seed data carries a high-quality episode thumbnail');
+assert(donghuaData.includes('playlist?list=PLMSNfaCG3cUk'), 'verified fan donghua playlist');
+assert((donghuaData.match(/"kind":"community"/g) || []).length >= 8, 'the carousel carries a meaningful set of community videos');
 assert(app.includes('function informationHTML(slug)') && app.includes('Browser storage'), 'information pages use a dedicated document layout');
-assert(fs.readFileSync('js/ui.js','utf8').includes('youtube-nocookie.com/embed/KBN76u1Z3YI'), 'video loads on demand');
+assert(fs.readFileSync('js/ui.js','utf8').includes("youtube-nocookie.com/embed/'+vid"), 'video loads on demand using the featured video id from the data file');
 assert.equal((html.match(/class="home-panel-image"/g) || []).length, 3, 'all three subject panels feature artwork');
 assert(html.includes('data-link="https://theomniarch.com.ng/"'), 'personal website is featured in the spotlight');
 assert(!html.includes('"the-omniarch":'), 'former translator profile is not searchable');
