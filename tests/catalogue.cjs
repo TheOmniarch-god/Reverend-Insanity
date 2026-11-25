@@ -410,7 +410,7 @@ for(const item of xinImport.files){
 // frames actually contain, so the filename's claim is still not asserted.
 assert.deepEqual(data.files.find(f=>f.id==='art-797315214ef968c7').subjects,['An encounter in the mountains'],'the plate keeps its own title, not the filename matchup');
 assert.equal(data.files.find(f=>f.id==='art-797315214ef968c7').placementEvidence,'source filename');
-assert.deepEqual(data.files.find(f=>f.id==='art-e5a283aaf5212fb9').subjects,['A battle — part 2'],'the plate keeps its own title, not the filename matchup');
+assert.deepEqual(data.files.find(f=>f.id==='art-e5a283aaf5212fb9').subjects,['A battle, part 2'],'the plate keeps its own title, not the filename matchup');
 assert.deepEqual(data.files.find(f=>f.id==='art-64073781bdfb8bef').related,['art-e5a283aaf5212fb9']);
 
 // Creator-post links are assigned only to manually compared artwork.

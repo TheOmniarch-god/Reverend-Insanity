@@ -5,6 +5,6 @@ D.files.forEach(function(f){seen[f.title]=(seen[f.title]||0)+1;});
 // is a chapter heading before it is a picture), and two pages must never answer
 // to the same title. Where that happens the credited artist is added, which is
 // a fact about the file, not an invented name.
-D.files.forEach(function(f){var t=seen[f.title]>1?f.title+' \u2014 '+who[f.artist]:f.title;
-if(taken[t]){t=f.title+' \u2014 '+who[f.artist];if(taken[t])t=t+' (artwork)';}
+D.files.forEach(function(f){var t=seen[f.title]>1?f.title+', '+who[f.artist]:f.title;
+if(taken[t]){t=f.title+', '+who[f.artist];if(taken[t])t=t+' (artwork)';}
 plain('gallery-file-'+f.id,t);});Array.from(new Set(D.files.flatMap(function(f){return f.subjects;}))).forEach(function(s){plain('gallery-subject-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-'), 'Images of '+s);});})();

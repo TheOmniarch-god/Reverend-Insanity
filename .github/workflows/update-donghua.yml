@@ -1,0 +1,54 @@
+name: Refresh donghua & community videos
+
+# Keeps the homepage's fan-donghua / community video carousel current.
+#
+# Runs once a day (comfortably within the requested 18-24 hour refresh
+# window; GitHub Actions cron cannot express an uneven "every 20 hours"
+# cleanly on a fixed clock without sometimes firing only a few hours apart,
+# which would waste YouTube API quota for no benefit) plus on demand via
+# workflow_dispatch, e.g. right after a new episode is added to the playlist.
+#
+# Needs a YOUTUBE_API_KEY repository secret (Settings -> Secrets and
+# variables -> Actions -> New repository secret), a free YouTube Data API v3
+# key from https://console.cloud.google.com/. Until that secret exists, or if
+# it is ever revoked or the daily quota is hit, scripts/update-donghua-data.cjs
+# exits without making changes, so js/donghua-data.js's curated seed keeps the
+# carousel working either way.
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-donghua-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch the latest donghua & community videos
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/update-donghua-data.cjs
+
+      - name: Commit if the data changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add js/donghua-data.js
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Refresh donghua & community video carousel"
+            git push
+          fi

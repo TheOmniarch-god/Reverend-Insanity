@@ -22,12 +22,29 @@ assert(html.includes('/assets/collection/art-5c74a5ce3b04e09d.webp') && html.inc
 assert(html.includes('https://discord.com/channels/1542846232815341569/1549502947027583046'), 'project Discord link remains available');
 assert(!html.includes('Discord channel requires server access'), 'no unnecessary Discord access notice');
 assert(html.indexOf('class="template-flexbox featured-row"') < html.indexOf('class="editorial-home"'), 'featured article and spotlight lead the community feature');
-assert(html.includes('https://www.youtube.com/@Oudenarch') && html.includes('KBN76u1Z3YI/maxresdefault.jpg'), 'YouTube channel and high-quality episode thumbnail');
+assert(html.includes('https://www.youtube.com/@Oudenarch'), 'YouTube channel link remains in the header socials');
 assert(!html.includes('A world worth') && !html.includes('A story that refuses to fade'), 'shortened spotlight copy');
-assert(html.includes('纵横AIGC') && html.includes('AI-generated') && html.includes('EPISODE 23') && html.includes('Spoilers beyond the first 11 chapters'), 'fan animation credits and spoiler disclosure');
-assert(html.includes('playlist?list=PLMSNfaCG3cUk'), 'verified fan donghua playlist');
+// The donghua/community watch section is rendered from window.OMNIARCH_DONGHUA
+// at runtime (js/donghua-data.js), not baked into the static HTML, so a scheduled
+// workflow can refresh it without touching markup; see js/donghua-data.js.
+const donghuaData = fs.readFileSync('js/donghua-data.js', 'utf8');
+assert(html.includes('id="donghua-carousel"') && app.includes('window.OMNIARCH_DONGHUA'), 'the homepage renders the donghua/community carousel from data at runtime');
+assert(app.includes('featuredCredit') && app.includes('AI-generated') && app.includes('Spoilers beyond the first 11 chapters'), 'fan animation credits (dynamic, per the data file) and spoiler disclosure');
+assert(/episode 29/i.test(donghuaData), 'seed data names the current (latest) featured episode');
+assert(donghuaData.includes('laGz47uazB4/maxresdefault.jpg'), 'seed data carries a high-quality episode thumbnail');
+assert(donghuaData.includes('playlist?list=PLMSNfaCG3cUk'), 'verified fan donghua playlist');
+assert((donghuaData.match(/"kind":"community"/g) || []).length >= 8, 'the carousel carries a meaningful set of community videos');
+assert(/"creator"\s*:/.test(donghuaData), 'videos carry per-video creator credit, not just a generic channel label');
+assert(donghuaData.includes('"trending"'), 'a fuller trending pool exists for the "See more" expansion');
+assert(donghuaData.includes('awdRGKpqOCM') && donghuaData.includes('r-CDGJ__JFY'), 'the two Fang Yuan 2hr quote compilations (ambient and no-BG-music cuts) are included');
+assert(app.includes('donghua-see-more') && app.includes('donghua-trending'), 'homepage renders a "See more" control that reveals the trending pool');
+assert(fs.readFileSync('js/ui.js','utf8').includes('donghua-see-more'), '"See more" toggle is wired up');
+assert(app.includes('worldbuilding reference'), 'site-wide Omniarch worldbuilding attribution is distinct from per-video creator credit');
+assert(app.includes("v.kind==='own'?'THE OMNIARCH':esc(v.channel||v.creator||'Community')"), 'community video badges name the actual channel/creator, not a generic "COMMUNITY" label');
+assert(app.includes('function formatViews') && app.includes("sort(function(a,b){return (b.views||0)-(a.views||0);})"), 'the trending pool is sorted highest-views-first, not in seed order');
+assert(app.includes('Most-watched Reverend Insanity videos'), 'the expanded "See more" list is clearly labelled as the most-watched videos');
 assert(app.includes('function informationHTML(slug)') && app.includes('Browser storage'), 'information pages use a dedicated document layout');
-assert(fs.readFileSync('js/ui.js','utf8').includes('youtube-nocookie.com/embed/KBN76u1Z3YI'), 'video loads on demand');
+assert(fs.readFileSync('js/ui.js','utf8').includes("youtube-nocookie.com/embed/'+vid"), 'video loads on demand using the featured video id from the data file');
 assert.equal((html.match(/class="home-panel-image"/g) || []).length, 3, 'all three subject panels feature artwork');
 assert(html.includes('data-link="https://theomniarch.com.ng/"'), 'personal website is featured in the spotlight');
 assert(!html.includes('"the-omniarch":'), 'former translator profile is not searchable');
