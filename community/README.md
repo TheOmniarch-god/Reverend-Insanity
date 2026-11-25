@@ -31,3 +31,9 @@ The test checks pilot paths exist in the actual static export, aliases/duplicate
 ## Next work
 
 Choose a zero-budget-capable backend and image storage after verification, then write and test migrations and access controls in an isolated staging environment. Build read-only article threads before authenticated posting. Configuration and real publishing require an owner-controlled backend project and Google OAuth setup; never ask for passwords, tokens or secrets in chat. Agree on moderation staffing, policy, budget and pilot pages before a public launch. See `COMMUNITY-QNA-PLAN.md` for the complete phased plan.
+
+## Visible concept preview
+
+`community/preview.html` is an isolated, local-only design concept for discussions, images, article comments and the reviewed-edit flow. It is deliberately outside the public export and contains fictional examples. Its interactions run only in the browser tab; there is no network submission, account or database. Closing/reloading loses changes. Approval in the demo is not a real approval or publication. The file picker creates a temporary local image preview; no image is uploaded.
+
+For development, serve the repository locally and visit `/community/preview.html`; do not expose private source files on a public server. Run `node tests/community-preview.cjs` with jsdom installed. This prototype is not the security model, a production API, or a substitute for the moderation and upload checks required before launch.
