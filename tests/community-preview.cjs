@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {JSDOM}=require('jsdom');
+const dom=new JSDOM(fs.readFileSync('community/preview.html','utf8'),{url:'https://preview.example/community/preview.html',runScripts:'dangerously'});
+const d=dom.window.document, $=id=>d.getElementById(id), submit=form=>form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+assert(d.querySelector('.demo-banner').textContent.includes('Nothing is sent'));
+assert.equal($('discussion').hidden,false);assert.equal($('edit').hidden,true);
+$('tab-edit').click();assert.equal($('edit').hidden,false);assert.equal($('discussion').hidden,true);
+$('section-name').value='Background';$('proposal').value='<img src=x onerror=alert(1)>';$('source').value='Example citation';submit($('edit-form'));
+assert($('edit-status').textContent.includes('nothing was submitted'));assert($('review-text').textContent.includes('<img src=x'));assert.equal($('review-text').querySelector('img'),null);
+$('tab-review').click();$('demo-approve').click();assert.equal($('review-state').textContent,'Approved · not published');assert($('review-status').textContent.includes('has not changed'));
+$('tab-discussion').click();$('post-title').value='Secret title';$('post-body').value='Secret content';$('post-spoiler').checked=true;submit($('post-form'));
+const post=$('post-list').firstElementChild;assert(post.querySelector('details'));assert.equal(post.querySelector('details').open,false);assert.equal(post.querySelector('details h3').textContent,'Secret title');assert(!post.querySelector('summary').textContent.includes('Secret'));
+assert(!d.querySelector('form[action]'),'preview has no remote form destinations');
+console.log('PASS: local-only community preview, safe text, spoiler and suggested-edit flow');
