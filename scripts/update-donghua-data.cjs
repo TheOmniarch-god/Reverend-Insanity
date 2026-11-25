@@ -18,11 +18,19 @@ const OUT = path.join(__dirname, '..', 'js', 'donghua-data.js');
 const PLAYLIST_ID = 'PLMSNfaCG3cUk';
 // The Omniarch's own channel.
 const CHANNEL_HANDLE = 'oudenarch';
-// Broad net: either title catches donghua, reviews, audio compilations, edits.
-const SEARCH_TERMS = ['Reverend Insanity', 'Gu Zhen Ren'];
+// Broad net across the kinds of videos the pool is meant to hold: donghua
+// and AI animation, edits/AMVs, chapter recaps and "explained" breakdowns,
+// audiobooks, reactions and analysis. More terms (each a separate quota-cheap
+// search call) is what actually gets the pool past 50 videos, since a single
+// term tends to return the same handful of top results.
+const SEARCH_TERMS = [
+  'Reverend Insanity', 'Gu Zhen Ren', 'Fang Yuan edit', 'Reverend Insanity explained',
+  'Reverend Insanity audiobook', 'Reverend Insanity AMV', 'Gu Daoist Master recap',
+  'Fang Yuan Reverend Insanity'
+];
 const MAX_OWN = 3;
 const MAX_VIDEOS_COMMUNITY = 4; // how many community picks sit in the small homepage "passing by" strip
-const MAX_TRENDING = 12; // the fuller pool shown behind "See more"
+const MAX_TRENDING = 60; // the full pool shown on the dedicated /wiki/videos/ page; kept well above the 50-video target
 const MIN_DURATION_SECONDS = 60; // excludes YouTube Shorts from the carousel
 
 async function api(endpoint, params) {
@@ -114,7 +122,7 @@ async function communityAll(excludeIds) {
   const exclude = new Set(excludeIds);
   const ids = new Set();
   for (const term of SEARCH_TERMS) {
-    const data = await api('search', {part: 'snippet', q: term, type: 'video', order: 'viewCount', maxResults: '25', safeSearch: 'moderate'});
+    const data = await api('search', {part: 'snippet', q: term, type: 'video', order: 'viewCount', maxResults: '50', safeSearch: 'moderate'});
     for (const item of data.items || []) {
       if (item.id && item.id.videoId) ids.add(item.id.videoId);
     }
