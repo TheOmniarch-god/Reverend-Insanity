@@ -23,6 +23,15 @@ const binary=require('@sparticuz/chromium').default;
   await page.locator('[data-remove="0"]').click();assert.equal(await page.locator('#cp-images img').count(),1);
   assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'no overflow at '+width);
   await page.goto(base+'/wiki/community/');assert.equal(await page.locator('.concept-community .discussion-card').count(),2);
+  await page.goto(base+'/wiki/category-bai-clan/');assert.equal(await page.locator('#wiki-article a[href="/wiki/bai-ning-bing"]').count(),1);
+  await page.goto(base+'/wiki/category-gu-yue-clan/');assert.equal(await page.locator('#wiki-article a[href="/wiki/bai-ning-bing"]').count(),0);
+  await page.goto(base+'/wiki/bai-ning-bing/');await page.waitForSelector('#cp-comment-form');
+  assert((await page.locator('#wiki-retrieved .pf-chips').innerText()).includes('Bai Clan'));
+  assert(!(await page.locator('#wiki-retrieved .pf-chips').innerText()).includes('Gu Yue Clan'));
+  await page.locator('#cp-comment-text').fill('Bai clan comment');await page.locator('#cp-comment-form').getByRole('button',{name:'Preview comment'}).click();
+  assert((await page.locator('#cp-comment-list').innerText()).includes('Bai clan comment'));await page.locator('#cp-comment-list').getByRole('button',{name:'Reply'}).click();await page.locator('#cp-comment-text').fill('A reply');await page.locator('#cp-comment-form').getByRole('button',{name:'Preview comment'}).click();assert.equal(await page.locator('.concept-comment-reply').count(),1);
+  await page.goto(base+'/wiki/fang-yuan/');await page.waitForSelector('#cp-comment-form');assert(!(await page.locator('#cp-comment-list').innerText()).includes('Bai clan comment'));
+  await page.goto(base+'/wiki/hope-gu/');await page.waitForSelector('#cp-comment-form');
   await page.goto(base+'/wiki/fang-yuan/');await page.waitForSelector('#cp-edit');await page.locator('#cp-section').fill('Background');await page.locator('#cp-proposal').fill('A correction');await page.locator('#cp-source').fill('A source');await page.getByRole('button',{name:'Preview suggestion'}).click();assert((await page.locator('#cp-review').textContent()).includes('A correction'));
  }
  console.log('PASS: integrated prototype, multiple images including >2MB, editing, spoiler, responsive and article routes');
