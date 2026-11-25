@@ -160,7 +160,7 @@
   .tg-mainpage-featured-quote p{margin:0}
   .tg-quote-footer{margin-top:1.1rem}
   .tg-quote-footer cite{color:var(--tg-color-quote);font-size:var(--tg-font-size-x-small);font-style:normal}
-  .tg-quote-footer cite::before{content:"— "}
+
 
   .tg-button{display:inline-flex}
   a.tg-button{border:1px solid var(--tg-border-color-interactive);border-radius:var(--tg-border-radius-small);height:36px;padding:0 1rem;color:var(--tg-color-emphasized);display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;font-size:var(--tg-font-size-small);font-weight:var(--tg-font-weight-medium);text-decoration:none;background:var(--tg-color-surface-2);cursor:pointer}

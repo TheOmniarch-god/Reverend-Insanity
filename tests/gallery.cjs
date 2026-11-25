@@ -175,7 +175,7 @@ render('gallery-artist-104');
 // so its card carries the credited artist; the record that no longer shares a
 // title shows its own name instead.
 const sharedCard=$('[data-view-art="art-897af48333e6f1cc"]');
-assert.equal(sharedCard.querySelector('h4').textContent,'Reverend Insanity artwork 17 — Ullasseu','a shared source title is qualified by the credited artist');
+assert.equal(sharedCard.querySelector('h4').textContent,'Reverend Insanity artwork 17, Ullasseu','a shared source title is qualified by the credited artist');
 const creatorCard=$('[data-view-art="art-797144f9c9f3134a"]');
 assert.equal(creatorCard.querySelector('h4').textContent,'Reverend Insanity artwork 16','a title that is no longer shared is not qualified');
 creatorCard.focus();const initialPath=w.location.pathname;creatorCard.click();assert.equal(w.location.pathname,initialPath,'opening viewer does not navigate away');
@@ -471,7 +471,7 @@ const r6=id=>{w6.document.getElementById('gallery').innerHTML=w6.renderImagesGal
 // cards must never read as the same work.
 r6('gallery-artist-118');
 const t118=Array.from(w6.document.querySelectorAll('#gallery .collection-card h4')).map(e=>e.textContent);
-assert(t118.some(t=>/ — yiul$/.test(t)),'a shared source title is qualified by the credited artist');
+assert(t118.some(t=>/, yiul$/.test(t)),'a shared source title is qualified by the credited artist');
 assert(!t118.some(t=>/^Artwork \d+$/.test(t)),'the artist\'s own filenames name their cards instead of the import numbering');
 assert.equal(new Set(t118).size,t118.length,'artist page shows no two cards with the same caption');
 // `wu-shuai` shares its source title with nine other records across the
