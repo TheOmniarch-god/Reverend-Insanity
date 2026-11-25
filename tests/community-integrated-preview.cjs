@@ -11,6 +11,9 @@ const binary=require('@sparticuz/chromium').default;
  const large=Buffer.concat([img,Buffer.alloc(2*1024*1024)]);
  for(const width of [320,375,768,1350]){
   await page.setViewportSize({width,height:850});await page.goto(base+'/wiki/discussion-center/');
+  await page.waitForSelector('.concept-filters');
+  await page.locator('[data-filter="art"]').click();assert.equal(await page.locator('[data-category="questions"]').isVisible(),false);assert.equal(await page.locator('[data-category="art"]').isVisible(),true);
+  await page.locator('[data-filter="all"]').click();assert.equal(await page.locator('[data-category="questions"]').isVisible(),true);
   await page.locator('#cp-open').click();await page.locator('#cp-title').fill('A secret title');await page.locator('#cp-body').fill('A draft to keep');
   await page.locator('#cp-files').setInputFiles([{name:'small.jpg',mimeType:'image/jpeg',buffer:img},{name:'large.jpg',mimeType:'image/jpeg',buffer:large}]);
   await page.waitForFunction(()=>document.querySelectorAll('#cp-images img').length===2);
