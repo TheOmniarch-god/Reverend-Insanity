@@ -12,3 +12,6 @@ research/art/manifest/review-sheets/*.png
 
 # Vendored tooling for the page guards (jsdom for tests/gallery.cjs); never shipped.
 node_modules/
+
+# Local synthetic community database (never store real users here)
+.local-community.sqlite*

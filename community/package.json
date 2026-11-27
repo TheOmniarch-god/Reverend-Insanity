@@ -1,0 +1,11 @@
+{
+  "name": "reverend-insanity-community-local-tools",
+  "private": true,
+  "description": "Offline-only community safety experiments; not a production backend",
+  "scripts": {
+    "test:images": "node ../tests/community-image-processing.cjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.5"
+  }
+}
