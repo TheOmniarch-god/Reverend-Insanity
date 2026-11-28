@@ -12,3 +12,7 @@ research/art/manifest/review-sheets/*.png
 
 # Vendored tooling for the page guards (jsdom for tests/gallery.cjs); never shipped.
 node_modules/
+
+# Ephemeral local staging for the Drive dedup sweep (raw downloads, not source
+# of truth -- verdicts live in arabic-drive-dedup-progress.jsonl instead).
+research/art/manifest/drive-stage/

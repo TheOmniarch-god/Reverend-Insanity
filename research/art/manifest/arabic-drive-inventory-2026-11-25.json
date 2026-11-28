@@ -1,0 +1,60 @@
+{
+  "note": "Inventory of a second Drive source shared by the user: a large Arabic-labelled fan archive of Reverend Insanity art/screenshots, organized by volume, by subject category, and by artist. Folder names are Arabic; most creators are Chinese. Collected 2026-11-25 for dedup/import planning. Not yet imported.",
+  "driveRootId": "16Kw73OK1PFIyJHKXE_IvQspNFb5FsA8w",
+  "driveRootName": "القس المجنون",
+  "ownerEmail": "bab00001111q@gmail.com",
+  "topLevelFolders": [
+    {"name": "1-المجلد الأول (Volume 1)", "id": "1XCuiB2yVnuMKBKM66t3cpHnzPiaatFIF", "fileCount": 69, "attribution": "none (scene captions only)"},
+    {"name": "2-المجلد الثاني (Volume 2)", "id": "1HA5Yp71YMZDPYh7zTnS7cuYmdR7FvKbe", "fileCount": 57, "attribution": "none"},
+    {"name": "3-المجلد الثالث (Volume 3)", "id": "1ZgAh5n8jnvevbiKPO1fJBBG9ER_dzaNv", "fileCount": 23, "attribution": "none"},
+    {"name": "4-المجلد الرابع (Volume 4)", "id": "1vusv6RTgMn1wBz5-UbiyNnHo6rkMOMus", "fileCount": 37, "attribution": "none"},
+    {"name": "5-المجلد الخامس (Volume 5)", "id": "1yA80EQaZtGF9vOz0lrdTKr6QS1XgRlQz", "fileCount": 157, "attribution": "none"},
+    {"name": "6-المجلد السادس (Volume 6)", "id": "1Dd0PNaBz-vvEiaDPwQSHfl1LsPAeRCYX", "fileCount": 28, "attribution": "none"},
+    {"name": "7-الموقرين (The Reverends)", "id": "1MgFEWbmLGtZWfqHl4PqihkkhZVRjYFVN", "subfolders": 11, "note": "one subfolder per Reverend-titled character; user says Arabic fandom mainly uses 'the Reverend' for Fang Yuan", "attribution": "none, not yet counted"},
+    {"name": "8-الشخصيات (Characters)", "id": "1cqlFuH1SkqfDZakeDIdgLiH8JYg_ZW0Q", "subfolders": 70, "note": "one subfolder per character", "attribution": "none, not yet counted"},
+    {"name": "9-طائفة الظل (Shadow Sect)", "id": "1Rwa2Shp1xnNdTeWJbr3LcR9Duh205Dz9", "fileCount": 11, "attribution": "none"},
+    {"name": "10-الغو (The Gu)", "id": "12R25CxoEnkvirqgdfu9Fio_dX3R7AN25", "fileCount": 67, "attribution": "none"},
+    {"name": "11-هويات فانغ يوان (Fang Yuan's identities)", "id": "1dS_n6ybJYoA99NZbHkk9NMhGKe4wfDaB", "fileCount": 7, "attribution": "none"},
+    {"name": "12-استنساخات فانغ يوان (Fang Yuan's clones)", "id": "1io1YnzKDeryCP0lLOqVLnn93EtxdXUMA", "fileCount": 8, "attribution": "none"},
+    {"name": "13-الوحوش (Beasts)", "id": "1Qx_iPQlxVg2gfxUyQITUXeUF_M3X7PQK", "fileCount": 19, "attribution": "none"},
+    {"name": "14-المجالات منعزلة للسماء والأرض (Realms)", "id": "1iSmNW9dh-y0fasN2vGWUkmNqzhaRl2Oe", "fileCount": 9, "attribution": "none"},
+    {"name": "15-حركات قاتلة (Killing moves)", "id": "1rKwl4-nZ3B4zYl2OYKC10aA39-oFvmYM", "fileCount": 26, "attribution": "none"},
+    {"name": "16-منازل الغو الخالدة (Immortal Gu Houses)", "id": "1QQRupbkoh5d-YAVLClqZhC8xA2uHwk3u", "fileCount": 12, "attribution": "none"},
+    {"name": "17-الرسامين (The Artists)", "id": "156WBSKria4OvttbSIxdqG0zHLuCX_mWB", "subfolders": 14, "attribution": "by artist (folder name = artist handle)",
+      "artistSubfolders": [
+        {"name": "1-OSOT", "id": "16cQBUslxEY8OPq8dDjI-FmaYvTZR6ZCQ", "alreadyInCatalogue": true, "note": "source images are raw full-res uploads, 6-17MB each"},
+        {"name": "2-TOUZI", "id": "1qVat5WXrbyLCCJPhZ8pyXDdSQzi_8xyN", "alreadyInCatalogue": true},
+        {"name": "8-xiangqinxiangaiyijioren", "id": "1tVHMS4YcTCz8BeSz8H9-GXzba8P4Q09h", "alreadyInCatalogue": true},
+        {"name": "2-新邻星", "id": "1N9i_cgf9WBg1i8_r5_uFc4q9XK4MLxY4", "alreadyInCatalogue": false},
+        {"name": "4-夜观梧", "id": "1DFemcaAF0FBx04lARM6I_Lo_18nO6KI3", "alreadyInCatalogue": false},
+        {"name": "5-三九感冒药药", "id": "1cACzEt_3TSiGydcd-2ljdJko6Kl_QV0H", "alreadyInCatalogue": false},
+        {"name": "6-毛氏1504024", "id": "1Hyi-YZlvtdU57nh65EjuM6xwQzcxb1Wk", "alreadyInCatalogue": false},
+        {"name": "7-spaceghost", "id": "1TzyYGxC9MaLhhQErmpDnvzEZ0jEPA6wu", "alreadyInCatalogue": false},
+        {"name": "9-不是英雄", "id": "1e5J1d07is37Bcv3EDbSeiuBZb4e52UYn", "alreadyInCatalogue": false},
+        {"name": "10-RW画得很慢", "id": "1gdVFjGnf-mjjhutmpn52h2dMnosjeXtf", "alreadyInCatalogue": false},
+        {"name": "11-瑞光Pro", "id": "1rm9h3mtIgfSaSBRaPTwadzw4UaxkSWkp", "alreadyInCatalogue": false},
+        {"name": "12-Yzrl", "id": "12qz4W6vKcz00YBMnM-FoNvPi7SWAy5l3", "alreadyInCatalogue": false},
+        {"name": "13-Ullaseu", "id": "1hvo1MWl2k5H5i_nTflVxRhe8z_eAU_bN", "alreadyInCatalogue": false},
+        {"name": "14-蛤人麦叔", "id": "1aFg3Nab_pOmddJBVE1RR3e66oa0k3VhV", "alreadyInCatalogue": false}
+      ]},
+    {"name": "التشيبي (Chibi)", "id": "1BAcsp-GjuQrbLA9ghRpArK1MnTBu-1NF", "fileCount": 109, "attribution": "none"},
+    {"name": "تجسيد اشكال الغو (fan-made Gu embodiments)", "id": "1hNEiBB-_T0-DPJd6JB_T48wzRU00XeI5", "fileCount": 55, "attribution": "none (explicitly fan-made)"},
+    {"name": "عشوائيات (Misc/random)", "id": "1INL-qYt_PGWYebXjQF8lzW8hXKACEX2k", "fileCount": 183, "attribution": "none"}
+  ],
+  "confirmedFlatFolderTotal": 877,
+  "scaleEstimate": "877 confirmed in flat folders; Artists (14 subfolders), Reverends (11 subfolders) and Characters (70 subfolders) not yet counted individually -- realistic total 1500-4000+ images.",
+  "technicalNotes": {
+    "downloadMechanism": "google_drive connector's download_file writes the real file to a workspace path (named after the Drive filename, or literally 'download' when the Drive file has no name) WITHOUT inlining base64 into model context -- large files are cheap to pull.",
+    "concurrencyHazard": "Two download_file calls issued in parallel race on the same destination path; only one survives. Downloads MUST be serialized: call download_file, then immediately move/rename the result, before issuing the next download_file call.",
+    "fileSizeVariance": "Volume/category folders hold web-sized images (80KB-1.2MB, median ~500KB) -- cheap to batch. The Artists folder holds raw full-resolution uploads (6-17MB each) -- same mechanism works but each download is slower and larger on disk.",
+    "dedupTool": "scripts/artwork-signatures.py scan <dir> compares staged candidates against research/art/manifest/artwork-signatures.json (4504 records, dhash+tone fingerprints of published derivatives) and classifies HIGH (already on site) / LOOK (needs review) / different (looks new)."
+  },
+  "firstBatchResult": {
+    "folder": "Volume 1 (unattributed)",
+    "sampled": 12,
+    "HIGH": 4,
+    "LOOK": 2,
+    "different": 6,
+    "note": "See arabic-drive-dedup-progress.jsonl for the per-file verdicts. ~50% of this small sample already exists on the site under proper Chinese-artist attribution -- confirms the user's suspicion that the unattributed bulk folders are largely reposts of art we already have credited correctly."
+  }
+}
