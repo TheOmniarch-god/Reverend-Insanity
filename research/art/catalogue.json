@@ -144237,40 +144237,6 @@
       "creatorCreditBasis": "\"@琼楼魔尊\" watermark on the artwork"
     },
     {
-      "id": "art-5fc5e85f01047954",
-      "title": "Fang Yuan, Crowned by the Blood Skull",
-      "originalFilename": "Fang Yuan, Crowned by the Blood Skull.jpg",
-      "artist": "artist-257",
-      "categories": [
-        "characters",
-        "gu"
-      ],
-      "subjects": [
-        "Fang Yuan",
-        "Blood Skull Gu"
-      ],
-      "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
-      "chapterLabel": null,
-      "sourceId": "1TYV_WH3q7TCh1z7XihyZ01dHz7IrxuDn",
-      "image": "/assets/collection/art-5fc5e85f01047954.webp",
-      "thumbnail": "/assets/collection/art-5fc5e85f01047954-thumb.webp",
-      "dimensions": [
-        1224,
-        2298
-      ],
-      "work": "reverend-insanity",
-      "spoiler": "unassessed",
-      "contentWarnings": [
-        "blood"
-      ],
-      "method": "not assessed",
-      "related": [],
-      "hideOriginalFilename": true,
-      "classificationEvidence": "visual review: no watermark found; subject read from the image itself, no source caption"
-    },
-    {
       "id": "art-cb9673f4c53efb84",
       "title": "Bai Ning Bing Among the Ice",
       "originalFilename": "Bai Ning Bing Among the Ice.jpg",
@@ -144498,37 +144464,6 @@
       "creatorCreditBasis": "\"瑞光Pro\" bilibili watermark on the video still, matching the catalogued artist-112 folder credit"
     },
     {
-      "id": "art-de89d7185402fb22",
-      "title": "Follow His Shadow",
-      "originalFilename": "اتبع ظله !.jpg",
-      "artist": "artist-257",
-      "categories": [
-        "characters"
-      ],
-      "subjects": [
-        "Fang Yuan",
-        "Fang Zheng"
-      ],
-      "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
-      "chapterLabel": null,
-      "sourceId": "1CjzAa58mTOlJfj6gPc7aS-5fr58-bOe3",
-      "image": "/assets/collection/art-de89d7185402fb22.webp",
-      "thumbnail": "/assets/collection/art-de89d7185402fb22-thumb.webp",
-      "dimensions": [
-        1224,
-        688
-      ],
-      "work": "reverend-insanity",
-      "spoiler": "unassessed",
-      "contentWarnings": [],
-      "method": "not assessed",
-      "related": [],
-      "hideOriginalFilename": true,
-      "classificationEvidence": "title translated from the source file's own Arabic name (\"اتبع ظله !\" = \"Follow his shadow!\"); two matching robed figures walking in step read as Fang Yuan and his double Fang Zheng; no watermark found"
-    },
-    {
       "id": "art-5f54a46a83fe61c8",
       "title": "Wu Shuai on the Thousand Li Earthwolf Spider",
       "originalFilename": "Wu Shuai on the Thousand Li Earthwolf Spider.jpg",
@@ -144624,35 +144559,6 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "title translated from in-image Chinese label \"血颅蛊\" (\"Blood Skull Gu\"); no separate creator watermark found"
-    },
-    {
-      "id": "art-38ee72dc57b16a37",
-      "title": "Jaws of the Beast",
-      "originalFilename": "Jaws of the Beast.jpg",
-      "artist": "artist-257",
-      "categories": [
-        "beasts",
-        "scenes"
-      ],
-      "subjects": [],
-      "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
-      "chapterLabel": null,
-      "sourceId": "1dfGFZ7tUU5d59h0si4Eja_oXoghWtIbx",
-      "image": "/assets/collection/art-38ee72dc57b16a37.webp",
-      "thumbnail": "/assets/collection/art-38ee72dc57b16a37-thumb.webp",
-      "dimensions": [
-        736,
-        414
-      ],
-      "work": "reverend-insanity",
-      "spoiler": "unassessed",
-      "contentWarnings": [],
-      "method": "not assessed",
-      "related": [],
-      "hideOriginalFilename": true,
-      "classificationEvidence": "visual review: no watermark found; an unnamed beast's jaws with lightning effects, no source caption and no identifiable subject"
     },
     {
       "id": "art-f9cab6a66659695e",
@@ -144880,41 +144786,6 @@
       "classificationEvidence": "visual review: a faint mark near the edge of the image could not be read clearly after repeated zoom/crop attempts; a web search for related terms found no matching creator; subject read from the image itself"
     },
     {
-      "id": "art-6a2cadc09c612006",
-      "title": "Clan Massacre",
-      "originalFilename": "قتل العشيرة.jpg",
-      "artist": "artist-257",
-      "categories": [
-        "characters",
-        "scenes"
-      ],
-      "subjects": [
-        "Fang Yuan"
-      ],
-      "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
-      "chapterLabel": null,
-      "sourceId": "1ePxoAYRHmDHOGkEVK70EWboj87BZdAaE",
-      "image": "/assets/collection/art-6a2cadc09c612006.webp",
-      "thumbnail": "/assets/collection/art-6a2cadc09c612006-thumb.webp",
-      "dimensions": [
-        736,
-        415
-      ],
-      "work": "reverend-insanity",
-      "spoiler": "unassessed",
-      "contentWarnings": [
-        "blood"
-      ],
-      "method": "not assessed",
-      "related": [],
-      "hideOriginalFilename": true,
-      "classificationEvidence": "title translated from the source file's own Arabic name (\"قتل العشيرة\" = \"Clan Massacre\"); explicit in-image credit matches the existing artist-103 record",
-      "creatorCredit": "TOUZI",
-      "creatorCreditBasis": "\"BilBil/dy/米画师/ 微博：TOUZI-骰子\" credit text and \"TOUZI骰子\" logo on the artwork"
-    },
-    {
       "id": "art-697ceb25c3fbb405",
       "title": "End of Fang Yuan's First Life",
       "originalFilename": "نهاية فانغ يوان الحياة الاولى.jpg",
@@ -144944,68 +144815,6 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "title translated from the source file's own Arabic name (\"نهاية فانغ يوان الحياة الاولى\" = \"The end of Fang Yuan's first life\"); no watermark found"
-    },
-    {
-      "id": "art-f248ee10e8293dc9",
-      "title": "A Quiet Snow at Night",
-      "originalFilename": "A Quiet Snow at Night.jpg",
-      "artist": "artist-257",
-      "categories": [
-        "characters",
-        "scenes"
-      ],
-      "subjects": [],
-      "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
-      "chapterLabel": null,
-      "sourceId": "1kGOXnHksnp_LQp_ENj6chEOJTfGLTly-",
-      "image": "/assets/collection/art-f248ee10e8293dc9.webp",
-      "thumbnail": "/assets/collection/art-f248ee10e8293dc9-thumb.webp",
-      "dimensions": [
-        2560,
-        1440
-      ],
-      "work": "reverend-insanity",
-      "spoiler": "unassessed",
-      "contentWarnings": [],
-      "method": "not assessed",
-      "related": [],
-      "hideOriginalFilename": true,
-      "classificationEvidence": "visual review: a faint handwritten mark reading approximately \"by: 夜呀呀呀\" plus a small red seal were found but could not be matched with confidence to any artist in this collection (checked against artist-062, artist-107 and artist-229, all names containing 夜/爽); a web search for the handle found no matching creator profile; figure in the scene could not be identified, no source caption"
-    },
-    {
-      "id": "art-451f06831e0ccc0c",
-      "title": "Live in My Place — Fang Yuan Moved",
-      "originalFilename": "Live in My Place — Fang Yuan Moved.jpg",
-      "artist": "artist-257",
-      "categories": [
-        "characters",
-        "scenes"
-      ],
-      "subjects": [
-        "Fang Yuan"
-      ],
-      "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
-      "chapterLabel": null,
-      "sourceId": "1cuk97_wlMUpy7CIGBIOiHHZsf_J3boBq",
-      "image": "/assets/collection/art-451f06831e0ccc0c.webp",
-      "thumbnail": "/assets/collection/art-451f06831e0ccc0c-thumb.webp",
-      "dimensions": [
-        1341,
-        1920
-      ],
-      "work": "reverend-insanity",
-      "spoiler": "unassessed",
-      "contentWarnings": [
-        "blood"
-      ],
-      "method": "not assessed",
-      "related": [],
-      "hideOriginalFilename": true,
-      "classificationEvidence": "two-panel scene with Arabic captions translated for this record: panel 1, \"مد ذراعيه، كأنه يحتضن هذا العالم... 'عش عوضاً عني، واشهد روعة هذا العالم بكل ألوانه!'\" = \"He spread his arms, as if embracing this world... 'Live in my place, and witness the splendor of this world in all its colors!'\"; panel 2, \"للحظة، تأثر فانغ يوان!\" = \"For a moment, Fang Yuan was moved!\"; speaker in panel 1 not identified; no watermark found"
     }
   ],
   "categories": [
