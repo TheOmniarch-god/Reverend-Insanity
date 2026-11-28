@@ -3,9 +3,15 @@
   "private": true,
   "description": "Offline-only community safety experiments; not a production backend",
   "scripts": {
-    "test:images": "node ../tests/community-image-processing.cjs"
+    "test:images": "node ../tests/community-image-processing.cjs",
+    "build:comments": "esbuild site-comments-entry.js --bundle --minify --format=iife --target=es2020 --outfile=../js/community-comments.js"
   },
   "dependencies": {
+    "@imagemagick/magick-wasm": "0.0.46",
+    "@supabase/supabase-js": "2.119.2",
     "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

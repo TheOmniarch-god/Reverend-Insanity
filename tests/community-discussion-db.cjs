@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),{PGlite}=require('@electric-sql/pglite');
+(async()=>{const db=new PGlite();try{
+ await db.exec(`create role anon nologin;create role authenticated nologin;create schema auth;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to anon,authenticated;`);
+ for(const f of ['001_read_only_pilot.sql','002_comment_actions.sql','003_comment_replies.sql','004_discussion_center.sql'])await db.exec(fs.readFileSync('community/migrations/'+f,'utf8'));
+ const a='11111111-1111-1111-1111-111111111111',b='22222222-2222-2222-2222-222222222222',mod='33333333-3333-3333-3333-333333333333';
+ await db.exec(`set role authenticated;select set_config('request.jwt.claim.sub','${a}',false)`);
+ await assert.rejects(db.query("select community_create_discussion('Name','Title','Body','art',false)"),/unavailable/i);
+ await db.exec('reset role;update community_private.settings set writes_enabled=true,forum_enabled=true;set role authenticated;');
+ const post=(await db.query("select community_create_discussion('Name','Title','Body','art',true) as id")).rows[0].id;
+ await db.exec(`select set_config('request.jwt.claim.sub','${b}',false)`);
+ const reply=(await db.query(`select community_reply_discussion('${post}','Name','Reply',false) as id`)).rows[0].id;
+ await db.query(`select community_report_discussion('reply','${reply}','Please check')`);
+ await assert.rejects(db.query('select * from community_moderator_discussion_reports()'),/authorized/i);
+ await db.exec(`reset role; insert into community_private.moderators(user_id) values('${mod}'); update community_private.settings set writes_enabled=false; set role authenticated; select set_config('request.jwt.claim.sub','${mod}',false);`);
+ const reports=(await db.query('select * from community_moderator_discussion_reports()')).rows;assert.equal(reports.length,1);assert.equal(reports[0].body,'Reply');
+ await db.query(`select community_resolve_discussion_report('${reports[0].id}')`);
+ await db.query(`select community_moderate_discussion('discussion','${post}','hidden')`);
+ await db.exec('set role anon');assert.equal((await db.query('select id from community_discussions')).rows.length,0);assert.equal((await db.query('select id from community_discussion_replies')).rows.length,0);await assert.rejects(db.query('select author_id from community_discussions'),/permission denied/i);
+ await db.exec('reset role');assert.equal((await db.query('select count(*)::int as n from community_private.discussion_moderation_log')).rows[0].n,1);
+ console.log('PASS: forum posts, replies, private reports, moderation and hidden parent');
+ }finally{await db.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+import {initializeImageMagick} from '../community/node_modules/@imagemagick/magick-wasm/dist/index.js';
+import {configureImageLimits,processImage} from '../community/image-service/processor.mjs';
+const require=createRequire(new URL('../community/package.json',import.meta.url));
+const sharp=require('sharp');
+await initializeImageMagick(fs.readFileSync(require.resolve('@imagemagick/magick-wasm/magick.wasm')));configureImageLimits();
+const source=await sharp({create:{width:640,height:480,channels:3,background:'red'}}).withMetadata({exif:{IFD0:{Artist:'private'}}}).webp().toBuffer();
+const output=processImage(source), meta=await sharp(output.bytes).metadata();
+assert.equal(meta.format,'webp');assert.equal(meta.width,640);assert.equal(meta.height,480);assert(!meta.exif&&!meta.xmp&&!meta.iptc);assert(output.bytes.length<=512000);
+assert.throws(()=>processImage(new Uint8Array(512001)),/size/);assert.throws(()=>processImage(new TextEncoder().encode('<svg>bad</svg>')),/type/);
+const corrupted=new Uint8Array([82,73,70,70,0,0,0,0,87,69,66,80,0,0]);assert.throws(()=>processImage(corrupted),/Invalid/);
+const frames=Buffer.alloc(8*16*3);frames.fill(255,0,8*8*3);const animated=await sharp(frames,{raw:{width:8,height:16,pageHeight:8,channels:3}}).webp({delay:[100,100],loop:0}).toBuffer();
+assert.equal((await sharp(animated,{animated:true}).metadata()).pages,2);assert.throws(()=>processImage(animated),/Invalid/);
+const huge=await sharp({create:{width:2050,height:1,channels:3,background:'blue'}}).webp().toBuffer();assert.throws(()=>processImage(huge),/Invalid/);
+console.log('PASS: WASM WebP decode, re-encode, metadata removal and size limits');
