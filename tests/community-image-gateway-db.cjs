@@ -1,0 +1,26 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),{PGlite}=require('@electric-sql/pglite');
+(async()=>{const db=new PGlite();try{
+ await db.exec(`create role anon nologin;create role authenticated nologin;create role service_role nologin;create schema auth;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to anon,authenticated;`);
+ for(const f of ['001_read_only_pilot.sql','002_comment_actions.sql','003_comment_replies.sql','004_discussion_center.sql','005_image_reservations.sql','006_image_gateway.sql'])await db.exec(fs.readFileSync('community/migrations/'+f,'utf8'));
+ const owner='11111111-1111-1111-1111-111111111111',other='22222222-2222-2222-2222-222222222222',draft='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',moderator='33333333-3333-3333-3333-333333333333';
+ await db.exec('update community_private.settings set writes_enabled=true,forum_enabled=true,images_enabled=true;set role authenticated');
+ await assert.rejects(db.query("select community_create_discussion('n','t','body','art',false)"),/permission denied/i);
+ await assert.rejects(db.query(`select * from community_reserve_image('${owner}','${draft}',1::smallint)`),/permission denied/i);
+ await db.exec('reset role;set role service_role');
+ const img=(await db.query(`select * from community_reserve_image('${owner}','${draft}',1::smallint)`)).rows[0];
+ await assert.rejects(db.query(`select community_publish_discussion('${owner}','${draft}','n','t','body','art',false)`),/Draft unavailable/i);
+ await assert.rejects(db.query(`select community_store_image('${other}','${img.upload_id}',100,10,10)`),/unavailable/i);
+ await db.query(`select community_store_image('${owner}','${img.upload_id}',100,10,10)`);
+ await assert.rejects(db.query(`select community_publish_discussion('${other}','${draft}','n','t','body','art',false)`),/Draft unavailable/i);
+ const post=(await db.query(`select community_publish_discussion('${owner}','${draft}','n','t','body','art',false) as id`)).rows[0].id;
+ assert.equal((await db.query(`select community_publish_discussion('${owner}','${draft}','n','t','body','art',false) as id`)).rows[0].id,post);
+ await assert.rejects(db.query(`select community_publish_discussion('${owner}','${draft}','n','changed','body','art',false)`),/already published/i);
+ await assert.rejects(db.query(`select * from community_reserve_image('${owner}','${draft}',2::smallint)`),/Invalid draft/i);
+ assert.equal((await db.query(`select community_image_location('${img.upload_id}') as key`)).rows[0].key,img.object_key);
+ await db.exec('set role anon');assert.equal((await db.query(`select * from community_discussion_images('${post}')`)).rows.length,1);await assert.rejects(db.query(`select community_image_location('${img.upload_id}')`),/permission denied/i);
+ await db.exec(`reset role;insert into community_private.moderators(user_id) values('${moderator}');set role authenticated;select set_config('request.jwt.claim.sub','${moderator}',false)`);
+ await db.query(`select community_moderate_discussion('discussion','${post}','hidden')`);await db.exec('set role anon');assert.equal((await db.query(`select * from community_discussion_images('${post}')`)).rows.length,0);
+ await db.exec('reset role;set role service_role');assert.equal((await db.query(`select community_image_location('${img.upload_id}') as key`)).rows[0].key,null);
+ console.log('PASS: atomic publication, service-only image paths, ownership, hidden posts and draft locking');
+ }finally{await db.close()}})().catch(e=>{console.error(e);process.exitCode=1});

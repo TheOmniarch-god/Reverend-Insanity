@@ -1,0 +1,77 @@
+// Production client under construction. No network access unless configured with a public key.
+import {createClient} from '@supabase/supabase-js';
+import {initForum} from './site-discussions-entry.js';
+const config=window.OMNIARCH_COMMUNITY_CONFIG;
+const pages={'fang-yuan':'wiki-fang-yuan','spring-autumn-cicada':'wiki-spring-autumn-cicada','qing-mao-mountain':'wiki-qing-mao-mountain'};
+if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhudtxqzwke.supabase.co' && typeof config.publishableKey==='string' && config.publishableKey.startsWith('sb_publishable_')){
+ const client=createClient(config.projectUrl,config.publishableKey);
+ initForum(client);
+ let generation=0;
+ const el=(tag,text,className)=>{let node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node};
+ const button=(text,action)=>{const b=el('button',text,'live-community-button');b.type='button';b.addEventListener('click',action);return b};
+ async function setupModerator(section,live){
+  try{
+   const check=await client.rpc('community_moderator_reports');if(!live()||check.error)return;
+   const box=el('details',undefined,'live-community-moderation');box.append(el('summary','Private moderation queue'));
+   const list=el('div'),status=el('p','','live-community-status');status.setAttribute('role','status');box.append(list,status);section.append(box);
+   const show=(rows)=>{
+    list.replaceChildren();if(!rows.length){list.append(el('p','No reports.','live-community-muted'));return}
+    for(const report of rows){
+     const card=el('article',undefined,'live-community-comment');
+     card.append(el('strong',report.status==='resolved'?'Resolved report':'Open report'),el('p','Article: '+report.page_id),el('p','Reason: '+report.reason));
+     const detail=el('details');detail.append(el('summary',report.spoiler?'Reported comment · spoiler':'View reported comment'),el('p',report.display_name+': '+report.body,'live-community-body'));card.append(detail);
+     card.append(el('p','Comment: '+report.visibility,'live-community-muted'));
+     const moderate=button(report.visibility==='hidden'?'Restore comment':'Hide comment',()=>act('community_moderate_comment',{p_comment_id:report.comment_id,p_visibility:report.visibility==='hidden'?'visible':'hidden'},moderate));
+     if(report.visibility==='visible'||report.visibility==='hidden')card.append(moderate);
+     if(report.status==='open'){const resolve=button('Resolve report',()=>act('community_resolve_report',{p_report_id:report.id},resolve));card.append(resolve)}
+     list.append(card);
+    }
+   };
+   async function act(fn,args,control){control.disabled=true;status.textContent='Saving…';try{const result=await client.rpc(fn,args);if(result.error)throw result.error;const refreshed=await client.rpc('community_moderator_reports');if(refreshed.error)throw refreshed.error;if(live()){status.textContent='Saved.';show(refreshed.data||[])}}catch{if(live()){status.textContent='Could not save. Please try again.';control.disabled=false}}}
+   show(check.data||[]);
+  }catch{/* Non-moderators and unavailable moderation receive no private queue. */}
+ }
+ async function mount(){
+  const n=++generation,match=location.pathname.match(/^\/wiki\/([^/]+)\/?$/),id=match&&pages[match[1]],article=document.querySelector('#wiki-article');
+  if(!id||!article)return;
+  article.querySelectorAll('.live-community').forEach(node=>node.remove());
+  const section=el('section',undefined,'live-community');section.setAttribute('aria-label','Article discussion');
+  section.append(el('h2','Article discussion'),el('p','Loading discussion…','live-community-status'));article.append(section);
+  const live=()=>n===generation&&section.isConnected;
+  try{
+   const page=await client.from('community_pages').select('id').eq('id',id).maybeSingle();
+   if(!live())return;if(page.error)throw page.error;if(!page.data){section.remove();return}
+   const [result,status,session]=await Promise.all([
+     client.from('community_comments').select('id,parent_id,display_name,body,spoiler,created_at').eq('page_id',id).order('created_at',{ascending:true}).order('id',{ascending:true}).limit(100),
+     client.rpc('community_write_status'),client.auth.getSession()
+   ]);
+   if(!live())return;if(result.error||status.error||session.error)throw Error('unavailable');
+   const user=session.data.session?.user;section.replaceChildren();section.append(el('h2','Article discussion'));
+   if(!result.data.length)section.append(el('p','No comments yet.','live-community-muted'));
+   let replyTarget=null,replyInfo=null,bodyField=null;
+   const roots=result.data.filter(item=>!item.parent_id), ordered=roots.flatMap(root=>[root,...result.data.filter(item=>item.parent_id===root.id)]);
+   for(const comment of ordered){
+    const card=el('article',undefined,'live-community-comment'+(comment.parent_id?' live-community-reply':''));card.append(el('strong',comment.display_name));
+    const content=el('p',comment.body,'live-community-body');
+    if(comment.spoiler){let d=el('details');d.append(el('summary','Spoiler · reveal comment'),content);card.append(d)}else card.append(content);
+    if(user && status.data===true && !comment.parent_id)card.append(button('Reply',()=>{replyTarget=comment.id;replyInfo.textContent='Replying to '+comment.display_name;bodyField.focus()}));
+    if(user && status.data===true){let report=button('Report',()=>{
+      if(card.querySelector('form'))return;
+      const form=el('form');const label=el('label','Why are you reporting this comment?');const input=el('textarea');input.maxLength=1000;input.required=true;label.append(input);const submit=el('button','Send report','live-community-button');submit.type='submit';const info=el('p','','live-community-status');info.setAttribute('role','status');form.append(label,submit,info);card.append(form);
+      form.addEventListener('submit',async e=>{e.preventDefault();if(!input.value.trim())return;submit.disabled=true;try{const response=await client.rpc('community_report_comment',{p_comment_id:comment.id,p_reason:input.value.trim()});if(response.error)throw response.error;form.replaceChildren(el('p','Report sent privately to the moderators.'))}catch{info.textContent='Could not send the report. Please try again later.';submit.disabled=false}});
+    });card.append(report)}
+    section.append(card);
+   }
+   if(result.data.length===100)section.append(el('p','Showing the first 100 comments.','live-community-muted'));
+   if(user) setupModerator(section,live);
+   if(status.data!==true){section.append(el('p','Posting is currently unavailable.','live-community-muted'));if(user)section.append(button('Sign out',async()=>{await client.auth.signOut();if(live())mount()}));else section.append(button('Sign in with Google',async()=>{const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(result.error && live())section.append(el('p','Sign-in is unavailable. Please try again later.','live-community-status'))}));return}
+   if(!user){section.append(button('Sign in with Google',async()=>{const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(result.error && live())section.append(el('p','Sign-in is unavailable. Please try again later.','live-community-status'))}));return}
+   section.append(el('p','Signed in · your email is not displayed with your comment.','live-community-muted'));
+   const form=el('form',undefined,'live-community-form'),nameLabel=el('label','Display name'),name=el('input'),bodyLabel=el('label','Your comment'),body=el('textarea'),spoilerLabel=el('label',' Mark as a spoiler','live-community-check'),spoiler=el('input'),submit=el('button','Post comment','live-community-button'),info=el('p','','live-community-status');
+   name.maxLength=80;name.required=true;body.maxLength=2000;body.required=true;bodyField=body;replyInfo=el('p','','live-community-status');replyInfo.setAttribute('role','status');const cancel=button('Cancel reply',()=>{replyTarget=null;replyInfo.textContent='';body.focus()});spoiler.type='checkbox';submit.type='submit';info.setAttribute('role','status');nameLabel.append(name);bodyLabel.append(body);spoilerLabel.prepend(spoiler);form.append(nameLabel,replyInfo,cancel,bodyLabel,spoilerLabel,submit,info);section.append(form,button('Sign out',async()=>{await client.auth.signOut();if(live())mount()}));
+   form.addEventListener('submit',async e=>{e.preventDefault();if(!name.value.trim()||!body.value.trim())return;submit.disabled=true;info.textContent='Posting…';try{const args={p_display_name:name.value.trim(),p_body:body.value.trim(),p_spoiler:spoiler.checked};const r=replyTarget?await client.rpc('community_post_reply',{p_parent_id:replyTarget,...args}):await client.rpc('community_post_comment',{p_page_id:id,...args});if(r.error)throw r.error;if(live())mount()}catch{if(live()){info.textContent='Could not post. Posting may be paused or a rate limit may apply; please try again later.';submit.disabled=false}}});
+  }catch{if(live()){section.replaceChildren(el('h2','Article discussion'),el('p','Discussion is temporarily unavailable. The article is still available to read.','live-community-status'))}}
+ }
+ window.addEventListener('route',()=>setTimeout(mount,0));
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mount,0));else setTimeout(mount,0);
+}

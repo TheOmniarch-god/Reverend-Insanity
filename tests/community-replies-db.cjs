@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict');const fs=require('node:fs');const {PGlite}=require('@electric-sql/pglite');
+(async()=>{const db=new PGlite();try{
+ await db.exec(`create role anon nologin; create role authenticated nologin; create schema auth; create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$; grant usage on schema auth to anon, authenticated;`);
+ for(const f of ['001_read_only_pilot.sql','002_comment_actions.sql','003_comment_replies.sql'])await db.exec(fs.readFileSync('community/migrations/'+f,'utf8'));
+ const root='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',author='11111111-1111-1111-1111-111111111111',replyUser='22222222-2222-2222-2222-222222222222',mod='33333333-3333-3333-3333-333333333333';
+ await db.exec(`insert into community_pages(id,canonical_path,enabled) values ('wiki-fang-yuan','/wiki/fang-yuan/',true),('wiki-qing-mao-mountain','/wiki/qing-mao-mountain/',true);
+ insert into community_comments(id,page_id,author_id,display_name,body,visibility) values('${root}','wiki-fang-yuan','${author}','Reader','root','visible');
+ insert into community_private.moderators(user_id) values('${mod}'); update community_private.settings set writes_enabled=true;
+ set role authenticated; select set_config('request.jwt.claim.sub','${replyUser}',false);`);
+ const reply=(await db.query(`select community_post_reply('${root}','Other','reply',true) as id`)).rows[0].id;
+ await assert.rejects(db.query(`select community_post_reply('${reply}','Other','nested',false)`),/unavailable/i);
+ await db.exec('set role anon');assert.equal((await db.query('select id,parent_id from community_comments')).rows.length,2);
+ await assert.rejects(db.query(`select community_post_reply('${root}','x','bad',false)`),/permission denied/i);
+ await db.exec(`reset role; set role authenticated; select set_config('request.jwt.claim.sub','${mod}',false);`);
+ await db.query(`select community_moderate_comment('${root}','hidden')`);
+ await db.exec('set role anon');assert.equal((await db.query('select id,parent_id from community_comments')).rows.length,0);
+ await db.exec(`reset role; set role authenticated; select set_config('request.jwt.claim.sub','${replyUser}',false);`);
+ await assert.rejects(db.query(`select community_report_comment('${reply}','bad')`),/unavailable/i);
+ await assert.rejects(db.query(`select community_post_reply('${root}','x','bad',false)`),/unavailable/i);
+ await db.exec(`reset role; set role authenticated; select set_config('request.jwt.claim.sub','${mod}',false);`);
+ await db.query(`select community_moderate_comment('${root}','visible')`);
+ await db.exec('set role anon');assert.equal((await db.query('select id,parent_id from community_comments')).rows.length,2);
+ await db.exec('reset role');
+ await assert.rejects(db.query(`insert into community_comments(id,page_id,parent_id,author_id,display_name,body,visibility) values ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb','wiki-qing-mao-mountain','${root}','${author}','x','cross page','visible')`),/foreign key/i);
+ console.log('PASS: real-backend reply parent rules, RLS, hidden parent and cross-page protection');
+ }finally{await db.close()}})().catch(e=>{console.error(e);process.exitCode=1});
