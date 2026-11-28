@@ -349,8 +349,16 @@
     }else if(D.eventCollections.some(function(c){return 'gallery-'+c.id===sl;})){
       var event=D.eventCollections.find(function(c){return 'gallery-'+c.id===sl;});files=files.filter(function(f){return event.files.includes(f.id);});intro='<p>'+e(event.description)+'</p>';
     }else if(sl.startsWith('gallery-subject-')){files=files.filter(function(f){return f.subjects.some(function(s){return 'gallery-subject-'+slug(s)===sl;});});
-    }else if(sl==='gallery-recent'){files=D.files.slice().reverse();}else{var cat=D.categories.find(function(c){return 'gallery-'+c.id===sl;});if(cat){files=files.filter(function(f){return f.categories.includes(cat.id);});intro='<p>'+e(cat.description)+'.</p>'+(cat.id==='ai'?'<p class="collection-note">“AI” is a label supplied by the collection folder, not an independent judgement of the image. These files also appear under their depicted subjects.</p>':'')+(files.length===0?emptyBackground(cat.id):'');}}
+    }else if(sl==='gallery-recent'){files=D.files.slice();}else{var cat=D.categories.find(function(c){return 'gallery-'+c.id===sl;});if(cat){files=files.filter(function(f){return f.categories.includes(cat.id);});intro='<p>'+e(cat.description)+'.</p>'+(cat.id==='ai'?'<p class="collection-note">“AI” is a label supplied by the collection folder, not an independent judgement of the image. These files also appear under their depicted subjects.</p>':'')+(files.length===0?emptyBackground(cat.id):'');}}
     var isArtist=sl.startsWith('gallery-artist-');
+    // Every file listing on the site -- Recent uploads, artist pages,
+    // category, subject, volume and event-collection views alike -- reads
+    // newest-added first. D.files itself stays in catalogue (oldest-added
+    // -first) order, so every branch above can keep using plain array-
+    // position logic (e.g. an artist's "cover" is still their first-
+    // imported file); only the grid that actually reaches the screen is
+    // reversed, once, right here.
+    files=files.slice().reverse();
     return intro+(isArtist?artistCategoryFilters(files):sl.startsWith('gallery-subject-')?'':subjectIndex(files,cat?cat.id:null))+heading(/^gallery-volume-[1-6]$/.test(sl)?'Related artwork':'Media in this collection')+'<label class="collection-search">Search this collection<input id="collection-file-search" type="search" placeholder="Title, subject or artist…"></label><p id="collection-result-count" role="status"></p><div id="collection-results" data-files="'+e(files.map(function(f){return f.id;}).join(','))+'"></div>'+(isArtist?artistNavigation(files):'');
   }
   window.renderImagesGallery=function(sl){current=sl||'gallery';return '<section class="collection-library"><div class="collection-warning"><span>Art includes later-story scenes and fan interpretations.</span></div><div id="collection-body">'+page(current)+'</div><p class="collection-footer">KolevXD’s Art Collection · '+D.artists.length+' artist folders indexed · '+visible(D.files).length+' images available.'+(D.files.length-visible(D.files).length?' ('+(D.files.length-visible(D.files).length)+' more behind the '+link('gallery-mature','mature gate')+')':'')+' Importing is ongoing. '+ '<a href="https://drive.google.com/drive/folders/'+D.rootId+'" target="_blank" rel="noopener">Browse source collection ↗</a></p></section>';};

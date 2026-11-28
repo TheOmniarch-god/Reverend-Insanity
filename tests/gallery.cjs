@@ -183,7 +183,10 @@ assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan and Treasure lotus'
 assert(/Creator’s project title/.test($('.art-viewer-info').textContent));
 assert(/Collection: Reverend Insanity artwork 16/.test($('.art-viewer-info').textContent));
 assert($('.art-viewer-stage img').alt.includes('Fang Yuan and Treasure lotus'));
-$('.art-viewer [data-view-next]').click();assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan and Xie Han Mo');
+// Artist galleries list newest-added first, so "next" from this card moves
+// toward older imports; the neighbour here is whatever was catalogued right
+// before this file, not after it.
+$('.art-viewer [data-view-next]').click();assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan · Red Lotus');
 $('.art-viewer [data-view-close]').click();assert(!$('.art-viewer'));assert(creatorCard.isConnected);assert.equal(w.document.activeElement,creatorCard);
 render('gallery-file-art-f840d2230087fb37');assert.equal($('.collection-detail h3').textContent,'Bai Ning Bing');assert(/Related subjects · provisional/.test($('.collection-detail').textContent));
 const PENDING_SUBJECT_IDS=new Set(fs.readFileSync('research/art/manifest/identification-pending-2026-11-16.jsonl','utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l).id));
