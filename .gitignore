@@ -16,3 +16,6 @@ node_modules/
 # Ephemeral local staging for the Drive dedup sweep (raw downloads, not source
 # of truth -- verdicts live in arabic-drive-dedup-progress.jsonl instead).
 research/art/manifest/drive-stage/
+
+# Local synthetic community database (never store real users here)
+.local-community.sqlite*
