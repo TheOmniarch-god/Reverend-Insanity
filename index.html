@@ -84,6 +84,7 @@
   <button id="rail-menu" title="Main menu"><svg><use href="#glyph-menu"/></svg></button>
   <div class="spacer"></div>
   <button id="rail-gear" class="rail-gear" title="Appearance" aria-label="Appearance settings"><svg><use href="#glyph-gear"/></svg></button>
+  <button id="rail-profile" title="Your account" aria-label="Your account" aria-expanded="false" aria-controls="profile-panel"><svg aria-hidden="true"><use href="#glyph-person"/></svg></button>
 </div>
 
 <aside class="drawer" id="drawer" aria-label="Site menu">
@@ -126,6 +127,11 @@
     <a href="https://www.tiktok.com/@godoffictionofficial" target="_blank" rel="noreferrer noopener" aria-label="TikTok"><svg><use href="#glyph-tiktok"/></svg></a>
   </div>
 </aside>
+<section class="profile-panel" id="profile-panel" aria-label="Your account" hidden>
+  <div class="profile-panel-intro"><span class="profile-panel-kicker">GU ZHEN REN · COMMUNITY</span><h2 id="profile-name">Your account</h2><p id="profile-description">Checking your sign-in…</p></div>
+  <div class="profile-panel-links"><a href="/wiki/discussion-center/"><svg aria-hidden="true"><use href="#glyph-talk"/></svg><span><strong>Talk</strong><small>Discussion Center</small></span><span aria-hidden="true">↗</span></a><div class="profile-coming"><svg aria-hidden="true"><use href="#glyph-history"/></svg><span><strong>Contributions</strong><small>Coming soon</small></span></div></div>
+  <div class="profile-panel-actions"><button id="profile-auth" type="button" disabled>Connecting…</button><p id="profile-status" role="status" aria-live="polite"></p></div>
+</section>
 <div class="settings-pop" id="settings-pop" role="dialog" aria-label="Appearance settings">
   <h5>Text</h5><div class="seg" data-pref="text"><button data-v="small">Small</button><button data-v="standard" class="on">Standard</button><button data-v="large">Large</button></div>
   <h5>Color</h5><div class="seg" data-pref="color"><button data-v="auto" class="on">Auto</button><button data-v="light">Light</button><button data-v="dark" class="darkchip">Dark</button></div>
