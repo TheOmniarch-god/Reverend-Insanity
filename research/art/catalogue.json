@@ -3123,6 +3123,26 @@
       "folderId": null,
       "evidence": "Drive dedup sweep 2026-11-25/27; artist not identifiable from watermark, seal, caption or web search",
       "ai": false
+    },
+    {
+      "id": "artist-258",
+      "name": "Edoma",
+      "folderName": "Rednote import: Edoma",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) import 2026-11-29; downloaded via XHS-Downloader from a share link the user provided.",
+      "ai": false
+    },
+    {
+      "id": "artist-259",
+      "name": "少爷佳",
+      "folderName": "Rednote import: 少爷佳",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) import 2026-11-29; downloaded via XHS-Downloader from share links the user provided.",
+      "ai": false
     }
   ],
   "files": [
@@ -144815,6 +144835,352 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "title translated from the source file's own Arabic name (\"نهاية فانغ يوان الحياة الاولى\" = \"The end of Fang Yuan's first life\"); no watermark found"
+    },
+    {
+      "id": "art-5ddab1dbf25800ea",
+      "title": "I Only Love Myself More (1/2)",
+      "originalFilename": "2026-11-29_00.17.47_Edoma_“我只有更爱我自己”_1.jpeg",
+      "artist": "artist-258",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b0b6f2b000000001601b768?xsec_token=ABqXmbCYt-XyVQ6Dw8-r_wAzvb1MUB8q5i3MMqi518o-w=&xsec_source=pc_feed#1",
+      "image": "/assets/collection/art-5ddab1dbf25800ea.webp",
+      "thumbnail": "/assets/collection/art-5ddab1dbf25800ea-thumb.webp",
+      "dimensions": [
+        1400,
+        2488
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-d3026db0f9f0ebfc"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post by Edoma, published 2026-11-29; downloaded via XHS-Downloader from the share link 2026-11-29."
+    },
+    {
+      "id": "art-d3026db0f9f0ebfc",
+      "title": "I Only Love Myself More (2/2)",
+      "originalFilename": "2026-11-29_00.17.47_Edoma_“我只有更爱我自己”_2.jpeg",
+      "artist": "artist-258",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b0b6f2b000000001601b768?xsec_token=ABqXmbCYt-XyVQ6Dw8-r_wAzvb1MUB8q5i3MMqi518o-w=&xsec_source=pc_feed#2",
+      "image": "/assets/collection/art-d3026db0f9f0ebfc.webp",
+      "thumbnail": "/assets/collection/art-d3026db0f9f0ebfc-thumb.webp",
+      "dimensions": [
+        1400,
+        2489
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-5ddab1dbf25800ea"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post by Edoma, published 2026-11-29; downloaded via XHS-Downloader from the share link 2026-11-29."
+    },
+    {
+      "id": "art-380c55894ecb9276",
+      "title": "I'm Called Black Soil (1/2)",
+      "originalFilename": "2026-11-17_11.25.13_少爷佳_俺叫黑土_1.jpeg",
+      "artist": "artist-259",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6afc3999000000002303f54a?xsec_token=ABYwQ8DoT8MNPtAOd8ep0J4TZB1B3zs_8ObLFG_7amii8=&xsec_source=pc_feed#1",
+      "image": "/assets/collection/art-380c55894ecb9276.webp",
+      "thumbnail": "/assets/collection/art-380c55894ecb9276-thumb.webp",
+      "dimensions": [
+        2038,
+        2679
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-c540f7ae3ff630e6"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post by 少爷佳, published 2026-11-17; downloaded via XHS-Downloader from the share link 2026-11-29. Title references \"Black Soil\" (黑土), one of Fang Yuan's aliases."
+    },
+    {
+      "id": "art-c540f7ae3ff630e6",
+      "title": "I'm Called Black Soil (2/2)",
+      "originalFilename": "2026-11-17_11.25.13_少爷佳_俺叫黑土_2.jpeg",
+      "artist": "artist-259",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6afc3999000000002303f54a?xsec_token=ABYwQ8DoT8MNPtAOd8ep0J4TZB1B3zs_8ObLFG_7amii8=&xsec_source=pc_feed#2",
+      "image": "/assets/collection/art-c540f7ae3ff630e6.webp",
+      "thumbnail": "/assets/collection/art-c540f7ae3ff630e6-thumb.webp",
+      "dimensions": [
+        2038,
+        2679
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-380c55894ecb9276"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post by 少爷佳, published 2026-11-17; downloaded via XHS-Downloader from the share link 2026-11-29. Title references \"Black Soil\" (黑土), one of Fang Yuan's aliases."
+    },
+    {
+      "id": "art-aa6d5f4f9d991603",
+      "title": "Looking Down at the World (1/3)",
+      "originalFilename": "2026-10-16_16.42.37_少爷佳_俯世_1.jpeg",
+      "artist": "artist-259",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6ad253fd000000000201293b?source=webshare&xhsshare=pc_web&xsec_token=ABAw5Q9NE8N1diabwf0egNmTqAiUNAPHjTsSrHR97rNlE=&xsec_source=pc_share#1",
+      "image": "/assets/collection/art-aa6d5f4f9d991603.webp",
+      "thumbnail": "/assets/collection/art-aa6d5f4f9d991603-thumb.webp",
+      "dimensions": [
+        1752,
+        2060
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-523d523a3bca6a60",
+        "art-c36616528a844ea4"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"俯世\" by 少爷佳, published 2026-10-16; downloaded via XHS-Downloader from the share link 2026-11-29."
+    },
+    {
+      "id": "art-523d523a3bca6a60",
+      "title": "Looking Down at the World (2/3)",
+      "originalFilename": "2026-10-16_16.42.37_少爷佳_俯世_2.jpeg",
+      "artist": "artist-259",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6ad253fd000000000201293b?source=webshare&xhsshare=pc_web&xsec_token=ABAw5Q9NE8N1diabwf0egNmTqAiUNAPHjTsSrHR97rNlE=&xsec_source=pc_share#2",
+      "image": "/assets/collection/art-523d523a3bca6a60.webp",
+      "thumbnail": "/assets/collection/art-523d523a3bca6a60-thumb.webp",
+      "dimensions": [
+        1756,
+        2060
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-aa6d5f4f9d991603",
+        "art-c36616528a844ea4"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"俯世\" by 少爷佳, published 2026-10-16; downloaded via XHS-Downloader from the share link 2026-11-29."
+    },
+    {
+      "id": "art-c36616528a844ea4",
+      "title": "Looking Down at the World (3/3)",
+      "originalFilename": "2026-10-16_16.42.37_少爷佳_俯世_3.jpeg",
+      "artist": "artist-259",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6ad253fd000000000201293b?source=webshare&xhsshare=pc_web&xsec_token=ABAw5Q9NE8N1diabwf0egNmTqAiUNAPHjTsSrHR97rNlE=&xsec_source=pc_share#3",
+      "image": "/assets/collection/art-c36616528a844ea4.webp",
+      "thumbnail": "/assets/collection/art-c36616528a844ea4-thumb.webp",
+      "dimensions": [
+        2060,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-aa6d5f4f9d991603",
+        "art-523d523a3bca6a60"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"俯世\" by 少爷佳, published 2026-10-16; downloaded via XHS-Downloader from the share link 2026-11-29."
+    },
+    {
+      "id": "art-298a08354c98d2b0",
+      "title": "Not Quite an Immortal's Grace, Nor a Crane's Bones (1/2)",
+      "originalFilename": "2026-11-22_07.22.54_少爷佳_不然神仙姿_不尔燕鹤骨_1.jpeg",
+      "artist": "artist-259",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Zheng"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b02984e0000000018027783?source=webshare&xhsshare=pc_web&xsec_token=ABG1X7R4B7c5FqDhm4SRusP93IPbViwXt_sNeT_qDZlbA=&xsec_source=pc_share#1",
+      "image": "/assets/collection/art-298a08354c98d2b0.webp",
+      "thumbnail": "/assets/collection/art-298a08354c98d2b0-thumb.webp",
+      "dimensions": [
+        3460,
+        2364
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-4116b56a165b4c33"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"不然神仙姿 不尔燕鹤骨\" by 少爷佳, published 2026-11-22; downloaded via XHS-Downloader from the share link 2026-11-29. Depicts Gu Yue Fang Zheng (古月方正), Fang Yuan's brother."
+    },
+    {
+      "id": "art-4116b56a165b4c33",
+      "title": "Not Quite an Immortal's Grace, Nor a Crane's Bones (2/2)",
+      "originalFilename": "2026-11-22_07.22.54_少爷佳_不然神仙姿_不尔燕鹤骨_2.jpeg",
+      "artist": "artist-259",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Zheng"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b02984e0000000018027783?source=webshare&xhsshare=pc_web&xsec_token=ABG1X7R4B7c5FqDhm4SRusP93IPbViwXt_sNeT_qDZlbA=&xsec_source=pc_share#2",
+      "image": "/assets/collection/art-4116b56a165b4c33.webp",
+      "thumbnail": "/assets/collection/art-4116b56a165b4c33-thumb.webp",
+      "dimensions": [
+        2364,
+        3460
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-298a08354c98d2b0"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"不然神仙姿 不尔燕鹤骨\" by 少爷佳, published 2026-11-22; downloaded via XHS-Downloader from the share link 2026-11-29. Depicts Gu Yue Fang Zheng (古月方正), Fang Yuan's brother."
+    },
+    {
+      "id": "art-7a4367858786990b",
+      "title": "Twin Blossoms (1/2)",
+      "originalFilename": "2026-11-11_03.48.29_少爷佳_并蒂_1.jpeg",
+      "artist": "artist-259",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Fang Zheng"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af3e58d000000002a011093?source=webshare&xhsshare=pc_web&xsec_token=ABpTOnw52yGEBxczz6j2mZ8C0eiLzjol7gdpQYi7eGvJM=&xsec_source=pc_share#1",
+      "image": "/assets/collection/art-7a4367858786990b.webp",
+      "thumbnail": "/assets/collection/art-7a4367858786990b-thumb.webp",
+      "dimensions": [
+        992,
+        1762
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-b7f5d0de0fe2f8f3"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"并蒂\" by 少爷佳, published 2026-11-11 for Fang Yuan and Fang Zheng's shared birthday (11/11); downloaded via XHS-Downloader from the share link 2026-11-29."
+    },
+    {
+      "id": "art-b7f5d0de0fe2f8f3",
+      "title": "Twin Blossoms (2/2)",
+      "originalFilename": "2026-11-11_03.48.29_少爷佳_并蒂_2.jpeg",
+      "artist": "artist-259",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Fang Zheng"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af3e58d000000002a011093?source=webshare&xhsshare=pc_web&xsec_token=ABpTOnw52yGEBxczz6j2mZ8C0eiLzjol7gdpQYi7eGvJM=&xsec_source=pc_share#2",
+      "image": "/assets/collection/art-b7f5d0de0fe2f8f3.webp",
+      "thumbnail": "/assets/collection/art-b7f5d0de0fe2f8f3-thumb.webp",
+      "dimensions": [
+        992,
+        1762
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-7a4367858786990b"
+      ],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"并蒂\" by 少爷佳, published 2026-11-11 for Fang Yuan and Fang Zheng's shared birthday (11/11); downloaded via XHS-Downloader from the share link 2026-11-29."
     }
   ],
   "categories": [
