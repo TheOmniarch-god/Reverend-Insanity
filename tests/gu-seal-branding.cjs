@@ -1,0 +1,15 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+const rail = html.match(/<button class="rail-logo"[\s\S]*?<\/button>/)?.[0];
+assert(rail && rail.includes('/assets/inline/gu-seal-icon.png'));
+assert(rail.includes('/assets/brand/gu-seal-dark.png'));
+assert(rail.includes('aria-label="Home"') && rail.includes('face-home'));
+const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+assert(ld.some(item => item['@type'] === 'Organization' && item.logo === 'https://www.reverendinsanity.com.ng/assets/inline/gu-seal-icon.png'));
+const png = fs.readFileSync('assets/brand/gu-seal-google.png');
+assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+assert.equal(png.readUInt32BE(16), 120); assert.equal(png.readUInt32BE(20), 120);
+assert(png.length < 1000000);
+console.log('PASS: image-based home seal, structured logo and Google-sized PNG');

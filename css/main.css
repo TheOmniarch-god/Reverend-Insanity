@@ -3661,3 +3661,9 @@ html[data-theme="dark"] .wiki-view .lead a,html[data-theme="dark"] .wiki-view .s
 html[data-theme="dark"] .news-card-category,html[data-theme="dark"] .news-byline{color:#eee!important}
 @media(max-width:600px){.home-news-grid,.news-portal .news-grid{gap:1.4rem .8rem}.home-news-grid .news-card h3,.news-portal .news-card h3{font-size:1.14rem}.news-image-number{font-size:1.5rem}.news-card-meta{font-size:.59rem}.news-card-spoiler{font-size:.58rem}}
 @media(prefers-reduced-motion:reduce){.news-card-image img{transition:none}}
+
+/* Use the actual Gu insignia image, including the theme-specific rail seal. */
+.omni-nav-brand img,.rail-logo .face-seal img{display:block;width:100%;height:100%;object-fit:contain}
+.rail-logo .face-seal .seal-img-dark{display:none}
+html[data-theme="dark"] .rail-logo .face-seal .seal-img-light{display:none}
+html[data-theme="dark"] .rail-logo .face-seal .seal-img-dark{display:block}
