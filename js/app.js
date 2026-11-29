@@ -573,7 +573,11 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ]],
       ['hosting','Information involved in a visit',[
         'When your browser requests a page, image or other file, the hosting provider and network services may receive technical information such as your IP address, request time, browser information and the address requested. This information is used to deliver and protect the service; the hosting provider determines its own logging and retention practices.',
-        'The encyclopedia does not currently provide its own user accounts or a form for posting discussions. Following a link or contacting us on a third-party service is subject to that service’s own practices.'
+        'The encyclopedia offers Google sign-in through Supabase for the community. On-site posting is currently paused. Following a link or contacting us on a third-party service is subject to that service’s own practices.'
+      ]],
+      ['accounts','Google sign-in and community accounts',[
+        'If you choose to sign in, Google authenticates you and Supabase manages your account and session. Basic account information such as your email address, Google account identifier, name and profile picture may be provided for sign-in. The site does not receive your Google password. Supabase may process technical and authentication information to operate and secure the service; Google and Supabase have their own privacy practices.',
+        'Your browser stores a Supabase session so you can remain signed in. You can sign out using the community interface or clear site data in your browser. Clearing browser data does not delete your server-side account. To request account deletion or raise a privacy concern, contact the project through the contact option below; deletion and any retained records are subject to operational and legal requirements.'
       ]],
       ['storage','Browser storage and preferences',[
         'The site uses local browser storage to remember appearance settings, the gallery’s mature-content preference, and Reader settings and reading progress. Reader settings can include your chosen theme, font, text size, width and line spacing. These preferences remain in the browser on the device where they are saved; they are not an account or a cross-device sync service.',
