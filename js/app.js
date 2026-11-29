@@ -597,6 +597,25 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ['privacy-contact','Questions and requests',[
         'For questions about this notice or a privacy concern relating to the encyclopedia, contact the project through its Discord community. Please avoid posting private details in a public channel; ask how to communicate them privately instead. For data held by an external provider, contact that provider directly.'
       ]]
+    ] : slug==='terms-of-service' ? [
+      ['using-site','Using the encyclopedia',[
+        'The Gu Zhen Ren Encyclopedia is an independent fan project. These terms apply when you browse the site or use its community features. Please use the site lawfully, respect other readers and creators, and do not interfere with its operation or security.',
+        'The encyclopedia is provided for information and discussion. Content may be incomplete or contain errors, spoilers or interpretations. Features may change or be unavailable; we do not guarantee uninterrupted service or that all information is accurate or up to date.'
+      ]],
+      ['accounts','Accounts and community',[
+        'Google sign-in is provided through Supabase. Keep your account secure and do not impersonate others, attempt unauthorized access, or use automated activity to abuse the service. Posting may be unavailable while community features are being prepared.',
+        'Where posting is available, do not harass or threaten others, share private information without permission, post unlawful or abusive material, spam, or upload malicious files. Respect spoiler labels and mark spoilers where a feature provides that option. Moderators may hide or remove material and restrict accounts to protect the community or respond to complaints.'
+      ]],
+      ['content-rights','Content and rights',[
+        'The original novel and its characters belong to their respective rights holders; translations, artwork and other contributions belong to their respective creators or rights holders. The encyclopedia is not an official publication or a claim of ownership of those works.',
+        'If community submissions become available, share only material you have the right to share and respect creators and applicable law. Public contributions may be seen by other readers. Contact us if you wish to report a rights concern, incorrect credit or other problem.'
+      ]],
+      ['third-party','External services and privacy',[
+        'Links and embeds may lead to services run by others, including Google, Supabase and Discord. Their terms and privacy practices apply to their services. Our Privacy Policy explains how this site handles sign-in and other information.'
+      ]],
+      ['terms-contact','Changes and contact',[
+        'These terms may be updated as the site develops. The current version will be available on this page. For questions, corrections or rights concerns, contact the project through its Discord community; avoid sharing sensitive details in a public channel.'
+      ]]
     ] : [
       ['our-project','An encyclopedia for the Gu world',[
         'Gu Zhen Ren Encyclopedia, also known as Reverend Insanity Encyclopedia, is a wiki and information center devoted to Gu Zhen Ren and the community around it. Created by The Omniarch, it brings the novel’s people, places, ideas and creative community together in a considered, accessible home.',
@@ -630,9 +649,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         'Found a mistake, a missing credit or a passage that deserves a closer look? Share the page and the relevant chapter or source when contacting us. Questions, corrections and constructive feedback are welcome through the community.'
       ]]
     ];
-    var title=slug==='privacy'?'Privacy Policy':'About the Encyclopedia';
-    var intro=slug==='privacy'?'How this site uses browser storage and connects to other services.':'A guide to the story, its world and the community around it.';
-    return '<div class="info-page"><div class="info-heading"><span>GU ZHEN REN ENCYCLOPEDIA / INFORMATION</span><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></div><div class="info-layout"><nav class="info-toc" aria-label="On this page"><strong>ON THIS PAGE</strong>'+sections.map(function(x){return '<a href="#'+x[0]+'">'+esc(x[1])+'</a>';}).join('')+'</nav><div class="info-content">'+sections.map(function(x){return '<section id="'+x[0]+'"><h2>'+esc(x[1])+'</h2>'+x[2].map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+((x[0]==='privacy-contact'||x[0]==='get-in-touch')?'<a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noopener noreferrer">Contact via Discord ↗</a>':'')+'</section>';}).join('')+'<div class="info-more"><a href="/wiki/'+(slug==='privacy'?'about':'privacy')+'/">'+(slug==='privacy'?'About the encyclopedia':'Privacy policy')+' →</a><a href="/wiki/contents/">Encyclopedia index →</a></div></div></div></div>';
+    var title=slug==='privacy'?'Privacy Policy':slug==='terms-of-service'?'Terms of Service':'About the Encyclopedia';
+    var intro=slug==='privacy'?'How this site uses browser storage and connects to other services.':slug==='terms-of-service'?'Guidelines for using the encyclopedia and its community.':'A guide to the story, its world and the community around it.';
+    return '<div class="info-page"><div class="info-heading"><span>GU ZHEN REN ENCYCLOPEDIA / INFORMATION</span><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></div><div class="info-layout"><nav class="info-toc" aria-label="On this page"><strong>ON THIS PAGE</strong>'+sections.map(function(x){return '<a href="#'+x[0]+'">'+esc(x[1])+'</a>';}).join('')+'</nav><div class="info-content">'+sections.map(function(x){return '<section id="'+x[0]+'"><h2>'+esc(x[1])+'</h2>'+x[2].map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+((x[0]==='privacy-contact'||x[0]==='get-in-touch'||x[0]==='terms-contact')?'<a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noopener noreferrer">Contact via Discord ↗</a>':'')+'</section>';}).join('')+'<div class="info-more"><a href="/wiki/'+(slug==='privacy'?'about':'privacy')+'/">'+(slug==='privacy'?'About the encyclopedia':'Privacy policy')+' →</a><a href="/wiki/contents/">Encyclopedia index →</a></div></div></div></div>';
   }
 
   function render(slug){
@@ -660,7 +679,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
     var html='';
-    if(!talk && (slug==='about' || slug==='privacy')){
+    if(!talk && (slug==='about' || slug==='privacy' || slug==='terms-of-service')){
       articleEl.innerHTML=informationHTML(slug);sideEl.innerHTML='';retrievedEl.innerHTML='';updateInformationNavigation();return true;
     }
     if(talk){ html = talkHTML(a,slug); }
@@ -805,7 +824,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         wikiView.classList.toggle('is-news-portal', A[slug].index==='news-portal');
         wikiView.classList.toggle('is-article', A[slug].k!=='Index' && A[slug].k!=='Category');
         wikiView.classList.toggle('is-news', A[slug].k==='Article');
-        wikiView.classList.toggle('is-information', (slug==='about' || slug==='privacy') && routeMode!=='talk');
+        wikiView.classList.toggle('is-information', (slug==='about' || slug==='privacy' || slug==='terms-of-service') && routeMode!=='talk');
         window.scrollTo(0,0);
         return;
       }
