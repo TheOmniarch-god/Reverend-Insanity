@@ -3143,6 +3143,16 @@
       "folderId": null,
       "evidence": "Rednote (Xiaohongshu) import 2026-11-29; downloaded via XHS-Downloader from share links the user provided.",
       "ai": false
+    },
+    {
+      "id": "artist-263",
+      "name": "你是攻是受",
+      "folderName": "Rednote import: 你是攻是受",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) import 2026-11-30; downloaded via XHS-Downloader from a share link the user provided. A second post by this account (\"撩耳坠\") turned out to be an exact repost of existing artist-253 art and was dropped.",
+      "ai": false
     }
   ],
   "files": [
@@ -145181,6 +145191,35 @@
         "art-7a4367858786990b"
       ],
       "classificationEvidence": "Rednote (Xiaohongshu) post \"并蒂\" by 少爷佳, published 2026-11-11 for Fang Yuan and Fang Zheng's shared birthday (11/11); downloaded via XHS-Downloader from the share link 2026-11-29."
+    },
+    {
+      "id": "art-e9b0a6c2cb8c03e4",
+      "title": "Drunk on Life, Dreaming of Death",
+      "originalFilename": "2026-11-26_11.01.03_你是攻是受_醉生梦死_1.jpeg",
+      "artist": "artist-263",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b08116e000000002b006ffd?source=webshare&xhsshare=pc_web&xsec_token=AB2tT6cuveGr5Mz6ixiSFbQojyv-jqZJn-upb69nRq2o8=&xsec_source=pc_share",
+      "image": "/assets/collection/art-e9b0a6c2cb8c03e4.webp",
+      "thumbnail": "/assets/collection/art-e9b0a6c2cb8c03e4-thumb.webp",
+      "dimensions": [
+        1522,
+        1849
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"醉生梦死\" by 你是攻是受, published 2026-11-26; downloaded via XHS-Downloader from a share link the user provided."
     }
   ],
   "categories": [

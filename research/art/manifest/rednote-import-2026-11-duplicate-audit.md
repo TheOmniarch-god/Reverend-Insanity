@@ -55,3 +55,18 @@ derivatives; it does not re-run the full collection-wide reconciliation in
 pre-existing record. A clean dHash match (distance <= 2) was treated as
 conclusive only after a visual check; one distance-9 candidate pair was
 inspected and confirmed to be two different artworks (not merged).
+
+## 2026-11-30 follow-up: 你是攻是受 (2 candidate images)
+
+Two more images were added to the Drive folder for a 10th/11th post, by a new
+account 你是攻是受 ("撩耳坠", note `6af59315000000002601292e`, and "醉生梦死",
+note `6b08116e000000002b006ffd`). The same dHash check against the full
+catalogue found:
+
+| New image | Matches existing record | Existing artist | Decision |
+|---|---|---|---|
+| "Playing with the Earring" (撩耳坠) | `art-eb0f9732e39d268a` "Great Love 3" | artist-253 | dropped (exact repost, confirmed visually) |
+| "Drunk on Life, Dreaming of Death" (醉生梦死) | no match | — | kept, new |
+
+Net: 1 of 2 images was new. `artist-263` (你是攻是受) was created with only
+the one genuine image ("Drunk on Life, Dreaming of Death").
