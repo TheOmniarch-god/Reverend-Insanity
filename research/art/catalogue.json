@@ -3153,6 +3153,66 @@
       "folderId": null,
       "evidence": "Rednote (Xiaohongshu) import 2026-11-30; downloaded via XHS-Downloader from a share link the user provided. A second post by this account (\"撩耳坠\") turned out to be an exact repost of existing artist-253 art and was dropped.",
       "ai": false
+    },
+    {
+      "id": "artist-264",
+      "name": "左薏犬",
+      "folderName": "Rednote import: 左薏犬",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) import 2026-11-30; downloaded via XHS-Downloader from share links the user provided.",
+      "ai": false
+    },
+    {
+      "id": "artist-265",
+      "name": "路上种树",
+      "folderName": "Rednote import: 路上种树",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) import 2026-11-30; downloaded via XHS-Downloader from a share link the user provided.",
+      "ai": false
+    },
+    {
+      "id": "artist-266",
+      "name": "猖狂的人机66",
+      "folderName": "Rednote import: 猖狂的人机66",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) import 2026-11-30; downloaded via XHS-Downloader from a share link the user provided. Artwork signed \"odyssey\".",
+      "ai": false
+    },
+    {
+      "id": "artist-267",
+      "name": "问天道源",
+      "folderName": "Rednote import: 问天道源",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) import 2026-11-30; downloaded via XHS-Downloader from a share link the user provided.",
+      "ai": false
+    },
+    {
+      "id": "artist-268",
+      "name": "特质渐变小猫",
+      "folderName": "Rednote import: 特质渐变小猫",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) import 2026-11-30; downloaded via XHS-Downloader from a share link the user provided. Post notes \"#不是我画的\" (commissioned/shared artwork, not drawn by the poster).",
+      "ai": false
+    },
+    {
+      "id": "artist-269",
+      "name": "提前卖煎饼果子少走三十年弯路",
+      "folderName": "Rednote import: 提前卖煎饼果子少走三十年弯路",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) import 2026-11-30; downloaded via XHS-Downloader from a share link the user provided.",
+      "ai": false
     }
   ],
   "files": [
@@ -145220,6 +145280,298 @@
       "method": "not assessed",
       "related": [],
       "classificationEvidence": "Rednote (Xiaohongshu) post \"醉生梦死\" by 你是攻是受, published 2026-11-26; downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-c0cbbbe266ad1741",
+      "title": "White Cloud & Black Earth",
+      "originalFilename": "2026-02-23_15.10.59_左薏犬_村里最消肿的白云黑土回来了_1.jpeg",
+      "artist": "artist-264",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/699c6e03000000000e03eb81?source=webshare&xhsshare=pc_web&xsec_token=ABn1Y6_aOdwZ4L7YLaU6tuYHM5vdJDxN46Y1d2kZhiE7I=&xsec_source=pc_share",
+      "image": "/assets/collection/art-c0cbbbe266ad1741.webp",
+      "thumbnail": "/assets/collection/art-c0cbbbe266ad1741-thumb.webp",
+      "dimensions": [
+        2961,
+        3680
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"村里最消肿的白云黑土回来了\" by 左薏犬, published 2026-02-23; downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-33c2dbb194ba646e",
+      "title": "Fang Yuan in the Bamboo Forest",
+      "originalFilename": "2026-05-02_04.17.43_路上种树_69f57ae6000000003503b365_1.jpeg",
+      "artist": "artist-265",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/69f57ae6000000003503b365?source=webshare&xhsshare=pc_web&xsec_token=ABt5BWQP5EBTyGFXiIDNM2u2pdMupuTCDjAWxocUkeiNM=&xsec_source=pc_share",
+      "image": "/assets/collection/art-33c2dbb194ba646e.webp",
+      "thumbnail": "/assets/collection/art-33c2dbb194ba646e-thumb.webp",
+      "dimensions": [
+        1836,
+        2800
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post (untitled) by 路上种树, published 2026-05-02; downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-c789ba713703761c",
+      "title": "Solitude",
+      "originalFilename": "2026-06-16_11.50.13_猖狂的人机66_寂_1.jpeg",
+      "artist": "artist-266",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6a3138750000000011005116?source=webshare&xhsshare=pc_web&xsec_token=ABmBPOjfRrEJlvd2q8qim7YEBLszB9h1E4rt-GnMmLcRM=&xsec_source=pc_share",
+      "image": "/assets/collection/art-c789ba713703761c.webp",
+      "thumbnail": "/assets/collection/art-c789ba713703761c-thumb.webp",
+      "dimensions": [
+        1192,
+        1875
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"寂\" by 猖狂的人机66, published 2026-06-16; downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-77cf8f2000fdb1e6",
+      "title": "Fang Yuan blood skull gu, full panorama",
+      "originalFilename": "2026-08-06_14.00.44_烛熠真君_唯此间黑白双煞_偏爱纵横天下_merged_full.jpeg",
+      "artist": "artist-162",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6a74938c000000003400cc6b?source=webshare&xhsshare=pc_web&xsec_token=ABeBQ0gqVu3BEtugPXbk7y9yhPEexSZudC5Pd4CJlOrMg=&xsec_source=pc_share#merged",
+      "image": "/assets/collection/art-77cf8f2000fdb1e6.webp",
+      "thumbnail": "/assets/collection/art-77cf8f2000fdb1e6-thumb.webp",
+      "dimensions": [
+        5221,
+        2480
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"唯此间黑白双煞 偏爱纵横天下\" by 烛熠真君, published 2026-08-06. The post's carousel splits this one wide artwork across panels 2/3/4; those three panels were trimmed and stitched into one seamless 5221×2480 image here. Panel 1 and one crop are already catalogued separately (art-119d4f3dda76dab4, art-6fa0b27dd7e62bdd); this full panorama is visually distinct from both (wider framing, not a byte/pixel match) so it is kept as a third, more complete record of the same artwork. Downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-3592069f4c5f8e83",
+      "title": "Five Regions, Two Heavens, Only I Am Supreme",
+      "originalFilename": "2026-10-04_13.20.36_问天道源_五域两天，唯朕独尊_1.jpeg",
+      "artist": "artist-267",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6ac252a4000000001b01d437?source=webshare&xhsshare=pc_web&xsec_token=AB-Pg8WPR7LoddAQ1FF7R46jnSddH5LOS9SkyBejV95pY=&xsec_source=pc_share",
+      "image": "/assets/collection/art-3592069f4c5f8e83.webp",
+      "thumbnail": "/assets/collection/art-3592069f4c5f8e83-thumb.webp",
+      "dimensions": [
+        1058,
+        1738
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"五域两天，唯朕独尊\" by 问天道源, published 2026-10-04; downloaded via XHS-Downloader from a share link the user provided. A second image in this post was an exact repost of existing artist-\"十八子\" art and was dropped."
+    },
+    {
+      "id": "art-f5200ec25f6f95de",
+      "title": "Fang Yuan, ink portrait",
+      "originalFilename": "2026-11-11_05.00.25_特质渐变小猫_6af2e310000000002b03c6a7_1.jpeg",
+      "artist": "artist-268",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af2e310000000002b03c6a7?source=webshare&xhsshare=pc_web&xsec_token=ABqqksMDujsaRP10EhuF0Fvukgu-VM14PTUHpqLYLC9EA=&xsec_source=pc_share",
+      "image": "/assets/collection/art-f5200ec25f6f95de.webp",
+      "thumbnail": "/assets/collection/art-f5200ec25f6f95de-thumb.webp",
+      "dimensions": [
+        2064,
+        2752
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post, B-day Relay 14th leg \"千古风流今在此\" by 特质渐变小猫, published 2026-11-11; downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-db23bb94929acf9d",
+      "title": "Fang Yuan, B-day Relay 67th leg",
+      "originalFilename": "2026-11-13_10.00.38_左薏犬_6af5c845000000002a01ba6e_1.jpeg",
+      "artist": "artist-264",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af5c845000000002a01ba6e?source=webshare&xhsshare=pc_web&xsec_token=ABwg8wdqpnoQQday5dPfq0e14kvBpsT4BRZDUmBOE5UME=&xsec_source=pc_share",
+      "image": "/assets/collection/art-db23bb94929acf9d.webp",
+      "thumbnail": "/assets/collection/art-db23bb94929acf9d-thumb.webp",
+      "dimensions": [
+        3622,
+        2631
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post, B-day Relay 67th leg \"此后万般 皆为你而书写\" by 左薏犬, published 2026-11-13; downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-fadc08b6220207d5",
+      "title": "Am I Buddha or Demon",
+      "originalFilename": "2026-11-26_04.57.07_沐芸（我是源公我是源公我是源公）_如我，是佛是魔_1.jpeg",
+      "artist": "artist-200",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b07bc23000000002501ce18?source=webshare&xhsshare=pc_web&xsec_token=ABQCBtWcwsgNxaoz9rrVk3gHi0mbbD1ZMWuNUNmjsLtLA=&xsec_source=pc_share",
+      "image": "/assets/collection/art-fadc08b6220207d5.webp",
+      "thumbnail": "/assets/collection/art-fadc08b6220207d5-thumb.webp",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"如我，是佛是魔\" by 沐芸（我是源公我是源公我是源公）, published 2026-11-26; downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-1accb3c582068203",
+      "title": "Sovereign Immortal Fetus Body Fang Yuan",
+      "originalFilename": "2026-11-29_18.52.55_提前卖煎饼果子少走三十年弯路_“琅琊地灵，真该死……”_1.jpeg",
+      "artist": "artist-269",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b0c74870000000016018671?source=webshare&xhsshare=pc_web&xsec_token=ABedCVxDZxDNAjOgRBsBkkE1Dqcr3H0czmzTiBOTDvGNA=&xsec_source=pc_share",
+      "image": "/assets/collection/art-1accb3c582068203.webp",
+      "thumbnail": "/assets/collection/art-1accb3c582068203-thumb.webp",
+      "dimensions": [
+        1840,
+        2453
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"琅琊地灵，真该死……\" by 提前卖煎饼果子少走三十年弯路, published 2026-11-29; downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-cb8061d0877564ac",
+      "title": "Shang Clan City, full panorama",
+      "originalFilename": "2026-10-11_05.21.27_鹿紫青九_商家城方白二人，黑土白云_3.jpeg",
+      "artist": "artist-035",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6acb1cd7000000001803a179?source=webshare&xhsshare=pc_web&xsec_token=ABj4me9f5IzmU8dTpvWwwfqSP6qjh4J2PBNw4pJ31ykYU=&xsec_source=pc_share",
+      "image": "/assets/collection/art-cb8061d0877564ac.webp",
+      "thumbnail": "/assets/collection/art-cb8061d0877564ac-thumb.webp",
+      "dimensions": [
+        11885,
+        5613
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"商家城方白二人，黑土白云\" by 鹿紫青九, published 2026-10-11, full 11885×5613 final panorama. Two other images in this post (crops/WIP stages) exactly matched this artist's existing catalogued art (art-ae691dc7324edb07, art-658db9ef7f0f9bc7) and were dropped as reposts; this full version is visually distinct (not a pixel match to any existing record) and is kept. Downloaded via XHS-Downloader from a share link the user provided."
     }
   ],
   "categories": [

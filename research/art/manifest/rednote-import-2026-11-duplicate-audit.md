@@ -70,3 +70,70 @@ catalogue found:
 
 Net: 1 of 2 images was new. `artist-263` (你是攻是受) was created with only
 the one genuine image ("Drunk on Life, Dreaming of Death").
+
+## 2026-11-30 follow-up: batch 2 (31 candidate files, 20 posts)
+
+A much larger batch landed in the Drive folder covering 20 more posts (per the
+user's own catalog markdown in that folder: items #12-31). dHash against the
+full catalogue (4538 files at the time) plus visual confirmation of every
+match at distance <= 12 found:
+
+**Confirmed reposts / redundant crops (21 files dropped, 0 new artist
+records needed for them):**
+
+| New image | Matches / reason | Existing record |
+|---|---|---|
+| 沐芸 "养胃男鬼概念" (2 images, credited 黑田柴犬) | exact repost | `art-f0a6636a544a79bd` (artist-200) |
+| 烛熠真君 panel 1 | exact repost | `art-119d4f3dda76dab4` (artist-162, "part 1") |
+| 烛熠真君 panels 2, 3, 4 | redundant crop-slices of the same wide artwork, fully contained in the merged panorama kept below; not published as separate partial-crop "artworks" | — |
+| 烛熠真君 panel 5 | redundant low-res rotated mobile preview of the same artwork | — |
+| 问天道源 image 2 | exact repost | `art-649c99889a0af966` (artist "十八子") |
+| 鹿紫青九 images 1, 2 (WIP crops) | exact repost of this same artist's existing catalogued art | `art-ae691dc7324edb07`, `art-658db9ef7f0f9bc7` (artist-035) |
+| 沐芸 "青茅山联手" | exact repost | `art-3d39eb13457338fb` (artist-200) |
+| 大爱盟人事处 (6aeaddab, 12th leg) | exact repost | `art-fe537d314fc53391` |
+| 大爱盟人事处 "江山如画" (13th leg) | exact repost | `art-d19d80d2dabac42c` |
+| 沐芸 (18th leg, 16:00) | exact repost | `art-38f8869d8a095b99` (artist-200) |
+| 沐芸 (17th leg, 17:00) | exact repost | `art-d27462415932824f` (artist-200) |
+| 剑下皆无咎 (21st leg, 2 images) | exact repost | `art-83a84e81062c2430` |
+| 大爱盟人事处 (6af6dc5d, 68th leg) | exact repost | `art-f17759919c785b0b` |
+| 大爱盟人事处 (6af59631, 69th leg) | exact repost | `art-40a96d9eb0da90d7` |
+| 大爱盟人事处 (6af281c6, 70th leg, 2 images) | exact repost | `art-c49e4dce3c804f7d`, `art-1c13d6afacbf4513` |
+
+All of the above were visually side-by-side confirmed, not just hash-matched.
+Two low-hash-distance candidates (distance 11-12) were also visually checked
+and confirmed to be **false-positive** matches (genuinely different artworks
+that happened to collide on the coarse dHash): 鹿紫青九 panel 3 (the full
+11885x5613 panorama) vs an unrelated "Middle finger Fang Yuan" piece, and
+提前卖煎饼果子少走三十年弯路's image vs an unrelated manga-screenshot piece —
+both were kept as new, unique artwork.
+
+**Net new: 10 of 31 files**, across 9 artists (6 new, 3 already catalogued
+from earlier in this import):
+- **左薏犬** (new `artist-264`): 2 images — "White Cloud & Black Earth" and
+  "Fang Yuan, B-day Relay 67th leg".
+- **路上种树** (new `artist-265`): 1 image — "Fang Yuan in the Bamboo Forest".
+- **猖狂的人机66** (new `artist-266`): 1 image — "Solitude" (signed "odyssey").
+- **问天道源** (new `artist-267`): 1 image — "Five Regions, Two Heavens, Only I Am Supreme".
+- **特质渐变小猫** (new `artist-268`): 1 image — "Fang Yuan, ink portrait".
+- **提前卖煎饼果子少走三十年弯路** (new `artist-269`): 1 image — "Sovereign Immortal Fetus Body Fang Yuan".
+- **烛熠真君** (existing `artist-162`): 1 new image — the full 5221x2480
+  merged/stitched panorama of "Blood Skull Gu" (the carousel's panels 2/3/4
+  trimmed and seamlessly joined). Visually distinct (wider framing) from the
+  two already-catalogued crop records of the same artwork, so kept as a third,
+  more complete record rather than discarded as a duplicate.
+- **沐芸（圆梦Ramin版）** (existing `artist-200`): 1 new image — "Am I Buddha or Demon".
+- **鹿紫青九** (existing `artist-035`): 1 new image — the full 11885x5613
+  "Shang Clan City" panorama (the post's final version; the post's two WIP
+  crops were exact reposts of this artist's existing catalogued art).
+
+## Unresolved from an earlier session: "Demon" / artist-261
+
+An earlier working note in this session's memory flagged a possibly-erroneous
+removal of a catalogue record `art-12d049f107e78baa` ("Demon", `artist-261`)
+during an unrelated collection-wide duplicate pass, describing it as visually
+different from the record it was flagged against. That id was searched for
+across the full git history of `research/art/catalogue.json` in this repo and
+never appears in any commit — meaning it was never part of a persisted/pushed
+state, and the original file bytes are not recoverable from this repository.
+This cannot be restored without the original source file; flagged here for
+visibility rather than left silently dropped.
