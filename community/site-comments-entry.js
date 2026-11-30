@@ -2,12 +2,14 @@
 import {createClient} from '@supabase/supabase-js';
 import {initForum} from './site-discussions-entry.js';
 import {initProfile} from './site-profile-entry.js';
+import {initSuggestions} from './site-suggestions-entry.js';
 const config=window.OMNIARCH_COMMUNITY_CONFIG;
 const pages={'fang-yuan':'wiki-fang-yuan','spring-autumn-cicada':'wiki-spring-autumn-cicada','qing-mao-mountain':'wiki-qing-mao-mountain'};
 if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhudtxqzwke.supabase.co' && typeof config.publishableKey==='string' && config.publishableKey.startsWith('sb_publishable_')){
  const client=createClient(config.projectUrl,config.publishableKey);
  initForum(client);
  initProfile(client);
+ initSuggestions(client);
  let generation=0;
  const el=(tag,text,className)=>{let node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node};
  const button=(text,action)=>{const b=el('button',text,'live-community-button');b.type='button';b.addEventListener('click',action);return b};

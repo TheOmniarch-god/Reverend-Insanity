@@ -129,7 +129,15 @@
 </aside>
 <section class="profile-panel" id="profile-panel" aria-label="Your account" hidden>
   <div class="profile-panel-intro"><span class="profile-panel-kicker">GU ZHEN REN · COMMUNITY</span><h2 id="profile-name">Your account</h2><p id="profile-description">Checking your sign-in…</p></div>
-  <div class="profile-panel-links"><a href="/wiki/discussion-center/"><svg aria-hidden="true"><use href="#glyph-talk"/></svg><span><strong>Talk</strong><small>Discussion Center</small></span><span aria-hidden="true">↗</span></a><div class="profile-coming"><svg aria-hidden="true"><use href="#glyph-history"/></svg><span><strong>Contributions</strong><small>Coming soon</small></span></div></div>
+  <div class="profile-panel-links"><a href="/wiki/discussion-center/"><svg aria-hidden="true"><use href="#glyph-talk"/></svg><span><strong>Talk</strong><small>Discussion Center</small></span><span aria-hidden="true">↗</span></a>
+    <button type="button" id="profile-preferences"><svg aria-hidden="true"><use href="#glyph-gear"/></svg><span><strong>Preferences</strong><small>Appearance on this device</small></span><span aria-hidden="true">↗</span></button>
+    <div id="profile-member-links" hidden>
+      <details class="profile-edit"><summary>Edit profile</summary><form id="profile-edit-form"><label for="profile-display-name">Account display name</label><input id="profile-display-name" maxlength="80" required><small>This name appears in your account menu. Posts use the name you enter when posting.</small><button type="submit">Save name</button><p id="profile-edit-status" role="status" aria-live="polite"></p></form></details>
+      <details class="profile-edit" id="profile-notifications"><summary>Notifications</summary><p class="profile-tool-note">Edit suggestion decisions appear here. Other activity notifications are not yet available.</p><div id="profile-notification-items"></div><p id="profile-notification-status" role="status" aria-live="polite"></p></details>
+      <details class="profile-edit" id="profile-sandbox"><summary>Sandbox</summary><form id="profile-sandbox-form"><label for="profile-sandbox-text">Private draft</label><small>Not public. Site operators may access stored data. Save before leaving.</small><textarea id="profile-sandbox-text" maxlength="20000" rows="7" disabled></textarea><button type="submit" disabled>Save draft</button><p id="profile-sandbox-status" role="status" aria-live="polite"></p></form></details>
+      <details class="profile-edit" id="profile-watchlist"><summary>Watchlist</summary><p class="profile-tool-note">Save pages for later. Activity notifications are not available yet.</p><button id="profile-watch-current" type="button" disabled>Save this page</button><div id="profile-watch-items"></div><p id="profile-watch-status" role="status" aria-live="polite"></p></details>
+      <details class="profile-edit" id="profile-contributions"><summary>Contributions</summary><p class="profile-tool-note">Your edit suggestions and their review status. Accepted does not mean published.</p><div id="profile-contribution-items"></div><p id="profile-contribution-status" role="status" aria-live="polite"></p></details>
+    </div></div>
   <div class="profile-panel-actions"><button id="profile-auth" type="button" disabled>Connecting…</button><p id="profile-status" role="status" aria-live="polite"></p></div>
 </section>
 <div class="settings-pop" id="settings-pop" role="dialog" aria-label="Appearance settings">
@@ -186,8 +194,8 @@
   </nav>
 
   <section class="home-news" aria-labelledby="home-news-title">
-    <div class="home-section-head home-section-head--wide"><div><span class="home-eyebrow">FROM THE ENCYCLOPEDIA DESK</span><h2 id="home-news-title">Articles</h2></div><a href="/wiki/articles/">See more →</a></div>
-    <div id="home-news-feed" aria-live="polite"><p class="stub-note">Loading the latest articles…</p></div>
+    <div class="home-section-head home-section-head--wide"><div><span class="home-eyebrow">FROM THE ENCYCLOPEDIA DESK</span><h2 id="home-news-title">Featured Posts</h2></div><a href="/wiki/articles/">See more →</a></div>
+    <div id="home-news-feed" aria-live="polite"><p class="stub-note">Loading featured posts…</p></div>
   </section>
 
   <div class="tg-section-divider"><span>Featured</span></div>
@@ -442,7 +450,7 @@
       <p class="footer-intro">An independent guide to the world of <i>Gu Zhen Ren</i> and the community around it.</p>
       <div class="tg-footer-cols">
         <nav class="tg-footer-col" aria-label="Explore the encyclopedia"><h4>Explore</h4><a href="/wiki/contents/">Encyclopedia index</a><a href="/wiki/characters/">Characters</a><a href="/wiki/gu/">Gu worms</a><a href="/wiki/locations/">Places</a><a href="/wiki/the-legends-of-ren-zu/">The Legends of Ren Zu</a></nav>
-        <nav class="tg-footer-col" aria-label="Read and discover"><h4>Read &amp; discover</h4><a href="/reader/">Reader</a><a href="/wiki/chapters/">Chapter guides</a><a href="/wiki/gallery/">Artwork gallery</a><a href="/wiki/articles/">Articles</a><a href="/wiki/adaptations/">Adaptations</a><a href="/wiki/glossary/">Glossary</a></nav>
+        <nav class="tg-footer-col" aria-label="Read and discover"><h4>Read &amp; discover</h4><a href="/reader/">Reader</a><a href="/wiki/chapters/">Chapter guides</a><a href="/wiki/gallery/">Artwork gallery</a><a href="/wiki/articles/">Posts</a><a href="/wiki/adaptations/">Adaptations</a><a href="/wiki/glossary/">Glossary</a></nav>
         <nav class="tg-footer-col" aria-label="Community and information"><h4>Community &amp; information</h4><a href="/wiki/community/">Community hub</a><a href="/wiki/discussion-center/">Discussion Center</a><a href="https://theomniarch.com.ng/" target="_blank" rel="noopener noreferrer">The Omniarch’s projects ↗</a><a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noopener noreferrer">Contact via Discord ↗</a><a href="/wiki/about">About this site</a><a href="/wiki/privacy">Privacy policy</a><a href="/wiki/terms-of-service/">Terms of service</a></nav>
       </div>
       <div class="tg-footer-meta"><span class="tg-footer-dedication">Independent fan project · Not affiliated with the author or rights holders.</span><span class="tg-footer-copy">© 2026 Gu Zhen Ren Encyclopedia</span></div>
