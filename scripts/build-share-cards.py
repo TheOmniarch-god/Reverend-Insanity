@@ -294,17 +294,23 @@ def build_default_card(with_ring=False):
     cx = CARD_W / 2
 
     kicker = 'GU ZHEN REN ENCYCLOPEDIA'
-    kf = F.sans_semibold(18)
-    draw_mixed_line_centered(draw, cx, 404, kicker, kf, kf, RED_DIM, letter_spacing=3)
+    kf = F.sans_semibold(16)
+    draw_mixed_line_centered(draw, cx, 378, kicker, kf, kf, RED_DIM, letter_spacing=3)
 
-    title_latin = F.sans_bold(46)
-    title_cjk = F.cjk_bold(42)
-    draw_mixed_line_centered(draw, cx, 440, '蛊真人 · Gu Zhen Ren', title_latin, title_cjk, RED)
+    # The real site wordmark (same graphic the live homepage header uses),
+    # not a retyped approximation — this is the "logo, live-site style" look.
+    wordmark = Image.open(os.path.join(ROOT, 'assets', 'wordmark-light-4k.webp')).convert('RGBA')
+    wm_w = 310
+    wm_h = round(wordmark.height * (wm_w / wordmark.width))
+    wordmark = wordmark.resize((wm_w, wm_h), Image.LANCZOS)
+    wm_x = round(cx - wm_w / 2)
+    wm_y = 400
+    img.paste(wordmark, (wm_x, wm_y), wordmark)
 
     phrase = 'Man is the spirit of all things; Gu are the true essence of Heaven and Earth.'
-    pf = F.sans_semibold(18)
+    pf = F.sans_semibold(16)
     pw = draw.textlength(phrase, font=pf)
-    draw.text((cx - pw / 2, 504), phrase, font=pf, fill=SUBTLE)
+    draw.text((cx - pw / 2, wm_y + wm_h + 8), phrase, font=pf, fill=SUBTLE)
 
     # A large, slanted brand mark anchored in the corner — big enough to read
     # as a deliberate seal of authenticity, but pushed far enough into the
@@ -314,9 +320,9 @@ def build_default_card(with_ring=False):
     draw = ImageDraw.Draw(img)
 
     domain = 'reverendinsanity.com.ng'
-    df = F.sans_semibold(18)
+    df = F.sans_semibold(16)
     dw = draw.textlength(domain, font=df)
-    draw.text((cx - dw / 2, CARD_H - 40), domain, font=df, fill=RED_DIM)
+    draw.text((cx - dw / 2, CARD_H - 34), domain, font=df, fill=RED_DIM)
     return img.convert('RGB')
 
 
