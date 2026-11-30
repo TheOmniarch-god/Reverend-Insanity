@@ -14,14 +14,18 @@ const MAGIC=Buffer.from('RICOMMUNITY1');
 const LIMIT=35*1024*1024;
 // Never print raw subprocess diagnostics: they may contain connection credentials.
 export function classifyDumpError(stderr){
- if(/password authentication failed|authentication failed|wrong password|invalid password/i.test(stderr))return 'database authentication failed';
- if(/invalid (?:percent-encoded|connection|URI)|invalid uri|missing "="|extra key-value separator|invalid port number/i.test(stderr))return 'database connection URL is invalid';
+ if(/password authentication failed|authentication failed|wrong password|invalid password|no password supplied|password is required/i.test(stderr))return 'database authentication failed or password missing';
+ if(/invalid (?:percent-encoded|connection|URI|integer)|invalid uri|missing "="|extra key-value separator|invalid port number|could not parse|invalid connection option/i.test(stderr))return 'database connection URL is invalid';
  if(/server version mismatch|aborting because of server version mismatch/i.test(stderr))return 'database server version is newer than pg_dump';
  if(/permission denied|must be owner/i.test(stderr))return 'database permission denied';
- if(/could not translate host name|could not connect to server|connection refused|connection timed out|network is unreachable|tenant or user not found/i.test(stderr))return 'database connection failed';
- return 'pg_dump failed (unclassified; diagnostic output withheld)';
+ if(/could not translate host name|could not connect to server|connection to server .* failed|connection refused|connection timed out|network is unreachable|tenant or user not found/i.test(stderr))return 'database connection failed';
+ if(/no matching schemas/i.test(stderr))return 'database schemas not found';
+ if(/does not exist/i.test(stderr))return 'database or object does not exist';
+ if(/could not open|could not write|no space left/i.test(stderr))return 'backup file operation failed';
+ const flags=['password','authentication','connection','uri','port','schema','query','server','ssl','fatal','error'].filter(word=>new RegExp('\\b'+word+'\\b','i').test(stderr));
+ return 'pg_dump failed (diagnostic keywords: '+(flags.join(', ')||'none')+'; raw output withheld)';
 }
-function command(name,args,env){return new Promise((resolve,reject)=>{const p=spawn(name,args,{env,stdio:['ignore','ignore','pipe']});let stderr='';p.stderr.on('data',chunk=>{if(stderr.length<65536)stderr+=chunk.toString().slice(0,65536-stderr.length)});p.on('error',()=>reject(Error(name+' unavailable')));p.on('close',code=>code===0?resolve():reject(Error(name==='pg_dump'?classifyDumpError(stderr):name+' failed')));})}
+function command(name,args,env){return new Promise((resolve,reject)=>{const p=spawn(name,args,{env,stdio:['ignore','ignore','pipe']});let stderr='';p.stderr.on('data',chunk=>{if(stderr.length<65536)stderr+=chunk.toString().slice(0,65536-stderr.length)});p.on('error',()=>reject(Error(name+' unavailable')));p.on('close',code=>{if(code===0)return resolve();const message=name==='pg_dump'?classifyDumpError(stderr):name+' failed';if(name==='pg_dump'&&process.env.GITHUB_ACTIONS==='true')console.error('::error::'+message);reject(Error(message));});})}
 function safeName(name){return typeof name==='string' && name!=='.' && name!=='..' && !name.includes('/') && !name.includes('\\') && !name.includes('\0') && name.length>0}
 async function objects(client,root){
  const bucket=client.storage.from('community-images'),manifest=[];
