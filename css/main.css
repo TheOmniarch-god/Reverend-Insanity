@@ -3641,7 +3641,7 @@ html[data-theme="dark"] .wiki-view .lead a,html[data-theme="dark"] .wiki-view .s
 @media(max-width:900px){.home-news-grid,.news-portal .news-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.home-news-grid,.news-portal .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .8rem}.home-news-grid .news-card h3,.news-portal .news-card h3{font-size:1.1rem}.home-news-grid .news-card p,.news-portal .news-card p{display:none}.news-card-category{font-size:.58rem}}
 /* Keep the subject visible in the portrait used by the first dispatch. */
-.news-card-image img[src="/assets/inline/sun-tuo-chair-misattribution.jpg"]{object-position:center 28%}
+.news-card-image img[src="/assets/inline/sun-tuo-chair-misattribution-2k.webp"]{object-position:center 28%}
 
 /* A compact magazine index: numbered images, a ruled grid and clear story metadata.
    (The homepage grid keeps its own boxed-card container, set above, rather
