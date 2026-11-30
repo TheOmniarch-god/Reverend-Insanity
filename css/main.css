@@ -3651,7 +3651,6 @@ html[data-theme="dark"] .wiki-view .lead a,html[data-theme="dark"] .wiki-view .s
 .home-news-grid .news-card-image,.news-portal .news-card-image{position:relative;aspect-ratio:16/9;background:var(--tg-color-surface-3)}
 .news-portal .news-card-image{border-radius:3px}
 .news-card-image::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(8,10,13,.65));pointer-events:none}
-.news-image-number{position:absolute;z-index:1;right:.7rem;bottom:.35rem;color:#fff;font:500 italic 2rem/1 var(--editorial-display,Georgia,serif);text-shadow:0 1px 8px #0008}
 .news-portal .news-card-body{padding:.8rem 0 .2rem}
 .news-card-category{display:flex;align-items:center;gap:.45rem;letter-spacing:.1em}
 .home-news-grid .news-card h3,.news-portal .news-card h3{font-size:clamp(1.2rem,1.4vw,1.48rem);line-height:1.08;margin:.45rem 0 .55rem}
@@ -3659,7 +3658,7 @@ html[data-theme="dark"] .wiki-view .lead a,html[data-theme="dark"] .wiki-view .s
 .news-card-spoiler{display:block;font-size:.61rem;line-height:1.45;color:var(--tg-color-subtle);margin-top:.3rem}
 .news-spoiler{display:inline-block;margin:.9rem 0 0;padding:.45rem .7rem;border-left:2px solid var(--tg-color-progressive);background:var(--tg-color-surface-2);color:var(--tg-color-base);font-size:.76rem;line-height:1.5}
 html[data-theme="dark"] .news-card-category,html[data-theme="dark"] .news-byline{color:#eee!important}
-@media(max-width:600px){.home-news-grid,.news-portal .news-grid{gap:1.4rem .8rem}.home-news-grid .news-card h3,.news-portal .news-card h3{font-size:1.14rem}.news-image-number{font-size:1.5rem}.news-card-meta{font-size:.59rem}.news-card-spoiler{font-size:.58rem}}
+@media(max-width:600px){.home-news-grid,.news-portal .news-grid{gap:1.4rem .8rem}.home-news-grid .news-card h3,.news-portal .news-card h3{font-size:1.14rem}.news-card-meta{font-size:.59rem}.news-card-spoiler{font-size:.58rem}}
 @media(prefers-reduced-motion:reduce){.news-card-image img{transition:none}}
 
 /* Use the actual Gu insignia image, including the theme-specific rail seal. */

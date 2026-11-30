@@ -350,13 +350,12 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function newsMetaHTML(n){ return '<div class="news-meta">'+newsByline(n)+(n.author?'<span class="news-meta-sep">·</span>':'')+'<time datetime="'+esc(n.date||'')+'">'+esc(n.dateLabel||n.date||'')+'</time></div>'; }
   function newsCategory(n){ return n.category || (n.tags&&n.tags.length?n.tags[0]:'') || 'More'; }
   var NEWS_CATEGORY_ORDER = ['Author Updates','Mythbusting','Fan Culture','Satire'];
-  function newsCardHTML(n,i){
+  function newsCardHTML(n){
     // One accessible link per story, with no nested byline link. The small
     // chip stays flavorful (tags[0]); `category` is only used to group
     // cards into portal sections, see newsCategory()/renderNewsPortal().
-    var number=String((i||0)+1).padStart(2,'0');
     return '<a class="news-card" href="/wiki/'+esc(n.slug)+'/">'
-      +(n.cover?'<span class="news-card-image"><img src="'+esc(n.cover)+'" alt="" loading="lazy"><span class="news-image-number" aria-hidden="true">'+number+'</span></span>':'')
+      +(n.cover?'<span class="news-card-image"><img src="'+esc(n.cover)+'" alt="" loading="lazy"></span>':'')
       +'<div class="news-card-body">'+(n.tags&&n.tags.length?'<span class="news-card-category">'+esc(n.tags[0])+'</span>':'')+'<h3>'+esc(n.title)+'</h3><p>'+esc(n.excerpt||n.dek||'')+'</p>'
       +'<span class="news-card-meta">'+(n.author?esc(n.author)+' · ':'')+'<time datetime="'+esc(n.date||'')+'">'+esc(n.dateLabel||n.date||'')+'</time></span>'+(n.spoiler?'<span class="news-card-spoiler">'+esc(n.spoiler)+'</span>':'')+'</div></a>';
   }
@@ -376,8 +375,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function renderNewsPortal(){
     var items=newsList();
     if(!items.length) return '<p class="stub-note">No posts yet. Check back soon.</p>';
-    // Group into topic sections (see CATEGORY ORDER in js/news-data.js), keeping each
-    // article's overall rank (for the card number badge) stable across the whole portal.
+    // Group posts into topic sections (see CATEGORY ORDER in js/news-data.js).
     var buckets={}, catOrder=[];
     items.forEach(function(n){
       var cat=newsCategory(n);
@@ -397,15 +395,13 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       function flush(){
         if(!buf.length) return;
         html += '<div class="tg-section-divider"><span>'+esc(curCat)+'</span></div><div class="news-grid">'
-          +buf.map(function(f){return newsCardHTML(f.n,f.i);}).join('')+'</div>';
+          +buf.map(function(f){return newsCardHTML(f.n);}).join('')+'</div>';
         buf=[];
       }
       chunk.forEach(function(f){ if(f.cat!==curCat){ flush(); curCat=f.cat; } buf.push(f); });
       flush();
       return html;
     }
-    visible.forEach(function(f,i){ f.i=i; });
-    more.forEach(function(f,i){ f.i=i+visible.length; });
     return '<div class="news-portal">'+renderChunk(visible)
       +(more.length?'<div class="news-grid-more" hidden>'+renderChunk(more)+'</div><button type="button" class="news-see-more" data-news-more>See more posts ('+more.length+') ↓</button>':'')
       +'</div>';
