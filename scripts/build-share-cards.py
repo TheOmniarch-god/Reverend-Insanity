@@ -32,6 +32,7 @@ Requires Pillow (`pip install Pillow`). No other dependencies.
 import argparse
 import functools
 import json
+import math
 import os
 import re
 import sys
@@ -95,7 +96,7 @@ def vignette(img, strength=0.55, color=(0, 0, 0)):
 _SEAL_CACHE = {}
 
 
-def paste_seal(img, cx, cy, size, rotate=-11):
+def _seal_image(size, rotate):
     key = (size, rotate)
     seal = _SEAL_CACHE.get(key)
     if seal is None:
@@ -107,7 +108,59 @@ def paste_seal(img, cx, cy, size, rotate=-11):
         base = base.resize((size, size), Image.LANCZOS)
         seal = base.rotate(rotate, resample=Image.BICUBIC, expand=True)
         _SEAL_CACHE[key] = seal
+    return seal
+
+
+def paste_seal(img, cx, cy, size, rotate=-11):
+    seal = _seal_image(size, rotate)
     img.paste(seal, (int(cx - seal.width / 2), int(cy - seal.height / 2)), seal)
+
+
+def draw_ring_text(img, cx, cy, radius, phrase, text_font, color, start_angle=-90):
+    """Paint `phrase`, repeated to fill the circle, running clockwise around
+    (cx, cy) at `radius` — a static stand-in for the site's own spinning
+    ring of text behind its main wordmark (.ring in css/main.css), which
+    can't actually spin in a still image."""
+    probe = ImageDraw.Draw(Image.new('L', (1, 1)))
+    unit_widths = [probe.textlength(ch, font=text_font) for ch in phrase]
+    unit_width = sum(unit_widths) or 1
+    circumference = 2 * math.pi * radius
+    repeats = max(1, round(circumference / unit_width))
+    text = phrase * repeats
+    widths = [probe.textlength(ch, font=text_font) for ch in text]
+    total = sum(widths) or 1
+    scale = 360.0 / total
+    angle = start_angle
+    for ch, w in zip(text, widths):
+        mid_angle = angle + (w * scale) / 2
+        theta = math.radians(mid_angle)
+        x, y = cx + radius * math.cos(theta), cy + radius * math.sin(theta)
+        pad = int(text_font.size * 1.6)
+        glyph = Image.new('RGBA', (pad, pad), (0, 0, 0, 0))
+        ImageDraw.Draw(glyph).text((pad / 2, pad / 2), ch, font=text_font, fill=color, anchor='mm')
+        glyph = glyph.rotate(-(mid_angle + 90), resample=Image.BICUBIC, expand=True)
+        img.alpha_composite(glyph, (int(x - glyph.width / 2), int(y - glyph.height / 2)))
+        angle += w * scale
+
+
+def paste_hero_seal(img, cx, cy, size, rotate=-11, with_ring=False):
+    """The large, corner 'brand mark' treatment for the default card: an
+    optional faint ring of repeating text, a bigger, fainter echo of the
+    seal sitting slightly off behind it (a soft double-exposure/shadow), and
+    the crisp seal on top — all sharing the same slant."""
+    rgba = img.convert('RGBA')
+    if with_ring:
+        ring_font = F.sans_semibold(14)
+        draw_ring_text(rgba, cx, cy, size * 0.82, 'GU ZHEN REN ENCYCLOPEDIA  •  ', ring_font, (*RED, 46))
+    echo = _seal_image(int(size * 1.22), rotate - 5)
+    echo = echo.copy()
+    alpha = echo.split()[3].point(lambda a: int(a * 0.16))
+    echo.putalpha(alpha)
+    ex, ey = cx + size * 0.16, cy + size * 0.14
+    rgba.alpha_composite(echo, (int(ex - echo.width / 2), int(ey - echo.height / 2)))
+    seal = _seal_image(size, rotate)
+    rgba.alpha_composite(seal, (int(cx - seal.width / 2), int(cy - seal.height / 2)))
+    img.paste(rgba.convert('RGB'), (0, 0))
 
 
 def split_runs(text):
@@ -233,7 +286,7 @@ def vertical_fade(img, color, stops):
     return Image.composite(tint, img, mask)
 
 
-def build_default_card():
+def build_default_card(with_ring=False):
     hero = Image.open(os.path.join(ROOT, 'assets', 'bg-light-4k.webp')).convert('RGB')
     img = cover_crop(hero, CARD_W, CARD_H)
     img = vertical_fade(img, CREAM, [(0.0, 60), (0.42, 130), (0.78, 255), (1.0, 255)])
@@ -249,15 +302,21 @@ def build_default_card():
     draw_mixed_line_centered(draw, cx, 440, '蛊真人 · Gu Zhen Ren', title_latin, title_cjk, RED)
 
     phrase = 'Man is the spirit of all things; Gu are the true essence of Heaven and Earth.'
-    pf = F.sans_semibold(20)
+    pf = F.sans_semibold(18)
     pw = draw.textlength(phrase, font=pf)
     draw.text((cx - pw / 2, 504), phrase, font=pf, fill=SUBTLE)
 
-    paste_seal(img, CARD_W - 92, CARD_H - 72, 76)
+    # A large, slanted brand mark anchored in the corner — big enough to read
+    # as a deliberate seal of authenticity, but pushed far enough into the
+    # corner (and partly bleeding off the edge, like a wax stamp) that it
+    # stays clear of the centred title/tagline above it.
+    paste_hero_seal(img, CARD_W - 110, CARD_H - 95, 135, with_ring=with_ring)
+    draw = ImageDraw.Draw(img)
 
     domain = 'reverendinsanity.com.ng'
     df = F.sans_semibold(18)
-    draw.text((104, CARD_H - 56), domain, font=df, fill=RED_DIM)
+    dw = draw.textlength(domain, font=df)
+    draw.text((cx - dw / 2, CARD_H - 40), domain, font=df, fill=RED_DIM)
     return img.convert('RGB')
 
 
@@ -380,13 +439,14 @@ def main():
     ap.add_argument('--catalogue', default=os.path.join(ROOT, 'research/art/catalogue.json'))
     ap.add_argument('--out', help='Directory to write one JPEG per published, non-mature artwork')
     ap.add_argument('--default-out', help='Path to write the single site-wide default card')
+    ap.add_argument('--ring', action='store_true', help='Include the decorative ring of text behind the default card\'s seal')
     ap.add_argument('--ids', help='Comma-separated artwork ids to limit to (testing)')
     ap.add_argument('--limit', type=int, help='Only process the first N files (testing)')
     ap.add_argument('--quality', type=int, default=82)
     args = ap.parse_args()
 
     if args.default_out:
-        card = build_default_card()
+        card = build_default_card(with_ring=args.ring)
         os.makedirs(os.path.dirname(args.default_out) or '.', exist_ok=True)
         card.save(args.default_out, quality=args.quality, optimize=True)
         print('Wrote', args.default_out)
