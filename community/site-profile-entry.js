@@ -31,7 +31,10 @@ export function initProfile(client){
    if(!bitmap.width||!bitmap.height||bitmap.width*bitmap.height>20000000)throw Error('Image dimensions are too large.');
    const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image processing is unavailable.');
    const side=Math.min(bitmap.width,bitmap.height);ctx.drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,256,256);
-   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.8));if(!blob||blob.type!=='image/webp'||blob.size>65536)throw Error('Image could not be compressed.');
+   // Reduce quality if needed to meet the hard database limit; never upload the original.
+   let blob=null;
+   for(const quality of [.8,.65,.5,.35,.2]){blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',quality));if(!blob||blob.type!=='image/webp')throw Error('Image processing is unavailable.');if(blob.size<=65536)break;}
+   if(!blob||blob.size>65536)throw Error('Image could not be compressed.');
    const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
    return String(data).split(',')[1];
   }finally{bitmap.close()}
@@ -63,7 +66,7 @@ export function initProfile(client){
   const file=imageInput.files[0],generation=++previewGeneration,id=user?.id;pendingAvatar=null;
   if(!file){previewAvatar(savedAvatar);return}
   saveProfile.disabled=true;editStatus.textContent='Preparing preview…';
-  try{const image=await prepareAvatar(file);if(generation!==previewGeneration||!user||user.id!==id)return;pendingAvatar=image;previewAvatar(image);editStatus.textContent='Preview ready. Select Save profile to apply it.'}
+  try{const image=await prepareAvatar(file);if(generation!==previewGeneration||!user||user.id!==id)return;pendingAvatar=image;previewAvatar(image);editStatus.textContent='Preview ready. Select Save to apply it.'}
   catch(error){if(generation===previewGeneration&&user?.id===id){imageInput.value='';previewAvatar(savedAvatar);editStatus.textContent=error?.message?.startsWith('Choose a ')||error?.message==='Image dimensions are too large.'?error.message:'Could not read this image. Please try another JPG, PNG or WebP.'}}
   finally{if(generation===previewGeneration&&user?.id===id)saveProfile.disabled=false}
  });
