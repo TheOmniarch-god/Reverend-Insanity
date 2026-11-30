@@ -39,17 +39,19 @@ export function initForum(client){
     const topic=u.searchParams.get('topic'),topicArticle=topic&&/^[a-z0-9-]+$/.test(topic)&&window.OMNIARCH_ARTICLES?.[topic];if(topicArticle){const context=el('p',undefined,'live-forum-topic'),back=el('a','Return to '+topicArticle.t+' →');back.href='/wiki/'+topic+'/';context.append(el('span','Discussing '+topicArticle.t+' · '),back);area.prepend(context)}
     const toolbar=el('div',undefined,'live-forum-toolbar'),sectionTitle=el('div');sectionTitle.append(el('h3','Latest discussions'),el('p','Browse the latest community posts.','live-community-muted'));toolbar.append(sectionTitle);area.append(toolbar);
     const filters=el('nav',undefined,'live-forum-filters');filters.setAttribute('aria-label','Filter discussions');const list=el('div',undefined,'live-forum-list'),empty=el('p','','live-forum-empty');
-    const labels=[['all','All'],['general','General'],['questions','Questions'],['theories','Theories'],['art','Art & creation']];
-    const draw=category=>{list.replaceChildren();for(const p of posts.data.filter(p=>category==='all'||p.category===category)){
+    const labels=[['all','All'],['general','General'],['questions','Questions'],['theories','Theories'],['art','Art & creation']];let category='all',hasMore=posts.data.length===50;
+    const draw=()=>{list.replaceChildren();for(const p of posts.data.filter(p=>category==='all'||p.category===category)){
       const card=el('a',undefined,'live-forum-card'),meta=el('div',undefined,'live-forum-card-meta'),initial=el('span',(p.display_name||'R').trim().slice(0,1).toUpperCase(),'live-forum-initial');
       card.href='/wiki/discussion-center/?post='+encodeURIComponent(p.id);
       meta.append(initial,el('span',p.display_name+' · '+(labels.find(x=>x[0]===p.category)?.[1]||p.category),'live-forum-kicker'));card.append(meta);
       if(p.spoiler)card.append(el('strong','Spoiler post · Open discussion','live-forum-card-title'));else{card.append(el('strong',p.title,'live-forum-card-title'));if(p.body)card.append(el('p',p.body.slice(0,180)+(p.body.length>180?'…':''),'live-forum-excerpt'))}
       card.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();navigate(p.id)});
       list.append(card)
-     }empty.textContent=list.children.length?'':(posts.data.length?'No posts in this category yet.':'No discussions yet. Be the first to start one when posting opens.');};
-    for(const [value,label] of labels){const control=button(label,()=>{filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===control)));draw(value)});control.setAttribute('aria-pressed',String(value==='all'));filters.append(control)}
-    area.append(filters,list,empty);draw('all');if(posts.data.length===50)area.append(el('p','Showing the latest 50 discussions.','live-community-muted'));
+     }empty.textContent=list.children.length?'':(posts.data.length?(hasMore?'No loaded posts in this category. Load older posts to keep browsing.':'No posts in this category yet.'):'No discussions yet. Be the first to start one when posting opens.');};
+    for(const [value,label] of labels){const control=button(label,()=>{filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===control)));category=value;draw()});control.setAttribute('aria-pressed',String(value==='all'));filters.append(control)}
+    const pageStatus=el('p','','live-community-status');pageStatus.setAttribute('role','status');
+    const more=button('Load older posts',async()=>{const last=posts.data[posts.data.length-1];if(!last||!/^\d{4}-\d\d-\d\dT[0-9:.+Z-]+$/.test(last.created_at)||!/^[0-9a-f-]{36}$/i.test(last.id)){pageStatus.textContent='Could not load older posts.';return}more.disabled=true;pageStatus.textContent='Loading…';try{const result=await client.from('community_discussions').select('id,display_name,title,body,category,spoiler,created_at').or('created_at.lt.'+last.created_at+',and(created_at.eq.'+last.created_at+',id.lt.'+last.id+')').order('created_at',{ascending:false}).order('id',{ascending:false}).limit(50);if(!live())return;if(result.error)throw result.error;const seen=new Set(posts.data.map(p=>p.id));posts.data.push(...result.data.filter(p=>!seen.has(p.id)));hasMore=result.data.length===50;more.hidden=!hasMore;pageStatus.textContent='';draw()}catch{if(live())pageStatus.textContent='Could not load older posts. Please try again.'}finally{if(live())more.disabled=false}});more.hidden=!hasMore;
+    area.append(filters,list,empty,more,pageStatus);draw();
    }
    if(user)moderation(area,live);
    if(id&&status.data!==true)area.append(el('p','On-site posting is not available yet. Image support and moderation are being prepared.','live-forum-notice'));

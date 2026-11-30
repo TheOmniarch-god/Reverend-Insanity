@@ -1,0 +1,24 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),{PGlite}=require('@electric-sql/pglite');
+(async()=>{const db=new PGlite();try{
+ await db.exec(`create role anon nologin;create role authenticated nologin;create role service_role nologin;create schema auth;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to anon,authenticated;`);
+ for(const f of ['001_read_only_pilot.sql','002_comment_actions.sql','003_comment_replies.sql','004_discussion_center.sql','005_image_reservations.sql','006_image_gateway.sql','011_image_retry.sql','012_moderator_posting_pilot.sql'])await db.exec(fs.readFileSync('community/migrations/'+f,'utf8'));
+ const mod='11111111-1111-1111-1111-111111111111',other='22222222-2222-2222-2222-222222222222',draft='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+ await db.exec(`insert into community_private.moderators(user_id) values('${mod}');update community_private.settings set writes_enabled=true,forum_enabled=true,images_enabled=true;set role authenticated;select set_config('request.jwt.claim.sub','${other}',false)`);
+ assert.equal((await db.query('select community_forum_write_status() as ok')).rows[0].ok,false);
+ await assert.rejects(db.query(`select community_reply_discussion('${draft}','n','body',false)`),/unavailable/i);
+ await assert.rejects(db.query(`select community_post_comment('page','n','body',false)`),/unavailable/i);
+ await assert.rejects(db.query(`select community_report_discussion('discussion','${draft}','reason')`),/unavailable/i);
+ await db.exec('reset role;set role service_role');
+ await assert.rejects(db.query(`select * from community_reserve_image('${other}','${draft}',1::smallint)`),/invalid upload|unavailable/i);
+ await assert.rejects(db.query(`select community_publish_discussion('${other}','${draft}','n','t','body','general',false)`),/unavailable/i);
+ const img=(await db.query(`select * from community_reserve_image('${mod}','${draft}',1::smallint)`)).rows[0];await db.query(`select community_store_image('${mod}','${img.upload_id}',100,10,10)`);
+ const post=(await db.query(`select community_publish_discussion('${mod}','${draft}','n','t','body','general',false) as id`)).rows[0].id;
+ await db.exec(`reset role;set role authenticated;select set_config('request.jwt.claim.sub','${mod}',false)`);
+ assert.equal((await db.query('select community_forum_write_status() as ok')).rows[0].ok,true);
+ await db.query(`select community_reply_discussion('${post}','n','reply',false)`);
+ await db.exec(`select set_config('request.jwt.claim.sub','${other}',false)`);await assert.rejects(db.query(`select community_reply_discussion('${post}','n','reply',false)`),/unavailable/i);
+ await db.exec('reset role;update community_private.settings set posting_pilot_only=false;set role authenticated');assert.equal((await db.query('select community_forum_write_status() as ok')).rows[0].ok,true);
+ await db.query(`select community_reply_discussion('${post}','n','reply',false)`);
+ console.log('PASS: moderator-only image posting and reply permissions, regular users blocked until public mode');
+ }finally{await db.close()}})().catch(e=>{console.error(e);process.exitCode=1});
