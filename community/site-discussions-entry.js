@@ -5,7 +5,7 @@ export function initForum(client){
  const releaseImages=()=>{for(const image of activeImages)URL.revokeObjectURL(image.url);activeImages=[]};
  const el=(tag,text,cls)=>{let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
  const button=(text,action)=>{let n=el('button',text,'live-community-button');n.type='button';n.addEventListener('click',action);return n};
- const navigate=id=>{let u=new URL(location.href);if(id)u.searchParams.set('post',id);else u.searchParams.delete('post');history.pushState(null,'',u.pathname+u.search);window.dispatchEvent(new Event('route'))};
+ const navigate=id=>{let u=new URL(location.href);u.searchParams.delete('compose');if(id)u.searchParams.set('post',id);else u.searchParams.delete('post');history.pushState(null,'',u.pathname+u.search);window.dispatchEvent(new Event('route'))};
  async function mount(){
   const n=++generation;releaseImages();if(!/^\/wiki\/discussion-center\/?$/.test(location.pathname))return;
   const host=document.querySelector('.discussion-hub');if(!host)return;
@@ -27,21 +27,25 @@ export function initForum(client){
     if(!replies.data.length)replySection.append(el('p','No replies yet.','live-community-muted'));
     for(const reply of replies.data){let card=el('article',undefined,'live-community-comment');card.append(el('strong',reply.display_name));const body=el('p',reply.body,'live-community-body');if(reply.spoiler){let d=el('details');d.append(el('summary','Spoiler · reveal reply'),body);card.append(d)}else card.append(body);if(user&&status.data)card.append(reportButton('reply',reply.id));replySection.append(card)}
     if(user&&status.data)replySection.append(composer('reply',id,()=>mount(),user));
+   }else if(u.searchParams.get('compose')==='1'){
+    const back=el('a','← All discussions','live-forum-back');back.href='/wiki/discussion-center/';area.append(back);
+    if(status.data!==true)area.append(el('p','On-site posting is not available yet. Image support and moderation are being prepared.','live-forum-notice'));
+    else if(!user){const sign=button('Sign in to post',async()=>{const r=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.search}});if(r.error&&live())area.append(el('p','Sign-in is unavailable.','live-community-status'))});area.append(sign)}
+    else{const compose=el('section',undefined,'live-forum-compose');compose.append(el('h3','Create a post'),el('p','Share a question, theory or artwork with the community.','live-community-muted'),composer('post',null,()=>mount(),user));area.append(compose)}
    }else{
     const posts=await client.from('community_discussions').select('id,display_name,title,body,category,spoiler,created_at').order('created_at',{ascending:false}).order('id',{ascending:false}).limit(50);if(!live())return;if(posts.error)throw posts.error;
-    const start=button('Start a Discourse',()=>{if(!user)return;compose.hidden=!compose.hidden;start.setAttribute('aria-expanded',String(!compose.hidden));if(!compose.hidden)compose.querySelector('input').focus()});start.classList.add('live-forum-start');head.append(start);
-    const compose=el('section',undefined,'live-forum-compose');compose.hidden=true;compose.id='discussion-compose';
-    if(status.data!==true){start.disabled=true;area.append(el('p','On-site posting is not available yet. Image support and moderation are being prepared.','live-forum-notice'))}
-    else if(!user){start.textContent='Sign in to post';start.addEventListener('click',async()=>{const r=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.search}});if(r.error&&live())area.prepend(el('p','Sign-in is unavailable.','live-community-status'))});}
-    else{start.setAttribute('aria-controls',compose.id);start.setAttribute('aria-expanded','false');compose.append(el('h3','Create a post'),el('p','Share a question, theory or artwork with the community.','live-community-muted'),composer('post',null,()=>mount(),user));area.append(compose)}
+    const start=el('a','Start a Discourse','live-community-button live-forum-start');const composeUrl=new URL(location.href);composeUrl.searchParams.set('compose','1');start.href=composeUrl.pathname+composeUrl.search;head.append(start);
+    if(status.data!==true){start.setAttribute('aria-disabled','true');start.addEventListener('click',event=>event.preventDefault());area.append(el('p','On-site posting is not available yet. Image support and moderation are being prepared.','live-forum-notice'))}
     const topic=u.searchParams.get('topic'),topicArticle=topic&&/^[a-z0-9-]+$/.test(topic)&&window.OMNIARCH_ARTICLES?.[topic];if(topicArticle){const context=el('p',undefined,'live-forum-topic'),back=el('a','Return to '+topicArticle.t+' →');back.href='/wiki/'+topic+'/';context.append(el('span','Discussing '+topicArticle.t+' · '),back);area.prepend(context)}
     const toolbar=el('div',undefined,'live-forum-toolbar'),sectionTitle=el('div');sectionTitle.append(el('h3','Latest discussions'),el('p','Browse the latest community posts.','live-community-muted'));toolbar.append(sectionTitle);area.append(toolbar);
     const filters=el('nav',undefined,'live-forum-filters');filters.setAttribute('aria-label','Filter discussions');const list=el('div',undefined,'live-forum-list'),empty=el('p','','live-forum-empty');
     const labels=[['all','All'],['general','General'],['questions','Questions'],['theories','Theories'],['art','Art & creation']];
     const draw=category=>{list.replaceChildren();for(const p of posts.data.filter(p=>category==='all'||p.category===category)){
-      const card=el('article',undefined,'live-forum-card'),meta=el('div',undefined,'live-forum-card-meta'),initial=el('span',(p.display_name||'R').trim().slice(0,1).toUpperCase(),'live-forum-initial');
+      const card=el('a',undefined,'live-forum-card'),meta=el('div',undefined,'live-forum-card-meta'),initial=el('span',(p.display_name||'R').trim().slice(0,1).toUpperCase(),'live-forum-initial');
+      card.href='/wiki/discussion-center/?post='+encodeURIComponent(p.id);
       meta.append(initial,el('span',p.display_name+' · '+(labels.find(x=>x[0]===p.category)?.[1]||p.category),'live-forum-kicker'));card.append(meta);
-      if(p.spoiler){const details=el('details');details.append(el('summary','Spoiler post · reveal title'),button(p.title,()=>navigate(p.id)));card.append(details)}else{card.append(button(p.title,()=>navigate(p.id)));if(p.body)card.append(el('p',p.body.slice(0,180)+(p.body.length>180?'…':''),'live-forum-excerpt'))}
+      if(p.spoiler)card.append(el('strong','Spoiler post · Open discussion','live-forum-card-title'));else{card.append(el('strong',p.title,'live-forum-card-title'));if(p.body)card.append(el('p',p.body.slice(0,180)+(p.body.length>180?'…':''),'live-forum-excerpt'))}
+      card.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();navigate(p.id)});
       list.append(card)
      }empty.textContent=list.children.length?'':(posts.data.length?'No posts in this category yet.':'No discussions yet. Be the first to start one when posting opens.');};
     for(const [value,label] of labels){const control=button(label,()=>{filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===control)));draw(value)});control.setAttribute('aria-pressed',String(value==='all'));filters.append(control)}
