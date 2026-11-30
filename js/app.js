@@ -461,11 +461,11 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var updated=d.updatedAt?new Date(d.updatedAt):null;
     var updatedLabel=updated && !isNaN(updated)?updated.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'recently';
     var featuredCredit=f.creator||f.channel||'纵横AIGC';
-    return '<div class="editorial-heading"><div><span class="editorial-section-kicker">THE COMMUNITY EDIT</span><h2 id="watch-title">Watch &amp; discover<span>.</span></h2></div></div><p class="editorial-disclaimer">The latest fan-made donghua update, The Omniarch’s picks, and what the wider community is watching — a rotating selection, not the full list. Updated automatically roughly every day. The worldbuilding reference, translation and lore write-ups across this site are The Omniarch’s own; each video below keeps its own creator credit.</p>'
+    return '<div class="editorial-heading"><div><h2 id="watch-title">Watch &amp; discover<span>.</span></h2></div></div><p class="editorial-disclaimer">Fan-made donghua and community videos, including The Omniarch’s picks. The Omniarch maintains this site’s worldbuilding reference, translation and lore write-ups; video creators are credited individually.</p>'
       +'<div class="editorial-watch"><div class="watch-player" id="donghua-video"><img src="'+esc(f.thumbnail||'')+'" alt="" loading="lazy" onerror="this.hidden=true"><button type="button" id="play-donghua" data-video-id="'+esc(f.id)+'" aria-label="Play '+esc(f.title)+' on YouTube"><span aria-hidden="true">▶</span> Play episode</button></div><div class="watch-copy"><span class="editorial-kicker">LATEST EPISODE</span><h3>'+esc(f.title)+'</h3><p>Watch the latest fan-made episode. Animation by '+esc(featuredCredit)+'; contains AI-generated content.</p>'+(f.playlistUrl?'<div class="editorial-actions"><a class="ed-button ed-button-light" href="'+esc(f.playlistUrl)+'" target="_blank" rel="noopener noreferrer">View the playlist ↗</a></div>':'')+'<small>Spoilers beyond the first 11 chapters · Not an official adaptation</small></div><span class="watch-credit">Credit: '+esc(featuredCredit)+' · Fallback art: 轮回画室丶不修</span></div>'
       +(cards?'<div class="donghua-track" tabindex="0" aria-label="More Gu Zhen Ren videos, scrollable"><div class="donghua-track-inner">'+cards+cards+'</div></div>':'')
       +(poolCount?'<div class="donghua-more"><a class="donghua-see-more" id="donghua-see-more" href="/wiki/videos/">See more <span aria-hidden="true">→</span></a></div>':'')
-      +'<p class="donghua-carousel-note">Community videos are independently produced and surfaced from YouTube search; inclusion is not an endorsement or a confirmed affiliation. Last updated '+esc(updatedLabel)+'.</p>';
+      +'<p class="donghua-carousel-note">Videos are independently produced; inclusion does not imply affiliation or endorsement. Last updated '+esc(updatedLabel)+'.</p>';
   }
   window.renderDonghuaCarouselHTML = renderDonghuaCarouselHTML;
   // The dedicated page behind "See all videos" (/wiki/videos/, index:"donghua-videos"
@@ -478,10 +478,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(!pool.length) return '<p class="stub-note">No videos yet. Check back soon.</p>';
     var updated=d&&d.updatedAt?new Date(d.updatedAt):null;
     var updatedLabel=updated && !isNaN(updated)?updated.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'recently';
-    return '<div class="editorial-heading"><div><span class="editorial-section-kicker">THE COMMUNITY EDIT</span><h2>Trending Reverend Insanity videos<span>.</span></h2></div></div>'
-      +'<p class="editorial-disclaimer">Fan-made donghua episodes, AI animation, edits, chapter recaps, audiobooks and analysis videos about Gu Zhen Ren and Reverend Insanity, '+pool.length+' tracked so far and refreshed every few days. The worldbuilding reference, translation and lore write-ups across this site are The Omniarch’s own; each video below keeps its own creator credit, and inclusion here is not an endorsement or a confirmed affiliation.</p>'
+    return '<div class="editorial-heading"><div><h2>Trending Reverend Insanity videos<span>.</span></h2></div></div>'
+      +'<p class="editorial-disclaimer">Fan-made donghua, animation, edits, recaps, audiobooks and analysis. '+pool.length+' videos tracked. The Omniarch maintains this site’s worldbuilding reference, translation and lore write-ups; video creators are credited individually. Inclusion does not imply affiliation or endorsement.</p>'
       +'<div class="donghua-trending-grid donghua-portal-grid">'+pool.map(donghuaCardHTML).join('')+'</div>'
-      +'<p class="donghua-carousel-note">Community videos are independently produced and surfaced from YouTube search. The pool refreshes every few days as new videos are found. Last updated '+esc(updatedLabel)+'.</p>';
+      +'<p class="donghua-carousel-note">Videos are independently produced and found through YouTube search. Last updated '+esc(updatedLabel)+'.</p>';
   }
   window.renderDonghuaVideosPortal = renderDonghuaVideosPortal;
   // The main index is a curated door into the story, not a gallery-file dump.

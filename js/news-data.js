@@ -420,6 +420,6 @@ window.OMNIARCH_NEWS = [
     k: 'Index',
     ib: [], see: [], cat: [],
     index: 'news-portal',
-    b: ['Dispatches, investigations and long reads from the encyclopedia desk: misattributed fan art, community mix-ups, and anything else about Reverend Insanity\u2019s fandom worth a proper writeup.']
+    b: ['Posts about Gu Zhen Ren, fan art and the community.']
   };
 })();
