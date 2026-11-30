@@ -276,26 +276,81 @@ def fit_contain(im, box_w, box_h):
     return im.resize((nw, nh), Image.LANCZOS)
 
 
+def cover_crop(im, w, h):
+    """Scale + centre-crop an image to exactly fill a w x h box, cropping
+    the overflow (as CSS `object-fit: cover` / `background-size: cover`)."""
+    ratio = max(w / im.width, h / im.height)
+    nw, nh = max(1, round(im.width * ratio)), max(1, round(im.height * ratio))
+    im2 = im.resize((nw, nh), Image.LANCZOS)
+    x0, y0 = (nw - w) // 2, (nh - h) // 2
+    return im2.crop((x0, y0, x0 + w, y0 + h))
+
+
+def horizontal_scrim(img, x_start, color, max_alpha):
+    """Darken the card from x_start to the right edge with a left-to-right
+    gradient, so text stays legible over any artwork colour/brightness."""
+    w, h = img.size
+    mask = Image.new('L', (w, h), 0)
+    row = []
+    for x in range(w):
+        if x <= x_start:
+            a = 0
+        else:
+            t = min(1.0, (x - x_start) / (w * 0.22))
+            a = int(max_alpha * (t ** 1.4))
+        row.append(a)
+    grad = Image.new('L', (w, 1))
+    grad.putdata(row)
+    mask.paste(grad.resize((w, h)))
+    dark = Image.new('RGB', (w, h), color)
+    return Image.composite(dark, img, mask)
+
+
+def build_artwork_backdrop(art):
+    """Full-bleed backdrop: the artwork itself, blurred and dimmed, so its
+    own colours set the mood instead of a generic gradient — this is also
+    what quietly neutralises a stark white sketch canvas, since a blurred,
+    heavily dimmed white field just reads as a soft dark-grey wash."""
+    bg = cover_crop(art, CARD_W, CARD_H)
+    bg = bg.filter(ImageFilter.GaussianBlur(54))
+    dark = Image.new('RGB', bg.size, (6, 5, 7))
+    bg = Image.blend(bg, dark, 0.66)
+    bg = vignette(bg, 0.4)
+    bg = horizontal_scrim(bg, 540, (5, 4, 6), 150)
+    return bg
+
+
+def squircle_mask(size, radius_frac=0.24):
+    mask = Image.new('L', (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=int(size * radius_frac), fill=255)
+    return mask.filter(ImageFilter.GaussianBlur(1))
+
+
 def build_artwork_card(image_path, title, artist_name):
-    img, draw = base_card()
-
-    # Picture mat on the left half.
-    mat_x0, mat_y0, mat_x1, mat_y1 = 50, 50, 620, CARD_H - 50
     art = Image.open(image_path).convert('RGB')
-    fitted = fit_contain(art, mat_x1 - mat_x0 - 28, mat_y1 - mat_y0 - 28)
-    fx = mat_x0 + 14 + (mat_x1 - mat_x0 - 28 - fitted.width) // 2
-    fy = mat_y0 + 14 + (mat_y1 - mat_y0 - 28 - fitted.height) // 2
-    # subtle backing panel behind the artwork so any transparency/odd aspect
-    # still reads as a deliberately matted picture.
-    draw.rectangle([mat_x0, mat_y0, mat_x1, mat_y1], fill=(14, 13, 16))
-    img.paste(fitted, (fx, fy))
+    img = build_artwork_backdrop(art)
     draw = ImageDraw.Draw(img)
-    draw.rectangle([mat_x0, mat_y0, mat_x1, mat_y1], outline=GOLD_DIM, width=2)
-    draw.rectangle([fx - 2, fy - 2, fx + fitted.width + 2, fy + fitted.height + 2], outline=GOLD, width=1)
 
-    # Text panel on the right.
-    panel_x = 660
-    panel_w = CARD_W - 50 - panel_x
+    # Sharp artwork thumbnail, cropped to a square and masked into a squircle,
+    # set on the left over its own blurred backdrop.
+    sq_size = 420
+    sq_x, sq_y = 70, (CARD_H - sq_size) // 2
+    thumb = cover_crop(art, sq_size, sq_size)
+    mask = squircle_mask(sq_size)
+    shadow = Image.new('RGBA', (CARD_W, CARD_H), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle(
+        [sq_x - 6, sq_y + 14, sq_x + sq_size + 6, sq_y + sq_size + 26],
+        radius=int(sq_size * 0.24), fill=(0, 0, 0, 150))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(22))
+    img.paste(Image.new('RGB', img.size, (0, 0, 0)), (0, 0), shadow.split()[3])
+    img.paste(thumb, (sq_x, sq_y), mask)
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle([sq_x, sq_y, sq_x + sq_size, sq_y + sq_size],
+                            radius=int(sq_size * 0.24), outline=GOLD, width=3)
+
+    # Text panel on the right, over the dimmed/scrimmed backdrop.
+    panel_x = 560
+    panel_w = CARD_W - 60 - panel_x
     kicker = 'GU ZHEN REN ENCYCLOPEDIA'
     kf = F.sans_semibold(17)
     draw_mixed_line(draw, (panel_x, 96), kicker, kf, kf, GOLD_DIM, letter_spacing=2)
@@ -308,11 +363,16 @@ def build_artwork_card(image_path, title, artist_name):
         draw_mixed_line(draw, (panel_x, ty), line, title_latin, title_cjk, CREAM)
         ty += 58
 
-    artist_latin = F.sans_semibold(27)
-    artist_cjk = F.cjk_regular(27)
-    credit = 'by ' + artist_name
-    credit_lines = wrap_mixed(draw, credit, artist_latin, artist_cjk, panel_w, 1)
-    draw_mixed_line(draw, (panel_x, ty + 20), credit_lines[0] if credit_lines else credit, artist_latin, artist_cjk, GOLD)
+    # Artist credit reads as its own small editorial block — a quiet label
+    # above a bold name — so a Chinese name carries the same visual weight
+    # as a Latin one instead of looking thin next to a bold "by".
+    label_f = F.sans_semibold(15)
+    draw_mixed_line(draw, (panel_x, ty + 22), 'ARTWORK BY', label_f, label_f, GOLD_DIM, letter_spacing=2)
+
+    artist_latin = F.serif_bold(30)
+    artist_cjk = F.cjk_bold(27)
+    credit_lines = wrap_mixed(draw, artist_name, artist_latin, artist_cjk, panel_w, 1)
+    draw_mixed_line(draw, (panel_x, ty + 50), credit_lines[0] if credit_lines else artist_name, artist_latin, artist_cjk, GOLD_BRIGHT)
 
     draw.line([(panel_x, CARD_H - 96), (panel_x + 64, CARD_H - 96)], fill=GOLD_DIM, width=2)
     domain = 'reverendinsanity.com.ng'
