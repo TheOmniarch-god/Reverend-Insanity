@@ -2,13 +2,17 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{PGlite}=require('@electric-sql/pglite');
 (async()=>{const db=new PGlite();try{
  await db.exec(`create role anon nologin;create role authenticated nologin;create role service_role nologin;create schema auth;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to anon,authenticated;`);
- for(const f of ['001_read_only_pilot.sql','002_comment_actions.sql','003_comment_replies.sql','004_discussion_center.sql','005_image_reservations.sql','006_image_gateway.sql'])await db.exec(fs.readFileSync('community/migrations/'+f,'utf8'));
+ for(const f of ['001_read_only_pilot.sql','002_comment_actions.sql','003_comment_replies.sql','004_discussion_center.sql','005_image_reservations.sql','006_image_gateway.sql','011_image_retry.sql'])await db.exec(fs.readFileSync('community/migrations/'+f,'utf8'));
  const owner='11111111-1111-1111-1111-111111111111',other='22222222-2222-2222-2222-222222222222',draft='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',moderator='33333333-3333-3333-3333-333333333333';
  await db.exec('update community_private.settings set writes_enabled=true,forum_enabled=true,images_enabled=true;set role authenticated');
  await assert.rejects(db.query("select community_create_discussion('n','t','body','art',false)"),/permission denied/i);
  await assert.rejects(db.query(`select * from community_reserve_image('${owner}','${draft}',1::smallint)`),/permission denied/i);
  await db.exec('reset role;set role service_role');
+ const failed=(await db.query(`select * from community_reserve_image('${owner}','${draft}',1::smallint)`)).rows[0];
+ await db.query(`select community_discard_image('${owner}','${failed.upload_id}')`);
+ await db.query(`select community_purge_image('${owner}','${failed.upload_id}')`);
  const img=(await db.query(`select * from community_reserve_image('${owner}','${draft}',1::smallint)`)).rows[0];
+ assert.notEqual(img.upload_id,failed.upload_id); assert.equal(img.upload_state,'new');
  await assert.rejects(db.query(`select community_publish_discussion('${owner}','${draft}','n','t','body','art',false)`),/Draft unavailable/i);
  await assert.rejects(db.query(`select community_store_image('${other}','${img.upload_id}',100,10,10)`),/unavailable/i);
  await db.query(`select community_store_image('${owner}','${img.upload_id}',100,10,10)`);
