@@ -3135,16 +3135,6 @@
       "ai": false
     },
     {
-      "id": "artist-259",
-      "name": "少爷佳",
-      "folderName": "Rednote import: 少爷佳",
-      "bucket": "0",
-      "tier": "Low",
-      "folderId": null,
-      "evidence": "Rednote (Xiaohongshu) import 2026-11-29; downloaded via XHS-Downloader from share links the user provided.",
-      "ai": false
-    },
-    {
       "id": "artist-263",
       "name": "你是攻是受",
       "folderName": "Rednote import: 你是攻是受",
@@ -44417,8 +44407,7 @@
         "scenes"
       ],
       "subjects": [
-        "Bai Ning Bing",
-        "Gu Yue Qing Shu"
+        "Bai Ning Bing"
       ],
       "format": "illustration",
       "volume": null,
@@ -44451,8 +44440,7 @@
         "scenes"
       ],
       "subjects": [
-        "Bai Ning Bing",
-        "Gu Yue Qing Shu"
+        "A battle, part 2"
       ],
       "format": "illustration",
       "volume": null,
@@ -144974,7 +144962,7 @@
       "id": "art-380c55894ecb9276",
       "title": "I'm Called Black Soil (1/2)",
       "originalFilename": "2026-11-17_11.25.13_少爷佳_俺叫黑土_1.jpeg",
-      "artist": "artist-259",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
@@ -145005,7 +144993,7 @@
       "id": "art-c540f7ae3ff630e6",
       "title": "I'm Called Black Soil (2/2)",
       "originalFilename": "2026-11-17_11.25.13_少爷佳_俺叫黑土_2.jpeg",
-      "artist": "artist-259",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
@@ -145036,7 +145024,7 @@
       "id": "art-aa6d5f4f9d991603",
       "title": "Looking Down at the World (1/3)",
       "originalFilename": "2026-10-16_16.42.37_少爷佳_俯世_1.jpeg",
-      "artist": "artist-259",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
@@ -145068,7 +145056,7 @@
       "id": "art-523d523a3bca6a60",
       "title": "Looking Down at the World (2/3)",
       "originalFilename": "2026-10-16_16.42.37_少爷佳_俯世_2.jpeg",
-      "artist": "artist-259",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
@@ -145100,7 +145088,7 @@
       "id": "art-c36616528a844ea4",
       "title": "Looking Down at the World (3/3)",
       "originalFilename": "2026-10-16_16.42.37_少爷佳_俯世_3.jpeg",
-      "artist": "artist-259",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
@@ -145132,7 +145120,7 @@
       "id": "art-298a08354c98d2b0",
       "title": "Not Quite an Immortal's Grace, Nor a Crane's Bones (1/2)",
       "originalFilename": "2026-11-22_07.22.54_少爷佳_不然神仙姿_不尔燕鹤骨_1.jpeg",
-      "artist": "artist-259",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
@@ -145163,7 +145151,7 @@
       "id": "art-4116b56a165b4c33",
       "title": "Not Quite an Immortal's Grace, Nor a Crane's Bones (2/2)",
       "originalFilename": "2026-11-22_07.22.54_少爷佳_不然神仙姿_不尔燕鹤骨_2.jpeg",
-      "artist": "artist-259",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
@@ -145194,7 +145182,7 @@
       "id": "art-7a4367858786990b",
       "title": "Twin Blossoms (1/2)",
       "originalFilename": "2026-11-11_03.48.29_少爷佳_并蒂_1.jpeg",
-      "artist": "artist-259",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
@@ -145226,7 +145214,7 @@
       "id": "art-b7f5d0de0fe2f8f3",
       "title": "Twin Blossoms (2/2)",
       "originalFilename": "2026-11-11_03.48.29_少爷佳_并蒂_2.jpeg",
-      "artist": "artist-259",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
