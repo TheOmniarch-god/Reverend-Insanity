@@ -6,6 +6,10 @@ const {chromium}=require('playwright-core'),binary=require('@sparticuz/chromium'
   await page.setViewportSize({width,height:850});await page.goto('http://127.0.0.1:8000/');
   assert.equal(await page.locator('.template-navpill a[href^="/wiki/articles"]').count(),0);
   assert.equal(await page.locator('#home-news-title').textContent(),'Featured Posts');
+  const titleLayout=await page.locator('#home-news-title').evaluate(el=>{const section=el.closest('.home-news').getBoundingClientRect(),title=el.getBoundingClientRect();return {offset:Math.abs((title.left+title.right-section.left-section.right)/2),font:getComputedStyle(el).fontFamily}});
+  assert(titleLayout.offset<2,`heading is centered at ${width}px`);assert(/Poppins/i.test(titleLayout.font),'heading uses Poppins');
+  assert(/Poppins/i.test(await page.locator('.home-news-grid .news-card h3').first().evaluate(el=>getComputedStyle(el).fontFamily)),'post titles use Poppins');
+  assert.equal(await page.locator('.home-news-heading .home-eyebrow').count(),0,'no unnecessary desk label');
   assert.equal(await page.locator('.home-news-grid .news-card').count(),4,'four published post cards on homepage');
   assert.equal(await page.evaluate(()=>window.OMNIARCH_NEWS.length),7,'seven unique editorial stories');
   assert.equal(await page.locator('.home-news-grid .news-card a').count(),0,'no nested links');
