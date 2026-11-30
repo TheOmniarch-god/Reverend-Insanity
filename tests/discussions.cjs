@@ -16,10 +16,10 @@ const binary=require('@sparticuz/chromium').default;
    await page.locator('#page-tools [data-act="share"]').click();assert((await page.evaluate(()=>window.copiedLinks.at(-1))).endsWith('/wiki/fang-yuan/'));
    await page.locator('#page-tools [data-act="talk"]').click();
    assert.equal(await page.locator('#wiki-title').textContent(),'Discussion Center');
-   assert.equal(await page.locator('.discussion-context h2').textContent(),'Fang Yuan');
-   await page.locator('.discussion-copy').click();assert((await page.evaluate(()=>window.copiedLinks.at(-1))).endsWith('/wiki/fang-yuan/'));
-   assert.equal(await page.locator('.discussion-card').count(),2);
-   assert((await page.locator('.discussion-notes').innerText()).includes('not available yet'));
+   assert.equal(new URL(page.url()).searchParams.get('topic'),'fang-yuan');
+   assert.equal(await page.locator('.discussion-hub').count(),1);
+   assert((await page.locator('.discussion-hub').innerText()).includes('Discussion Center'));
+   assert.equal(await page.locator('.discussion-card').count(),0, 'external communities do not replace on-site discussions');
    assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width,`${width} discussion center overflows`);
   }
   console.log('PASS: page sharing, contextual discussion links and responsive community hub');
