@@ -28,6 +28,13 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install Pillow
+        # The only external dependency in the export: scripts/build-share-cards.py
+        # uses it to render per-artwork Open Graph share cards. See DEPLOY.md.
+        # --break-system-packages accommodates runner images with PEP 668
+        # "externally managed" system Python; it is a no-op otherwise.
+        run: pip install --quiet --break-system-packages Pillow==13.0.0 || pip install --quiet Pillow==13.0.0
+
       - name: Export public files
         working-directory: source
         run: |
