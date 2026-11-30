@@ -1,4 +1,4 @@
-// A single account menu backed by the same Supabase client as the discussions.
+// Account page and compact sidebar card, backed by the same Supabase client as discussions.
 export function initProfile(client){
  const trigger=document.getElementById('rail-profile'),panel=document.getElementById('profile-panel');
  if(!trigger||!panel)return;
@@ -8,25 +8,64 @@ export function initProfile(client){
  const notifications=document.getElementById('profile-notifications'),notificationItems=document.getElementById('profile-notification-items'),notificationStatus=document.getElementById('profile-notification-status');
  const contributions=document.getElementById('profile-contributions'),contributionItems=document.getElementById('profile-contribution-items'),contributionStatus=document.getElementById('profile-contribution-status');
  let user=null,ready=false,draftRevision=0,toolGeneration=0,draftLoaded=false;
+ const quick=document.getElementById('account-quick'),quickName=document.getElementById('account-quick-name'),quickStatus=document.getElementById('account-quick-status'),quickAvatar=document.getElementById('account-quick-avatar'),imageInput=document.getElementById('profile-image'),removeImage=document.getElementById('profile-image-remove');
+ let avatarGeneration=0;
+ function paintAvatar(encoded){
+  const valid=typeof encoded==='string'&&encoded.length<=87384&&/^[A-Za-z0-9+/]+={0,2}$/.test(encoded);
+  const url=valid?'url("data:image/webp;base64,'+encoded+'")':'';
+  avatar.style.backgroundImage=url;quickAvatar.style.backgroundImage=url;
+  panel.querySelector('.profile-panel-intro').style.setProperty('--account-cover',url||'none');
+  const letter=user?Array.from(heading.textContent.trim())[0]?.toUpperCase()||'G':'G';
+  avatar.textContent=valid?'':letter;quickAvatar.textContent=valid?'':letter;
+ }
+ async function refreshAvatar(){
+  const generation=++avatarGeneration,id=user?.id;paintAvatar(null);if(!id)return;
+  try{const r=await client.rpc('community_avatar_get');if(r.error)throw r.error;if(generation===avatarGeneration&&user?.id===id)paintAvatar(r.data)}catch{if(generation===avatarGeneration&&user?.id===id)editStatus.textContent='Profile image could not be loaded.'}
+ }
+ async function prepareAvatar(file){
+  if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size===0||file.size>5*1024*1024)throw Error('Choose a JPG, PNG or WebP image under 5 MB.');
+  const bitmap=await createImageBitmap(file);try{
+   if(!bitmap.width||!bitmap.height||bitmap.width*bitmap.height>20000000)throw Error('Image dimensions are too large.');
+   const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image processing is unavailable.');
+   const side=Math.min(bitmap.width,bitmap.height);ctx.drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,256,256);
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.8));if(!blob||blob.type!=='image/webp'||blob.size>65536)throw Error('Image could not be compressed.');
+   const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
+   return String(data).split(',')[1];
+  }finally{bitmap.close()}
+ }
+
  function show(session){
   const next=session?.user||null,accountChanged=user?.id!==next?.id;user=next;ready=true;action.disabled=false;status.textContent='';
   memberLinks.hidden=!user;if(accountChanged){toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();notificationStatus.textContent='';contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
   if(user){const raw=user.user_metadata?.display_name||user.user_metadata?.full_name||user.user_metadata?.name;nameInput.value=typeof raw==='string'?raw.slice(0,80):'';heading.textContent=typeof raw==='string'&&raw.trim()?raw.trim().slice(0,80):'Signed in';description.textContent='Your Google account is connected.';action.textContent='Sign out';}
   else{heading.textContent='Welcome, reader';description.textContent='Sign in to access your account tools.';action.textContent='Continue with Google';}
-  avatar.textContent=user?Array.from(heading.textContent.trim())[0]?.toUpperCase()||'G':'G';
+  quickName.textContent=heading.textContent;quickStatus.textContent=user?'Signed in':'Sign in to access your tools';
+  if(accountChanged)refreshAvatar();else if(!user)paintAvatar(null);
+  if(user)openSection();
  }
  // Remember the page the reader came from for the watchlist shortcut.
  let previousPath=null;try{previousPath=sessionStorage.getItem('account-previous-page')}catch{}
  if(!/^\/wiki\/(?!account\/)[a-z0-9-]{1,160}\/$/.test(previousPath||''))previousPath=null;
- trigger.addEventListener('click',()=>{const path=location.pathname;if(/^\/wiki\/[a-z0-9-]{1,160}\/?$/.test(path)&&!/^\/wiki\/account\/?$/.test(path)){previousPath=path.replace(/\/?$/,'/');try{sessionStorage.setItem('account-previous-page',previousPath)}catch{}};});
+ function closeQuick(){quick.hidden=true;trigger.setAttribute('aria-expanded','false')}
+ trigger.addEventListener('click',()=>{const path=location.pathname;if(/^\/wiki\/[a-z0-9-]{1,160}\/?$/.test(path)&&!/^\/wiki\/account\/?$/.test(path)){previousPath=path.replace(/\/?$/,'/');try{sessionStorage.setItem('account-previous-page',previousPath)}catch{}} quick.hidden=!quick.hidden;trigger.setAttribute('aria-expanded',String(!quick.hidden));});
+ document.addEventListener('click',event=>{if(!quick.hidden&&!quick.contains(event.target)&&!trigger.contains(event.target))closeQuick()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!quick.hidden){closeQuick();trigger.focus()}});
+ quick.addEventListener('click',event=>{if(event.target.closest('a'))closeQuick()});
+ function openSection(){const name=new URLSearchParams(location.search).get('section');if(location.pathname.replace(/\/+$/,'')!=='/wiki/account'||!['notifications','watchlist','sandbox','contributions'].includes(name))return;const section=document.getElementById('profile-'+name);if(section&&!memberLinks.hidden)section.open=true}
+ window.addEventListener('route',openSection);
+
  document.getElementById('profile-preferences').addEventListener('click',event=>{event.stopPropagation();document.getElementById('rail-gear').click()});
  editForm.addEventListener('submit',async event=>{
   event.preventDefault();const name=nameInput.value.trim();if(!user||!name)return;
   const accountId=user.id,save=editForm.querySelector('button');save.disabled=true;editStatus.textContent='Saving…';
   try{const result=await client.auth.updateUser({data:{display_name:name}});if(result.error)throw result.error;
-   if(!user||user.id!==accountId)return;user=result.data.user||user;heading.textContent=name;avatar.textContent=Array.from(name)[0].toUpperCase();editStatus.textContent='Name saved.';
-  }catch{editStatus.textContent='Could not save your name. Please try again.'}finally{save.disabled=false}
+   if(!user||user.id!==accountId)return;user=result.data.user||user;heading.textContent=name;quickName.textContent=name;
+   if(imageInput.files[0]){editStatus.textContent='Preparing image…';const encoded=await prepareAvatar(imageInput.files[0]);if(!user||user.id!==accountId)return;const saved=await client.rpc('community_avatar_save',{p_image:encoded});if(saved.error)throw saved.error;if(!user||user.id!==accountId)return;imageInput.value='';avatarGeneration++;paintAvatar(encoded)}
+   else if(!avatar.style.backgroundImage){avatar.textContent=Array.from(name)[0].toUpperCase();quickAvatar.textContent=avatar.textContent;}
+   editStatus.textContent='Profile saved.';
+  }catch(error){editStatus.textContent=error?.message?.startsWith('Choose a ')||error?.message==='Image dimensions are too large.'?error.message:'Could not save your profile image or name. Please try again.'}finally{save.disabled=false}
  });
+ removeImage.addEventListener('click',async()=>{if(!user)return;const id=user.id;removeImage.disabled=true;editStatus.textContent='Removing image…';try{const r=await client.rpc('community_avatar_save',{p_image:null});if(r.error)throw r.error;if(user?.id===id){imageInput.value='';avatarGeneration++;paintAvatar(null);editStatus.textContent='Profile image removed.'}}catch{if(user?.id===id)editStatus.textContent='Could not remove image.'}finally{removeImage.disabled=false}});
  sandbox.addEventListener('toggle',async()=>{
   if(!sandbox.open||!user||draftLoaded)return;const generation=++toolGeneration;draft.disabled=true;draftForm.querySelector('button').disabled=true;draftStatus.textContent='Loading draft…';
   try{const result=await client.rpc('community_sandbox_get');if(result.error)throw result.error;if(generation!==toolGeneration||!user)return;

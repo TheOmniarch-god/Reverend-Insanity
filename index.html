@@ -84,7 +84,7 @@
   <button id="rail-menu" title="Main menu"><svg><use href="#glyph-menu"/></svg></button>
   <div class="spacer"></div>
   <button id="rail-gear" class="rail-gear" title="Appearance" aria-label="Appearance settings"><svg><use href="#glyph-gear"/></svg></button>
-  <a id="rail-profile" href="/wiki/account/" title="Your account" aria-label="Your account"><svg aria-hidden="true"><use href="#glyph-person"/></svg></a>
+  <button id="rail-profile" type="button" title="Your account" aria-label="Your account" aria-expanded="false" aria-controls="account-quick"><svg aria-hidden="true"><use href="#glyph-person"/></svg></button>
 </div>
 
 <aside class="drawer" id="drawer" aria-label="Site menu">
@@ -128,6 +128,11 @@
   </div>
 </aside>
 
+<aside class="account-quick" id="account-quick" aria-label="Account shortcuts" hidden>
+  <div class="account-quick-head"><div class="account-quick-avatar" id="account-quick-avatar" aria-hidden="true">G</div><div><small>YOUR ACCOUNT</small><strong id="account-quick-name">Welcome, reader</strong><span id="account-quick-status">Your space on the encyclopedia</span></div></div>
+  <a class="account-quick-main" href="/wiki/account/">Open profile <span aria-hidden="true">→</span></a>
+  <nav aria-label="Account shortcuts"><a href="/wiki/discussion-center/">Talk <span>↗</span></a><a href="/wiki/account/?section=notifications">Notifications <span>→</span></a><a href="/wiki/account/?section=watchlist">Watchlist <span>→</span></a><a href="/wiki/account/?section=sandbox">Sandbox <span>→</span></a></nav>
+</aside>
 <div class="settings-pop" id="settings-pop" role="dialog" aria-label="Appearance settings">
   <h5>Text</h5><div class="seg" data-pref="text"><button data-v="small">Small</button><button data-v="standard" class="on">Standard</button><button data-v="large">Large</button></div>
   <h5>Color</h5><div class="seg" data-pref="color"><button data-v="auto" class="on">Auto</button><button data-v="light">Light</button><button data-v="dark" class="darkchip">Dark</button></div>
@@ -422,7 +427,7 @@
   <div class="profile-panel-links"><a href="/wiki/discussion-center/"><svg aria-hidden="true"><use href="#glyph-talk"/></svg><span><strong>Talk</strong><small>Discussion Center</small></span><span aria-hidden="true">↗</span></a>
     <button type="button" id="profile-preferences"><svg aria-hidden="true"><use href="#glyph-gear"/></svg><span><strong>Preferences</strong><small>Appearance on this device</small></span><span aria-hidden="true">↗</span></button>
     <div id="profile-member-links" hidden>
-      <details class="profile-edit"><summary>Edit profile</summary><form id="profile-edit-form"><label for="profile-display-name">Account display name</label><input id="profile-display-name" maxlength="80" required><small>This name appears on your account page. Posts use the name you enter when posting.</small><button type="submit">Save name</button><p id="profile-edit-status" role="status" aria-live="polite"></p></form></details>
+      <details class="profile-edit"><summary>Edit profile</summary><form id="profile-edit-form"><label for="profile-display-name">Account display name</label><input id="profile-display-name" maxlength="80" required><label for="profile-image">Profile image</label><input id="profile-image" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP up to 5 MB. Cropped to a square and compressed to a 256 × 256 WebP image.</small><button id="profile-image-remove" type="button">Remove image</button><small>This name appears on your account page. Posts use the name you enter when posting.</small><button type="submit">Save name</button><p id="profile-edit-status" role="status" aria-live="polite"></p></form></details>
       <details class="profile-edit" id="profile-notifications"><summary>Notifications</summary><p class="profile-tool-note">Edit suggestion decisions appear here. Other activity notifications are not yet available.</p><div id="profile-notification-items"></div><p id="profile-notification-status" role="status" aria-live="polite"></p></details>
       <details class="profile-edit" id="profile-sandbox"><summary>Sandbox</summary><form id="profile-sandbox-form"><label for="profile-sandbox-text">Private draft</label><small>Not public. Site operators may access stored data. Save before leaving.</small><textarea id="profile-sandbox-text" maxlength="20000" rows="7" disabled></textarea><button type="submit" disabled>Save draft</button><p id="profile-sandbox-status" role="status" aria-live="polite"></p></form></details>
       <details class="profile-edit" id="profile-watchlist"><summary>Watchlist</summary><p class="profile-tool-note">Save pages for later. Activity notifications are not available yet.</p><button id="profile-watch-current" type="button" disabled>Save previous page</button><div id="profile-watch-items"></div><p id="profile-watch-status" role="status" aria-live="polite"></p></details>
