@@ -27,8 +27,13 @@ const privateFields=new Set([
 // import writes it by mistake. Fail closed on the whole build.
 const excluded=JSON.parse(fs.readFileSync(path.join(root,'research/art/manifest/excluded-artwork.json'),'utf8'));
 const excludedIds=new Set(excluded.files.map(f=>f.sourceId));
+// Gallery-only exclusions are keyed by artwork ID: a source page can contain
+// other, unrelated artwork, so do not ban a whole Reddit thread by URL.
+const galleryExclusions=JSON.parse(fs.readFileSync(path.join(root,'research/art/manifest/excluded-gallery-artwork.json'),'utf8'));
+const excludedGalleryIds=new Set(galleryExclusions.files.map(f=>f.id));
 for(const file of data.files){
   if(excludedIds.has(file.sourceId))throw new Error('Excluded artwork present in catalogue: '+file.sourceId);
+  if(excludedGalleryIds.has(file.id))throw new Error('Excluded gallery artwork present in catalogue: '+file.id);
 }
 // The mature gate is a publication control: a mature record must carry the
 // flag the gallery reads, and must never be counted as ordinary artwork.
