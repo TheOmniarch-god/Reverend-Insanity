@@ -33,7 +33,7 @@ export function initForum(client){
       // Do not expose a spoiler title in the feed without an explicit reveal.
       if(p.spoiler){let details=el('details');details.append(el('summary','Spoiler discussion · reveal title'),button(p.title,()=>navigate(p.id)));card.append(details)}else card.append(button(p.title,()=>navigate(p.id)));area.append(card)}
     if(posts.data.length===50)area.append(el('p','Showing the latest 50 discussions.','live-community-muted'));
-    if(user&&status.data){const details=el('details',undefined,'live-forum-compose');details.append(el('summary','Start a conversation'),composer('post',null,()=>mount()));area.prepend(details)}
+    if(user&&status.data){const details=el('details',undefined,'live-forum-compose');details.append(el('summary','Start a Discourse'),composer('post',null,()=>mount()));area.prepend(details)}
    }
    if(user)moderation(area,live);
    if(status.data!==true)area.append(el('p','On-site posting is not available yet. Image support and moderation are being prepared.','live-community-muted'));
@@ -58,11 +58,18 @@ export function initForum(client){
    const draw=()=>{gallery.replaceChildren();activeImages.forEach((image,i)=>{const card=el('div'),img=el('img');img.src=image.url;img.alt='Selected image '+(i+1);card.append(img,button('Remove',()=>{URL.revokeObjectURL(image.url);activeImages.splice(i,1);draw()}));gallery.append(card)})};
    files.addEventListener('change',async()=>{let selected=[...files.files];files.value='';if(!selected.length)return;if(selected.length+activeImages.length>6){status.textContent='Choose no more than six images.';return}send.disabled=true;files.disabled=true;status.textContent='Preparing images…';let prepared=[];try{for(const file of selected){const blob=await prepareBrowserImage(file);prepared.push({blob,url:URL.createObjectURL(blob)})}if(!form.isConnected){prepared.forEach(image=>URL.revokeObjectURL(image.url));return}activeImages.push(...prepared);draw();status.textContent='Images prepared. They will be uploaded when you post.'}catch{prepared.forEach(image=>URL.revokeObjectURL(image.url));if(form.isConnected)status.textContent='Could not prepare an image. Try a different or smaller file.'}finally{if(form.isConnected){send.disabled=false;files.disabled=false}}});
   }
-  form.append(spLabel,send,status);form.onsubmit=async event=>{event.preventDefault();if(!name.value.trim()||!body.value.trim()||(title&&!title.value.trim()))return;send.disabled=true;if(type==='post'&&activeImages.length){const picker=form.querySelector('input[type=file]');if(picker)picker.disabled=true;form.querySelectorAll('.live-forum-images button').forEach(control=>control.disabled=true)}status.textContent='Posting…';try{
+  const previewButton=button('Preview',()=>{
+   preview.replaceChildren();if(title)preview.append(el('h4',title.value.trim()||'Untitled discussion'));
+   preview.append(el('p',name.value.trim()||'Your display name','live-forum-kicker'),el('p',body.value.trim()||'Your message will appear here.','live-community-body'));
+   if(spoiler.checked)preview.append(el('p','Marked as a spoiler','live-community-muted'));
+   if(type==='post'&&activeImages.length){const images=el('div',undefined,'live-forum-images');activeImages.forEach((image,i)=>{const img=el('img');img.src=image.url;img.alt='Preview image '+(i+1);images.append(img)});preview.append(images)}
+   preview.hidden=false;previewButton.textContent='Update preview';
+  }),preview=el('section',undefined,'live-forum-preview');preview.hidden=true;preview.setAttribute('aria-label','Post preview');
+  form.append(spLabel,previewButton,preview,send,status);form.onsubmit=async event=>{event.preventDefault();if(!name.value.trim()||!body.value.trim()||(title&&!title.value.trim()))return;send.disabled=true;if(type==='post'&&activeImages.length){const picker=form.querySelector('input[type=file]');if(picker)picker.disabled=true;form.querySelectorAll('.live-forum-images button').forEach(control=>control.disabled=true)}status.textContent='Posting…';try{
    if(type==='post'){
     for(let i=0;i<activeImages.length;i++){const image=activeImages[i];if(image.uploadId)continue;status.textContent='Uploading image '+(i+1)+' of '+activeImages.length+'…';const result=await client.functions.invoke('community-images/upload',{body:image.blob,headers:{'x-draft-id':draftId,'x-slot':String(i+1)}});if(result.error||!result.data?.id)throw Error('upload');image.uploadId=result.data.id}
     status.textContent='Publishing…';const posted=await client.functions.invoke('community-images/publish',{body:{draftId,name:name.value.trim(),title:title.value.trim(),body:body.value.trim(),category:category.value,spoiler:spoiler.checked}});if(posted.error||!posted.data?.id)throw Error('publish');navigate(posted.data.id);
    }else{const r=await client.rpc('community_reply_discussion',{p_discussion:id,p_name:name.value.trim(),p_body:body.value.trim(),p_spoiler:spoiler.checked});if(r.error)throw r.error;refresh()}
-  }catch{status.textContent='Could not confirm publication. Your draft is still here; check discussions before retrying.';send.disabled=false}};return form}
+  }catch{status.textContent='Could not confirm publication. Your draft is still here; check discussions before retrying.';send.disabled=false;if(type==='post'&&!activeImages.some(image=>image.uploadId)){const picker=form.querySelector('input[type=file]');if(picker)picker.disabled=false;form.querySelectorAll('.live-forum-images button').forEach(control=>control.disabled=false)}else if(type==='post'&&activeImages.some(image=>image.uploadId))status.textContent+=' Uploaded images are locked for a safe retry.'}};return form}
  window.addEventListener('route',()=>setTimeout(mount,0));if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mount,0));else setTimeout(mount,0);
 }
