@@ -8,7 +8,7 @@ assert.equal((html.match(/class="template-navpill"/g) || []).length, 12, 'articl
 assert(!html.match(/class="template-navpill"[^\n]*href="\/wiki\/articles/), 'Articles is a homepage section, not a portal tile');
 assert(html.indexOf('class="tg-mainpage-navigation"') < html.indexOf('class="home-news"') && html.indexOf('class="home-news"') < html.indexOf('class="template-flexbox featured-row"'), 'articles follow the tiles and precede features');
 assert(html.includes('href="/wiki/articles/">See more'), 'homepage links to all posts');
-assert(html.includes('<h2 id="home-news-title">Featured Posts</h2>'), 'homepage distinguishes posts from encyclopedia articles');
+assert(html.includes('<span id="home-news-title" role="heading" aria-level="2">Featured Posts</span>'), 'homepage distinguishes posts from encyclopedia articles');
 assert(html.includes('href="/wiki/articles/">Posts</a>'), 'footer uses the Posts label');
 assert(html.includes('>Glossary</a>') && html.includes('t:"Glossary",k:"Index"'), 'one consistent glossary label');
 assert(!html.includes('Glossary &amp; Concepts') && !app.includes('Glossary & Concepts'), 'old conflicting labels are absent');
