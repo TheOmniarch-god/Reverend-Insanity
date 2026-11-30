@@ -12,7 +12,16 @@ import {pathToFileURL} from 'node:url';
 
 const MAGIC=Buffer.from('RICOMMUNITY1');
 const LIMIT=35*1024*1024;
-function command(name,args,env){return new Promise((resolve,reject)=>{const p=spawn(name,args,{env,stdio:'ignore'});p.on('error',()=>reject(Error(name+' unavailable')));p.on('close',code=>code===0?resolve():reject(Error(name+' failed')));})}
+// Never print raw subprocess diagnostics: they may contain connection credentials.
+export function classifyDumpError(stderr){
+ if(/password authentication failed|authentication failed|wrong password|invalid password/i.test(stderr))return 'database authentication failed';
+ if(/invalid (?:percent-encoded|connection|URI)|invalid uri|missing "="|extra key-value separator|invalid port number/i.test(stderr))return 'database connection URL is invalid';
+ if(/server version mismatch|aborting because of server version mismatch/i.test(stderr))return 'database server version is newer than pg_dump';
+ if(/permission denied|must be owner/i.test(stderr))return 'database permission denied';
+ if(/could not translate host name|could not connect to server|connection refused|connection timed out|network is unreachable|tenant or user not found/i.test(stderr))return 'database connection failed';
+ return 'pg_dump failed (unclassified; diagnostic output withheld)';
+}
+function command(name,args,env){return new Promise((resolve,reject)=>{const p=spawn(name,args,{env,stdio:['ignore','ignore','pipe']});let stderr='';p.stderr.on('data',chunk=>{if(stderr.length<65536)stderr+=chunk.toString().slice(0,65536-stderr.length)});p.on('error',()=>reject(Error(name+' unavailable')));p.on('close',code=>code===0?resolve():reject(Error(name==='pg_dump'?classifyDumpError(stderr):name+' failed')));})}
 function safeName(name){return typeof name==='string' && name!=='.' && name!=='..' && !name.includes('/') && !name.includes('\\') && !name.includes('\0') && name.length>0}
 async function objects(client,root){
  const bucket=client.storage.from('community-images'),manifest=[];
