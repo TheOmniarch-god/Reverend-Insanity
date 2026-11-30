@@ -18,7 +18,13 @@ export function classifyDumpError(stderr){
  if(/invalid (?:percent-encoded|connection|URI|integer)|invalid uri|missing "="|extra key-value separator|invalid port number|could not parse|invalid connection option/i.test(stderr))return 'database connection URL is invalid';
  if(/server version mismatch|aborting because of server version mismatch/i.test(stderr))return 'database server version is newer than pg_dump';
  if(/permission denied|must be owner/i.test(stderr))return 'database permission denied';
- if(/could not translate host name|could not connect to server|connection to server .* failed|connection refused|connection timed out|network is unreachable|tenant or user not found/i.test(stderr))return 'database connection failed';
+ if(/tenant or user not found/i.test(stderr))return 'pooler tenant or database user not found';
+ if(/could not translate host name/i.test(stderr))return 'database hostname lookup failed';
+ if(/connection refused/i.test(stderr))return 'database connection refused';
+ if(/connection timed out|timeout expired/i.test(stderr))return 'database connection timed out';
+ if(/network is unreachable/i.test(stderr))return 'database network unreachable';
+ if(/ssl/i.test(stderr))return 'database SSL connection failed';
+ if(/connection to server .* failed|could not connect to server/i.test(stderr))return 'database connection failed (other reason)';
  if(/no matching schemas/i.test(stderr))return 'database schemas not found';
  if(/does not exist/i.test(stderr))return 'database or object does not exist';
  if(/could not open|could not write|no space left/i.test(stderr))return 'backup file operation failed';
