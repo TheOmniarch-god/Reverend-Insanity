@@ -699,6 +699,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(a.index && slug==='contents') html += encyclopediaIndex();
       else if(a.index && slug==='community') html += renderCommunityPortal(slug,a);
       else if(a.index==='discussion-center') html += discussionCenterHTML();
+      else if(a.index==='site-menu') html += '<section class="site-menu-page"><p>Explore the encyclopedia, the reader and the community.</p><div class="site-menu-grid">'+[['Home','/'],['Encyclopedia','/wiki/contents/'],['Reader','/reader/'],['Posts','/wiki/articles/'],['Gallery','/wiki/gallery/'],['Community','/wiki/community/'],['Discussion Center','/wiki/discussion-center/'],['Characters','/wiki/characters/'],['Gu Worms','/wiki/gu/'],['Cultivation','/wiki/cultivation/'],['Locations','/wiki/locations/'],['Clans','/wiki/clans/'],['Chapters','/wiki/chapters/'],['Timeline','/wiki/timeline/'],['Glossary','/wiki/glossary/']].map(function(item){return '<a href="'+item[1]+'">'+item[0]+' <span aria-hidden="true">→</span></a>';}).join('')+'</div></section>';
       else if(a.index==='community-profile') html += renderCommunityProfile(slug);
       else if(a.index==='news-portal') html += renderNewsPortal();
       else if(a.index==='donghua-videos') html += renderDonghuaVideosPortal();
@@ -933,7 +934,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var drawer=document.getElementById('drawer');
   function setDrawer(open){ drawer.classList.toggle('open', open); }
   var menuBtn=document.getElementById('rail-menu');
-  if(menuBtn) menuBtn.addEventListener('click', function(){ setDrawer(!drawer.classList.contains('open')); });
+  if(menuBtn) menuBtn.addEventListener('click', function(){ setDrawer(false); goTo('/wiki/menu/'); window.scrollTo(0,0); });
   var dclose=document.getElementById('drawer-close');
   if(dclose) dclose.addEventListener('click', function(){ setDrawer(false); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') setDrawer(false); });

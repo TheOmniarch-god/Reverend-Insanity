@@ -5,6 +5,7 @@ export function initProfile(client){
  const heading=document.getElementById('profile-name'),description=document.getElementById('profile-description'),avatar=document.getElementById('profile-avatar'),action=document.getElementById('profile-auth'),status=document.getElementById('profile-status');
  const memberLinks=document.getElementById('profile-member-links'),editForm=document.getElementById('profile-edit-form'),nameInput=document.getElementById('profile-display-name'),editStatus=document.getElementById('profile-edit-status');
  const sandbox=document.getElementById('profile-sandbox'),draft=document.getElementById('profile-sandbox-text'),draftForm=document.getElementById('profile-sandbox-form'),draftStatus=document.getElementById('profile-sandbox-status'),watch=document.getElementById('profile-watchlist'),watchItems=document.getElementById('profile-watch-items'),watchStatus=document.getElementById('profile-watch-status'),watchCurrent=document.getElementById('profile-watch-current');
+ const popup=document.getElementById('account-notifications-popup'),popupToggle=document.getElementById('account-notifications-toggle'),popupClose=document.getElementById('account-notifications-close'),popupItems=document.getElementById('account-notifications-items'),popupStatus=document.getElementById('account-notifications-status');
  const notifications=document.getElementById('profile-notifications'),notificationItems=document.getElementById('profile-notification-items'),notificationStatus=document.getElementById('profile-notification-status');
  const contributions=document.getElementById('profile-contributions'),contributionItems=document.getElementById('profile-contribution-items'),contributionStatus=document.getElementById('profile-contribution-status');
  let user=null,ready=false,draftRevision=0,toolGeneration=0,draftLoaded=false;
@@ -42,7 +43,7 @@ export function initProfile(client){
 
  function show(session){
   const next=session?.user||null,accountChanged=user?.id!==next?.id;user=next;ready=true;action.disabled=false;status.textContent='';
-  memberLinks.hidden=!user;editShortcut.hidden=!user;if(accountChanged){savedAvatar=null;resetPreview();saveProfile.disabled=false;removeImage.disabled=true;imageInput.disabled=false;toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();notificationStatus.textContent='';contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
+  memberLinks.hidden=!user;editShortcut.hidden=!user;if(accountChanged){savedAvatar=null;resetPreview();saveProfile.disabled=false;removeImage.disabled=true;imageInput.disabled=false;toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();popupItems.replaceChildren();notificationStatus.textContent=popupStatus.textContent='';closePopup();contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
   if(user){const raw=user.user_metadata?.display_name||user.user_metadata?.full_name||user.user_metadata?.name;if(accountChanged||!editDetails.open)nameInput.value=typeof raw==='string'?raw.slice(0,80):'';heading.textContent=typeof raw==='string'&&raw.trim()?raw.trim().slice(0,80):'Signed in';description.textContent='Your Google account is connected.';action.textContent='Sign out';}
   else{heading.textContent='Welcome, reader';description.textContent='Sign in to access your account tools.';action.textContent='Continue with Google';}
   quickName.textContent=heading.textContent;quickStatus.textContent=user?'Signed in':'Sign in to access your tools';
@@ -52,7 +53,10 @@ export function initProfile(client){
  // Remember the page the reader came from for the watchlist shortcut.
  let previousPath=null;try{previousPath=sessionStorage.getItem('account-previous-page')}catch{}
  if(!/^\/wiki\/(?!account\/)[a-z0-9-]{1,160}\/$/.test(previousPath||''))previousPath=null;
- function closeQuick(){quick.hidden=true;trigger.setAttribute('aria-expanded','false')}
+ function closePopup(){popup.hidden=true;popupToggle.setAttribute('aria-expanded','false')}
+ function closeQuick(){closePopup();quick.hidden=true;trigger.setAttribute('aria-expanded','false')}
+ popupToggle.addEventListener('click',()=>{popup.hidden=!popup.hidden;popupToggle.setAttribute('aria-expanded',String(!popup.hidden));if(!popup.hidden){if(user)loadNotifications();else{popupItems.textContent='Sign in to see your notifications.';popupStatus.textContent=''}}});
+ popupClose.addEventListener('click',()=>{closePopup();popupToggle.focus()});
  trigger.addEventListener('click',()=>{const path=location.pathname;if(/^\/wiki\/[a-z0-9-]{1,160}\/?$/.test(path)&&!/^\/wiki\/account\/?$/.test(path)){previousPath=path.replace(/\/?$/,'/');try{sessionStorage.setItem('account-previous-page',previousPath)}catch{}} quick.hidden=!quick.hidden;trigger.setAttribute('aria-expanded',String(!quick.hidden));});
  document.addEventListener('click',event=>{if(!quick.hidden&&!quick.contains(event.target)&&!trigger.contains(event.target))closeQuick()});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!quick.hidden){closeQuick();trigger.focus()}});
@@ -110,11 +114,13 @@ export function initProfile(client){
  watchCurrent.addEventListener('click',()=>setWatch(currentPath(),watchCurrent.dataset.watching!=='true'));
  window.addEventListener('route',()=>{if(watch.open&&user)loadWatch()});
  async function loadNotifications(){
-  if(!user)return;const id=user.id;notificationStatus.textContent='Loading…';
-  try{const result=await client.rpc('community_my_notifications');if(result.error)throw result.error;if(!user||user.id!==id)return;notificationItems.replaceChildren();
-   if(!result.data?.length)notificationItems.textContent='No notifications yet.';
-   for(const row of result.data||[]){const item=document.createElement('div'),text=document.createElement('p');text.textContent=(row.read_at?'':'New · ')+'Your suggestion for '+row.path+' ('+row.section+') was '+row.status+'.';item.append(text);if(!row.read_at){const mark=document.createElement('button');mark.type='button';mark.textContent='Mark read';mark.addEventListener('click',async()=>{mark.disabled=true;try{const r=await client.rpc('community_notification_read',{p_id:row.id});if(r.error)throw r.error;if(user&&user.id===id)await loadNotifications()}catch{if(user&&user.id===id){notificationStatus.textContent='Could not update notification.';mark.disabled=false}}});item.append(mark)}notificationItems.append(item)}notificationStatus.textContent='';
-  }catch{if(user&&user.id===id)notificationStatus.textContent='Notifications unavailable. Please try again later.'}
+  if(!user)return;const id=user.id;notificationStatus.textContent='Loading…';popupStatus.textContent='Loading…';
+  try{const result=await client.rpc('community_my_notifications');if(result.error)throw result.error;if(!user||user.id!==id)return;
+   for(const target of [notificationItems,popupItems]){
+    target.replaceChildren();const welcome=document.createElement('p');welcome.textContent='Welcome to the Gu Zhen Ren Encyclopedia! Explore the community and make this space your own.';target.append(welcome);
+    for(const row of result.data||[]){const item=document.createElement('div'),text=document.createElement('p');text.textContent=(row.read_at?'':'New · ')+'Your suggestion for '+row.path+' ('+row.section+') was '+row.status+'.';item.append(text);if(!row.read_at){const mark=document.createElement('button');mark.type='button';mark.textContent='Mark read';mark.addEventListener('click',async()=>{mark.disabled=true;try{const r=await client.rpc('community_notification_read',{p_id:row.id});if(r.error)throw r.error;if(user&&user.id===id)await loadNotifications()}catch{if(user&&user.id===id){notificationStatus.textContent=popupStatus.textContent='Could not update notification.';mark.disabled=false}}});item.append(mark)}target.append(item)}
+   }notificationStatus.textContent=popupStatus.textContent='';
+  }catch{if(user&&user.id===id)notificationStatus.textContent=popupStatus.textContent='Notifications unavailable. Please try again later.'}
  }
  notifications.addEventListener('toggle',()=>{if(notifications.open)loadNotifications()});
  contributions.addEventListener('toggle',async()=>{
