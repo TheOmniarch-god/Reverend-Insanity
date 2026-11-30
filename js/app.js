@@ -119,6 +119,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ib:[['Pages', String(mem.length)], ['Name', c]], members: mem, see: [], cat: [] };
   });
 
+  // Private account tools have their own route, not a popover.
+  A.account={t:'Your account',k:'Index',index:'account',b:['Manage your account and community tools.'],ib:[],see:[],cat:[]};
+
   // Community profiles are registered before export so each has a real, shareable route.
   var COMMUNITY_PROFILES = {
     'community-webnovel': {title:'Webnovel', type:'Books & comics', image:'/assets/community/webnovel-logo.png', site:'https://www.webnovel.com/', description:'Read Reverend Insanity on Webnovel.', projects:[
@@ -676,6 +679,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
     var html='';
+    if(!talk && slug==='account'){articleEl.innerHTML='';sideEl.innerHTML='';retrievedEl.innerHTML='';return true;}
     if(!talk && (slug==='about' || slug==='privacy' || slug==='terms-of-service')){
       articleEl.innerHTML=informationHTML(slug);sideEl.innerHTML='';retrievedEl.innerHTML='';updateInformationNavigation();return true;
     }
@@ -816,6 +820,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(render(slug)){
         setPageMeta(slug);
         mainView.hidden = true; wikiView.hidden = false; setSkipTarget(wikiView);
+        wikiView.classList.toggle('is-account', slug==='account' && routeMode!=='talk');
+        document.getElementById('profile-panel').hidden=slug!=='account' || routeMode==='talk';
         wikiView.classList.toggle('wide', (A[slug].k==='Index' || A[slug].k==='Category') && A[slug].k!=='Article');
         wikiView.classList.toggle('is-index', A[slug].k==='Index' && A[slug].index!=='news-portal');
         wikiView.classList.toggle('is-news-portal', A[slug].index==='news-portal');
@@ -827,6 +833,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       }
     }
     document.title=BASE_TITLE;
+    document.getElementById('profile-panel').hidden=true; wikiView.classList.remove('is-account');
     mainView.hidden = false; wikiView.hidden = true; setSkipTarget(mainView);
     window.dispatchEvent(new Event('resize'));
     if(h==='#main') window.scrollTo(0,0);

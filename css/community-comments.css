@@ -22,7 +22,7 @@
 .profile-panel{position:fixed;left:66px;bottom:14px;z-index:80;width:min(306px,calc(100vw - 76px));overflow:hidden;border:1px solid var(--tg-border-color-base);border-radius:10px;background:var(--tg-color-surface-1);color:var(--tg-color-base);box-shadow:0 18px 50px rgba(0,0,0,.22)}
 .profile-panel-intro{padding:1.2rem 1.2rem 1rem;border-bottom:1px solid var(--tg-border-color-base)}
 .profile-panel-kicker{font:700 .57rem var(--tg-font-family-body);letter-spacing:.13em;color:var(--tg-color-link)}
-.profile-panel-intro h2{font:600 1.65rem/1.1 var(--editorial-display);color:var(--tg-color-emphasized);margin:.5rem 0 .35rem;overflow-wrap:anywhere}
+.profile-panel-intro h1{font:600 1.65rem/1.1 var(--editorial-display);color:var(--tg-color-emphasized);margin:.5rem 0 .35rem;overflow-wrap:anywhere}
 .profile-panel-intro p,.profile-panel-actions p{font:.75rem/1.5 var(--tg-font-family-body);color:var(--tg-color-subtle);margin:0}
 .profile-panel-links{padding:.45rem .65rem}.profile-panel-links a,.profile-coming{display:flex;align-items:center;gap:.75rem;padding:.7rem .55rem;border-radius:6px;color:var(--tg-color-base);text-decoration:none}
 .profile-panel-links a:hover{background:var(--tg-color-surface-3)}.profile-panel-links svg{width:20px;height:20px;flex:none}.profile-panel-links span:nth-child(2){flex:1}.profile-panel-links strong,.profile-panel-links small{display:block}.profile-panel-links strong{font:600 .9rem var(--editorial-text)}.profile-panel-links small{font:.67rem var(--tg-font-family-body);color:var(--tg-color-subtle);margin-top:.15rem}.profile-coming{opacity:.62}
@@ -36,3 +36,27 @@
 .profile-edit{padding:.6rem .55rem;font:600 .9rem var(--editorial-text)}.profile-edit summary{cursor:pointer}.profile-edit form{display:grid;gap:.45rem;padding-top:.7rem;font:.75rem/1.4 var(--tg-font-family-body)}.profile-edit input{box-sizing:border-box;width:100%;padding:.5rem;background:var(--tg-color-surface-1);color:var(--tg-color-base);border:1px solid var(--tg-border-color-base);border-radius:4px}.profile-edit small,.profile-edit p{color:var(--tg-color-subtle);margin:0}.profile-edit form button{padding:.55rem;border:0;border-radius:4px;background:var(--tg-color-progressive);color:white;cursor:pointer}
 .profile-edit textarea{box-sizing:border-box;width:100%;resize:vertical;padding:.5rem;background:var(--tg-color-surface-1);color:var(--tg-color-base);border:1px solid var(--tg-border-color-base);border-radius:4px;font:inherit}.profile-tool-note,#profile-watch-status,#profile-watch-items{font:.75rem/1.4 var(--tg-font-family-body);color:var(--tg-color-subtle)}#profile-watch-current,#profile-watch-items button{padding:.4rem;border:1px solid var(--tg-border-color-base);border-radius:4px;background:transparent;color:var(--tg-color-base);cursor:pointer}#profile-watch-items>div{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin:.5rem 0}#profile-watch-items a{overflow-wrap:anywhere;text-transform:capitalize}
 #profile-notification-items,#profile-contribution-items{font:.75rem/1.4 var(--tg-font-family-body);overflow-wrap:anywhere}#profile-notification-items button{padding:.4rem;border:1px solid var(--tg-border-color-base);border-radius:4px;background:transparent;color:var(--tg-color-base);cursor:pointer}
+
+/* A spacious account page instead of the old fixed account popover. */
+.rail #rail-profile{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:var(--tg-border-radius-medium);color:var(--tg-color-base)}
+.rail #rail-profile:hover{background:var(--tg-color-surface-3)}.rail #rail-profile svg{width:18px;height:18px}
+.wiki-view.is-account .wiki-hero,.wiki-view.is-account .wiki-article,.wiki-view.is-account .wiki-side,.wiki-view.is-account .wiki-retrieved{display:none}
+.wiki-view.is-account .wiki-cols{display:block}
+.profile-panel{position:static;width:auto;max-width:1050px;max-height:none;overflow:visible;margin:2rem auto 4rem;border:0;border-radius:0;box-shadow:none;background:transparent;font-family:'Poppins',sans-serif}
+.profile-panel[hidden]{display:none}
+.profile-panel-intro{padding:clamp(1.5rem,4vw,3rem);border:1px solid var(--tg-border-color-base);border-radius:16px;background:var(--tg-color-surface-1)}
+.profile-panel-kicker{font:700 .65rem 'Poppins',sans-serif;letter-spacing:.1em}
+.profile-panel-intro h1{font:600 clamp(1.8rem,4vw,2.8rem)/1.2 'Poppins',sans-serif;margin:.6rem 0}
+.profile-panel-intro p,.profile-panel-actions p{font:.85rem/1.6 'Poppins',sans-serif}
+.profile-panel-links{padding:1.5rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.profile-panel-links>a,.profile-panel-links button#profile-preferences,.profile-edit{display:block;padding:1.25rem;border:1px solid var(--tg-border-color-base);border-radius:12px;background:var(--tg-color-surface-1);color:var(--tg-color-base);font:500 .9rem/1.5 'Poppins',sans-serif}
+.profile-panel-links>a,.profile-panel-links button#profile-preferences{display:flex;align-items:center;gap:.9rem;min-height:84px;box-sizing:border-box;text-align:left}
+.profile-panel-links strong{font:600 .95rem 'Poppins',sans-serif}.profile-panel-links small{font:.75rem/1.5 'Poppins',sans-serif}
+#profile-member-links:not([hidden]){display:contents}
+.profile-edit summary{font:600 .95rem 'Poppins',sans-serif;cursor:pointer}.profile-edit form{font:.8rem/1.6 'Poppins',sans-serif}.profile-edit form,.profile-tool-note,#profile-notification-items,#profile-contribution-items,#profile-watch-items{margin-top:.8rem}
+.profile-edit input,.profile-edit textarea{padding:.75rem;font:inherit;background:var(--tg-color-surface-0)}
+.profile-edit form button{justify-self:start;padding:.7rem 1rem}.profile-panel-actions{padding:1.5rem 0;border:0}.profile-panel-actions button{width:auto;padding:.8rem 1.25rem}
+@media(max-width:720px){.rail #rail-profile{width:44px;height:44px}.profile-panel{position:static;width:auto;margin:1rem auto 3rem}.profile-panel-links{grid-template-columns:1fr}}
+.profile-panel-intro{display:flex;align-items:center;gap:1.25rem}
+.account-avatar{display:grid;place-items:center;flex:none;width:clamp(58px,9vw,82px);aspect-ratio:1;border:1px solid var(--tg-border-color-base);border-radius:50%;background:var(--tg-color-surface-2);color:var(--tg-color-link);font:600 1.8rem 'Poppins',sans-serif}
+.wiki-view.is-account .profile-panel{margin-top:clamp(6rem,9vw,8rem)}

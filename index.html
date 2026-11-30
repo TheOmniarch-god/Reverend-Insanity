@@ -84,7 +84,7 @@
   <button id="rail-menu" title="Main menu"><svg><use href="#glyph-menu"/></svg></button>
   <div class="spacer"></div>
   <button id="rail-gear" class="rail-gear" title="Appearance" aria-label="Appearance settings"><svg><use href="#glyph-gear"/></svg></button>
-  <button id="rail-profile" title="Your account" aria-label="Your account" aria-expanded="false" aria-controls="profile-panel"><svg aria-hidden="true"><use href="#glyph-person"/></svg></button>
+  <a id="rail-profile" href="/wiki/account/" title="Your account" aria-label="Your account"><svg aria-hidden="true"><use href="#glyph-person"/></svg></a>
 </div>
 
 <aside class="drawer" id="drawer" aria-label="Site menu">
@@ -127,19 +127,7 @@
     <a href="https://www.tiktok.com/@godoffictionofficial" target="_blank" rel="noreferrer noopener" aria-label="TikTok"><svg><use href="#glyph-tiktok"/></svg></a>
   </div>
 </aside>
-<section class="profile-panel" id="profile-panel" aria-label="Your account" hidden>
-  <div class="profile-panel-intro"><span class="profile-panel-kicker">GU ZHEN REN · COMMUNITY</span><h2 id="profile-name">Your account</h2><p id="profile-description">Checking your sign-in…</p></div>
-  <div class="profile-panel-links"><a href="/wiki/discussion-center/"><svg aria-hidden="true"><use href="#glyph-talk"/></svg><span><strong>Talk</strong><small>Discussion Center</small></span><span aria-hidden="true">↗</span></a>
-    <button type="button" id="profile-preferences"><svg aria-hidden="true"><use href="#glyph-gear"/></svg><span><strong>Preferences</strong><small>Appearance on this device</small></span><span aria-hidden="true">↗</span></button>
-    <div id="profile-member-links" hidden>
-      <details class="profile-edit"><summary>Edit profile</summary><form id="profile-edit-form"><label for="profile-display-name">Account display name</label><input id="profile-display-name" maxlength="80" required><small>This name appears in your account menu. Posts use the name you enter when posting.</small><button type="submit">Save name</button><p id="profile-edit-status" role="status" aria-live="polite"></p></form></details>
-      <details class="profile-edit" id="profile-notifications"><summary>Notifications</summary><p class="profile-tool-note">Edit suggestion decisions appear here. Other activity notifications are not yet available.</p><div id="profile-notification-items"></div><p id="profile-notification-status" role="status" aria-live="polite"></p></details>
-      <details class="profile-edit" id="profile-sandbox"><summary>Sandbox</summary><form id="profile-sandbox-form"><label for="profile-sandbox-text">Private draft</label><small>Not public. Site operators may access stored data. Save before leaving.</small><textarea id="profile-sandbox-text" maxlength="20000" rows="7" disabled></textarea><button type="submit" disabled>Save draft</button><p id="profile-sandbox-status" role="status" aria-live="polite"></p></form></details>
-      <details class="profile-edit" id="profile-watchlist"><summary>Watchlist</summary><p class="profile-tool-note">Save pages for later. Activity notifications are not available yet.</p><button id="profile-watch-current" type="button" disabled>Save this page</button><div id="profile-watch-items"></div><p id="profile-watch-status" role="status" aria-live="polite"></p></details>
-      <details class="profile-edit" id="profile-contributions"><summary>Contributions</summary><p class="profile-tool-note">Your edit suggestions and their review status. Accepted does not mean published.</p><div id="profile-contribution-items"></div><p id="profile-contribution-status" role="status" aria-live="polite"></p></details>
-    </div></div>
-  <div class="profile-panel-actions"><button id="profile-auth" type="button" disabled>Connecting…</button><p id="profile-status" role="status" aria-live="polite"></p></div>
-</section>
+
 <div class="settings-pop" id="settings-pop" role="dialog" aria-label="Appearance settings">
   <h5>Text</h5><div class="seg" data-pref="text"><button data-v="small">Small</button><button data-v="standard" class="on">Standard</button><button data-v="large">Large</button></div>
   <h5>Color</h5><div class="seg" data-pref="color"><button data-v="auto" class="on">Auto</button><button data-v="light">Light</button><button data-v="dark" class="darkchip">Dark</button></div>
@@ -429,6 +417,19 @@
   </div>
   <div class="wiki-cols">
     <article class="wiki-article" id="wiki-article"></article>
+    <section class="profile-panel" id="profile-panel" aria-label="Your account" hidden>
+  <div class="profile-panel-intro"><div class="account-avatar" id="profile-avatar" aria-hidden="true">G</div><div><span class="profile-panel-kicker">YOUR ACCOUNT</span><h1 id="profile-name">Your account</h1><p id="profile-description">Checking your sign-in…</p></div></div>
+  <div class="profile-panel-links"><a href="/wiki/discussion-center/"><svg aria-hidden="true"><use href="#glyph-talk"/></svg><span><strong>Talk</strong><small>Discussion Center</small></span><span aria-hidden="true">↗</span></a>
+    <button type="button" id="profile-preferences"><svg aria-hidden="true"><use href="#glyph-gear"/></svg><span><strong>Preferences</strong><small>Appearance on this device</small></span><span aria-hidden="true">↗</span></button>
+    <div id="profile-member-links" hidden>
+      <details class="profile-edit"><summary>Edit profile</summary><form id="profile-edit-form"><label for="profile-display-name">Account display name</label><input id="profile-display-name" maxlength="80" required><small>This name appears on your account page. Posts use the name you enter when posting.</small><button type="submit">Save name</button><p id="profile-edit-status" role="status" aria-live="polite"></p></form></details>
+      <details class="profile-edit" id="profile-notifications"><summary>Notifications</summary><p class="profile-tool-note">Edit suggestion decisions appear here. Other activity notifications are not yet available.</p><div id="profile-notification-items"></div><p id="profile-notification-status" role="status" aria-live="polite"></p></details>
+      <details class="profile-edit" id="profile-sandbox"><summary>Sandbox</summary><form id="profile-sandbox-form"><label for="profile-sandbox-text">Private draft</label><small>Not public. Site operators may access stored data. Save before leaving.</small><textarea id="profile-sandbox-text" maxlength="20000" rows="7" disabled></textarea><button type="submit" disabled>Save draft</button><p id="profile-sandbox-status" role="status" aria-live="polite"></p></form></details>
+      <details class="profile-edit" id="profile-watchlist"><summary>Watchlist</summary><p class="profile-tool-note">Save pages for later. Activity notifications are not available yet.</p><button id="profile-watch-current" type="button" disabled>Save previous page</button><div id="profile-watch-items"></div><p id="profile-watch-status" role="status" aria-live="polite"></p></details>
+      <details class="profile-edit" id="profile-contributions"><summary>Contributions</summary><p class="profile-tool-note">Your edit suggestions and their review status. Accepted does not mean published.</p><div id="profile-contribution-items"></div><p id="profile-contribution-status" role="status" aria-live="polite"></p></details>
+    </div></div>
+  <div class="profile-panel-actions"><button id="profile-auth" type="button" disabled>Connecting…</button><p id="profile-status" role="status" aria-live="polite"></p></div>
+</section>
     <aside class="wiki-side" id="wiki-side"></aside>
   </div>
   <div class="wiki-retrieved" id="wiki-retrieved"></div>

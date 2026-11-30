@@ -2,7 +2,7 @@
 export function initProfile(client){
  const trigger=document.getElementById('rail-profile'),panel=document.getElementById('profile-panel');
  if(!trigger||!panel)return;
- const heading=document.getElementById('profile-name'),description=document.getElementById('profile-description'),action=document.getElementById('profile-auth'),status=document.getElementById('profile-status');
+ const heading=document.getElementById('profile-name'),description=document.getElementById('profile-description'),avatar=document.getElementById('profile-avatar'),action=document.getElementById('profile-auth'),status=document.getElementById('profile-status');
  const memberLinks=document.getElementById('profile-member-links'),editForm=document.getElementById('profile-edit-form'),nameInput=document.getElementById('profile-display-name'),editStatus=document.getElementById('profile-edit-status');
  const sandbox=document.getElementById('profile-sandbox'),draft=document.getElementById('profile-sandbox-text'),draftForm=document.getElementById('profile-sandbox-form'),draftStatus=document.getElementById('profile-sandbox-status'),watch=document.getElementById('profile-watchlist'),watchItems=document.getElementById('profile-watch-items'),watchStatus=document.getElementById('profile-watch-status'),watchCurrent=document.getElementById('profile-watch-current');
  const notifications=document.getElementById('profile-notifications'),notificationItems=document.getElementById('profile-notification-items'),notificationStatus=document.getElementById('profile-notification-status');
@@ -12,19 +12,19 @@ export function initProfile(client){
   const next=session?.user||null,accountChanged=user?.id!==next?.id;user=next;ready=true;action.disabled=false;status.textContent='';
   memberLinks.hidden=!user;if(accountChanged){toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();notificationStatus.textContent='';contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
   if(user){const raw=user.user_metadata?.display_name||user.user_metadata?.full_name||user.user_metadata?.name;nameInput.value=typeof raw==='string'?raw.slice(0,80):'';heading.textContent=typeof raw==='string'&&raw.trim()?raw.trim().slice(0,80):'Signed in';description.textContent='Your Google account is connected.';action.textContent='Sign out';}
-  else{heading.textContent='Welcome, reader';description.textContent='Sign in to join the community when posting opens.';action.textContent='Continue with Google';}
+  else{heading.textContent='Welcome, reader';description.textContent='Sign in to access your account tools.';action.textContent='Continue with Google';}
+  avatar.textContent=user?Array.from(heading.textContent.trim())[0]?.toUpperCase()||'G':'G';
  }
- function close(){panel.hidden=true;trigger.setAttribute('aria-expanded','false')}
- trigger.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));});
- document.addEventListener('click',event=>{if(!panel.hidden&&!panel.contains(event.target)&&!trigger.contains(event.target))close()});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){close();trigger.focus()}});
- panel.querySelector('a').addEventListener('click',close);
- document.getElementById('profile-preferences').addEventListener('click',()=>{close();document.getElementById('rail-gear').click()});
+ // Remember the page the reader came from for the watchlist shortcut.
+ let previousPath=null;try{previousPath=sessionStorage.getItem('account-previous-page')}catch{}
+ if(!/^\/wiki\/(?!account\/)[a-z0-9-]{1,160}\/$/.test(previousPath||''))previousPath=null;
+ trigger.addEventListener('click',()=>{const path=location.pathname;if(/^\/wiki\/[a-z0-9-]{1,160}\/?$/.test(path)&&!/^\/wiki\/account\/?$/.test(path)){previousPath=path.replace(/\/?$/,'/');try{sessionStorage.setItem('account-previous-page',previousPath)}catch{}};});
+ document.getElementById('profile-preferences').addEventListener('click',event=>{event.stopPropagation();document.getElementById('rail-gear').click()});
  editForm.addEventListener('submit',async event=>{
   event.preventDefault();const name=nameInput.value.trim();if(!user||!name)return;
   const accountId=user.id,save=editForm.querySelector('button');save.disabled=true;editStatus.textContent='Saving…';
   try{const result=await client.auth.updateUser({data:{display_name:name}});if(result.error)throw result.error;
-   if(!user||user.id!==accountId)return;user=result.data.user||user;heading.textContent=name;editStatus.textContent='Name saved.';
+   if(!user||user.id!==accountId)return;user=result.data.user||user;heading.textContent=name;avatar.textContent=Array.from(name)[0].toUpperCase();editStatus.textContent='Name saved.';
   }catch{editStatus.textContent='Could not save your name. Please try again.'}finally{save.disabled=false}
  });
  sandbox.addEventListener('toggle',async()=>{
@@ -39,13 +39,13 @@ export function initProfile(client){
   catch{if(user&&user.id===accountId)draftStatus.textContent='Could not save. If another device changed this draft, copy your text before reloading this page.'}
   finally{if(user&&user.id===accountId)save.disabled=false}
  });
- function currentPath(){const match=location.pathname.match(/^\/wiki\/([a-z0-9-]{1,160})\/?$/);return match?'/wiki/'+match[1]+'/':null}
+ function currentPath(){const match=location.pathname.match(/^\/wiki\/([a-z0-9-]{1,160})\/?$/);return match&&match[1]!=='account'?'/wiki/'+match[1]+'/':previousPath}
  async function loadWatch(){
   if(!user)return;const id=user.id;watchCurrent.disabled=true;watchStatus.textContent='Loading watchlist…';
   try{const result=await client.rpc('community_watchlist_get');if(result.error)throw result.error;if(!user||user.id!==id)return;
-   watchItems.replaceChildren();const rows=result.data||[],path=currentPath();watchCurrent.disabled=!path;watchCurrent.textContent=rows.some(row=>row.path===path)?'Remove this page':'Save this page';watchCurrent.dataset.watching=String(rows.some(row=>row.path===path));
+   watchItems.replaceChildren();const rows=result.data||[],path=currentPath();watchCurrent.disabled=!path;watchCurrent.textContent=rows.some(row=>row.path===path)?'Remove previous page':'Save previous page';watchCurrent.dataset.watching=String(rows.some(row=>row.path===path));
    if(!rows.length)watchItems.textContent='No saved pages yet.';
-   for(const row of rows){if(!/^\/wiki\/[a-z0-9-]{1,160}\/$/.test(row.path))continue;const line=document.createElement('div'),link=document.createElement('a'),remove=document.createElement('button');link.href=row.path;link.textContent=row.path.split('/')[2].replace(/-/g,' ');link.addEventListener('click',close);remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>setWatch(row.path,false));line.append(link,remove);watchItems.append(line)}
+   for(const row of rows){if(!/^\/wiki\/[a-z0-9-]{1,160}\/$/.test(row.path))continue;const line=document.createElement('div'),link=document.createElement('a'),remove=document.createElement('button');link.href=row.path;link.textContent=row.path.split('/')[2].replace(/-/g,' ');remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>setWatch(row.path,false));line.append(link,remove);watchItems.append(line)}
    watchStatus.textContent='';
   }catch{if(user&&user.id===id)watchStatus.textContent='Watchlist unavailable. Please try again later.'}
  }
