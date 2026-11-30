@@ -6,9 +6,12 @@ The private repository is the source of truth. The public repository
 
 ## Prepare and verify
 
-Requires Node.js (tested with 22) and Python 3; no packages or build secrets.
+Requires Node.js (tested with 22) and Python 3, plus one Python package:
+Pillow, used only to render per-artwork Open Graph share cards (see
+"Share cards" below). No other packages or build secrets.
 
 ```sh
+pip install Pillow
 node scripts/export-pages.cjs
 python3 scripts/check-pages.py
 python3 -m http.server 8000 --bind 0.0.0.0 --directory dist
@@ -122,3 +125,36 @@ automatically. The publishing workflow validates catalogue links/assets before
 syncing. Gallery routes receive real HTML shells for direct loading on Pages.
 Only optimized images under `assets/collection/` and generated public metadata
 are published; editorial research and original downloads are not exported.
+
+## Share cards
+
+`scripts/build-share-cards.py` (Pillow) renders the Open Graph / `twitter:image`
+preview shown when a link to the site is shared. It makes two kinds of card,
+both 1200×630 in the same gold-on-black brocade frame, built from the real
+brand assets (`assets/wordmark-dark-4k.webp`, `assets/brand/gu-seal-dark.png`):
+
+- The single site-wide default (`assets/og-image.jpg`), used on the home page
+  and every non-artwork page. This is a small, hand-approved brand asset
+  committed to the repository. Regenerate and review it manually if the brand
+  assets or tagline ever change:
+  `python3 scripts/build-share-cards.py --default-out assets/og-image.jpg`.
+- One card per published, non-mature artwork, featuring that artwork's own
+  thumbnail, title and artist credit. `export-pages.cjs` regenerates these
+  automatically into `dist/assets/share/<id>.jpg` on every export and points
+  that artwork's `og:image`/`twitter:image` at its own card; output is
+  deterministic, so an unrelated publish only changes the files whose
+  underlying catalogue record changed. Mature-gated artwork is skipped and
+  keeps the generic default image instead: the site's own mature gate keeps
+  those thumbnails blurred until a visitor opts in per visit, and a statically
+  cached, always-visible preview image would defeat that on every platform
+  that unfurls links.
+
+Font files used only by this tool (never shipped to browsers) live under
+`scripts/assets/fonts/`: Cormorant Garamond, Poppins and Noto Sans SC, all
+OFL-licensed, vendored from their `@fontsource` npm packages for the CJK and
+Latin artist names and titles in the catalogue.
+
+Social platforms (Discord, X/Twitter, WhatsApp, iMessage, etc.) fetch and
+cache a link's preview image once on their own servers; they have no way to
+detect a viewer's device theme, so a single design is used for every card
+rather than separate light/dark variants.

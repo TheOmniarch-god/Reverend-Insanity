@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-// Export only public website assets. No dependencies or network access required.
+// Export only public website assets. No network access required. The one
+// external dependency is Pillow, used by scripts/build-share-cards.py to
+// render per-artwork Open Graph share cards; see that script and DEPLOY.md.
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const crypto = require('node:crypto');
+const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 require('./build-gallery-data.cjs');
 const out = path.join(root, 'dist');
@@ -39,21 +42,56 @@ const esc = s => String(s)
 // generated pages shipped the hub's title and no canonical at all, so search
 // engines saw thousands of identical documents and shared pages unfurled with
 // the wrong name. The client router still overwrites these on navigation.
-function metaShell(slug, override) {
+function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
   const title = esc(override ? override.t + ' | ' + BASE_TITLE : (a.t || slug) + ' | ' + BASE_TITLE);
   const desc = esc((override && override.d) || ((a.b && a.b[0]) ? String(a.b[0]).replace(/\s+/g, ' ').slice(0, 155) : '') || title);
   const url = SITE + '/wiki/' + (override ? override.slug : slug);
-  return versionedShell(html)
+  let shell = versionedShell(html)
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
     .replace(/(<meta name="description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
     .replace(/(<meta property="og:title" content=")[^"]*(")/i, (m, p, s) => p + title + s)
     .replace(/(<meta property="og:description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
     .replace(/(<meta property="og:url" content=")[^"]*(")/i, (m, p, s) => p + url + s)
     .replace(/<\/head>/i, '<link rel="canonical" href="' + url + '"></head>');
+  // Artwork pages get their own framed share card (built by
+  // scripts/build-share-cards.py) instead of the generic site image. Mature
+  // artwork never gets one: see that script for why.
+  if (ogImage) {
+    shell = shell
+      .replace(/(<meta property="og:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage + s)
+      .replace(/(<meta name="twitter:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage + s);
+  }
+  return shell;
 }
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
+// Every published, non-mature artwork gets its own framed share card (an
+// Open Graph / twitter:image), built by a small Python+Pillow tool. This is
+// the one real external dependency in an otherwise dependency-free export:
+// `pip install Pillow` once, see DEPLOY.md. Mature artwork is deliberately
+// skipped by that script; see its own header comment for why, and the
+// og:image fallback for those routes below.
+const shareCardDir = path.join(out, 'assets', 'share');
+try {
+  execFileSync('python3', [
+    path.join(root, 'scripts', 'build-share-cards.py'),
+    '--catalogue', path.join(root, 'research/art/catalogue.json'),
+    '--out', shareCardDir
+  ], {stdio: 'inherit'});
+} catch (e) {
+  throw new Error('Share-card generation failed. Is Pillow installed? Run: pip install Pillow\n' + e.message);
+}
+const galleryFileById = {};
+for (const file of context.window.GZR_GALLERY.files) galleryFileById[file.id] = file;
+function artworkOgImage(slug) {
+  if (!slug.startsWith('gallery-file-')) return null;
+  const id = slug.slice('gallery-file-'.length);
+  const file = galleryFileById[id];
+  if (!file || file.mature) return null;
+  if (!fs.existsSync(path.join(shareCardDir, id + '.jpg'))) return null;
+  return SITE + '/assets/share/' + id + '.jpg';
+}
 // Counts for the pages that explain why a collection is not on the site yet.
 const queue = JSON.parse(fs.readFileSync(path.join(root,
   'research/art/manifest/queue-folder-resolution-2026-11-15.json'), 'utf8'));
@@ -185,14 +223,15 @@ const pendingPages = [];
 for (const slug of Object.keys(articles)) {
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Unsafe route: ${slug}`);
   const target = path.join(out, 'wiki', slug, 'index.html');
+  const ogImage = artworkOgImage(slug);
   if (!fs.existsSync(target)) {
     fs.mkdirSync(path.dirname(target), {recursive: true});
-    fs.writeFileSync(target, metaShell(slug));
+    fs.writeFileSync(target, metaShell(slug, undefined, ogImage));
     generated++;
   } else {
     // Routes that ship a prebuilt article in the repository keep their authored
     // body, but still need a canonical and route-specific metadata.
-    fs.writeFileSync(target, metaShell(slug));
+    fs.writeFileSync(target, metaShell(slug, undefined, ogImage));
     generated++;
   }
   // An artist page with nothing imported must say why, with the real count
