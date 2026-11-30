@@ -47,8 +47,6 @@ CARD_W, CARD_H = 1200, 630
 # --tg-color-surface-0/2/3, --tg-color-progressive/link and friends. The site
 # defaults to this theme for visitors who haven't opted into dark mode, so
 # the (necessarily static) share image follows it rather than dark mode.
-BG_TOP = (255, 251, 246)     # --tg-color-surface-1 #fffbf6
-BG_BOTTOM = (240, 227, 207)  # --tg-color-surface-3 #f0e3cf
 CREAM = (249, 244, 238)      # --tg-color-surface-0
 RED = (142, 38, 34)          # --tg-color-progressive #8e2622
 RED_LINK = (161, 44, 47)     # --tg-color-link #a12c2f
@@ -80,14 +78,6 @@ class Fonts:
 F = Fonts()
 
 
-def vertical_gradient(w, h, top, bottom):
-    img = Image.new('RGB', (1, h), 0)
-    for y in range(h):
-        t = y / max(1, h - 1)
-        img.putpixel((0, y), tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)))
-    return img.resize((w, h))
-
-
 def vignette(img, strength=0.55, color=(0, 0, 0)):
     """Blend the image towards `color` at the edges. Used both to deepen a
     dark backdrop's corners and, in the light theme, to warm a cream
@@ -100,67 +90,6 @@ def vignette(img, strength=0.55, color=(0, 0, 0)):
     tint = Image.new('RGB', (w, h), color)
     out = Image.composite(img, tint, mask)
     return Image.blend(img, out, strength)
-
-
-def draw_corner_flourish(draw, cx, cy, size, flip_x, flip_y, color, bright):
-    """A layered ruyi-cloud style corner medallion, nested arcs plus a bead
-    accent, reading clearly as an embroidered corner at thumbnail size."""
-    sx = -1 if flip_x else 1
-    sy = -1 if flip_y else 1
-    start = 180 if sx > 0 and sy > 0 else 270 if sx < 0 and sy > 0 else 90 if sx > 0 and sy < 0 else 0
-    for i, r in enumerate((size, size * 0.72, size * 0.46, size * 0.24)):
-        bbox = [cx - r if sx < 0 else cx, cy - r if sy < 0 else cy,
-                cx + r if sx > 0 else cx, cy + r if sy > 0 else cy]
-        bbox = [min(bbox[0], bbox[2]), min(bbox[1], bbox[3]), max(bbox[0], bbox[2]), max(bbox[1], bbox[3])]
-        w = 4 if i == 0 else 3 if i == 1 else 2
-        draw.arc(bbox, start, start + 90, fill=color, width=w)
-    tip_r = size * 0.9
-    tip_x = cx + sx * tip_r * 0.707
-    tip_y = cy + sy * tip_r * 0.707
-    bead = size * 0.09
-    draw.ellipse([tip_x - bead, tip_y - bead, tip_x + bead, tip_y + bead], fill=bright)
-
-
-def stitch_border(draw, x0, y0, x1, y1, color):
-    """Double line with small perpendicular 'stitch' ticks, like a
-    hand-embroidered mat edge."""
-    draw.rectangle([x0, y0, x1, y1], outline=color, width=2)
-    inset = 10
-    draw.rectangle([x0 + inset, y0 + inset, x1 - inset, y1 - inset], outline=color, width=1)
-    step = 26
-    tick = 5
-    for x in range(int(x0) + step, int(x1), step):
-        draw.line([(x, y0 + 2), (x, y0 + 2 + tick)], fill=color, width=1)
-        draw.line([(x, y1 - 2), (x, y1 - 2 - tick)], fill=color, width=1)
-    for y in range(int(y0) + step, int(y1), step):
-        draw.line([(x0 + 2, y), (x0 + 2 + tick, y)], fill=color, width=1)
-        draw.line([(x1 - 2, y), (x1 - 2 - tick, y)], fill=color, width=1)
-
-
-_BASE_FRAME = None
-
-
-def _build_base_frame():
-    img = vertical_gradient(CARD_W, CARD_H, BG_TOP, BG_BOTTOM)
-    img = vignette(img, 0.18, color=(214, 192, 160))
-    draw = ImageDraw.Draw(img)
-    stitch_border(draw, 22, 22, CARD_W - 22, CARD_H - 22, RED_DIM)
-    flourish = 46
-    draw_corner_flourish(draw, 38, 38, flourish, False, False, RED, RED_BRIGHT)
-    draw_corner_flourish(draw, CARD_W - 38, 38, flourish, True, False, RED, RED_BRIGHT)
-    draw_corner_flourish(draw, 38, CARD_H - 38, flourish, False, True, RED, RED_BRIGHT)
-    draw_corner_flourish(draw, CARD_W - 38, CARD_H - 38, flourish, True, True, RED, RED_BRIGHT)
-    return img
-
-
-def base_card():
-    # The gradient, vignette, border and corner medallions are identical on
-    # every card; build that frame once and hand back a cheap copy.
-    global _BASE_FRAME
-    if _BASE_FRAME is None:
-        _BASE_FRAME = _build_base_frame()
-    img = _BASE_FRAME.copy()
-    return img, ImageDraw.Draw(img)
 
 
 _SEAL_CACHE = {}
@@ -263,30 +192,72 @@ def draw_mixed_line(draw, xy, text, latin_font, cjk_font, fill, letter_spacing=0
     return x
 
 
-def build_default_card():
-    img, draw = base_card()
-    logo = Image.open(os.path.join(ROOT, 'assets', 'wordmark-light-4k.webp')).convert('RGBA')
-    target_w = 560
-    logo = logo.resize((target_w, int(logo.height * target_w / logo.width)), Image.LANCZOS)
-    lx = (CARD_W - logo.width) // 2
-    ly = 118
-    img.paste(logo, (lx, ly), logo)
+def mixed_line_width(draw, text, latin_font, cjk_font, letter_spacing=0):
+    total = 0
+    for is_cjk, chunk in split_runs(text):
+        f = cjk_font if is_cjk else latin_font
+        if letter_spacing:
+            for ch in chunk:
+                total += draw.textlength(ch, font=f) + letter_spacing
+        else:
+            total += draw.textlength(chunk, font=f)
+    return total
 
-    tagline = 'G U   Z H E N   R E N   E N C Y C L O P E D I A'
-    tf = F.sans_semibold(22)
-    tw = draw.textlength(tagline, font=tf)
-    draw.text(((CARD_W - tw) / 2, ly + logo.height + 28), tagline, font=tf, fill=RED)
+
+def draw_mixed_line_centered(draw, cx, y, text, latin_font, cjk_font, fill, letter_spacing=0):
+    w = mixed_line_width(draw, text, latin_font, cjk_font, letter_spacing)
+    draw_mixed_line(draw, (cx - w / 2, y), text, latin_font, cjk_font, fill, letter_spacing)
+
+
+def vertical_fade(img, color, stops):
+    """Fade the image to `color` using a multi-stop alpha gradient down the
+    height, mirroring the real homepage header's own hero treatment
+    (css/main.css .tg-mainpage-header): hero art visible at the top, easing
+    into the page's own background toward the bottom where the wordmark and
+    text sit. `stops` is a list of (fraction_of_height, alpha_0_255)."""
+    w, h = img.size
+    row = [0] * h
+    for y in range(h):
+        t = y / max(1, h - 1)
+        a, b = stops[0], stops[-1]
+        for s0, s1 in zip(stops, stops[1:]):
+            if s0[0] <= t <= s1[0]:
+                a, b = s0, s1
+                break
+        span = (b[0] - a[0]) or 1
+        row[y] = int(a[1] + (b[1] - a[1]) * (t - a[0]) / span)
+    grad = Image.new('L', (1, h))
+    grad.putdata(row)
+    mask = grad.resize((w, h))
+    tint = Image.new('RGB', (w, h), color)
+    return Image.composite(tint, img, mask)
+
+
+def build_default_card():
+    hero = Image.open(os.path.join(ROOT, 'assets', 'bg-light-4k.webp')).convert('RGB')
+    img = cover_crop(hero, CARD_W, CARD_H)
+    img = vertical_fade(img, CREAM, [(0.0, 60), (0.42, 130), (0.78, 255), (1.0, 255)])
+    draw = ImageDraw.Draw(img)
+    cx = CARD_W / 2
+
+    kicker = 'GU ZHEN REN ENCYCLOPEDIA'
+    kf = F.sans_semibold(18)
+    draw_mixed_line_centered(draw, cx, 404, kicker, kf, kf, RED_DIM, letter_spacing=3)
+
+    title_latin = F.sans_bold(46)
+    title_cjk = F.cjk_bold(42)
+    draw_mixed_line_centered(draw, cx, 440, '蛊真人 · Gu Zhen Ren', title_latin, title_cjk, RED)
 
     phrase = 'Man is the spirit of all things; Gu are the true essence of Heaven and Earth.'
-    pf = F.sans_semibold(22)
+    pf = F.sans_semibold(20)
     pw = draw.textlength(phrase, font=pf)
-    draw.text(((CARD_W - pw) / 2, ly + logo.height + 66), phrase, font=pf, fill=SUBTLE)
+    draw.text((cx - pw / 2, 504), phrase, font=pf, fill=SUBTLE)
 
-    paste_seal(img, CARD_W - 92, CARD_H - 90, 86)
+    paste_seal(img, CARD_W - 92, CARD_H - 72, 76)
 
     domain = 'reverendinsanity.com.ng'
     df = F.sans_semibold(18)
-    draw.text((104, CARD_H - 52), domain, font=df, fill=RED_DIM)
+    draw.text((104, CARD_H - 56), domain, font=df, fill=RED_DIM)
     return img.convert('RGB')
 
 
