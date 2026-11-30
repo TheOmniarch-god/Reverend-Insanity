@@ -1,12 +1,12 @@
 {
   "summary": {
     "scope": "Record/asset consistency only. Not an authorship, subject-correctness, rights or placement audit.",
-    "artists": 253,
-    "records": 4495,
-    "gated": 24,
+    "artists": 259,
+    "records": 4537,
+    "gated": 25,
     "excludedSourcesRefused": 2,
-    "referencedDerivatives": 8990,
-    "derivativesOnDisk": 8990,
+    "referencedDerivatives": 9074,
+    "derivativesOnDisk": 9074,
     "orphanDerivatives": 0,
     "recordsPerArtist": {
       "artist-099": 415,
@@ -61,6 +61,7 @@
       "artist-163": 23,
       "artist-181": 23,
       "artist-224": 22,
+      "artist-257": 22,
       "artist-145": 20,
       "artist-223": 20,
       "artist-218": 20,
@@ -107,6 +108,7 @@
       "artist-194": 9,
       "artist-197": 9,
       "artist-206": 9,
+      "artist-259": 9,
       "artist-154": 8,
       "artist-140": 8,
       "artist-150": 8,
@@ -124,6 +126,7 @@
       "artist-172": 7,
       "artist-201": 7,
       "artist-204": 7,
+      "artist-254": 7,
       "artist-170": 6,
       "artist-055": 6,
       "artist-241": 6,
@@ -204,6 +207,7 @@
       "artist-038": 2,
       "artist-236": 2,
       "artist-035": 2,
+      "artist-258": 2,
       "artist-017": 1,
       "artist-028": 1,
       "artist-085": 1,
@@ -254,18 +258,20 @@
       "artist-029": 1,
       "artist-083": 1,
       "artist-026": 1,
-      "artist-013": 1
+      "artist-013": 1,
+      "artist-255": 1,
+      "artist-256": 1
     },
     "recordsPerCategory": {
-      "characters": 3689,
-      "scenes": 748,
-      "gu": 255,
+      "characters": 3730,
+      "scenes": 757,
+      "gu": 261,
+      "fan-takes": 135,
       "others": 134,
-      "fan-takes": 134,
-      "locations": 126,
-      "beasts": 88,
+      "locations": 127,
+      "beasts": 92,
       "cultivation": 87,
-      "ai": 51,
+      "ai": 52,
       "gu-houses": 23,
       "volumes": 23,
       "legends": 4,
@@ -275,7 +281,7 @@
     "subjectKindConflicts": 0,
     "subjectKindsResolved": 290,
     "subjectsPendingReview": 96,
-    "recordsWithUnclassifiedSubject": 217,
+    "recordsWithUnclassifiedSubject": 218,
     "errors": 0,
     "warnings": 2
   },
@@ -300,7 +306,7 @@
     {
       "kind": "subject-awaiting-review",
       "subjects": 96,
-      "files": 217,
+      "files": 218,
       "detail": "named subjects with no kind yet; see PENDING_SUBJECT_REVIEW"
     }
   ],
@@ -629,7 +635,8 @@
     ],
     "Thousand Li Earthwolf Spider": [
       "art-50ea7eab004f0baf",
-      "art-f0430564102e8514"
+      "art-f0430564102e8514",
+      "art-5f54a46a83fe61c8"
     ],
     "Thunder Ghost": [
       "art-9aec35a49a3fb15b",
