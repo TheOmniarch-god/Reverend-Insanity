@@ -14,6 +14,20 @@ assert(!ordinaryPortrait.mature && !ordinaryPortrait.contentWarnings.includes('m
 const ctx={window:{OMNIARCH_ARTICLES:{}}};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('js/gallery-data.js','utf8'),ctx);
 assert.equal(ctx.window.GZR_GALLERY.artists.length,data.artists.length);
+// This is Ibuki Satsuki's Sun Tuo, not Reverend Insanity fan art. The
+// commentary post keeps its separately credited image, but no gallery route does.
+const misattributed='art-ff88b847eab49cb6';
+const galleryExclusions=JSON.parse(fs.readFileSync('research/art/manifest/excluded-gallery-artwork.json','utf8'));
+assert(galleryExclusions.files.some(f=>f.id===misattributed));
+assert(!data.files.some(f=>f.id===misattributed));
+assert(!ctx.window.GZR_GALLERY.files.some(f=>f.id===misattributed));
+assert(!ctx.window.OMNIARCH_ARTICLES['gallery-file-'+misattributed]);
+assert(!fs.existsSync('assets/collection/'+misattributed+'.webp'));
+assert(!fs.existsSync('assets/collection/'+misattributed+'-thumb.webp'));
+const posts={window:{OMNIARCH_ARTICLES:{}}};vm.runInNewContext(fs.readFileSync('js/news-data.js','utf8'),posts);
+const chairPost=posts.window.OMNIARCH_NEWS.find(f=>f.slug==='articles-legendary-chair-guy');
+assert(chairPost && chairPost.coverCredit.includes('Sun Tuo') && fs.existsSync('.'+chairPost.cover));
+
 // Private reconciliation annotations stay in the research catalogue only.
 const privateKeys=['folderResolution','exactDerivativeAliasOf','aliasEvidence'];
 function containsKey(value,key){

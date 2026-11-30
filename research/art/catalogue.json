@@ -143955,34 +143955,6 @@
       "classificationEvidence": "Reddit r/ReverendInsanity thread \"Fang yuan official art\" (title disputed by commenters; treated as fan-made chibi illustration, not confirmed publisher art)"
     },
     {
-      "id": "art-ff88b847eab49cb6",
-      "title": "Fang Yuan, seated portrait",
-      "artist": "artist-254",
-      "categories": [
-        "characters"
-      ],
-      "subjects": [
-        "Fang Yuan"
-      ],
-      "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
-      "chapterLabel": null,
-      "sourceId": "https://reddit.com/r/ReverendInsanity/comments/1glnig5/give_me_your_best_illustrations_of_fang_yuan/",
-      "image": "/assets/collection/art-ff88b847eab49cb6.webp",
-      "thumbnail": "/assets/collection/art-ff88b847eab49cb6-thumb.webp",
-      "dimensions": [
-        1079,
-        961
-      ],
-      "work": "reverend-insanity",
-      "spoiler": "unassessed",
-      "contentWarnings": [],
-      "method": "not assessed",
-      "related": [],
-      "classificationEvidence": "Reddit r/ReverendInsanity thread \"Give me your best illustrations of Fang Yuan\""
-    },
-    {
       "id": "art-bd355b522adaf1e9",
       "title": "Fang Yuan, river silhouette",
       "artist": "artist-254",
