@@ -3668,7 +3668,7 @@ html[data-theme="dark"] .news-card-category,html[data-theme="dark"] .news-byline
 html[data-theme="dark"] .rail-logo .face-seal .seal-img-light{display:none}
 html[data-theme="dark"] .rail-logo .face-seal .seal-img-dark{display:block}
 
-/* Featured posts: center the heading and use the site's standard typeface. */
-#main-view .home-news .home-news-heading{display:flex;flex-direction:column;align-items:center;gap:.55rem;text-align:center}
-#main-view .home-news .home-news-heading h2{font-family:var(--tg-font-family-heading);font-weight:600;letter-spacing:normal;margin:0}
+/* Match the Featured divider, with the archive link after the post grid. */
+.home-news{margin-top:0}
+.home-news-more{display:flex;justify-content:flex-end;margin-top:1rem;font-size:.76rem;font-weight:600}
 .home-news-grid .news-card h3,.news-portal .news-card h3{font-family:var(--tg-font-family-heading);font-weight:600;line-height:1.3}
