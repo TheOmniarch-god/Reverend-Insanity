@@ -326,12 +326,12 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
   function chapterRefs(text){return esc(text).replace(/\b(Chapter|Chp\.?|Ch\.)\s*(\d+)\b/gi,function(match,kind,num){return S.chapters.some(function(c){return c.n===Number(num);})?'<a class="chapter-reference" href="/reader/chapter-'+Number(num)+'/">'+match+'</a>':match;}).replace(/\(Preface\)/g,'(<a class="chapter-reference" href="/reader/preface/">Preface</a>)');}
 
-  /* Articles desk: long-read dispatches distinct from wiki/gallery articles.
+  /* Posts desk: long-read dispatches distinct from wiki/gallery articles.
      Data lives in js/news-data.js, which merges Article-kind entries straight
      into A (OMNIARCH_ARTICLES) and registers the 'articles' portal slug; this
      section is just the rendering for those two shapes, newest-first
      throughout. (Internal identifiers below still say "news" — only the
-     slugs and on-page labels are branded as "Articles".) */
+     existing slugs remain unchanged to preserve links.) */
   function newsList(){
     // Featured/pinned articles (see js/news-data.js header) always lead,
     // ordered by their `featured` rank (lower first); everything else
@@ -370,12 +370,12 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         +(n.coverCredit?'<small class="news-cover-credit">'+esc(n.coverCredit)+'</small>':'')+'</figure>':'')
       +'<div class="news-body">'+(n.body||[]).join('')+'</div>'
       +((n.sources&&n.sources.length)?'<section class="news-sources"><h2>Sources &amp; further reading</h2><ul>'+n.sources.map(function(s){return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+' ↗</a></li>';}).join('')+'</ul></section>':'')
-      +'<p class="news-back"><a href="/wiki/articles/">← Back to Articles</a></p>'
+      +'<p class="news-back"><a href="/wiki/articles/">← Back to Posts</a></p>'
       +'</article>';
   }
   function renderNewsPortal(){
     var items=newsList();
-    if(!items.length) return '<p class="stub-note">No articles yet. Check back soon.</p>';
+    if(!items.length) return '<p class="stub-note">No posts yet. Check back soon.</p>';
     // Group into topic sections (see CATEGORY ORDER in js/news-data.js), keeping each
     // article's overall rank (for the card number badge) stable across the whole portal.
     var buckets={}, catOrder=[];
@@ -407,12 +407,12 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     visible.forEach(function(f,i){ f.i=i; });
     more.forEach(function(f,i){ f.i=i+visible.length; });
     return '<div class="news-portal">'+renderChunk(visible)
-      +(more.length?'<div class="news-grid-more" hidden>'+renderChunk(more)+'</div><button type="button" class="news-see-more" data-news-more>See more articles ('+more.length+') ↓</button>':'')
+      +(more.length?'<div class="news-grid-more" hidden>'+renderChunk(more)+'</div><button type="button" class="news-see-more" data-news-more>See more posts ('+more.length+') ↓</button>':'')
       +'</div>';
   }
   function renderHomeNewsHTML(){
     var items=newsList();
-    if(!items.length) return '<p class="stub-note">No articles yet. Check back soon.</p>';
+    if(!items.length) return '<p class="stub-note">No posts yet. Check back soon.</p>';
     return '<div class="news-grid home-news-grid">'+items.slice(0,4).map(newsCardHTML).join('')+'</div>';
   }
   window.renderHomeNewsHTML = renderHomeNewsHTML;
@@ -577,7 +577,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ]],
       ['accounts','Google sign-in and community accounts',[
         'If you choose to sign in, Google authenticates you and Supabase manages your account and session. Basic account information such as your email address, Google account identifier, name and profile picture may be provided for sign-in. The site does not receive your Google password. Supabase may process technical and authentication information to operate and secure the service; Google and Supabase have their own privacy practices.',
-        'Your browser stores a Supabase session so you can remain signed in. You can sign out using the community interface or clear site data in your browser. Clearing browser data does not delete your server-side account. To request account deletion or raise a privacy concern, contact the project through the contact option below; deletion and any retained records are subject to operational and legal requirements.'
+        'Your browser stores a Supabase session so you can remain signed in. You can sign out using the community interface or clear site data in your browser. Clearing browser data does not delete your server-side account. To request account deletion or raise a privacy concern, contact the project through the contact option below; deletion and any retained records are subject to operational and legal requirements.',
+        'If you use the account tools, your chosen account display name, private sandbox draft and watchlist are stored with your account. Edit suggestions and their review decisions are stored for the review process; moderators can read suggestions, and site operators may access stored data. Notifications about review decisions are stored with your account. Do not put sensitive personal information in drafts or submissions.'
       ]],
       ['storage','Browser storage and preferences',[
         'The site uses local browser storage to remember appearance settings, the gallery’s mature-content preference, and Reader settings and reading progress. Reader settings can include your chosen theme, font, text size, width and line spacing. These preferences remain in the browser on the device where they are saved; they are not an account or a cross-device sync service.',
@@ -687,7 +688,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(slug==='authors-preface') html += '<p class="read-cta"><a href="/reader/preface/">Read the complete Author’s Preface →</a></p>';
       if(/^chapter-\d+$/.test(slug)) html += '<p class="read-cta"><a href="/reader/chapter-'+slug.slice(8)+'/">Read '+esc(a.t.split(":")[0])+' in the reader →</a></p>';
       if(slug==='chapters') html += '<p class="read-cta"><a href="/reader/preface/">Read the Author’s Preface →</a> &nbsp; <a href="/reader/chapter-1/">Begin Chapter 1 →</a></p>';
-      var isNews = a.k==='Article';
+      var isNews = !!a.news;
       var lean = a.k==='Index' || a.k==='Category' || a.index || isNews;
       var isArt = a.k!=='Index' && a.k!=='Category' && !isNews;
       if(isNews){
@@ -823,7 +824,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         wikiView.classList.toggle('is-index', A[slug].k==='Index' && A[slug].index!=='news-portal');
         wikiView.classList.toggle('is-news-portal', A[slug].index==='news-portal');
         wikiView.classList.toggle('is-article', A[slug].k!=='Index' && A[slug].k!=='Category');
-        wikiView.classList.toggle('is-news', A[slug].k==='Article');
+        wikiView.classList.toggle('is-news', !!A[slug].news);
         wikiView.classList.toggle('is-information', (slug==='about' || slug==='privacy' || slug==='terms-of-service') && routeMode!=='talk');
         window.scrollTo(0,0);
         return;

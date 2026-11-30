@@ -407,7 +407,7 @@ window.OMNIARCH_NEWS = [
   window.OMNIARCH_NEWS.forEach(function(n){
     A[n.slug] = {
       t: n.title,
-      k: 'Article',
+      k: 'Post',
       ib: [],
       see: n.related || [],
       cat: [],
@@ -416,7 +416,7 @@ window.OMNIARCH_NEWS = [
     };
   });
   if(!A['articles']) A['articles'] = {
-    t: 'Articles',
+    t: 'Posts',
     k: 'Index',
     ib: [], see: [], cat: [],
     index: 'news-portal',
