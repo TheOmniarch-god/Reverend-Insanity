@@ -74,7 +74,9 @@ export async function backup({url,key,dbUrl,passphrase,output}){
  if(!passphrase||Buffer.byteLength(passphrase)<32)throw Error('Backup passphrase must be at least 32 bytes');
  const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'ri-backup-'));try{
   const root=path.join(tmp,'data');await fs.mkdir(root,{mode:0o700});
-  await command('pg_dump',['--format=custom','--no-owner','--no-acl','--schema=public','--schema=community_private','--schema=auth','--schema=storage','--file='+path.join(root,'database.dump')],{...process.env,PGDATABASE:dbUrl});
+  // libpq does not expand a connection URI supplied through PGDATABASE; pass it
+  // as dbname so pg_dump parses it as a connection string. Do not log arguments.
+  await command('pg_dump',['--dbname='+dbUrl,'--format=custom','--no-owner','--no-acl','--schema=public','--schema=community_private','--schema=auth','--schema=storage','--file='+path.join(root,'database.dump')],process.env);
   const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});const images=await objects(client,root);
   await fs.writeFile(path.join(root,'manifest.json'),JSON.stringify({format:1,createdAt:new Date().toISOString(),bucket:'community-images',objects:images},null,2),{mode:0o600});
   const archive=path.join(tmp,'backup.tar.gz');await command('tar',['-czf',archive,'-C',root,'.'],process.env);
