@@ -11,7 +11,7 @@
     return '<a class="collection-social'+(path?'':' collection-social-fallback')+'" href="'+e(s.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e(label)+'" title="'+e(label)+'">'+icon+'</a>';
   }
   var slug = function(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-');};
-  var url = function(id){return '/wiki/'+id+'/';};
+  var url = function(id){return '/wiki/'+(window.GZR_ARTIST_LEGACY_ROUTES[id]||id)+'/';};
   var link = function(id,title){return '<a href="'+url(id)+'">'+e(title)+'</a>';};
   var artist = function(id){return D.artists.find(function(a){return a.id===id;});};
   var count = function(id){return visible(D.files).filter(function(f){return f.artist===id;}).length;};
@@ -361,7 +361,7 @@
     files=files.slice().reverse();
     return intro+(isArtist?artistCategoryFilters(files):sl.startsWith('gallery-subject-')?'':subjectIndex(files,cat?cat.id:null))+heading(/^gallery-volume-[1-6]$/.test(sl)?'Related artwork':'Media in this collection')+'<label class="collection-search">Search this collection<input id="collection-file-search" type="search" placeholder="Title, subject or artist…"></label><p id="collection-result-count" role="status"></p><div id="collection-results" data-files="'+e(files.map(function(f){return f.id;}).join(','))+'"></div>'+(isArtist?artistNavigation(files):'');
   }
-  window.renderImagesGallery=function(sl){current=sl||'gallery';return '<section class="collection-library"><div class="collection-warning"><span>Art includes later-story scenes and fan interpretations.</span></div><div id="collection-body">'+page(current)+'</div><p class="collection-footer">KolevXD’s Art Collection · '+D.artists.length+' artist folders indexed · '+visible(D.files).length+' images available.'+(D.files.length-visible(D.files).length?' ('+(D.files.length-visible(D.files).length)+' more behind the '+link('gallery-mature','mature gate')+')':'')+' Importing is ongoing. '+ '<a href="https://drive.google.com/drive/folders/'+D.rootId+'" target="_blank" rel="noopener">Browse source collection ↗</a></p></section>';};
+  window.renderImagesGallery=function(sl){current=window.GZR_ARTIST_ROUTES[sl]?'gallery-'+window.GZR_ARTIST_ROUTES[sl]:(sl||'gallery');return '<section class="collection-library"><div class="collection-warning"><span>Art includes later-story scenes and fan interpretations.</span></div><div id="collection-body">'+page(current)+'</div><p class="collection-footer">KolevXD’s Art Collection · '+D.artists.length+' artist folders indexed · '+visible(D.files).length+' images available.'+(D.files.length-visible(D.files).length?' ('+(D.files.length-visible(D.files).length)+' more behind the '+link('gallery-mature','mature gate')+')':'')+' Importing is ongoing. '+ '<a href="https://drive.google.com/drive/folders/'+D.rootId+'" target="_blank" rel="noopener">Browse source collection ↗</a></p></section>';};
   function fillFiles(q){var el=mountedResults&&mountedResults.isConnected?mountedResults:(mountedBody||document).querySelector('#collection-results');if(!el)return;var ids=el.dataset.files.split(',');var byId={};D.files.forEach(function(f){byId[f.id]=f;});
     // The order baked into data-files by page() is the one that should reach
     // the screen (e.g. newest-added first on Recent uploads); a plain

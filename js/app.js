@@ -808,6 +808,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     // Preserve old Images links (including browser history and query/fragment)
     // while keeping Gallery as the address shown to visitors.
     var galleryPath=location.pathname.replace(/^\/wiki\/images(?=-|\/|$)/, '/wiki/gallery');
+    var legacyArtist=galleryPath.match(/^\/wiki\/(gallery-artist-\d+)\/?$/);
+    if(legacyArtist && window.GZR_ARTIST_LEGACY_ROUTES && window.GZR_ARTIST_LEGACY_ROUTES[legacyArtist[1]])
+      galleryPath='/wiki/'+window.GZR_ARTIST_LEGACY_ROUTES[legacyArtist[1]]+'/';
     if(galleryPath!==location.pathname) history.replaceState(history.state, '', galleryPath+location.search+location.hash);
     var h = hashOf() || '#main';
     if(h.indexOf('#/wiki/')===0){

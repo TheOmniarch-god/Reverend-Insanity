@@ -11,7 +11,7 @@ assert(!/\.collection-tree-columns\{(?:[^}]*;\s*)?columns:/.test(galleryStyles),
 for(const file of ['index.html','js/gallery.js','js/gallery-data.js'])assert(!/fandom|nocookie/i.test(fs.readFileSync(file,'utf8')),file+' contains no references to the unrelated site');
 const dom=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery/',pretendToBeVisual:true}),w=dom.window;
 w.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w.scrollTo=function(){};
-for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w.eval(m[2]);}
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src||/type=["']application\/ld\+json["']/i.test(m[1]))continue;if(/\S/.test(m[2]))w.eval(m[2]);}
 for(const extra of ['js/pending-queue.js','js/gallery-identity.js'])w.eval(fs.readFileSync(extra,'utf8'));
 w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));w.eval(fs.readFileSync('js/app.js','utf8'));
 w.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
@@ -25,7 +25,7 @@ assert.equal(w.document.querySelector('link[rel="canonical"]').getAttribute('hre
 for(const [oldPath,newPath,selector] of [
   ['/wiki/images/?from=bookmark#sample','/wiki/gallery/?from=bookmark#sample','.collection-feature'],
   ['/wiki/images-characters/?from=bookmark#sample','/wiki/gallery-characters/?from=bookmark#sample','.collection-subcategory-columns'],
-  ['/wiki/images-artist-099/?from=bookmark#sample','/wiki/gallery-artist-099/?from=bookmark#sample','.collection-artist-head'],
+  ['/wiki/images-artist-099/?from=bookmark#sample','/wiki/'+w.GZR_ARTIST_ROUTE('artist-099')+'/?from=bookmark#sample','.collection-artist-head'],
   ['/wiki/images-file-qin-bai-sheng/?from=bookmark#sample','/wiki/gallery-file-qin-bai-sheng/?from=bookmark#sample','.collection-original']
 ]){
   w.history.replaceState(null,'',oldPath);w.dispatchEvent(new w.Event('route'));
@@ -33,11 +33,17 @@ for(const [oldPath,newPath,selector] of [
   assert(w.document.querySelector('#wiki-view '+selector),'legacy URL renders its corresponding Gallery page');
   assert.equal(w.document.querySelector('link[rel="canonical"]').getAttribute('href'),'https://www.reverendinsanity.com.ng'+newPath.split('?')[0].replace(/\/$/,''));
 }
+// All artists have distinct name-based routes, including non-Latin names.
+assert.equal(new Set(Object.values(w.GZR_ARTIST_LEGACY_ROUTES)).size,w.GZR_GALLERY.artists.length);
+for(const a of w.GZR_GALLERY.artists){const route=w.GZR_ARTIST_ROUTE(a.id);assert(route && w.OMNIARCH_ARTICLES[route], 'registered route for '+a.name);assert.equal(w.GZR_ARTIST_ROUTES[route],a.id);}
+const nonLatin=w.GZR_GALLERY.artists.find(a=>/[^\x00-\x7f]/.test(a.name));
+w.history.replaceState(null,'','/wiki/'+w.GZR_ARTIST_ROUTE(nonLatin.id)+'/?q=x#frag');w.dispatchEvent(new w.Event('route'));
+assert(w.document.querySelector('#wiki-view .collection-artist-head').textContent.includes(nonLatin.name));
 // Exercise the actual routed app, not just the isolated gallery renderer.
 w.history.replaceState(null,'','/wiki/gallery-artist-104/');w.dispatchEvent(new w.Event('route'));
 w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
 const bootCard=w.document.querySelector('#wiki-view [data-view-art="art-797144f9c9f3134a"]');assert(bootCard);bootCard.click();
-assert.equal(w.location.pathname,'/wiki/gallery-artist-104/','viewer click must not trigger the site router');
+assert.equal(w.location.pathname,'/wiki/'+w.GZR_ARTIST_ROUTE('artist-104')+'/','viewer click must not trigger the site router');
 assert.equal(w.document.querySelector('.art-viewer-info h3').textContent,'Fang Yuan and Treasure lotus');
 assert(bootCard.isConnected);w.document.querySelector('.art-viewer [data-view-close]').click();assert.equal(w.document.activeElement,bootCard);
 w.document.getElementById('wiki-view').remove(); // boot checked; drop boot view so unit assertions see only #gallery
@@ -49,10 +55,10 @@ assert(recentHeading.includes('Recent uploads'),'hub shows Recent uploads headin
 assert(!recentHeading.includes('Available artwork'),'old Available artwork heading is gone');
 assert(Array.from(w.document.querySelectorAll('.collection-heading a')).some(a=>a.getAttribute('href')==='/wiki/gallery-recent/'&&/All uploads/.test(a.textContent)),'heading links to all uploads');assert.equal(w.document.querySelectorAll('.collection-nav').length,0,'top category nav row removed');
 const featureLinks=Array.from(w.document.querySelectorAll('.collection-feature')).map(a=>a.getAttribute('href'));
-for(const slug of ['gallery-artist-097','gallery-artist-101','gallery-artist-103','gallery-artist-104','gallery-artist-112','gallery-artist-116','gallery-artist-102','gallery-artist-108'])assert(featureLinks.includes('/wiki/'+slug+'/'),'featured artist card for '+slug);
+for(const slug of ['gallery-artist-097','gallery-artist-101','gallery-artist-103','gallery-artist-104','gallery-artist-112','gallery-artist-116','gallery-artist-102','gallery-artist-108'])assert(featureLinks.includes('/wiki/'+w.GZR_ARTIST_LEGACY_ROUTES[slug]+'/'),'featured artist card for '+slug);
 assert(!featureLinks.includes('/wiki/gallery-artist-099/')&&!featureLinks.includes('/wiki/gallery-artist-139/'),'MC and AI excluded from featured');
 assert.equal(w.document.querySelectorAll('.collection-feature-more').length,0,'placeholder tiles are removed');
-for(const [slug,cover] of [['gallery-artist-102','pakawad-limitless'],['gallery-artist-108','chuntian-bai-ning-bing']]){const tile=$('.collection-feature[href="/wiki/'+slug+'/"]');assert(tile && tile.querySelector('img[src="/assets/collection/'+cover+'-thumb.webp"]'),'new artist tile uses its own art');}
+for(const [slug,cover] of [['gallery-artist-102','pakawad-limitless'],['gallery-artist-108','chuntian-bai-ning-bing']]){const tile=$('.collection-feature[href="/wiki/'+w.GZR_ARTIST_LEGACY_ROUTES[slug]+'/"]');assert(tile && tile.querySelector('img[src="/assets/collection/'+cover+'-thumb.webp"]'),'new artist tile uses its own art');}
 assert(w.document.querySelector('.collection-heading a[href="/wiki/gallery-artists/"]'),'All artists directory linked from Featured artists heading');
 const treeGroups=w.document.querySelectorAll('.collection-tree-group');
 assert.equal(treeGroups.length,8);
@@ -261,7 +267,7 @@ w.close();
 // Community route: Tolkien Gateway community-portal pattern — portal rail first, then welcome, then Get involved.
 const dom2=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/community/',pretendToBeVisual:true}),w2=dom2.window;
 w2.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w2.scrollTo=function(){};
-for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w2.eval(m[2]);}
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src||/type=["']application\/ld\+json["']/i.test(m[1]))continue;if(/\S/.test(m[2]))w2.eval(m[2]);}
 w2.eval(fs.readFileSync('js/gallery-data.js','utf8'));w2.eval(fs.readFileSync('js/gallery.js','utf8'));w2.eval(fs.readFileSync('js/app.js','utf8'));
 const cw=w2.document.getElementById('wiki-article');
 assert.equal(w2.document.querySelectorAll('#wiki-view .portal-tabs a').length,12,'community rail has 12 portals');
@@ -315,7 +321,7 @@ w2.close();
 // Adaptations route: the page was nearly blank (rail only) — keyless portals now render their labelled boxes.
 const dom3=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/adaptations/',pretendToBeVisual:true}),w3=dom3.window;
 w3.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w3.scrollTo=function(){};
-for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w3.eval(m[2]);}
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src||/type=["']application\/ld\+json["']/i.test(m[1]))continue;if(/\S/.test(m[2]))w3.eval(m[2]);}
 w3.eval(fs.readFileSync('js/gallery-data.js','utf8'));w3.eval(fs.readFileSync('js/gallery.js','utf8'));w3.eval(fs.readFileSync('js/app.js','utf8'));
 const a3=w3.document.getElementById('wiki-article');
 assert.equal(w3.document.querySelector('#wiki-view .portal-tabs .on').textContent,'Adaptations & Media');
@@ -328,7 +334,7 @@ assert.ok(a3.querySelectorAll('.portal-box').length>=1,'adaptations is not blank
 // mature files until a reviewed one is deliberately imported.
 const domN=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true}),w4=domN.window;
 w4.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w4.scrollTo=function(){};
-for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w4.eval(m[2]);}
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src||/type=["']application\/ld\+json["']/i.test(m[1]))continue;if(/\S/.test(m[2]))w4.eval(m[2]);}
 w4.eval(fs.readFileSync('js/gallery-data.js','utf8'));w4.eval(fs.readFileSync('js/gallery.js','utf8'));w4.eval(fs.readFileSync('js/app.js','utf8'));
 const mDraft=JSON.parse(JSON.stringify(w4.GZR_GALLERY.files.find(f=>f.id==='art-3c2c11a9ab16d789')));
 mDraft.id='art-maturetest00000001';mDraft.mature=true;mDraft.title='Mature fixture';
@@ -439,7 +445,7 @@ assert(!domR.window.localStorage.getItem('ri-gallery-mature'),'a new visit start
 // A fresh window so the earlier tap on this fixture is not still remembered.
 const domB=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-recent/',pretendToBeVisual:true}),w5=domB.window;
 w5.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w5.scrollTo=function(){};
-for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w5.eval(m[2]);}
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src||/type=["']application\/ld\+json["']/i.test(m[1]))continue;if(/\S/.test(m[2]))w5.eval(m[2]);}
 w5.eval(fs.readFileSync('js/gallery-data.js','utf8'));w5.eval(fs.readFileSync('js/gallery.js','utf8'));w5.eval(fs.readFileSync('js/app.js','utf8'));
 const mDraft2=JSON.parse(JSON.stringify(mDraft));w5.GZR_GALLERY.files.push(mDraft2);
 const N5=s=>w5.document.querySelector('#gallery '+s);
@@ -465,7 +471,7 @@ console.log(`PASS: category hub, all ${w.GZR_GALLERY.artists.length} artist page
 // --- Shared source titles, queued collections and private filenames ---
 const domQ=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery/',pretendToBeVisual:true}),w6=domQ.window;
 w6.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w6.scrollTo=function(){};
-for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w6.eval(m[2]);}
+for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src||/type=["']application\/ld\+json["']/i.test(m[1]))continue;if(/\S/.test(m[2]))w6.eval(m[2]);}
 for(const extra of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/app.js'])w6.eval(fs.readFileSync(extra,'utf8'));
 w6.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
 const N6=s=>w6.document.querySelector('#gallery '+s);
@@ -519,7 +525,7 @@ w6.close();
   const dom=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/',pretendToBeVisual:true}),w=dom.window;
   w.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};
   w.scrollTo=function(){};
-  for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src)continue;if(/\S/.test(m[2]))w.eval(m[2]);}
+  for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src||/type=["']application\/ld\+json["']/i.test(m[1]))continue;if(/\S/.test(m[2]))w.eval(m[2]);}
   w.eval(fs.readFileSync('js/gallery-data.js','utf8'));w.eval(fs.readFileSync('js/gallery.js','utf8'));w.eval(fs.readFileSync('js/app.js','utf8'));
   const skip=w.document.querySelector('.skip-link');
   assert(skip,'the shell carries a skip link');
