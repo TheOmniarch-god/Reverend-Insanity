@@ -8,7 +8,9 @@ export function initProfile(client){
  const popup=document.getElementById('account-notifications-popup'),popupToggle=document.getElementById('account-notifications-toggle'),popupClose=document.getElementById('account-notifications-close'),popupItems=document.getElementById('account-notifications-items'),popupStatus=document.getElementById('account-notifications-status');
  const notifications=document.getElementById('profile-notifications'),notificationItems=document.getElementById('profile-notification-items'),notificationStatus=document.getElementById('profile-notification-status');
  const contributions=document.getElementById('profile-contributions'),contributionItems=document.getElementById('profile-contribution-items'),contributionStatus=document.getElementById('profile-contribution-status');
- let user=null,ready=false,draftRevision=0,toolGeneration=0,draftLoaded=false;
+ let user=null,ready=false,draftRevision=0,toolGeneration=0,draftLoaded=false,recoveryActive=false,emailMode='signin',emailBusy=false;
+ const emailSection=document.getElementById('profile-email-auth'),emailForm=document.getElementById('profile-email-form'),emailInput=document.getElementById('profile-email'),emailPassword=document.getElementById('profile-email-password'),emailPasswordFields=document.getElementById('profile-email-password-fields'),emailHelp=document.getElementById('profile-email-password-help'),emailSubmit=document.getElementById('profile-email-submit'),emailStatus=document.getElementById('profile-email-status');
+ const recoverySection=document.getElementById('profile-password-recovery'),recoveryForm=document.getElementById('profile-recovery-form'),newPassword=document.getElementById('profile-new-password'),recoverySubmit=document.getElementById('profile-recovery-submit'),recoveryStatus=document.getElementById('profile-recovery-status');
  const quick=document.getElementById('account-quick'),quickName=document.getElementById('account-quick-name'),quickStatus=document.getElementById('account-quick-status'),quickAvatar=document.getElementById('account-quick-avatar'),imageInput=document.getElementById('profile-image'),removeImage=document.getElementById('profile-image-remove');
  const editShortcut=document.getElementById('profile-open-edit'),editDetails=document.getElementById('profile-edit'),preview=document.getElementById('profile-image-preview'),saveProfile=document.getElementById('profile-save');
  let avatarGeneration=0,previewGeneration=0,savedAvatar=null,pendingAvatar=null;
@@ -43,7 +45,8 @@ export function initProfile(client){
 
  function show(session){
   const next=session?.user||null,accountChanged=user?.id!==next?.id;user=next;ready=true;action.disabled=false;status.textContent='';
-  memberLinks.hidden=!user;signupInfo.hidden=!!user;editShortcut.hidden=!user;if(accountChanged){savedAvatar=null;resetPreview();saveProfile.disabled=false;removeImage.disabled=true;imageInput.disabled=false;toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();popupItems.replaceChildren();notificationStatus.textContent=popupStatus.textContent='';closePopup();contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
+  if(!user){recoveryActive=false;newPassword.value='';recoveryStatus.textContent=''}if(user)emailPassword.value='';
+  memberLinks.hidden=!user;signupInfo.hidden=!!user;emailSection.hidden=!!user;recoverySection.hidden=!user||!recoveryActive;editShortcut.hidden=!user;if(accountChanged){savedAvatar=null;resetPreview();saveProfile.disabled=false;removeImage.disabled=true;imageInput.disabled=false;toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();popupItems.replaceChildren();notificationStatus.textContent=popupStatus.textContent='';closePopup();contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
   if(user){const raw=user.user_metadata?.display_name||user.user_metadata?.full_name||user.user_metadata?.name;if(accountChanged||!editDetails.open)nameInput.value=typeof raw==='string'?raw.slice(0,80):'';heading.textContent=typeof raw==='string'&&raw.trim()?raw.trim().slice(0,80):'Signed in';description.textContent='Your Google account is connected.';action.textContent='Sign out';}
   else{heading.textContent='Welcome, reader';description.textContent='Sign in or create an account to access your tools.';action.textContent='Sign in or sign up with Google';}
   quickName.textContent=heading.textContent;quickStatus.textContent=user?'Signed in':'Sign in or create an account';
@@ -145,6 +148,34 @@ export function initProfile(client){
    }
   }catch{status.textContent=user?'Could not sign out. Please try again.':'Sign-in is unavailable right now. Please try again.';action.disabled=false}
  });
+ function setEmailMode(mode){
+  emailMode=mode;emailStatus.textContent='';emailPassword.value='';emailPasswordFields.hidden=mode==='forgot';emailPassword.required=mode!=='forgot';emailPassword.minLength=mode==='signup'?8:0;emailPassword.autocomplete=mode==='signup'?'new-password':'current-password';emailHelp.hidden=mode!=='signup';
+  emailSubmit.textContent=mode==='signup'?'Create account':mode==='forgot'?'Send recovery email':'Sign in with email';
+  emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.emailMode===mode)));
+ }
+ emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.addEventListener('click',()=>{if(!emailBusy)setEmailMode(button.dataset.emailMode)}));
+ emailForm.addEventListener('submit',async event=>{
+  event.preventDefault();if(!ready||user||emailBusy||!emailForm.reportValidity())return;
+  const address=emailInput.value.trim(),password=emailPassword.value,mode=emailMode,redirectTo=location.origin+'/wiki/account/';
+  emailBusy=true;emailSubmit.disabled=true;emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.disabled=true);emailStatus.textContent=mode==='signin'?'Signing in…':'Sending request…';
+  try{
+   let result;if(mode==='signup')result=await client.auth.signUp({email:address,password,options:{emailRedirectTo:redirectTo}});
+   else if(mode==='forgot')result=await client.auth.resetPasswordForEmail(address,{redirectTo});
+   else result=await client.auth.signInWithPassword({email:address,password});
+   if(result.error)throw result.error;emailPassword.value='';
+   if(mode==='signin'){if(result.data?.session)show(result.data.session);else emailStatus.textContent='Sign-in could not be completed. Please try again.'}
+   else if(mode==='signup')emailStatus.textContent='If this address can be registered, check your email for a confirmation link. If you already have an account, try signing in.';
+   else emailStatus.textContent='If an account exists for this address, check your email for a recovery link.';
+  }catch{emailStatus.textContent=mode==='signin'?'Could not sign in. Check your details and confirm your email, then try again.':'Could not send the request. Please try again later.'}
+  finally{emailBusy=false;emailSubmit.disabled=false;emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.disabled=false)}
+ });
+ recoveryForm.addEventListener('submit',async event=>{
+  event.preventDefault();if(!recoveryActive||!user||recoverySubmit.disabled||!recoveryForm.reportValidity())return;
+  const id=user.id,password=newPassword.value;recoverySubmit.disabled=true;recoveryStatus.textContent='Saving…';
+  try{const result=await client.auth.updateUser({password});if(result.error)throw result.error;if(user?.id!==id)return;newPassword.value='';recoveryActive=false;recoverySection.hidden=true;status.textContent='Password updated.'}
+  catch{if(user?.id===id)recoveryStatus.textContent='Could not update your password. Request a new recovery link and try again.'}
+  finally{recoverySubmit.disabled=false}
+ });
  client.auth.getSession().then(result=>{if(result.error)throw result.error;show(result.data.session)}).catch(()=>{heading.textContent='Account unavailable';description.textContent='Please try again later.';status.textContent='Could not check your sign-in.';action.disabled=true});
- if(typeof client.auth.onAuthStateChange==='function')client.auth.onAuthStateChange((_event,session)=>show(session));
+ if(typeof client.auth.onAuthStateChange==='function')client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')recoveryActive=true;else if(event==='SIGNED_OUT')recoveryActive=false;show(session)});
 }

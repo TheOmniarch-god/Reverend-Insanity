@@ -86,3 +86,14 @@
 @media(max-width:600px){.live-forum-head{align-items:stretch;flex-direction:column}.live-forum-head .live-forum-start{width:100%;margin:0}.live-forum-filters{gap:.35rem}.live-forum-filters button{font-size:.7rem}}
 .live-forum-topic{padding:.8rem 1rem;border-left:3px solid var(--tg-color-link);background:var(--tg-color-surface-1);font:.8rem/1.6 'Poppins',sans-serif}
 .live-forum-card{display:block;color:inherit;text-decoration:none;border-radius:8px;padding:1.2rem;transition:background .15s}.live-forum-card:hover,.live-forum-card:focus-visible{background:var(--tg-color-surface-1)}.live-forum-card-title{display:block;margin:.65rem 0 .2rem;color:var(--tg-color-emphasized);font:600 1.05rem/1.4 'Poppins',sans-serif}
+/* Email account and recovery forms use the same account surface as Google. */
+.profile-email-auth{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--tg-border-color-base)}
+.profile-email-auth h2{font:600 1rem var(--tg-font-family-body);margin:0 0 .5rem}
+.profile-email-auth nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.profile-panel-actions .profile-email-auth nav button{width:auto;padding:.55rem .75rem;background:transparent;color:var(--tg-color-link);border:1px solid var(--tg-border-color-base)}
+.profile-panel-actions .profile-email-auth nav button[aria-pressed="true"]{background:var(--tg-color-progressive);color:#fff}
+.profile-email-auth form,.profile-email-auth form div{display:grid;gap:.5rem}
+.profile-email-auth label{font:600 .8rem var(--tg-font-family-body)}
+.profile-email-auth input{box-sizing:border-box;width:100%;max-width:30rem;padding:.7rem;border:1px solid var(--tg-border-color-base);border-radius:6px;background:var(--tg-color-surface-0);color:var(--tg-color-base);font:inherit}
+.profile-email-auth small{font:.75rem/1.5 var(--tg-font-family-body);color:var(--tg-color-subtle)}
+.profile-email-auth [hidden]{display:none!important}
