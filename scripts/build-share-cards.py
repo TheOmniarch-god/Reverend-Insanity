@@ -56,6 +56,15 @@ RED_BRIGHT = (184, 52, 46)   # a touch more vivid, for emphasis
 INK = (32, 24, 21)           # --tg-color-emphasized #201815
 SUBTLE = (112, 101, 90)      # --tg-color-subtle #5a5148, lightened for legibility at this size
 
+# The site's *dark* theme palette (css/main.css html[data-theme="dark"]),
+# offered as an alternative default-card look: near-black surface, warm gold
+# accent instead of red, light warm-grey body text.
+DARK_SURFACE = (5, 5, 7)     # --tg-color-surface-0 (dark) #050507
+DARK_INK = (244, 241, 233)   # --tg-color-emphasized (dark) #f4f1e9
+DARK_SUBTLE = (166, 162, 154)  # --tg-color-subtle (dark) #a6a29a
+GOLD = (200, 154, 62)        # --tg-color-progressive (dark) #c89a3e
+GOLD_DIM = (158, 139, 101)   # muted gold for quiet labels/hairlines
+
 CJK_RE = re.compile(r'[\u3000-\u9fff\uf900-\ufaff\uff00-\uffef]')
 
 
@@ -96,14 +105,18 @@ def vignette(img, strength=0.55, color=(0, 0, 0)):
 _SEAL_CACHE = {}
 
 
-def _seal_image(size, rotate):
-    key = (size, rotate)
+LIGHT_SEAL_PATH = os.path.join(ROOT, 'assets', 'inline', 'gu-seal-icon.png')
+DARK_SEAL_PATH = os.path.join(ROOT, 'assets', 'brand', 'gu-seal-dark.png')
+
+
+def _seal_image(size, rotate, seal_path=LIGHT_SEAL_PATH):
+    key = (size, rotate, seal_path)
     seal = _SEAL_CACHE.get(key)
     if seal is None:
-        # The site's own light-theme seal: white glyph on the progressive
-        # red, matching assets/inline/gu-seal-icon.png used for the light
-        # theme elsewhere on the site (rail logo, favicon, footer).
-        seal_path = os.path.join(ROOT, 'assets', 'inline', 'gu-seal-icon.png')
+        # The site's own light-theme seal (white glyph on the progressive
+        # red) by default, matching assets/inline/gu-seal-icon.png used for
+        # the light theme elsewhere on the site (rail logo, favicon,
+        # footer) — or the gold-on-brick dark-theme seal when asked for.
         base = Image.open(seal_path).convert('RGBA')
         base = base.resize((size, size), Image.LANCZOS)
         seal = base.rotate(rotate, resample=Image.BICUBIC, expand=True)
@@ -143,7 +156,7 @@ def draw_ring_text(img, cx, cy, radius, phrase, text_font, color, start_angle=-9
         angle += w * scale
 
 
-def paste_hero_seal(img, cx, cy, size, rotate=-11, with_ring=False):
+def paste_hero_seal(img, cx, cy, size, rotate=-11, with_ring=False, seal_path=LIGHT_SEAL_PATH, ring_color=None):
     """The large, corner 'brand mark' treatment for the default card: an
     optional faint ring of repeating text, a bigger, fainter echo of the
     seal sitting slightly off behind it (a soft double-exposure/shadow), and
@@ -151,14 +164,15 @@ def paste_hero_seal(img, cx, cy, size, rotate=-11, with_ring=False):
     rgba = img.convert('RGBA')
     if with_ring:
         ring_font = F.sans_semibold(14)
-        draw_ring_text(rgba, cx, cy, size * 0.82, 'GU ZHEN REN ENCYCLOPEDIA  •  ', ring_font, (*RED, 46))
-    echo = _seal_image(int(size * 1.22), rotate - 5)
+        rc = ring_color or (*RED, 46)
+        draw_ring_text(rgba, cx, cy, size * 0.82, 'GU ZHEN REN ENCYCLOPEDIA  •  ', ring_font, rc)
+    echo = _seal_image(int(size * 1.22), rotate - 5, seal_path=seal_path)
     echo = echo.copy()
     alpha = echo.split()[3].point(lambda a: int(a * 0.16))
     echo.putalpha(alpha)
     ex, ey = cx + size * 0.16, cy + size * 0.14
     rgba.alpha_composite(echo, (int(ex - echo.width / 2), int(ey - echo.height / 2)))
-    seal = _seal_image(size, rotate)
+    seal = _seal_image(size, rotate, seal_path=seal_path)
     rgba.alpha_composite(seal, (int(cx - seal.width / 2), int(cy - seal.height / 2)))
     img.paste(rgba.convert('RGB'), (0, 0))
 
@@ -286,44 +300,115 @@ def vertical_fade(img, color, stops):
     return Image.composite(tint, img, mask)
 
 
-def build_default_card(with_ring=False):
-    hero = Image.open(os.path.join(ROOT, 'assets', 'bg-light-4k.webp')).convert('RGB')
+def _theme_assets(theme):
+    dark = theme == 'dark'
+    return dict(
+        dark=dark,
+        bg_name='bg-dark-4k.webp' if dark else 'bg-light-4k.webp',
+        wordmark_name='wordmark-dark-4k.webp' if dark else 'wordmark-light-4k.webp',
+        seal_path=DARK_SEAL_PATH if dark else LIGHT_SEAL_PATH,
+        surface=DARK_SURFACE if dark else CREAM,
+        kicker_color=GOLD_DIM if dark else RED_DIM,
+        body_color=DARK_SUBTLE if dark else SUBTLE,
+        domain_color=GOLD_DIM if dark else RED_DIM,
+        ring_color=(*GOLD, 54) if dark else (*RED, 46),
+    )
+
+
+def _themed_backdrop(theme):
+    """The hero art for one theme, dimmed and faded down into that theme's
+    own page-background colour — everything in build_default_card() up to
+    (but not including) the text/wordmark/seal overlay, so it can also be
+    diagonally blended with the other theme's backdrop for a hybrid card."""
+    a = _theme_assets(theme)
+    hero = Image.open(os.path.join(ROOT, 'assets', a['bg_name'])).convert('RGB')
     img = cover_crop(hero, CARD_W, CARD_H)
-    img = vertical_fade(img, CREAM, [(0.0, 60), (0.42, 130), (0.78, 255), (1.0, 255)])
+    # A slight uniform dim towards the page surface tone, on top of the
+    # fade below, so the whole backdrop recedes a touch and the (bold) text
+    # and brand mark read clearly over it everywhere, not just lower down.
+    img = Image.blend(img, Image.new('RGB', img.size, a['surface']), 0.14)
+    stops = [(0.0, 95), (0.38, 165), (0.68, 255), (1.0, 255)]
+    return vertical_fade(img, a['surface'], stops)
+
+
+def _apply_default_overlay(img, theme, with_ring=False):
+    """Draw the kicker / real wordmark logo / tagline / corner seal / domain
+    onto an already-prepared backdrop, using one theme's palette and asset
+    set throughout, so every piece of type and the seal stay internally
+    consistent (no half-red/half-gold lettering)."""
+    a = _theme_assets(theme)
     draw = ImageDraw.Draw(img)
     cx = CARD_W / 2
 
     kicker = 'GU ZHEN REN ENCYCLOPEDIA'
-    kf = F.sans_semibold(16)
-    draw_mixed_line_centered(draw, cx, 378, kicker, kf, kf, RED_DIM, letter_spacing=3)
+    kf = F.sans_bold(17)
+    draw_mixed_line_centered(draw, cx, 372, kicker, kf, kf, a['kicker_color'], letter_spacing=3)
 
     # The real site wordmark (same graphic the live homepage header uses),
     # not a retyped approximation — this is the "logo, live-site style" look.
-    wordmark = Image.open(os.path.join(ROOT, 'assets', 'wordmark-light-4k.webp')).convert('RGBA')
-    wm_w = 310
+    # Sized up from earlier drafts so the card reads as a fuller, more
+    # deliberate composition rather than a small mark floating in cream.
+    wordmark = Image.open(os.path.join(ROOT, 'assets', a['wordmark_name'])).convert('RGBA')
+    wm_w = 360
     wm_h = round(wordmark.height * (wm_w / wordmark.width))
     wordmark = wordmark.resize((wm_w, wm_h), Image.LANCZOS)
     wm_x = round(cx - wm_w / 2)
-    wm_y = 400
+    wm_y = 392
     img.paste(wordmark, (wm_x, wm_y), wordmark)
 
     phrase = 'Man is the spirit of all things; Gu are the true essence of Heaven and Earth.'
-    pf = F.sans_semibold(16)
+    pf = F.sans_bold(17)
     pw = draw.textlength(phrase, font=pf)
-    draw.text((cx - pw / 2, wm_y + wm_h + 8), phrase, font=pf, fill=SUBTLE)
+    draw.text((cx - pw / 2, wm_y + wm_h + 10), phrase, font=pf, fill=a['body_color'])
 
     # A large, slanted brand mark anchored in the corner — big enough to read
     # as a deliberate seal of authenticity, but pushed far enough into the
     # corner (and partly bleeding off the edge, like a wax stamp) that it
     # stays clear of the centred title/tagline above it.
-    paste_hero_seal(img, CARD_W - 110, CARD_H - 95, 135, with_ring=with_ring)
+    paste_hero_seal(img, CARD_W - 108, CARD_H - 93, 150, with_ring=with_ring,
+                     seal_path=a['seal_path'], ring_color=a['ring_color'])
     draw = ImageDraw.Draw(img)
 
     domain = 'reverendinsanity.com.ng'
-    df = F.sans_semibold(16)
+    df = F.sans_bold(17)
     dw = draw.textlength(domain, font=df)
-    draw.text((cx - dw / 2, CARD_H - 34), domain, font=df, fill=RED_DIM)
+    draw.text((cx - dw / 2, CARD_H - 36), domain, font=df, fill=a['domain_color'])
     return img.convert('RGB')
+
+
+def build_default_card(with_ring=False, theme='light'):
+    """Build the single site-wide default share card. `theme` selects which
+    of the site's own two CSS themes (light/dark) to follow — a static
+    share image can't react to a viewer's own preference, so it commits to
+    one; light is what unauthenticated/default visitors see and is what
+    ships, but a dark alternative (matching html[data-theme="dark"]) can be
+    produced from the same layout for comparison."""
+    return _apply_default_overlay(_themed_backdrop(theme), theme, with_ring=with_ring)
+
+
+def build_default_card_split(with_ring=False, seam_left_y=430, seam_right_y=10, feather=70):
+    """A dusk-to-dawn hybrid: the light and dark hero artworks meet along a
+    soft diagonal seam while both are still vivid (so you can actually see
+    two different pieces of art, not just two different fade-outs), then
+    both settle into a single dark, gold-lettered text panel — one
+    internally consistent theme for every word and the seal, so nothing
+    blends into illegible or muddy half-and-half colour. `seam_left_y` /
+    `seam_right_y` set the seam's height at the card's left/right edges."""
+    light_hero = cover_crop(Image.open(os.path.join(ROOT, 'assets', 'bg-light-4k.webp')).convert('RGB'), CARD_W, CARD_H)
+    dark_hero = cover_crop(Image.open(os.path.join(ROOT, 'assets', 'bg-dark-4k.webp')).convert('RGB'), CARD_W, CARD_H)
+    w, h = CARD_W, CARD_H
+    mask = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(mask).polygon(
+        [(0, 0), (w, 0), (w, seam_right_y), (0, seam_left_y)], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(feather))
+    combined = Image.composite(light_hero, dark_hero, mask)
+    # Settle the whole combined backdrop into ONE consistent dark surface
+    # tone, regardless of which art shows through above, so the type panel
+    # below is always legible gold-on-near-black rather than straddling two
+    # different target colours.
+    combined = Image.blend(combined, Image.new('RGB', (w, h), DARK_SURFACE), 0.12)
+    combined = vertical_fade(combined, DARK_SURFACE, [(0.0, 40), (0.46, 150), (0.72, 255), (1.0, 255)])
+    return _apply_default_overlay(combined, 'dark', with_ring=with_ring)
 
 
 def fit_contain(im, box_w, box_h):
@@ -446,13 +531,18 @@ def main():
     ap.add_argument('--out', help='Directory to write one JPEG per published, non-mature artwork')
     ap.add_argument('--default-out', help='Path to write the single site-wide default card')
     ap.add_argument('--ring', action='store_true', help='Include the decorative ring of text behind the default card\'s seal')
+    ap.add_argument('--theme', choices=['light', 'dark'], default='light', help='Palette for the default card')
+    ap.add_argument('--split', action='store_true', help='Render a diagonal light/dark blend of the default card instead of a single theme')
     ap.add_argument('--ids', help='Comma-separated artwork ids to limit to (testing)')
     ap.add_argument('--limit', type=int, help='Only process the first N files (testing)')
     ap.add_argument('--quality', type=int, default=82)
     args = ap.parse_args()
 
     if args.default_out:
-        card = build_default_card(with_ring=args.ring)
+        if args.split:
+            card = build_default_card_split(with_ring=args.ring)
+        else:
+            card = build_default_card(with_ring=args.ring, theme=args.theme)
         os.makedirs(os.path.dirname(args.default_out) or '.', exist_ok=True)
         card.save(args.default_out, quality=args.quality, optimize=True)
         print('Wrote', args.default_out)
