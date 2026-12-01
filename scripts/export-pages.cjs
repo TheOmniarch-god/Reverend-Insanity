@@ -221,8 +221,9 @@ let generated = 0;
 const written = new Set();
 const pendingPages = [];
 for (const slug of Object.keys(articles)) {
-  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Unsafe route: ${slug}`);
-  const target = path.join(out, 'wiki', slug, 'index.html');
+  const diskSlug = decodeURIComponent(slug);
+  if (!/^[\p{L}\p{N}-]+$/u.test(diskSlug)) throw new Error(`Unsafe route: ${slug}`);
+  const target = path.join(out, 'wiki', diskSlug, 'index.html');
   const ogImage = artworkOgImage(slug);
   if (!fs.existsSync(target)) {
     fs.mkdirSync(path.dirname(target), {recursive: true});
@@ -237,7 +238,7 @@ for (const slug of Object.keys(articles)) {
   // An artist page with nothing imported must say why, with the real count
   // still waiting in Drive. A visitor should not read an empty collection as
   // an artist who made no art.
-  const artistId = slug.replace(/^gallery-/, '');
+  const artistId = context.window.GZR_ARTIST_ROUTES[slug] || slug.replace(/^gallery-/, '');
   if (pending[artistId] && !importedCount[artistId]) {
     const p = pending[artistId];
     const note = '<section class="collection-pending"><h3>Not imported yet</h3>' +
@@ -248,7 +249,7 @@ for (const slug of Object.keys(articles)) {
       'so they appear here one at a time as each file is accounted for. An artist with no ' +
       'images below has not been assessed as having no work; the import has not reached them yet.</p>' +
       '</section>';
-    const file = path.join(out, 'wiki', slug, 'index.html');
+    const file = target;
     let text = fs.readFileSync(file, 'utf8');
     if (text.includes('</body>')) text = text.replace('</body>', note + '</body>');
     else text += note;
@@ -266,7 +267,7 @@ for (const slug of Object.keys(articles)) {
   if (slug !== 'gallery' && !slug.startsWith('gallery-')) continue;
   const oldSlug = slug.replace(/^gallery/, 'images');
   const target = '/wiki/' + slug + '/';
-  const alias = path.join(out, 'wiki', oldSlug, 'index.html');
+  const alias = path.join(out, 'wiki', decodeURIComponent(oldSlug), 'index.html');
   fs.mkdirSync(path.dirname(alias), {recursive: true});
   fs.writeFileSync(alias, '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="robots" content="noindex"><link rel="canonical" href="https://www.reverendinsanity.com.ng' + target + '">' +
@@ -274,6 +275,20 @@ for (const slug of Object.keys(articles)) {
     '<title>Gallery</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash);</script>' +
     '</head><body><p>This page has moved to <a href="' + target + '">Gallery</a>.</p></body></html>\n');
   aliases++;
+}
+// Old numbered artist URLs redirect to the canonical name-based routes.
+for (const [oldSlug, newSlug] of Object.entries(context.window.GZR_ARTIST_LEGACY_ROUTES)) {
+  for (const aliasSlug of [oldSlug, oldSlug.replace(/^gallery/, 'images')]) {
+    const target = '/wiki/' + newSlug + '/';
+    const alias = path.join(out, 'wiki', aliasSlug, 'index.html');
+    fs.mkdirSync(path.dirname(alias), {recursive: true});
+    fs.writeFileSync(alias, '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+      '<meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + target + '">' +
+      '<meta http-equiv="refresh" content="0; url=' + target + '">' +
+      '<script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash);</script>' +
+      '</head><body><a href="' + target + '">Artist gallery</a></body></html>\n');
+    aliases++;
+  }
 }
 for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
   const directory = path.join(out, 'wiki', 'atoz', letter);

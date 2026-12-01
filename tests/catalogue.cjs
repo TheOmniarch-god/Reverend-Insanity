@@ -44,14 +44,14 @@ for(const key of privateKeys){
 // e.g. artist-021). An artist imported from a non-Drive source (Reddit, etc.)
 // has no tier folder to point at, so it is exempt from that one field; it
 // must still carry every other normal field, including a searchable label.
-for(const a of data.artists){assert(ctx.window.OMNIARCH_ARTICLES['gallery-'+a.id]);assert(a.folderName);assert(a.tierFolderId||a.folderId===null);assert(['High','Mid','Low'].includes(a.tier));}
+for(const a of data.artists){assert(ctx.window.OMNIARCH_ARTICLES[ctx.window.GZR_ARTIST_ROUTE(a.id)]);assert(a.folderName);assert(a.tierFolderId||a.folderId===null);assert(['High','Mid','Low'].includes(a.tier));}
 // Each canonical Gallery route has a lightweight, directly loadable legacy
 // Images redirect, including categories, artists, artwork, subjects and volumes.
 for(const slug of ['gallery',...Object.keys(ctx.window.OMNIARCH_ARTICLES)]){
  const target='/wiki/'+slug+'/';
  const old=slug.replace(/^gallery/,'images');
- assert(fs.existsSync('dist/wiki/'+slug+'/index.html'),target+' exists');
- const alias=fs.readFileSync('dist/wiki/'+old+'/index.html','utf8');
+ assert(fs.existsSync('dist/wiki/'+decodeURIComponent(slug)+'/index.html'),target+' exists');
+ const alias=fs.readFileSync('dist/wiki/'+decodeURIComponent(old)+'/index.html','utf8');
  assert(alias.includes('url='+target+'"'),old+' has a no-JavaScript fallback');
  assert(alias.includes(JSON.stringify(target)+'+location.search+location.hash'),old+' preserves query and fragment');
  assert(alias.includes('rel="canonical" href="https://www.reverendinsanity.com.ng'+target+'"'),old+' has a canonical destination');
