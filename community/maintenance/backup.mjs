@@ -12,7 +12,26 @@ import {pathToFileURL} from 'node:url';
 
 const MAGIC=Buffer.from('RICOMMUNITY1');
 const LIMIT=35*1024*1024;
-function command(name,args,env){return new Promise((resolve,reject)=>{const p=spawn(name,args,{env,stdio:'ignore'});p.on('error',()=>reject(Error(name+' unavailable')));p.on('close',code=>code===0?resolve():reject(Error(name+' failed')));})}
+// Never print raw subprocess diagnostics: they may contain connection credentials.
+export function classifyDumpError(stderr){
+ if(/password authentication failed|authentication failed|wrong password|invalid password|no password supplied|password is required/i.test(stderr))return 'database authentication failed or password missing';
+ if(/invalid (?:percent-encoded|connection|URI|integer)|invalid uri|missing "="|extra key-value separator|invalid port number|could not parse|invalid connection option/i.test(stderr))return 'database connection URL is invalid';
+ if(/server version mismatch|aborting because of server version mismatch/i.test(stderr))return 'database server version is newer than pg_dump';
+ if(/permission denied|must be owner/i.test(stderr))return 'database permission denied';
+ if(/tenant or user not found/i.test(stderr))return 'pooler tenant or database user not found';
+ if(/could not translate host name/i.test(stderr))return 'database hostname lookup failed';
+ if(/connection refused/i.test(stderr))return 'database connection refused';
+ if(/connection timed out|timeout expired/i.test(stderr))return 'database connection timed out';
+ if(/network is unreachable/i.test(stderr))return 'database network unreachable';
+ if(/ssl/i.test(stderr))return 'database SSL connection failed';
+ if(/connection to server .* failed|could not connect to server/i.test(stderr))return 'database connection failed (other reason)';
+ if(/no matching schemas/i.test(stderr))return 'database schemas not found';
+ if(/does not exist/i.test(stderr))return 'database or object does not exist';
+ if(/could not open|could not write|no space left/i.test(stderr))return 'backup file operation failed';
+ const flags=['password','authentication','connection','uri','port','schema','query','server','ssl','fatal','error'].filter(word=>new RegExp('\\b'+word+'\\b','i').test(stderr));
+ return 'pg_dump failed (diagnostic keywords: '+(flags.join(', ')||'none')+'; raw output withheld)';
+}
+function command(name,args,env){return new Promise((resolve,reject)=>{const p=spawn(name,args,{env,stdio:['ignore','ignore','pipe']});let stderr='';p.stderr.on('data',chunk=>{if(stderr.length<65536)stderr+=chunk.toString().slice(0,65536-stderr.length)});p.on('error',()=>reject(Error(name+' unavailable')));p.on('close',code=>{if(code===0)return resolve();const message=name==='pg_dump'?classifyDumpError(stderr):name+' failed';if(name==='pg_dump'&&process.env.GITHUB_ACTIONS==='true')console.error('::error::'+message);reject(Error(message));});})}
 function safeName(name){return typeof name==='string' && name!=='.' && name!=='..' && !name.includes('/') && !name.includes('\\') && !name.includes('\0') && name.length>0}
 async function objects(client,root){
  const bucket=client.storage.from('community-images'),manifest=[];
@@ -55,7 +74,9 @@ export async function backup({url,key,dbUrl,passphrase,output}){
  if(!passphrase||Buffer.byteLength(passphrase)<32)throw Error('Backup passphrase must be at least 32 bytes');
  const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'ri-backup-'));try{
   const root=path.join(tmp,'data');await fs.mkdir(root,{mode:0o700});
-  await command('pg_dump',['--format=custom','--no-owner','--no-acl','--schema=public','--schema=community_private','--schema=auth','--schema=storage','--file='+path.join(root,'database.dump')],{...process.env,PGDATABASE:dbUrl});
+  // libpq does not expand a connection URI supplied through PGDATABASE; pass it
+  // as dbname so pg_dump parses it as a connection string. Do not log arguments.
+  await command('pg_dump',['--dbname='+dbUrl,'--format=custom','--no-owner','--no-acl','--schema=public','--schema=community_private','--schema=auth','--schema=storage','--file='+path.join(root,'database.dump')],process.env);
   const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});const images=await objects(client,root);
   await fs.writeFile(path.join(root,'manifest.json'),JSON.stringify({format:1,createdAt:new Date().toISOString(),bucket:'community-images',objects:images},null,2),{mode:0o600});
   const archive=path.join(tmp,'backup.tar.gz');await command('tar',['-czf',archive,'-C',root,'.'],process.env);
