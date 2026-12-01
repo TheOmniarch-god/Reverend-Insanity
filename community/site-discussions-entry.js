@@ -30,7 +30,7 @@ export function initForum(client){
    }else if(u.searchParams.get('compose')==='1'){
     const back=el('a','← All discussions','live-forum-back');back.href='/wiki/discussion-center/';area.append(back);
     if(status.data!==true)area.append(el('p','On-site posting is not available yet. Image support and moderation are being prepared.','live-forum-notice'));
-    else if(!user){const sign=button('Sign in to post',async()=>{const r=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.search}});if(r.error&&live())area.append(el('p','Sign-in is unavailable.','live-community-status'))});area.append(sign)}
+    else if(!user){const sign=button('Sign in or sign up with Google',async()=>{const r=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.search}});if(r.error&&live())area.append(el('p','Sign-in is unavailable.','live-community-status'))});area.append(sign)}
     else{const compose=el('section',undefined,'live-forum-compose');compose.append(el('h3','Create a post'),el('p','Share a question, theory or artwork with the community.','live-community-muted'),composer('post',null,()=>mount(),user));area.append(compose)}
    }else{
     const posts=await client.from('community_discussions').select('id,display_name,title,body,category,spoiler,created_at').order('created_at',{ascending:false}).order('id',{ascending:false}).limit(50);if(!live())return;if(posts.error)throw posts.error;
