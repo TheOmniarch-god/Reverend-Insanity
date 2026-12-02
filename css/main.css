@@ -3688,3 +3688,30 @@ html:not([data-theme="dark"]) .tg-footer-seal-img.logo-dark, html[data-theme="da
 #main-view .tg-section-divider{justify-content:center!important}
 #main-view .tg-section-divider::before,#main-view .tg-section-divider::after{display:block!important;flex:1 1 0!important;height:1px;background:var(--tg-border-color-base)}
 .password-visibility{display:inline-flex;align-items:center;gap:.35rem}.password-visibility svg{width:1.15em;height:1.15em}.password-visibility[aria-pressed="true"] .eye-slash{display:none}
+
+/* A single, roomier reading grid: content uses the available width; the
+   contents rail stays separate and follows the reader on large screens. */
+@media(min-width:901px){
+  .wiki-view.is-article{max-width:1500px;width:calc(100% - 56px);margin-left:max(56px,calc((100% - 1500px + 56px)/2));margin-right:auto;padding-left:clamp(1.25rem,2.5vw,2.5rem)!important;padding-right:clamp(1.25rem,2.5vw,2.5rem)!important}
+  .wiki-view.is-article .wiki-cols{grid-template-columns:minmax(0,1fr) minmax(185px,220px);gap:clamp(2rem,3vw,3.5rem)}
+  .wiki-view.is-article .wiki-side{position:sticky;top:5.5rem;align-self:start;max-height:calc(100vh - 7rem);overflow-y:auto}
+}
+.wiki-view.is-article .wiki-article,.wiki-view.is-news .wiki-article{width:100%;min-width:0;max-width:none}
+.wiki-view.is-article .wiki-side .side-box{border:0;border-left:1px solid var(--tg-border-color-base);border-radius:0;background:transparent;padding:.25rem 0 .25rem 1rem}
+.wiki-view.is-article .wiki-side h4{margin:1rem 0 .45rem;font:600 .72rem var(--tg-font-family-body);letter-spacing:.07em;text-transform:uppercase;color:var(--tg-color-subtle)}
+.wiki-view.is-article .toc a,.wiki-view.is-article .toc-top{display:block;border:0;padding:.4rem .45rem;color:var(--tg-color-base);font:500 .78rem/1.45 var(--tg-font-family-body);text-decoration:none;overflow-wrap:anywhere}
+.wiki-view.is-article .toc a:hover,.wiki-view.is-article .toc a[aria-current="location"]{color:var(--tg-color-link)}
+.wiki-view.is-article .toc a[aria-current="location"]{border-left:2px solid var(--tg-color-link);margin-left:-1.08rem;padding-left:1rem;font-weight:700}
+.wiki-view.is-article .toc a.toc-sub{padding-left:1rem}.wiki-view.is-article .toc a.toc-sub[aria-current="location"]{padding-left:1.5rem}
+.wiki-view.is-article .toc-top{font-weight:600;color:var(--tg-color-link)}
+.wiki-view.is-article :is(h2,h3,.lead,.news-article-head)[id]{scroll-margin-top:6rem}
+.wiki-view.is-news .news-article-head{margin-bottom:1.4rem}.wiki-view.is-news .news-body{font-family:var(--editorial-text,Georgia,serif);font-size:1.06rem;line-height:1.85}.wiki-view.is-news .news-body h3{font-family:var(--editorial-display,Georgia,serif);font-size:1.5rem;line-height:1.25}.wiki-view.is-news .news-dek{max-width:90ch;font-size:1.08rem;line-height:1.6}
+@media(max-width:900px){.wiki-view.is-article .wiki-cols{display:flex!important;flex-direction:column;gap:1rem}.wiki-view.is-article #wiki-side:not(:empty){display:block!important;order:-1}.wiki-view.is-article .wiki-side .side-box{border:1px solid var(--tg-border-color-base);border-radius:10px;padding:.8rem 1rem}.wiki-view.is-article .toc{display:flex;gap:.35rem .8rem;flex-wrap:wrap}.wiki-view.is-article .toc a,.wiki-view.is-article .toc a.toc-sub{padding:.25rem 0}.wiki-view.is-article .toc a[aria-current="location"],.wiki-view.is-article .toc a.toc-sub[aria-current="location"]{margin:0;padding:.25rem 0;border-left:0;border-bottom:2px solid var(--tg-color-link)}.wiki-view.is-article .toc-top{display:none}.wiki-view.is-article .wiki-side h4{margin:0 0 .4rem}}
+/* One dark footer in both themes, with a continuous transition into the
+   credited existing artwork rather than a theme-dependent flat colour. */
+html .tg-footer-plate,html[data-theme="dark"] .tg-footer-plate{background:#14100c!important}
+html .tg-footer-panel,html[data-theme="dark"] .tg-footer-panel{background:linear-gradient(180deg,#14100c 0%,rgba(20,16,12,.45) 32%,rgba(12,8,6,.45) 100%),url('/assets/inline/footer-blur-dark.webp') center 40%/cover no-repeat!important;border-top:0!important}
+html .tg-footer-panel::before,html[data-theme="dark"] .tg-footer-panel::before{display:none!important}
+html .tg-footer .footer-intro,html .tg-footer-col a,html .tg-footer-meta{color:#c8beb1!important}html .tg-footer-col h4,html .tg-footer-dedication b{color:#f1ebe1!important}html .tg-footer-col a:hover{color:#e1bd75!important}html .tg-footer-meta{border-color:rgba(255,255,255,.16)!important}
+html .tg-footer-pill,html[data-theme="dark"] .tg-footer-pill{background:#b8862a!important;border-color:#b8862a!important;color:#1a1410!important}html .tg-footer-pill:hover,html[data-theme="dark"] .tg-footer-pill:hover{background:#d0a044!important}html .tg-footer-pill.is-ghost,html[data-theme="dark"] .tg-footer-pill.is-ghost{background:transparent!important;color:#f1ebe1!important;border-color:rgba(241,235,225,.38)!important}html .tg-footer-pill.is-ghost:hover,html[data-theme="dark"] .tg-footer-pill.is-ghost:hover{background:rgba(255,255,255,.1)!important}
+html .tg-footer .logo-light,html[data-theme="dark"] .tg-footer .logo-light{display:none!important}html:not([data-theme="dark"]) .tg-footer .logo-dark,html[data-theme="dark"] .tg-footer .logo-dark{display:inline-block!important}
