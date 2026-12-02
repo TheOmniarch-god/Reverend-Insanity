@@ -818,7 +818,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(slug!==curSlug) routeMode='article';
       if(render(slug)){
         setPageMeta(slug);
-        mainView.hidden = true; wikiView.hidden = false; setSkipTarget(wikiView);
+        mainView.hidden = true; wikiView.hidden = false; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(wikiView);
         wikiView.classList.toggle('is-account', slug==='account' && routeMode!=='talk');
         document.getElementById('profile-panel').hidden=slug!=='account' || routeMode==='talk';
         wikiView.classList.toggle('wide', (A[slug].k==='Index' || A[slug].k==='Category') && A[slug].k!=='Article');
@@ -833,7 +833,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }
     document.title=BASE_TITLE;
     document.getElementById('profile-panel').hidden=true; wikiView.classList.remove('is-account');
-    mainView.hidden = false; wikiView.hidden = true; setSkipTarget(mainView);
+    mainView.hidden = false; wikiView.hidden = true; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(mainView);
     window.dispatchEvent(new Event('resize'));
     if(h==='#main') window.scrollTo(0,0);
   }

@@ -179,9 +179,13 @@ const importedCount = publishedPerArtist;
 // written for every file that the shell loads. Anything the shell does not
 // load needs no tag.
 const VERSIONED = /^\/(js|css)\/[^?]+\.(js|css)$/;
+const versionCache = new Map();
 function contentVersion(relPath) {
+  if (versionCache.has(relPath)) return versionCache.get(relPath);
   const bytes = fs.readFileSync(path.join(root, relPath));
-  return crypto.createHash('sha256').update(bytes).digest('hex').slice(0, 10);
+  const version = crypto.createHash('sha256').update(bytes).digest('hex').slice(0, 10);
+  versionCache.set(relPath, version);
+  return version;
 }
 function versionedShell(source) {
   return source.replace(/\b(src|href)="(\/(?:js|css)\/[^"?]+\.(?:js|css))(\?v=[^"]*)?"/g,

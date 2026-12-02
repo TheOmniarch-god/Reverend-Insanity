@@ -3,6 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  var root=document.documentElement, p={text:'standard',color:'auto',width:'standard'};
+  try { Object.assign(p, JSON.parse(localStorage.getItem('omniarch-prefs')||'{}')); } catch(e) {}
+  root.setAttribute('data-text',p.text); root.setAttribute('data-width',p.width);
+  var dark=p.color==='dark' || (p.color==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  root.setAttribute('data-theme',dark?'dark':'light');
+  if (/^\/wiki\//.test(location.pathname) || /^#\/wiki\//.test(location.hash)) root.classList.add('initial-wiki-route');
+})();
+</script>
+<style>.initial-wiki-route #main-view { display: none !important; }</style>
+<link rel="preload" href="/js/gallery-data.js?v=3392967884" as="script">
 <title>Gu Zhen Ren Encyclopedia | Reverend Insanity</title>
 <meta name="description" content="The Gu Zhen Ren Encyclopedia: explore characters, Gu, locations, cultivation, chapters and the Legends of Ren Zu.">
 <meta property="og:type" content="website">
@@ -200,7 +212,7 @@
       <div class="tg-card">
         <div class="tg-card-label"><a href="/wiki/spring-autumn-cicada" title="Featured articles">Article</a></div>
         <div class="tg-card-image" style="--slot:#4d7c50">
-          <div class="slot-art"><img src="/assets/inline/card-sac-mc.webp" alt="Spring Autumn Cicada" style="object-position:50% 50%"></div>
+          <div class="slot-art"><img loading="lazy" src="/assets/inline/card-sac-mc.webp" alt="Spring Autumn Cicada" style="object-position:50% 50%"></div>
           <div class="tg-card-afterImage" style="--slot:#3c5a40">
             <div class="grad"></div>
             <div class="inner">
@@ -219,7 +231,7 @@
         <div class="slide-card" id="slide-card">
           <div class="slide on" data-link="https://sagaofgu.com">
             <div class="tg-card-image" style="--slot:#20241c">
-              <div class="slot-art"><img src="/assets/inline/saga-of-gu.svg" alt="Saga of Gu emblem"></div>
+              <div class="slot-art"><img loading="lazy" src="/assets/inline/saga-of-gu.svg" alt="Saga of Gu emblem"></div>
               <div class="tg-card-afterImage" style="--slot:#2a2d24">
                 <div class="grad"></div>
                 <div class="inner">
@@ -232,7 +244,7 @@
           </div>
           <div class="slide" data-link="https://discord.gg/UgwTKn4sQf">
             <div class="tg-card-image" style="--slot:#20241c">
-              <div class="slot-art"><img src="/assets/inline/discord-heaven.webp" alt="Heaven, the Discord server"></div>
+              <div class="slot-art"><img loading="lazy" src="/assets/inline/discord-heaven.webp" alt="Heaven, the Discord server"></div>
               <div class="discord-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#glyph-discord"/></svg></div>
               <div class="tg-card-afterImage" style="--slot:#2a2d24">
                 <div class="grad"></div>
@@ -245,7 +257,7 @@
             </div>
           </div>
           <div class="slide" data-link="https://theomniarch.com.ng/">
-            <div class="tg-card-image" style="--slot:#171318"><div class="slot-art"><img src="/assets/inline/omniarch-spotlight.webp" alt="The Omniarch archive artwork"></div><div class="tg-card-afterImage" style="--slot:#171318"><div class="grad"></div><div class="inner"><div class="bigcap">The Omniarch</div><div class="smallcap">An archive of fiction and creative projects.</div><div class="credit"><a href="https://theomniarch.com.ng/" target="_blank" rel="noopener noreferrer">Visit the website ↗</a></div></div></div></div>
+            <div class="tg-card-image" style="--slot:#171318"><div class="slot-art"><img loading="lazy" src="/assets/inline/omniarch-spotlight.webp" alt="The Omniarch archive artwork"></div><div class="tg-card-afterImage" style="--slot:#171318"><div class="grad"></div><div class="inner"><div class="bigcap">The Omniarch</div><div class="smallcap">An archive of fiction and creative projects.</div><div class="credit"><a href="https://theomniarch.com.ng/" target="_blank" rel="noopener noreferrer">Visit the website ↗</a></div></div></div></div>
           </div>
           <div class="slide-dots" id="slide-dots"><button class="on" aria-label="Saga of Gu"></button><button aria-label="Heaven Discord"></button><button aria-label="The Omniarch"></button></div>
         </div>
@@ -686,16 +698,16 @@ window.OMNIARCH_ARTICLES = {
 };
 </script>
 
-<script src="/js/pending-queue.js?v=c568baf809"></script>
-<script src="/js/gallery-identity.js?v=314002db62"></script>
-<script src="/js/gallery-variants.js?v=4055cdc40a"></script>
-<script src="/js/gallery-data.js?v=3392967884"></script>
-<script src="/js/news-data.js?v=1"></script>
-<script src="/js/donghua-data.js?v=0b923d1e59"></script>
-<script src="/js/gallery.js?v=cda062b929"></script>
-<script src="/js/app.js?v=drawer-restore-20261115"></script>
-<script src="/js/community-config.js"></script>
-<script src="/js/community-comments.js"></script>
-<script src="/js/ui.js?v=01eafd2860"></script>
+<script defer src="/js/pending-queue.js?v=c568baf809"></script>
+<script defer src="/js/gallery-identity.js?v=314002db62"></script>
+<script defer src="/js/gallery-variants.js?v=4055cdc40a"></script>
+<script defer src="/js/gallery-data.js?v=3392967884"></script>
+<script defer src="/js/news-data.js?v=1"></script>
+<script defer src="/js/donghua-data.js?v=0b923d1e59"></script>
+<script defer src="/js/gallery.js?v=cda062b929"></script>
+<script defer src="/js/app.js?v=drawer-restore-20261115"></script>
+<script defer src="/js/community-config.js"></script>
+<script defer src="/js/community-comments.js"></script>
+<script defer src="/js/ui.js?v=01eafd2860"></script>
 </body>
 </html>
