@@ -10,8 +10,10 @@ export function initProfile(client){
  const contributions=document.getElementById('profile-contributions'),contributionItems=document.getElementById('profile-contribution-items'),contributionStatus=document.getElementById('profile-contribution-status');
  let user=null,ready=false,draftRevision=0,toolGeneration=0,draftLoaded=false,recoveryActive=false,emailMode='signin',emailBusy=false;
  const emailSection=document.getElementById('profile-email-auth'),emailForm=document.getElementById('profile-email-form'),emailInput=document.getElementById('profile-email'),emailPassword=document.getElementById('profile-email-password'),emailPasswordFields=document.getElementById('profile-email-password-fields'),emailHelp=document.getElementById('profile-email-password-help'),emailSubmit=document.getElementById('profile-email-submit'),emailStatus=document.getElementById('profile-email-status');
+ const signupFields=document.getElementById('profile-signup-fields'),signupName=document.getElementById('profile-signup-display'),signupFirst=document.getElementById('profile-signup-first'),signupAgreement=document.getElementById('profile-signup-agreement'),signupTerms=document.getElementById('profile-signup-terms');
  const recoverySection=document.getElementById('profile-password-recovery'),recoveryForm=document.getElementById('profile-recovery-form'),newPassword=document.getElementById('profile-new-password'),recoverySubmit=document.getElementById('profile-recovery-submit'),recoveryStatus=document.getElementById('profile-recovery-status');
  const quick=document.getElementById('account-quick'),quickName=document.getElementById('account-quick-name'),quickStatus=document.getElementById('account-quick-status'),quickAvatar=document.getElementById('account-quick-avatar'),imageInput=document.getElementById('profile-image'),removeImage=document.getElementById('profile-image-remove');
+ const avatarPublic=document.getElementById('profile-avatar-public');
  const editShortcut=document.getElementById('profile-open-edit'),editDetails=document.getElementById('profile-edit'),preview=document.getElementById('profile-image-preview'),saveProfile=document.getElementById('profile-save');
  let avatarGeneration=0,previewGeneration=0,savedAvatar=null,pendingAvatar=null;
  function previewAvatar(encoded){const valid=typeof encoded==='string'&&encoded.length<=87384&&/^[A-Za-z0-9+/]+={0,2}$/.test(encoded);preview.style.backgroundImage=valid?'url("data:image/webp;base64,'+encoded+'")':'';preview.textContent=valid?'':(Array.from((nameInput.value||heading.textContent).trim())[0]?.toUpperCase()||'G');}
@@ -26,7 +28,7 @@ export function initProfile(client){
  }
  async function refreshAvatar(){
   const generation=++avatarGeneration,id=user?.id;paintAvatar(null);if(!id)return;
-  try{const r=await client.rpc('community_avatar_get');if(r.error)throw r.error;if(generation===avatarGeneration&&user?.id===id){savedAvatar=r.data;paintAvatar(savedAvatar);if(!pendingAvatar)previewAvatar(savedAvatar);removeImage.disabled=!savedAvatar}}catch{if(generation===avatarGeneration&&user?.id===id)editStatus.textContent='Profile image could not be loaded.'}
+  try{const r=await client.rpc('community_avatar_get');if(r.error)throw r.error;if(generation===avatarGeneration&&user?.id===id){savedAvatar=r.data;paintAvatar(savedAvatar);if(!pendingAvatar)previewAvatar(savedAvatar);removeImage.disabled=!savedAvatar;const visibility=await client.rpc('community_avatar_visibility_get');if(!visibility.error&&generation===avatarGeneration&&user?.id===id)avatarPublic.checked=visibility.data===true}}catch{if(generation===avatarGeneration&&user?.id===id)editStatus.textContent='Profile image could not be loaded.'}
  }
  async function prepareAvatar(file){
   if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size===0||file.size>5*1024*1024)throw Error('Choose a JPG, PNG or WebP image under 5 MB.');
@@ -46,7 +48,7 @@ export function initProfile(client){
  function show(session){
   const next=session?.user||null,accountChanged=user?.id!==next?.id;user=next;ready=true;action.disabled=false;status.textContent='';
   if(!user){recoveryActive=false;newPassword.value='';recoveryStatus.textContent=''}if(user)emailPassword.value='';
-  panel.classList.toggle('is-guest',!user);memberLinks.hidden=!user;signupInfo.hidden=!!user;emailSection.hidden=!!user;recoverySection.hidden=!user||!recoveryActive;editShortcut.hidden=!user;if(accountChanged){savedAvatar=null;resetPreview();saveProfile.disabled=false;removeImage.disabled=true;imageInput.disabled=false;toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();popupItems.replaceChildren();notificationStatus.textContent=popupStatus.textContent='';closePopup();contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
+  panel.classList.toggle('is-guest',!user);memberLinks.hidden=!user;signupInfo.hidden=!!user;emailSection.hidden=!!user;recoverySection.hidden=!user||!recoveryActive;editShortcut.hidden=!user;if(accountChanged){savedAvatar=null;avatarPublic.checked=false;resetPreview();saveProfile.disabled=false;removeImage.disabled=true;imageInput.disabled=false;toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();popupItems.replaceChildren();notificationStatus.textContent=popupStatus.textContent='';closePopup();contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
   if(user){const raw=user.user_metadata?.display_name||user.user_metadata?.full_name||user.user_metadata?.name;if(accountChanged||!editDetails.open)nameInput.value=typeof raw==='string'?raw.slice(0,80):'';heading.textContent=typeof raw==='string'&&raw.trim()?raw.trim().slice(0,80):'Signed in';description.textContent='You are signed in to your account.';action.textContent='Sign out';}
   else{heading.textContent='Welcome, reader';description.textContent='Sign in or create an account to access your tools.';action.textContent='Sign in or sign up with Google';}
   quickName.textContent=heading.textContent;quickStatus.textContent=user?'Signed in':'Sign in or create an account';
@@ -86,11 +88,12 @@ export function initProfile(client){
    if(!user||user.id!==accountId)return;nameSaved=true;user=result.data.user||user;heading.textContent=name;quickName.textContent=name;
    if(image){const saved=await client.rpc('community_avatar_save',{p_image:image});if(saved.error)throw saved.error;if(!user||user.id!==accountId)return;avatarGeneration++;savedAvatar=image;resetPreview();paintAvatar(image)}
    else if(!savedAvatar){paintAvatar(null);previewAvatar(null)}
+   const visibility=await client.rpc('community_avatar_visibility_set',{p_visible:!!avatarPublic.checked});if(visibility.error)throw visibility.error;
    editStatus.textContent='Profile saved.';
   }catch{if(user?.id===accountId)editStatus.textContent=nameSaved?'Name saved, but the image could not be saved. Please try again.':'Could not save your profile. Please try again.'}
   finally{if(user?.id===accountId){saveProfile.disabled=false;removeImage.disabled=!savedAvatar;imageInput.disabled=false}}
  });
- removeImage.addEventListener('click',async()=>{if(!user||!savedAvatar||saveProfile.disabled)return;const id=user.id;removeImage.disabled=true;saveProfile.disabled=true;imageInput.disabled=true;editStatus.textContent='Removing image…';try{const r=await client.rpc('community_avatar_save',{p_image:null});if(r.error)throw r.error;if(user?.id===id){savedAvatar=null;resetPreview();avatarGeneration++;paintAvatar(null);editStatus.textContent='Profile image removed.'}}catch{if(user?.id===id)editStatus.textContent='Could not remove image.'}finally{if(user?.id===id){removeImage.disabled=!savedAvatar;saveProfile.disabled=false;imageInput.disabled=false}}});
+ removeImage.addEventListener('click',async()=>{if(!user||!savedAvatar||saveProfile.disabled)return;const id=user.id;removeImage.disabled=true;saveProfile.disabled=true;imageInput.disabled=true;editStatus.textContent='Removing image…';try{const r=await client.rpc('community_avatar_save',{p_image:null});if(r.error)throw r.error;if(user?.id===id){savedAvatar=null;avatarPublic.checked=false;resetPreview();avatarGeneration++;paintAvatar(null);editStatus.textContent='Profile image removed.'}}catch{if(user?.id===id)editStatus.textContent='Could not remove image.'}finally{if(user?.id===id){removeImage.disabled=!savedAvatar;saveProfile.disabled=false;imageInput.disabled=false}}});
  sandbox.addEventListener('toggle',async()=>{
   if(!sandbox.open||!user||draftLoaded)return;const generation=++toolGeneration;draft.disabled=true;draftForm.querySelector('button').disabled=true;draftStatus.textContent='Loading draft…';
   try{const result=await client.rpc('community_sandbox_get');if(result.error)throw result.error;if(generation!==toolGeneration||!user)return;
@@ -149,17 +152,19 @@ export function initProfile(client){
   }catch{status.textContent=user?'Could not sign out. Please try again.':'Sign-in is unavailable right now. Please try again.';action.disabled=false}
  });
  function setEmailMode(mode){
-  emailMode=mode;emailStatus.textContent='';emailPassword.value='';emailPasswordFields.hidden=mode==='forgot';emailPassword.required=mode!=='forgot';emailPassword.minLength=mode==='signup'?8:0;emailPassword.autocomplete=mode==='signup'?'new-password':'current-password';emailHelp.hidden=mode!=='signup';
+  emailMode=mode;emailStatus.textContent='';emailPassword.value='';emailPasswordFields.hidden=mode==='forgot';emailPassword.required=mode!=='forgot';emailPassword.minLength=mode==='signup'?8:0;emailPassword.autocomplete=mode==='signup'?'new-password':'current-password';emailHelp.hidden=mode!=='signup';signupFields.hidden=mode!=='signup';signupAgreement.hidden=mode!=='signup';signupName.required=mode==='signup';signupTerms.required=mode==='signup';
   emailSubmit.textContent=mode==='signup'?'Create account':mode==='forgot'?'Send recovery email':'Sign in with email';
   emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.emailMode===mode)));
  }
  emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.addEventListener('click',()=>{if(!emailBusy)setEmailMode(button.dataset.emailMode)}));
+ function syncAccountRoute(){if(!user&&!emailBusy&&/^\/wiki\/signup\/?$/.test(location.pathname))setEmailMode('signup')}
+ window.addEventListener('route',syncAccountRoute);syncAccountRoute();
  emailForm.addEventListener('submit',async event=>{
   event.preventDefault();if(!ready||user||emailBusy||!emailForm.reportValidity())return;
   const address=emailInput.value.trim(),password=emailPassword.value,mode=emailMode,redirectTo=location.origin+'/wiki/account/';
   emailBusy=true;emailSubmit.disabled=true;emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.disabled=true);emailStatus.textContent=mode==='signin'?'Signing in…':'Sending request…';
   try{
-   let result;if(mode==='signup')result=await client.auth.signUp({email:address,password,options:{emailRedirectTo:redirectTo}});
+   let result;if(mode==='signup')result=await client.auth.signUp({email:address,password,options:{emailRedirectTo:redirectTo,data:{display_name:signupName.value.trim(),first_name:signupFirst.value.trim()}}});
    else if(mode==='forgot')result=await client.auth.resetPasswordForEmail(address,{redirectTo});
    else result=await client.auth.signInWithPassword({email:address,password});
    if(result.error)throw result.error;emailPassword.value='';

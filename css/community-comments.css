@@ -158,3 +158,20 @@ html[data-theme="dark"]{--community-outline:rgba(242,231,208,.24);--community-ou
 .live-comment-header{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .live-comment-avatar{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid var(--community-outline);border-radius:50%;background:var(--tg-color-surface-2);color:var(--tg-color-link);font-size:.8rem;font-weight:700}
 .live-comment-date{color:var(--tg-color-subtle);font-size:.72rem}
+
+/* Dedicated signup fields and Google identity affordance. */
+#profile-signup-fields:not([hidden]){display:grid;gap:.45rem}#profile-signup-fields p{font-size:.72rem;color:var(--tg-color-subtle)}
+#profile-signup-agreement:not([hidden]){display:flex;align-items:flex-start;gap:.5rem;font-size:.75rem;line-height:1.5}#profile-signup-agreement input{min-height:0;width:auto;margin-top:.25rem}
+.profile-panel.is-guest #profile-auth{background:var(--tg-color-surface-1);color:var(--tg-color-emphasized);border:1px solid var(--community-outline-strong)}
+.profile-panel.is-guest #profile-auth::before{content:'G';display:inline-grid;place-items:center;margin-right:.7rem;font:700 1.2rem Arial;color:#4285f4}
+.profile-panel:not(.is-guest) .signup-route-link{display:none}.signup-route-link{display:block;margin:.6rem 0;color:var(--tg-color-link);font-size:.78rem}
+.live-comment-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+
+.live-comment-avatar,.live-forum-initial{background-position:center;background-size:cover}.profile-avatar-public{display:flex;gap:.5rem;align-items:flex-start;font-size:.73rem;line-height:1.45}.profile-avatar-public input{width:auto!important;min-height:0!important;margin-top:.2rem}
+
+.community-citation{display:inline;color:var(--tg-color-link);font-weight:600;text-decoration:underline;text-underline-offset:3px}.community-cite-button{align-self:flex-start;border:1px solid var(--community-outline);border-radius:8px;padding:.5rem .8rem;color:var(--tg-color-base);background:var(--tg-color-surface-2);cursor:pointer}
+.live-forum-head{background:linear-gradient(90deg,rgba(12,14,19,.95) 0%,rgba(12,14,19,.82) 44%,rgba(12,14,19,.35) 100%),url('/assets/collection/art-ec41e07d2713eb1d.webp') center 48%/cover no-repeat}
+.live-forum-head h2,.live-forum-head p{color:#f8f5f0}.live-forum-head .live-forum-kicker{color:#e4c988}
+@media(max-width:600px){.live-forum-head{background-position:64% center}.live-forum-head p{color:#eee9e0}}
+
+.live-forum-art-credit{display:inline-block;margin-top:1rem;color:#e4c988;font-size:.68rem;text-decoration:underline;text-underline-offset:3px}
