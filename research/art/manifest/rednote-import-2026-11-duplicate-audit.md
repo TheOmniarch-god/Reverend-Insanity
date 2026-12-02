@@ -137,3 +137,22 @@ never appears in any commit — meaning it was never part of a persisted/pushed
 state, and the original file bytes are not recoverable from this repository.
 This cannot be restored without the original source file; flagged here for
 visibility rather than left silently dropped.
+
+## Follow-up: requested posts #35–37
+
+The user-provided Drive archive supplied the four originals for the three
+requested Rednote posts. All four were compared with the existing site using
+`scripts/artwork-signatures.py check` against the 4,547-record catalogue state
+before import. The checker found no duplicate candidates (nearest fingerprint
+distances: 91, 93, 87 and 89); these are similarity-screening results, not a
+claim of authorship, licence or exhaustive manual duplicate proof.
+
+| Archive item | Post | Gallery record(s) | Review / attribution note |
+|---|---|---|---|
+| #35 荔枝西瓜蛋 — `仙尊大人生日快乐🎂` | `6af483a9000000002501c065` | `art-7ed5df3645663b63` | Crowned monochrome Fang Yuan with candle; source account retained. |
+| #36 别再sj我了 — `生意春常在，贞心晚更坚` | `6aef627c000000000302391b` | `art-1cdb5539ec3ae807` | Fang Yuan with blossoms; visible signature `玖醨` kept as a separate, unverified on-image credit. |
+| #37 白凝冰 — `哪个滤镜好一点` | `6b095a58000000002b0375c3` | `art-fdc4c274f4d44df1`, `art-e66334d9e111e89a` | Cool-silver and warm-filter versions retained as related works; post is tagged `#稿件`, so the uploader is not asserted as the artist. |
+
+Structured source-file checksums, dimensions and nearest-match metrics are in
+`rednote-user-submission-import.jsonl`. The four web derivatives and catalogue
+records are published; original JPEG staging files remain outside the website.
