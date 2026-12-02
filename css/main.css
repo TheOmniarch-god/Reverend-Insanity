@@ -3751,3 +3751,5 @@ html:not([data-theme="dark"]) .tg-footer .logo-dark{display:none!important}
 /* Keep the plate's left curve clear of the fixed desktop rail. Touch layouts
    move the rail to the bottom, so the plate remains full-width there. */
 @media(min-width:1025px) and (hover:hover){html .tg-footer-plate{margin-left:56px!important;width:calc(100% - 56px)!important}}
+/* Keep the artwork panel identical across themes: a crisp seam, no red wash. */
+html:not([data-theme="dark"]) .tg-footer-panel,html[data-theme="dark"] .tg-footer-panel{background:linear-gradient(rgba(12,8,6,.45),rgba(12,8,6,.45)),url('/assets/inline/footer-blur-dark.webp') center 40%/cover no-repeat!important;border-top:0!important}
