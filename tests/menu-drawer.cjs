@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const html=fs.readFileSync('index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/fang-yuan/',pretendToBeVisual:true}),w=dom.window;
+w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
+for(const file of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/app.js'])w.eval(fs.readFileSync(file,'utf8'));
+const button=w.document.querySelector('#rail-menu'),drawer=w.document.querySelector('#drawer');
+assert.equal(button.getAttribute('aria-controls'),'drawer');assert.equal(button.getAttribute('aria-expanded'),'false');
+button.click();assert(drawer.classList.contains('open'));assert.equal(button.getAttribute('aria-expanded'),'true');assert.equal(w.location.pathname,'/wiki/fang-yuan/');assert(drawer.textContent.includes('Categories'));assert(drawer.querySelector('a[href="/wiki/gallery"]'));
+button.click();assert(!drawer.classList.contains('open'));assert.equal(button.getAttribute('aria-expanded'),'false');
+button.click();w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert(!drawer.classList.contains('open'));assert.equal(button.getAttribute('aria-expanded'),'false');
+button.click();w.document.querySelector('.menu-scrim').click();assert(!drawer.classList.contains('open'));
+button.click();w.document.querySelector('#drawer-close').click();assert(!drawer.classList.contains('open'));
+Promise.resolve().then(()=>{dom.window.close();console.log('PASS: original menu drawer opens without navigation, toggles and closes accessibly')}).catch(e=>{console.error(e);process.exitCode=1});
