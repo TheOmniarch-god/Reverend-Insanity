@@ -365,7 +365,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function newsArticleHTML(a){
     var n=a.news; if(!n) return '';
     return '<article class="news-article">'
-      +'<header class="news-article-head">'+newsTagChips(n.tags)+'<h1 class="news-article-title">'+esc(n.title)+'</h1>'
+      +'<header class="news-article-head">'+newsTagChips(n.tags)
       +(n.dek?'<p class="news-dek">'+esc(n.dek)+'</p>':'')+newsMetaHTML(n)+(n.spoiler?'<p class="news-spoiler">'+esc(n.spoiler)+'</p>':'')+'</header>'
       +(n.cover?'<figure class="news-cover"><img src="'+esc(n.cover)+'" alt="'+esc(n.coverCaption||n.coverCredit||n.title)+'" loading="lazy">'
         +(n.coverCaption?'<figcaption>'+esc(n.coverCaption)+'</figcaption>':'')
@@ -548,15 +548,20 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return '<aside class="infobox"><div class="ib-name">'+esc(a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
       +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
   }
+  // Build contents from what was actually rendered, rather than guessing which
+  // headings exist. IDs are local to the page and stable across rerenders.
   function sideHTML(a,slug){
-    var isArt = a.k!=='Index' && a.k!=='Category';
-    var toc = (isArt || a.index) ? [] : [['sec-overview','Overview']];
-    if(!isArt && a.ib&&a.ib.length) toc.push(['sec-details','Details']);
-    
-    if(slug==='volume-1') toc.push(['volume-story','Story so far'],['volume-ideas','Ideas to follow'],['volume-chapters','Chapter by chapter']);
-    if(/^chapter-\d+$/.test(slug)) toc.push(['chapter-summary','Chapter summary']);
-    if(a.see&&a.see.length) toc.push(['sec-see','See also']);
-    return (toc.length ? '<div class="side-box"><h4>Contents</h4><div class="toc">'+toc.map(function(t){return '<a href="#" data-sec="'+t[0]+'">'+t[1]+'<span class="caret">⌄</span></a>';}).join('')+'</div></div>' : '');
+    var scope=articleEl.querySelector('.news-article')||articleEl, items=[], used={};
+    var intro=scope.querySelector('.news-article-head, .lead');
+    if(intro){intro.id='article-overview';items.push({id:intro.id,label:'Overview',level:2});used[intro.id]=true;}
+    Array.prototype.forEach.call(scope.querySelectorAll('h2,h3'),function(heading){
+      if(heading.closest('.live-community,.community-comments,.profile-panel,.news-back'))return;
+      var label=heading.textContent.replace(/^[⌃⌄\s]+/,'').trim();if(!label)return;
+      var base=heading.id||'section-'+label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(base==='section-')base='section';
+      var id=base,i=2;while(used[id] || (document.getElementById(id) && document.getElementById(id)!==heading))id=base+'-'+i++;
+      heading.id=id;used[id]=true;items.push({id:id,label:label,level:heading.tagName==='H3'?3:2});
+    });
+    return items.length?'<nav class="side-box" aria-label="Contents"><a class="toc-top" href="#wiki-title" data-top="true">↑ Back to top</a><h4>Contents</h4><div class="toc">'+items.map(function(item){return '<a href="#'+esc(item.id)+'" data-sec="'+esc(item.id)+'"'+(item.level===3?' class="toc-sub"':'')+'>'+esc(item.label)+'</a>';}).join('')+'</div></nav>':'';
   }
 
   function talkHTML(a,slug){
@@ -753,6 +758,13 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
   var infoScrollPending=false;
   function requestInformationNavigation(){if(infoScrollPending)return;infoScrollPending=true;requestAnimationFrame(function(){infoScrollPending=false;updateInformationNavigation();});}
+  function updateArticleNavigation(){
+    var links=sideEl.querySelectorAll('.toc a[data-sec]');if(!links.length||wikiView.hidden)return;
+    var current=null,line=Math.max(100,window.innerHeight*.25);links.forEach(function(link){var target=document.getElementById(link.getAttribute('data-sec'));if(target&&target.getBoundingClientRect().top<=line)current=link;});
+    if(!current)current=links[0];links.forEach(function(link){if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+  }
+  var articleScrollPending=false;function requestArticleNavigation(){if(articleScrollPending)return;articleScrollPending=true;requestAnimationFrame(function(){articleScrollPending=false;updateArticleNavigation();});}
+  window.addEventListener('scroll',requestArticleNavigation,{passive:true});window.addEventListener('resize',requestArticleNavigation,{passive:true});window.addEventListener('route',requestArticleNavigation);
   window.addEventListener('scroll',requestInformationNavigation,{passive:true});
   window.addEventListener('resize',requestInformationNavigation,{passive:true});
   window.addEventListener('route',requestInformationNavigation);
@@ -795,7 +807,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var caret=e.target.closest('h2.sec .caret');
     if(caret){ caret.parentElement.classList.toggle('collapsed'); e.preventDefault(); return; }
     var t=e.target.closest('a[data-sec]');
-    if(t){ e.preventDefault(); var el=document.getElementById(t.getAttribute('data-sec')); if(el) el.scrollIntoView({behavior:'smooth'}); }
+    if(t){ e.preventDefault(); var el=document.getElementById(t.getAttribute('data-sec')); if(el){if(el.classList.contains('collapsed'))el.classList.remove('collapsed');el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});} }
+    var top=e.target.closest('[data-top]');if(top){e.preventDefault();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
   });
 
   var BASE_TITLE='Gu Zhen Ren Encyclopedia | Reverend Insanity';
