@@ -156,7 +156,7 @@ def draw_ring_text(img, cx, cy, radius, phrase, text_font, color, start_angle=-9
         angle += w * scale
 
 
-def paste_hero_seal(img, cx, cy, size, rotate=-11, with_ring=False, seal_path=LIGHT_SEAL_PATH, ring_color=None):
+def paste_hero_seal(img, cx, cy, size, rotate=-11, with_ring=False, seal_path=LIGHT_SEAL_PATH, ring_color=None, opacity=0.68):
     """The large, corner 'brand mark' treatment for the default card: an
     optional faint ring of repeating text, a bigger, fainter echo of the
     seal sitting slightly off behind it (a soft double-exposure/shadow), and
@@ -172,7 +172,10 @@ def paste_hero_seal(img, cx, cy, size, rotate=-11, with_ring=False, seal_path=LI
     echo.putalpha(alpha)
     ex, ey = cx + size * 0.16, cy + size * 0.14
     rgba.alpha_composite(echo, (int(ex - echo.width / 2), int(ey - echo.height / 2)))
-    seal = _seal_image(size, rotate, seal_path=seal_path)
+    seal = _seal_image(size, rotate, seal_path=seal_path).copy()
+    # Soften the solid red stamp so it supports the artwork instead of
+    # competing with the centered wordmark and tagline.
+    seal.putalpha(seal.getchannel('A').point(lambda alpha: round(alpha * opacity)))
     rgba.alpha_composite(seal, (int(cx - seal.width / 2), int(cy - seal.height / 2)))
     img.paste(rgba.convert('RGB'), (0, 0))
 
