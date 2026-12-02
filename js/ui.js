@@ -26,7 +26,6 @@
     sc.addEventListener('pointercancel',function(){ sx=null; dragging=false; sc.classList.remove('dragging'); });
   }
   var pop=document.getElementById('settings-pop'), gear=document.getElementById('rail-gear');
-  var homeSettings=document.getElementById('home-settings'); if(homeSettings&&gear)homeSettings.addEventListener('click',function(e){e.stopPropagation();gear.click();});
   document.querySelectorAll('[data-password-target]').forEach(function(b){b.addEventListener('click',function(){var field=document.getElementById(b.dataset.passwordTarget);if(!field)return;var show=field.type==='password';field.type=show?'text':'password';b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'Hide password':'Show password');b.querySelector('span').textContent=show?'Hide':'Show';});});
   var prefs={text:'standard',color:'auto',width:'standard'};
   try{ Object.assign(prefs, JSON.parse(localStorage.getItem('omniarch-prefs')||'{}')); }catch(e){}

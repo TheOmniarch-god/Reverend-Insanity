@@ -8,5 +8,16 @@ assert(w.document.querySelector('.wiki-view.is-news.is-article'));assert.equal(w
 const heads=[...w.document.querySelectorAll('.news-body h3')],links=[...w.document.querySelectorAll('#wiki-side .toc a')];assert(heads.length>2);for(const head of heads){const link=links.find(x=>x.getAttribute('data-sec')===head.id);assert(link,'each actual heading is in the contents');assert(link.textContent.includes(head.textContent));}
 links[1].click();assert.equal(w.document.getElementById(links[1].dataset.sec).dataset.scrolled,'yes');
 w.history.pushState(null,'','/wiki/fang-yuan/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('#wiki-side .toc a[data-sec="article-overview"]'));assert([...w.document.querySelectorAll('#wiki-side .toc a')].every(a=>w.document.getElementById(a.dataset.sec)));
-const css=fs.readFileSync('css/main.css','utf8');assert(css.includes('max-width:1500px'));assert(css.includes('position:sticky;top:5.5rem'));assert(css.includes("url('/assets/inline/footer-blur-dark.webp')"));assert(css.includes('html .tg-footer-plate,html[data-theme="dark"] .tg-footer-plate'));assert.match(css,/html \.tg-footer,html\[data-theme="dark"\] \.tg-footer\{background:var\(--tg-color-surface-0\)!important;border-top:0!important\}/,'footer curve has no parent border or contrasting underlay');
-dom.window.close();console.log('PASS: actual article headings drive contents links and the widened reading layout');
+const css=fs.readFileSync('css/main.css','utf8');
+assert(css.includes('max-width:1500px'));
+assert(css.includes('position:sticky;top:5.5rem'));
+assert(css.includes("url('/assets/inline/footer-blur-dark.webp')"));
+assert(css.includes('html .tg-footer-plate,html[data-theme="dark"] .tg-footer-plate'));
+assert(css.includes('.tg-footer-plate{border-radius:28px 28px 0 0!important}'),'the existing 28px plate curve is preserved');
+assert.match(css,/html \.tg-footer,html\[data-theme="dark"\] \.tg-footer\{background:var\(--tg-color-surface-0\)!important;border-top:0!important\}/,'footer curve has no parent border or contrasting underlay');
+assert.match(css,/@media\(min-width:1025px\) and \(hover:hover\)\{html \.tg-footer-plate\{margin-left:56px!important;width:calc\(100% - 56px\)!important\}\}/,'desktop plate begins after the fixed rail so its left curve is visible');
+assert(!css.includes('margin-left:38px!important'),'touch layouts with a bottom rail keep the plate full-width');
+assert(!html.includes('id="home-settings"'),'homepage has no redundant appearance-settings button');
+assert(!fs.readFileSync('js/ui.js','utf8').includes('home-settings'),'homepage settings click handler is removed');
+assert(html.includes('id="rail-gear"'),'rail appearance settings remain available');
+dom.window.close();console.log('PASS: actual article headings drive contents links; footer curve and homepage appearance controls are correct');

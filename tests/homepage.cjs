@@ -21,6 +21,9 @@ assert(html.includes('CHAPTERS 1–12'), 'homepage features stay within the publ
 assert.equal((html.match(/class="home-visual-card"/g) || []).length, 6, 'image-led article shelf has six linked cards');
 assert(html.includes('class="editorial-home"') && html.includes('Infinite Aperture') && html.includes('Kodoku Studio'), 'homepage leads with community projects');
 assert(html.includes('href="/reader/" title="Open the reader">Reader</a>'), 'reader has its own portal');
+assert(html.includes("--img:url('/assets/collection/art-4dff79b85fa74993-thumb.webp')"), 'the Bookworm art belongs on the compact Reader tile');
+assert(html.includes('aria-label="Gu Zhen Ren novel cover artwork"') && css.includes(".reader-promo-art{background:url('/assets/inline/ri-cover.jpg') center 38%/cover no-repeat}"), 'the large Reader feature retains its former novel cover');
+assert(!html.includes('reader-promo-credit') && !css.includes(".reader-promo-art{background-image:url('/assets/collection/art-4dff79b85fa74993.webp')}"), 'Bookworm art is not used on the large Reader feature');
 assert(html.includes('independently maintained') && html.includes('may contain spoilers'), 'community projects are identified and spoilers flagged');
 assert(html.includes('/assets/collection/art-5c74a5ce3b04e09d.webp') && html.includes('https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/'), 'Kodoku cover and project link');
 assert(html.includes('https://discord.com/channels/1542846232815341569/1549502947027583046'), 'project Discord link remains available');
