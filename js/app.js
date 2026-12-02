@@ -935,9 +935,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   /* ---- drawer (right side) ---- */
   var drawer=document.getElementById('drawer');
-  function setDrawer(open){ drawer.classList.toggle('open', open); }
   var menuBtn=document.getElementById('rail-menu');
-  if(menuBtn) menuBtn.addEventListener('click', function(){ setDrawer(false); goTo('/wiki/menu/'); window.scrollTo(0,0); });
+  function setDrawer(open){ drawer.classList.toggle('open', open); if(menuBtn) menuBtn.setAttribute('aria-expanded', String(open)); }
+  if(menuBtn) menuBtn.addEventListener('click', function(){ setDrawer(!drawer.classList.contains('open')); });
   var dclose=document.getElementById('drawer-close');
   if(dclose) dclose.addEventListener('click', function(){ setDrawer(false); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') setDrawer(false); });
