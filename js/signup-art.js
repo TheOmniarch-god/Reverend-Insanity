@@ -15,7 +15,7 @@
   var panel=document.querySelector('.signup-welcome'),credit=document.getElementById('signup-art-credit'),control=document.getElementById('signup-art-pause');
   if(!panel||!credit||!control)return;
   var index=0,timer=null,sequence=0,motion=window.matchMedia('(prefers-reduced-motion: reduce)'),paused=motion.matches;
-  function active(){return /^\/wiki\/signup\/?$/.test(location.pathname)&&!document.hidden&&panel.closest('.profile-panel').classList.contains('is-guest')}
+  function active(){return /^\/wiki\/(?:signup|account)\/?$/.test(location.pathname)&&!document.hidden&&panel.closest('.profile-panel').classList.contains('is-guest')}
   function label(){control.textContent=paused?'Play artwork':'Pause artwork';control.setAttribute('aria-pressed',String(paused));}
   function stop(){if(timer!==null){clearInterval(timer);timer=null}sequence++;}
   function advance(){var next=(index+1)%works.length,work=works[next],token=++sequence,img=new Image();img.onload=function(){if(token!==sequence||!active()||paused)return;panel.style.backgroundImage='linear-gradient(180deg,rgba(15,10,8,.5),rgba(15,10,8,.12) 45%,rgba(15,10,8,.82)),url("/assets/community/signup-'+work[0]+'-4k.webp")';credit.href='/wiki/gallery-file-'+work[0]+'/';credit.textContent=work[1]+' ↗';index=next};img.onerror=function(){if(token===sequence)index=next};img.src='/assets/community/signup-'+work[0]+'-4k.webp';}

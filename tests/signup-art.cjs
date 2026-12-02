@@ -9,6 +9,6 @@ async function check(reduced){
  assert.equal(delay,30000);assert(callback);callback();assert(credit.href.endsWith('/wiki/gallery-file-snowy-encounter/'));assert(w.document.querySelector('.signup-welcome').style.backgroundImage.includes('signup-snowy-encounter-4k.webp'));
  for(let i=0;i<3;i++)callback();assert(credit.textContent.includes('轮回画室丶不修'));assert(credit.href.endsWith('/wiki/gallery-file-qin-bai-sheng/'));
  for(let i=0;i<2;i++)callback();assert(credit.textContent.includes('OSOT'));callback();assert(credit.textContent.includes('瑞光Pro'));
- control.click();assert.equal(callback,null);assert.equal(control.getAttribute('aria-pressed'),'true');control.click();assert(callback);w.history.pushState(null,'','/wiki/account/');w.dispatchEvent(new w.Event('route'));assert.equal(callback,null);dom.window.close();
+ control.click();assert.equal(callback,null);assert.equal(control.getAttribute('aria-pressed'),'true');control.click();assert(callback);w.history.pushState(null,'','/wiki/account/');w.dispatchEvent(new w.Event('route'));assert(callback);w.history.pushState(null,'','/wiki/contents/');w.dispatchEvent(new w.Event('route'));assert.equal(callback,null);dom.window.close();
 }
 Promise.all([check(false),check(true)]).then(()=>console.log('PASS: signup artwork rotates, attributes each image, pauses and respects reduced motion')).catch(e=>{console.error(e);process.exitCode=1});
