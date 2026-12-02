@@ -3731,3 +3731,7 @@ html .tg-footer-panel::before,html[data-theme="dark"] .tg-footer-panel::before{d
 html .tg-footer .footer-intro,html .tg-footer-col a,html .tg-footer-meta{color:#c8beb1!important}html .tg-footer-col h4,html .tg-footer-dedication b{color:#f1ebe1!important}html .tg-footer-col a:hover{color:#e1bd75!important}html .tg-footer-meta{border-color:rgba(255,255,255,.16)!important}
 html .tg-footer-pill,html[data-theme="dark"] .tg-footer-pill{background:#b8862a!important;border-color:#b8862a!important;color:#1a1410!important}html .tg-footer-pill:hover,html[data-theme="dark"] .tg-footer-pill:hover{background:#d0a044!important}html .tg-footer-pill.is-ghost,html[data-theme="dark"] .tg-footer-pill.is-ghost{background:transparent!important;color:#f1ebe1!important;border-color:rgba(241,235,225,.38)!important}html .tg-footer-pill.is-ghost:hover,html[data-theme="dark"] .tg-footer-pill.is-ghost:hover{background:rgba(255,255,255,.1)!important}
 html .tg-footer .logo-light,html[data-theme="dark"] .tg-footer .logo-light{display:none!important}html:not([data-theme="dark"]) .tg-footer .logo-dark,html[data-theme="dark"] .tg-footer .logo-dark{display:inline-block!important}
+
+/* Let the plate's curved top edge meet the page cleanly: no parent rule or
+   contrasting underlay should run behind it. */
+html .tg-footer,html[data-theme="dark"] .tg-footer{background:var(--tg-color-surface-0)!important;border-top:0!important}
