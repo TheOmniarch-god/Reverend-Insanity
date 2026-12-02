@@ -3203,6 +3203,54 @@
       "folderId": null,
       "evidence": "Rednote (Xiaohongshu) import 2026-11-30; downloaded via XHS-Downloader from a share link the user provided.",
       "ai": false
+    },
+    {
+      "id": "artist-270",
+      "name": "荔枝西瓜蛋",
+      "folderName": "Rednote import: 荔枝西瓜蛋",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account 荔枝西瓜蛋 (profile ID 5d08df45000000001100f261), published 2026-11-11. The image was retrieved from the user-provided Drive archive; source account is recorded without a claim about licensing.",
+      "ai": false,
+      "socials": [
+        {
+          "name": "Rednote",
+          "url": "https://www.rednote.com/user/profile/5d08df45000000001100f261"
+        }
+      ]
+    },
+    {
+      "id": "artist-271",
+      "name": "别再sj我了",
+      "folderName": "Rednote import: 别再sj我了",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account 别再sj我了 (profile ID 66fc0292000000000d0279a1), published 2026-11-10. The image carries a blue signature reading 玖醨; the signature credit is stored separately from the posting account.",
+      "ai": false,
+      "socials": [
+        {
+          "name": "Rednote",
+          "url": "https://www.rednote.com/user/profile/66fc0292000000000d0279a1"
+        }
+      ]
+    },
+    {
+      "id": "artist-272",
+      "name": "Unknown artist (Rednote post by 白凝冰)",
+      "folderName": "Rednote import: 白凝冰 / commissioned post (creator uncredited)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account 白凝冰 (profile ID 672b563b000000001c019d76), published 2026-11-27. The source archive notes #稿件 (commissioned/shared artwork); the posting account is retained for provenance, but the original artist is not identified or asserted.",
+      "ai": false,
+      "socials": [
+        {
+          "name": "Rednote",
+          "url": "https://www.rednote.com/user/profile/672b563b000000001c019d76"
+        }
+      ]
     }
   ],
   "files": [
@@ -145534,6 +145582,128 @@
       "method": "not assessed",
       "related": [],
       "classificationEvidence": "Rednote (Xiaohongshu) post \"商家城方白二人，黑土白云\" by 鹿紫青九, published 2026-10-11, full 11885×5613 final panorama. Two other images in this post (crops/WIP stages) exactly matched this artist's existing catalogued art (art-ae691dc7324edb07, art-658db9ef7f0f9bc7) and were dropped as reposts; this full version is visually distinct (not a pixel match to any existing record) and is kept. Downloaded via XHS-Downloader from a share link the user provided."
+    },
+    {
+      "id": "art-7ed5df3645663b63",
+      "title": "Happy Birthday, Venerable Lord (Crowned Fang Yuan)",
+      "originalFilename": "2026-11-11_15.03.05_荔枝西瓜蛋_仙尊大人生日快乐🎂_1.jpeg",
+      "artist": "artist-270",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af483a9000000002501c065?source=webshare&xhsshare=pc_web&xsec_token=ABJ97S1eIIlPaLLIAwg7sFsUw0KTiU2NRp0bBIHfSgTc0=&xsec_source=pc_share",
+      "image": "/assets/collection/art-7ed5df3645663b63.webp",
+      "thumbnail": "/assets/collection/art-7ed5df3645663b63-thumb.webp",
+      "dimensions": [
+        1536,
+        2560
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "classificationEvidence": "Visual review: a monochrome crowned figure with a candle. The Rednote post title is “仙尊大人生日快乐🎂” and the user-provided archive identifies the subject as Fang Yuan. Source page is linked; no volume or chapter placement is claimed."
+    },
+    {
+      "id": "art-1cdb5539ec3ae807",
+      "title": "Fang Yuan with Blossoms",
+      "originalFilename": "2026-11-10_16.00.29_别再sj我了_生意春常在，贞心晚更坚_1.jpeg",
+      "artist": "artist-271",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6aef627c000000000302391b?source=webshare&xhsshare=pc_web&xsec_token=ABUt_tw46G5Ww2OOIY6ybO65TagC6eQjUjtYnEokcyRvo=&xsec_source=pc_share",
+      "image": "/assets/collection/art-1cdb5539ec3ae807.webp",
+      "thumbnail": "/assets/collection/art-1cdb5539ec3ae807-thumb.webp",
+      "dimensions": [
+        2000,
+        2000
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCredit": "玖醨",
+      "creatorCreditBasis": "Blue on-image signature reading 玖醨, corroborated by the user-provided archive catalog.",
+      "classificationEvidence": "Visual review: Fang Yuan among blossoms. The Rednote post is titled “生意春常在，贞心晚更坚”; its source account is 别再sj我了, while the image bears the separate blue signature 玖醨. No volume or chapter placement is claimed."
+    },
+    {
+      "id": "art-fdc4c274f4d44df1",
+      "title": "Bai Ning Bing — Cool Silver Filter",
+      "originalFilename": "2026-11-27_10.24.24_白凝冰_哪个滤镜好一点_1.jpeg",
+      "artist": "artist-272",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b095a58000000002b0375c3?source=webshare&xhsshare=pc_web&xsec_token=ABW3WMVWFSvn_5sgCEqJVxs_iInVE-Lb0FvOygvE9QIZw=&xsec_source=pc_share#1",
+      "image": "/assets/collection/art-fdc4c274f4d44df1.webp",
+      "thumbnail": "/assets/collection/art-fdc4c274f4d44df1-thumb.webp",
+      "dimensions": [
+        1080,
+        1060
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-e66334d9e111e89a"
+      ],
+      "classificationEvidence": "Visual review: the cool, icy-silver filter version of a Bai Ning Bing bust portrait. The source post “哪个滤镜好一点” is by the Rednote account 白凝冰 and is tagged #稿件; the uploader is kept for provenance, not asserted as the original artist. Related to the warm-filter version from the same post."
+    },
+    {
+      "id": "art-e66334d9e111e89a",
+      "title": "Bai Ning Bing — Warm Filter",
+      "originalFilename": "2026-11-27_10.24.24_白凝冰_哪个滤镜好一点_2.jpeg",
+      "artist": "artist-272",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b095a58000000002b0375c3?source=webshare&xhsshare=pc_web&xsec_token=ABW3WMVWFSvn_5sgCEqJVxs_iInVE-Lb0FvOygvE9QIZw=&xsec_source=pc_share#2",
+      "image": "/assets/collection/art-e66334d9e111e89a.webp",
+      "thumbnail": "/assets/collection/art-e66334d9e111e89a-thumb.webp",
+      "dimensions": [
+        1076,
+        1060
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-fdc4c274f4d44df1"
+      ],
+      "classificationEvidence": "Visual review: the warmer filter version of a Bai Ning Bing bust portrait, with a peach tint to the lips and cheeks. The source post “哪个滤镜好一点” is by the Rednote account 白凝冰 and is tagged #稿件; the uploader is kept for provenance, not asserted as the original artist. Related to the cool-silver version from the same post."
     }
   ],
   "categories": [

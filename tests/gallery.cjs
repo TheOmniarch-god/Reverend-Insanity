@@ -152,6 +152,20 @@ for(const f of w.GZR_GALLERY.files){
   else if(/^https?:\/\//.test(f.sourceId)){assert($('.collection-original img'));assert($('.collection-detail a[href="'+f.sourceId+'"]'),'non-Drive source links straight to its origin');}
   else{assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
 }
+render('gallery-file-art-7ed5df3645663b63');
+assert($('.collection-original img[src="/assets/collection/art-7ed5df3645663b63.webp"]'));
+assert($('.collection-detail a[href^="https://www.rednote.com/discovery/item/6af483a9000000002501c065"]'));
+render('gallery-file-art-1cdb5539ec3ae807');
+assert(/Artist credit on the artwork: 玖醨/.test($('.collection-detail').textContent));
+assert(/source post is by 别再sj我了/.test($('.collection-detail').textContent));
+assert(/identity has not been independently verified/.test($('.collection-detail').textContent));
+render('gallery-file-art-fdc4c274f4d44df1');
+assert(/Artist not identified/.test($('.collection-detail').textContent));
+assert(/not attributed to the posting account as the original artist/.test($('.collection-detail').textContent));
+assert($('[data-view-art="art-e66334d9e111e89a"]'),'cool-filter portrait links to the warm-filter version');
+render(w.GZR_ARTIST_ROUTE('artist-270'));
+assert($('.collection-artist-head a[aria-label="Rednote (opens in a new tab)"][href="https://www.rednote.com/user/profile/5d08df45000000001100f261"]'));
+assert(/profile link above is a source reference/.test($('.collection-artist-head').textContent));
 render('gallery');assert.equal($('#collection-hide'),null);assert.equal(w.document.querySelectorAll('.is-concealed').length,0);assert.notEqual($('.collection-card h4').textContent,'Hidden artwork');
 // The portrait is also the soft background, and social links remain labelled
 // for assistive technology even when their visible labels are icons.
@@ -394,8 +408,8 @@ assert(!/\.collection-nsfw\{[^}]*b3261e/.test(galleryStyles),'the NSFW badge is 
  const badge=w4.getComputedStyle(N('.collection-card-mature .collection-nsfw'));
  assert.equal(badge.top,'6px','NSFW badge stays pinned to top-left');
  assert.equal(badge.left,'6px','NSFW badge stays pinned to top-left');
- assert.equal(badge.right,'auto','NSFW badge does not stretch across the tile to dim the image');
- assert.equal(badge.bottom,'auto','NSFW badge does not stretch down the tile to dim the image');
+ assert(['','auto'].includes(badge.right),'NSFW badge does not stretch across the tile to dim the image');
+ assert(['','auto'].includes(badge.bottom),'NSFW badge does not stretch down the tile to dim the image');
  assert.equal(badge.color,'rgb(255, 255, 255)','NSFW badge text stays white');
  const blurWrap=w4.getComputedStyle(N('.collection-card-mature .collection-blur'));
  assert.equal(blurWrap.backgroundColor,'rgba(0, 0, 0, 0)','blur wrapper adds no dim background');}

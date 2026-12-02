@@ -70,7 +70,35 @@ for(const f of data.files){
  for(const key of ['image','thumbnail']){assert(f[key].startsWith('/assets/collection/'));assert(fs.existsSync('.'+f[key]));}
  assert(fs.existsSync('dist/wiki/gallery-file-'+f.id+'/index.html'));
 }
-assert.equal(new Set(data.files.map(f=>f.sourceId)).size,data.files.length,'distinct Drive source IDs retained');
+assert.equal(new Set(data.files.map(f=>f.sourceId)).size,data.files.length,'distinct source URLs retained');
+// The three requested Rednote posts contribute four images: the Bai Ning Bing
+// post is a two-image filter comparison and both variants remain connected.
+const rednoteImport=fs.readFileSync('research/art/manifest/rednote-user-submission-import.jsonl','utf8').trim().split('\n').map(JSON.parse);
+assert.equal(rednoteImport.length,4);
+assert.deepEqual(new Set(rednoteImport.map(x=>x.artworkId)),new Set(['art-7ed5df3645663b63','art-1cdb5539ec3ae807','art-fdc4c274f4d44df1','art-e66334d9e111e89a']));
+const rednoteExpected={
+ 'art-7ed5df3645663b63':{post:35,id:'6af483a9000000002501c065',artist:'artist-270',source:'https://www.rednote.com/discovery/item/6af483a9000000002501c065?source=webshare&xhsshare=pc_web&xsec_token=ABJ97S1eIIlPaLLIAwg7sFsUw0KTiU2NRp0bBIHfSgTc0=&xsec_source=pc_share'},
+ 'art-1cdb5539ec3ae807':{post:36,id:'6aef627c000000000302391b',artist:'artist-271',source:'https://www.rednote.com/discovery/item/6aef627c000000000302391b?source=webshare&xhsshare=pc_web&xsec_token=ABUt_tw46G5Ww2OOIY6ybO65TagC6eQjUjtYnEokcyRvo=&xsec_source=pc_share'},
+ 'art-fdc4c274f4d44df1':{post:37,id:'6b095a58000000002b0375c3',artist:'artist-272',source:'https://www.rednote.com/discovery/item/6b095a58000000002b0375c3?source=webshare&xhsshare=pc_web&xsec_token=ABW3WMVWFSvn_5sgCEqJVxs_iInVE-Lb0FvOygvE9QIZw=&xsec_source=pc_share#1'},
+ 'art-e66334d9e111e89a':{post:37,id:'6b095a58000000002b0375c3',artist:'artist-272',source:'https://www.rednote.com/discovery/item/6b095a58000000002b0375c3?source=webshare&xhsshare=pc_web&xsec_token=ABW3WMVWFSvn_5sgCEqJVxs_iInVE-Lb0FvOygvE9QIZw=&xsec_source=pc_share#2'}
+};
+for(const item of rednoteImport){
+ const expected=rednoteExpected[item.artworkId],file=data.files.find(f=>f.id===item.artworkId),publicFile=ctx.window.GZR_GALLERY.files.find(f=>f.id===item.artworkId);
+ assert(expected && file && publicFile);
+ assert.equal(item.sourcePostNumber,expected.post);assert.equal(item.sourcePostId,expected.id);assert.equal(item.status,'imported-new');
+ assert.equal(file.artist,expected.artist);assert.equal(file.sourceId,expected.source);assert.equal(publicFile.sourceId,expected.source);
+ assert.equal(item.sourceId,expected.source);assert(item.duplicateAudit && item.duplicateAudit.verdict==='no duplicate candidate');
+ assert(!('originalFilename' in publicFile));assert(!('creatorCreditBasis' in publicFile));
+}
+const baiNingBingFilters=data.files.filter(f=>f.id==='art-fdc4c274f4d44df1'||f.id==='art-e66334d9e111e89a');
+assert.equal(baiNingBingFilters.length,2);assert(baiNingBingFilters[0].related.includes(baiNingBingFilters[1].id));assert(baiNingBingFilters[1].related.includes(baiNingBingFilters[0].id));
+assert.equal(data.files.find(f=>f.id==='art-1cdb5539ec3ae807').creatorCredit,'玖醨');
+assert.equal(ctx.window.GZR_GALLERY.files.find(f=>f.id==='art-1cdb5539ec3ae807').creatorCredit,'玖醨');
+assert(!('creatorCreditBasis' in ctx.window.GZR_GALLERY.files.find(f=>f.id==='art-1cdb5539ec3ae807')));
+assert(/^Unknown artist \(Rednote post by 白凝冰\)$/.test(data.artists.find(a=>a.id==='artist-272').name));
+for(const [id,profile] of [['artist-270','5d08df45000000001100f261'],['artist-271','66fc0292000000000d0279a1'],['artist-272','672b563b000000001c019d76']]){
+ const account=data.artists.find(a=>a.id===id);assert(account && account.socials.some(s=>s.name==='Rednote'&&s.url==='https://www.rednote.com/user/profile/'+profile));
+}
 const featuredSamples=JSON.parse(fs.readFileSync('research/art/manifest/featured-artist-samples.json','utf8'));assert.equal(featuredSamples.length,2);for(const item of featuredSamples){const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist===item.artist && f.sourceId===item.id);assert.equal(f.originalFilename,item.filename);assert(!f.volume && f.classificationEvidence==='collection filename and image review');assert(/^[0-9a-f]{32}$/.test(item.md5));}
 const batch=fs.readFileSync('research/art/manifest/ruiguang-batch-2.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(batch.length,100);
