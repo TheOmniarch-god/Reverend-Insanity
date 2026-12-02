@@ -16,3 +16,9 @@ Status: planning and safety review. This document does not enable public posting
 - Verify account deletion, image lifecycle and a backup restore; review moderation staffing and abuse controls. Keep posting disabled for the public until these checks and owner approval.
 - Configure transactional SMTP and verify real signup/confirmation and password recovery separately; email delivery is not yet operational for the public. Google sign-in remains available independently.
 - Apply migrations only after review and tests; never expose privileged credentials or allow clients to grant themselves roles.
+
+## Article identity maintenance
+
+`node scripts/generate-community-article-pages.cjs` derives the content registry from the site route data, excluding gallery routes and policy pages. `--check` detects changes. Review the generated identities, retain old IDs across renames, and register additions on the server with a reviewed migration before deploying the new bundle. Wiki chapter-guide discussions remain separate from reader routes. Never accept a client path as authorization.
+
+The public badge function returns labels only for visible content; roles remain private and must be provisioned by an operator. An Admin badge is a presentation role and does not itself grant moderation or database privileges.
