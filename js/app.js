@@ -549,7 +549,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   function infoboxHTML(a){
     var rows=(a.ib||[]).map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('');
-    var img=a.img ? '<div class="ib-img"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="ib-cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>' : '';
+    var img=a.img ? '<div class="ib-img"><img src="'+esc(a.img)+'" alt="'+esc(a.artRoute?'Fan artwork related to '+a.t:a.t)+'"><div class="ib-cap">'+(a.artRoute?'<a href="/wiki/gallery-file-'+esc(a.artRoute)+'/">Fan artwork · Collection: '+esc(a.art)+' ↗</a>':'Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.')+'</div></div>' : '';
     return '<aside class="infobox"><div class="ib-name">'+esc(a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
       +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
   }
