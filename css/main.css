@@ -3673,3 +3673,18 @@ html[data-theme="dark"] .rail-logo .face-seal .seal-img-dark{display:block}
 .home-news-grid .news-card h3,.news-portal .news-card h3{font-family:var(--tg-font-family-heading);font-weight:600;line-height:1.3}
 .site-menu-page{margin:2rem 0 4rem}.site-menu-page>p{color:var(--tg-color-subtle)}.site-menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem;margin-top:1.5rem}.site-menu-grid a{display:flex;justify-content:space-between;gap:1rem;padding:1.2rem;border:1px solid var(--tg-border-color-base);border-radius:10px;background:var(--tg-color-surface-1);text-decoration:none;font-weight:600}.site-menu-grid a:hover{border-color:var(--tg-color-link)}
 .account-quick nav button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:transparent;color:inherit;border:0;gap:.3rem;padding:.65rem .55rem;border-radius:7px;font:inherit;font-size:.74rem;cursor:pointer}.account-quick nav button:hover{background:var(--tg-color-surface-3)}.account-notifications-popup{padding:1rem;margin-top:.6rem;border:1px solid var(--tg-border-color-base);border-radius:10px;background:var(--tg-color-surface-1);max-height:45vh;overflow:auto}.account-notifications-popup[hidden]{display:none}.account-notifications-head{display:flex;justify-content:space-between;align-items:center}.account-notifications-head button{border:0;background:none;color:inherit;font-size:1.4rem;cursor:pointer}.account-notifications-popup p{font-size:.76rem;line-height:1.5}.account-notifications-popup a{font-size:.75rem}
+
+/* Use the seal designed for each theme in the footer. */
+html:not([data-theme="dark"]) .tg-footer-seal-img.logo-dark, html[data-theme="dark"] .tg-footer-seal-img.logo-light { display:none !important; }
+
+/* Highlight art is a full-size accessible link, without covering its label. */
+.featured-article-image{position:relative}.featured-card-hit{position:absolute;inset:0;z-index:3}.featured-article-image:focus-within{outline:2px solid var(--tg-color-link);outline-offset:3px}
+.reader-promo-art{background-image:url('/assets/collection/art-4dff79b85fa74993.webp')}
+.reader-promo-credit{position:absolute;right:1.5rem;bottom:1rem;z-index:3;color:#fff!important;font-size:.7rem;text-shadow:0 1px 4px #000}
+@media(min-width:701px){.reader-promo-art{background-size:cover;background-position:center;-webkit-mask-image:none;mask-image:none}}
+
+/* Align major home content and give section titles balanced rules. */
+#main-view .home-news{max-width:1080px;margin-left:auto;margin-right:auto}
+#main-view .tg-section-divider{justify-content:center!important}
+#main-view .tg-section-divider::before,#main-view .tg-section-divider::after{display:block!important;flex:1 1 0!important;height:1px;background:var(--tg-border-color-base)}
+.password-visibility{display:inline-flex;align-items:center;gap:.35rem}.password-visibility svg{width:1.15em;height:1.15em}.password-visibility[aria-pressed="true"] .eye-slash{display:none}

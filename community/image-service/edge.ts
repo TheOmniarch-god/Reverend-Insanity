@@ -5,13 +5,14 @@ import {createClient} from '@supabase/supabase-js';
 import {initializeImageMagick} from '@imagemagick/magick-wasm';
 import {configureImageLimits,processImage} from './processor.mjs';
 const endpoint=Deno.env.get('SUPABASE_URL')!, anonKey=Deno.env.get('SUPABASE_ANON_KEY')!, serviceKey=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const origin='https://www.reverendinsanity.com.ng',bucket='community-images';
+const origins=new Set(['https://www.reverendinsanity.com.ng','https://reverendinsanity.com.ng']),bucket='community-images';
+function allowedOrigin(request:Request){const value=request.headers.get('origin');return value&&origins.has(value)?value:null;}
 const admin=createClient(endpoint,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
 const authClient=createClient(endpoint,anonKey,{auth:{persistSession:false,autoRefreshToken:false}});
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 let imageRuntime:Promise<void>|undefined;
 function init(){return imageRuntime??=(async()=>{const wasm=await Deno.readFile(new URL(import.meta.resolve('npm:@imagemagick/magick-wasm@0.0.46/magick.wasm')));await initializeImageMagick(wasm);configureImageLimits()})()}
-function headers(request:Request){const h=new Headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'});if(request.headers.get('origin')===origin){h.set('Access-Control-Allow-Origin',origin);h.set('Access-Control-Allow-Headers','authorization, apikey, x-client-info, content-type, x-draft-id, x-slot');h.set('Access-Control-Allow-Methods','GET, POST, DELETE, OPTIONS')}return h}
+function headers(request:Request){const h=new Headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'});const origin=allowedOrigin(request);if(origin){h.set('Access-Control-Allow-Origin',origin);h.set('Access-Control-Allow-Headers','authorization, apikey, x-client-info, content-type, x-draft-id, x-slot');h.set('Access-Control-Allow-Methods','GET, POST, DELETE, OPTIONS')}return h}
 function json(request:Request,status:number,data:unknown){const h=headers(request);h.set('Content-Type','application/json');return new Response(JSON.stringify(data),{status,headers:h})}
 async function limitedBytes(request:Request,max:number){
  const length=request.headers.get('content-length');if(length && Number(length)>max)throw Error('too large');
@@ -30,7 +31,7 @@ async function cleanup(owner:string,id:string){
 async function cleanupStale(){const stale=await admin.rpc('community_stale_image_candidates');if(!stale.error&&Array.isArray(stale.data)){for(const item of stale.data)await cleanup(item.owner_id,item.id)}}
 Deno.serve(async request=>{
  const url=new URL(request.url),action=url.pathname.split('/').filter(Boolean).pop();
- if(request.method==='OPTIONS')return request.headers.get('origin')===origin?new Response(null,{status:204,headers:headers(request)}):new Response(null,{status:403});
+ if(request.method==='OPTIONS')return allowedOrigin(request)?new Response(null,{status:204,headers:headers(request)}):new Response(null,{status:403});
  try{
   // Anonymous delivery checks visibility in the database on every request. The private
   // bucket has no public-object policy; raw object keys never leave this server.
@@ -40,7 +41,7 @@ Deno.serve(async request=>{
    const file=await admin.storage.from(bucket).download(location.data);if(file.error||!file.data||file.data.size>512000)return json(request,404,{error:'Image unavailable'});
    const h=headers(request);h.set('Content-Type','image/webp');return new Response(file.data,{status:200,headers:h});
   }
-  if(request.headers.get('origin')!==origin)return json(request,403,{error:'Request denied'});
+  if(!allowedOrigin(request))return json(request,403,{error:'Request denied'});
   const owner=await userId(request);if(!owner)return json(request,401,{error:'Sign in required'});
   if(request.method==='POST'&&action==='upload'){
    const draft=request.headers.get('x-draft-id'),rawSlot=request.headers.get('x-slot'),slot=Number(rawSlot);
