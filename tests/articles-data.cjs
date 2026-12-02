@@ -2,8 +2,45 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const c={window:{OMNIARCH_ARTICLES:{}}};vm.runInNewContext(fs.readFileSync('js/news-data.js','utf8'),c);
 const all=c.window.OMNIARCH_NEWS;
 assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-mythbusting-gu-zhen-ren-rumors','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book']);
-for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);assert(n.sources.length,n.slug+' has sources');assert(fs.existsSync('.'+n.cover),n.slug+' cover exists');}
-for(const n of all){assert(n.cover.endsWith('-2k.webp'),n.slug+' uses its 2K WebP cover');assert(fs.statSync('.'+n.cover).size < 2*1024*1024,n.slug+' remains under 2 MB');}
+assert.equal(all.length,7,'the cover refresh covers all seven published posts');
+for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);assert(n.sources.length,n.slug+' has sources');assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');}
+
+// Read the dimensions from the actual WebP container instead of trusting only
+// metadata, so a mislabeled 2K export cannot pass the 4K asset regression.
+function webpDimensions(file){
+ const bytes=fs.readFileSync(file);
+ assert.equal(bytes.toString('ascii',0,4),'RIFF',file+' is a RIFF image');
+ assert.equal(bytes.toString('ascii',8,12),'WEBP',file+' is WebP');
+ for(let offset=12;offset+8<=bytes.length;){
+  const type=bytes.toString('ascii',offset,offset+4),length=bytes.readUInt32LE(offset+4),data=offset+8;
+  if(type==='VP8X')return [bytes.readUIntLE(data+4,3)+1,bytes.readUIntLE(data+7,3)+1];
+  if(type==='VP8 '){
+   assert.deepEqual(Array.from(bytes.subarray(data+3,data+6)),[0x9d,0x01,0x2a],file+' has a valid VP8 frame header');
+   return [bytes.readUInt16LE(data+6)&0x3fff,bytes.readUInt16LE(data+8)&0x3fff];
+  }
+  if(type==='VP8L'){
+   assert.equal(bytes[data],0x2f,file+' has a valid VP8L signature');
+   const b1=bytes[data+1],b2=bytes[data+2],b3=bytes[data+3],b4=bytes[data+4];
+   return [((b2&0x3f)<<8|b1)+1,((b4&0x0f)<<10|b3<<2|b2>>6)+1];
+  }
+  offset=data+length+(length&1);
+ }
+ throw new Error(file+' has no supported WebP image chunk');
+}
+for(const n of all){
+ assert(n.cover.endsWith('-4k.webp'),n.slug+' uses its 4K WebP cover');
+ assert(fs.statSync('.'+n.cover).size<5*1024*1024,n.slug+' 4K cover remains reasonably sized');
+ assert(Array.isArray(n.coverDimensions)&&n.coverDimensions.length===2,n.slug+' declares 4K dimensions');
+ const dimensions=webpDimensions('.'+n.cover);
+ assert.deepEqual(dimensions,Array.from(n.coverDimensions),n.slug+' metadata matches its 4K image');
+ assert.equal(Math.max(...dimensions),3840,n.slug+' has a 3840px 4K long edge');
+ assert(n.coverThumb && n.coverThumb.endsWith('-2k.webp'),n.slug+' keeps a 2K card thumbnail');
+ assert(fs.existsSync('.'+n.coverThumb),n.slug+' card thumbnail exists');
+ assert(fs.statSync('.'+n.coverThumb).size<2*1024*1024,n.slug+' card thumbnail remains under 2 MB');
+}
+const chair=all.find(n=>n.slug==='articles-legendary-chair-guy');
+assert.equal(chair.coverLayout,'square','the tall Chair Guy cover gets a screen-fitting frame');
+assert.deepEqual(Array.from(chair.coverDimensions),[2310,3840],'the Chair Guy artwork keeps its portrait ratio');
 assert(!c.window.OMNIARCH_ARTICLES['articles-fang-yuan-second-life'],'removed articles are not registered as routes');
 
 // Homepage/portal ordering: "The Legendary Chair Guy" and "The Hiatus Letter" are
@@ -28,4 +65,4 @@ for(const n of all){
   assert(cat && typeof cat==='string', n.slug+' resolves to a non-empty category');
 }
 
-console.log('PASS: the seven current articles are registered, routed, sourced, and ordered/grouped as expected');
+console.log('PASS: all seven current articles are sourced, ordered/grouped, and backed by verified 4K WebPs plus 2K card thumbnails');

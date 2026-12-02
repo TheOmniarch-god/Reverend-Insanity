@@ -357,17 +357,21 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     // One accessible link per story, with no nested byline link. The small
     // chip stays flavorful (tags[0]); `category` is only used to group
     // cards into portal sections, see newsCategory()/renderNewsPortal().
+    var cover=n.coverThumb||n.cover,dims=n.coverDimensions||[];
+    var imageSize=dims.length===2?' width="'+esc(dims[0])+'" height="'+esc(dims[1])+'"':'';
     return '<a class="news-card" href="/wiki/'+esc(n.slug)+'/">'
-      +(n.cover?'<span class="news-card-image"><img src="'+esc(n.cover)+'" alt="" loading="lazy"></span>':'')
+      +(cover?'<span class="news-card-image"><img src="'+esc(cover)+'"'+imageSize+' alt="" loading="lazy" decoding="async"></span>':'')
       +'<div class="news-card-body">'+(n.tags&&n.tags.length?'<span class="news-card-category">'+esc(n.tags[0])+'</span>':'')+'<h3>'+esc(n.title)+'</h3><p>'+esc(n.excerpt||n.dek||'')+'</p>'
       +'<span class="news-card-meta">'+(n.author?esc(n.author)+' · ':'')+'<time datetime="'+esc(n.date||'')+'">'+esc(n.dateLabel||n.date||'')+'</time></span>'+(n.spoiler?'<span class="news-card-spoiler">'+esc(n.spoiler)+'</span>':'')+'</div></a>';
   }
   function newsArticleHTML(a){
     var n=a.news; if(!n) return '';
+    var dims=n.coverDimensions||[], imageSize=dims.length===2?' width="'+esc(dims[0])+'" height="'+esc(dims[1])+'"':'';
+    var coverClass=n.coverLayout==='square'?' news-cover--square':'';
     return '<article class="news-article">'
       +'<header class="news-article-head">'+newsTagChips(n.tags)
       +(n.dek?'<p class="news-dek">'+esc(n.dek)+'</p>':'')+newsMetaHTML(n)+(n.spoiler?'<p class="news-spoiler">'+esc(n.spoiler)+'</p>':'')+'</header>'
-      +(n.cover?'<figure class="news-cover"><img src="'+esc(n.cover)+'" alt="'+esc(n.coverCaption||n.coverCredit||n.title)+'" loading="lazy">'
+      +(n.cover?'<figure class="news-cover'+coverClass+'"><div class="news-cover-frame"><img src="'+esc(n.cover)+'"'+imageSize+' alt="'+esc(n.coverCaption||n.coverCredit||n.title)+'" loading="lazy" decoding="async"></div>'
         +(n.coverCaption?'<figcaption>'+esc(n.coverCaption)+'</figcaption>':'')
         +(n.coverCredit?'<small class="news-cover-credit">'+esc(n.coverCredit)+'</small>':'')+'</figure>':'')
       +'<div class="news-body">'+(n.body||[]).join('')+'</div>'
