@@ -54,20 +54,19 @@ export function initProfile(client){
   quickName.textContent=heading.textContent;quickStatus.textContent=user?'Signed in':'Sign in or create an account';
   quick.querySelector('.account-quick-main').firstChild.nodeValue=user?'Open profile ':'Sign in or sign up ';
   if(accountChanged)refreshAvatar();else if(!user){paintAvatar(null);previewAvatar(null);}
-  if(user)openSection();
+  openSection();
  }
  // Remember the page the reader came from for the watchlist shortcut.
  let previousPath=null;try{previousPath=sessionStorage.getItem('account-previous-page')}catch{}
  if(!/^\/wiki\/(?!account\/)[a-z0-9-]{1,160}\/$/.test(previousPath||''))previousPath=null;
- function closePopup(){popup.hidden=true;popupToggle.setAttribute('aria-expanded','false')}
+ function closePopup(){popup.hidden=true}
  function closeQuick(){closePopup();quick.hidden=true;trigger.setAttribute('aria-expanded','false')}
- popupToggle.addEventListener('click',()=>{popup.hidden=!popup.hidden;popupToggle.setAttribute('aria-expanded',String(!popup.hidden));if(!popup.hidden){if(user)loadNotifications();else{popupItems.textContent='Sign in to see your notifications.';popupStatus.textContent=''}}});
  popupClose.addEventListener('click',()=>{closePopup();popupToggle.focus()});
- trigger.addEventListener('click',()=>{const path=location.pathname;if(/^\/wiki\/[a-z0-9-]{1,160}\/?$/.test(path)&&!/^\/wiki\/account\/?$/.test(path)){previousPath=path.replace(/\/?$/,'/');try{sessionStorage.setItem('account-previous-page',previousPath)}catch{}} quick.hidden=!quick.hidden;trigger.setAttribute('aria-expanded',String(!quick.hidden));});
+ trigger.addEventListener('click',()=>{const path=location.pathname;if(/^\/wiki\/[a-z0-9-]{1,160}\/?$/.test(path)&&!/^\/wiki\/(?:account(?:-[a-z-]+)?|signup)\/?$/.test(path)){previousPath=path.replace(/\/?$/,'/');try{sessionStorage.setItem('account-previous-page',previousPath)}catch{}} quick.hidden=!quick.hidden;trigger.setAttribute('aria-expanded',String(!quick.hidden));});
  document.addEventListener('click',event=>{if(!quick.hidden&&!quick.contains(event.target)&&!trigger.contains(event.target))closeQuick()});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!quick.hidden){closeQuick();trigger.focus()}});
  quick.addEventListener('click',event=>{if(event.target.closest('a'))closeQuick()});
- function openSection(){const name=new URLSearchParams(location.search).get('section');if(location.pathname.replace(/\/+$/,'')!=='/wiki/account'||!['notifications','watchlist','sandbox','contributions'].includes(name))return;const section=document.getElementById('profile-'+name);if(section&&!memberLinks.hidden)section.open=true}
+ function openSection(){const match=location.pathname.match(/^\/wiki\/account-(notifications|sandbox|watchlist|contributions)\/?$/),name=match?.[1]||null;panel.dataset.accountTool=name||'';const header=panel.querySelector('.account-tool-header');header.hidden=!name||!user;const descriptions={notifications:'Updates about your edit suggestions.',sandbox:'A private place to draft and save your writing.',watchlist:'Keep the pages you want to revisit in one place.',contributions:'Your edit suggestions and their review status.'};if(name){panel.querySelector('#account-tool-title').textContent=name.charAt(0).toUpperCase()+name.slice(1);panel.querySelector('#account-tool-description').textContent=descriptions[name]}for(const key of Object.keys(descriptions)){const section=document.getElementById('profile-'+key);section.open=!!user&&key===name}}
  window.addEventListener('route',openSection);
 
  document.getElementById('profile-preferences').addEventListener('click',event=>{event.stopPropagation();document.getElementById('rail-gear').click()});
@@ -106,7 +105,7 @@ export function initProfile(client){
   catch{if(user&&user.id===accountId)draftStatus.textContent='Could not save. If another device changed this draft, copy your text before reloading this page.'}
   finally{if(user&&user.id===accountId)save.disabled=false}
  });
- function currentPath(){const match=location.pathname.match(/^\/wiki\/([a-z0-9-]{1,160})\/?$/);return match&&match[1]!=='account'?'/wiki/'+match[1]+'/':previousPath}
+ function currentPath(){const match=location.pathname.match(/^\/wiki\/([a-z0-9-]{1,160})\/?$/);return match&&!/^account(?:-|$)/.test(match[1])&&match[1]!=='signup'?'/wiki/'+match[1]+'/':previousPath}
  async function loadWatch(){
   if(!user)return;const id=user.id;watchCurrent.disabled=true;watchStatus.textContent='Loading watchlist…';
   try{const result=await client.rpc('community_watchlist_get');if(result.error)throw result.error;if(!user||user.id!==id)return;
