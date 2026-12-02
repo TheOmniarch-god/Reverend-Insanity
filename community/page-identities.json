@@ -1,9 +1,446 @@
 {
   "version": 1,
-  "status": "proposed-pilot-not-enabled",
+  "status": "generated-content",
   "pages": [
-    {"id": "wiki-fang-yuan", "canonicalPath": "/wiki/fang-yuan/", "aliases": []},
-    {"id": "wiki-spring-autumn-cicada", "canonicalPath": "/wiki/spring-autumn-cicada/", "aliases": []},
-    {"id": "wiki-qing-mao-mountain", "canonicalPath": "/wiki/qing-mao-mountain/", "aliases": []}
+    {
+      "id": "wiki-ancestral-path",
+      "canonicalPath": "/wiki/ancestral-path/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-aperture",
+      "canonicalPath": "/wiki/aperture/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-aperture-opening-ceremony",
+      "canonicalPath": "/wiki/aperture-opening-ceremony/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-aptitude-grades",
+      "canonicalPath": "/wiki/aptitude-grades/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-articles-infinite-bloodcore-profile",
+      "canonicalPath": "/wiki/articles-infinite-bloodcore-profile/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-articles-legendary-chair-guy",
+      "canonicalPath": "/wiki/articles-legendary-chair-guy/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-articles-mythbusting-gu-zhen-ren-rumors",
+      "canonicalPath": "/wiki/articles-mythbusting-gu-zhen-ren-rumors/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-articles-the-hiatus-letter",
+      "canonicalPath": "/wiki/articles-the-hiatus-letter/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-articles-the-perfect-revision-satire",
+      "canonicalPath": "/wiki/articles-the-perfect-revision-satire/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-articles-the-ten-year-author-qa",
+      "canonicalPath": "/wiki/articles-the-ten-year-author-qa/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-articles-the-vote-that-wasnt-about-the-book",
+      "canonicalPath": "/wiki/articles-the-vote-that-wasnt-about-the-book/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-authors-preface",
+      "canonicalPath": "/wiki/authors-preface/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-bai-clan",
+      "canonicalPath": "/wiki/bai-clan/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-bai-ning-bing",
+      "canonicalPath": "/wiki/bai-ning-bing/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-authors",
+      "canonicalPath": "/wiki/category-authors/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-bai-clan",
+      "canonicalPath": "/wiki/category-bai-clan/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-chapters",
+      "canonicalPath": "/wiki/category-chapters/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-characters",
+      "canonicalPath": "/wiki/category-characters/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-clans",
+      "canonicalPath": "/wiki/category-clans/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-community",
+      "canonicalPath": "/wiki/category-community/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-concepts",
+      "canonicalPath": "/wiki/category-concepts/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-cultivation",
+      "canonicalPath": "/wiki/category-cultivation/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-events",
+      "canonicalPath": "/wiki/category-events/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-factions",
+      "canonicalPath": "/wiki/category-factions/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-front-matter",
+      "canonicalPath": "/wiki/category-front-matter/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-glossary",
+      "canonicalPath": "/wiki/category-glossary/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-gu",
+      "canonicalPath": "/wiki/category-gu/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-gu-masters",
+      "canonicalPath": "/wiki/category-gu-masters/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-gu-yue-clan",
+      "canonicalPath": "/wiki/category-gu-yue-clan/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-gu-zhen-ren",
+      "canonicalPath": "/wiki/category-gu-zhen-ren/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-indexes",
+      "canonicalPath": "/wiki/category-indexes/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-locations",
+      "canonicalPath": "/wiki/category-locations/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-men",
+      "canonicalPath": "/wiki/category-men/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-myth",
+      "canonicalPath": "/wiki/category-myth/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-mythic-figures",
+      "canonicalPath": "/wiki/category-mythic-figures/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-people",
+      "canonicalPath": "/wiki/category-people/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-portals",
+      "canonicalPath": "/wiki/category-portals/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-timeline",
+      "canonicalPath": "/wiki/category-timeline/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-volume-1",
+      "canonicalPath": "/wiki/category-volume-1/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-volumes",
+      "canonicalPath": "/wiki/category-volumes/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-works",
+      "canonicalPath": "/wiki/category-works/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-1",
+      "canonicalPath": "/wiki/chapter-1/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-10",
+      "canonicalPath": "/wiki/chapter-10/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-11",
+      "canonicalPath": "/wiki/chapter-11/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-2",
+      "canonicalPath": "/wiki/chapter-2/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-3",
+      "canonicalPath": "/wiki/chapter-3/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-4",
+      "canonicalPath": "/wiki/chapter-4/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-5",
+      "canonicalPath": "/wiki/chapter-5/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-6",
+      "canonicalPath": "/wiki/chapter-6/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-7",
+      "canonicalPath": "/wiki/chapter-7/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-8",
+      "canonicalPath": "/wiki/chapter-8/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-chapter-9",
+      "canonicalPath": "/wiki/chapter-9/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-demonic-path",
+      "canonicalPath": "/wiki/demonic-path/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-fang-yuan",
+      "canonicalPath": "/wiki/fang-yuan/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-fang-zheng",
+      "canonicalPath": "/wiki/fang-zheng/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-five-regions",
+      "canonicalPath": "/wiki/five-regions/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-flower-field",
+      "canonicalPath": "/wiki/flower-field/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-flower-wine-monk",
+      "canonicalPath": "/wiki/flower-wine-monk/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-granny-shen",
+      "canonicalPath": "/wiki/granny-shen/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-master",
+      "canonicalPath": "/wiki/gu-master/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-chen-bo",
+      "canonicalPath": "/wiki/gu-yue-chen-bo/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-chi-cheng",
+      "canonicalPath": "/wiki/gu-yue-chi-cheng/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-chi-lian",
+      "canonicalPath": "/wiki/gu-yue-chi-lian/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-clan",
+      "canonicalPath": "/wiki/gu-yue-clan/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-clan-leader",
+      "canonicalPath": "/wiki/gu-yue-clan-leader/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-dong-tu",
+      "canonicalPath": "/wiki/gu-yue-dong-tu/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-elder",
+      "canonicalPath": "/wiki/gu-yue-elder/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-mo-bei",
+      "canonicalPath": "/wiki/gu-yue-mo-bei/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-mo-chen",
+      "canonicalPath": "/wiki/gu-yue-mo-chen/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-shi",
+      "canonicalPath": "/wiki/gu-yue-shi/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-village",
+      "canonicalPath": "/wiki/gu-yue-village/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-zao-xie",
+      "canonicalPath": "/wiki/gu-yue-zao-xie/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-zhen-ren",
+      "canonicalPath": "/wiki/gu-zhen-ren/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-hidden-inheritances",
+      "canonicalPath": "/wiki/hidden-inheritances/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-hope-gu",
+      "canonicalPath": "/wiki/hope-gu/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-liquor-worm",
+      "canonicalPath": "/wiki/liquor-worm/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-moonlight-gu",
+      "canonicalPath": "/wiki/moonlight-gu/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-nine-ranks",
+      "canonicalPath": "/wiki/nine-ranks/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-primeval-essence",
+      "canonicalPath": "/wiki/primeval-essence/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-primeval-stones",
+      "canonicalPath": "/wiki/primeval-stones/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-qing-mao-mountain",
+      "canonicalPath": "/wiki/qing-mao-mountain/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-quotes",
+      "canonicalPath": "/wiki/quotes/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-ren-zu",
+      "canonicalPath": "/wiki/ren-zu/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-reverend-insanity",
+      "canonicalPath": "/wiki/reverend-insanity/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-righteous-path",
+      "canonicalPath": "/wiki/righteous-path/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-shen-cui",
+      "canonicalPath": "/wiki/shen-cui/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-spring-autumn-cicada",
+      "canonicalPath": "/wiki/spring-autumn-cicada/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-volume-1",
+      "canonicalPath": "/wiki/volume-1/",
+      "aliases": []
+    }
   ]
 }

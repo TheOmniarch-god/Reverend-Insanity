@@ -3,8 +3,10 @@ import {createClient} from '@supabase/supabase-js';
 import {initForum} from './site-discussions-entry.js';
 import {initProfile} from './site-profile-entry.js';
 import {initSuggestions} from './site-suggestions-entry.js';
+import manifest from './page-identities.json';
+import {addRoleBadges} from './site-role-badges.js';
 const config=window.OMNIARCH_COMMUNITY_CONFIG;
-const pages={'fang-yuan':'wiki-fang-yuan','spring-autumn-cicada':'wiki-spring-autumn-cicada','qing-mao-mountain':'wiki-qing-mao-mountain'};
+const pages=Object.fromEntries(manifest.pages.flatMap(page=>[page.canonicalPath,...page.aliases].map(path=>[path.slice(6,-1),page.id])));
 if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhudtxqzwke.supabase.co' && typeof config.publishableKey==='string' && config.publishableKey.startsWith('sb_publishable_')){
  const client=createClient(config.projectUrl,config.publishableKey);
  initForum(client);
@@ -54,8 +56,9 @@ if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhud
    if(!result.data.length)section.append(el('p','No comments yet.','live-community-muted'));
    let replyTarget=null,replyInfo=null,bodyField=null;
    const roots=result.data.filter(item=>!item.parent_id), ordered=roots.flatMap(root=>[root,...result.data.filter(item=>item.parent_id===root.id)]);
+   const badgeCards=[];
    for(const comment of ordered){
-    const card=el('article',undefined,'live-community-comment'+(comment.parent_id?' live-community-reply':''));card.append(el('strong',comment.display_name));
+    const card=el('article',undefined,'live-community-comment'+(comment.parent_id?' live-community-reply':'')),name=el('strong',comment.display_name);card.append(name);badgeCards.push({id:comment.id,element:name});
     const content=el('p',comment.body,'live-community-body');
     if(comment.spoiler){let d=el('details');d.append(el('summary','Spoiler · reveal comment'),content);card.append(d)}else card.append(content);
     if(user && status.data===true && !comment.parent_id)card.append(button('Reply',()=>{replyTarget=comment.id;replyInfo.textContent='Replying to '+comment.display_name;bodyField.focus()}));
@@ -66,6 +69,7 @@ if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhud
     });card.append(report)}
     section.append(card);
    }
+   addRoleBadges(client,'comment',badgeCards,live);
    if(result.data.length===100)section.append(el('p','Showing the first 100 comments.','live-community-muted'));
    if(user) setupModerator(section,live);
    if(status.data!==true){section.append(el('p','Posting is currently unavailable.','live-community-muted'));if(user)section.append(button('Sign out',async()=>{await client.auth.signOut();if(live())mount()}));else section.append(button('Sign in or sign up with Google',async()=>{const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(result.error && live())section.append(el('p','Sign-in is unavailable. Please try again later.','live-community-status'))}));return}
