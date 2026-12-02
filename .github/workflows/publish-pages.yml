@@ -40,6 +40,7 @@ jobs:
         run: |
           node scripts/export-pages.cjs --custom-domain
           python3 scripts/check-pages.py
+          python3 tests/share-cards.py
           node tests/catalogue.cjs
           test "$(cat dist/CNAME)" = "reverendinsanity.com.ng"
 

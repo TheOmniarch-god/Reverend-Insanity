@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-16",
+  "scope": "Visual duplicate check for 38 newly discovered images in six existing Drive source folders, compared with all 4,551 catalogue artworks before import.",
+  "method": {
+    "firstPass": "64-bit perceptual hash over 38 candidate originals and all existing catalogue thumbnails; nearest results were inspected in contact sheets.",
+    "confirmation": "Potential exact match was compared against the existing full-size WebP derivative with 256-bit pHash, 64px grayscale NCC, and the same mean-RGB/outlier thresholds used by scripts/review-duplicates.py.",
+    "candidatePairReview": {
+      "sourceIds": [
+        "1LL8M58THmHfFsNUu1wzxgtkVi4Oo1fwH",
+        "1qTgMIaxVJy8SpmQDChakO4dIzpWExAnr"
+      ],
+      "names": [
+        "Fang Yuan 6 (p2).jpg",
+        "Fang Yuan 6 (p1).jpg"
+      ],
+      "pHash64Distance": 4,
+      "pHash256Distance": 36,
+      "grayscaleNccAt64px": 0.933044,
+      "verdict": "different pictures",
+      "reason": "The pose and composition are related, but high-resolution comparison confirms substantial visible differences; the existing duplicate-review similarity threshold is not met. Both remain distinct catalogue entries."
+    },
+    "rawOriginals": "Kept only in gitignored .cache staging; no originals or contact sheets are committed."
+  },
+  "result": {
+    "candidateCount": 38,
+    "importedCount": 37,
+    "notImportedCount": 1,
+    "notImported": [
+      {
+        "sourceId": "1k83ke-3sMLoPUKZcV9LEpKY1JMod3hFc",
+        "filename": "Fang Yuan's past - ''Uncle Beard, rest in peace'' (p1).jpg",
+        "matchedArtworkId": "art-5f497684047f3bfe",
+        "matchedArtworkTitle": "Fang Yuan and Big Beard",
+        "matchedSourceId": "1nJ_-pFbKQj6UrxFsvTs8gwdHVkIEEAZI",
+        "reason": "visually the same image already exists in the gallery; not re-imported"
+      }
+    ],
+    "candidateVsCatalogue": "No other candidate had a 64-bit pHash distance under 14 to an existing catalogue item; the nearest results for all candidates were visually inspected. No other existing artwork match was found."
+  },
+  "provenanceAndPlacement": {
+    "folderNamesAreSourceLabels": true,
+    "creatorIdentityInferredFromFolder": false,
+    "creatorCreditAdded": false,
+    "volumeOrChapterAssigned": false,
+    "placementEvidence": "unassigned",
+    "sourceMetadata": "Drive source IDs, original filenames, checksums, sizes, exact parent folder IDs and collection source IDs are in import-reconciliation-2026-11-16-drive-refresh.jsonl.",
+    "catalogueCreatorCreditBasis": "source folder credit; not verified against creator posts (private field; stripped from public data)."
+  },
+  "limitations": "This is an image-identity and source-inventory review, not a copyright/permission investigation or independent verification of artist identity, subjects, volume/chapter placement, or all Drive folders."
+}

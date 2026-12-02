@@ -19,6 +19,7 @@ for page in root.rglob('*.html'):
 assert not missing, f'Missing local targets: {sorted(missing)}'
 for excluded in ['Read', 'sources', 'data', 'research', 'tests', 'scripts', 'google_drive', '.git', 'vercel.json', 'DEPLOY.md']:
     assert not (root / excluded).exists(), excluded
+assert not (root / 'assets/collection/high-small-index.json').exists(), 'private Drive verification index must not be exported'
 public_catalogue = (root / 'js/gallery-data.js').read_text()
 for field in ['folderResolution', 'exactDerivativeAliasOf', 'aliasEvidence', 'aliasSourceIds']:
     assert '"' + field + '"' not in public_catalogue, 'private field leaked into exported data: ' + field

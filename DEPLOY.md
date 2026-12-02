@@ -124,7 +124,9 @@ owner's subsequent refinements. Edit reviewed records in
 automatically. The publishing workflow validates catalogue links/assets before
 syncing. Gallery routes receive real HTML shells for direct loading on Pages.
 Only optimized images under `assets/collection/` and generated public metadata
-are published; editorial research and original downloads are not exported.
+are published. Private source-verification indexes stored alongside image
+derivatives (including `high-small-index.json`), editorial research and original
+downloads are not exported.
 
 ## Share cards
 
@@ -139,7 +141,9 @@ brand assets (`assets/wordmark-dark-4k.webp`, `assets/brand/gu-seal-dark.png`):
   assets or tagline ever change:
   `python3 scripts/build-share-cards.py --default-out assets/og-image.jpg`.
 - One card per published, non-mature artwork, featuring that artwork's own
-  thumbnail, title and artist credit. `export-pages.cjs` regenerates these
+  thumbnail, title and an evidence-aware creator/source label. An unverified
+  folder or posting account is labelled as a source, not as the artist.
+  `export-pages.cjs` regenerates these
   automatically into `dist/assets/share/<id>.jpg` on every export and points
   that artwork's `og:image`/`twitter:image` at its own card; output is
   deterministic, so an unrelated publish only changes the files whose
