@@ -382,36 +382,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function renderNewsPortal(){
     var items=newsList();
     if(!items.length) return '<p class="stub-note">No posts yet. Check back soon.</p>';
-    // Group posts into topic sections (see CATEGORY ORDER in js/news-data.js).
-    var buckets={}, catOrder=[];
-    items.forEach(function(n){
-      var cat=newsCategory(n);
-      if(!buckets[cat]){ buckets[cat]=[]; catOrder.push(cat); }
-      buckets[cat].push(n);
-    });
-    catOrder.sort(function(a,b){
-      var ia=a==='More'?999:NEWS_CATEGORY_ORDER.indexOf(a); if(ia<0) ia=NEWS_CATEGORY_ORDER.length;
-      var ib=b==='More'?999:NEWS_CATEGORY_ORDER.indexOf(b); if(ib<0) ib=NEWS_CATEGORY_ORDER.length;
-      return ia-ib;
-    });
-    var flat=[];
-    catOrder.forEach(function(cat){ buckets[cat].forEach(function(n){ flat.push({n:n,cat:cat}); }); });
-    var visible=flat.slice(0,8), more=flat.slice(8);
-    function renderChunk(chunk){
-      var html='', curCat=null, buf=[];
-      function flush(){
-        if(!buf.length) return;
-        html += '<div class="tg-section-divider"><span>'+esc(curCat)+'</span></div><div class="news-grid">'
-          +buf.map(function(f){return newsCardHTML(f.n);}).join('')+'</div>';
-        buf=[];
-      }
-      chunk.forEach(function(f){ if(f.cat!==curCat){ flush(); curCat=f.cat; } buf.push(f); });
-      flush();
-      return html;
-    }
-    return '<div class="news-portal">'+renderChunk(visible)
-      +(more.length?'<div class="news-grid-more" hidden>'+renderChunk(more)+'</div><button type="button" class="news-see-more" data-news-more>See more posts ('+more.length+') ↓</button>':'')
-      +'</div>';
+    var categories=Array.from(new Set(items.map(newsCategory))).sort();
+    return '<div class="news-portal"><div class="news-filters"><label>Search posts <input type="search" data-post-search placeholder="Search by title or topic"></label><label>Topic <select data-post-topic><option value="">All topics</option>'+categories.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'</select></label></div><p class="news-result-count" aria-live="polite"></p><div class="news-grid">'+items.map(function(n){return '<div class="news-filter-item" data-topic="'+esc(newsCategory(n))+'" data-search="'+esc((n.title+' '+(n.excerpt||'')+' '+newsCategory(n)).toLowerCase())+'">'+newsCardHTML(n)+'</div>';}).join('')+'</div></div>';
+
   }
   function renderHomeNewsHTML(){
     var items=newsList();
@@ -743,6 +716,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     articleEl.innerHTML = html;
     if(!talk && slug==='contents') mountEncyclopediaIndex();
     if(!talk) mountCommunityExtras(slug);
+    if(a.index==='news-portal') filterPosts();
     if((slug==='gallery' || a.index==='art-library') && !talk && window.mountImagesGallery) window.mountImagesGallery();
     sideEl.innerHTML = (talk || a.k==='Index' || a.k==='Category' || a.index) ? '' : sideHTML(a,slug);
     retrievedEl.innerHTML = (a.cat&&a.cat.length ? '<div class="pf-h">Categories</div><div class="pf-chips">'+a.cat.map(function(c){return '<a class="pf-chip" href="/wiki/'+catKey(c)+'">'+esc(c)+'</a>';}).join('')+'</div>' : '')+'<div class="pf-cols"><div><div class="pf-h">About this project</div><div>Novel and artwork rights belong to their respective holders.</div></div></div>';
@@ -802,6 +776,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     render(curSlug);
   });
 
+  function filterPosts(){var portal=articleEl.querySelector('.news-portal');if(!portal)return;var search=portal.querySelector('[data-post-search]').value.trim().toLowerCase(),topic=portal.querySelector('[data-post-topic]').value,count=0;portal.querySelectorAll('.news-filter-item').forEach(function(item){item.hidden=!!((search&&!item.dataset.search.includes(search))||(topic&&item.dataset.topic!==topic));if(!item.hidden)count++;});portal.querySelector('.news-result-count').textContent=count+' '+(count===1?'post':'posts');}
+  articleEl.addEventListener('input',function(e){if(e.target.matches('[data-post-search]'))filterPosts()});
+  articleEl.addEventListener('change',function(e){if(e.target.matches('[data-post-topic]'))filterPosts()});
   document.addEventListener('click', function(e){
     var more=e.target.closest('[data-news-more]'); if(!more) return;
     var hidden=more.previousElementSibling;
@@ -849,7 +826,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         wikiView.classList.toggle('is-account', isAccountRoute(slug) && routeMode!=='talk');
         document.getElementById('profile-panel').hidden=!isAccountRoute(slug) || routeMode==='talk';
         wikiView.classList.toggle('wide', (A[slug].k==='Index' || A[slug].k==='Category') && A[slug].k!=='Article');
-        wikiView.classList.toggle('is-index', A[slug].k==='Index' && A[slug].index!=='news-portal');
+        wikiView.classList.toggle('is-index', A[slug].k==='Index');
         wikiView.classList.toggle('is-news-portal', A[slug].index==='news-portal');
         wikiView.classList.toggle('is-article', A[slug].k!=='Index' && A[slug].k!=='Category');
         wikiView.classList.toggle('is-news', !!A[slug].news);
