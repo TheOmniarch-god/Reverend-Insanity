@@ -285,6 +285,7 @@ for (const [oldSlug, newSlug] of Object.entries(context.window.GZR_ARTIST_LEGACY
     fs.writeFileSync(alias, '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
       '<meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + target + '">' +
       '<meta http-equiv="refresh" content="0; url=' + target + '">' +
+      '<title>Artist gallery</title>' +
       '<script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash);</script>' +
       '</head><body><a href="' + target + '">Artist gallery</a></body></html>\n');
     aliases++;
