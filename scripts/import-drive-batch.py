@@ -336,9 +336,12 @@ def build():
             record['matureBasis'] = basis
             record['contentWarnings'] = ['mature content behind a gate']
         credit, creditBasis = credit_for(row)
+        # Keep the collection's folder label as provenance, not an artist credit.
+        # Even when no separate signature is present, retain the review basis in
+        # the private catalogue; build-gallery-data.cjs strips this field publicly.
+        record['creatorCreditBasis'] = creditBasis
         if credit:
             record['creatorCredit'] = credit
-            record['creatorCreditBasis'] = creditBasis
         catalogue['files'].append(record)
         by_md5[row['md5']] = aid
         existing_sources.add(row['id'])

@@ -152,20 +152,64 @@ for(const f of w.GZR_GALLERY.files){
   else if(/^https?:\/\//.test(f.sourceId)){assert($('.collection-original img'));assert($('.collection-detail a[href="'+f.sourceId+'"]'),'non-Drive source links straight to its origin');}
   else{assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
 }
+render('gallery');
+assert(/partial gallery from multiple sources/.test($('.collection-footer').textContent));
+assert(/not a complete mirror of the KolevXD Drive collection/.test($('.collection-footer').textContent));
+assert($('.collection-footer a[href="https://drive.google.com/drive/folders/11XDqdJtAsHKcWamlkRzEREJXy1fgAUYL"]').textContent.includes('KolevXD Drive collection'));
 render('gallery-file-art-7ed5df3645663b63');
 assert($('.collection-original img[src="/assets/collection/art-7ed5df3645663b63.webp"]'));
 assert($('.collection-detail a[href^="https://www.rednote.com/discovery/item/6af483a9000000002501c065"]'));
+assert(/Posting account: 荔枝西瓜蛋/.test($('.collection-detail').textContent));
+assert(/SourceRednote post/.test($('.collection-detail').textContent));
+assert(!/Source tier/.test($('.collection-detail').textContent),'non-Kolev sources do not inherit a default tier label');
+assert(!/KolevXD’s Drive collection/.test($('.collection-detail').textContent));
+assert(/Not yet assigned/.test($('.collection-detail').textContent),'Rednote source does not invent volume placement');
 render('gallery-file-art-1cdb5539ec3ae807');
+assert(/Posting account: 别再sj我了/.test($('.collection-detail').textContent));
 assert(/Artist credit on the artwork: 玖醨/.test($('.collection-detail').textContent));
 assert(/source post is by 别再sj我了/.test($('.collection-detail').textContent));
 assert(/identity has not been independently verified/.test($('.collection-detail').textContent));
 render('gallery-file-art-fdc4c274f4d44df1');
+assert(/Posting account: 白凝冰/.test($('.collection-detail').textContent));
 assert(/Artist not identified/.test($('.collection-detail').textContent));
 assert(/not attributed to the posting account as the original artist/.test($('.collection-detail').textContent));
+assert(/no volume or chapter placement is inferred/.test($('#collection-body').textContent));
 assert($('[data-view-art="art-e66334d9e111e89a"]'),'cool-filter portrait links to the warm-filter version');
+render('gallery-file-art-5e89d8acd9c6ff81');
+assert(/SourceArabic-labelled Drive archive \(القس المجنون\)/.test($('.collection-detail').textContent));
+assert(/Archive-level artist attribution: unconfirmed/.test($('.collection-detail').textContent));
+assert(/Artist credit on the artwork: 琼楼魔尊/.test($('.collection-detail').textContent));
+assert(!/posting account|source post is by/i.test($('.collection-detail').textContent),'Arabic archive does not invent a posting account');
+assert(!/KolevXD’s Drive collection/.test($('.collection-detail').textContent));
+render('gallery-file-art-a59dccf8ae1ad167');
+assert(/SourceKolevXD’s Drive collection/.test($('.collection-detail').textContent));
+assert(/Folder credit:/.test($('.collection-detail').textContent));
+const newDriveRecord=w.GZR_GALLERY.files.find(f=>f.sourceId==='1RJXOgwapnp7SlMUHm2zC5l7aKkCL1Nr5');
+assert(newDriveRecord && !newDriveRecord.creatorCredit,'new Drive artwork has no inferred creator credit');
+assert.equal(newDriveRecord.volume,null);assert.equal(newDriveRecord.chapterLabel,null);
+assert(!w.GZR_GALLERY.files.some(f=>f.sourceId==='1k83ke-3sMLoPUKZcV9LEpKY1JMod3hFc'),'visually duplicate Drive file is not imported');
+render('gallery-file-'+newDriveRecord.id);
+assert(/Folder credit: 十转净网蛊的漏网之鱼/.test($('.collection-detail').textContent));
+assert(/Not yet assigned/.test($('.collection-detail').textContent));
+assert(/not independently verified against the artist’s original posts/.test($('#collection-body').textContent));
+assert(!/Artist credit on the artwork:/.test($('.collection-detail').textContent));
+assert($('.collection-detail a[href*="drive.google.com/drive/folders/"]').textContent.includes('Open source folder'));
+render('gallery-recent');
+const newDriveCard=$('[data-view-art="'+newDriveRecord.id+'"]');
+assert(newDriveCard && newDriveCard.textContent.includes('Folder credit: 十转净网蛊的漏网之鱼'),'Drive account is labelled as source folder on gallery cards');
+assert(w.GZR_MEDIA_SEARCH('Fang Yuan and his clones 2').some(x=>x.kind==='Artwork · Folder credit: 十转净网蛊的漏网之鱼'),'global gallery search does not call the Drive folder account the artist');
 render(w.GZR_ARTIST_ROUTE('artist-270'));
+assert.equal($('.collection-artist-head h3').textContent,'荔枝西瓜蛋');
 assert($('.collection-artist-head a[aria-label="Rednote (opens in a new tab)"][href="https://www.rednote.com/user/profile/5d08df45000000001100f261"]'));
 assert(/profile link above is a source reference/.test($('.collection-artist-head').textContent));
+assert(/not assumed to be the original artist/.test($('.collection-artist-head').textContent));
+render(w.GZR_ARTIST_ROUTE('artist-272'));
+assert.equal($('.collection-artist-head h3').textContent,'白凝冰');
+assert(/REDNOTE POSTING ACCOUNT/.test($('.collection-artist-head').textContent));
+assert(/not assumed to be the original artist/.test($('.collection-artist-head').textContent));
+render(w.GZR_ARTIST_ROUTE('artist-257'));
+assert(/UNATTRIBUTED DRIVE ARCHIVE/.test($('.collection-artist-head').textContent));
+assert(/separate Arabic-labelled Drive archive/.test($('.collection-artist-head').textContent));
 render('gallery');assert.equal($('#collection-hide'),null);assert.equal(w.document.querySelectorAll('.is-concealed').length,0);assert.notEqual($('.collection-card h4').textContent,'Hidden artwork');
 // The portrait is also the soft background, and social links remain labelled
 // for assistive technology even when their visible labels are icons.

@@ -191,8 +191,16 @@ function versionedShell(source) {
 }
 const shellHtml = versionedShell(html);
 fs.writeFileSync(path.join(out, 'index.html'), shellHtml);
+// High/Small reconciliation index contains raw Drive IDs, source filenames and
+// checksums. It is editorial evidence, not a public catalogue asset.
+const privateAssetFiles = new Set([
+  path.join(root, 'assets/collection/high-small-index.json')
+]);
 for (const name of ['chooser.html', 'assets', 'css', 'js', 'wiki', 'reader', 'robots.txt', 'sitemap.xml', 'favicon.ico']) {
-  fs.cpSync(path.join(root, name), path.join(out, name), {recursive: true});
+  fs.cpSync(path.join(root, name), path.join(out, name), {
+    recursive: true,
+    filter: source => !privateAssetFiles.has(source)
+  });
 }
 // Version reader assets independently so updates are not hidden by browser caches.
 const readerIndex = path.join(out, 'reader', 'index.html');

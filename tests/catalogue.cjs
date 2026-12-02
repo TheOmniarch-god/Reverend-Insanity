@@ -14,6 +14,8 @@ assert(!ordinaryPortrait.mature && !ordinaryPortrait.contentWarnings.includes('m
 const ctx={window:{OMNIARCH_ARTICLES:{}}};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('js/gallery-data.js','utf8'),ctx);
 assert.equal(ctx.window.GZR_GALLERY.artists.length,data.artists.length);
+assert(!fs.existsSync('dist/assets/collection/high-small-index.json'),
+  'private Drive source-ID and filename verification index is not exported');
 // This is Ibuki Satsuki's Sun Tuo, not Reverend Insanity fan art. The
 // commentary post keeps its separately credited image, but no gallery route does.
 const misattributed='art-ff88b847eab49cb6';
@@ -38,6 +40,30 @@ function containsKey(value,key){
 for(const key of privateKeys){
  assert(containsKey(data,key),'research catalogue should contain '+key+' so stripping is exercised');
  assert(!containsKey(ctx.window.GZR_GALLERY,key),'public data must not contain '+key);
+}
+// The 2026-11-16 refresh records every imported file and the one visually
+// confirmed duplicate. Keep that decision, its lack of inferred authorship or
+// placement, and the private credit basis covered by the publication test.
+const driveRefresh=fs.readFileSync('research/art/manifest/import-reconciliation-2026-11-16-drive-refresh.jsonl','utf8').trim().split(String.fromCharCode(10)).map(JSON.parse);
+assert.equal(driveRefresh.length,38);
+const driveRefreshImported=driveRefresh.filter(row=>row.status==='imported');
+assert.equal(driveRefreshImported.length,37);
+const driveRefreshDuplicate=driveRefresh.find(row=>row.status==='duplicate-not-imported');
+assert(driveRefreshDuplicate && driveRefreshDuplicate.matchedArtworkId==='art-5f497684047f3bfe');
+assert(!data.files.some(file=>file.sourceId===driveRefreshDuplicate.sourceId));
+for(const row of driveRefreshImported){
+ const file=data.files.find(item=>item.id===row.artworkId && item.sourceId===row.sourceId);
+ assert(file,'import reconciliation must resolve to its catalogue record: '+row.sourceId);
+ assert.equal(file.creatorCredit,undefined,'folder label must not be assigned as creator credit: '+file.id);
+ assert.equal(file.creatorCreditBasis,'source folder credit; not verified against creator posts');
+ assert.equal(file.volume,null,'volume is not inferred from an uploader/archive label: '+file.id);
+ assert.equal(file.chapterLabel,null,'chapter is not inferred from an uploader/archive label: '+file.id);
+ assert.equal(file.placementEvidence,'unassigned');
+ const publicFile=ctx.window.GZR_GALLERY.files.find(item=>item.id===file.id);
+ assert(publicFile);
+ for(const key of ['creatorCreditBasis','originalFilename','hideOriginalFilename']){
+  assert(!(key in publicFile),'private import metadata must not be published: '+file.id+' '+key);
+ }
 }
 // Drive-sourced artists are reviewed into a tier folder and always carry one,
 // even once their own folder link is resolved (folderId can still be null,

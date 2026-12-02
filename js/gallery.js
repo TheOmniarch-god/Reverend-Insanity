@@ -127,6 +127,14 @@
     var n=sharedTitleCount(f);
     return n>1?f.title+', '+artist(f.artist).name:f.title;
   }
+  function cardByline(f){
+    var a=artist(f.artist),kind=sourceKind(a,f);
+    if(f.creatorCredit)return f.creatorCredit;
+    if(kind==='rednote')return 'Posted by '+(postingAccount(a)||'unidentified Rednote account');
+    if(kind==='arabic-drive'&&unverifiedArtist(a))return 'Artist not identified · Arabic archive';
+    if(kind==='kolev-drive')return 'Folder credit: '+a.name;
+    return a.name;
+  }
   function cards(files){
     return '<div class="collection-grid">'+files.map(function(f){
       var ratio=Math.max(.5,Math.min(2.4,f.dimensions[0]/f.dimensions[1]));
@@ -135,7 +143,7 @@
         '<a class="collection-picture" data-view-art="'+e(f.id)+'"'+(held&&!revealed?' data-mature-tap="'+e(f.id)+'"':'')+' href="'+url('gallery-file-'+f.id)+'">'+
         (held?matureTile(f,revealed):image(f,false))+
         '<div class="collection-caption"><h4>'+e(held?'NSFW':cardTitle(f))+'</h4>'+
-        '<p>'+e(f.creatorCredit||artist(f.artist).name)+'</p><small>'+f.dimensions.join(' × ')+'</small>'+
+        '<p>'+e(cardByline(f))+'</p><small>'+f.dimensions.join(' × ')+'</small>'+
         (f.creatorCredit?'<small>Credit on the artwork</small>':'')+
         (unverifiedArtist(artist(f.artist))?'<small class="collection-unverified-badge">Artist unconfirmed</small>':'')+
         (f.method==='collection-labelled AI'?'<small>AI-labelled</small>':'')+
@@ -144,8 +152,67 @@
         '</div></a></article>';
     }).join('')+'</div>';
   }
-  function source(a){var id=a.folderId||a.tierFolderId;if(!id)return '';return '<a href="https://drive.google.com/drive/folders/'+e(id)+'" target="_blank" rel="noopener">'+(a.folderId?'Open artist source folder':'Find folder in source tier')+' ↗</a>';}
+  function source(a){var id=a&&(a.folderId||a.tierFolderId);if(!id)return '';return '<a href="https://drive.google.com/drive/folders/'+e(id)+'" target="_blank" rel="noopener">'+(a.folderId?'Open source folder':'Find folder in source tier')+' ↗</a>';}
   function unverifiedArtist(a){return !!(a&&a.name&&/^Unknown artist/i.test(a.name));}
+  // A gallery record can come from the KolevXD Drive tree, a separate archive,
+  // a social post, or another source. Do not infer provenance from tier labels:
+  // non-Drive records also carry a default tier for gallery categorization.
+  function sourceKind(a,f){
+    var ref=String(f&&f.sourceId||'').toLowerCase();
+    var evidence=String(a&&a.evidence||'').toLowerCase();
+    var folderName=String(a&&a.folderName||'').toLowerCase();
+    var name=String(a&&a.name||'').toLowerCase();
+    var hints=evidence+' '+folderName+' '+name;
+    if(/rednote\.com|xiaohongshu\.com/.test(ref)||/rednote|xiaohongshu/.test(evidence))return 'rednote';
+    if(/reddit\.com/.test(ref)||/reddit/.test(evidence))return 'reddit';
+    if(/القس المجنون|volume 1 archive/.test(hints))return 'arabic-drive';
+    if(a&&(a.folderId||a.tierFolderId))return 'kolev-drive';
+    return 'other';
+  }
+  function sourceLabel(a,f){
+    var kind=sourceKind(a,f);
+    if(kind==='kolev-drive')return 'KolevXD’s Drive collection';
+    if(kind==='arabic-drive')return 'Arabic-labelled Drive archive (القس المجنون)';
+    if(kind==='rednote')return 'Rednote post';
+    if(kind==='reddit')return 'Reddit post';
+    return 'Source not identified';
+  }
+  function postingAccount(a){
+    if(!a)return '';
+    var named=a.name&&a.name.match(/^Unknown artist \(Rednote post by (.+)\)$/);
+    return a.postingAccount||(named&&named[1])||(!unverifiedArtist(a)?a.name:'');
+  }
+  function artistSourceNote(a,kind){
+    if(kind==='rednote')return 'This Rednote account is recorded as the posting account for provenance; it is not assumed to be the original artist.';
+    if(kind==='arabic-drive')return 'This record comes from the separate Arabic-labelled Drive archive; artist attribution remains unconfirmed unless a specific image carries a separate credit.';
+    if(kind==='reddit')return 'This record preserves a Reddit source post. The posting account is not treated as the artist unless a separate artwork credit is recorded.';
+    if(kind==='kolev-drive')return 'This name is a source-folder credit in KolevXD’s Drive collection; individual artwork credits may differ.';
+    return 'Source and artist attribution have not been independently confirmed.';
+  }
+  function sourceContributor(f,a){
+    var kind=sourceKind(a,f),name=postingAccount(a);
+    if(kind==='rednote')return '<p>Posting account: '+(name?link('gallery-'+a.id,name):'not identified')+'</p>';
+    if(kind==='arabic-drive'&&unverifiedArtist(a))return f.creatorCredit?'<p>Archive-level artist attribution: unconfirmed</p>':'<p>Artist: not identified</p>';
+    if(unverifiedArtist(a))return '<p>Artist: not identified</p>';
+    if(kind==='kolev-drive')return '<p>Folder credit: '+link('gallery-'+a.id,a.name)+'</p>';
+    return '<p>Artist credit: '+link('gallery-'+a.id,a.name)+'</p>';
+  }
+  function unverifiedNote(f,a,kind){
+    if(!unverifiedArtist(a))return '';
+    if(f&&f.creatorCredit)return '<p class="collection-note collection-unverified-note"><strong>Archive-level artist identity is unconfirmed.</strong> This artwork carries a separate on-image credit below; it has not been independently verified.</p>';
+    if(kind==='rednote')return '<p class="collection-note collection-unverified-note"><strong>Artist not identified.</strong> The posting account is retained for provenance, but this image is not attributed to the posting account as the original artist. The source post remains linked for review.</p>';
+    if(kind==='arabic-drive')return '<p class="collection-note collection-unverified-note"><strong>Artist not identified.</strong> The archive provides no confirmed creator attribution for this image; its file link is retained without assigning an artist.</p>';
+    return '<p class="collection-note collection-unverified-note"><strong>Artist not identified.</strong> No reliable creator credit has been matched for this image. Its source link is retained, but the source poster is not treated as the original artist.</p>';
+  }
+  function classificationNote(f,a){
+    if(!f.classificationEvidence)return '';
+    if(f.creatorSource)return '<p class="collection-note">Some subject and category labels may still be provisional, even where a creator post is matched.</p>';
+    var kind=sourceKind(a,f);
+    if(kind==='rednote')return '<p class="collection-note">Subject and category labels reflect the post and image review; the posting account is not assumed to be the artist, and no volume or chapter placement is inferred.</p>';
+    if(kind==='arabic-drive')return '<p class="collection-note">Subject and category labels are provisional archive/image-review notes. They do not establish artist attribution or assign a volume or chapter.</p>';
+    if(kind==='reddit')return '<p class="collection-note">Subject and category labels are based on the source post and image review; they do not independently verify the artist or novel placement.</p>';
+    return '<p class="collection-note">Subject and category labels are based on collection filenames or folder labels and image review; they are not independently verified against the artist’s original posts.</p>';
+  }
   function volumeFiles(v){return D.files.filter(function(f){return f.volume==='volume-'+v.number || (!f.volume && f.subjects.some(function(subject){return v.subjects.includes(subject);}));});}
   function volumeTitle(v){return 'Volume '+v.number+': '+v.title;}
   var subjectKinds={'Fang Yuan':'characters','Bai Ning Bing':'characters','Bo Qing':'characters','Ren Zu':'characters','Little Hu':'characters','Hei Lou Lan':'characters','Fairy Li Shan':'characters','Fang Zheng':'characters','Gu Yue Yao Le':'characters','Red Lotus':'characters','Xie Han Mo':'characters','Genesis Lotus':'characters','Giant Sun':'characters','Limitless':'characters','Meng Qiu Zhen':'characters','Reckless Savage':'characters','Paradise Earth':'characters','Primordial Origin':'characters','Spectral Soul':'characters','Star Constellation':'characters','Tao Zhu':'characters','Thieving Heaven':'characters','Wu Shuai':'characters','Wu Yong':'characters','Nezha':'characters','Heavenly Origin Great Immortal':'characters','Pale Immortal Maiden':'characters','Ancestor of Insects':'characters','Sangeng Tongzi':'characters','Lord of Black City':'characters','Feng Jiu Ge':'characters','Shang Xin Ci':'characters','Hei Fan':'characters','Feng Tian Yu':'characters','Xia Lin':'characters','Ye Fan':'characters','Chen Yi':'characters','Hope Gu':'gu','Air Bubble Fish Gu':'gu','Heavenly Essence Treasure Lotus':'gu','Blood Skull Gu':'gu','Spring Autumn Cicada':'gu','Attitude Gu':'gu','Star Thought Gu':'gu','Fate Gu':'gu','Fixed Immortal Travel Gu':'gu','Regret Gu':'gu','Footless Bird':'beasts','Divine Bean Palace':'gu-houses','Treasure Yellow Heaven':'locations','Dang Hun Mountain':'locations','Luo Po Valley':'locations','Snowy Mountain Blessed Land':'locations','River of Time':'locations','Reverse Flow River':'locations','Crazed Demon Cave':'locations','Three Kings Inheritance':'locations','Ordinary Abyss':'legends'};
@@ -230,14 +297,14 @@
   }
   function artistCategoryFilters(files){
     var cats=artistCategories(files);if(!cats.length)return '';
-    return '<section class="collection-artist-categories"><h3>Categories in this collection</h3><p class="collection-note">Filter this artist’s imported artwork by category. An image may appear in more than one category; labels are provisional.</p><div class="collection-category-filters" aria-label="Filter artwork by category"><button type="button" data-artist-category="" aria-pressed="true">All <small>'+files.length+'</small></button>'+cats.map(function(c){return '<button type="button" data-artist-category="'+e(c.id)+'" aria-pressed="false">'+e(c.title)+' <small>'+c.count+'</small></button>';}).join('')+'</div></section>';
+    return '<section class="collection-artist-categories"><h3>Categories in this source record</h3><p class="collection-note">Filter this page’s imported artwork by category. An image may appear in more than one category; labels are provisional.</p><div class="collection-category-filters" aria-label="Filter artwork by category"><button type="button" data-artist-category="" aria-pressed="true">All <small>'+files.length+'</small></button>'+cats.map(function(c){return '<button type="button" data-artist-category="'+e(c.id)+'" aria-pressed="false">'+e(c.title)+' <small>'+c.count+'</small></button>';}).join('')+'</div></section>';
   }
   function artistNavigation(files){
     var cats=artistCategories(files);
-    return '<nav class="collection-artist-nav" aria-label="Gallery navigation"><strong>Explore the gallery</strong><p>Browse other artists or explore the full categories represented here.</p><div>'+link('gallery','Gallery home')+link('gallery-artists','All artists')+cats.map(function(c){return link('gallery-'+c.id,c.title);}).join('')+'</div></nav>';
+    return '<nav class="collection-artist-nav" aria-label="Gallery navigation"><strong>Explore the gallery</strong><p>Browse other artist and source records or explore the categories represented here.</p><div>'+link('gallery','Gallery home')+link('gallery-artists','Artists & sources')+cats.map(function(c){return link('gallery-'+c.id,c.title);}).join('')+'</div></nav>';
   }
   function artistDirectory(){
-    return heading('Artists: alphabetical directory','<span>'+D.artists.length+' inventoried folders</span>')+'<p class="collection-note">Names follow the supplied collection inventory. Counts are imported image files, not total works in Drive. An unimported collection is not an empty source folder.</p><label class="collection-search">Find an artist<input id="collection-artist-search" type="search" placeholder="Name or original folder label…"></label><div id="collection-directory"></div>';
+    return heading('Artists & sources: alphabetical directory','<span>'+D.artists.length+' source records</span>')+'<p class="collection-note">Names follow the credit, account or source label recorded for each item. Counts are imported image files, not total works in any Drive archive; this multi-source gallery is a partial import, not a complete mirror.</p><label class="collection-search">Find an artist or source<input id="collection-artist-search" type="search" placeholder="Name, account or source label…"></label><div id="collection-directory"></div>';
   }
   function fillDirectory(q){
     var el=mountedDirectory&&mountedDirectory.isConnected?mountedDirectory:(mountedBody||document).querySelector('#collection-directory');if(!el)return;
@@ -245,7 +312,7 @@
     var groups={};rows.forEach(function(a){var letter=/^[a-z]/i.test(a.name)?a.name[0].toUpperCase():/^\d/.test(a.name)?'0–9':'Other scripts';(groups[letter]=groups[letter]||[]).push(a);});
     var nsfwCount=D.files.filter(mature).length;
     var nsfwHint=(q&&/^(nsfw|mature|adult)$/i.test(q.trim())&&nsfwCount)?'<p class="collection-note">No artist is named that. '+link('gallery-mature','NSFW artwork')+' is a tier, not an artist: '+nsfwCount+' '+(nsfwCount===1?'file is':'files are')+' blurred behind it.</p>':'';
-    el.innerHTML='<p role="status">'+rows.length+' matching artist folders</p>'+nsfwHint+'<nav class="collection-az" aria-label="Artist letters">'+Object.keys(groups).map(function(g){return '<a href="#artists-'+e(g.replace(/\W/g,''))+'">'+e(g)+'</a>';}).join('')+'</nav>'+Object.keys(groups).map(function(g){return '<section class="collection-letter" id="artists-'+e(g.replace(/\W/g,''))+'"><h4>'+e(g)+'</h4><ul>'+groups[g].map(function(a){return '<li>'+link('gallery-'+a.id,a.name)+'<small>'+ (count(a.id)?count(a.id)+' imported':'Not yet imported')+'</small></li>';}).join('')+'</ul></section>';}).join('')+(rows.length?'':'<p>No artist matches that search.</p>');
+    el.innerHTML='<p role="status">'+rows.length+' matching artist/source records</p>'+nsfwHint+'<nav class="collection-az" aria-label="Artist letters">'+Object.keys(groups).map(function(g){return '<a href="#artists-'+e(g.replace(/\W/g,''))+'">'+e(g)+'</a>';}).join('')+'</nav>'+Object.keys(groups).map(function(g){return '<section class="collection-letter" id="artists-'+e(g.replace(/\W/g,''))+'"><h4>'+e(g)+'</h4><ul>'+groups[g].map(function(a){return '<li>'+link('gallery-'+a.id,a.name)+'<small>'+ (count(a.id)?count(a.id)+' imported':'Not yet imported')+'</small></li>';}).join('')+'</ul></section>';}).join('')+(rows.length?'':'<p>No artist matches that search.</p>');
   }
   function home(){
     var featuredOrder=['轮回画室丶不修','OSOT','TOUZI','Ullasseu','diouer','瑞光Pro','pakawad','春天'];
@@ -280,7 +347,7 @@
       ]}
     ];
     var tree='<div class="collection-tree-columns">'+groups.map(function(g){var head=g.id?link(g.id,g.title):e(g.title);return '<section class="collection-tree-group"><h4>'+head+'</h4>'+(g.children.length?'<ul>'+g.children.map(item).join('')+'</ul>':'')+'</section>';}).join('')+'</div>';
-    return heading('Featured artists',link('gallery-artists','All artists →'))+'<div class="collection-featured">'+featured+'</div>'+heading('Categories','','collection-categories-heading')+tree+heading('Recent uploads',link('gallery-recent','All uploads →'))+cards(visible(D.files).slice(-6).reverse())+matureNotice(D.files.filter(mature).length);
+    return heading('Featured artists',link('gallery-artists','Artists & sources →'))+'<div class="collection-featured">'+featured+'</div>'+heading('Categories','','collection-categories-heading')+tree+heading('Recent uploads',link('gallery-recent','All uploads →'))+cards(visible(D.files).slice(-6).reverse())+matureNotice(D.files.filter(mature).length);
   }
   // A mature file is never rendered until this browser has both opened the
   // gate page and pressed through a confirmation on this specific artwork.
@@ -308,8 +375,18 @@
       '<p class="collection-note">Counts elsewhere on the site leave this tier out. To see these files in ordinary browsing, switch the tier on above.</p>';
   }
   function detail(f){
-    var a=artist(f.artist);
-    return '<div class="collection-detail">'+('<a class="collection-original" data-view-art="'+e(f.id)+'" href="'+e(f.image)+'" target="_blank" rel="noopener">'+image(f,true)+'</a>')+'<aside><p class="collection-overline">REVEREND INSANITY · '+e(f.format)+'</p>'+artworkNaming(f)+'<p>Art: '+link('gallery-'+a.id,a.name)+'</p>'+(unverifiedArtist(a)?'<p class="collection-note collection-unverified-note"><strong>Artist not identified.</strong> No reliable creator credit has been matched for this image. It is kept with its source link, but not attributed to the posting account as the original artist. If you can identify the artist, please help source them before treating this as confirmed attribution.</p>':'')+(f.creatorCredit?'<p><strong>Artist credit on the artwork: '+e(f.creatorCredit)+'</strong></p><p class="collection-note">The source post is by '+e(a.name)+', while the image carries a visible signature or watermark for '+e(f.creatorCredit)+'. The on-image credit is shown separately from the posting account; its identity has not been independently verified.</p>':'')+'<dl><dt>Collection</dt><dd>Kolev/KolevXD</dd><dt>Volume</dt><dd>'+(f.volume?link('gallery-'+f.volume,'Volume '+f.volume.slice(7))+' · source filename; not text-verified':'Not yet assigned')+'</dd><dt>Creation method</dt><dd>'+e(f.method)+'</dd><dt>Source tier</dt><dd>'+e(a.tier)+' · collection label, not a quality rating</dd><dt>Original dimensions</dt><dd>'+f.dimensions.join(' × ')+'</dd><dt>Content notes</dt><dd>'+e(f.contentWarnings.join(', ')||'No warning recorded; review is not a safety guarantee')+'</dd></dl>'+(f.chapterLabel?'<p class="collection-note">Source filename references Chapter '+f.chapterLabel+'. Not text-verified; no chapter gallery is created.</p>':'')+(/^https?:\/\//.test(f.sourceId)?'<p><a href="'+e(f.sourceId)+'" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>':'<p><a href="https://drive.google.com/file/d/'+e(f.sourceId)+'/view" target="_blank" rel="noopener">'+(f.imageProvenance?'View earlier Drive version':'View original Drive file')+' ↗</a></p>')+'<p>'+source(a)+'</p>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?'<p><a class="collection-creator-source" href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">View matched creator post ↗</a></p><p class="collection-note">The image has been visually matched to this creator post; other details may remain provisional.</p>':'')+'<p class="collection-note">Source and credit labels are retained for provenance. Artwork rights remain with their respective holders; no new licence is asserted.</p>'+(f.originalFilename?'<p class="collection-note">Original filename: '+e(f.originalFilename)+'</p>':'<p class="collection-note">The original filename is kept in the private catalogue and is not published here.</p>')+'</aside></div>'+variantNotice(f)+heading('Related subjects')+(f.classificationEvidence?(f.creatorSource?'<p class="collection-note">Some subject and category labels may still be provisional, even where a creator post is matched.</p>':'<p class="collection-note">Subject and category labels are based on collection filenames or folder labels and image review; they are not independently verified against the artist’s original posts.</p>'):'')+subjectIndex([f])+(f.related.length?heading('Related versions & works')+cards(D.files.filter(function(x){return f.related.includes(x.id);})):'');
+    var a=artist(f.artist),kind=sourceKind(a,f);
+    var creatorNote='';
+    if(f.creatorCredit){
+      var sourceContext=kind==='rednote'?'The source post is by '+(postingAccount(a)||'an unconfirmed Rednote account'):
+        kind==='arabic-drive'?'The file comes from the separate Arabic-labelled Drive archive':
+        kind==='kolev-drive'?'The Drive folder credit is '+a.name:
+        'The source record is '+(a?a.name:'unresolved');
+      creatorNote='<p><strong>Artist credit on the artwork: '+e(f.creatorCredit)+'</strong></p><p class="collection-note">'+e(sourceContext)+', while the image carries a visible signature or watermark for '+e(f.creatorCredit)+'. The on-image credit is shown separately from the source label; its identity has not been independently verified.</p>';
+    }
+    var tierRow=kind==='kolev-drive'?'<dt>Source tier</dt><dd>'+e(a.tier)+' · collection label, not a quality rating</dd>':'';
+    var originalLink=/^https?:\/\//.test(f.sourceId)?'<p><a href="'+e(f.sourceId)+'" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>':'<p><a href="https://drive.google.com/file/d/'+e(f.sourceId)+'/view" target="_blank" rel="noopener">'+(f.imageProvenance?'View earlier Drive version':'View original Drive file')+' ↗</a></p>';
+    return '<div class="collection-detail">'+('<a class="collection-original" data-view-art="'+e(f.id)+'" href="'+e(f.image)+'" target="_blank" rel="noopener">'+image(f,true)+'</a>')+'<aside><p class="collection-overline">REVEREND INSANITY · '+e(f.format)+'</p>'+artworkNaming(f)+sourceContributor(f,a)+unverifiedNote(f,a,kind)+creatorNote+'<dl><dt>Source</dt><dd>'+e(sourceLabel(a,f))+'</dd><dt>Volume</dt><dd>'+(f.volume?link('gallery-'+f.volume,'Volume '+f.volume.slice(7))+' · source filename; not text-verified':'Not yet assigned')+'</dd><dt>Creation method</dt><dd>'+e(f.method)+'</dd>'+tierRow+'<dt>Original dimensions</dt><dd>'+f.dimensions.join(' × ')+'</dd><dt>Content notes</dt><dd>'+e(f.contentWarnings.join(', ')||'No warning recorded; review is not a safety guarantee')+'</dd></dl>'+(f.chapterLabel?'<p class="collection-note">Source filename references Chapter '+f.chapterLabel+'. Not text-verified; no chapter gallery is created.</p>':'')+originalLink+'<p>'+source(a)+'</p>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?'<p><a class="collection-creator-source" href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">View matched creator post ↗</a></p><p class="collection-note">The image has been visually matched to this creator post; other details may remain provisional.</p>':'')+'<p class="collection-note">Source and credit labels are retained for provenance. Artwork rights remain with their respective holders; no new licence is asserted.</p>'+(f.originalFilename?'<p class="collection-note">Original filename: '+e(f.originalFilename)+'</p>':'<p class="collection-note">The original filename is kept in the private catalogue and is not published here.</p>')+'</aside></div>'+variantNotice(f)+heading('Related subjects')+classificationNote(f,a)+subjectIndex([f])+(f.related.length?heading('Related versions & works')+cards(D.files.filter(function(x){return f.related.includes(x.id);})):'');
   }
   var emptyKnowledge={
     ranks:{h:'Gu Masters & ranks',p:'Power in 蛊真人 is measured in 转 (revolves/ranks), from 一转 (first revolve, beyond which no one without an opened aperture qualifies as a Gu Master) through to 九转, with legendary powers (大道) and the world’s rarest masters above them, the Venerables (尊者). Each revolve deepens a Master’s primeval essence and the quality of Gu they can refine and control. The story itself introduces the ranking system and inherited ranks in its early chapters (this wiki’s Chapter 7 brief covers rank inheritances), but the full rank table has not yet been cited on this wiki.'},
@@ -331,8 +408,12 @@
       a=artist(sl.slice(8));files=files.filter(function(f){return f.artist===a.id;});
       var cover=files[0], portrait=a.profileImage|| (cover&&cover.thumbnail), socials=(a.socials||[]).filter(function(s){return /^https:\/\//.test(s.url);}).map(socialLink).join('');
       // Profile images are local reviewed assets. Fallback artwork is labelled, never represented as a portrait.
-      var visual=portrait?'<figure class="collection-artist-visual"><img src="'+e(portrait)+'" alt="'+e(a.profileImage?'Profile image for '+a.name:'Artwork from '+a.name+' collection')+'"><figcaption>'+ (a.profileImage?'Artist profile image':'Collection artwork · profile image unverified')+'</figcaption></figure>':'';
-      intro='<section class="collection-artist-head"'+(portrait?' style="--artist-cover:url(&quot;'+e(portrait)+'&quot;)"':'')+'><div class="collection-artist-inner"><div class="collection-artist-copy"><p class="collection-overline">ARTIST COLLECTION</p><h3>'+e(a.name)+'</h3><p>'+e(a.bio||a.name+' is credited in KolevXD’s Art Collection.')+' '+(files.length?'Explore '+files.length+' imported '+(files.length===1?'image':'images')+' below.':''+(queueNote(a.id)||'Images from this collection have not been imported yet.')+'')+'</p><div class="collection-artist-links">'+socials+source(a)+'</div><p class="collection-note">'+(socials?'Social links are based on available public sources. ':'Social profiles have not yet been verified. ')+(a.folderId?'Credit follows the source folder.':(socials?'The profile link above is a source reference; no Drive folder is linked.':'No artist profile or source folder has been linked.'))+'</p></div>'+visual+'</div></section>';
+      var visual=portrait?'<figure class="collection-artist-visual"><img src="'+e(portrait)+'" alt="'+e(a.profileImage?'Profile image for '+a.name:'Artwork associated with '+a.name)+'"><figcaption>'+ (a.profileImage?'Artist profile image':'Source artwork · profile image unverified')+'</figcaption></figure>':'';
+      var profileKind=sourceKind(a,null),profileName=profileKind==='rednote'?(postingAccount(a)||a.name):a.name;
+      var profileHeading=profileKind==='rednote'?'REDNOTE POSTING ACCOUNT':profileKind==='arabic-drive'?'UNATTRIBUTED DRIVE ARCHIVE':profileKind==='reddit'?'REDDIT SOURCE RECORD':profileKind==='kolev-drive'?'KOLEVXD DRIVE FOLDER CREDIT':'SOURCE RECORD';
+      var profileNote=a.bio||artistSourceNote(a,profileKind);
+      var profileLinkNote=a.folderId?'Credit follows the source folder.':(socials?'The profile link above is a source reference for the posting account, not an artist attribution.':'No individual artist profile or source folder has been linked.');
+      intro='<section class="collection-artist-head"'+(portrait?' style="--artist-cover:url(&quot;'+e(portrait)+'&quot;)"':'')+'><div class="collection-artist-inner"><div class="collection-artist-copy"><p class="collection-overline">'+e(profileHeading)+'</p><h3>'+e(profileName)+'</h3><p>'+e(profileNote)+' '+(files.length?'Explore '+files.length+' imported '+(files.length===1?'image':'images')+' below.':''+(queueNote(a.id)||'Images from this source have not been imported yet.')+'')+'</p><div class="collection-artist-links">'+socials+source(a)+'</div><p class="collection-note">'+(socials?'Social links are based on available public sources. ':'Social profiles have not yet been verified. ')+profileLinkNote+'</p></div>'+visual+'</div></section>';
     }else if(/^gallery-volume-[1-6]$/.test(sl)){
       var vol=D.volumes.find(function(v){return sl==='gallery-volume-'+v.number;});
       files=volumeFiles(vol);
@@ -361,7 +442,7 @@
     files=files.slice().reverse();
     return intro+(isArtist?artistCategoryFilters(files):sl.startsWith('gallery-subject-')?'':subjectIndex(files,cat?cat.id:null))+heading(/^gallery-volume-[1-6]$/.test(sl)?'Related artwork':'Media in this collection')+'<label class="collection-search">Search this collection<input id="collection-file-search" type="search" placeholder="Title, subject or artist…"></label><p id="collection-result-count" role="status"></p><div id="collection-results" data-files="'+e(files.map(function(f){return f.id;}).join(','))+'"></div>'+(isArtist?artistNavigation(files):'');
   }
-  window.renderImagesGallery=function(sl){current=window.GZR_ARTIST_ROUTES[sl]?'gallery-'+window.GZR_ARTIST_ROUTES[sl]:(sl||'gallery');return '<section class="collection-library"><div class="collection-warning"><span>Art includes later-story scenes and fan interpretations.</span></div><div id="collection-body">'+page(current)+'</div><p class="collection-footer">KolevXD’s Art Collection · '+D.artists.length+' artist folders indexed · '+visible(D.files).length+' images available.'+(D.files.length-visible(D.files).length?' ('+(D.files.length-visible(D.files).length)+' more behind the '+link('gallery-mature','mature gate')+')':'')+' Importing is ongoing. '+ '<a href="https://drive.google.com/drive/folders/'+D.rootId+'" target="_blank" rel="noopener">Browse source collection ↗</a></p></section>';};
+  window.renderImagesGallery=function(sl){current=window.GZR_ARTIST_ROUTES[sl]?'gallery-'+window.GZR_ARTIST_ROUTES[sl]:(sl||'gallery');return '<section class="collection-library"><div class="collection-warning"><span>Art includes later-story scenes and fan interpretations.</span></div><div id="collection-body">'+page(current)+'</div><p class="collection-footer">A partial gallery from multiple sources; it is not a complete mirror of the KolevXD Drive collection or any other archive. Artwork pages show source and credit details. '+visible(D.files).length+' image files available.'+(D.files.length-visible(D.files).length?' ('+(D.files.length-visible(D.files).length)+' more behind the '+link('gallery-mature','mature gate')+')':'')+' Importing is ongoing. '+ '<a href="https://drive.google.com/drive/folders/'+D.rootId+'" target="_blank" rel="noopener">Browse KolevXD Drive collection ↗</a></p></section>';};
   function fillFiles(q){var el=mountedResults&&mountedResults.isConnected?mountedResults:(mountedBody||document).querySelector('#collection-results');if(!el)return;var ids=el.dataset.files.split(',');var byId={};D.files.forEach(function(f){byId[f.id]=f;});
     // The order baked into data-files by page() is the one that should reach
     // the screen (e.g. newest-added first on Recent uploads); a plain
@@ -397,7 +478,8 @@
     var f=D.files.find(function(f){return f.id===sequence[position];});if(!f)return;
     if(mature(f)&&!confirmed[f.id]){viewer.querySelector('.art-viewer-stage').innerHTML='<div class="collection-mature-tile"><span>Mature</span><small>Open this file from its detail page to see the warning</small></div>';viewer.querySelector('.art-viewer-info').innerHTML='<h3>Mature artwork held</h3><p>'+link('gallery-mature','Open the mature gate settings')+'</p>';return;}
     viewer.querySelector('.art-viewer-stage').innerHTML='<img src="'+e(f.image)+'" alt="'+e(artworkName(f).name+', '+f.title)+'">';
-    viewer.querySelector('.art-viewer-info').innerHTML=artworkNaming(f)+'<p>Art: '+link('gallery-'+f.artist,artist(f.artist).name)+'</p><p>'+f.dimensions.join(' × ')+' · '+(position+1)+' / '+sequence.length+'</p><p>'+link('gallery-file-'+f.id,'Artwork details & source')+' · <a href="'+e(f.image)+'" target="_blank" rel="noopener">Open image</a>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?' · <a href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">Creator post ↗</a>':'')+'</p><p class="collection-note">Rights remain with their respective holders. No licence or permission is inferred.</p>';
+    var a=artist(f.artist);
+    viewer.querySelector('.art-viewer-info').innerHTML=artworkNaming(f)+sourceContributor(f,a)+(f.creatorCredit?'<p>Artist credit on the artwork: '+e(f.creatorCredit)+'</p>':'')+'<p>Source: '+e(sourceLabel(a,f))+'</p><p>'+f.dimensions.join(' × ')+' · '+(position+1)+' / '+sequence.length+'</p><p>'+link('gallery-file-'+f.id,'Artwork details & source')+' · <a href="'+e(f.image)+'" target="_blank" rel="noopener">Open image</a>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?' · <a href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">Creator post ↗</a>':'')+'</p><p class="collection-note">Rights remain with their respective holders. No licence or permission is inferred.</p>';
     viewer.querySelector('[data-view-prev]').disabled=sequence.length<2;viewer.querySelector('[data-view-next]').disabled=sequence.length<2;
   }
   function openViewer(id,trigger){
@@ -460,5 +542,5 @@
   },true);
   document.addEventListener('click',function(ev){var a=ev.target.closest('[data-view-art]');if(a&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){ev.preventDefault();openViewer(a.dataset.viewArt,a);}});
   window.addEventListener('popstate',closeViewer);
-  window.GZR_MEDIA_SEARCH=function(q){var query=(q||'').toLowerCase();return D.files.filter(function(f){return artworkSearch(f).toLowerCase().includes(query);}).map(function(f){return {slug:'gallery-file-'+f.id,title:f.title,image:f.thumbnail,mature:!!f.mature,kind:(f.mature?'NSFW artwork · ':'Artwork · ')+artist(f.artist).name};});};
+  window.GZR_MEDIA_SEARCH=function(q){var query=(q||'').toLowerCase();return D.files.filter(function(f){return artworkSearch(f).toLowerCase().includes(query);}).map(function(f){return {slug:'gallery-file-'+f.id,title:f.title,image:f.thumbnail,mature:!!f.mature,kind:(f.mature?'NSFW artwork · ':'Artwork · ')+cardByline(f)};});};
 })();

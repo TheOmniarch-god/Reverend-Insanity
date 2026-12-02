@@ -10,9 +10,10 @@ Two things can be produced:
 
 2. One card per published, non-mature artwork (``--out``), each one framed in
    the same light, Poppins-set layout and carrying that artwork's own
-   thumbnail, title and artist credit. These are build output: regenerated
-   on every export, written into ``dist/`` and never committed to the
-   private repository.
+   thumbnail, title and evidence-aware creator/source label. A folder or posting
+   account is never presented as the artist unless a separate credit is recorded.
+   These are build output: regenerated on every export, written into ``dist/``
+   and never committed to the private repository.
 
 Mature-gated artwork intentionally gets no custom card here: the site's own
 mature gate keeps those thumbnails blurred until a visitor opts in per visit,
@@ -477,7 +478,44 @@ def squircle_mask(size, radius_frac=0.24):
     return mask.filter(ImageFilter.GaussianBlur(1))
 
 
-def build_artwork_card(image_path, title, artist_name):
+def share_card_credit(file_record, artist):
+    """Return a truthful label/value pair for an artwork share card.
+
+    The catalogue's ``artist`` field also indexes source collections, so it is
+    not automatically a creator credit. Only an on-image credit or a matched
+    first-party creator source is presented as such; otherwise the card keeps
+    the folder, posting account or other source label explicit.
+    """
+    if file_record.get('creatorCredit'):
+        return 'ON-IMAGE ARTIST CREDIT', file_record['creatorCredit']
+    if file_record.get('creatorSource'):
+        return 'MATCHED CREATOR SOURCE', artist.get('name') or 'Creator not identified'
+    account = artist.get('postingAccount')
+    name = artist.get('name') or ''
+    match = re.match(r'^Unknown artist \(Rednote post by (.+)\)$', name)
+    evidence = ' '.join(str(artist.get(key) or '') for key in ('evidence', 'folderName')).lower()
+    source_id = str(file_record.get('sourceId') or '').lower()
+    socials = artist.get('socials') or []
+    rednote_source = ('rednote' in evidence or 'xiaohongshu' in evidence
+                      or 'rednote.com' in source_id or 'xiaohongshu.com' in source_id
+                      or any(isinstance(social, dict) and (
+                          str(social.get('name') or '').lower() in {'rednote', 'xiaohongshu'}
+                          or 'rednote.com' in str(social.get('url') or '').lower()
+                          or 'xiaohongshu.com' in str(social.get('url') or '').lower()
+                      ) for social in socials))
+    if account or match or rednote_source:
+        posting_name = account or (match.group(1) if match else '')
+        if not posting_name:
+            posting_name = name if name and not name.lower().startswith('unknown artist') else 'Unidentified Rednote account'
+        return 'POSTING ACCOUNT', posting_name
+    if artist.get('folderId') or artist.get('tierFolderId'):
+        return 'SOURCE FOLDER', name or 'Folder label not identified'
+    if name.lower().startswith('unknown artist') or not name:
+        return 'ARTIST NOT IDENTIFIED', 'Unidentified'
+    return 'SOURCE LABEL', name
+
+
+def build_artwork_card(image_path, title, credit_label, credit_name):
     art = Image.open(image_path).convert('RGB')
     img = build_artwork_backdrop(art)
     draw = ImageDraw.Draw(img)
@@ -514,16 +552,16 @@ def build_artwork_card(image_path, title, artist_name):
         draw_mixed_line(draw, (panel_x, ty), line, title_latin, title_cjk, INK)
         ty += 54
 
-    # Artist credit reads as its own small editorial block — a quiet label
-    # above a bold name — so a Chinese name carries the same visual weight
-    # as a Latin one instead of looking thin next to a bold "by".
+    # Keep a verified creator credit distinct from the source folder or
+    # posting account. The label is explicit so a collection name cannot be
+    # mistaken for the person who made the image.
     label_f = F.sans_semibold(15)
-    draw_mixed_line(draw, (panel_x, ty + 22), 'ARTWORK BY', label_f, label_f, RED_DIM, letter_spacing=2)
+    draw_mixed_line(draw, (panel_x, ty + 22), credit_label, label_f, label_f, RED_DIM, letter_spacing=2)
 
-    artist_latin = F.sans_bold(28)
-    artist_cjk = F.cjk_bold(26)
-    credit_lines = wrap_mixed(draw, artist_name, artist_latin, artist_cjk, panel_w, 1)
-    draw_mixed_line(draw, (panel_x, ty + 50), credit_lines[0] if credit_lines else artist_name, artist_latin, artist_cjk, RED)
+    credit_latin = F.sans_bold(28)
+    credit_cjk = F.cjk_bold(26)
+    credit_lines = wrap_mixed(draw, credit_name, credit_latin, credit_cjk, panel_w, 1)
+    draw_mixed_line(draw, (panel_x, ty + 50), credit_lines[0] if credit_lines else credit_name, credit_latin, credit_cjk, RED)
 
     draw.line([(panel_x, CARD_H - 96), (panel_x + 64, CARD_H - 96)], fill=RED_DIM, width=2)
     domain = 'reverendinsanity.com.ng'
@@ -585,8 +623,9 @@ def main():
                 skipped_missing += 1
                 continue
             artist = artists.get(f['artist'], {})
+            credit_label, credit_name = share_card_credit(f, artist)
             try:
-                card = build_artwork_card(thumb_path, f.get('title') or 'Untitled', artist.get('name') or 'Unknown artist')
+                card = build_artwork_card(thumb_path, f.get('title') or 'Untitled', credit_label, credit_name)
             except Exception as e:
                 print('FAILED', f['id'], e, file=sys.stderr)
                 continue
