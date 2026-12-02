@@ -3735,3 +3735,8 @@ html .tg-footer .logo-light,html[data-theme="dark"] .tg-footer .logo-light{displ
 /* Let the plate's curved top edge meet the page cleanly: no parent rule or
    contrasting underlay should run behind it. */
 html .tg-footer,html[data-theme="dark"] .tg-footer{background:var(--tg-color-surface-0)!important;border-top:0!important}
+
+/* Match the red theme's use of accent colour without reducing text contrast. */
+html[data-theme="dark"]{--tg-color-link:#e7bd6e}
+html[data-theme="dark"] .wiki-view .lead a,html[data-theme="dark"] .wiki-view .sec-body a,html[data-theme="dark"] .info-content a,html[data-theme="dark"] .info-toc a[aria-current="location"],html[data-theme="dark"] .news-card-category,html[data-theme="dark"] .news-byline{color:#e7bd6e!important}
+.gu-introduction{margin:1.5rem 0 2rem;padding:1.2rem 1.4rem;border-left:3px solid var(--tg-color-progressive);background:var(--tg-color-surface-1)}.gu-introduction h2{margin:0 0 .5rem}.gu-introduction p{line-height:1.7}.gu-introduction a{font-weight:600;color:var(--tg-color-link)}
