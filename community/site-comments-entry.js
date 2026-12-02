@@ -41,8 +41,8 @@ if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhud
   const n=++generation,match=location.pathname.match(/^\/wiki\/([^/]+)\/?$/),id=match&&pages[match[1]],article=document.querySelector('#wiki-article');
   if(!id||!article)return;
   article.querySelectorAll('.live-community').forEach(node=>node.remove());
-  const section=el('section',undefined,'live-community');section.setAttribute('aria-label','Article discussion');
-  section.append(el('h2','Article discussion'),el('p','Loading discussion…','live-community-status'));article.append(section);
+  const section=el('section',undefined,'live-community');section.setAttribute('aria-label','Comments');
+  section.append(el('h2','Comments'),el('p','Loading comments…','live-community-status'));article.append(section);
   const live=()=>n===generation&&section.isConnected;
   try{
    const page=await client.from('community_pages').select('id').eq('id',id).maybeSingle();
@@ -52,33 +52,33 @@ if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhud
      client.rpc('community_write_status'),client.auth.getSession()
    ]);
    if(!live())return;if(result.error||status.error||session.error)throw Error('unavailable');
-   const user=session.data.session?.user;section.replaceChildren();section.append(el('h2','Article discussion'));
-   if(!result.data.length)section.append(el('p','No comments yet.','live-community-muted'));
-   let replyTarget=null,replyInfo=null,bodyField=null;
+   const user=session.data.session?.user;section.replaceChildren();section.append(el('h2','Comments'));
+   if(!result.data.length)section.append(el('p','No comments yet. Start the conversation.','live-community-empty'));
+   let replyTarget=null,replyInfo=null,bodyField=null,cancelReply=null;
    const roots=result.data.filter(item=>!item.parent_id), ordered=roots.flatMap(root=>[root,...result.data.filter(item=>item.parent_id===root.id)]);
-   const badgeCards=[];
+   const badgeCards=[],commentList=el('div',undefined,'live-community-list');section.append(commentList);
    for(const comment of ordered){
-    const card=el('article',undefined,'live-community-comment'+(comment.parent_id?' live-community-reply':'')),name=el('strong',comment.display_name);card.append(name);badgeCards.push({id:comment.id,element:name});
+    const card=el('article',undefined,'live-community-comment'+(comment.parent_id?' live-community-reply':'')),head=el('div',undefined,'live-comment-header'),avatar=el('span',Array.from((comment.display_name||'?').trim())[0]?.toUpperCase()||'?', 'live-comment-avatar'),name=el('strong',comment.display_name);avatar.setAttribute('aria-hidden','true');head.append(avatar,name);const date=new Date(comment.created_at);if(comment.created_at&&!Number.isNaN(date.getTime())){const time=el('time',date.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}),'live-comment-date');time.dateTime=date.toISOString();head.append(time)}card.append(head);badgeCards.push({id:comment.id,element:name});
     const content=el('p',comment.body,'live-community-body');
     if(comment.spoiler){let d=el('details');d.append(el('summary','Spoiler · reveal comment'),content);card.append(d)}else card.append(content);
-    if(user && status.data===true && !comment.parent_id)card.append(button('Reply',()=>{replyTarget=comment.id;replyInfo.textContent='Replying to '+comment.display_name;bodyField.focus()}));
+    if(user && status.data===true && !comment.parent_id)card.append(button('Reply',()=>{replyTarget=comment.id;replyInfo.textContent='Replying to '+comment.display_name;cancelReply.hidden=false;bodyField.focus()}));
     if(user && status.data===true){let report=button('Report',()=>{
       if(card.querySelector('form'))return;
       const form=el('form');const label=el('label','Why are you reporting this comment?');const input=el('textarea');input.maxLength=1000;input.required=true;label.append(input);const submit=el('button','Send report','live-community-button');submit.type='submit';const info=el('p','','live-community-status');info.setAttribute('role','status');form.append(label,submit,info);card.append(form);
       form.addEventListener('submit',async e=>{e.preventDefault();if(!input.value.trim())return;submit.disabled=true;try{const response=await client.rpc('community_report_comment',{p_comment_id:comment.id,p_reason:input.value.trim()});if(response.error)throw response.error;form.replaceChildren(el('p','Report sent privately to the moderators.'))}catch{info.textContent='Could not send the report. Please try again later.';submit.disabled=false}});
     });card.append(report)}
-    section.append(card);
+    commentList.append(card);
    }
    addRoleBadges(client,'comment',badgeCards,live);
    if(result.data.length===100)section.append(el('p','Showing the first 100 comments.','live-community-muted'));
    if(user) setupModerator(section,live);
-   if(status.data!==true){section.append(el('p','Posting is currently unavailable.','live-community-muted'));if(user)section.append(button('Sign out',async()=>{await client.auth.signOut();if(live())mount()}));else section.append(button('Sign in or sign up with Google',async()=>{const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(result.error && live())section.append(el('p','Sign-in is unavailable. Please try again later.','live-community-status'))}));return}
-   if(!user){section.append(button('Sign in or sign up with Google',async()=>{const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(result.error && live())section.append(el('p','Sign-in is unavailable. Please try again later.','live-community-status'))}));return}
-   section.append(el('p','Signed in · your email is not displayed with your comment.','live-community-muted'));
+   if(status.data!==true){section.append(el('p','Posting is currently unavailable.','live-community-muted'));return}
+   if(!user){const prompt=el('div',undefined,'live-community-signin');prompt.append(el('p','Join the conversation','live-community-signin-title'),el('p','Sign in to leave a comment or reply.','live-community-muted'));const link=el('a','Sign in or create an account','live-community-button');link.href='/wiki/account/';prompt.append(link);section.append(prompt);return}
+   section.append(el('p','Your email is never shown with your comment.','live-community-muted'));
    const form=el('form',undefined,'live-community-form'),nameLabel=el('label','Display name'),name=el('input'),bodyLabel=el('label','Your comment'),body=el('textarea'),spoilerLabel=el('label',' Mark as a spoiler','live-community-check'),spoiler=el('input'),submit=el('button','Post comment','live-community-button'),info=el('p','','live-community-status');
-   name.maxLength=80;name.required=true;body.maxLength=2000;body.required=true;bodyField=body;replyInfo=el('p','','live-community-status');replyInfo.setAttribute('role','status');const cancel=button('Cancel reply',()=>{replyTarget=null;replyInfo.textContent='';body.focus()});spoiler.type='checkbox';submit.type='submit';info.setAttribute('role','status');nameLabel.append(name);bodyLabel.append(body);spoilerLabel.prepend(spoiler);form.append(nameLabel,replyInfo,cancel,bodyLabel,spoilerLabel,submit,info);section.append(form,button('Sign out',async()=>{await client.auth.signOut();if(live())mount()}));
+   name.maxLength=80;name.required=true;body.maxLength=2000;body.required=true;bodyField=body;replyInfo=el('p','','live-community-status');replyInfo.setAttribute('role','status');cancelReply=button('Cancel reply',()=>{replyTarget=null;replyInfo.textContent='';cancelReply.hidden=true;body.focus()});cancelReply.hidden=true;spoiler.type='checkbox';submit.type='submit';info.setAttribute('role','status');nameLabel.append(name);bodyLabel.append(body);spoilerLabel.prepend(spoiler);name.placeholder='How should we call you?';body.placeholder='Add to the conversation…';form.append(el('h3','Write a comment'),nameLabel,replyInfo,cancelReply,bodyLabel,spoilerLabel,submit,info);section.append(form);
    form.addEventListener('submit',async e=>{e.preventDefault();if(!name.value.trim()||!body.value.trim())return;submit.disabled=true;info.textContent='Posting…';try{const args={p_display_name:name.value.trim(),p_body:body.value.trim(),p_spoiler:spoiler.checked};const r=replyTarget?await client.rpc('community_post_reply',{p_parent_id:replyTarget,...args}):await client.rpc('community_post_comment',{p_page_id:id,...args});if(r.error)throw r.error;if(live())mount()}catch{if(live()){info.textContent='Could not post. Posting may be paused or a rate limit may apply; please try again later.';submit.disabled=false}}});
-  }catch{if(live()){section.replaceChildren(el('h2','Article discussion'),el('p','Discussion is temporarily unavailable. The article is still available to read.','live-community-status'))}}
+  }catch{if(live()){section.replaceChildren(el('h2','Comments'),el('p','Comments are temporarily unavailable. The page is still available to read.','live-community-status'))}}
  }
  window.addEventListener('route',()=>setTimeout(mount,0));
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mount,0));else setTimeout(mount,0);
