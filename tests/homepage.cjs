@@ -17,7 +17,7 @@ assert(!html.includes('Glossary &amp; Concepts') && !app.includes('Glossary & Co
 assert(html.includes('id="search-trigger"'), 'hero search remains');
 assert(html.includes('Explore the Gu World') && !html.includes('On Earth</span>') && !html.includes('In the Gu World</span>'));
 for(const section of ['Inside the encyclopedia','Refine · Nurture · Use','Qing Mao Mountain','The Legends of Ren Zu','Follow the story, chapter by chapter']) assert(html.includes(section), 'homepage section: '+section);
-assert(html.includes('CHAPTERS 1–11'), 'homepage features stay within the published story');
+assert(html.includes('CHAPTERS 1–12'), 'homepage features stay within the published story');
 assert.equal((html.match(/class="home-visual-card"/g) || []).length, 6, 'image-led article shelf has six linked cards');
 assert(html.includes('class="editorial-home"') && html.includes('Infinite Aperture') && html.includes('Kodoku Studio'), 'homepage leads with community projects');
 assert(html.includes('href="/reader/" title="Open the reader">Reader</a>'), 'reader has its own portal');
@@ -33,7 +33,7 @@ assert(!html.includes('A world worth') && !html.includes('A story that refuses t
 // workflow can refresh it without touching markup; see js/donghua-data.js.
 const donghuaData = fs.readFileSync('js/donghua-data.js', 'utf8');
 assert(html.includes('id="donghua-carousel"') && app.includes('window.OMNIARCH_DONGHUA'), 'the homepage renders the donghua/community carousel from data at runtime');
-assert(app.includes('featuredCredit') && app.includes('AI-generated') && app.includes('Spoilers beyond the first 11 chapters'), 'fan animation credits (dynamic, per the data file) and spoiler disclosure');
+assert(app.includes('featuredCredit') && app.includes('AI-generated') && app.includes('Spoilers beyond the first 12 chapters'), 'fan animation credits (dynamic, per the data file) and spoiler disclosure');
 assert(/episode 29/i.test(donghuaData), 'seed data names the current (latest) featured episode');
 assert(donghuaData.includes('laGz47uazB4/maxresdefault.jpg'), 'seed data carries a high-quality episode thumbnail');
 assert(donghuaData.includes('playlist?list=PLMSNfaCG3cUk'), 'verified fan donghua playlist');

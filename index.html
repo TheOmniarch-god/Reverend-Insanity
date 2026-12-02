@@ -3,6 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  var root=document.documentElement, p={text:'standard',color:'auto',width:'standard'};
+  try { Object.assign(p, JSON.parse(localStorage.getItem('omniarch-prefs')||'{}')); } catch(e) {}
+  root.setAttribute('data-text',p.text); root.setAttribute('data-width',p.width);
+  var dark=p.color==='dark' || (p.color==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  root.setAttribute('data-theme',dark?'dark':'light');
+  if (/^\/wiki\//.test(location.pathname) || /^#\/wiki\//.test(location.hash)) root.classList.add('initial-wiki-route');
+})();
+</script>
+<style>.initial-wiki-route #main-view { display: none !important; }</style>
+<link rel="preload" href="/js/gallery-data.js?v=3392967884" as="script">
 <title>Gu Zhen Ren Encyclopedia | Reverend Insanity</title>
 <meta name="description" content="The Gu Zhen Ren Encyclopedia: explore characters, Gu, locations, cultivation, chapters and the Legends of Ren Zu.">
 <meta property="og:type" content="website">
@@ -81,7 +93,7 @@
   <div class="rail-portrait" aria-hidden="true"></div>
   <button class="rail-logo" id="seal-btn" title="Gu Zhen Ren Encyclopedia" aria-label="Home"><span class="seal-face face-seal"><img class="seal-img-light" src="/assets/inline/gu-seal-icon.png" alt="" width="28" height="28"><img class="seal-img-dark" src="/assets/brand/gu-seal-dark.png" alt="" width="28" height="28"></span><span class="seal-face face-home"><svg><use href="#glyph-home"/></svg></span></button>
   <button id="rail-search" title="Search" aria-label="Search"><svg aria-hidden="true"><use href="#glyph-search"/></svg></button>
-  <button id="rail-menu" title="Main menu"><svg><use href="#glyph-menu"/></svg></button>
+  <button id="rail-menu" type="button" title="Main menu" aria-label="Main menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#glyph-menu"/></svg></button>
   <div class="spacer"></div>
   <button id="rail-gear" class="rail-gear" title="Appearance" aria-label="Appearance settings"><svg><use href="#glyph-gear"/></svg></button>
   <button id="rail-profile" type="button" title="Your account" aria-label="Your account" aria-expanded="false" aria-controls="account-quick"><svg aria-hidden="true"><use href="#glyph-person"/></svg></button>
@@ -102,7 +114,7 @@
   <div class="drawer-cols">
     <div>
       <h4>Navigation</h4>
-      <a href="#main">Main Page</a>
+      <a href="/">Main Page</a>
       <a href="#" id="drawer-random">Random page</a>
       <a href="/wiki/community">Community Portal</a>
       <a href="/wiki/discussion-center/">Discussion Center</a>
@@ -131,8 +143,8 @@
 <aside class="account-quick" id="account-quick" aria-label="Account shortcuts" hidden>
   <div class="account-quick-head"><div class="account-quick-avatar" id="account-quick-avatar" aria-hidden="true">G</div><div><small>YOUR ACCOUNT</small><strong id="account-quick-name">Welcome, reader</strong><span id="account-quick-status">Your space on the encyclopedia</span></div></div>
   <a class="account-quick-main" href="/wiki/account/">Open profile <span aria-hidden="true">→</span></a>
-  <nav aria-label="Account shortcuts"><a href="/wiki/discussion-center/">Talk <span>↗</span></a><button type="button" id="account-notifications-toggle" aria-expanded="false" aria-controls="account-notifications-popup">Notifications <span>→</span></button><a href="/wiki/account/?section=watchlist">Watchlist <span>→</span></a><a href="/wiki/account/?section=sandbox">Sandbox <span>→</span></a></nav>
-  <section class="account-notifications-popup" id="account-notifications-popup" aria-label="Notifications" hidden><div class="account-notifications-head"><strong>Notifications</strong><button type="button" id="account-notifications-close" aria-label="Close notifications">×</button></div><div id="account-notifications-items"></div><p id="account-notifications-status" role="status"></p><a href="/wiki/account/?section=notifications">Open notifications →</a></section>
+  <nav aria-label="Account shortcuts"><a href="/wiki/discussion-center/">Talk <span>↗</span></a><a id="account-notifications-toggle" href="/wiki/account-notifications/">Notifications <span>→</span></a><a href="/wiki/account-watchlist/">Watchlist <span>→</span></a><a href="/wiki/account-sandbox/">Sandbox <span>→</span></a></nav>
+  <section class="account-notifications-popup" id="account-notifications-popup" aria-label="Notifications" hidden><div class="account-notifications-head"><strong>Notifications</strong><button type="button" id="account-notifications-close" aria-label="Close notifications">×</button></div><div id="account-notifications-items"></div><p id="account-notifications-status" role="status"></p><a href="/wiki/account-notifications/">Open notifications →</a></section>
 </aside>
 <div class="settings-pop" id="settings-pop" role="dialog" aria-label="Appearance settings">
   <h5>Text</h5><div class="seg" data-pref="text"><button data-v="small">Small</button><button data-v="standard" class="on">Standard</button><button data-v="large">Large</button></div>
@@ -152,7 +164,7 @@
 
   <div class="tg-mainpage-header">
     <div class="tg-mainpage-content">
-      <a href="#main" style="text-decoration:none"><h1 class="wordmark"><div class="ring" aria-hidden="true"> <svg viewBox="0 0 400 400"> <defs><path id="ringpath" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0"/></defs> <text fill="currentColor"><textPath href="#ringpath" textLength="1045.8" lengthAdjust="spacing">MAN IS THE SPIRIT OF ALL THINGS; GU ARE THE TRUE ESSENCE OF HEAVEN AND EARTH. · 人是万物之灵，蛊是天地真精 ·</textPath></text> </svg> </div><img class="wordmark-img logo-light" src="/assets/wordmark-light-4k.webp" alt="Gu Zhen Ren Encyclopedia"><img class="wordmark-img logo-dark" src="/assets/wordmark-dark-4k.webp" alt="Gu Zhen Ren Encyclopedia"></h1></a>
+      <a href="/" style="text-decoration:none"><h1 class="wordmark"><div class="ring" aria-hidden="true"> <svg viewBox="0 0 400 400"> <defs><path id="ringpath" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0"/></defs> <text fill="currentColor"><textPath href="#ringpath" textLength="1045.8" lengthAdjust="spacing">MAN IS THE SPIRIT OF ALL THINGS; GU ARE THE TRUE ESSENCE OF HEAVEN AND EARTH. · 人是万物之灵，蛊是天地真精 ·</textPath></text> </svg> </div><img class="wordmark-img logo-light" src="/assets/wordmark-light-4k.webp" alt="Gu Zhen Ren Encyclopedia"><img class="wordmark-img logo-dark" src="/assets/wordmark-dark-4k.webp" alt="Gu Zhen Ren Encyclopedia"></h1></a>
       <div class="search-zone" id="search-zone"><button class="tg-mainpage-header-search" id="search-trigger" aria-label="Search the encyclopedia">
         <svg aria-hidden="true"><use href="#glyph-search"/></svg>
         Search
@@ -199,8 +211,8 @@
     <div class="template-flexbox-item">
       <div class="tg-card">
         <div class="tg-card-label"><a href="/wiki/spring-autumn-cicada" title="Featured articles">Article</a></div>
-        <div class="tg-card-image" style="--slot:#4d7c50">
-          <div class="slot-art"><img src="/assets/inline/card-sac-mc.webp" alt="Spring Autumn Cicada" style="object-position:50% 50%"></div>
+        <div class="tg-card-image featured-article-image" style="--slot:#4d7c50"><a class="featured-card-hit" href="/wiki/spring-autumn-cicada/" aria-label="Read Spring Autumn Cicada"></a>
+          <div class="slot-art"><img loading="lazy" src="/assets/inline/card-sac-mc.webp" alt="Spring Autumn Cicada" style="object-position:50% 50%"></div>
           <div class="tg-card-afterImage" style="--slot:#3c5a40">
             <div class="grad"></div>
             <div class="inner">
@@ -219,7 +231,7 @@
         <div class="slide-card" id="slide-card">
           <div class="slide on" data-link="https://sagaofgu.com">
             <div class="tg-card-image" style="--slot:#20241c">
-              <div class="slot-art"><img src="/assets/inline/saga-of-gu.svg" alt="Saga of Gu emblem"></div>
+              <div class="slot-art"><img loading="lazy" src="/assets/inline/saga-of-gu.svg" alt="Saga of Gu emblem"></div>
               <div class="tg-card-afterImage" style="--slot:#2a2d24">
                 <div class="grad"></div>
                 <div class="inner">
@@ -232,7 +244,7 @@
           </div>
           <div class="slide" data-link="https://discord.gg/UgwTKn4sQf">
             <div class="tg-card-image" style="--slot:#20241c">
-              <div class="slot-art"><img src="/assets/inline/discord-heaven.webp" alt="Heaven, the Discord server"></div>
+              <div class="slot-art"><img loading="lazy" src="/assets/inline/discord-heaven.webp" alt="Heaven, the Discord server"></div>
               <div class="discord-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#glyph-discord"/></svg></div>
               <div class="tg-card-afterImage" style="--slot:#2a2d24">
                 <div class="grad"></div>
@@ -245,7 +257,7 @@
             </div>
           </div>
           <div class="slide" data-link="https://theomniarch.com.ng/">
-            <div class="tg-card-image" style="--slot:#171318"><div class="slot-art"><img src="/assets/inline/omniarch-spotlight.webp" alt="The Omniarch archive artwork"></div><div class="tg-card-afterImage" style="--slot:#171318"><div class="grad"></div><div class="inner"><div class="bigcap">The Omniarch</div><div class="smallcap">An archive of fiction and creative projects.</div><div class="credit"><a href="https://theomniarch.com.ng/" target="_blank" rel="noopener noreferrer">Visit the website ↗</a></div></div></div></div>
+            <div class="tg-card-image" style="--slot:#171318"><div class="slot-art"><img loading="lazy" src="/assets/inline/omniarch-spotlight.webp" alt="The Omniarch archive artwork"></div><div class="tg-card-afterImage" style="--slot:#171318"><div class="grad"></div><div class="inner"><div class="bigcap">The Omniarch</div><div class="smallcap">An archive of fiction and creative projects.</div><div class="credit"><a href="https://theomniarch.com.ng/" target="_blank" rel="noopener noreferrer">Visit the website ↗</a></div></div></div></div>
           </div>
           <div class="slide-dots" id="slide-dots"><button class="on" aria-label="Saga of Gu"></button><button aria-label="Heaven Discord"></button><button aria-label="The Omniarch"></button></div>
         </div>
@@ -278,7 +290,7 @@
       <span class="editorial-art-credit">Artwork: Kodoku Studio · Fang Yuan First Chapter</span>
     </section>
     <div class="editorial-heading"><div><h2>Community projects<span>.</span></h2></div></div>
-    <p class="editorial-disclaimer">Fan projects and discussions are independently maintained. External links may contain spoilers beyond chapter 11.</p>
+    <p class="editorial-disclaimer">Fan projects and discussions are independently maintained. External links may contain spoilers beyond chapter 12.</p>
     <div class="editorial-grid">
       <article class="editorial-card editorial-card-manhua"><a class="editorial-card-image" href="https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/" target="_blank" rel="noopener noreferrer"><img src="/assets/collection/art-5c74a5ce3b04e09d.webp" alt="Reverend Insanity cover by Kodoku Studio" loading="lazy"><span class="editorial-image-label">FAN MANHUA</span><span class="editorial-image-credit">Art: Kodoku Studio</span></a><div class="editorial-card-body"><span class="editorial-card-tag">READ</span><h3><a href="https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/" target="_blank" rel="noopener noreferrer">Kodoku Studio</a></h3><p>A fan-made manhua.</p><a class="editorial-card-link" href="https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/" target="_blank" rel="noopener noreferrer">Visit Kodoku Studio ↗</a></div></article>
       <article class="editorial-card editorial-card-game"><a class="editorial-card-image tiktok-showcase" href="/wiki/community-infinite-aperture/"><img src="/assets/community/social/tiktok.svg" alt=""><span class="tiktok-showcase-copy">Infinite Aperture <strong>Watch on TikTok ↗</strong></span><span class="editorial-image-label">FAN GAME · TIKTOK</span></a><div class="editorial-card-body"><span class="editorial-card-tag">PLAY</span><h3>Infinite Aperture</h3><p>A Roblox fan game in development.</p><div class="ed-link-row"><a class="editorial-card-link" href="https://discord.com/channels/1542846232815341569/1549502947027583046" target="_blank" rel="noopener noreferrer">Discord channel ↗</a><a class="editorial-card-link" href="https://www.tiktok.com/@infiniteaperturee" target="_blank" rel="noopener noreferrer">TikTok ↗</a></div></div></article>
@@ -287,11 +299,11 @@
     <section class="donghua-carousel" id="donghua-carousel" aria-labelledby="watch-title">
       <p class="stub-note">Loading the latest donghua and community videos…</p>
     </section>
-    <section class="editorial-reader" aria-labelledby="ed-reader-title"><div class="reader-promo-art" role="img" aria-label="Gu Zhen Ren cover artwork"></div><div class="reader-promo-copy"><h2 id="ed-reader-title">The<br><em>reader.</em></h2><p>Read with your preferred settings.</p><div class="editorial-actions"><a class="ed-button ed-button-light" href="/reader/">Enter the reader →</a><a class="ed-text-link" href="/wiki/chapters/">Explore chapter guides →</a></div></div></section>
+    <section class="editorial-reader" aria-labelledby="ed-reader-title"><div class="reader-promo-art" role="img" aria-label="Bookworm Gu artwork by mc人祖"></div><a class="reader-promo-credit" href="/wiki/gallery-file-art-4dff79b85fa74993/">Bookworm Gu · Art: mc人祖</a><div class="reader-promo-copy"><h2 id="ed-reader-title">The<br><em>reader.</em></h2><p>Read with your preferred settings.</p><div class="editorial-actions"><a class="ed-button ed-button-light" href="/reader/">Enter the reader →</a><a class="ed-text-link" href="/wiki/chapters/">Explore chapter guides →</a></div></div></section>
   </div>
 
   <section class="home-visual-shelf" aria-labelledby="visual-shelf-title">
-    <div class="home-visual-heading"><div><span class="home-visual-kicker">THE ENCYCLOPEDIA · CHAPTERS 1–11</span><h2 id="visual-shelf-title">Explore the Gu World</h2></div><a href="#discover">BROWSE THE INDEX <span aria-hidden="true">→</span></a></div>
+    <div class="home-visual-heading"><div><span class="home-visual-kicker">THE ENCYCLOPEDIA · CHAPTERS 1–12</span><h2 id="visual-shelf-title">Explore the Gu World</h2></div><a href="#discover">BROWSE THE INDEX <span aria-hidden="true">→</span></a></div>
     <div class="home-shelf-controls"><p class="home-visual-intro">Characters, Gu and places from the opening chapters</p><div class="shelf-arrows" aria-label="Browse featured articles"><button type="button" data-shelf-dir="-1" aria-label="Scroll featured articles left">←</button><button type="button" data-shelf-dir="1" aria-label="Scroll featured articles right">→</button></div></div>
     <div class="home-shelf-frame"><div class="shelf-drag-hint" aria-hidden="true">‹ &nbsp; Drag &nbsp; ›</div><div class="home-visual-grid" id="home-visual-grid" tabindex="0" aria-label="Featured encyclopedia articles, scroll horizontally">
       <a class="home-visual-card" href="/wiki/fang-yuan"><span class="home-visual-image"><img src="/assets/inline/liu-guanyi-fang-yuan.webp" alt="" loading="lazy"><span class="home-image-credit">Art: Liu Guanyi</span></span><strong>Fang Yuan</strong><small>Character · Gu Yue Clan</small></a>
@@ -355,6 +367,7 @@
       <a href="/wiki/chapter-5"><span>05</span><strong>Ren Zu’s Three Gu, Hope Opens the Aperture</strong></a>
       <a href="/wiki/chapter-8"><span>08</span><strong>Things Remain, People Have Changed</strong></a>
       <a href="/wiki/chapter-11"><span>11</span><strong>Nothing but a Honey Trap</strong></a>
+      <a href="/wiki/chapter-12"><span>12</span><strong>The Fragrance of Green Bamboo Wine, a Gu Master Flaunts His Power</strong></a>
     </div>
   </section>
 
@@ -363,7 +376,7 @@
       <div class="tg-mainpage-browse-header">
         <div>
           <h2>Discover the Gu Zhen Ren Encyclopedia</h2>
-          <div class="tg-caption" id="browse-stats">11 chapters typeset of 2,334 · 44 parables of Ren Zu in the companion scripture</div>
+          <div class="tg-caption" id="browse-stats">12 chapters typeset of 2,334 · 44 parables of Ren Zu in the companion scripture</div>
         </div>
         <div class="tg-button tg-button--secondary"><a href="#" id="random-article" title="Random article">Random article</a></div>
       </div>
@@ -386,7 +399,7 @@
         <div class="dir-sec"><h3>Events</h3><p><a href="/wiki/timeline">Opening on Qing Mao Mountain</a> · <a href="/wiki/spring-autumn-cicada">The Spring Autumn Cicada</a> · <a href="/wiki/aperture-opening-ceremony">Aperture Opening Ceremony</a></p></div>
       </div>
 
-      <p class="settings-link">[ <a href="#main" title="Main page settings">settings</a> ]</p>
+      <p class="settings-link"><button type="button" id="home-settings" aria-label="Appearance settings">⚙ Appearance settings</button></p>
     </div>
   </div>
 
@@ -407,10 +420,10 @@
 <!-- ================================================= ARTICLE VIEW ================================================= -->
 <div class="wiki-view" id="wiki-view" hidden>
   <header class="wiki-topbar" id="wiki-topbar">
-    <a class="wiki-topbar-home" href="#main" aria-label="Back to the main page"><span class="wiki-topbar-logo" id="wiki-topbar-logo"></span></a>
+    <a class="wiki-topbar-home" href="/" aria-label="Back to the main page"><span class="wiki-topbar-logo" id="wiki-topbar-logo"></span></a>
     <span class="wiki-topbar-title" id="wiki-topbar-title" aria-hidden="true"></span>
   </header>
-  <div class="wiki-crumb" id="wiki-crumb" hidden><a href="#main">← Main Page</a><span>·</span><span id="crumb-here">Article</span></div>
+  <div class="wiki-crumb" id="wiki-crumb" hidden><a href="/">← Main Page</a><span>·</span><span id="crumb-here">Article</span></div>
   <div class="wiki-hero" id="wiki-hero">
     <div class="wiki-hero-inner">
       <h1 id="wiki-title">Article</h1>
@@ -424,18 +437,26 @@
   <div class="wiki-cols">
     <article class="wiki-article" id="wiki-article"></article>
     <section class="profile-panel" id="profile-panel" aria-label="Your account" hidden>
+  <div class="signup-welcome"><div><span>THE GU ZHEN REN ENCYCLOPEDIA</span><h2>Every journey<br>begins here.</h2><p>Join readers exploring the world of Gu Zhen Ren. Share ideas, join discussions and make your mark.</p></div><a href="/wiki/gallery-file-art-ec41e07d2713eb1d/">Artwork: 琼楼魔尊 ↗</a></div>
   <div class="profile-panel-intro"><div class="account-avatar" id="profile-avatar" aria-hidden="true">G</div><div><span class="profile-panel-kicker">YOUR ACCOUNT</span><h1 id="profile-name">Your account</h1><p id="profile-description">Checking your sign-in…</p></div><button class="profile-edit-shortcut" id="profile-open-edit" type="button" hidden>Edit profile</button></div>
-  <div class="profile-panel-actions"><div id="profile-signup-info" hidden><span class="account-auth-kicker">YOUR PLACE IN THE COMMUNITY</span><h2>Sign in or create an account</h2><p>Join discussions, save pages, and make this space your own.</p><p class="account-policy">By continuing, you agree to our <a href="/wiki/terms-of-service/">Terms of Service</a> and <a href="/wiki/privacy/">Privacy Policy</a>.</p></div><button id="profile-auth" type="button" disabled>Connecting…</button><p id="profile-status" role="status" aria-live="polite"></p>
-    <section id="profile-email-auth" class="profile-email-auth" hidden aria-label="Email account"><h2>Or continue with email</h2><p class="profile-email-notice">Email sign-up and password recovery are being set up. Please use Google for now.</p><nav aria-label="Email account options"><button type="button" data-email-mode="signin" aria-pressed="true">Sign in</button><button type="button" data-email-mode="signup" aria-pressed="false">Sign up</button><button type="button" data-email-mode="forgot" aria-pressed="false">Forgot password?</button></nav><form id="profile-email-form"><label for="profile-email">Email address</label><input id="profile-email" type="email" autocomplete="email" maxlength="254" required><div id="profile-email-password-fields"><label for="profile-email-password">Password</label><input id="profile-email-password" type="password" autocomplete="current-password" required><small id="profile-email-password-help" hidden>Use at least 8 characters.</small></div><button id="profile-email-submit" type="submit">Sign in with email</button><p id="profile-email-status" role="status" aria-live="polite"></p></form></section>
-    <section id="profile-password-recovery" class="profile-email-auth" hidden aria-label="Set a new password"><h2>Set a new password</h2><p>Choose a new password for this account.</p><form id="profile-recovery-form"><label for="profile-new-password">New password</label><input id="profile-new-password" type="password" autocomplete="new-password" minlength="8" required><small>Use at least 8 characters.</small><button id="profile-recovery-submit" type="submit">Save new password</button><p id="profile-recovery-status" role="status" aria-live="polite"></p></form></section>
+  <div class="profile-panel-actions"><div id="profile-signup-info" hidden><span class="account-auth-kicker">YOUR PLACE IN THE COMMUNITY</span><h2>Sign in or create an account</h2><p>Join discussions, save pages, and make this space your own.</p><p class="account-policy">By continuing, you agree to our <a href="/wiki/terms-of-service/">Terms of Service</a> and <a href="/wiki/privacy/">Privacy Policy</a>.</p></div><button id="profile-auth" type="button" disabled>Connecting…</button><a class="signup-route-link" href="/wiki/signup/">New here? Create an account →</a><p id="profile-status" role="status" aria-live="polite"></p>
+    <section id="profile-email-auth" class="profile-email-auth" hidden aria-label="Email account"><h2>Or continue with email</h2><p class="profile-email-notice">Email sign-up and password recovery are being set up. Please use Google for now.</p><nav aria-label="Email account options"><button type="button" data-email-mode="signin" aria-pressed="true">Sign in</button><button type="button" data-email-mode="signup" aria-pressed="false">Sign up</button><button type="button" data-email-mode="forgot" aria-pressed="false">Forgot password?</button></nav><form id="profile-email-form"><div id="profile-signup-fields" hidden><label for="profile-signup-display">Username / display name</label><input id="profile-signup-display" type="text" minlength="2" maxlength="80" autocomplete="nickname"><label for="profile-signup-first">Name <small>(optional)</small></label><input id="profile-signup-first" type="text" maxlength="80" autocomplete="given-name"><p>Your display name appears publicly with your posts. It is not required to be unique.</p></div><label for="profile-email">Email address</label><input id="profile-email" type="email" autocomplete="email" maxlength="254" required><div id="profile-email-password-fields"><label for="profile-email-password">Password</label><input id="profile-email-password" type="password" autocomplete="current-password" required><button type="button" class="password-visibility" data-password-target="profile-email-password" aria-pressed="false" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path class="eye-slash" d="M4 4 20 20" stroke="currentColor" stroke-width="1.8"/></svg><span>Show</span></button><small id="profile-email-password-help" hidden>Use at least 8 characters.</small></div><label id="profile-signup-agreement" hidden><input type="checkbox" id="profile-signup-terms"> I agree to the <a href="/wiki/terms-of-service/">Terms of Service</a> and <a href="/wiki/privacy/">Privacy Policy</a>.</label><button id="profile-email-submit" type="submit">Sign in with email</button><p id="profile-email-status" role="status" aria-live="polite"></p></form></section>
+    <section id="profile-password-recovery" class="profile-email-auth" hidden aria-label="Set a new password"><h2>Set a new password</h2><p>Choose a new password for this account.</p><form id="profile-recovery-form"><label for="profile-new-password">New password</label><input id="profile-new-password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="password-visibility" data-password-target="profile-new-password" aria-pressed="false" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path class="eye-slash" d="M4 4 20 20" stroke="currentColor" stroke-width="1.8"/></svg><span>Show</span></button><small>Use at least 8 characters.</small><button id="profile-recovery-submit" type="submit">Save new password</button><p id="profile-recovery-status" role="status" aria-live="polite"></p></form></section>
   </div>
+  <header class="account-tool-header" hidden><a href="/wiki/account/">← Your account</a><span>YOUR ACCOUNT</span><h1 id="account-tool-title"></h1><p id="account-tool-description"></p></header>
   <div class="profile-panel-links"><a href="/wiki/discussion-center/"><svg aria-hidden="true"><use href="#glyph-talk"/></svg><span><strong>Talk</strong><small>Discussion Center</small></span><span aria-hidden="true">↗</span></a>
     <button type="button" id="profile-preferences"><svg aria-hidden="true"><use href="#glyph-gear"/></svg><span><strong>Preferences</strong><small>Appearance on this device</small></span><span aria-hidden="true">↗</span></button>
     <div id="profile-member-links" hidden>
       <details class="profile-edit profile-edit-main" id="profile-edit"><summary>Edit profile <span>Change your name and image</span></summary><form id="profile-edit-form">
-        <div class="profile-image-editor"><div class="profile-image-preview" id="profile-image-preview" aria-hidden="true">G</div><div class="profile-image-fields"><label for="profile-image">Profile image</label><input id="profile-image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="profile-image-help"><small id="profile-image-help">JPG, PNG or WebP up to 5 MB. Your image is centre-cropped and resized to 256 × 256. Only you can see it for now.</small><button id="profile-image-remove" type="button" disabled>Remove saved image</button></div></div>
-        <label for="profile-display-name">Display name</label><input id="profile-display-name" maxlength="80" required><small>Posts currently use the name you enter when posting.</small><button id="profile-save" type="submit">Save</button><p id="profile-edit-status" role="status" aria-live="polite"></p>
+        <div class="profile-image-editor"><div class="profile-image-preview" id="profile-image-preview" aria-hidden="true">G</div><div class="profile-image-fields"><label for="profile-image">Profile image</label><input id="profile-image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="profile-image-help"><small id="profile-image-help">JPG, PNG or WebP up to 5 MB. Your image is centre-cropped and resized to 256 × 256. Your image stays private unless you choose to show it publicly.</small><button id="profile-image-remove" type="button" disabled>Remove saved image</button><label class="profile-avatar-public"><input id="profile-avatar-public" type="checkbox"> Show my profile image with my public comments and discussions</label></div></div>
+        <label for="profile-display-name">Display name</label><input id="profile-display-name" maxlength="80" required><small>Your profile name is used for your posts and comments.</small><button id="profile-save" type="submit">Save</button><p id="profile-edit-status" role="status" aria-live="polite"></p>
       </form></details>
+      <nav class="account-tool-cards" aria-label="Account tools">
+        <a href="/wiki/account-notifications/"><span class="account-tool-icon" aria-hidden="true">✦</span><span><strong>Notifications</strong><small>Updates on your activity</small></span><span aria-hidden="true">→</span></a>
+        <a href="/wiki/account-sandbox/"><span class="account-tool-icon" aria-hidden="true">✎</span><span><strong>Sandbox</strong><small>Your private writing space</small></span><span aria-hidden="true">→</span></a>
+        <a href="/wiki/account-watchlist/"><span class="account-tool-icon" aria-hidden="true">☆</span><span><strong>Watchlist</strong><small>Pages saved for later</small></span><span aria-hidden="true">→</span></a>
+        <a href="/wiki/account-contributions/"><span class="account-tool-icon" aria-hidden="true">▤</span><span><strong>Contributions</strong><small>Review your suggestions</small></span><span aria-hidden="true">→</span></a>
+      </nav>
       <details class="profile-edit" id="profile-notifications"><summary>Notifications</summary><p class="profile-tool-note">Edit suggestion decisions appear here. Other activity notifications are not yet available.</p><div id="profile-notification-items"></div><p id="profile-notification-status" role="status" aria-live="polite"></p></details>
       <details class="profile-edit" id="profile-sandbox"><summary>Sandbox</summary><form id="profile-sandbox-form"><label for="profile-sandbox-text">Private draft</label><small>Not public. Site operators may access stored data. Save before leaving.</small><textarea id="profile-sandbox-text" maxlength="20000" rows="7" disabled></textarea><button type="submit" disabled>Save draft</button><p id="profile-sandbox-status" role="status" aria-live="polite"></p></form></details>
       <details class="profile-edit" id="profile-watchlist"><summary>Watchlist</summary><p class="profile-tool-note">Save pages for later. Activity notifications are not available yet.</p><button id="profile-watch-current" type="button" disabled>Save previous page</button><div id="profile-watch-items"></div><p id="profile-watch-status" role="status" aria-live="polite"></p></details>
@@ -452,7 +473,7 @@
     <div class="inner">
       <div class="tg-footer-top">
         <a class="tg-footer-brandmark" href="/" aria-label="Gu Zhen Ren Encyclopedia">
-          <img class="tg-footer-seal-img" src="/assets/inline/gu-seal-icon.png" alt="" loading="lazy">
+          <img class="tg-footer-seal-img logo-light" src="/assets/inline/gu-seal-icon.png" alt="" loading="lazy"><img class="tg-footer-seal-img logo-dark" src="/assets/brand/gu-seal-dark.png" alt="" loading="lazy">
           <img class="tg-footer-brandmark-img logo-light" src="/assets/wordmark-light-4k.webp" alt="Gu Zhen Ren">
           <img class="tg-footer-brandmark-img logo-dark" src="/assets/wordmark-dark-4k.webp" alt="Gu Zhen Ren">
         </a>
@@ -503,7 +524,8 @@
       { n: 8, title: "Things Remain, People Have Changed" },
       { n: 9, title: "Drifting Further Apart" },
       { n: 10, title: "Heaven is Unpredictable, Refining Gu Comes with Its Own Hardships" },
-      { n: 11, title: "Nothing but a Honey Trap" }
+      { n: 11, title: "Nothing but a Honey Trap" },
+      { n: 12, title: "The Fragrance of Green Bamboo Wine, a Gu Master Flaunts His Power" }
     ]
   };
 </script>
@@ -686,16 +708,16 @@ window.OMNIARCH_ARTICLES = {
 };
 </script>
 
-<script src="/js/pending-queue.js?v=c568baf809"></script>
-<script src="/js/gallery-identity.js?v=314002db62"></script>
-<script src="/js/gallery-variants.js?v=4055cdc40a"></script>
-<script src="/js/gallery-data.js?v=3392967884"></script>
-<script src="/js/news-data.js?v=1"></script>
-<script src="/js/donghua-data.js?v=0b923d1e59"></script>
-<script src="/js/gallery.js?v=cda062b929"></script>
-<script src="/js/app.js?v=ea2e256cbd"></script>
-<script src="/js/community-config.js"></script>
-<script src="/js/community-comments.js"></script>
-<script src="/js/ui.js?v=01eafd2860"></script>
+<script defer src="/js/pending-queue.js?v=c568baf809"></script>
+<script defer src="/js/gallery-identity.js?v=314002db62"></script>
+<script defer src="/js/gallery-variants.js?v=4055cdc40a"></script>
+<script defer src="/js/gallery-data.js?v=3392967884"></script>
+<script defer src="/js/news-data.js?v=1"></script>
+<script defer src="/js/donghua-data.js?v=0b923d1e59"></script>
+<script defer src="/js/gallery.js?v=cda062b929"></script>
+<script defer src="/js/app.js?v=drawer-restore-20261115"></script>
+<script defer src="/js/community-config.js"></script>
+<script defer src="/js/community-comments.js"></script>
+<script defer src="/js/ui.js?v=01eafd2860"></script>
 </body>
 </html>

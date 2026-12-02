@@ -37,6 +37,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     6: "A chapter that looks ahead. Its title is a promise about what is to come, and the narrator asks you to hold on to the uncertainty it creates. Pay attention to who is planning and who is only reacting.",
     7: "The chapter introduces the idea of ranks and the inheritances passed down among masters. Watch how a legacy is set up and how the ranking system frames every ambition in the volume. The narrator treats the rules here as the rules the characters live by.",
     11: "The title is a warning about a lure: something that looks like a gift may be the bait. The narrator keeps the details close, so watch who offers help, and what each offer quietly asks in return.",
+    12: "At the inn, a costly jar of wine draws attention and tempers flare. Watch how status shapes the encounter, and how Fang Yuan responds.",
     8: "A chapter about change, and about the people who remain. The narrator asks you to read the quiet moments as closely as the dramatic ones, because the shifts here are gradual and easy to miss.",
     9: "The title gives the tone away: relationships are pulling apart. The narrator keeps the focus on the spaces between characters, so read the silences and the distances as closely as the lines they speak.",
     10: "The title is a warning in itself: heaven does not behave predictably, and refining Gu is hard work that costs something at every step. The narrator asks you to watch what each choice demands, and to read the effort as closely as the outcome that the chapter lets you guess at."
@@ -53,7 +54,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     8:'The students visit the Gu chamber to select their first Gu. Fang Yuan continues spending on wine for his search while Fang Zheng adjusts to his new status and struggles with the changing balance between the brothers (Ch. 8).',
     9:'Their aunt and uncle favour Fang Zheng, giving him resources and drawing him closer to the household. Their conversation reveals their concern over the brothers’ inheritance, while Fang Yuan’s distance from the family grows (Ch. 9).',
     10:'With his search delayed by rain, Fang Yuan begins refining the Moonlight Gu. The effort shows how aptitude and primeval stones affect refinement: his Grade C reserves and limited money put him at a disadvantage in the academy’s contest. Shen Cui arrives at his door as the rain eases (Ch. 10).',
-    11:'Fang Yuan recognises Shen Cui’s visit as a trap and confronts her before leaving the household. At the inn he weighs the cost of refining Gu against his dwindling stones and decides to continue searching for the Liquor Worm and the Flower-Wine Monk’s inheritance (Ch. 11).'
+    11:'Fang Yuan recognises Shen Cui’s visit as a trap and confronts her before leaving the household. At the inn he weighs the cost of refining Gu against his dwindling stones and decides to continue searching for the Liquor Worm and the Flower-Wine Monk’s inheritance (Ch. 11).',
+    12:'At the inn, a Gu Master named Jiang Ya humiliates a group of hunters over an expensive jar of Green Bamboo Wine. Fang Yuan orders the same wine despite Jiang Ya’s warning, revealing his own status before leaving with the jar (Ch. 12).'
   };
 
   /* ---- generate chapter articles + chapter index from the ledger ---- */
@@ -121,6 +123,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   // Private account tools have their own route, not a popover.
   A.account={t:'Your account',k:'Index',index:'account',b:['Manage your account and community tools.'],ib:[],see:[],cat:[]};
+  A.signup={t:'Create an account',k:'Index',index:'account',b:['Join the Gu Zhen Ren community.'],ib:[],see:[],cat:[]};
+  ['notifications','sandbox','watchlist','contributions'].forEach(function(name){A['account-'+name]={t:name.charAt(0).toUpperCase()+name.slice(1),k:'Index',index:'account',b:['Your private account tools.'],ib:[],see:[],cat:[]};});
+  function isAccountRoute(slug){return slug==='account'||slug==='signup'||/^account-(notifications|sandbox|watchlist|contributions)$/.test(slug);}
 
   // Community profiles are registered before export so each has a real, shareable route.
   var COMMUNITY_PROFILES = {
@@ -364,7 +369,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var dims=n.coverDimensions||[], imageSize=dims.length===2?' width="'+esc(dims[0])+'" height="'+esc(dims[1])+'"':'';
     var coverClass=n.coverLayout==='square'?' news-cover--square':'';
     return '<article class="news-article">'
-      +'<header class="news-article-head">'+newsTagChips(n.tags)+'<h1 class="news-article-title">'+esc(n.title)+'</h1>'
+      +'<header class="news-article-head">'+newsTagChips(n.tags)
       +(n.dek?'<p class="news-dek">'+esc(n.dek)+'</p>':'')+newsMetaHTML(n)+(n.spoiler?'<p class="news-spoiler">'+esc(n.spoiler)+'</p>':'')+'</header>'
       +(n.cover?'<figure class="news-cover'+coverClass+'"><div class="news-cover-frame"><img src="'+esc(n.cover)+'"'+imageSize+' alt="'+esc(n.coverCaption||n.coverCredit||n.title)+'" loading="lazy" decoding="async"></div>'
         +(n.coverCaption?'<figcaption>'+esc(n.coverCaption)+'</figcaption>':'')
@@ -460,7 +465,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var updatedLabel=updated && !isNaN(updated)?updated.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'recently';
     var featuredCredit=f.creator||f.channel||'纵横AIGC';
     return '<div class="editorial-heading"><div><h2 id="watch-title">Watch &amp; discover<span>.</span></h2></div></div><p class="editorial-disclaimer">Fan-made donghua and community videos, including The Omniarch’s picks. The Omniarch maintains this site’s worldbuilding reference, translation and lore write-ups; video creators are credited individually.</p>'
-      +'<div class="editorial-watch"><div class="watch-player" id="donghua-video"><img src="'+esc(f.thumbnail||'')+'" alt="" loading="lazy" onerror="this.hidden=true"><button type="button" id="play-donghua" data-video-id="'+esc(f.id)+'" aria-label="Play '+esc(f.title)+' on YouTube"><span aria-hidden="true">▶</span> Play episode</button></div><div class="watch-copy"><span class="editorial-kicker">LATEST EPISODE</span><h3>'+esc(f.title)+'</h3><p>Watch the latest fan-made episode. Animation by '+esc(featuredCredit)+'; contains AI-generated content.</p>'+(f.playlistUrl?'<div class="editorial-actions"><a class="ed-button ed-button-light" href="'+esc(f.playlistUrl)+'" target="_blank" rel="noopener noreferrer">View the playlist ↗</a></div>':'')+'<small>Spoilers beyond the first 11 chapters · Not an official adaptation</small></div><span class="watch-credit">Credit: '+esc(featuredCredit)+' · Fallback art: 轮回画室丶不修</span></div>'
+      +'<div class="editorial-watch"><div class="watch-player" id="donghua-video"><img src="'+esc(f.thumbnail||'')+'" alt="" loading="lazy" onerror="this.hidden=true"><button type="button" id="play-donghua" data-video-id="'+esc(f.id)+'" aria-label="Play '+esc(f.title)+' on YouTube"><span aria-hidden="true">▶</span> Play episode</button></div><div class="watch-copy"><span class="editorial-kicker">LATEST EPISODE</span><h3>'+esc(f.title)+'</h3><p>Watch the latest fan-made episode. Animation by '+esc(featuredCredit)+'; contains AI-generated content.</p>'+(f.playlistUrl?'<div class="editorial-actions"><a class="ed-button ed-button-light" href="'+esc(f.playlistUrl)+'" target="_blank" rel="noopener noreferrer">View the playlist ↗</a></div>':'')+'<small>Spoilers beyond the first 12 chapters · Not an official adaptation</small></div><span class="watch-credit">Credit: '+esc(featuredCredit)+' · Fallback art: 轮回画室丶不修</span></div>'
       +(cards?'<div class="donghua-track" tabindex="0" aria-label="More Gu Zhen Ren videos, scrollable"><div class="donghua-track-inner">'+cards+cards+'</div></div>':'')
       +(poolCount?'<div class="donghua-more"><a class="donghua-see-more" id="donghua-see-more" href="/wiki/videos/">See more <span aria-hidden="true">→</span></a></div>':'')
       +'<p class="donghua-carousel-note">Videos are independently produced; inclusion does not imply affiliation or endorsement. Last updated '+esc(updatedLabel)+'.</p>';
@@ -547,15 +552,20 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return '<aside class="infobox"><div class="ib-name">'+esc(a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
       +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
   }
+  // Build contents from what was actually rendered, rather than guessing which
+  // headings exist. IDs are local to the page and stable across rerenders.
   function sideHTML(a,slug){
-    var isArt = a.k!=='Index' && a.k!=='Category';
-    var toc = (isArt || a.index) ? [] : [['sec-overview','Overview']];
-    if(!isArt && a.ib&&a.ib.length) toc.push(['sec-details','Details']);
-    
-    if(slug==='volume-1') toc.push(['volume-story','Story so far'],['volume-ideas','Ideas to follow'],['volume-chapters','Chapter by chapter']);
-    if(/^chapter-\d+$/.test(slug)) toc.push(['chapter-summary','Chapter summary']);
-    if(a.see&&a.see.length) toc.push(['sec-see','See also']);
-    return (toc.length ? '<div class="side-box"><h4>Contents</h4><div class="toc">'+toc.map(function(t){return '<a href="#" data-sec="'+t[0]+'">'+t[1]+'<span class="caret">⌄</span></a>';}).join('')+'</div></div>' : '');
+    var scope=articleEl.querySelector('.news-article')||articleEl, items=[], used={};
+    var intro=scope.querySelector('.news-article-head, .lead');
+    if(intro){intro.id='article-overview';items.push({id:intro.id,label:'Overview',level:2});used[intro.id]=true;}
+    Array.prototype.forEach.call(scope.querySelectorAll('h2,h3'),function(heading){
+      if(heading.closest('.live-community,.community-comments,.profile-panel,.news-back'))return;
+      var label=heading.textContent.replace(/^[⌃⌄\s]+/,'').trim();if(!label)return;
+      var base=heading.id||'section-'+label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(base==='section-')base='section';
+      var id=base,i=2;while(used[id] || (document.getElementById(id) && document.getElementById(id)!==heading))id=base+'-'+i++;
+      heading.id=id;used[id]=true;items.push({id:id,label:label,level:heading.tagName==='H3'?3:2});
+    });
+    return items.length?'<nav class="side-box" aria-label="Contents"><a class="toc-top" href="#wiki-title" data-top="true">↑ Back to top</a><h4>Contents</h4><div class="toc">'+items.map(function(item){return '<a href="#'+esc(item.id)+'" data-sec="'+esc(item.id)+'"'+(item.level===3?' class="toc-sub"':'')+'>'+esc(item.label)+'</a>';}).join('')+'</div></nav>':'';
   }
 
   function talkHTML(a,slug){
@@ -650,7 +660,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     ];
     var title=slug==='privacy'?'Privacy Policy':slug==='terms-of-service'?'Terms of Service':'About the Encyclopedia';
     var intro=slug==='privacy'?'How this site uses browser storage and connects to other services.':slug==='terms-of-service'?'Guidelines for using the encyclopedia and its community.':'A guide to the story, its world and the community around it.';
-    return '<div class="info-page"><div class="info-heading"><span>GU ZHEN REN ENCYCLOPEDIA / INFORMATION</span><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></div><div class="info-layout"><nav class="info-toc" aria-label="On this page"><strong>ON THIS PAGE</strong>'+sections.map(function(x){return '<a href="#'+x[0]+'">'+esc(x[1])+'</a>';}).join('')+'</nav><div class="info-content">'+sections.map(function(x){return '<section id="'+x[0]+'"><h2>'+esc(x[1])+'</h2>'+x[2].map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+((x[0]==='privacy-contact'||x[0]==='get-in-touch'||x[0]==='terms-contact')?'<a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noopener noreferrer">Contact via Discord ↗</a>':'')+'</section>';}).join('')+'<div class="info-more"><a href="/wiki/'+(slug==='privacy'?'about':'privacy')+'/">'+(slug==='privacy'?'About the encyclopedia':'Privacy policy')+' →</a><a href="/wiki/contents/">Encyclopedia index →</a></div></div></div></div>';
+    return '<div class="info-page"><div class="info-heading"><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></div><div class="info-layout"><nav class="info-toc" aria-label="On this page"><strong>ON THIS PAGE</strong>'+sections.map(function(x){return '<a href="#'+x[0]+'">'+esc(x[1])+'</a>';}).join('')+'</nav><div class="info-content">'+sections.map(function(x){return '<section id="'+x[0]+'"><h2>'+esc(x[1])+'</h2>'+x[2].map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+((x[0]==='privacy-contact'||x[0]==='get-in-touch'||x[0]==='terms-contact')?'<a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noopener noreferrer">Contact via Discord ↗</a>':'')+'</section>';}).join('')+'<div class="info-more"><a href="/wiki/'+(slug==='privacy'?'about':'privacy')+'/">'+(slug==='privacy'?'About the encyclopedia':'Privacy policy')+' →</a><a href="/wiki/contents/">Encyclopedia index →</a></div></div></div></div>';
   }
 
   function render(slug){
@@ -678,7 +688,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
     var html='';
-    if(!talk && slug==='account'){articleEl.innerHTML='';sideEl.innerHTML='';retrievedEl.innerHTML='';return true;}
+    if(!talk && isAccountRoute(slug)){articleEl.innerHTML='';sideEl.innerHTML='';retrievedEl.innerHTML='';return true;}
     if(!talk && (slug==='about' || slug==='privacy' || slug==='terms-of-service')){
       articleEl.innerHTML=informationHTML(slug);sideEl.innerHTML='';retrievedEl.innerHTML='';updateInformationNavigation();return true;
     }
@@ -710,12 +720,13 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       else if(a.index && (slug==='gallery' || a.index==='art-library')) html += portalHTML(slug,a);
       else if(a.index) html += '<h2 class="sec" id="sec-portal"><span class="caret">⌃</span>Explore</h2><div class="sec-body">'+portalHTML(slug,a)+'</div>';
       if(slug==='volume-1'){
-        html += '<div class="volume-guide"><p class="guide-status"><strong>In progress · Chapters 1–11</strong><br>This guide covers only the chapters currently published in the reader, not the completed volume. The sections below contain spoilers through Chapter 11.</p><div class="volume-guide-actions"><a href="/reader/">Open the reader →</a><a href="/wiki/chapters/">Browse chapter guides →</a></div>';
+        html += '<div class="volume-guide"><p class="guide-status"><strong>In progress · Chapters 1–12</strong><br>This guide covers only the chapters currently published in the reader, not the completed volume. The sections below contain spoilers through Chapter 12.</p><div class="volume-guide-actions"><a href="/reader/">Open the reader →</a><a href="/wiki/chapters/">Browse chapter guides →</a></div>';
         var volumeSections=[
           ['Return to Qing Mao Mountain','Fang Yuan is besieged over the Spring Autumn Cicada, then finds himself five hundred years in the past. The clan is preparing to test its youths, while his memories give him a very different view of the village and his family (Ch. 1, Ch. 2, Ch. 3).'],
           ['The opening ceremony','The clan’s hopes are fixed on its next generation of Gu Masters. Fang Yuan opens his aperture with Grade C aptitude, while Fang Zheng discovers Grade A aptitude and becomes the focus of the clan leaders’ attention (Ch. 4, Ch. 5, Ch. 6).'],
           ['The academy and an inheritance','The students learn the fundamentals of cultivation and must refine a vital Gu. Fang Yuan is drawn instead to the Liquor Worm and the hidden inheritance connected to the Flower-Wine Monk, even as he takes a Moonlight Gu (Ch. 7, Ch. 8).'],
-          ['Family, resources and ambition','Fang Zheng’s rise changes his position within the household. Meanwhile Fang Yuan confronts the costs of cultivation: aptitude affects his primeval essence, and refining Gu consumes stones he can scarcely spare. He leaves the household and continues his search (Ch. 9, Ch. 10, Ch. 11).']
+          ['Family, resources and ambition','Fang Zheng’s rise changes his position within the household. Meanwhile Fang Yuan confronts the costs of cultivation: aptitude affects his primeval essence, and refining Gu consumes stones he can scarcely spare. He leaves the household and continues his search (Ch. 9, Ch. 10, Ch. 11).'],
+          ['An encounter at the inn','Fang Yuan watches Jiang Ya intimidate hunters over Green Bamboo Wine, then orders a jar himself. The encounter reveals the gulf in power between Gu Masters and mortals (Ch. 12).']
         ];
         html += volumeSections.map(function(x,i){return '<section'+(i===0?' id="volume-story"':'')+'><h2>'+esc(x[0])+'</h2><p>'+chapterRefs(x[1])+'</p></section>';}).join('');
         html += '<section id="volume-ideas"><h2>Ideas to follow</h2><p>The opening chapters contrast public expectations with personal ambition: the clan measures promise through aptitude, while Fang Yuan’s long experience shapes a different idea of opportunity. The brothers’ changing treatment also shows how resources and status shape family relationships (Ch. 3, Ch. 6, Ch. 9, Ch. 10).</p></section>'.replace(/Ch\. (\d+)/g,function(m,n){return chapterRefs(m);});
@@ -751,6 +762,13 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
   var infoScrollPending=false;
   function requestInformationNavigation(){if(infoScrollPending)return;infoScrollPending=true;requestAnimationFrame(function(){infoScrollPending=false;updateInformationNavigation();});}
+  function updateArticleNavigation(){
+    var links=sideEl.querySelectorAll('.toc a[data-sec]');if(!links.length||wikiView.hidden)return;
+    var current=null,line=Math.max(100,window.innerHeight*.25);links.forEach(function(link){var target=document.getElementById(link.getAttribute('data-sec'));if(target&&target.getBoundingClientRect().top<=line)current=link;});
+    if(!current)current=links[0];links.forEach(function(link){if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+  }
+  var articleScrollPending=false;function requestArticleNavigation(){if(articleScrollPending)return;articleScrollPending=true;requestAnimationFrame(function(){articleScrollPending=false;updateArticleNavigation();});}
+  window.addEventListener('scroll',requestArticleNavigation,{passive:true});window.addEventListener('resize',requestArticleNavigation,{passive:true});window.addEventListener('route',requestArticleNavigation);
   window.addEventListener('scroll',requestInformationNavigation,{passive:true});
   window.addEventListener('resize',requestInformationNavigation,{passive:true});
   window.addEventListener('route',requestInformationNavigation);
@@ -772,7 +790,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var b=e.target.closest('#page-tools a[data-act]'); if(!b) return; e.preventDefault();
     var act=b.getAttribute('data-act');
     if(act==='share') shareLink(location.href, b.querySelector('.lbl'));
-    if(act==='talk') goTo('/wiki/discussion-center/?topic='+encodeURIComponent(curSlug));
+    if(act==='talk') goTo('/wiki/discussion-center/');
     if(act==='search') toggleSearch();
   });
 
@@ -793,7 +811,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var caret=e.target.closest('h2.sec .caret');
     if(caret){ caret.parentElement.classList.toggle('collapsed'); e.preventDefault(); return; }
     var t=e.target.closest('a[data-sec]');
-    if(t){ e.preventDefault(); var el=document.getElementById(t.getAttribute('data-sec')); if(el) el.scrollIntoView({behavior:'smooth'}); }
+    if(t){ e.preventDefault(); var el=document.getElementById(t.getAttribute('data-sec')); if(el){if(el.classList.contains('collapsed'))el.classList.remove('collapsed');el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});} }
+    var top=e.target.closest('[data-top]');if(top){e.preventDefault();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
   });
 
   var BASE_TITLE='Gu Zhen Ren Encyclopedia | Reverend Insanity';
@@ -809,6 +828,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     c.setAttribute('href','https://www.reverendinsanity.com.ng/wiki/'+slug);
   }
   function route(){
+    // Preserve old account section links while giving each tool its own page.
+    var oldSection=location.pathname.match(/^\/wiki\/account\/?$/)&&new URLSearchParams(location.search).get('section');
+    if(/^(notifications|sandbox|watchlist|contributions)$/.test(oldSection||'')){var params=new URLSearchParams(location.search);params.delete('section');history.replaceState(history.state,'','/wiki/account-'+oldSection+'/'+(params.toString()?'?'+params.toString():'')+location.hash);}
     // Preserve old Images links (including browser history and query/fragment)
     // while keeping Gallery as the address shown to visitors.
     var galleryPath=location.pathname.replace(/^\/wiki\/images(?=-|\/|$)/, '/wiki/gallery');
@@ -822,9 +844,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(slug!==curSlug) routeMode='article';
       if(render(slug)){
         setPageMeta(slug);
-        mainView.hidden = true; wikiView.hidden = false; setSkipTarget(wikiView);
-        wikiView.classList.toggle('is-account', slug==='account' && routeMode!=='talk');
-        document.getElementById('profile-panel').hidden=slug!=='account' || routeMode==='talk';
+        mainView.hidden = true; wikiView.hidden = false; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(wikiView);
+        wikiView.classList.toggle('is-account', isAccountRoute(slug) && routeMode!=='talk');
+        document.getElementById('profile-panel').hidden=!isAccountRoute(slug) || routeMode==='talk';
         wikiView.classList.toggle('wide', (A[slug].k==='Index' || A[slug].k==='Category') && A[slug].k!=='Article');
         wikiView.classList.toggle('is-index', A[slug].k==='Index' && A[slug].index!=='news-portal');
         wikiView.classList.toggle('is-news-portal', A[slug].index==='news-portal');
@@ -837,7 +859,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }
     document.title=BASE_TITLE;
     document.getElementById('profile-panel').hidden=true; wikiView.classList.remove('is-account');
-    mainView.hidden = false; wikiView.hidden = true; setSkipTarget(mainView);
+    mainView.hidden = false; wikiView.hidden = true; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(mainView);
     window.dispatchEvent(new Event('resize'));
     if(h==='#main') window.scrollTo(0,0);
   }
@@ -939,9 +961,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   /* ---- drawer (right side) ---- */
   var drawer=document.getElementById('drawer');
-  function setDrawer(open){ drawer.classList.toggle('open', open); }
   var menuBtn=document.getElementById('rail-menu');
-  if(menuBtn) menuBtn.addEventListener('click', function(){ setDrawer(false); goTo('/wiki/menu/'); window.scrollTo(0,0); });
+  function setDrawer(open){ drawer.classList.toggle('open', open); if(menuBtn) menuBtn.setAttribute('aria-expanded', String(open)); }
+  if(menuBtn) menuBtn.addEventListener('click', function(){ setDrawer(!drawer.classList.contains('open')); });
   var dclose=document.getElementById('drawer-close');
   if(dclose) dclose.addEventListener('click', function(){ setDrawer(false); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') setDrawer(false); });
