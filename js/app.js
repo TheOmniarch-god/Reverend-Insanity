@@ -529,6 +529,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var kind=a.index, keys=indexKeys(kind).filter(function(k){return k!==slug;});
     if(!keys.length && a.see) keys=a.see.filter(function(k){return k!==slug && A[k];});
     var tabs=portalTabs(slug);
+    if(slug==='gu')tabs+='<section class="gu-introduction"><h2>What are Gu?</h2><p>Gu are living beings with wills of their own. Gu Masters refine them with primeval essence (Chapter 10).</p><a href="/wiki/gu-worm/">Read the Gu article →</a></section>';
     if(!keys.length) return tabs+(PORTAL_CATS[slug]?catBoxes(slug):'');
     var gridKeys = keys.filter(function(k){return A[k].img;});
     var grid = gridKeys.length ? '<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'+gridKeys.map(function(k){return '<a href="/wiki/'+k+'"><div class="sq" style="background-image:url(\''+A[k].img+'\')"></div><div class="lb">'+esc(A[k].t)+'</div></a>';}).join('')+'</div>' : '';
