@@ -327,10 +327,10 @@ def _themed_backdrop(theme):
     # fade below, so the whole backdrop recedes a touch and the (bold) text
     # and brand mark read clearly over it everywhere, not just lower down.
     img = Image.blend(img, Image.new('RGB', img.size, a['surface']), 0.14)
-    # Reach full page-background colour a bit sooner than before, so the now
-    # larger text block has a clean, legible field to sit on from higher up
-    # the card rather than crowding the very bottom edge.
-    stops = [(0.0, 95), (0.30, 170), (0.56, 255), (1.0, 255)]
+    # Reach full page-background colour sooner still, so the now
+    # considerably larger text block has a clean, legible field to sit on
+    # from well up the card rather than crowding the bottom edge.
+    stops = [(0.0, 95), (0.24, 170), (0.44, 255), (1.0, 255)]
     return vertical_fade(img, a['surface'], stops)
 
 
@@ -344,38 +344,41 @@ def _apply_default_overlay(img, theme, with_ring=False):
     cx = CARD_W / 2
 
     kicker = 'GU ZHEN REN ENCYCLOPEDIA'
-    kf = F.sans_bold(21)
-    draw_mixed_line_centered(draw, cx, 316, kicker, kf, kf, a['kicker_color'], letter_spacing=3)
+    kf = F.sans_bold(25)
+    draw_mixed_line_centered(draw, cx, 254, kicker, kf, kf, a['kicker_color'], letter_spacing=4)
 
     # The real site wordmark (same graphic the live homepage header uses),
     # not a retyped approximation — this is the "logo, live-site style" look.
-    # Sized up again so the whole information block reads as a bold, deliberate
-    # headline rather than a small cluster of text floating in the card.
+    # Sized up substantially again so the whole information block reads as a
+    # bold, dominant headline rather than a small cluster of text.
     wordmark = Image.open(os.path.join(ROOT, 'assets', a['wordmark_name'])).convert('RGBA')
-    wm_w = 430
+    wm_w = 500
     wm_h = round(wordmark.height * (wm_w / wordmark.width))
     wordmark = wordmark.resize((wm_w, wm_h), Image.LANCZOS)
     wm_x = round(cx - wm_w / 2)
-    wm_y = 350
+    wm_y = 294
     img.paste(wordmark, (wm_x, wm_y), wordmark)
 
+    # The tagline is the one line that can collide with the corner seal if it
+    # grows too wide, so it stays close to its prior size while everything
+    # else around it scales up.
     phrase = 'Man is the spirit of all things; Gu are the true essence of Heaven and Earth.'
     pf = F.sans_bold(21)
     pw = draw.textlength(phrase, font=pf)
-    draw.text((cx - pw / 2, wm_y + wm_h + 16), phrase, font=pf, fill=a['body_color'])
+    draw.text((cx - pw / 2, wm_y + wm_h + 18), phrase, font=pf, fill=a['body_color'])
 
-    # A large, slanted brand mark anchored in the corner — big enough to read
-    # as a deliberate seal of authenticity, but pushed far enough into the
-    # corner (and partly bleeding off the edge, like a wax stamp) that it
-    # stays clear of the centred title/tagline above it.
-    paste_hero_seal(img, CARD_W - 108, CARD_H - 93, 150, with_ring=with_ring,
+    # A large, slanted brand mark anchored in the corner — bigger again, and
+    # pushed even further into the corner (and bleeding further off the
+    # edge, like a wax stamp) so its larger nominal size doesn't creep into
+    # the centred title/tagline above it.
+    paste_hero_seal(img, CARD_W - 98, CARD_H - 86, 190, with_ring=with_ring,
                      seal_path=a['seal_path'], ring_color=a['ring_color'])
     draw = ImageDraw.Draw(img)
 
     domain = 'reverendinsanity.com.ng'
-    df = F.sans_bold(20)
+    df = F.sans_bold(24)
     dw = draw.textlength(domain, font=df)
-    draw.text((cx - dw / 2, CARD_H - 32), domain, font=df, fill=a['domain_color'])
+    draw.text((cx - dw / 2, wm_y + wm_h + 18 + 32), domain, font=df, fill=a['domain_color'])
     return img.convert('RGB')
 
 
