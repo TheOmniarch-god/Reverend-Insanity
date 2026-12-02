@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import published chapter prose from locally downloaded reader HTML.
 
-Usage: python3 scripts/import-reader-chapters.py /path/to/reader-html
+Usage: python3 scripts/import-reader-chapters.py /path/to/reader-html SOURCE_REVISION
 Source: TheOmniarch-god/ri-public-site; download the published chapter-N.html
 files separately. Only prose paragraphs and emphasis are copied. Interactive
 art controls remain on the original reader, which stays linked from each page.
@@ -74,8 +74,13 @@ class ProseParser(HTMLParser):
 
 def main():
     directory = Path(sys.argv[1])
+    if len(sys.argv) != 3:
+        raise SystemExit('Supply the downloaded chapter directory and its source commit SHA')
+    revision = sys.argv[2]
+    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise SystemExit('Source revision must be a full commit SHA')
     chapters = []
-    for n in range(1, 12):
+    for n in range(1, 13):
         source = (directory / f'chapter-{n}.html').read_text(encoding='utf8')
         parser = ProseParser()
         parser.feed(source)
@@ -84,7 +89,7 @@ def main():
             raise SystemExit(f'chapter {n}: found {len(parser.rows)} paragraphs, expected {expected}')
         chapters.append({'number': n, 'title': parser.title.strip(), 'paragraphs': parser.rows})
         print(f'chapter {n}: {len(parser.rows)} paragraphs')
-    payload = {'source': 'TheOmniarch-god/ri-public-site', 'revision': '18793eecd03fa537e6ad531f6849112b7f9819b2', 'chapters': chapters}
+    payload = {'source': 'TheOmniarch-god/ri-public-site', 'revision': revision, 'chapters': chapters}
     (ROOT / 'reader/chapters.js').write_text('window.READER_DATA = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf8')
 
 if __name__ == '__main__':
