@@ -123,6 +123,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   // Private account tools have their own route, not a popover.
   A.account={t:'Your account',k:'Index',index:'account',b:['Manage your account and community tools.'],ib:[],see:[],cat:[]};
+  A.signup={t:'Create an account',k:'Index',index:'account',b:['Join the Gu Zhen Ren community.'],ib:[],see:[],cat:[]};
 
   // Community profiles are registered before export so each has a real, shareable route.
   var COMMUNITY_PROFILES = {
@@ -676,7 +677,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
     var html='';
-    if(!talk && slug==='account'){articleEl.innerHTML='';sideEl.innerHTML='';retrievedEl.innerHTML='';return true;}
+    if(!talk && (slug==='account'||slug==='signup')){articleEl.innerHTML='';sideEl.innerHTML='';retrievedEl.innerHTML='';return true;}
     if(!talk && (slug==='about' || slug==='privacy' || slug==='terms-of-service')){
       articleEl.innerHTML=informationHTML(slug);sideEl.innerHTML='';retrievedEl.innerHTML='';updateInformationNavigation();return true;
     }
@@ -822,8 +823,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(render(slug)){
         setPageMeta(slug);
         mainView.hidden = true; wikiView.hidden = false; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(wikiView);
-        wikiView.classList.toggle('is-account', slug==='account' && routeMode!=='talk');
-        document.getElementById('profile-panel').hidden=slug!=='account' || routeMode==='talk';
+        wikiView.classList.toggle('is-account', (slug==='account'||slug==='signup') && routeMode!=='talk');
+        document.getElementById('profile-panel').hidden=(slug!=='account' && slug!=='signup') || routeMode==='talk';
         wikiView.classList.toggle('wide', (A[slug].k==='Index' || A[slug].k==='Category') && A[slug].k!=='Article');
         wikiView.classList.toggle('is-index', A[slug].k==='Index' && A[slug].index!=='news-portal');
         wikiView.classList.toggle('is-news-portal', A[slug].index==='news-portal');
