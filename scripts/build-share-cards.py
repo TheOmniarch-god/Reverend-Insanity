@@ -327,7 +327,10 @@ def _themed_backdrop(theme):
     # fade below, so the whole backdrop recedes a touch and the (bold) text
     # and brand mark read clearly over it everywhere, not just lower down.
     img = Image.blend(img, Image.new('RGB', img.size, a['surface']), 0.14)
-    stops = [(0.0, 95), (0.38, 165), (0.68, 255), (1.0, 255)]
+    # Reach full page-background colour a bit sooner than before, so the now
+    # larger text block has a clean, legible field to sit on from higher up
+    # the card rather than crowding the very bottom edge.
+    stops = [(0.0, 95), (0.30, 170), (0.56, 255), (1.0, 255)]
     return vertical_fade(img, a['surface'], stops)
 
 
@@ -341,25 +344,25 @@ def _apply_default_overlay(img, theme, with_ring=False):
     cx = CARD_W / 2
 
     kicker = 'GU ZHEN REN ENCYCLOPEDIA'
-    kf = F.sans_bold(17)
-    draw_mixed_line_centered(draw, cx, 372, kicker, kf, kf, a['kicker_color'], letter_spacing=3)
+    kf = F.sans_bold(21)
+    draw_mixed_line_centered(draw, cx, 316, kicker, kf, kf, a['kicker_color'], letter_spacing=3)
 
     # The real site wordmark (same graphic the live homepage header uses),
     # not a retyped approximation — this is the "logo, live-site style" look.
-    # Sized up from earlier drafts so the card reads as a fuller, more
-    # deliberate composition rather than a small mark floating in cream.
+    # Sized up again so the whole information block reads as a bold, deliberate
+    # headline rather than a small cluster of text floating in the card.
     wordmark = Image.open(os.path.join(ROOT, 'assets', a['wordmark_name'])).convert('RGBA')
-    wm_w = 360
+    wm_w = 430
     wm_h = round(wordmark.height * (wm_w / wordmark.width))
     wordmark = wordmark.resize((wm_w, wm_h), Image.LANCZOS)
     wm_x = round(cx - wm_w / 2)
-    wm_y = 392
+    wm_y = 350
     img.paste(wordmark, (wm_x, wm_y), wordmark)
 
     phrase = 'Man is the spirit of all things; Gu are the true essence of Heaven and Earth.'
-    pf = F.sans_bold(17)
+    pf = F.sans_bold(21)
     pw = draw.textlength(phrase, font=pf)
-    draw.text((cx - pw / 2, wm_y + wm_h + 10), phrase, font=pf, fill=a['body_color'])
+    draw.text((cx - pw / 2, wm_y + wm_h + 16), phrase, font=pf, fill=a['body_color'])
 
     # A large, slanted brand mark anchored in the corner — big enough to read
     # as a deliberate seal of authenticity, but pushed far enough into the
@@ -370,9 +373,9 @@ def _apply_default_overlay(img, theme, with_ring=False):
     draw = ImageDraw.Draw(img)
 
     domain = 'reverendinsanity.com.ng'
-    df = F.sans_bold(17)
+    df = F.sans_bold(20)
     dw = draw.textlength(domain, font=df)
-    draw.text((cx - dw / 2, CARD_H - 36), domain, font=df, fill=a['domain_color'])
+    draw.text((cx - dw / 2, CARD_H - 32), domain, font=df, fill=a['domain_color'])
     return img.convert('RGB')
 
 
