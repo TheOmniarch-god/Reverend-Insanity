@@ -3735,6 +3735,19 @@ html[data-theme="dark"]{--tg-color-link:#e7bd6e}
 html[data-theme="dark"] .wiki-view .lead a,html[data-theme="dark"] .wiki-view .sec-body a,html[data-theme="dark"] .info-content a,html[data-theme="dark"] .info-toc a[aria-current="location"],html[data-theme="dark"] .news-card-category,html[data-theme="dark"] .news-byline{color:#e7bd6e!important}
 .gu-introduction{margin:1.5rem 0 2rem;padding:1.2rem 1.4rem;border-left:3px solid var(--tg-color-progressive);background:var(--tg-color-surface-1)}.gu-introduction h2{margin:0 0 .5rem}.gu-introduction p{line-height:1.7}.gu-introduction a{font-weight:600;color:var(--tg-color-link)}
 
+/* The light theme has its own red-and-paper footer; dark keeps its gold palette. */
+html:not([data-theme="dark"]) .tg-footer-plate{background:#efe0c6!important}
+html:not([data-theme="dark"]) .tg-footer-panel{background:linear-gradient(180deg,#efe0c6 0%,rgba(239,224,198,.3) 16%,rgba(47,14,12,.38) 48%,rgba(32,10,9,.5) 100%),url('/assets/inline/footer-blur-light.webp') center 40%/cover no-repeat!important}
+html:not([data-theme="dark"]) .tg-footer .footer-intro,html:not([data-theme="dark"]) .tg-footer-col a{color:#4a3a30!important}
+html:not([data-theme="dark"]) .tg-footer-col h4,html:not([data-theme="dark"]) .tg-footer-dedication b{color:#241a14!important}
+html:not([data-theme="dark"]) .tg-footer-col a:hover{color:#8e2622!important}
+html:not([data-theme="dark"]) .tg-footer-meta{color:#6b5a4c!important;border-color:rgba(58,43,34,.22)!important}
+html:not([data-theme="dark"]) .tg-footer-pill{background:#8e2622!important;border-color:#8e2622!important;color:#fff9ef!important}
+html:not([data-theme="dark"]) .tg-footer-pill:hover{background:#a12c2f!important}
+html:not([data-theme="dark"]) .tg-footer-pill.is-ghost{background:transparent!important;color:#77241f!important;border-color:rgba(142,38,34,.5)!important}
+html:not([data-theme="dark"]) .tg-footer-pill.is-ghost:hover{background:rgba(142,38,34,.09)!important}
+html:not([data-theme="dark"]) .tg-footer .logo-light{display:inline-block!important}
+html:not([data-theme="dark"]) .tg-footer .logo-dark{display:none!important}
 /* Keep the plate's left curve clear of the fixed desktop rail. Touch layouts
    move the rail to the bottom, so the plate remains full-width there. */
 @media(min-width:1025px) and (hover:hover){html .tg-footer-plate{margin-left:56px!important;width:calc(100% - 56px)!important}}
