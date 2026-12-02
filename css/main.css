@@ -229,8 +229,6 @@
   .dir-sec h3::before{content:"";width:0.4rem;height:0.4rem;flex:none;background:var(--tg-color-progressive);transform:rotate(45deg)}
   .dir-sec p{margin:0;font-size:var(--tg-font-size-small);line-height:1.75}
 
-  .settings-link{margin:0.75rem 0 0;font-size:var(--tg-font-size-x-small)}
-
   .meta-card{margin-top:1.5rem}
   .meta-card h4{margin:0 0 0.4rem;font-family:var(--tg-font-family-heading);font-size:var(--tg-font-size-small);font-weight:var(--tg-font-weight-semibold);color:var(--tg-color-quote)}
   .meta-card .chip{display:inline-block;border:var(--tg-border-base);background:var(--tg-color-surface-1);border-radius:var(--tg-border-radius-pill);padding:0.45rem 1.1rem;font-size:var(--tg-font-size-x-small)}
@@ -1488,7 +1486,6 @@ html[data-theme="dark"] .tg-card--discover{border-color:rgba(255,255,255,.14) !i
 .tg-card--discover .tg-card-content{padding:1.6rem 1.8rem 2rem !important}
 .tg-card--discover .tg-mainpage-browse-header h2{font-size:1.35rem !important;
   letter-spacing:0.01em !important}
-.tg-card--discover .settings-link{margin-top:1rem !important}
 
 /* Tile captions are set on the Gateway's one-line scale. At 14px, seven of the
    twelve labels overflowed the 141px of usable width inside a 173px tile and
@@ -3695,9 +3692,6 @@ html:not([data-theme="dark"]) .tg-footer-seal-img.logo-dark, html[data-theme="da
 
 /* Highlight art is a full-size accessible link, without covering its label. */
 .featured-article-image{position:relative}.featured-card-hit{position:absolute;inset:0;z-index:3}.featured-article-image:focus-within{outline:2px solid var(--tg-color-link);outline-offset:3px}
-.reader-promo-art{background-image:url('/assets/collection/art-4dff79b85fa74993.webp')}
-.reader-promo-credit{position:absolute;right:1.5rem;bottom:1rem;z-index:3;color:#fff!important;font-size:.7rem;text-shadow:0 1px 4px #000}
-@media(min-width:701px){.reader-promo-art{background-size:cover;background-position:center;-webkit-mask-image:none;mask-image:none}}
 
 /* Align major home content and give section titles balanced rules. */
 #main-view .home-news{max-width:1080px;margin-left:auto;margin-right:auto}
@@ -3740,3 +3734,7 @@ html .tg-footer,html[data-theme="dark"] .tg-footer{background:var(--tg-color-sur
 html[data-theme="dark"]{--tg-color-link:#e7bd6e}
 html[data-theme="dark"] .wiki-view .lead a,html[data-theme="dark"] .wiki-view .sec-body a,html[data-theme="dark"] .info-content a,html[data-theme="dark"] .info-toc a[aria-current="location"],html[data-theme="dark"] .news-card-category,html[data-theme="dark"] .news-byline{color:#e7bd6e!important}
 .gu-introduction{margin:1.5rem 0 2rem;padding:1.2rem 1.4rem;border-left:3px solid var(--tg-color-progressive);background:var(--tg-color-surface-1)}.gu-introduction h2{margin:0 0 .5rem}.gu-introduction p{line-height:1.7}.gu-introduction a{font-weight:600;color:var(--tg-color-link)}
+
+/* Keep the plate's left curve clear of the fixed desktop rail. Touch layouts
+   move the rail to the bottom, so the plate remains full-width there. */
+@media(min-width:1025px) and (hover:hover){html .tg-footer-plate{margin-left:56px!important;width:calc(100% - 56px)!important}}

@@ -43,11 +43,12 @@ assert.equal(chair.coverLayout,'square','the tall Chair Guy cover gets a screen-
 assert.deepEqual(Array.from(chair.coverDimensions),[2310,3840],'the Chair Guy artwork keeps its portrait ratio');
 assert(!c.window.OMNIARCH_ARTICLES['articles-fang-yuan-second-life'],'removed articles are not registered as routes');
 
-// Homepage/portal ordering: "The Legendary Chair Guy" and "The Hiatus Letter" are
-// pinned to the front (featured:1/2) regardless of date, per explicit request.
+// Homepage/portal ordering: "The Legendary Chair Guy" and the hiatus article
+// are pinned to the front (featured:1/2) regardless of date, per explicit request.
 const bySlug=Object.fromEntries(all.map(n=>[n.slug,n]));
 assert.equal(bySlug['articles-legendary-chair-guy'].featured,1,'chair-guy article is pinned first');
-assert.equal(bySlug['articles-the-hiatus-letter'].featured,2,'hiatus-letter article is pinned second');
+assert.equal(bySlug['articles-the-hiatus-letter'].featured,2,'hiatus article is pinned second');
+assert.equal(bySlug['articles-the-hiatus-letter'].title,"The Hiatus: Gu Zhen Ren's Depression",'hiatus article uses the approved headline');
 function newsList(items){
   return items.slice().sort((x,y)=>{
     const fx=x.featured, fy=y.featured;

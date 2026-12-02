@@ -129,7 +129,7 @@ window.OMNIARCH_NEWS = [
     slug: 'articles-the-hiatus-letter',
     featured: 2,
     category: 'Author Updates',
-    title: 'The Hiatus Letter: What Gu Zhen Ren Told Readers About His Depression',
+    title: "The Hiatus: Gu Zhen Ren's Depression",
     author: 'The Omniarch',
     dek: 'On September 23, 2026, after a month of silence, Reverend Insanity’s anonymous author finally told readers where he had gone, and the fandom that has spent years quietly worrying about him got the most honest answer it has ever received.',
     date: '2026-11-17',
