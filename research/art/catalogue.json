@@ -147490,14 +147490,16 @@
       "originalFilename": "2026-12-01_18.13.59_重生后我选择了隐姓埋名_6b0f0e67000000002100ed5f_1.jpeg",
       "artist": "artist-277",
       "categories": [
-        "characters"
+        "characters",
+        "volumes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Young Fang Yuan"
       ],
       "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
+      "volume": "volume-1",
+      "placementEvidence": "owner assignment; not text-verified",
       "chapterLabel": null,
       "sourceId": "https://www.rednote.com/discovery/item/6b0f0e67000000002100ed5f?source=webshare&xhsshare=pc_web&xsec_token=ABI6DsWwOfnoBMVlJ7pNSatKbW76uOcasPbYswV_BlaB8=&xsec_source=pc_share",
       "image": "/assets/collection/art-ddb4e2a317b1c67b.webp",
@@ -147513,7 +147515,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "source folder credit; not verified against creator posts",
-      "classificationEvidence": "Rednote post “(Untitled) Ink Portrait — Gu Yue Fang Yuan Looking Up with Crimson Drops (3386×6150)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+      "classificationEvidence": "Rednote post “(Untitled) Ink Portrait — Gu Yue Fang Yuan Looking Up with Crimson Drops (3386×6150)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification. Owner review placed this in Volume 1 and identified it as young Fang Yuan from the image; not text-verified."
     },
     {
       "id": "art-a2530e682e432aa6",

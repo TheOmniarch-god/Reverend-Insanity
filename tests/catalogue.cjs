@@ -134,6 +134,7 @@ for(const item of batch){
  assert(file && file.artist==='artist-112' && file.originalFilename===item.name);
  assert(file.hideOriginalFilename);
  if(file.id==='art-2eabfd8fbb358f66')assert(file.volume==='volume-1' && file.placementEvidence==='source filename');
+ else if(file.id==='art-ddb4e2a317b1c67b')assert(file.volume==='volume-1' && file.placementEvidence==='owner assignment; not text-verified');
  else assert(!file.volume);
  assert(/^[0-9a-f]{32}$/.test(item.md5));
  assert(['1jmj3ss5kUB0ykyJaqyg7SHOik6lyTRBd','1a_hod_FJ_k0PgU2ZGd2VNgIC3rnHM66c'].includes(item.parents[0]));
@@ -357,7 +358,7 @@ for(const item of remainingReview){
  }else{
   assert.deepEqual(f.subjects,item.subjects);
  }
- if(f.volume)assert(f.id==='art-2eabfd8fbb358f66' && f.volume==='volume-1' && f.placementEvidence==='source filename');
+ if(f.volume)assert(f.volume==='volume-1' && ((f.id==='art-2eabfd8fbb358f66' && f.placementEvidence==='source filename') || (f.id==='art-ddb4e2a317b1c67b' && f.placementEvidence==='owner assignment; not text-verified')));
 }
 for(const id of ['diouer-chang-shan-yin-1','diouer-chang-shan-yin-2','diouer-chang-shan-yin-3','diouer-chang-shan-yin-4','diouer-chang-shan-yin-5']){
  const subjects=data.files.find(f=>f.id===id).subjects;
