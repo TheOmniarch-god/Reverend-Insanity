@@ -151,9 +151,9 @@ export function initProfile(client){
     // returning to Discussion Center. Wiki pages return to the current article.
     const path=/^\/wiki\/[a-z0-9-]+\/?$/i.test(location.pathname)?location.pathname:'/wiki/discussion-center/';
     const redirectTo=location.origin+path;
-    const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo}});if(result.error)throw result.error;
+    window.GZR_AUTH_RETURN?.mark();const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo}});if(result.error)throw result.error;
    }
-  }catch{status.textContent=user?'Could not sign out. Please try again.':'Sign-in is unavailable right now. Please try again.';action.disabled=false}
+  }catch{if(!user)window.GZR_AUTH_RETURN?.cancel();status.textContent=user?'Could not sign out. Please try again.':'Sign-in is unavailable right now. Please try again.';action.disabled=false}
  });
  function setEmailMode(mode){
   emailMode=mode;emailStatus.textContent='';emailPassword.value='';emailPasswordFields.hidden=mode==='forgot';emailPassword.required=mode!=='forgot';emailPassword.minLength=mode==='signup'?8:0;emailPassword.autocomplete=mode==='signup'?'new-password':'current-password';emailHelp.hidden=mode!=='signup';signupFields.hidden=mode!=='signup';signupAgreement.hidden=mode!=='signup';signupName.required=mode==='signup';signupTerms.required=mode==='signup';
@@ -170,12 +170,14 @@ export function initProfile(client){
   try{
    let result;if(mode==='signup')result=await client.auth.signUp({email:address,password,options:{emailRedirectTo:redirectTo,data:{display_name:signupName.value.trim(),first_name:signupFirst.value.trim()}}});
    else if(mode==='forgot')result=await client.auth.resetPasswordForEmail(address,{redirectTo});
-   else result=await client.auth.signInWithPassword({email:address,password});
+   else {window.GZR_AUTH_RETURN?.mark();result=await client.auth.signInWithPassword({email:address,password});}
    if(result.error)throw result.error;emailPassword.value='';
-   if(mode==='signin'){if(result.data?.session)show(result.data.session);else emailStatus.textContent='Sign-in could not be completed. Please try again.'}
+   if(mode==='signup')window.GZR_AUTH_RETURN?.mark();
+   if(mode==='signin'){if(result.data?.session){show(result.data.session);returnAfterAuth()} else emailStatus.textContent='Sign-in could not be completed. Please try again.'}
+   else if(mode==='signup'&&result.data?.session){show(result.data.session);returnAfterAuth()}
    else if(mode==='signup')emailStatus.textContent='If this address can be registered, check your email for a confirmation link. If you already have an account, try signing in.';
    else emailStatus.textContent='If an account exists for this address, check your email for a recovery link.';
-  }catch{emailStatus.textContent=mode==='signin'?'Could not sign in. Check your details and confirm your email, then try again.':'Could not send the request. Please try again later.'}
+  }catch{if(mode==='signin')window.GZR_AUTH_RETURN?.cancel();emailStatus.textContent=mode==='signin'?'Could not sign in. Check your details and confirm your email, then try again.':'Could not send the request. Please try again later.'}
   finally{emailBusy=false;emailSubmit.disabled=false;emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.disabled=false)}
  });
  recoveryForm.addEventListener('submit',async event=>{
@@ -185,6 +187,7 @@ export function initProfile(client){
   catch{if(user?.id===id)recoveryStatus.textContent='Could not update your password. Request a new recovery link and try again.'}
   finally{recoverySubmit.disabled=false}
  });
- client.auth.getSession().then(result=>{if(result.error)throw result.error;show(result.data.session)}).catch(()=>{heading.textContent='Account unavailable';description.textContent='Please try again later.';status.textContent='Could not check your sign-in.';action.disabled=true});
- if(typeof client.auth.onAuthStateChange==='function')client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')recoveryActive=true;else if(event==='SIGNED_OUT')recoveryActive=false;show(session)});
+ function returnAfterAuth(){if(recoveryActive||!user)return;setTimeout(()=>{if(!user||recoveryActive)return;const destination=window.GZR_AUTH_RETURN?.take();if(destination)location.assign(destination)},50)}
+ client.auth.getSession().then(result=>{if(result.error)throw result.error;show(result.data.session);returnAfterAuth()}).catch(()=>{heading.textContent='Account unavailable';description.textContent='Please try again later.';status.textContent='Could not check your sign-in.';action.disabled=true});
+ if(typeof client.auth.onAuthStateChange==='function')client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')recoveryActive=true;else if(event==='SIGNED_OUT')recoveryActive=false;show(session);if(event==='SIGNED_IN')returnAfterAuth()});
 }
