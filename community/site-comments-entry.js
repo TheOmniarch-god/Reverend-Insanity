@@ -12,9 +12,7 @@ const config=window.OMNIARCH_COMMUNITY_CONFIG;
 const pages=Object.fromEntries(manifest.pages.flatMap(page=>[page.canonicalPath,...page.aliases].map(path=>[path.slice(6,-1),page.id])));
 if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhudtxqzwke.supabase.co' && typeof config.publishableKey==='string' && config.publishableKey.startsWith('sb_publishable_')){
  const client=createClient(config.projectUrl,config.publishableKey);
- initForum(client);
- initProfile(client);
- initSuggestions(client);
+ if(!document.getElementById('reader-comments')){initForum(client);initProfile(client);initSuggestions(client);}else if(!window.OMNIARCH_ARTICLES){window.OMNIARCH_ARTICLES=Object.fromEntries(manifest.pages.map(p=>{const slug=p.canonicalPath.slice(6,-1);return [slug,{t:slug.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}]}));}
  let generation=0;
  const el=(tag,text,className)=>{let node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node};
  const button=(text,action)=>{const b=el('button',text,'live-community-button');b.type='button';b.addEventListener('click',action);return b};
@@ -41,7 +39,7 @@ if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhud
   }catch{/* Non-moderators and unavailable moderation receive no private queue. */}
  }
  async function mount(){
-  const n=++generation,match=location.pathname.match(/^\/wiki\/([^/]+)\/?$/),id=match&&pages[match[1]],article=document.querySelector('#wiki-article');
+  const n=++generation,match=location.pathname.match(/^\/wiki\/([^/]+)\/?$/),reader=document.getElementById('reader-comments'),slug=reader?.dataset.wikiSlug||(match&&match[1]),id=slug&&pages[slug],article=reader||document.querySelector('#wiki-article');
   if(!id||!article)return;
   article.querySelectorAll('.live-community').forEach(node=>node.remove());
   const section=el('section',undefined,'live-community');section.setAttribute('aria-label','Comments');
