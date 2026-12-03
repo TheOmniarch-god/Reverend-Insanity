@@ -273,3 +273,20 @@ html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{backgrou
 }
 .profile-panel.is-signup-route #profile-email-status:not(:empty){padding:.65rem .75rem;border:1px solid var(--community-outline);border-radius:8px;background:var(--tg-color-surface-2);color:var(--tg-color-base);font-size:.75rem;line-height:1.45}
 @media(max-width:720px){.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){align-items:stretch;justify-content:center}.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{align-self:stretch}.profile-panel.is-signup-route #profile-email-fields{display:grid;gap:.25rem}}
+/* Artwork remains continuous across the signup page, without a light fade. */
+.profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-image:var(--signup-art-image);background-color:#121416;background-position:center;background-size:contain;background-repeat:no-repeat;filter:blur(3px);transform:scale(1.01)}
+/* The account backdrop is the member's own saved image, never a public URL. */
+.wiki-view.is-account .profile-panel:not(.is-guest){position:relative;isolation:isolate}
+.wiki-view.is-account .profile-panel:not(.is-guest)::before{content:'';position:fixed;inset:-12px;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--tg-color-surface-0) 72%,transparent),color-mix(in srgb,var(--tg-color-surface-0) 72%,transparent)),var(--account-cover,none) center/cover no-repeat;filter:blur(8px);pointer-events:none}
+.profile-panel .profile-edit-link{grid-column:1/-1;display:flex;align-items:center;gap:.15rem .5rem;flex-wrap:wrap;padding:.65rem .9rem;border:1px solid var(--community-outline);border-radius:12px;background:var(--tg-color-surface-1);color:var(--tg-color-base);text-decoration:none;font-size:.9rem}.profile-edit-link strong{flex-basis:90%}.profile-edit-link small{color:var(--tg-color-subtle);flex:1}.profile-edit-link:hover,.profile-edit-link:focus-visible{border-color:var(--tg-color-link)}
+.profile-panel[data-account-tool=""] #profile-edit,.profile-panel:not([data-account-tool=""]) .profile-edit-link{display:none}
+.profile-panel[data-account-tool="edit"] #profile-edit{display:block;grid-column:1/-1;padding:clamp(1rem,3vw,2rem)}
+.profile-panel[data-account-tool="edit"] .profile-edit-main form{max-width:720px;margin:0;gap:.8rem}
+.profile-panel[data-account-tool="edit"] .profile-image-editor{padding:1.25rem;border:1px solid var(--community-outline);border-radius:12px;background:var(--tg-color-surface-2)}
+.profile-panel[data-account-tool="edit"] .profile-image-upload{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:42px;padding:.55rem 1rem;border-radius:8px;background:var(--tg-color-progressive);color:#fff;font-weight:600;cursor:pointer}
+.profile-panel[data-account-tool="edit"] #profile-image{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.profile-panel[data-account-tool="edit"] #profile-image:focus-visible + small{outline:3px solid var(--tg-color-link);outline-offset:3px}
+.profile-panel[data-account-tool="edit"] .profile-image-fields{position:relative}.profile-panel[data-account-tool="edit"] #profile-image:focus-visible ~ .profile-image-upload{outline:3px solid var(--tg-color-link)}
+.profile-edit-shortcut{text-decoration:none}
+@media(max-width:540px){.profile-panel[data-account-tool="edit"] .profile-image-editor{flex-direction:column}}
+.profile-panel[data-account-tool="edit"] .profile-image-fields:has(#profile-image:focus-visible) .profile-image-upload{outline:3px solid var(--tg-color-link);outline-offset:3px}

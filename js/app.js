@@ -124,8 +124,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   // Private account tools have their own route, not a popover.
   A.account={t:'Your account',k:'Index',index:'account',b:['Manage your account and community tools.'],ib:[],see:[],cat:[]};
   A.signup={t:'Create an account',k:'Index',index:'account',b:['Join the Gu Zhen Ren community.'],ib:[],see:[],cat:[]};
-  ['notifications','sandbox','watchlist','contributions'].forEach(function(name){A['account-'+name]={t:name.charAt(0).toUpperCase()+name.slice(1),k:'Index',index:'account',b:['Your private account tools.'],ib:[],see:[],cat:[]};});
-  function isAccountRoute(slug){return slug==='account'||slug==='signup'||/^account-(notifications|sandbox|watchlist|contributions)$/.test(slug);}
+  ['notifications','sandbox','watchlist','contributions','edit'].forEach(function(name){A['account-'+name]={t:name.charAt(0).toUpperCase()+name.slice(1),k:'Index',index:'account',b:['Your private account tools.'],ib:[],see:[],cat:[]};});
+  function isAccountRoute(slug){return slug==='account'||slug==='signup'||/^account-(notifications|sandbox|watchlist|contributions|edit)$/.test(slug);}
 
   // Community profiles are registered before export so each has a real, shareable route.
   var COMMUNITY_PROFILES = {
