@@ -362,3 +362,10 @@ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{content:"";display:block;grid-column:2;grid-row:2;align-self:stretch;min-width:0;box-sizing:border-box;border:1px solid var(--community-outline-strong);border-left:0;border-radius:0 12px 12px 0;background:transparent;pointer-events:none}
  html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-color:#b8862a}
 }
+/* Two separate desktop panels, balanced against the viewport edges. */
+@media(min-width:721px){
+ .wiki-view.is-account.is-index:has(.profile-panel.is-signup-route.is-guest){width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){box-sizing:border-box;width:100%;min-height:100dvh;margin:0;padding:0 clamp(1rem,2.3vw,30px);grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(.75rem,1.2vw,1rem);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;grid-row:2}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{grid-column:2;grid-row:2}
+}
