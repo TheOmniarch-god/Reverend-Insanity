@@ -952,9 +952,21 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var keys=Object.keys(A);
     goTo('/wiki/'+keys[Math.floor(Math.random()*keys.length)]);
   });
-  var sp=document.getElementById('stat-pages'); if(sp) sp.textContent=Object.keys(A).length;
-  var si=document.getElementById('stat-imgs'); if(si) si.textContent=10;
-  var sc=document.getElementById('stat-ch'); if(sc) sc.textContent=S.chapters.length;
+  /* Count published encyclopedia article records, not every route (gallery
+     files, indexes, categories and the Featured quotes portal also live in A).
+     Typeset chapter guides are article pages and remain included; the Chapters
+     counter below is their separately labelled subset. Posts have their own
+     published-data source and are excluded from Articles. */
+  var publishedArticleCount=Object.keys(A).filter(function(slug){
+    var page=A[slug];
+    return page && page.k!=='Index' && page.k!=='Category' && page.k!=='Post' && page.k!=='Portal';
+  }).length;
+  var publishedPostCount=Array.isArray(window.OMNIARCH_NEWS) ? window.OMNIARCH_NEWS.length : 0;
+  var imageCount=window.GZR_GALLERY && Array.isArray(window.GZR_GALLERY.files) ? window.GZR_GALLERY.files.length : 0;
+  var sp=document.getElementById('stat-pages'); if(sp) sp.textContent=fmt(publishedArticleCount);
+  var spos=document.getElementById('stat-posts'); if(spos) spos.textContent=fmt(publishedPostCount);
+  var si=document.getElementById('stat-imgs'); if(si) si.textContent=fmt(imageCount);
+  var sc=document.getElementById('stat-ch'); if(sc) sc.textContent=fmt(S.chapters.length);
   var spar=document.getElementById('stat-par'); if(spar) spar.textContent=S.parables;
 
   var newsHome=document.getElementById('home-news-feed'); if(newsHome) newsHome.innerHTML=renderHomeNewsHTML();

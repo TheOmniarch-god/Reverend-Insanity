@@ -3251,6 +3251,106 @@
           "url": "https://www.rednote.com/user/profile/672b563b000000001c019d76"
         }
       ]
+    },
+    {
+      "id": "artist-273",
+      "name": "土豆烤鸡",
+      "folderName": "Rednote import: 土豆烤鸡",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account 土豆烤鸡, published 2026-02-18. The account is recorded for provenance; the artist behind it is not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-274",
+      "name": "重生之我是神罗1st",
+      "folderName": "Rednote import: 重生之我是神罗1st",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account 重生之我是神罗1st, published 2026-04-19. The account is recorded for provenance; the artist behind it is not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-280",
+      "name": "lili (Rednote)",
+      "folderName": "Rednote import: lili",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account lili, published 2026-09-26 to 2026-11-21. Kept separate from the Drive-folder artist of the same name; the artist behind the account is not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-275",
+      "name": "Unknown artist (Rednote post by 被奏了TT)",
+      "folderName": "Rednote import: 被奏了TT / relay bonus post (creator uncredited)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote post account 被奏了TT, published 2026-11-11, as a bonus leg of a birthday relay. The original artist is not identified or asserted.",
+      "ai": false
+    },
+    {
+      "id": "artist-279",
+      "name": "奇人爱我 (Rednote)",
+      "folderName": "Rednote import: 奇人爱我",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account 奇人爱我, published 2026-11-11. Kept separate from the Drive-folder artist of the same name because that folder listing is enumerated; the artist behind the account is not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-276",
+      "name": "Kimiao",
+      "folderName": "Rednote import: Kimiao",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account Kimiao, published 2026-11-19. The account is recorded for provenance; the artist behind it is not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-282",
+      "name": "為何薄情待我 (Rednote)",
+      "folderName": "Rednote import: 為何薄情待我",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account 為何薄情待我, published 2026-11-26. Kept separate from the Drive-folder artist of the same name; a signature on the artwork is recorded as on-image evidence only, not as a credit.",
+      "ai": false
+    },
+    {
+      "id": "artist-281",
+      "name": "TOUZI骰子",
+      "folderName": "Rednote import: TOUZI骰子",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account TOUZI骰子, published 2026-11-29. Kept separate from the Drive-folder artist TOUZI because that folder section is enumerated; the artist behind the account is not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-277",
+      "name": "重生后我选择了隐姓埋名",
+      "folderName": "Rednote import: 重生后我选择了隐姓埋名",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account 重生后我选择了隐姓埋名, published 2026-12-01. The account is recorded for provenance; the artist behind it is not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-278",
+      "name": "ryoma",
+      "folderName": "Rednote import: ryoma",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Rednote (Xiaohongshu) post account ryoma, published 2026-12-02. The account is recorded for provenance; the artist behind it is not verified.",
+      "ai": false
     }
   ],
   "files": [
@@ -146777,6 +146877,672 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "provisional collection filename; individual image review pending",
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
+    },
+    {
+      "id": "art-67a8723c484bbc72",
+      "title": "I Will Become Ice, No Way Back (landscape)",
+      "originalFilename": "2026-02-18_07.17.02_土豆烤鸡_我欲成冰再也无退路_2.jpeg",
+      "artist": "artist-273",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6995676d000000000a0320d0?source=webshare&xhsshare=pc_web&xsec_token=ABFTcIXtwCv8P3pdPPbtWjiIcg0WEEMWcctbIDNelMlKI=&xsec_source=pc_share#2",
+      "image": "/assets/collection/art-67a8723c484bbc72.webp",
+      "thumbnail": "/assets/collection/art-67a8723c484bbc72-thumb.webp",
+      "dimensions": [
+        4148,
+        2385
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “我欲成冰再也无退路 (Bai Ning Bing — vertical WIP + 4148×2385 landscape illustration)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-2573bf4d0a127601",
+      "title": "Without Feet, the Bird Does Not Turn Back (stacked)",
+      "originalFilename": "2026-04-19_12.58.16_重生之我是神罗1st_无足之鸟不回头_1.jpeg",
+      "artist": "artist-274",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing",
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/69e4d168000000002200005c?source=webshare&xhsshare=pc_web&xsec_token=AB9SJugn-fduJPN8_0ZBaikmWEoD_ni3TOuxs3fTYA4mY=&xsec_source=pc_share#1",
+      "image": "/assets/collection/art-2573bf4d0a127601.webp",
+      "thumbnail": "/assets/collection/art-2573bf4d0a127601-thumb.webp",
+      "dimensions": [
+        1320,
+        1557
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-2a459b3feba19e07",
+        "art-fe23deac1e6ee775"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “无足之鸟不回头 (Monochrome Bai Ning Bing & Burned Fang Yuan — stacked + 2 full panels)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-2a459b3feba19e07",
+      "title": "Without Feet, the Bird Does Not Turn Back (panel 1)",
+      "originalFilename": "2026-04-19_12.58.16_重生之我是神罗1st_无足之鸟不回头_2.jpeg",
+      "artist": "artist-274",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing",
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/69e4d168000000002200005c?source=webshare&xhsshare=pc_web&xsec_token=AB9SJugn-fduJPN8_0ZBaikmWEoD_ni3TOuxs3fTYA4mY=&xsec_source=pc_share#2",
+      "image": "/assets/collection/art-2a459b3feba19e07.webp",
+      "thumbnail": "/assets/collection/art-2a459b3feba19e07-thumb.webp",
+      "dimensions": [
+        2420,
+        1430
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-2573bf4d0a127601",
+        "art-fe23deac1e6ee775"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “无足之鸟不回头 (Monochrome Bai Ning Bing & Burned Fang Yuan — stacked + 2 full panels)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-fe23deac1e6ee775",
+      "title": "Without Feet, the Bird Does Not Turn Back (panel 2)",
+      "originalFilename": "2026-04-19_12.58.16_重生之我是神罗1st_无足之鸟不回头_3.jpeg",
+      "artist": "artist-274",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing",
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/69e4d168000000002200005c?source=webshare&xhsshare=pc_web&xsec_token=AB9SJugn-fduJPN8_0ZBaikmWEoD_ni3TOuxs3fTYA4mY=&xsec_source=pc_share#3",
+      "image": "/assets/collection/art-fe23deac1e6ee775.webp",
+      "thumbnail": "/assets/collection/art-fe23deac1e6ee775-thumb.webp",
+      "dimensions": [
+        2058,
+        1216
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-2573bf4d0a127601",
+        "art-2a459b3feba19e07"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “无足之鸟不回头 (Monochrome Bai Ning Bing & Burned Fang Yuan — stacked + 2 full panels)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-3f54e62db8df9e5d",
+      "title": "Body Like Duckweed, Fate Hard to Hold (colour variant)",
+      "originalFilename": "2026-09-26_01.58.01_lili_身似浮萍命难持_2.jpeg",
+      "artist": "artist-280",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6ab726a9000000001500a20f?source=webshare&xhsshare=pc_web&xsec_token=ABDKk99Rcw9ITsqp6NcpsB0aMhalcFeiXaFHW0ULSVcWA=&xsec_source=pc_share",
+      "image": "/assets/collection/art-3f54e62db8df9e5d.webp",
+      "thumbnail": "/assets/collection/art-3f54e62db8df9e5d-thumb.webp",
+      "dimensions": [
+        1847,
+        1847
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “身似浮萍命难持 (Gu Yue Fang Yuan Behind Curtains — 3 color/ink variants, 1847×1847)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-4eb5df380be291cd",
+      "title": "Brother Fang Yuan, Spare My Life! (modern AU)",
+      "originalFilename": "2026-09-28_12.51.43_荔枝西瓜蛋_方源哥哥饶命啊！_1.jpeg",
+      "artist": "artist-270",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6aba62df000000001403938c?source=webshare&xhsshare=pc_web&xsec_token=ABLlyrA_9FujbceZt7iMOXe0IT6GdiI5xKuo7b3PLwXTs=&xsec_source=pc_share",
+      "image": "/assets/collection/art-4eb5df380be291cd.webp",
+      "thumbnail": "/assets/collection/art-4eb5df380be291cd-thumb.webp",
+      "dimensions": [
+        2304,
+        3838
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [
+        "blood"
+      ],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “方源哥哥饶命啊！ (Modern-AU Blood-Splattered Fang Yuan, 2304×3838)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-bb1689db2d9c3e52",
+      "title": "Birthday Relay, 13:14 Bonus Leg",
+      "originalFilename": "2026-11-11_05.14.04_被奏了TT_【2026古月方源生贺接力·千炼万化·13_14】_1.jpeg",
+      "artist": "artist-275",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af135a000000000330120a0?source=webshare&xhsshare=pc_web&xsec_token=ABdfnz2vTSsIn4w3GYdiVxPhwpa2WFMiq2woa-U1jcQQI=&xsec_source=pc_share",
+      "image": "/assets/collection/art-bb1689db2d9c3e52.webp",
+      "thumbnail": "/assets/collection/art-bb1689db2d9c3e52-thumb.webp",
+      "dimensions": [
+        1500,
+        2500
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “【2026古月方源生贺接力·千炼万化·13:14】彩蛋位 (B-day Relay, 13:14 bonus leg, 1500×2500)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-e3caba94e3b1767b",
+      "title": "Happy Birthday, Mo Yuan (diptych)",
+      "originalFilename": "2026-11-11_13.53.53_奇人爱我_古月方源生日快乐（沫源）_1.jpeg",
+      "artist": "artist-279",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Xie Han Mo"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af47371000000002203a5fa?source=webshare&xhsshare=pc_web&xsec_token=ABCtnI6IRd0XhvY8R_N2xUPE5T4Srgaaqxi9gEcyAYcLw=&xsec_source=pc_share#1",
+      "image": "/assets/collection/art-e3caba94e3b1767b.webp",
+      "thumbnail": "/assets/collection/art-e3caba94e3b1767b-thumb.webp",
+      "dimensions": [
+        3072,
+        4096
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-762e1fb1ee522fae",
+        "art-adb2d32066ef6340",
+        "art-cdd16f1dde85ff5f",
+        "art-e9264005dce4f948"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “古月方源生日快乐（沫源） (Xie Han Mo × Fang Yuan — diptych + 2 color + 2 monochrome, 2480×3508)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-762e1fb1ee522fae",
+      "title": "Happy Birthday, Mo Yuan (colour 1)",
+      "originalFilename": "2026-11-11_13.53.53_奇人爱我_古月方源生日快乐（沫源）_2.jpeg",
+      "artist": "artist-279",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Xie Han Mo"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af47371000000002203a5fa?source=webshare&xhsshare=pc_web&xsec_token=ABCtnI6IRd0XhvY8R_N2xUPE5T4Srgaaqxi9gEcyAYcLw=&xsec_source=pc_share#2",
+      "image": "/assets/collection/art-762e1fb1ee522fae.webp",
+      "thumbnail": "/assets/collection/art-762e1fb1ee522fae-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-e3caba94e3b1767b",
+        "art-adb2d32066ef6340",
+        "art-cdd16f1dde85ff5f",
+        "art-e9264005dce4f948"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “古月方源生日快乐（沫源） (Xie Han Mo × Fang Yuan — diptych + 2 color + 2 monochrome, 2480×3508)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-adb2d32066ef6340",
+      "title": "Happy Birthday, Mo Yuan (colour 2)",
+      "originalFilename": "2026-11-11_13.53.53_奇人爱我_古月方源生日快乐（沫源）_3.jpeg",
+      "artist": "artist-279",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Xie Han Mo"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af47371000000002203a5fa?source=webshare&xhsshare=pc_web&xsec_token=ABCtnI6IRd0XhvY8R_N2xUPE5T4Srgaaqxi9gEcyAYcLw=&xsec_source=pc_share#3",
+      "image": "/assets/collection/art-adb2d32066ef6340.webp",
+      "thumbnail": "/assets/collection/art-adb2d32066ef6340-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-e3caba94e3b1767b",
+        "art-762e1fb1ee522fae",
+        "art-cdd16f1dde85ff5f",
+        "art-e9264005dce4f948"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “古月方源生日快乐（沫源） (Xie Han Mo × Fang Yuan — diptych + 2 color + 2 monochrome, 2480×3508)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-cdd16f1dde85ff5f",
+      "title": "Happy Birthday, Mo Yuan (monochrome 1)",
+      "originalFilename": "2026-11-11_13.53.53_奇人爱我_古月方源生日快乐（沫源）_4.jpeg",
+      "artist": "artist-279",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Xie Han Mo"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af47371000000002203a5fa?source=webshare&xhsshare=pc_web&xsec_token=ABCtnI6IRd0XhvY8R_N2xUPE5T4Srgaaqxi9gEcyAYcLw=&xsec_source=pc_share#4",
+      "image": "/assets/collection/art-cdd16f1dde85ff5f.webp",
+      "thumbnail": "/assets/collection/art-cdd16f1dde85ff5f-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-e3caba94e3b1767b",
+        "art-762e1fb1ee522fae",
+        "art-adb2d32066ef6340",
+        "art-e9264005dce4f948"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “古月方源生日快乐（沫源） (Xie Han Mo × Fang Yuan — diptych + 2 color + 2 monochrome, 2480×3508)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-e9264005dce4f948",
+      "title": "Happy Birthday, Mo Yuan (monochrome 2)",
+      "originalFilename": "2026-11-11_13.53.53_奇人爱我_古月方源生日快乐（沫源）_5.jpeg",
+      "artist": "artist-279",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Xie Han Mo"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6af47371000000002203a5fa?source=webshare&xhsshare=pc_web&xsec_token=ABCtnI6IRd0XhvY8R_N2xUPE5T4Srgaaqxi9gEcyAYcLw=&xsec_source=pc_share#5",
+      "image": "/assets/collection/art-e9264005dce4f948.webp",
+      "thumbnail": "/assets/collection/art-e9264005dce4f948-thumb.webp",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-e3caba94e3b1767b",
+        "art-762e1fb1ee522fae",
+        "art-adb2d32066ef6340",
+        "art-cdd16f1dde85ff5f"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “古月方源生日快乐（沫源） (Xie Han Mo × Fang Yuan — diptych + 2 color + 2 monochrome, 2480×3508)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-6c80d7677d985dab",
+      "title": "Immortal Venerable (variant 1 of 2)",
+      "originalFilename": "2026-11-19_03.02.38_Kimiao_仙尊_1.jpeg",
+      "artist": "artist-276",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6afe66ce000000002b03affe#1",
+      "image": "/assets/collection/art-6c80d7677d985dab.webp",
+      "thumbnail": "/assets/collection/art-6c80d7677d985dab-thumb.webp",
+      "dimensions": [
+        6552,
+        8045
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-1f72dc3311163d12"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “仙尊 — monochrome sketch and coloured/calligraphy variant”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-1f72dc3311163d12",
+      "title": "Immortal Venerable (variant 2 of 2)",
+      "originalFilename": "2026-11-19_03.02.38_Kimiao_仙尊_2.jpeg",
+      "artist": "artist-276",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6afe66ce000000002b03affe#2",
+      "image": "/assets/collection/art-1f72dc3311163d12.webp",
+      "thumbnail": "/assets/collection/art-1f72dc3311163d12-thumb.webp",
+      "dimensions": [
+        6552,
+        8045
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-6c80d7677d985dab"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “仙尊 — monochrome sketch and coloured/calligraphy variant”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-f7631f9c3da0fcf7",
+      "title": "Since Early Years, I Knew the World's Hardships",
+      "originalFilename": "2026-11-21_07.53.12_lili_早岁已知世事艰_1.jpeg",
+      "artist": "artist-280",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b014de80000000025013778?source=webshare&xhsshare=pc_web&xsec_token=AB4tiw-kjWg2jqNHIJAqQhKFEntxwxC5sUz_Bf4wIGNHc=&xsec_source=pc_share",
+      "image": "/assets/collection/art-f7631f9c3da0fcf7.webp",
+      "thumbnail": "/assets/collection/art-f7631f9c3da0fcf7-thumb.webp",
+      "dimensions": [
+        1712,
+        2064
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “早岁已知世事艰 (Monochrome Ink Fang Yuan with Spring Autumn Cicada, 1712×2064)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-6415352359db5150",
+      "title": "Reverse-Flow Protection Seal",
+      "originalFilename": "2026-11-26_15.49.08_為何薄情待我_逆流护身印_1.jpeg",
+      "artist": "artist-282",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b0854f4000000002b03b071?source=webshare&xhsshare=pc_web&xsec_token=ABv7_1F7rSUOnc2cfCrHhCFZ81ijJVHi0J2amqVFvwQ3g=&xsec_source=pc_share",
+      "image": "/assets/collection/art-6415352359db5150.webp",
+      "thumbnail": "/assets/collection/art-6415352359db5150-thumb.webp",
+      "dimensions": [
+        1785,
+        2560
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “逆流护身印 (Reverse Flow Protection Seal — Fang Yuan on Waves, signed 怜缚雪, 1785×2560)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-aaabbde6c967e2ee",
+      "title": "Duke Long, Immortal Killer Move: Dragon Offspring (cover)",
+      "originalFilename": "2026-11-29_06.33.09_TOUZI骰子_“仙道杀招—龙子龙孙”_1.jpeg",
+      "artist": "artist-281",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Duke Long"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b0bc7250000000023012079?xsec_token=ABqXmbCYt-XyVQ6Dw8-r_wA2MgHLs5k7HAqfCUBz6zH1Y=&xsec_source=pc_feed#1",
+      "image": "/assets/collection/art-aaabbde6c967e2ee.webp",
+      "thumbnail": "/assets/collection/art-aaabbde6c967e2ee-thumb.webp",
+      "dimensions": [
+        3976,
+        2982
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-5eb1f01d8cc66c03"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post ““仙道杀招—龙子龙孙” (Duke Long — Immortal Killer Move: Dragon Offspring, 4K cover 3976×2982 + 4K wide frame 3838×1804)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-5eb1f01d8cc66c03",
+      "title": "Duke Long, Immortal Killer Move: Dragon Offspring (wide frame)",
+      "originalFilename": "2026-11-29_06.33.09_TOUZI骰子_“仙道杀招—龙子龙孙”_2_wide_frame.jpeg",
+      "artist": "artist-281",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Duke Long"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b0bc7250000000023012079?xsec_token=ABqXmbCYt-XyVQ6Dw8-r_wA2MgHLs5k7HAqfCUBz6zH1Y=&xsec_source=pc_feed#2",
+      "image": "/assets/collection/art-5eb1f01d8cc66c03.webp",
+      "thumbnail": "/assets/collection/art-5eb1f01d8cc66c03-thumb.webp",
+      "dimensions": [
+        3838,
+        1804
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-aaabbde6c967e2ee"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post ““仙道杀招—龙子龙孙” (Duke Long — Immortal Killer Move: Dragon Offspring, 4K cover 3976×2982 + 4K wide frame 3838×1804)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-ddb4e2a317b1c67b",
+      "title": "Untitled Ink Portrait: Fang Yuan, Crimson Drops",
+      "originalFilename": "2026-12-01_18.13.59_重生后我选择了隐姓埋名_6b0f0e67000000002100ed5f_1.jpeg",
+      "artist": "artist-277",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b0f0e67000000002100ed5f?source=webshare&xhsshare=pc_web&xsec_token=ABI6DsWwOfnoBMVlJ7pNSatKbW76uOcasPbYswV_BlaB8=&xsec_source=pc_share",
+      "image": "/assets/collection/art-ddb4e2a317b1c67b.webp",
+      "thumbnail": "/assets/collection/art-ddb4e2a317b1c67b-thumb.webp",
+      "dimensions": [
+        3386,
+        6150
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “(Untitled) Ink Portrait — Gu Yue Fang Yuan Looking Up with Crimson Drops (3386×6150)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-a2530e682e432aa6",
+      "title": "Floating Life, One Dream (variant 1 of 2)",
+      "originalFilename": "2026-12-02_09.40.10_ryoma_浮生一梦_1.jpeg",
+      "artist": "artist-278",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://www.rednote.com/discovery/item/6b0fe77a000000002003d4f0?source=webshare&xhsshare=pc_web&xsec_token=ABI6DsWwOfnoBMVlJ7pNSatJ2Gz6P0d8TUVr6WW5vTEuQ=&xsec_source=pc_share#1",
+      "image": "/assets/collection/art-a2530e682e432aa6.webp",
+      "thumbnail": "/assets/collection/art-a2530e682e432aa6-thumb.webp",
+      "dimensions": [
+        2562,
+        4096
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "classificationEvidence": "Rednote post “浮生一梦 (Floating Life, One Dream — 2 variants: red & green butterflies, 2562×4096)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
     }
   ],
   "categories": [
