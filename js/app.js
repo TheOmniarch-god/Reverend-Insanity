@@ -469,7 +469,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ['locations','Locations & World','Places of the story','/assets/inline/qing-mao-mountain.webp','Artist not credited'],
       ['clans','Factions & Clans','Clans and paths','/assets/inline/tile-clans.webp','Artist not credited'],
       ['the-legends-of-ren-zu','Legends of Ren Zu','The ancestral stories','/assets/inline/art-ren-zu.webp','mc人祖'],
-      ['glossary','Glossary','Terms and ideas','/assets/inline/tile-glossary.webp','Artist not credited'],
+      ['glossary','Glossary','Terms and ideas','/assets/collection/art-e83de3adfbe55dfb-thumb.webp','Kodoku Studio'],
       ['chapters','Chapters','Guides to the story','/assets/inline/ri-cover.jpg','Artist not credited']
     ];
     var feature=['fang-yuan','spring-autumn-cicada','ren-zu','fang-zheng','bai-ning-bing','qing-mao-mountain'];

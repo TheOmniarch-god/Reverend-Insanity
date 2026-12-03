@@ -14,6 +14,9 @@ function open(query, saved){
 }
 const library=open('');
 assert.equal(library.document.getElementById('reader-library').hidden,false,'reader root opens the volume library');
+assert.equal(library.document.getElementById('reader-comments').dataset.wikiSlug,'');
+assert.equal(open('chapter-12/').document.getElementById('reader-comments').dataset.wikiSlug,'chapter-12');
+assert.equal(open('preface/').document.getElementById('reader-comments').dataset.wikiSlug,'authors-preface');
 assert(library.document.querySelector('.book-cover img[src="/assets/inline/ri-cover.jpg"]'),'reader presents book cover');
 assert.equal(library.document.getElementById('book-title').textContent.replace(/\s+/g,' ').trim(), 'Gu Zhen Ren.');
 assert(library.document.querySelector('.opening-chinese').textContent.includes('REVEREND INSANITY'));

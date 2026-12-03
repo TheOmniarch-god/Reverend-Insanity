@@ -36,6 +36,7 @@
     history.replaceState(history.state,'','/reader/chapter-'+number+'/'+(params.toString()?'?'+params.toString():'')+location.hash);
   }
   var chapter=isPreface ? (preface || {title:'Either Towards Success or Towards Destruction',paragraphs:[{html:'The preface could not be loaded. <a href="https://ri.theomniarch.com.ng/preface">Read it on the original reader</a>.'}]}) : (chapters.find(function(c){return c.number===number;})||chapters[0]);
+  $('reader-comments').dataset.wikiSlug=isLibrary?'':isPreface?'authors-preface':'chapter-'+chapter.number;
   var canonical=document.querySelector('link[rel="canonical"]');
   if(canonical && !isLibrary) canonical.href=location.origin+(isPreface?'/reader/preface/':'/reader/chapter-'+chapter.number+'/');
   var progressId=isPreface?'preface':chapter.number;
