@@ -140,6 +140,8 @@ real counts and the unassigned bucket. No volume titles exist for V2–V6 and
 none are invented; the only volume title asserted remains Volume 1:
 Demonic Nature Never Changes.
 
+Owner-assigned exception: the Rednote post #39 portrait (`art-ddb4e2a317b1c67b`) is placed in Volume 1 and tagged `Young Fang Yuan` on the owner's visual review, recorded as `owner assignment; not text-verified`. It is the only record besides the source-filename duel with a volume field.
+
 Chapter-named files (6) are noted but create no chapter galleries; the detail
 page states the filename reference is not text-verified.
 

@@ -36,7 +36,7 @@ assert.equal(elements.get('stat-pages').textContent,'58','Articles excludes inde
 assert.equal(elements.get('stat-posts').textContent,'7','Posts comes from the published Posts data array');
 assert.equal(elements.get('stat-imgs').textContent,'4,608','Images comes from the loaded gallery file inventory');
 assert.equal(elements.get('stat-ch').textContent,'12','Chapters comes from the typeset chapter ledger');
-assert.equal(Object.keys(window.OMNIARCH_ARTICLES).length,5426,'the route total is not mislabeled as Articles');
+assert.equal(Object.keys(window.OMNIARCH_ARTICLES).length,5427,'the route total is not mislabeled as Articles');
 assert.equal(window.OMNIARCH_NEWS.length,7);
 assert.equal(window.GZR_GALLERY.files.length,4608);
 assert.equal(window.OMNIARCH_STATE.chapters.length,12);
