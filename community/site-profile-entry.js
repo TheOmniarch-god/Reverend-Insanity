@@ -175,8 +175,8 @@ export function initProfile(client){
    if(mode==='signup')window.GZR_AUTH_RETURN?.mark();
    if(mode==='signin'){if(result.data?.session){show(result.data.session);returnAfterAuth()} else emailStatus.textContent='Sign-in could not be completed. Please try again.'}
    else if(mode==='signup'&&result.data?.session){show(result.data.session);returnAfterAuth()}
-   else if(mode==='signup')emailStatus.textContent='Your request was received, but confirmation email delivery is not available yet. Please use Google to create an account.';
-   else emailStatus.textContent='Your request was received, but recovery email delivery is not available yet.';
+   else if(mode==='signup')emailStatus.textContent='If this address can be registered, check your inbox or spam folder for a confirmation link. If you already have an account, try signing in.';
+   else emailStatus.textContent='If an account exists for this address, check your inbox or spam folder for a password recovery link.';
   }catch{if(mode==='signin')window.GZR_AUTH_RETURN?.cancel();emailStatus.textContent=mode==='signin'?'Could not sign in. Check your details and confirm your email, then try again.':'Could not send the request. Please try again later.'}
   finally{emailBusy=false;emailSubmit.disabled=false;emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.disabled=false)}
  });
