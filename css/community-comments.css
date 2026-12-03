@@ -290,3 +290,7 @@ html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{backgrou
 .profile-edit-shortcut{text-decoration:none}
 @media(max-width:540px){.profile-panel[data-account-tool="edit"] .profile-image-editor{flex-direction:column}}
 .profile-panel[data-account-tool="edit"] .profile-image-fields:has(#profile-image:focus-visible) .profile-image-upload{outline:3px solid var(--tg-color-link);outline-offset:3px}
+/* Keep the page artwork crisp and continuous; soften only the form surface. */
+.profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-image:var(--signup-art-image);background-position:35% center;background-size:cover;background-repeat:no-repeat;filter:none;transform:none}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(255,250,244,.91);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(19,18,20,.91)}
