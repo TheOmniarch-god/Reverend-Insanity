@@ -241,3 +241,19 @@ html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{backgrou
  .profile-panel.is-signup-route #profile-email-form input:not([type="checkbox"]){min-height:36px}.profile-panel.is-signup-route #profile-email-submit{min-height:38px;padding:.55rem}
 }
 @media(max-width:720px){.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){display:flex;padding:.75rem;min-height:100svh}.wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{min-height:4rem;width:100%;padding:0;align-items:flex-end}.profile-panel.is-signup-route.is-guest::before{background-position:center,65% center}}
+/* Signed-in account overview: raise and compact the workspace without clipping
+   expanded editors or affecting the separate signup and account-tool pages. */
+.wiki-view.is-account .profile-panel:not(.is-guest)[data-account-tool=""]{margin:clamp(2.75rem,5vh,3.5rem) auto 2rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-intro{padding:clamp(.85rem,1.8vw,1.25rem) clamp(1rem,2vw,1.5rem);gap:1rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .account-avatar{width:clamp(52px,5vw,64px)}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-intro h1{font-size:clamp(1.5rem,3vw,2.15rem);margin:.25rem 0}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-intro p{font-size:.76rem;line-height:1.4}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links{padding-top:.7rem;gap:.65rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links>a,.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links button#profile-preferences,.profile-panel:not(.is-guest)[data-account-tool=""] .account-tool-cards>a{min-height:62px;padding:.65rem .9rem;gap:.75rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .account-tool-icon{width:34px;height:34px;border-radius:9px;font-size:1rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-edit-main{padding:.65rem .9rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-edit-main summary span{margin-top:.1rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-actions{padding:.7rem 0 0}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-actions button{min-height:40px;padding:.6rem 1rem}
+@media(max-width:720px){.wiki-view.is-account .profile-panel:not(.is-guest)[data-account-tool=""]{margin:3.5rem auto 5rem}.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links{grid-template-columns:1fr}.profile-panel:not(.is-guest)[data-account-tool=""] .profile-edit-shortcut{margin-left:0}}
