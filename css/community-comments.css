@@ -318,3 +318,10 @@ html[data-theme="dark"] .live-community-signin a.live-community-button:any-link{
 }
 .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(255,250,244,.84);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(19,18,20,.84)}
+/* Center the form in the page; keep the small credit at the page's foot. */
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:stretch;gap:0;min-height:100svh}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:2;grid-row:2;align-self:center;justify-self:stretch;min-width:0;background:rgba(255,250,244,.78);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(19,18,20,.82)}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{grid-column:1/-1;grid-row:4;order:1;display:flex;align-items:center;justify-content:center;min-height:0;width:100%;box-sizing:border-box;padding:.65rem 0 0;margin:0}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls a{font-size:.65rem;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:720px){.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) auto}.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;grid-row:2}.wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{grid-column:1;grid-row:4;justify-content:center}}
