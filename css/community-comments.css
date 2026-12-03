@@ -350,3 +350,9 @@ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);padding:1rem .5rem;min-height:100svh}
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{display:none}
 }
+/* Guest account pages must not inherit index-page offsets or breadcrumbs. */
+@media(min-width:721px){
+ .wiki-view.is-account.is-index:has(.profile-panel.is-signup-route.is-guest){box-sizing:border-box;max-width:none!important;width:calc(100% - 56px)!important;margin:0 0 0 56px!important;padding:0!important}
+ .wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest) .wiki-crumb{display:none!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){min-height:100svh;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);padding:0 2px}
+}
