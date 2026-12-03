@@ -356,3 +356,9 @@ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-
  .wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest) .wiki-crumb{display:none!important}
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){min-height:100svh;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);padding:0 2px}
 }
+/* A matching, empty, open-left frame continues the signup card on desktop. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-columns:repeat(2,minmax(0,600px));padding-left:2px}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{content:"";display:block;grid-column:2;grid-row:2;align-self:stretch;min-width:0;box-sizing:border-box;border:1px solid var(--community-outline-strong);border-left:0;border-radius:0 12px 12px 0;background:transparent;pointer-events:none}
+ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-color:#b8862a}
+}
