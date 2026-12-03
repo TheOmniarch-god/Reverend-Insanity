@@ -161,7 +161,7 @@ export function initProfile(client){
   emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.emailMode===mode)));
  }
  emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.addEventListener('click',()=>{if(!emailBusy)setEmailMode(button.dataset.emailMode)}));
- function syncAccountRoute(){const signup=/^\/wiki\/signup\/?$/.test(location.pathname);panel.classList.toggle('is-signup-route',signup||/^\/wiki\/account\/?$/.test(location.pathname));signupInfo.querySelector('h2').textContent=signup?'Create your account':'Sign in or create an account';if(!user&&!emailBusy&&signup)setEmailMode('signup')}
+ function syncAccountRoute(){const signup=/^\/wiki\/signup\/?$/.test(location.pathname);panel.classList.toggle('is-signup-route',signup||/^\/wiki\/account\/?$/.test(location.pathname));panel.classList.toggle('is-signup-only',signup);signupInfo.querySelector('h2').textContent=signup?'Create your account':'Sign in or create an account';if(!user&&!emailBusy&&signup)setEmailMode('signup')}
  window.addEventListener('route',syncAccountRoute);syncAccountRoute();
  emailForm.addEventListener('submit',async event=>{
   event.preventDefault();if(!ready||user||emailBusy||!emailForm.reportValidity())return;
