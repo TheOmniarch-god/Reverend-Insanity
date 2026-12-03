@@ -345,3 +345,8 @@ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-
  .profile-panel.is-signup-route #profile-signup-fields:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
  .profile-panel.is-signup-route #profile-signup-fields label[for="profile-signup-display"]{grid-column:1;grid-row:1}.profile-panel.is-signup-route #profile-signup-display{grid-column:1;grid-row:2}.profile-panel.is-signup-route #profile-signup-fields label[for="profile-signup-first"]{grid-column:2;grid-row:1}.profile-panel.is-signup-route #profile-signup-first{grid-column:2;grid-row:2}.profile-panel.is-signup-route #profile-signup-fields p{grid-column:1/-1;grid-row:3}
 }
+/* Desktop: equal space above and below the left-aligned signup card. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);padding:1rem .5rem;min-height:100svh}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{display:none}
+}
