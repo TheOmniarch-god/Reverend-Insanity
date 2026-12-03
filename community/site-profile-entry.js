@@ -22,6 +22,7 @@ export function initProfile(client){
   const valid=typeof encoded==='string'&&encoded.length<=87384&&/^[A-Za-z0-9+/]+={0,2}$/.test(encoded);
   const url=valid?'url("data:image/webp;base64,'+encoded+'")':'';
   avatar.style.backgroundImage=url;quickAvatar.style.backgroundImage=url;
+  panel.style.setProperty('--account-cover',url||'none');
   panel.querySelector('.profile-panel-intro').style.setProperty('--account-cover',url||'none');
   const letter=user?Array.from(heading.textContent.trim())[0]?.toUpperCase()||'G':'G';
   avatar.textContent=valid?'':letter;quickAvatar.textContent=valid?'':letter;
@@ -66,11 +67,10 @@ export function initProfile(client){
  document.addEventListener('click',event=>{if(!quick.hidden&&!quick.contains(event.target)&&!trigger.contains(event.target))closeQuick()});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!quick.hidden){closeQuick();trigger.focus()}});
  quick.addEventListener('click',event=>{if(event.target.closest('a'))closeQuick()});
- function openSection(){const match=location.pathname.match(/^\/wiki\/account-(notifications|sandbox|watchlist|contributions)\/?$/),name=match?.[1]||null;panel.dataset.accountTool=name||'';const header=panel.querySelector('.account-tool-header');header.hidden=!name||!user;const descriptions={notifications:'Replies and edit suggestion decisions.',sandbox:'A private place to draft and save your writing.',watchlist:'Keep the pages you want to revisit in one place.',contributions:'Your edit suggestions and their review status.'};if(name){panel.querySelector('#account-tool-title').textContent=name.charAt(0).toUpperCase()+name.slice(1);panel.querySelector('#account-tool-description').textContent=descriptions[name]}for(const key of Object.keys(descriptions)){const section=document.getElementById('profile-'+key);section.open=!!user&&key===name}}
+ function openSection(){const match=location.pathname.match(/^\/wiki\/account-(notifications|sandbox|watchlist|contributions|edit)\/?$/),name=match?.[1]||null;panel.dataset.accountTool=name||'';const header=panel.querySelector('.account-tool-header');header.hidden=!name||!user;const descriptions={notifications:'Replies and edit suggestion decisions.',sandbox:'A private place to draft and save your writing.',watchlist:'Keep the pages you want to revisit in one place.',contributions:'Your edit suggestions and their review status.',edit:'Update your display name and profile image.'};if(name){panel.querySelector('#account-tool-title').textContent=name==='edit'?'Edit profile':name.charAt(0).toUpperCase()+name.slice(1);panel.querySelector('#account-tool-description').textContent=descriptions[name]}for(const key of Object.keys(descriptions)){const section=document.getElementById('profile-'+key);section.open=!!user&&key===name}}
  window.addEventListener('route',openSection);
 
  document.getElementById('profile-preferences').addEventListener('click',event=>{event.stopPropagation();document.getElementById('rail-gear').click()});
- editShortcut.addEventListener('click',()=>{editDetails.open=true;editDetails.scrollIntoView({behavior:'smooth',block:'start'});imageInput.focus({preventScroll:true})});
  imageInput.addEventListener('change',async()=>{
   const file=imageInput.files[0],generation=++previewGeneration,id=user?.id;pendingAvatar=null;
   if(!file){previewAvatar(savedAvatar);return}
