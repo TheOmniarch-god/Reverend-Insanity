@@ -338,3 +338,10 @@ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){width:100%;max-width:none;box-sizing:border-box;grid-template-columns:minmax(0,1fr);padding-left:max(.75rem,env(safe-area-inset-left,0px));padding-right:max(.75rem,env(safe-area-inset-right,0px))}
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;justify-self:center;box-sizing:border-box;width:100%;max-width:640px;margin:0}
 }
+/* Desktop signup follows the wider, shorter reference outline. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-columns:minmax(0,600px) minmax(0,1fr)}
+ .profile-panel.is-signup-route #profile-email-form{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'names names' 'email password' 'agreement agreement' 'submit submit' 'status status';align-items:start}
+ .profile-panel.is-signup-route #profile-signup-fields:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile-panel.is-signup-route #profile-signup-fields label[for="profile-signup-display"]{grid-column:1;grid-row:1}.profile-panel.is-signup-route #profile-signup-display{grid-column:1;grid-row:2}.profile-panel.is-signup-route #profile-signup-fields label[for="profile-signup-first"]{grid-column:2;grid-row:1}.profile-panel.is-signup-route #profile-signup-first{grid-column:2;grid-row:2}.profile-panel.is-signup-route #profile-signup-fields p{grid-column:1/-1;grid-row:3}
+}
