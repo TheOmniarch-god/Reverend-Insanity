@@ -257,3 +257,19 @@ html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{backgrou
 .profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-actions button{min-height:40px;padding:.6rem 1rem}
 @media(max-width:720px){.wiki-view.is-account .profile-panel:not(.is-guest)[data-account-tool=""]{margin:3.5rem auto 5rem}.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links{grid-template-columns:1fr}.profile-panel:not(.is-guest)[data-account-tool=""] .profile-edit-shortcut{margin-left:0}}
+/* Keep the form at the left of the usable viewport and vertically centred;
+   allow the page to grow naturally when text or the viewport is taller. */
+@media(min-width:1025px){.wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){margin-left:56px!important;margin-right:0!important;width:calc(100% - 56px)}}
+@media(max-width:1024px){.wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){margin-left:0!important;margin-right:0!important;width:100%}}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){align-items:center;min-height:100svh}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{align-self:center;min-width:0}
+@media(min-width:721px){
+ .profile-panel.is-signup-route #profile-email-form{grid-template-areas:'names names' 'email password' 'agreement agreement' 'submit submit' 'status status';align-items:start}
+ .profile-panel.is-signup-route #profile-email-fields{grid-area:email;min-width:0}
+ .profile-panel.is-signup-route #profile-email-password-fields{grid-area:password;min-width:0}
+ .profile-panel.is-signup-route #profile-email-fields,.profile-panel.is-signup-route #profile-email-password-fields{display:grid;gap:.25rem;align-content:start}
+ .profile-panel.is-signup-route #profile-email-fields input,.profile-panel.is-signup-route #profile-email-password-fields input{grid-area:auto;width:100%;box-sizing:border-box;height:40px}
+ .profile-panel.is-signup-route #profile-email-password-fields .password-visibility,.profile-panel.is-signup-route #profile-email-password-fields:has(#profile-email-password-help:not([hidden])) .password-visibility{top:1.65rem;bottom:auto;height:32px}
+}
+.profile-panel.is-signup-route #profile-email-status:not(:empty){padding:.65rem .75rem;border:1px solid var(--community-outline);border-radius:8px;background:var(--tg-color-surface-2);color:var(--tg-color-base);font-size:.75rem;line-height:1.45}
+@media(max-width:720px){.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){align-items:stretch;justify-content:center}.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{align-self:stretch}.profile-panel.is-signup-route #profile-email-fields{display:grid;gap:.25rem}}
