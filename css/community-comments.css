@@ -294,3 +294,19 @@ html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{backgrou
 .profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-image:var(--signup-art-image);background-position:35% center;background-size:cover;background-repeat:no-repeat;filter:none;transform:none}
 .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(255,250,244,.91);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(19,18,20,.91)}
+/* Comment sign-in uses legible white on the red theme, including link states. */
+html:not([data-theme="dark"]) .live-community-signin a.live-community-button:any-link,html:not([data-theme="dark"]) .live-community-signin a.live-community-button:hover{background:#8e2622;border-color:#8e2622;color:#fff!important}
+html[data-theme="dark"] .live-community-signin a.live-community-button:any-link{background:#b8862a;border-color:#b8862a;color:#17120b!important}
+/* Mobile signup: form first, credit immediately below, no empty art card. */
+@media(max-width:720px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:.5rem;min-height:100svh;padding:calc(.75rem + env(safe-area-inset-top,0px)) .75rem calc(1rem + env(safe-area-inset-bottom,0px))}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{order:0;box-sizing:border-box;width:100%;min-width:0;padding:1rem!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{order:1;display:flex;align-items:flex-start;justify-content:flex-start;flex:none;min-height:0;width:100%;padding:0 .1rem;margin:0}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls{display:block;max-width:100%}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls a{font-size:.65rem;line-height:1.4;padding:.3rem .45rem;overflow-wrap:anywhere}
+ .profile-panel.is-signup-route .profile-email-auth nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.15rem}
+ .profile-panel.is-signup-route .profile-email-auth nav button{min-width:0;min-height:40px;padding:.35rem .2rem;font-size:.7rem;line-height:1.2}
+ .profile-panel.is-signup-route .profile-email-auth input:not([type="checkbox"]){min-height:42px}
+ .profile-panel.is-signup-route #profile-signup-fields:not([hidden]){display:grid;grid-template-columns:1fr;gap:.25rem}
+ .profile-panel.is-signup-route #profile-signup-agreement{line-height:1.5}
+}
