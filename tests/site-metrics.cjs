@@ -34,14 +34,14 @@ assert.equal(routePages.filter(page=>!['Index','Category','Post','Portal'].inclu
 assert.equal(routePages.filter(page=>page.k==='Chapter').length,12,'Chapters are included as an article subset');
 assert.equal(elements.get('stat-pages').textContent,'58','Articles excludes indexes, categories, Posts and the quotes Portal; includes Chapter guides');
 assert.equal(elements.get('stat-posts').textContent,'7','Posts comes from the published Posts data array');
-assert.equal(elements.get('stat-imgs').textContent,'4,610','Images comes from the loaded gallery file inventory');
+assert.equal(elements.get('stat-imgs').textContent,'4,608','Images comes from the loaded gallery file inventory');
 assert.equal(elements.get('stat-ch').textContent,'12','Chapters comes from the typeset chapter ledger');
-assert.equal(Object.keys(window.OMNIARCH_ARTICLES).length,5428,'the route total is not mislabeled as Articles');
+assert.equal(Object.keys(window.OMNIARCH_ARTICLES).length,5426,'the route total is not mislabeled as Articles');
 assert.equal(window.OMNIARCH_NEWS.length,7);
-assert.equal(window.GZR_GALLERY.files.length,4610);
+assert.equal(window.GZR_GALLERY.files.length,4608);
 assert.equal(window.OMNIARCH_STATE.chapters.length,12);
 for(const [id,label] of [['stat-pages','Articles'],['stat-posts','Posts'],['stat-imgs','Images'],['stat-ch','Chapters']]){
   assert(html.includes('<b id="'+id+'">–</b><small class="stat-l">'+label+'</small>'),label+' is visible beside its counter');
 }
 assert(html.includes('including typeset chapter guides')&&html.includes('Featured quotes portal and Posts are excluded'),'the Articles label explains Chapter and Portal treatment');
-console.log('PASS: 58 Articles, 7 Posts, 4,610 Images and 12 typeset Chapters are counted from published data; Chapter guides are an Article subset and the quotes Portal is excluded');
+console.log('PASS: 58 Articles, 7 Posts, 4,608 Images and 12 typeset Chapters are counted from published data; Chapter guides are an Article subset and the quotes Portal is excluded');

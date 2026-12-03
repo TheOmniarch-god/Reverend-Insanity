@@ -72,3 +72,7 @@ No files were imported, published, or credited to a new artist. Unresolved items
 - **Held, not published:** post #42 (the image is marked "for display only, saving prohibited") and post #43 (commission; permission not established). Both need the artist's or commissioner's permission first.
 - **Attribution:** each Rednote account is recorded as provenance only. Where a Rednote account has the same name as a Drive-folder artist, the posts are filed under a separate "(Rednote)" artist, because the folder listings are enumerated and must reconcile exactly. Subjects come from the post titles, not from visual identification.
 - **Totals:** 4,610 gallery images (was 4,588), 278 artist records (was 268). `tests/site-metrics.cjs` is updated to match.
+
+## Withdrawals (2026-12-02)
+
+- Withdrawn from the published set: ryoma post #40 image 2 (the same painting as image 1 in another colour; image 1 is kept), and post #59 image 1 (the work-in-progress portrait; the finished landscape, image 2, is kept). Both are marked `withdrawn` in `rednote-remaining-publish-2026-12.jsonl`. The gallery now has 4,608 images.

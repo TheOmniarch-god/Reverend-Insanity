@@ -146879,39 +146879,6 @@
       "creatorCreditBasis": "source folder credit; not verified against creator posts"
     },
     {
-      "id": "art-e3f61b4c1ede3b65",
-      "title": "I Will Become Ice, No Way Back (vertical WIP)",
-      "originalFilename": "2026-02-18_07.17.02_土豆烤鸡_我欲成冰再也无退路_1.jpeg",
-      "artist": "artist-273",
-      "categories": [
-        "characters"
-      ],
-      "subjects": [
-        "Bai Ning Bing"
-      ],
-      "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
-      "chapterLabel": null,
-      "sourceId": "https://www.rednote.com/discovery/item/6995676d000000000a0320d0?source=webshare&xhsshare=pc_web&xsec_token=ABFTcIXtwCv8P3pdPPbtWjiIcg0WEEMWcctbIDNelMlKI=&xsec_source=pc_share#1",
-      "image": "/assets/collection/art-e3f61b4c1ede3b65.webp",
-      "thumbnail": "/assets/collection/art-e3f61b4c1ede3b65-thumb.webp",
-      "dimensions": [
-        1640,
-        2360
-      ],
-      "work": "reverend-insanity",
-      "spoiler": "unassessed",
-      "contentWarnings": [],
-      "method": "not assessed",
-      "related": [
-        "art-67a8723c484bbc72"
-      ],
-      "hideOriginalFilename": true,
-      "creatorCreditBasis": "source folder credit; not verified against creator posts",
-      "classificationEvidence": "Rednote post “我欲成冰再也无退路 (Bai Ning Bing — vertical WIP + 4148×2385 landscape illustration)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
-    },
-    {
       "id": "art-67a8723c484bbc72",
       "title": "I Will Become Ice, No Way Back (landscape)",
       "originalFilename": "2026-02-18_07.17.02_土豆烤鸡_我欲成冰再也无退路_2.jpeg",
@@ -146937,9 +146904,7 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": [
-        "art-e3f61b4c1ede3b65"
-      ],
+      "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "source folder credit; not verified against creator posts",
       "classificationEvidence": "Rednote post “我欲成冰再也无退路 (Bai Ning Bing — vertical WIP + 4148×2385 landscape illustration)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
@@ -147574,40 +147539,7 @@
       "spoiler": "unassessed",
       "contentWarnings": [],
       "method": "not assessed",
-      "related": [
-        "art-d7cbf21633818baa"
-      ],
-      "hideOriginalFilename": true,
-      "creatorCreditBasis": "source folder credit; not verified against creator posts",
-      "classificationEvidence": "Rednote post “浮生一梦 (Floating Life, One Dream — 2 variants: red & green butterflies, 2562×4096)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
-    },
-    {
-      "id": "art-d7cbf21633818baa",
-      "title": "Floating Life, One Dream (variant 2 of 2)",
-      "originalFilename": "2026-12-02_09.40.10_ryoma_浮生一梦_2.jpeg",
-      "artist": "artist-278",
-      "categories": [
-        "others"
-      ],
-      "subjects": [],
-      "format": "illustration",
-      "volume": null,
-      "placementEvidence": "unassigned",
-      "chapterLabel": null,
-      "sourceId": "https://www.rednote.com/discovery/item/6b0fe77a000000002003d4f0?source=webshare&xhsshare=pc_web&xsec_token=ABI6DsWwOfnoBMVlJ7pNSatJ2Gz6P0d8TUVr6WW5vTEuQ=&xsec_source=pc_share#2",
-      "image": "/assets/collection/art-d7cbf21633818baa.webp",
-      "thumbnail": "/assets/collection/art-d7cbf21633818baa-thumb.webp",
-      "dimensions": [
-        2562,
-        4096
-      ],
-      "work": "reverend-insanity",
-      "spoiler": "unassessed",
-      "contentWarnings": [],
-      "method": "not assessed",
-      "related": [
-        "art-a2530e682e432aa6"
-      ],
+      "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "source folder credit; not verified against creator posts",
       "classificationEvidence": "Rednote post “浮生一梦 (Floating Life, One Dream — 2 variants: red & green butterflies, 2562×4096)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."

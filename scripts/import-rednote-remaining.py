@@ -82,6 +82,14 @@ PLAN = [
 ]
 
 
+# Withdrawn after review: duplicate colour variant (ryoma image 2) and the
+# work-in-progress portrait of post #59 (the finished landscape is kept).
+WITHDRAWN_FILES = {
+    '2026-12-02_09.40.10_ryoma_浮生一梦_2.jpeg',
+    '2026-02-18_07.17.02_土豆烤鸡_我欲成冰再也无退路_1.jpeg',
+}
+
+
 def md5_of(path):
     return hashlib.md5(path.read_bytes()).hexdigest()
 
@@ -130,6 +138,9 @@ def main():
     new_records = []
     for idx, (name, (frag, akey, title, subjects, warnings)) in enumerate(zip(names, PLAN)):
         assert frag in name, (idx, frag, name)
+        if name in WITHDRAWN_FILES:
+            manifest.append({'filename': name, 'status': 'withdrawn'})
+            continue
         row = ledger[name]
         src_meta = row['source']
         src = STAGING / name
