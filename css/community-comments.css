@@ -455,3 +455,12 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
 }
 
 /* Centered welcome publication refresh. */
+/* Mobile uses the whole viewport, not the inherited popover's right offset. */
+@media(max-width:720px){
+ .wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){box-sizing:border-box;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){left:auto;right:auto;top:auto;bottom:auto;width:100%;max-width:100%;margin:0;grid-template-columns:minmax(0,1fr);padding-left:max(.75rem,env(safe-area-inset-left,0px));padding-right:max(.75rem,env(safe-area-inset-right,0px))}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;justify-self:center;width:100%;max-width:640px;margin:0}
+}
+/* Make the one-time recovery form prominent until the password is saved. */
+.profile-panel.is-recovering .profile-panel-links,.profile-panel.is-recovering .profile-panel-intro,.profile-panel.is-recovering #profile-auth,.profile-panel.is-recovering .profile-edit-shortcut{display:none!important}
+.wiki-view.is-account .profile-panel.is-recovering .profile-panel-actions{max-width:560px;width:100%;box-sizing:border-box;margin:2rem auto;padding:1.5rem;border:1px solid var(--community-outline);border-radius:12px;background:var(--tg-color-surface-1)}
