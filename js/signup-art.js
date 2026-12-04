@@ -18,7 +18,7 @@
   function active(){return /^\/wiki\/(?:signup|account)\/?$/.test(location.pathname)&&!document.hidden&&panel.closest('.profile-panel').classList.contains('is-guest')}
   function stop(){if(timer!==null){clearInterval(timer);timer=null}sequence++;}
   function advance(){var next=(index+1)%works.length,work=works[next],token=++sequence,img=new Image();img.onload=function(){if(token!==sequence||!active()||paused)return;var image='url("/assets/community/signup-'+work[0]+'-4k.webp")';panel.closest('.profile-panel').style.setProperty('--signup-art-image',image);credit.href='/wiki/gallery-file-'+work[0]+'/';credit.textContent=work[1]+' ↗';index=next};img.onerror=function(){if(token===sequence)index=next};img.src='/assets/community/signup-'+work[0]+'-4k.webp';}
-  function sync(){if(!active()||paused){stop();return}if(timer===null)timer=setInterval(advance,30000)}
+  function sync(){if(!active()||paused){stop();return}if(timer===null)timer=setInterval(advance,5000)}
   document.addEventListener('visibilitychange',sync);window.addEventListener('route',sync);
   new MutationObserver(sync).observe(panel.closest('.profile-panel'),{attributes:true,attributeFilter:['class']});
   if(motion.addEventListener)motion.addEventListener('change',function(e){paused=e.matches;sync()});
