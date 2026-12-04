@@ -109,7 +109,7 @@ def artwork_id(source_id, used):
 def main():
     catalogue = json.loads(CATALOGUE.read_text())
     used_ids = {f['id'] for f in catalogue['files']}
-    existing_sources = {f['sourceId'] for f in catalogue['files']}
+    existing_sources = {f['sourceId']: f['id'] for f in catalogue['files']}
     artists = {a['id'] for a in catalogue['artists']}
     assert ARTIST in artists
 
@@ -123,7 +123,7 @@ def main():
         assert src.exists(), src
         source_id = f'Skiddy archive: {source_note}'
         if source_id in existing_sources:
-            manifest.append({'filename': name, 'status': 'already-present'})
+            manifest.append({'filename': name, 'status': 'already-present', 'artworkId': existing_sources[source_id]})
             continue
         aid = artwork_id(source_id, used_ids)
         convert(src, ASSETS / f'{aid}.webp', '1920x1920>', 82)
@@ -156,7 +156,7 @@ def main():
                 'Subjects are taken from the archive catalogue, not from individual visual identification.'),
         }
         catalogue['files'].append(record)
-        existing_sources.add(source_id)
+        existing_sources[source_id] = aid
         new_records[name] = record
         manifest.append({'filename': name, 'status': 'published', 'artworkId': aid})
 
