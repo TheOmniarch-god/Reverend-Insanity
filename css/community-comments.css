@@ -377,3 +377,8 @@ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{width:100%;max-width:100%;min-width:0;border-right:1px solid var(--community-outline-strong)}
  html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-right-color:#b8862a}
 }
+/* Reset the old fixed profile popover offsets: they shifted the whole signup grid. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){left:auto;right:auto;top:auto;bottom:auto;padding-right:clamp(1rem,2.3vw,30px)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-radius:0 12px 12px 0}
+}
