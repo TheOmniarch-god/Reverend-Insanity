@@ -382,3 +382,11 @@ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){left:auto;right:auto;top:auto;bottom:auto;padding-right:clamp(1rem,2.3vw,30px)}
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-radius:0 12px 12px 0}
 }
+/* On wide screens the fixed side rail is the left edge, not the viewport. */
+@media(min-width:1025px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{margin-left:calc(56px + clamp(1rem,2.3vw,30px));width:calc(100% - 56px - clamp(1rem,2.3vw,30px))}
+}
+/* Coarse-pointer layouts use a bottom toolbar, not the side rail. */
+@media(min-width:1025px) and (hover:none) and (pointer:coarse){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{margin-left:0;width:100%}
+}
