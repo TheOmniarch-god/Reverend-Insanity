@@ -453,3 +453,5 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-large{font-size:12cqw}
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-line{font-size:5.65cqw;letter-spacing:-.055em}
 }
+
+/* Centered welcome publication refresh. */
