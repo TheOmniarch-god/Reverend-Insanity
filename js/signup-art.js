@@ -1,26 +1,24 @@
-/* Signup illustrations: existing gallery works, with per-image source links.
-   The 4K files are Lanczos-resized from the published gallery images. */
+/* Existing credited gallery works used as the signup background. */
 (function(){
   var works=[
-    ['ordinary-abyss','Ren Zu in the Ordinary Abyss · Art: Ullasseu'],
-    ['snowy-encounter','An encounter in the snow · Art: Ullasseu'],
-    ['art-50a6a52eb38bb16b','Artwork · Ullasseu'],
-    ['art-72b9d65344526586','Artwork · Ullasseu'],
-    ['qin-bai-sheng','Qin Bai Sheng · Collection: 轮回画室丶不修'],
-    ['limitless','Limitless · Collection: 轮回画室丶不修'],
-    ['footless-bird','The Footless Bird · Collection: OSOT'],
-    ['art-b2ad05fea3aa20f5','Artwork · Collection: 瑞光Pro'],
-    ['art-b1956d7919d985d7','Artwork · Collection: 瑞光Pro']
+    ['ordinary-abyss','Ren Zu in the Ordinary Abyss · Art: Ullasseu','/assets/community/signup-ordinary-abyss-4k.webp','#d5ad70','center center'],
+    ['art-50a6a52eb38bb16b','Artwork · Ullasseu','/assets/community/signup-art-50a6a52eb38bb16b-4k.webp','#ef9d9d','center top'],
+    ['qin-bai-sheng','Qin Bai Sheng · Collection: 轮回画室丶不修','/assets/community/signup-qin-bai-sheng-4k.webp','#b9cbec','center top'],
+    ['art-fe81d74cd67de1b6','Day 9: Changing Fate (Wide) · Art: Skiddy','/assets/collection/art-fe81d74cd67de1b6.webp','#dfaa78','center top'],
+    ['art-9c1ef178ae990f27','Day 7: Spectral Soul Demon Venerable · Art: Skiddy','/assets/collection/art-9c1ef178ae990f27.webp','#c9a4db','center top'],
+    ['art-6190ebdf48aa65a4','Day 6: Hu Immortal Blessed Land · Art: Skiddy','/assets/collection/art-6190ebdf48aa65a4.webp','#a6d4b0','center top'],
+    ['art-a6fdcd78c589307b','Day 8: Sword Immortal Bo Qing · Art: Skiddy','/assets/collection/art-a6fdcd78c589307b.webp','#acc7e0','center top']
   ];
   var panel=document.querySelector('.signup-welcome'),credit=document.getElementById('signup-art-credit');
   if(!panel||!credit)return;
-  var index=0,timer=null,sequence=0,motion=window.matchMedia('(prefers-reduced-motion: reduce)'),paused=motion.matches;
-  function active(){return /^\/wiki\/(?:signup|account)\/?$/.test(location.pathname)&&!document.hidden&&panel.closest('.profile-panel').classList.contains('is-guest')}
+  var profile=panel.closest('.profile-panel'),index=0,timer=null,sequence=0,motion=window.matchMedia('(prefers-reduced-motion: reduce)'),paused=motion.matches;
+  function apply(work){profile.style.setProperty('--signup-art-image','url("'+work[2]+'")');profile.style.setProperty('--signup-accent',work[3]);profile.style.setProperty('--signup-art-position',work[4]);credit.href='/wiki/gallery-file-'+work[0]+'/';credit.textContent=work[1]+' ↗';}
+  function active(){return /^\/wiki\/(?:signup|account)\/?$/.test(location.pathname)&&!document.hidden&&profile.classList.contains('is-guest')}
   function stop(){if(timer!==null){clearInterval(timer);timer=null}sequence++;}
-  function advance(){var next=(index+1)%works.length,work=works[next],token=++sequence,img=new Image();img.onload=function(){if(token!==sequence||!active()||paused)return;var image='url("/assets/community/signup-'+work[0]+'-4k.webp")';panel.closest('.profile-panel').style.setProperty('--signup-art-image',image);credit.href='/wiki/gallery-file-'+work[0]+'/';credit.textContent=work[1]+' ↗';index=next};img.onerror=function(){if(token===sequence)index=next};img.src='/assets/community/signup-'+work[0]+'-4k.webp';}
-  function sync(){if(!active()||paused){stop();return}if(timer===null)timer=setInterval(advance,5000)}
-  document.addEventListener('visibilitychange',sync);window.addEventListener('route',sync);
-  new MutationObserver(sync).observe(panel.closest('.profile-panel'),{attributes:true,attributeFilter:['class']});
+  function advance(){var next=(index+1)%works.length,work=works[next],token=++sequence,img=new Image();img.onload=function(){if(token!==sequence||!active()||paused)return;apply(work);index=next};img.onerror=function(){if(token===sequence)index=next};img.src=work[2];}
+  function sync(){if(!active()||paused){stop();return}if(timer===null)timer=setInterval(advance,10000)}
+  apply(works[0]);document.addEventListener('visibilitychange',sync);window.addEventListener('route',sync);
+  new MutationObserver(sync).observe(profile,{attributes:true,attributeFilter:['class']});
   if(motion.addEventListener)motion.addEventListener('change',function(e){paused=e.matches;sync()});
   sync();
 })();
