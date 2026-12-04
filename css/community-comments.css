@@ -433,3 +433,9 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome span{color:#f4ddaa;text-shadow:0 2px 8px #000}
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls a{pointer-events:auto}
 }
+/* A quiet two-line welcome; the artist credit sits outside the frame. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome h2{font-family:'Dancing Script','Segoe Script',cursive;font-size:clamp(1.25rem,2.5vw,2.6rem);font-weight:700;line-height:1.18;letter-spacing:.01em;margin:0;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome h2 span{white-space:nowrap;color:inherit}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls{position:fixed;left:50%;bottom:.5rem;transform:translateX(-50%);max-width:calc(100vw - 2rem);text-align:center}
+}
