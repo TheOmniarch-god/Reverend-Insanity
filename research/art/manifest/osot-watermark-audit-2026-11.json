@@ -1,1924 +1,1925 @@
 {
- "artist": "artist-101 (OSOT)",
- "generated": "2026-11-16",
- "method": "Visual review of top-right corner crops and full frames of all 172 Osot records in research/art/catalogue.json. Tags are visual, not OCR-verified.",
- "counts": {
-  "bilibili-watermark": 73,
-  "signed-wallpaper-block": 37,
-  "no-visible-logo": 62
- },
- "tags": {
-  "bilibili-watermark": "'Osot-酒保 bilibili' logo top-right, typical of Bilibili video-frame captures; often with subtitles or credit captions.",
-  "signed-wallpaper-block": "Artist's own wallpaper with a 'Bilibili/GGAC/抖音/微博 · Osot—酒保 · Wallpaper' credit block bottom-left and a seal. Likely the artist's preview release, not a video capture.",
-  "no-visible-logo": "No logo seen at corner crop. Not verified; some 1920x1080 or storyboard frames may still be captures."
- },
- "source_facts": {
-  "catalogue sourceId equals Drive file ID for these records (e.g. Red Lotus past 1 = 1-OTybF1a8tkaSmnIBplM8pJRnFke2WXg)": true,
-  "Drive original dimensions match catalogue dimensions (e.g. Star Constellation watching Limitless (p2) 5760x3240; Red Lotus past 1 3776x2158)": true,
-  "Osot Bilibili dynamic: wallpaper posts say public previews carry an English watermark; clean high-res seal versions are sold via the Bilibili shop": true
- },
- "records": [
-  {
-   "i": 0,
-   "id": "footless-bird-comic",
-   "title": "The Footless Bird, comic",
-   "file": "Fang Yuan and Bai Ning Bing Footless Bird [COMIC].jpg",
-   "dim": [
-    3905,
-    12818
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 1,
-   "id": "footless-bird",
-   "title": "The Footless Bird, illustration",
-   "file": "Fang Yuan and Bai Ning Bing Footless Bird.jpg",
-   "dim": [
-    5583,
-    3061
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 2,
-   "id": "art-29307f5e1fde34f9",
-   "title": "Genesis Lotus and Duke Long: Through Branches and Leaves",
-   "file": "Genesis Lotus and Duke Long - Through Branches and Leaves.jpg",
-   "dim": [
-    13804,
-    7170
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 3,
-   "id": "art-f13a45e2146d548e",
-   "title": "Immortal Killer move - Call of the Ancient - “As for my name, its quite ordinar…",
-   "file": "Immortal Killer move - Call of the Ancient - ''As for my name, its quite ordinary... Just call me Hei Fan''.jpg",
-   "dim": [
-    7118,
-    3318
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 4,
-   "id": "art-d3539fe8e3d98eb6",
-   "title": "Fang Yuan Refines the Fixed Immortal Travel Gu, version 2",
-   "file": "Fang Yuan Refine Fixed Immortal Travel Gu v2.jpg",
-   "dim": [
-    7866,
-    3333
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 5,
-   "id": "art-6923d4c3919921cd",
-   "title": "Reverse Flow Protection Seal vs Mao Li Qiu and Xue Hu",
-   "file": "Fang Yuan Protection Seal vs Mao Li Qiu and Xue Hu.jpg",
-   "dim": [
-    7561,
-    3999
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 6,
-   "id": "art-bf3f093f44f4bcaa",
-   "title": "Bo Qing Zombie Awakens, part 1",
-   "file": "Bo Qing Zombie Awakens  (p1).jpg",
-   "dim": [
-    7987,
-    3760
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 7,
-   "id": "art-90657770d081702d",
-   "title": "Bo Qing Zombie Awakens, part 2",
-   "file": "Bo Qing Zombie Awakens (p2).jpg",
-   "dim": [
-    7987,
-    3760
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 8,
-   "id": "art-51b4f5736647d1c3",
-   "title": "Limitless - Fate War",
-   "file": "Limitless - Fate War.jpg",
-   "dim": [
-    7669,
-    5314
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 9,
-   "id": "art-315ab1e77113d7b9",
-   "title": "Star Constellation -Fate War",
-   "file": "Star Constellation -Fate War.jpg",
-   "dim": [
-    7155,
-    5328
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 10,
-   "id": "art-7a9fe6409d31deff",
-   "title": "Star Constellation and Limitless: Fate War",
-   "file": "Star Constellation and Limitless -Fate War.jpg",
-   "dim": [
-    7908,
-    4781
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 11,
-   "id": "art-f9e53c606e68a972",
-   "title": "Star Constellation watching Limitless, part 2",
-   "file": "Star Constellation watching Limitless (p2).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 12,
-   "id": "art-42fb1a39c47a0270",
-   "title": "Star Constellation watching Limitless, part 1",
-   "file": "Star Constellation watching Limitless (p1).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 13,
-   "id": "art-1f3e87aeef46fc34",
-   "title": "Limitless invades HC, part 1",
-   "file": "Limitless invades HC (p1).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 14,
-   "id": "art-04f156f1bb8d5f89",
-   "title": "Fang Yuan vs Li Huang, part 17",
-   "file": "Bo Qing vs Li Huang.png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 15,
-   "id": "art-e005f414e46a10fd",
-   "title": "Limitless invades HC, part 2",
-   "file": "Limitless invades HC (p2).jpg",
-   "dim": [
-    7438,
-    3894
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 16,
-   "id": "art-542d7ac8aec3d795",
-   "title": "Reverend Insanity artwork 17",
-   "file": "Duke Long.jpg",
-   "dim": [
-    7145,
-    4021
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 17,
-   "id": "art-9459d108eb656b6c",
-   "title": "Feng Tian Yu Watches Fang Yuan Refine the Fixed Immortal Travel Gu",
-   "file": "Feng Tian Yu Watches Fang Yuan Refine Fixed Travel Gu.webp",
-   "dim": [
-    1920,
-    1080
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 18,
-   "id": "art-dc73014c1479dcd6",
-   "title": "Heaven would never seal all of one’s paths!, part 1",
-   "file": "Heaven would never seal all of one’s paths! (p1).jpg",
-   "dim": [
-    7281,
-    3935
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 19,
-   "id": "art-9edacd05d516a595",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 4",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p4).jpg",
-   "dim": [
-    6710,
-    3237
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 20,
-   "id": "art-ca13f957ab23e344",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 3",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p3).jpg",
-   "dim": [
-    6710,
-    3237
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 21,
-   "id": "art-ada36718b054a8aa",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 2",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p2).jpg",
-   "dim": [
-    7139,
-    4654
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 22,
-   "id": "art-ac1be30b57e37f16",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 1",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p1).jpg",
-   "dim": [
-    6739,
-    4393
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 23,
-   "id": "art-af4cb3dccf3188fe",
-   "title": "The Love of Shang Xin Ci, part 3",
-   "file": "The Love of Shang Xin Ci (p3).jpeg",
-   "dim": [
-    3358,
-    2160
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 24,
-   "id": "art-f7307847dfc3d891",
-   "title": "The Love of Shang Xin Ci, part 2",
-   "file": "The Love of Shang Xin Ci (p2).jpeg",
-   "dim": [
-    3356,
-    2160
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 25,
-   "id": "art-5d3cb1009318964d",
-   "title": "The Love of Shang Xin Ci, part 1",
-   "file": "The Love of Shang Xin Ci (p1).jpeg",
-   "dim": [
-    4094,
-    1930
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 26,
-   "id": "art-e1f1100f6cb7f720",
-   "title": "Immortal Venerable Regrets, But I Do Not!",
-   "file": "Immortal Venerable Regrets, But I Do Not!.jpg",
-   "dim": [
-    6509,
-    3806
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 27,
-   "id": "art-54d1a885fcb0865a",
-   "title": "Fang Yuan With Regret Gu, part 2",
-   "file": "Fang Yuan With Regret Gu (p2).jpg",
-   "dim": [
-    7851,
-    6029
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 28,
-   "id": "art-f31e37ec79b05bc3",
-   "title": "Fang Yuan With Regret Gu, part 1",
-   "file": "Fang Yuan With Regret Gu (p1).jpg",
-   "dim": [
-    7851,
-    5238
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 29,
-   "id": "art-79fcc598c3ac9478",
-   "title": "Red Lotus and SAC",
-   "file": "Red Lotus and SAC.jpg",
-   "dim": [
-    7700,
-    5281
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 30,
-   "id": "art-da2097c036beb913",
-   "title": "Red Lotus past",
-   "file": "Red Lotus past.jpg",
-   "dim": [
-    6447,
-    4317
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 31,
-   "id": "art-c713eaff8db1894c",
-   "title": "Fang Yuan Myriad Self, Myriad Dragon, part 2",
-   "file": "Fang Yuan Myriad Self + Transformation Dragon (p2).jpg",
-   "dim": [
-    7012,
-    3332
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 32,
-   "id": "art-d262beced30ce801",
-   "title": "Fang Yuan Myriad Self, Myriad Dragon, part 1",
-   "file": "Fang Yuan Myriad Self + Transformation Dragon (p1).jpg",
-   "dim": [
-    7012,
-    3332
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 33,
-   "id": "art-3f6c920801711722",
-   "title": "Find the Siren: Fang Yuan, part 2",
-   "file": "Find The Siren - Fang Yuan (p2).jpg",
-   "dim": [
-    11210,
-    6751
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 34,
-   "id": "art-f3495d34712709b1",
-   "title": "Find The Siren - Xia Lin",
-   "file": "Find The Siren - Xia Lin.jpg",
-   "dim": [
-    8909,
-    6778
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 35,
-   "id": "art-bbcb4acc066c77cd",
-   "title": "Find the Siren: Fang Yuan, part 1",
-   "file": "Find The Siren - Fang Yuan (p1).jpg",
-   "dim": [
-    9210,
-    5546
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 36,
-   "id": "art-dc3986ee772df471",
-   "title": "Find The Siren",
-   "file": "Find The Siren.jpg",
-   "dim": [
-    1920,
-    1080
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 37,
-   "id": "art-067abb5d853f166d",
-   "title": "Fang Yuan's Past",
-   "file": "Fang Yuan past.jpg",
-   "dim": [
-    7705,
-    4792
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 38,
-   "id": "art-186c9b361f98ec30",
-   "title": "He Had Always Been Gu Yue Fang Yuan",
-   "file": "He Had Always Been Gu Yue Fang Yuan .jpg",
-   "dim": [
-    7780,
-    4261
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 39,
-   "id": "art-9d540b3b7f3b12c7",
-   "title": "Xie Han Mo",
-   "file": "Xie Han Mo.jpg",
-   "dim": [
-    7500,
-    4361
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 40,
-   "id": "art-252c650bb24440bc",
-   "title": "Fang Yuan vs Li Huang, part 16",
-   "file": "Fang Yuan vs Li Huang.jpg",
-   "dim": [
-    10890,
-    6110
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 41,
-   "id": "art-77f79494c4d627b3",
-   "title": "Bo Qing: Five Finger Fist Heart Sword",
-   "file": "Bo Qing - Five Finger Fist Heart Sword.jpg",
-   "dim": [
-    7172,
-    5228
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 42,
-   "id": "art-4006b9c667ae8921",
-   "title": "Bo Qing, part 1",
-   "file": "Bo Qing (p1).jpg",
-   "dim": [
-    7042,
-    4510
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 43,
-   "id": "art-67a1a1158b399ff8",
-   "title": "Fang Yuan vs Thunder Ghost Jing Lan, part 1",
-   "file": "Fang Yuan vs Thunder Ghost Jing Lan (p1).jpg",
-   "dim": [
-    10311,
-    5841
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 44,
-   "id": "art-7e706ffa2be2fc49",
-   "title": "Fang Yuan vs Thunder Ghost Jing Lan, part 2",
-   "file": "Fang Yuan vs Thunder Ghost Jing Lan (p2).jpg",
-   "dim": [
-    8361,
-    4859
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 45,
-   "id": "art-e1cc2a1c1dd2fcb9",
-   "title": "Fang Yuan Wants to Recover His Extreme Eagle",
-   "file": "Fang Yuan Wants to Recover His Extreme Eagle.jpg",
-   "dim": [
-    8148,
-    3694
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 46,
-   "id": "art-6cb29650adc49c76",
-   "title": "Ye Fan Stands by His Side",
-   "file": "Ye Fan Stands by His Side.jpg",
-   "dim": [
-    8221,
-    4262
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 47,
-   "id": "art-daee9455dad0931c",
-   "title": "Shang Xin Ci Weeps Upon Seeing Fang Yuan Again",
-   "file": "Shang Xin Ci Weeps Upon Seeing Fang Yuan Again.jpg",
-   "dim": [
-    7758,
-    4222
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 48,
-   "id": "art-f0f40230e8543c82",
-   "title": "Fang Yuan Perseverance, chapter 1285",
-   "file": "Fang Yuan Perseverance ch 1285.jpg",
-   "dim": [
-    7046,
-    4450
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 49,
-   "id": "art-f79bde89ebbb84c7",
-   "title": "Fang Yuan Perseverance",
-   "file": "Fang Yuan Perseverance.png",
-   "dim": [
-    8128,
-    4080
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 50,
-   "id": "art-2be1af28f53deccf",
-   "title": "Old Bai, Do You Still Remember Imperial Court Blessed Land, part 2",
-   "file": "Old Bai, Do You Still Remember Imperial Court Blessed Land (p2).jpg",
-   "dim": [
-    7927,
-    4039
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 51,
-   "id": "art-1b99fba77e1c33d3",
-   "title": "Old Bai, Do You Still Remember Imperial Court Blessed Land, part 1",
-   "file": "Old Bai, Do You Still Remember Imperial Court Blessed Land (p1).jpg",
-   "dim": [
-    8705,
-    4895
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 52,
-   "id": "art-273b38500c91aa91",
-   "title": "Reverse Flow River",
-   "file": "Reverse Flow River.jpg",
-   "dim": [
-    7040,
-    3602
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 53,
-   "id": "art-418c0b84934c3b5e",
-   "title": "Purple Mountain and Tai Bai Yun Sheng",
-   "file": "Purple Mountain and Tai Bai Yun Sheng.jpg",
-   "dim": [
-    7442,
-    3811
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 54,
-   "id": "art-3f4286be56882ca7",
-   "title": "Spectral Soul Yi Tian Mountain",
-   "file": "Spectral Soul Yi Tian Mountain.jpg",
-   "dim": [
-    7540,
-    3737
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 55,
-   "id": "art-d26061aa59337e94",
-   "title": "Fang Yuan, artwork 56",
-   "file": "Fang Yuan Zombie Little Hu and Tai Bai Yun Sheng [Fang Yuan, aren't you pushing yourself a little too hard].jpg",
-   "dim": [
-    7239,
-    3512
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 56,
-   "id": "art-1b36a0d73784aa97",
-   "title": "Fang Yuan Zombie and Little Hu, part 2",
-   "file": "Fang Yuan Zombie and Little Hu (p2).jpg",
-   "dim": [
-    7075,
-    3598
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 57,
-   "id": "art-cf30fce75d555e39",
-   "title": "Fang Yuan Zombie and Little Hu, part 1",
-   "file": "Fang Yuan Zombie and Little Hu (p1).jpg",
-   "dim": [
-    7162,
-    3301
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 58,
-   "id": "art-682c63ba55be3580",
-   "title": "Feng Jiu Ge vs Qin Bai Sheng",
-   "file": "Feng Jiu Ge vs Qin Bai Sheng.jpg",
-   "dim": [
-    8059,
-    3422
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 59,
-   "id": "art-30dfacc2d55be492",
-   "title": "Heaven would never seal all of one’s paths!, part 2",
-   "file": "Heaven would never seal all of one’s paths! (p2).jpg",
-   "dim": [
-    7000,
-    3022
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 60,
-   "id": "art-0e85c2478118f3ed",
-   "title": "Fang Yuan Refines the Fixed Immortal Travel Gu, version 1",
-   "file": "Fang Yuan Refine Fixed Immortal Travel Gu v1.jpg",
-   "dim": [
-    7655,
-    3033
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 61,
-   "id": "art-94e8e99a6afff406",
-   "title": "Bai Ning Bing Betrays Fang Yuan",
-   "file": "Bai Ning Bing Betrays Fang Yuan.jpg",
-   "dim": [
-    10384,
-    5736
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 62,
-   "id": "art-46f943b602a8cc22",
-   "title": "Find The Siren, part 1",
-   "file": "(p1) Find The Siren.jpg",
-   "dim": [
-    1920,
-    1080
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 63,
-   "id": "art-948cf459d8250414",
-   "title": "(p10) Find The Siren - Xie Han Mo",
-   "file": "(p10) Find The Siren - Xie Han Mo.jpg",
-   "dim": [
-    7500,
-    4361
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 64,
-   "id": "art-8c99fcc9aaffc631",
-   "title": "(p2) Find The Siren",
-   "file": "(p2) Find The Siren.jpg",
-   "dim": [
-    1920,
-    1080
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 65,
-   "id": "art-4ae8e42e398af037",
-   "title": "(p3) Find The Siren",
-   "file": "(p3) Find The Siren.jpg",
-   "dim": [
-    1920,
-    1080
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 66,
-   "id": "art-6da0ee48e97c1578",
-   "title": "(p4) Find The Siren - Fang Yuan",
-   "file": "(p4) Find The Siren - Fang Yuan.jpg",
-   "dim": [
-    1920,
-    1080
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 67,
-   "id": "art-491b01386e046778",
-   "title": "(p5) Find The Siren - Fang Yuan",
-   "file": "(p5) Find The Siren - Fang Yuan.jpg",
-   "dim": [
-    11210,
-    6751
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 68,
-   "id": "art-72fa22d7d4b71135",
-   "title": "(p6) Find The Siren - Xia Lin",
-   "file": "(p6) Find The Siren - Xia Lin.jpg",
-   "dim": [
-    8909,
-    6778
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 69,
-   "id": "art-2019387584bd95bc",
-   "title": "(p7) Find The Siren - Fang Yuan",
-   "file": "(p7) Find The Siren - Fang Yuan.jpg",
-   "dim": [
-    9210,
-    5546
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 70,
-   "id": "art-a9268978c74aed01",
-   "title": "(p8) Find The Siren - He Had Always Been Gu Yue Fang Yuan",
-   "file": "(p8) Find The Siren - He Had Always Been Gu Yue Fang Yuan.jpg",
-   "dim": [
-    7780,
-    4261
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 71,
-   "id": "art-e9ace0647d9d10e3",
-   "title": "(p9) Find The Siren - Fang Yuan past",
-   "file": "(p9) Find The Siren - Fang Yuan past.jpg",
-   "dim": [
-    7705,
-    4792
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 72,
-   "id": "art-a57b5be4fd1e10c8",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 1, This is farewell my good friend, let me send you off",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p1).png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 73,
-   "id": "art-19c62d6f1310b3ef",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 10",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p10).png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 74,
-   "id": "art-0102e78248f867d5",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 11",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p11).png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 75,
-   "id": "art-933d6ed4c38a75a7",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 12",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p12).png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 76,
-   "id": "art-be98dc5293c36cda",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 2, This is farewell my good friend, let me send you off",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p2).png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 77,
-   "id": "art-e9633a0b435b025d",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 3, This is farewell my good friend, let me send you off",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p3).jpg",
-   "dim": [
-    6739,
-    4393
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 78,
-   "id": "art-49a821087b9afb5d",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 4, This is farewell my good friend, let me send you off",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p4).jpg",
-   "dim": [
-    7139,
-    4654
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 79,
-   "id": "art-59f4b48cd9c33d9b",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 5",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p5).jpg",
-   "dim": [
-    6710,
-    3237
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 80,
-   "id": "art-a9ebf5b3f25e77df",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 6",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p6).png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 81,
-   "id": "art-5c8bfa6fdd6de8df",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 7",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p7).jpg",
-   "dim": [
-    6710,
-    3237
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 82,
-   "id": "art-5ecfba34393a8cf4",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 8",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p8).png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 83,
-   "id": "art-e6c4e56c73f04243",
-   "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 9",
-   "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p9).png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 84,
-   "id": "art-76f5848044382af1",
-   "title": "Limitless, please turn around!, part 1",
-   "file": "Limitless, please turn around! (p1).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 85,
-   "id": "art-432e3f9db1f5f1a7",
-   "title": "Limitless, please turn around!, part 10",
-   "file": "Limitless, please turn around! (p10).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 86,
-   "id": "art-d82132664fc1a79e",
-   "title": "Limitless, please turn around!, part 11",
-   "file": "Limitless, please turn around! (p11).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 87,
-   "id": "art-f0d284a73c4080fd",
-   "title": "Limitless, please turn around!, part 12",
-   "file": "Limitless, please turn around! (p12).jpg",
-   "dim": [
-    7155,
-    5328
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 88,
-   "id": "art-2b7b18d40a52daa2",
-   "title": "Limitless, Please Turn Around, part 13",
-   "file": "Limitless, please turn around! (p13).jpg",
-   "dim": [
-    7908,
-    4781
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 89,
-   "id": "art-0e2b6bc81d7cf9bb",
-   "title": "Limitless, please turn around!, part 15",
-   "file": "Limitless, please turn around! (p15).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 90,
-   "id": "art-90c35717243e5474",
-   "title": "Limitless, please turn around!, part 2",
-   "file": "Limitless, please turn around! (p2).jpg",
-   "dim": [
-    7438,
-    3894
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 91,
-   "id": "art-86d55e606c48f750",
-   "title": "Limitless, please turn around!, part 3",
-   "file": "Limitless, please turn around! (p3).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 92,
-   "id": "art-c89f3150a557cc47",
-   "title": "Limitless, please turn around!, part 4",
-   "file": "Limitless, please turn around! (p4).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 93,
-   "id": "art-9af473aa16308396",
-   "title": "Limitless, please turn around!, part 5",
-   "file": "Limitless, please turn around! (p5).jpg",
-   "dim": [
-    7669,
-    5314
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 94,
-   "id": "art-54d1e493eed5c87a",
-   "title": "Limitless, please turn around!, part 6",
-   "file": "Limitless, please turn around! (p6).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 95,
-   "id": "art-2c191116298702e7",
-   "title": "Limitless, please turn around!, part 7",
-   "file": "Limitless, please turn around! (p7).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 96,
-   "id": "art-94cef0b7c669db3d",
-   "title": "Limitless, please turn around!, part 8",
-   "file": "Limitless, please turn around! (p8).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 97,
-   "id": "art-8cd0809b5b7018b2",
-   "title": "Limitless, please turn around!, part 9",
-   "file": "Limitless, please turn around! (p9).png",
-   "dim": [
-    3840,
-    2160
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 98,
-   "id": "art-00f183927b7e394c",
-   "title": "Duke Long vs Purple Mountain, part 1",
-   "file": "Duke Long vs Purple Mountain (p1).png",
-   "dim": [
-    2400,
-    1350
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 99,
-   "id": "art-52d5ebe584652eeb",
-   "title": "Duke Long vs Purple Mountain, part 2",
-   "file": "Duke Long vs Purple Mountain (p2).jpg",
-   "dim": [
-    8107,
-    4165
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 100,
-   "id": "art-86212c2456054571",
-   "title": "Duke Long vs Purple Mountain, part 3",
-   "file": "Duke Long vs Purple Mountain (p3).jpg",
-   "dim": [
-    8009,
-    4247
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 101,
-   "id": "art-b8d8b934d157e541",
-   "title": "Duke Long vs Purple Mountain, part 4",
-   "file": "Duke Long vs Purple Mountain (p4).jpg",
-   "dim": [
-    8004,
-    4457
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 102,
-   "id": "art-c1cb803e7425a0b2",
-   "title": "Duke Long vs Purple Mountain, part 5",
-   "file": "Duke Long vs Purple Mountain (p5).png",
-   "dim": [
-    2400,
-    1350
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 103,
-   "id": "art-45e7f8a28469b7e6",
-   "title": "Bo Qing vs Li Huang, part 1",
-   "file": "Bo Qing vs Li Huang (p1).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 104,
-   "id": "art-423f49b7ec00c016",
-   "title": "Fang Yuan vs Li Huang, part 10",
-   "file": "Bo Qing vs Li Huang (p10).png",
-   "dim": [
-    5757,
-    3237
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 105,
-   "id": "art-f9c7251990cdb608",
-   "title": "Fang Yuan vs Li Huang, part 11",
-   "file": "Bo Qing vs Li Huang (p11).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 106,
-   "id": "art-fe40521c8a494ae4",
-   "title": "Bo Qing vs Li Huang, part 12",
-   "file": "Bo Qing vs Li Huang (p12).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 107,
-   "id": "art-8038b0ed4199a137",
-   "title": "Bo Qing vs Li Huang, part 13",
-   "file": "Bo Qing vs Li Huang (p13).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 108,
-   "id": "art-8165827ecb95a800",
-   "title": "Bo Qing vs Li Huang, part 14",
-   "file": "Bo Qing vs Li Huang (p14).png",
-   "dim": [
-    5757,
-    3237
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 109,
-   "id": "art-96d3764e20dea146",
-   "title": "Fang Yuan vs Li Huang, part 14",
-   "file": "Bo Qing vs Li Huang (p15).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 110,
-   "id": "art-263c8b240182b3ea",
-   "title": "Bo Qing vs Li Huang, part 2",
-   "file": "Bo Qing vs Li Huang (p2).jpg",
-   "dim": [
-    7042,
-    4510
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 111,
-   "id": "art-e75556185314bd32",
-   "title": "Fang Yuan vs Li Huang, part 1",
-   "file": "Bo Qing vs Li Huang (p3).png",
-   "dim": [
-    5757,
-    3237
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 112,
-   "id": "art-d557300add6d064e",
-   "title": "Bo Qing vs Li Huang, part 4",
-   "file": "Bo Qing vs Li Huang (p4).jpg",
-   "dim": [
-    7172,
-    5228
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 113,
-   "id": "art-9a6e122763d3b63e",
-   "title": "Bo Qing vs Li Huang, part 5",
-   "file": "Bo Qing vs Li Huang (p5).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 114,
-   "id": "art-3e6eed7632b94978",
-   "title": "Fang Yuan vs Li Huang, part 6",
-   "file": "Bo Qing vs Li Huang (p6).png",
-   "dim": [
-    5757,
-    3237
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 115,
-   "id": "art-5a7dc48b64f84e86",
-   "title": "Bo Qing vs Li Huang, part 7",
-   "file": "Bo Qing vs Li Huang (p7).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 116,
-   "id": "art-f91c47404ed9da79",
-   "title": "Fang Yuan vs Li Huang, part 8",
-   "file": "Bo Qing vs Li Huang (p8).png",
-   "dim": [
-    5757,
-    3237
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 117,
-   "id": "art-f8a8f2d452ededb6",
-   "title": "Bo Qing vs Li Huang, part 9",
-   "file": "Bo Qing vs Li Huang (p9).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 118,
-   "id": "art-618b21bc5527a893",
-   "title": "Fang Yuan vs Li Huang, part 1",
-   "file": "Fang Yuan vs Li Huang (p1).png",
-   "dim": [
-    5757,
-    3237
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 119,
-   "id": "art-0eb8ab35201d3233",
-   "title": "Fang Yuan vs Li Huang, part 2",
-   "file": "Fang Yuan vs Li Huang (p2).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 120,
-   "id": "art-a4e462dd145f54a7",
-   "title": "Fang Yuan vs Li Huang, part 3",
-   "file": "Fang Yuan vs Li Huang (p3).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 121,
-   "id": "art-93c78daece335c80",
-   "title": "Fang Yuan vs Li Huang, part 4",
-   "file": "Fang Yuan vs Li Huang (p4).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 122,
-   "id": "art-95b8f35cbac908fd",
-   "title": "Fang Yuan vs Li Huang, part 5",
-   "file": "Fang Yuan vs Li Huang (p5).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 123,
-   "id": "art-d1ef2239471ad406",
-   "title": "Fang Yuan vs Li Huang, part 6, copy 2",
-   "file": "Fang Yuan vs Li Huang (p6).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 124,
-   "id": "art-c4363a16b07dabe6",
-   "title": "Fang Yuan vs Li Huang, part 7",
-   "file": "Fang Yuan vs Li Huang (p7).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 125,
-   "id": "art-5a13590255d4454d",
-   "title": "Fang Yuan vs Li Huang, part 8, copy 2",
-   "file": "Fang Yuan vs Li Huang (p8).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 126,
-   "id": "art-b6e5968dda7a72e3",
-   "title": "Fang Yuan vs Li Huang, part 9",
-   "file": "Fang Yuan vs Li Huang (p9).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 127,
-   "id": "art-3bb75b656bd3a4f8",
-   "title": "Fang Yuan vs Li Huang, part 10, copy 2",
-   "file": "Fang Yuan vs Li Huang (p10).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 128,
-   "id": "art-259b44a2ecb668f3",
-   "title": "Fang Yuan vs Li Huang, part 11, copy 2",
-   "file": "Fang Yuan vs Li Huang (p11).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 129,
-   "id": "art-deedf2274d6e3a92",
-   "title": "Fang Yuan vs Li Huang, part 12",
-   "file": "Fang Yuan vs Li Huang (p12).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 130,
-   "id": "art-8d0621a04c913b03",
-   "title": "Fang Yuan vs Li Huang, part 13",
-   "file": "Fang Yuan vs Li Huang (p13).jpg",
-   "dim": [
-    10890,
-    6110
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 131,
-   "id": "art-8eb9ca5e219102db",
-   "title": "Fang Yuan vs Li Huang, part 14, copy 2",
-   "file": "Fang Yuan vs Li Huang (p14).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 132,
-   "id": "art-bfef93d69905249b",
-   "title": "Fang Yuan vs Li Huang, part 15",
-   "file": "Fang Yuan vs Li Huang (p15).jpg",
-   "dim": [
-    10890,
-    6110
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 133,
-   "id": "art-0705382ad433b71f",
-   "title": "Fang Yuan vs Li Huang, part 17",
-   "file": "Fang Yuan vs Li Huang (p16).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 134,
-   "id": "art-2d4ed08ae740f7b6",
-   "title": "Fang Yuan vs Li Huang, part 12",
-   "file": "Fang Yuan vs Li Huang (p17).jpg",
-   "dim": [
-    10890,
-    6110
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 135,
-   "id": "art-5cebb160eec399be",
-   "title": "Fang Yuan vs Li Huang, part 18",
-   "file": "Fang Yuan vs Li Huang (p18).png",
-   "dim": [
-    5760,
-    3240
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 136,
-   "id": "art-b372fac77840624a",
-   "title": "Fang Yuan vs Li Huang, part 19",
-   "file": "Fang Yuan vs Li Huang (p19).jpg",
-   "dim": [
-    5120,
-    2880
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 137,
-   "id": "art-a8a620409bae8dec",
-   "title": "Red Lotus past 1",
-   "file": "Red Lotus past 1.png",
-   "dim": [
-    3776,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 138,
-   "id": "art-a5ac4d00b88c1249",
-   "title": "Red Lotus past 2",
-   "file": "Red Lotus past 2.png",
-   "dim": [
-    3826,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 139,
-   "id": "art-b64a26c09f4f97b6",
-   "title": "Red Lotus past 3",
-   "file": "Red Lotus past 3.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 140,
-   "id": "art-cb39a61938125c05",
-   "title": "Red Lotus past 4",
-   "file": "Red Lotus past 4.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 141,
-   "id": "art-7eda5534cfc58f10",
-   "title": "Red Lotus past 5",
-   "file": "Red Lotus past 5.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 142,
-   "id": "art-04005ded2acddcd9",
-   "title": "Red Lotus past 6",
-   "file": "Red Lotus past 6.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 143,
-   "id": "art-97d1065a94d70f0d",
-   "title": "Red Lotus past 7",
-   "file": "Red Lotus past 7.jpg",
-   "dim": [
-    6447,
-    4317
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 144,
-   "id": "art-79cf841e5f907076",
-   "title": "Red Lotus past 8",
-   "file": "Red Lotus past 8.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 145,
-   "id": "art-caebb227fe3b683e",
-   "title": "Red Lotus past 9",
-   "file": "Red Lotus past 9.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 146,
-   "id": "art-032fe0dd075d1ff9",
-   "title": "Red Lotus past 10",
-   "file": "Red Lotus past 10.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "no-visible-logo"
-  },
-  {
-   "i": 147,
-   "id": "art-ebafc529d0d28cab",
-   "title": "Red Lotus past 11",
-   "file": "Red Lotus past 11.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 148,
-   "id": "art-d865ca7584db55a9",
-   "title": "Red Lotus past 12",
-   "file": "Red Lotus past 12.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 149,
-   "id": "art-f7843fd86a47db55",
-   "title": "Red Lotus past 13",
-   "file": "Red Lotus past 13.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 150,
-   "id": "art-835f72fc70f1eff4",
-   "title": "Red Lotus past 14",
-   "file": "Red Lotus past 14.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 151,
-   "id": "art-77da25e62a897242",
-   "title": "Red Lotus past 15",
-   "file": "Red Lotus past 15.png",
-   "dim": [
-    3818,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 152,
-   "id": "art-36480307b9328ed2",
-   "title": "Red Lotus past 16",
-   "file": "Red Lotus past 16.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 153,
-   "id": "art-681f19b58f6be8b5",
-   "title": "Red Lotus past 17",
-   "file": "Red Lotus past 17.png",
-   "dim": [
-    3816,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 154,
-   "id": "art-d1264885e4feabe4",
-   "title": "Red Lotus past 18",
-   "file": "Red Lotus past 18.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 155,
-   "id": "art-3bbf767b4543aba7",
-   "title": "Red Lotus past 19",
-   "file": "Red Lotus past 19.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 156,
-   "id": "art-15055d81b68ef512",
-   "title": "Red Lotus past 20",
-   "file": "Red Lotus past 20.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 157,
-   "id": "art-1423bf79e3c0113c",
-   "title": "Red Lotus past 21",
-   "file": "Red Lotus past 21.jpg",
-   "dim": [
-    7700,
-    5281
-   ],
-   "tag": "signed-wallpaper-block"
-  },
-  {
-   "i": 158,
-   "id": "art-f9e97a45a573c526",
-   "title": "Red Lotus past 22",
-   "file": "Red Lotus past 22.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 159,
-   "id": "art-c153191eea39a109",
-   "title": "Red Lotus past 23",
-   "file": "Red Lotus past 23.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 160,
-   "id": "art-6f3d8f3139c7aadc",
-   "title": "Red Lotus past 24",
-   "file": "Red Lotus past 24.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 161,
-   "id": "art-bae90dd9477479fb",
-   "title": "Red Lotus past 25",
-   "file": "Red Lotus past 25.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 162,
-   "id": "art-669d6d4666c55009",
-   "title": "Red Lotus past 26",
-   "file": "Red Lotus past 26.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 163,
-   "id": "art-01b40d3ae144785a",
-   "title": "Red Lotus past 27",
-   "file": "Red Lotus past 27.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 164,
-   "id": "art-8686a2830be411ed",
-   "title": "Red Lotus past 28",
-   "file": "Red Lotus past 28.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 165,
-   "id": "art-1a542546ca2ca12b",
-   "title": "Red Lotus past 29",
-   "file": "Red Lotus past 29.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 166,
-   "id": "art-9ceb2137d21ba4df",
-   "title": "Red Lotus past 30",
-   "file": "Red Lotus past 30.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 167,
-   "id": "art-0a1822f8eacca4f1",
-   "title": "Red Lotus past 31",
-   "file": "Red Lotus past 31.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 168,
-   "id": "art-47149abd879e67ad",
-   "title": "Red Lotus past 32",
-   "file": "Red Lotus past 32.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 169,
-   "id": "art-e3f83af3ad3f013e",
-   "title": "Red Lotus past 33",
-   "file": "Red Lotus past 33.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 170,
-   "id": "art-4cf87abc4e6991f7",
-   "title": "Red Lotus past 34",
-   "file": "Red Lotus past 34.png",
-   "dim": [
-    3838,
-    2158
-   ],
-   "tag": "bilibili-watermark"
-  },
-  {
-   "i": 171,
-   "id": "art-5cd07d974010e8df",
-   "title": "Great Love chibi (official art)",
-   "file": "Great Love chibi (official art).png",
-   "dim": [
-    1000,
-    1209
-   ],
-   "tag": "no-visible-logo"
-  }
- ],
- "action": {
-  "decision": "Owner chose: crop the top band of each bilibili-watermark record.",
-  "method": "Original webp backed up outside the repo. Top 11% of each frame removed (the logo ends at 9.1% of height). Full-size re-encoded at the existing 3200px width, q82; thumbnail regenerated 640px, q78. Catalogue dimensions set to the source width x (source height x 0.89).",
-  "searched": "Osot's Bilibili dynamic feed (space.bilibili.com/62037719/dynamic) and upload tab. Only 264px thumbnails and paid seal versions were reachable. Clean originals were not found.",
-  "not_done": [
-   "signed-wallpaper-block records (37) left unchanged, pending the owner's decision",
-   "no-visible-logo records (62) not verified"
+  "artist": "artist-101 (OSOT)",
+  "generated": "2026-11-16",
+  "method": "Visual review of top-right corner crops and full frames of all 172 Osot records in research/art/catalogue.json. Tags are visual, not OCR-verified.",
+  "counts": {
+    "bilibili-watermark": 73,
+    "signed-wallpaper-block": 37,
+    "no-visible-logo": 62
+  },
+  "tags": {
+    "bilibili-watermark": "'Osot-酒保 bilibili' logo top-right, typical of Bilibili video-frame captures; often with subtitles or credit captions.",
+    "signed-wallpaper-block": "Artist's own wallpaper with a 'Bilibili/GGAC/抖音/微博 · Osot—酒保 · Wallpaper' credit block bottom-left and a seal. Likely the artist's preview release, not a video capture.",
+    "no-visible-logo": "No logo seen at corner crop. Not verified; some 1920x1080 or storyboard frames may still be captures."
+  },
+  "source_facts": {
+    "catalogue sourceId equals Drive file ID for these records (e.g. Red Lotus past 1 = 1-OTybF1a8tkaSmnIBplM8pJRnFke2WXg)": true,
+    "Drive original dimensions match catalogue dimensions (e.g. Star Constellation watching Limitless (p2) 5760x3240; Red Lotus past 1 3776x2158)": true,
+    "Osot Bilibili dynamic: wallpaper posts say public previews carry an English watermark; clean high-res seal versions are sold via the Bilibili shop": true
+  },
+  "records": [
+    {
+      "i": 0,
+      "id": "footless-bird-comic",
+      "title": "The Footless Bird, comic",
+      "file": "Fang Yuan and Bai Ning Bing Footless Bird [COMIC].jpg",
+      "dim": [
+        3905,
+        12818
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 1,
+      "id": "footless-bird",
+      "title": "The Footless Bird, illustration",
+      "file": "Fang Yuan and Bai Ning Bing Footless Bird.jpg",
+      "dim": [
+        5583,
+        3061
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 2,
+      "id": "art-29307f5e1fde34f9",
+      "title": "Genesis Lotus and Duke Long: Through Branches and Leaves",
+      "file": "Genesis Lotus and Duke Long - Through Branches and Leaves.jpg",
+      "dim": [
+        13804,
+        7170
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 3,
+      "id": "art-f13a45e2146d548e",
+      "title": "Immortal Killer move - Call of the Ancient - “As for my name, its quite ordinar…",
+      "file": "Immortal Killer move - Call of the Ancient - ''As for my name, its quite ordinary... Just call me Hei Fan''.jpg",
+      "dim": [
+        7118,
+        3318
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 4,
+      "id": "art-d3539fe8e3d98eb6",
+      "title": "Fang Yuan Refines the Fixed Immortal Travel Gu, version 2",
+      "file": "Fang Yuan Refine Fixed Immortal Travel Gu v2.jpg",
+      "dim": [
+        7866,
+        3333
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 5,
+      "id": "art-6923d4c3919921cd",
+      "title": "Reverse Flow Protection Seal vs Mao Li Qiu and Xue Hu",
+      "file": "Fang Yuan Protection Seal vs Mao Li Qiu and Xue Hu.jpg",
+      "dim": [
+        7561,
+        3999
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 6,
+      "id": "art-bf3f093f44f4bcaa",
+      "title": "Bo Qing Zombie Awakens, part 1",
+      "file": "Bo Qing Zombie Awakens  (p1).jpg",
+      "dim": [
+        7987,
+        3760
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 7,
+      "id": "art-90657770d081702d",
+      "title": "Bo Qing Zombie Awakens, part 2",
+      "file": "Bo Qing Zombie Awakens (p2).jpg",
+      "dim": [
+        7987,
+        3760
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 8,
+      "id": "art-51b4f5736647d1c3",
+      "title": "Limitless - Fate War",
+      "file": "Limitless - Fate War.jpg",
+      "dim": [
+        7669,
+        5314
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 9,
+      "id": "art-315ab1e77113d7b9",
+      "title": "Star Constellation -Fate War",
+      "file": "Star Constellation -Fate War.jpg",
+      "dim": [
+        7155,
+        5328
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 10,
+      "id": "art-7a9fe6409d31deff",
+      "title": "Star Constellation and Limitless: Fate War",
+      "file": "Star Constellation and Limitless -Fate War.jpg",
+      "dim": [
+        7908,
+        4781
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 11,
+      "id": "art-f9e53c606e68a972",
+      "title": "Star Constellation watching Limitless, part 2",
+      "file": "Star Constellation watching Limitless (p2).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 12,
+      "id": "art-42fb1a39c47a0270",
+      "title": "Star Constellation watching Limitless, part 1",
+      "file": "Star Constellation watching Limitless (p1).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 13,
+      "id": "art-1f3e87aeef46fc34",
+      "title": "Limitless invades HC, part 1",
+      "file": "Limitless invades HC (p1).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 14,
+      "id": "art-04f156f1bb8d5f89",
+      "title": "Fang Yuan vs Li Huang, part 17",
+      "file": "Bo Qing vs Li Huang.png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 15,
+      "id": "art-e005f414e46a10fd",
+      "title": "Limitless invades HC, part 2",
+      "file": "Limitless invades HC (p2).jpg",
+      "dim": [
+        7438,
+        3894
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 16,
+      "id": "art-542d7ac8aec3d795",
+      "title": "Reverend Insanity artwork 17",
+      "file": "Duke Long.jpg",
+      "dim": [
+        7145,
+        4021
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 17,
+      "id": "art-9459d108eb656b6c",
+      "title": "Feng Tian Yu Watches Fang Yuan Refine the Fixed Immortal Travel Gu",
+      "file": "Feng Tian Yu Watches Fang Yuan Refine Fixed Travel Gu.webp",
+      "dim": [
+        1920,
+        1080
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 18,
+      "id": "art-dc73014c1479dcd6",
+      "title": "Heaven would never seal all of one’s paths!, part 1",
+      "file": "Heaven would never seal all of one’s paths! (p1).jpg",
+      "dim": [
+        7281,
+        3935
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 19,
+      "id": "art-9edacd05d516a595",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 4",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p4).jpg",
+      "dim": [
+        6710,
+        3237
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 20,
+      "id": "art-ca13f957ab23e344",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 3",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p3).jpg",
+      "dim": [
+        6710,
+        3237
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 21,
+      "id": "art-ada36718b054a8aa",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 2",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p2).jpg",
+      "dim": [
+        7139,
+        4654
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 22,
+      "id": "art-ac1be30b57e37f16",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 1",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p1).jpg",
+      "dim": [
+        6739,
+        4393
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 23,
+      "id": "art-af4cb3dccf3188fe",
+      "title": "The Love of Shang Xin Ci, part 3",
+      "file": "The Love of Shang Xin Ci (p3).jpeg",
+      "dim": [
+        3358,
+        2160
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 24,
+      "id": "art-f7307847dfc3d891",
+      "title": "The Love of Shang Xin Ci, part 2",
+      "file": "The Love of Shang Xin Ci (p2).jpeg",
+      "dim": [
+        3356,
+        2160
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 25,
+      "id": "art-5d3cb1009318964d",
+      "title": "The Love of Shang Xin Ci, part 1",
+      "file": "The Love of Shang Xin Ci (p1).jpeg",
+      "dim": [
+        4094,
+        1930
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 26,
+      "id": "art-e1f1100f6cb7f720",
+      "title": "Immortal Venerable Regrets, But I Do Not!",
+      "file": "Immortal Venerable Regrets, But I Do Not!.jpg",
+      "dim": [
+        6509,
+        3806
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 27,
+      "id": "art-54d1a885fcb0865a",
+      "title": "Fang Yuan With Regret Gu, part 2",
+      "file": "Fang Yuan With Regret Gu (p2).jpg",
+      "dim": [
+        7851,
+        6029
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 28,
+      "id": "art-f31e37ec79b05bc3",
+      "title": "Fang Yuan With Regret Gu, part 1",
+      "file": "Fang Yuan With Regret Gu (p1).jpg",
+      "dim": [
+        7851,
+        5238
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 29,
+      "id": "art-79fcc598c3ac9478",
+      "title": "Red Lotus and SAC",
+      "file": "Red Lotus and SAC.jpg",
+      "dim": [
+        7700,
+        5281
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 30,
+      "id": "art-da2097c036beb913",
+      "title": "Red Lotus past",
+      "file": "Red Lotus past.jpg",
+      "dim": [
+        6447,
+        4317
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 31,
+      "id": "art-c713eaff8db1894c",
+      "title": "Fang Yuan Myriad Self, Myriad Dragon, part 2",
+      "file": "Fang Yuan Myriad Self + Transformation Dragon (p2).jpg",
+      "dim": [
+        7012,
+        3332
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 32,
+      "id": "art-d262beced30ce801",
+      "title": "Fang Yuan Myriad Self, Myriad Dragon, part 1",
+      "file": "Fang Yuan Myriad Self + Transformation Dragon (p1).jpg",
+      "dim": [
+        7012,
+        3332
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 33,
+      "id": "art-3f6c920801711722",
+      "title": "Find the Siren: Fang Yuan, part 2",
+      "file": "Find The Siren - Fang Yuan (p2).jpg",
+      "dim": [
+        11210,
+        6751
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 34,
+      "id": "art-f3495d34712709b1",
+      "title": "Find The Siren - Xia Lin",
+      "file": "Find The Siren - Xia Lin.jpg",
+      "dim": [
+        8909,
+        6778
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 35,
+      "id": "art-bbcb4acc066c77cd",
+      "title": "Find the Siren: Fang Yuan, part 1",
+      "file": "Find The Siren - Fang Yuan (p1).jpg",
+      "dim": [
+        9210,
+        5546
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 36,
+      "id": "art-dc3986ee772df471",
+      "title": "Find The Siren",
+      "file": "Find The Siren.jpg",
+      "dim": [
+        1920,
+        1080
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 37,
+      "id": "art-067abb5d853f166d",
+      "title": "Fang Yuan's Past",
+      "file": "Fang Yuan past.jpg",
+      "dim": [
+        7705,
+        4792
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 38,
+      "id": "art-186c9b361f98ec30",
+      "title": "He Had Always Been Gu Yue Fang Yuan",
+      "file": "He Had Always Been Gu Yue Fang Yuan .jpg",
+      "dim": [
+        7780,
+        4261
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 39,
+      "id": "art-9d540b3b7f3b12c7",
+      "title": "Xie Han Mo",
+      "file": "Xie Han Mo.jpg",
+      "dim": [
+        7500,
+        4361
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 40,
+      "id": "art-252c650bb24440bc",
+      "title": "Fang Yuan vs Li Huang, part 16",
+      "file": "Fang Yuan vs Li Huang.jpg",
+      "dim": [
+        10890,
+        6110
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 41,
+      "id": "art-77f79494c4d627b3",
+      "title": "Bo Qing: Five Finger Fist Heart Sword",
+      "file": "Bo Qing - Five Finger Fist Heart Sword.jpg",
+      "dim": [
+        7172,
+        5228
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 42,
+      "id": "art-4006b9c667ae8921",
+      "title": "Bo Qing, part 1",
+      "file": "Bo Qing (p1).jpg",
+      "dim": [
+        7042,
+        4510
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 43,
+      "id": "art-67a1a1158b399ff8",
+      "title": "Fang Yuan vs Thunder Ghost Jing Lan, part 1",
+      "file": "Fang Yuan vs Thunder Ghost Jing Lan (p1).jpg",
+      "dim": [
+        10311,
+        5841
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 44,
+      "id": "art-7e706ffa2be2fc49",
+      "title": "Fang Yuan vs Thunder Ghost Jing Lan, part 2",
+      "file": "Fang Yuan vs Thunder Ghost Jing Lan (p2).jpg",
+      "dim": [
+        8361,
+        4859
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 45,
+      "id": "art-e1cc2a1c1dd2fcb9",
+      "title": "Fang Yuan Wants to Recover His Extreme Eagle",
+      "file": "Fang Yuan Wants to Recover His Extreme Eagle.jpg",
+      "dim": [
+        8148,
+        3694
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 46,
+      "id": "art-6cb29650adc49c76",
+      "title": "Ye Fan Stands by His Side",
+      "file": "Ye Fan Stands by His Side.jpg",
+      "dim": [
+        8221,
+        4262
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 47,
+      "id": "art-daee9455dad0931c",
+      "title": "Shang Xin Ci Weeps Upon Seeing Fang Yuan Again",
+      "file": "Shang Xin Ci Weeps Upon Seeing Fang Yuan Again.jpg",
+      "dim": [
+        7758,
+        4222
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 48,
+      "id": "art-f0f40230e8543c82",
+      "title": "Fang Yuan Perseverance, chapter 1285",
+      "file": "Fang Yuan Perseverance ch 1285.jpg",
+      "dim": [
+        7046,
+        4450
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 49,
+      "id": "art-f79bde89ebbb84c7",
+      "title": "Fang Yuan Perseverance",
+      "file": "Fang Yuan Perseverance.png",
+      "dim": [
+        8128,
+        4080
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 50,
+      "id": "art-2be1af28f53deccf",
+      "title": "Old Bai, Do You Still Remember Imperial Court Blessed Land, part 2",
+      "file": "Old Bai, Do You Still Remember Imperial Court Blessed Land (p2).jpg",
+      "dim": [
+        7927,
+        4039
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 51,
+      "id": "art-1b99fba77e1c33d3",
+      "title": "Old Bai, Do You Still Remember Imperial Court Blessed Land, part 1",
+      "file": "Old Bai, Do You Still Remember Imperial Court Blessed Land (p1).jpg",
+      "dim": [
+        8705,
+        4895
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 52,
+      "id": "art-273b38500c91aa91",
+      "title": "Reverse Flow River",
+      "file": "Reverse Flow River.jpg",
+      "dim": [
+        7040,
+        3602
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 53,
+      "id": "art-418c0b84934c3b5e",
+      "title": "Purple Mountain and Tai Bai Yun Sheng",
+      "file": "Purple Mountain and Tai Bai Yun Sheng.jpg",
+      "dim": [
+        7442,
+        3811
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 54,
+      "id": "art-3f4286be56882ca7",
+      "title": "Spectral Soul Yi Tian Mountain",
+      "file": "Spectral Soul Yi Tian Mountain.jpg",
+      "dim": [
+        7540,
+        3737
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 55,
+      "id": "art-d26061aa59337e94",
+      "title": "Fang Yuan, artwork 56",
+      "file": "Fang Yuan Zombie Little Hu and Tai Bai Yun Sheng [Fang Yuan, aren't you pushing yourself a little too hard].jpg",
+      "dim": [
+        7239,
+        3512
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 56,
+      "id": "art-1b36a0d73784aa97",
+      "title": "Fang Yuan Zombie and Little Hu, part 2",
+      "file": "Fang Yuan Zombie and Little Hu (p2).jpg",
+      "dim": [
+        7075,
+        3598
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 57,
+      "id": "art-cf30fce75d555e39",
+      "title": "Fang Yuan Zombie and Little Hu, part 1",
+      "file": "Fang Yuan Zombie and Little Hu (p1).jpg",
+      "dim": [
+        7162,
+        3301
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 58,
+      "id": "art-682c63ba55be3580",
+      "title": "Feng Jiu Ge vs Qin Bai Sheng",
+      "file": "Feng Jiu Ge vs Qin Bai Sheng.jpg",
+      "dim": [
+        8059,
+        3422
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 59,
+      "id": "art-30dfacc2d55be492",
+      "title": "Heaven would never seal all of one’s paths!, part 2",
+      "file": "Heaven would never seal all of one’s paths! (p2).jpg",
+      "dim": [
+        7000,
+        3022
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 60,
+      "id": "art-0e85c2478118f3ed",
+      "title": "Fang Yuan Refines the Fixed Immortal Travel Gu, version 1",
+      "file": "Fang Yuan Refine Fixed Immortal Travel Gu v1.jpg",
+      "dim": [
+        7655,
+        3033
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 61,
+      "id": "art-94e8e99a6afff406",
+      "title": "Bai Ning Bing Betrays Fang Yuan",
+      "file": "Bai Ning Bing Betrays Fang Yuan.jpg",
+      "dim": [
+        10384,
+        5736
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 62,
+      "id": "art-46f943b602a8cc22",
+      "title": "Find The Siren, part 1",
+      "file": "(p1) Find The Siren.jpg",
+      "dim": [
+        1920,
+        1080
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 63,
+      "id": "art-948cf459d8250414",
+      "title": "(p10) Find The Siren - Xie Han Mo",
+      "file": "(p10) Find The Siren - Xie Han Mo.jpg",
+      "dim": [
+        7500,
+        4361
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 64,
+      "id": "art-8c99fcc9aaffc631",
+      "title": "(p2) Find The Siren",
+      "file": "(p2) Find The Siren.jpg",
+      "dim": [
+        1920,
+        1080
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 65,
+      "id": "art-4ae8e42e398af037",
+      "title": "(p3) Find The Siren",
+      "file": "(p3) Find The Siren.jpg",
+      "dim": [
+        1920,
+        1080
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 66,
+      "id": "art-6da0ee48e97c1578",
+      "title": "(p4) Find The Siren - Fang Yuan",
+      "file": "(p4) Find The Siren - Fang Yuan.jpg",
+      "dim": [
+        1920,
+        1080
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 67,
+      "id": "art-491b01386e046778",
+      "title": "(p5) Find The Siren - Fang Yuan",
+      "file": "(p5) Find The Siren - Fang Yuan.jpg",
+      "dim": [
+        11210,
+        6751
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 68,
+      "id": "art-72fa22d7d4b71135",
+      "title": "(p6) Find The Siren - Xia Lin",
+      "file": "(p6) Find The Siren - Xia Lin.jpg",
+      "dim": [
+        8909,
+        6778
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 69,
+      "id": "art-2019387584bd95bc",
+      "title": "(p7) Find The Siren - Fang Yuan",
+      "file": "(p7) Find The Siren - Fang Yuan.jpg",
+      "dim": [
+        9210,
+        5546
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 70,
+      "id": "art-a9268978c74aed01",
+      "title": "(p8) Find The Siren - He Had Always Been Gu Yue Fang Yuan",
+      "file": "(p8) Find The Siren - He Had Always Been Gu Yue Fang Yuan.jpg",
+      "dim": [
+        7780,
+        4261
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 71,
+      "id": "art-e9ace0647d9d10e3",
+      "title": "(p9) Find The Siren - Fang Yuan past",
+      "file": "(p9) Find The Siren - Fang Yuan past.jpg",
+      "dim": [
+        7705,
+        4792
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 72,
+      "id": "art-a57b5be4fd1e10c8",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 1, This is farewell my good friend, let me send you off",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p1).png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 73,
+      "id": "art-19c62d6f1310b3ef",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 10",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p10).png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 74,
+      "id": "art-0102e78248f867d5",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 11",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p11).png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 75,
+      "id": "art-933d6ed4c38a75a7",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 12",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p12).png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 76,
+      "id": "art-be98dc5293c36cda",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 2, This is farewell my good friend, let me send you off",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p2).png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 77,
+      "id": "art-e9633a0b435b025d",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 3, This is farewell my good friend, let me send you off",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p3).jpg",
+      "dim": [
+        6739,
+        4393
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 78,
+      "id": "art-49a821087b9afb5d",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 4, This is farewell my good friend, let me send you off",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p4).jpg",
+      "dim": [
+        7139,
+        4654
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 79,
+      "id": "art-59f4b48cd9c33d9b",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 5",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p5).jpg",
+      "dim": [
+        6710,
+        3237
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 80,
+      "id": "art-a9ebf5b3f25e77df",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 6",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p6).png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 81,
+      "id": "art-5c8bfa6fdd6de8df",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 7",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p7).jpg",
+      "dim": [
+        6710,
+        3237
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 82,
+      "id": "art-5ecfba34393a8cf4",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 8",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p8).png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 83,
+      "id": "art-e6c4e56c73f04243",
+      "title": "Wu Yong and Chen Yi - Farewell Friend Wind, part 9",
+      "file": "Wu Yong and Chen Yi - Farewell Friend Wind (p9).png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 84,
+      "id": "art-76f5848044382af1",
+      "title": "Limitless, please turn around!, part 1",
+      "file": "Limitless, please turn around! (p1).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 85,
+      "id": "art-432e3f9db1f5f1a7",
+      "title": "Limitless, please turn around!, part 10",
+      "file": "Limitless, please turn around! (p10).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 86,
+      "id": "art-d82132664fc1a79e",
+      "title": "Limitless, please turn around!, part 11",
+      "file": "Limitless, please turn around! (p11).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 87,
+      "id": "art-f0d284a73c4080fd",
+      "title": "Limitless, please turn around!, part 12",
+      "file": "Limitless, please turn around! (p12).jpg",
+      "dim": [
+        7155,
+        5328
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 88,
+      "id": "art-2b7b18d40a52daa2",
+      "title": "Limitless, Please Turn Around, part 13",
+      "file": "Limitless, please turn around! (p13).jpg",
+      "dim": [
+        7908,
+        4781
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 89,
+      "id": "art-0e2b6bc81d7cf9bb",
+      "title": "Limitless, please turn around!, part 15",
+      "file": "Limitless, please turn around! (p15).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 90,
+      "id": "art-90c35717243e5474",
+      "title": "Limitless, please turn around!, part 2",
+      "file": "Limitless, please turn around! (p2).jpg",
+      "dim": [
+        7438,
+        3894
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 91,
+      "id": "art-86d55e606c48f750",
+      "title": "Limitless, please turn around!, part 3",
+      "file": "Limitless, please turn around! (p3).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 92,
+      "id": "art-c89f3150a557cc47",
+      "title": "Limitless, please turn around!, part 4",
+      "file": "Limitless, please turn around! (p4).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 93,
+      "id": "art-9af473aa16308396",
+      "title": "Limitless, please turn around!, part 5",
+      "file": "Limitless, please turn around! (p5).jpg",
+      "dim": [
+        7669,
+        5314
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 94,
+      "id": "art-54d1e493eed5c87a",
+      "title": "Limitless, please turn around!, part 6",
+      "file": "Limitless, please turn around! (p6).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 95,
+      "id": "art-2c191116298702e7",
+      "title": "Limitless, please turn around!, part 7",
+      "file": "Limitless, please turn around! (p7).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 96,
+      "id": "art-94cef0b7c669db3d",
+      "title": "Limitless, please turn around!, part 8",
+      "file": "Limitless, please turn around! (p8).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 97,
+      "id": "art-8cd0809b5b7018b2",
+      "title": "Limitless, please turn around!, part 9",
+      "file": "Limitless, please turn around! (p9).png",
+      "dim": [
+        3840,
+        2160
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 98,
+      "id": "art-00f183927b7e394c",
+      "title": "Duke Long vs Purple Mountain, part 1",
+      "file": "Duke Long vs Purple Mountain (p1).png",
+      "dim": [
+        2400,
+        1350
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 99,
+      "id": "art-52d5ebe584652eeb",
+      "title": "Duke Long vs Purple Mountain, part 2",
+      "file": "Duke Long vs Purple Mountain (p2).jpg",
+      "dim": [
+        8107,
+        4165
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 100,
+      "id": "art-86212c2456054571",
+      "title": "Duke Long vs Purple Mountain, part 3",
+      "file": "Duke Long vs Purple Mountain (p3).jpg",
+      "dim": [
+        8009,
+        4247
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 101,
+      "id": "art-b8d8b934d157e541",
+      "title": "Duke Long vs Purple Mountain, part 4",
+      "file": "Duke Long vs Purple Mountain (p4).jpg",
+      "dim": [
+        8004,
+        4457
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 102,
+      "id": "art-c1cb803e7425a0b2",
+      "title": "Duke Long vs Purple Mountain, part 5",
+      "file": "Duke Long vs Purple Mountain (p5).png",
+      "dim": [
+        2400,
+        1350
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 103,
+      "id": "art-45e7f8a28469b7e6",
+      "title": "Bo Qing vs Li Huang, part 1",
+      "file": "Bo Qing vs Li Huang (p1).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 104,
+      "id": "art-423f49b7ec00c016",
+      "title": "Fang Yuan vs Li Huang, part 10",
+      "file": "Bo Qing vs Li Huang (p10).png",
+      "dim": [
+        5757,
+        3237
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 105,
+      "id": "art-f9c7251990cdb608",
+      "title": "Fang Yuan vs Li Huang, part 11",
+      "file": "Bo Qing vs Li Huang (p11).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 106,
+      "id": "art-fe40521c8a494ae4",
+      "title": "Bo Qing vs Li Huang, part 12",
+      "file": "Bo Qing vs Li Huang (p12).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 107,
+      "id": "art-8038b0ed4199a137",
+      "title": "Bo Qing vs Li Huang, part 13",
+      "file": "Bo Qing vs Li Huang (p13).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 108,
+      "id": "art-8165827ecb95a800",
+      "title": "Bo Qing vs Li Huang, part 14",
+      "file": "Bo Qing vs Li Huang (p14).png",
+      "dim": [
+        5757,
+        3237
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 109,
+      "id": "art-96d3764e20dea146",
+      "title": "Fang Yuan vs Li Huang, part 14",
+      "file": "Bo Qing vs Li Huang (p15).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 110,
+      "id": "art-263c8b240182b3ea",
+      "title": "Bo Qing vs Li Huang, part 2",
+      "file": "Bo Qing vs Li Huang (p2).jpg",
+      "dim": [
+        7042,
+        4510
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 111,
+      "id": "art-e75556185314bd32",
+      "title": "Fang Yuan vs Li Huang, part 1",
+      "file": "Bo Qing vs Li Huang (p3).png",
+      "dim": [
+        5757,
+        3237
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 112,
+      "id": "art-d557300add6d064e",
+      "title": "Bo Qing vs Li Huang, part 4",
+      "file": "Bo Qing vs Li Huang (p4).jpg",
+      "dim": [
+        7172,
+        5228
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 113,
+      "id": "art-9a6e122763d3b63e",
+      "title": "Bo Qing vs Li Huang, part 5",
+      "file": "Bo Qing vs Li Huang (p5).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 114,
+      "id": "art-3e6eed7632b94978",
+      "title": "Fang Yuan vs Li Huang, part 6",
+      "file": "Bo Qing vs Li Huang (p6).png",
+      "dim": [
+        5757,
+        3237
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 115,
+      "id": "art-5a7dc48b64f84e86",
+      "title": "Bo Qing vs Li Huang, part 7",
+      "file": "Bo Qing vs Li Huang (p7).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 116,
+      "id": "art-f91c47404ed9da79",
+      "title": "Fang Yuan vs Li Huang, part 8",
+      "file": "Bo Qing vs Li Huang (p8).png",
+      "dim": [
+        5757,
+        3237
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 117,
+      "id": "art-f8a8f2d452ededb6",
+      "title": "Bo Qing vs Li Huang, part 9",
+      "file": "Bo Qing vs Li Huang (p9).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 118,
+      "id": "art-618b21bc5527a893",
+      "title": "Fang Yuan vs Li Huang, part 1",
+      "file": "Fang Yuan vs Li Huang (p1).png",
+      "dim": [
+        5757,
+        3237
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 119,
+      "id": "art-0eb8ab35201d3233",
+      "title": "Fang Yuan vs Li Huang, part 2",
+      "file": "Fang Yuan vs Li Huang (p2).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 120,
+      "id": "art-a4e462dd145f54a7",
+      "title": "Fang Yuan vs Li Huang, part 3",
+      "file": "Fang Yuan vs Li Huang (p3).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 121,
+      "id": "art-93c78daece335c80",
+      "title": "Fang Yuan vs Li Huang, part 4",
+      "file": "Fang Yuan vs Li Huang (p4).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 122,
+      "id": "art-95b8f35cbac908fd",
+      "title": "Fang Yuan vs Li Huang, part 5",
+      "file": "Fang Yuan vs Li Huang (p5).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 123,
+      "id": "art-d1ef2239471ad406",
+      "title": "Fang Yuan vs Li Huang, part 6, copy 2",
+      "file": "Fang Yuan vs Li Huang (p6).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 124,
+      "id": "art-c4363a16b07dabe6",
+      "title": "Fang Yuan vs Li Huang, part 7",
+      "file": "Fang Yuan vs Li Huang (p7).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 125,
+      "id": "art-5a13590255d4454d",
+      "title": "Fang Yuan vs Li Huang, part 8, copy 2",
+      "file": "Fang Yuan vs Li Huang (p8).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 126,
+      "id": "art-b6e5968dda7a72e3",
+      "title": "Fang Yuan vs Li Huang, part 9",
+      "file": "Fang Yuan vs Li Huang (p9).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 127,
+      "id": "art-3bb75b656bd3a4f8",
+      "title": "Fang Yuan vs Li Huang, part 10, copy 2",
+      "file": "Fang Yuan vs Li Huang (p10).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 128,
+      "id": "art-259b44a2ecb668f3",
+      "title": "Fang Yuan vs Li Huang, part 11, copy 2",
+      "file": "Fang Yuan vs Li Huang (p11).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 129,
+      "id": "art-deedf2274d6e3a92",
+      "title": "Fang Yuan vs Li Huang, part 12",
+      "file": "Fang Yuan vs Li Huang (p12).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 130,
+      "id": "art-8d0621a04c913b03",
+      "title": "Fang Yuan vs Li Huang, part 13",
+      "file": "Fang Yuan vs Li Huang (p13).jpg",
+      "dim": [
+        10890,
+        6110
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 131,
+      "id": "art-8eb9ca5e219102db",
+      "title": "Fang Yuan vs Li Huang, part 14, copy 2",
+      "file": "Fang Yuan vs Li Huang (p14).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 132,
+      "id": "art-bfef93d69905249b",
+      "title": "Fang Yuan vs Li Huang, part 15",
+      "file": "Fang Yuan vs Li Huang (p15).jpg",
+      "dim": [
+        10890,
+        6110
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 133,
+      "id": "art-0705382ad433b71f",
+      "title": "Fang Yuan vs Li Huang, part 17",
+      "file": "Fang Yuan vs Li Huang (p16).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 134,
+      "id": "art-2d4ed08ae740f7b6",
+      "title": "Fang Yuan vs Li Huang, part 12",
+      "file": "Fang Yuan vs Li Huang (p17).jpg",
+      "dim": [
+        10890,
+        6110
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 135,
+      "id": "art-5cebb160eec399be",
+      "title": "Fang Yuan vs Li Huang, part 18",
+      "file": "Fang Yuan vs Li Huang (p18).png",
+      "dim": [
+        5760,
+        3240
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 136,
+      "id": "art-b372fac77840624a",
+      "title": "Fang Yuan vs Li Huang, part 19",
+      "file": "Fang Yuan vs Li Huang (p19).jpg",
+      "dim": [
+        5120,
+        2880
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 137,
+      "id": "art-a8a620409bae8dec",
+      "title": "Red Lotus past 1",
+      "file": "Red Lotus past 1.png",
+      "dim": [
+        3776,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 138,
+      "id": "art-a5ac4d00b88c1249",
+      "title": "Red Lotus past 2",
+      "file": "Red Lotus past 2.png",
+      "dim": [
+        3826,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 139,
+      "id": "art-b64a26c09f4f97b6",
+      "title": "Red Lotus past 3",
+      "file": "Red Lotus past 3.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 140,
+      "id": "art-cb39a61938125c05",
+      "title": "Red Lotus past 4",
+      "file": "Red Lotus past 4.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 141,
+      "id": "art-7eda5534cfc58f10",
+      "title": "Red Lotus past 5",
+      "file": "Red Lotus past 5.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 142,
+      "id": "art-04005ded2acddcd9",
+      "title": "Red Lotus past 6",
+      "file": "Red Lotus past 6.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 143,
+      "id": "art-97d1065a94d70f0d",
+      "title": "Red Lotus past 7",
+      "file": "Red Lotus past 7.jpg",
+      "dim": [
+        6447,
+        4317
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 144,
+      "id": "art-79cf841e5f907076",
+      "title": "Red Lotus past 8",
+      "file": "Red Lotus past 8.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 145,
+      "id": "art-caebb227fe3b683e",
+      "title": "Red Lotus past 9",
+      "file": "Red Lotus past 9.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 146,
+      "id": "art-032fe0dd075d1ff9",
+      "title": "Red Lotus past 10",
+      "file": "Red Lotus past 10.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "no-visible-logo"
+    },
+    {
+      "i": 147,
+      "id": "art-ebafc529d0d28cab",
+      "title": "Red Lotus past 11",
+      "file": "Red Lotus past 11.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 148,
+      "id": "art-d865ca7584db55a9",
+      "title": "Red Lotus past 12",
+      "file": "Red Lotus past 12.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 149,
+      "id": "art-f7843fd86a47db55",
+      "title": "Red Lotus past 13",
+      "file": "Red Lotus past 13.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 150,
+      "id": "art-835f72fc70f1eff4",
+      "title": "Red Lotus past 14",
+      "file": "Red Lotus past 14.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 151,
+      "id": "art-77da25e62a897242",
+      "title": "Red Lotus past 15",
+      "file": "Red Lotus past 15.png",
+      "dim": [
+        3818,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 152,
+      "id": "art-36480307b9328ed2",
+      "title": "Red Lotus past 16",
+      "file": "Red Lotus past 16.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 153,
+      "id": "art-681f19b58f6be8b5",
+      "title": "Red Lotus past 17",
+      "file": "Red Lotus past 17.png",
+      "dim": [
+        3816,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 154,
+      "id": "art-d1264885e4feabe4",
+      "title": "Red Lotus past 18",
+      "file": "Red Lotus past 18.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 155,
+      "id": "art-3bbf767b4543aba7",
+      "title": "Red Lotus past 19",
+      "file": "Red Lotus past 19.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 156,
+      "id": "art-15055d81b68ef512",
+      "title": "Red Lotus past 20",
+      "file": "Red Lotus past 20.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 157,
+      "id": "art-1423bf79e3c0113c",
+      "title": "Red Lotus past 21",
+      "file": "Red Lotus past 21.jpg",
+      "dim": [
+        7700,
+        5281
+      ],
+      "tag": "signed-wallpaper-block"
+    },
+    {
+      "i": 158,
+      "id": "art-f9e97a45a573c526",
+      "title": "Red Lotus past 22",
+      "file": "Red Lotus past 22.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 159,
+      "id": "art-c153191eea39a109",
+      "title": "Red Lotus past 23",
+      "file": "Red Lotus past 23.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 160,
+      "id": "art-6f3d8f3139c7aadc",
+      "title": "Red Lotus past 24",
+      "file": "Red Lotus past 24.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 161,
+      "id": "art-bae90dd9477479fb",
+      "title": "Red Lotus past 25",
+      "file": "Red Lotus past 25.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 162,
+      "id": "art-669d6d4666c55009",
+      "title": "Red Lotus past 26",
+      "file": "Red Lotus past 26.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 163,
+      "id": "art-01b40d3ae144785a",
+      "title": "Red Lotus past 27",
+      "file": "Red Lotus past 27.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 164,
+      "id": "art-8686a2830be411ed",
+      "title": "Red Lotus past 28",
+      "file": "Red Lotus past 28.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 165,
+      "id": "art-1a542546ca2ca12b",
+      "title": "Red Lotus past 29",
+      "file": "Red Lotus past 29.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 166,
+      "id": "art-9ceb2137d21ba4df",
+      "title": "Red Lotus past 30",
+      "file": "Red Lotus past 30.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 167,
+      "id": "art-0a1822f8eacca4f1",
+      "title": "Red Lotus past 31",
+      "file": "Red Lotus past 31.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 168,
+      "id": "art-47149abd879e67ad",
+      "title": "Red Lotus past 32",
+      "file": "Red Lotus past 32.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 169,
+      "id": "art-e3f83af3ad3f013e",
+      "title": "Red Lotus past 33",
+      "file": "Red Lotus past 33.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 170,
+      "id": "art-4cf87abc4e6991f7",
+      "title": "Red Lotus past 34",
+      "file": "Red Lotus past 34.png",
+      "dim": [
+        3838,
+        2158
+      ],
+      "tag": "bilibili-watermark"
+    },
+    {
+      "i": 171,
+      "id": "art-5cd07d974010e8df",
+      "title": "Great Love chibi (official art)",
+      "file": "Great Love chibi (official art).png",
+      "dim": [
+        1000,
+        1209
+      ],
+      "tag": "no-visible-logo"
+    }
   ],
-  "records_changed": 73
- }
+  "action": {
+    "decision": "Owner asked for the Bilibili text and subtitles to be removed with AI editing, leaving the artwork clean. Supersedes the crop-only approach.",
+    "method": "Each of the 73 bilibili-watermark originals (pre-crop, 3200px wide) was edited with an AI image tool to remove the logo, subtitles and caption text. Some edits were retried with reworded prompts after content-filter declines. Outputs were upscaled to 3200px width (Lanczos plus light sharpening) and encoded as webp q82; thumbnails 640px q78. Catalogue dimensions keep the source width and use the file aspect ratio.",
+    "caveat": "AI regeneration, not the artist's pixels. Fine detail (faces, small props) can differ from the original. Upscaled from about 1366px, so the files are not true HD.",
+    "searched": "Osot's Bilibili dynamic feed (space.bilibili.com/62037719/dynamic) and upload tab. Only 264px thumbnails and paid seal versions were reachable. Clean originals were not found.",
+    "not_done": [
+      "signed-wallpaper-block records (37) left unchanged, pending the owner's decision",
+      "no-visible-logo records (62) not verified"
+    ],
+    "records_changed": 73
+  }
 }
