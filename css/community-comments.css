@@ -464,3 +464,17 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
 /* Make the one-time recovery form prominent until the password is saved. */
 .profile-panel.is-recovering .profile-panel-links,.profile-panel.is-recovering .profile-panel-intro,.profile-panel.is-recovering #profile-auth,.profile-panel.is-recovering .profile-edit-shortcut{display:none!important}
 .wiki-view.is-account .profile-panel.is-recovering .profile-panel-actions{max-width:560px;width:100%;box-sizing:border-box;margin:2rem auto;padding:1.5rem;border:1px solid var(--community-outline);border-radius:12px;background:var(--tg-color-surface-1)}
+/* Center the signed-in overview in the usable viewport. Long content can
+   still grow and scroll instead of being clipped on short or narrow screens. */
+.wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]){box-sizing:border-box;width:calc(100% - 56px)!important;max-width:none!important;margin:0 0 0 56px!important;padding:0!important}
+.wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]) .wiki-crumb{display:none!important}
+.wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]) .wiki-cols{display:flex!important;flex-direction:column;box-sizing:border-box;min-height:100dvh;padding:clamp(1rem,3vh,2rem) clamp(1rem,3vw,2rem)}
+.wiki-view.is-account .profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]{position:relative;left:auto;right:auto;top:auto;bottom:auto;box-sizing:border-box;width:min(100%,850px);max-width:850px;margin:auto!important}
+.wiki-view.is-account .profile-panel:not(.is-guest)::before{background-image:linear-gradient(color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent),color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent)),var(--account-cover,none);background-size:cover;background-position:center;background-repeat:no-repeat;filter:blur(5px)}
+@media(max-width:1024px) and (hover:none) and (pointer:coarse){
+ .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]){width:100%!important;margin:0!important}
+}
+@media(max-width:720px){
+ .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]){width:100%!important;margin:0!important}
+ .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]) .wiki-cols{padding:calc(1rem + env(safe-area-inset-top,0px)) max(1rem,env(safe-area-inset-right,0px)) calc(4.5rem + env(safe-area-inset-bottom,0px)) max(1rem,env(safe-area-inset-left,0px))}
+}
