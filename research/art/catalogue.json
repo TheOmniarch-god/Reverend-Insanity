@@ -5884,7 +5884,7 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "collection filename or folder and thumbnail review Name from the owner, matching the Fan Wiki entry \"Man-Beast Life Burial Gu\" (https://reverend-insanity.fandom.com/wiki/Man-Beast_Life_Burial_Gu), used in chapter 152 (Volume 1)."
+      "classificationEvidence": "collection filename or folder and thumbnail review Name from the owner, matching the Fan Wiki entry \"Man-Beast Life Burial Gu\", used in chapter 152 (Volume 1)."
     },
     {
       "id": "art-09b0d75f2dc250b6",
@@ -8158,7 +8158,7 @@
     },
     {
       "id": "art-85890bb8b6b22a26",
-      "title": "Fang Yuan Zombie",
+      "title": "Fang Yuan Zombie - Dark Army",
       "originalFilename": "Fang Yuan Zombie.jpg",
       "artist": "artist-112",
       "categories": [
@@ -9820,7 +9820,7 @@
     },
     {
       "id": "art-bb4a50c1bc0b4f9f",
-      "title": "Fang Yuan Zombie",
+      "title": "Fang Yuan Zombie - Blue Flames",
       "originalFilename": "Fang Yuan Zombie.jpeg",
       "artist": "artist-112",
       "categories": [
@@ -10097,7 +10097,7 @@
     },
     {
       "id": "art-4a0c7121c771e818",
-      "title": "Purple Mountain Fate",
+      "title": "Purple Mountain True Monarch's Death",
       "originalFilename": "Purple Mountain Death.jpeg",
       "artist": "artist-112",
       "categories": [
@@ -10190,7 +10190,7 @@
     },
     {
       "id": "art-801191007df7d1b4",
-      "title": "Qin Bai He and You Chan vs Fang Yuan Sword Dragon - Fate of Beauties",
+      "title": "Qin Bai He and You Chan vs Fang Yuan Sword Dragon - Death of Beauties",
       "originalFilename": "Qin Bai He and You Chan vs Fang Yuan Sword Dragon - Death of Beauties.jpeg",
       "artist": "artist-112",
       "categories": [
@@ -147523,6 +147523,394 @@
       "hideOriginalFilename": true,
       "creatorCreditBasis": "source folder credit; not verified against creator posts",
       "classificationEvidence": "Rednote post “浮生一梦 (Floating Life, One Dream — 2 variants: red & green butterflies, 2562×4096)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification."
+    },
+    {
+      "id": "art-59aac938aa62c5d7",
+      "title": "Gu Yue Qing Shu vs. Bai Ning Bing (Ch. 140)",
+      "originalFilename": "11_2026-09-06_Gu_Yue_Qing_Shu_vs_Bai_Ning_Bing_Ch140.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Gu Yue Qing Shu",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: TikTok 7684273149709520148_2",
+      "image": "/assets/collection/art-59aac938aa62c5d7.webp",
+      "thumbnail": "/assets/collection/art-59aac938aa62c5d7-thumb.webp",
+      "dimensions": [
+        2384,
+        2384
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-0f8ac7f061754d40"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7684273149709520148_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-0f8ac7f061754d40",
+      "title": "Gu Yue Qing Shu vs. Bai Ning Bing (Ch. 140, clean background)",
+      "originalFilename": "11b_2026-09-06_Gu_Yue_Qing_Shu_Clean_Background.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Gu Yue Qing Shu",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: Skiddy variant of the Ch. 140 work",
+      "image": "/assets/collection/art-0f8ac7f061754d40.webp",
+      "thumbnail": "/assets/collection/art-0f8ac7f061754d40-thumb.webp",
+      "dimensions": [
+        2384,
+        2384
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-59aac938aa62c5d7"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (Skiddy variant of the Ch. 140 work). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-cd4a79226a05dc99",
+      "title": "Giant Sun Immortal Venerable (Ch. 2334)",
+      "originalFilename": "13_2026-09-16_Giant_Sun_Immortal_Venerable_Ch2334.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: TikTok 7687966508982619412_2",
+      "image": "/assets/collection/art-cd4a79226a05dc99.webp",
+      "thumbnail": "/assets/collection/art-cd4a79226a05dc99-thumb.webp",
+      "dimensions": [
+        3372,
+        2384
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7687966508982619412_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-46db0bee44bb284e",
+      "title": "Day 3: Fang Yuan & Bai Ning Bing",
+      "originalFilename": "14_2026-11-22_Day3_Fang_Yuan_and_Bai_Ning_Bing_Raft.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: TikTok 7712459826499947782_2",
+      "image": "/assets/collection/art-46db0bee44bb284e.webp",
+      "thumbnail": "/assets/collection/art-46db0bee44bb284e-thumb.webp",
+      "dimensions": [
+        1788,
+        2384
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7712459826499947782_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-aeeb41949659858e",
+      "title": "Day 4: Liu Guan Yi",
+      "originalFilename": "15_2026-11-23_Day4_Liu_Guan_Yi.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: TikTok 7712837479044353301_2",
+      "image": "/assets/collection/art-aeeb41949659858e.webp",
+      "thumbnail": "/assets/collection/art-aeeb41949659858e-thumb.webp",
+      "dimensions": [
+        3256,
+        2384
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7712837479044353301_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-8a97105214be7543",
+      "title": "Day 5: Fang Yuan & Xie Han Mo (Wide)",
+      "originalFilename": "16_2026-11-24_Day5_Fang_Yuan_and_Xie_Han_Mo_Wide.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Xie Han Mo"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: TikTok 7713217085232532757_3",
+      "image": "/assets/collection/art-8a97105214be7543.webp",
+      "thumbnail": "/assets/collection/art-8a97105214be7543-thumb.webp",
+      "dimensions": [
+        4052,
+        2384
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-14f9e0a7a1c6e6da"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7713217085232532757_3). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-14f9e0a7a1c6e6da",
+      "title": "Day 5: Fang Yuan & Xie Han Mo (Textless Portrait)",
+      "originalFilename": "16b_2026-11-24_Day5_Fang_Yuan_and_Xie_Han_Mo_Textless_Portrait.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Xie Han Mo"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: Skiddy variant of the Day 5 work",
+      "image": "/assets/collection/art-14f9e0a7a1c6e6da.webp",
+      "thumbnail": "/assets/collection/art-14f9e0a7a1c6e6da-thumb.webp",
+      "dimensions": [
+        1956,
+        2384
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-8a97105214be7543"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (Skiddy variant of the Day 5 work). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-6190ebdf48aa65a4",
+      "title": "Day 6: Hu Immortal Blessed Land",
+      "originalFilename": "17_2026-11-25_Day6_Fang_Yuan_and_Little_Hu.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Little Hu"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: X 2127068038675709969",
+      "image": "/assets/collection/art-6190ebdf48aa65a4.webp",
+      "thumbnail": "/assets/collection/art-6190ebdf48aa65a4-thumb.webp",
+      "dimensions": [
+        3403,
+        1886
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (X 2127068038675709969). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-9c1ef178ae990f27",
+      "title": "Day 7: Spectral Soul Demon Venerable",
+      "originalFilename": "18_2026-11-26_Day7_Spectral_Soul_Demon_Venerable.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Spectral Soul"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: X 2127362663466570157",
+      "image": "/assets/collection/art-9c1ef178ae990f27.webp",
+      "thumbnail": "/assets/collection/art-9c1ef178ae990f27-thumb.webp",
+      "dimensions": [
+        1440,
+        1310
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (X 2127362663466570157). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-a6fdcd78c589307b",
+      "title": "Day 8: Sword Immortal Bo Qing",
+      "originalFilename": "19_2026-11-27_Day8_Sword_Immortal_Bo_Qing.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bo Qing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: X 2127672113301725202",
+      "image": "/assets/collection/art-a6fdcd78c589307b.webp",
+      "thumbnail": "/assets/collection/art-a6fdcd78c589307b-thumb.webp",
+      "dimensions": [
+        4096,
+        1984
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (X 2127672113301725202). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-fe81d74cd67de1b6",
+      "title": "Day 9: Changing Fate (Wide)",
+      "originalFilename": "20_2026-11-28_Day9_Changing_Fate_Wide.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: X 2128152793689305482",
+      "image": "/assets/collection/art-fe81d74cd67de1b6.webp",
+      "thumbnail": "/assets/collection/art-fe81d74cd67de1b6-thumb.webp",
+      "dimensions": [
+        4096,
+        1886
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-4f6c29827e47efa9"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (X 2128152793689305482). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-4f6c29827e47efa9",
+      "title": "Day 9: Changing Fate (Vertical Portrait)",
+      "originalFilename": "20b_2026-11-28_Day9_Changing_Fate_Vertical_Portrait.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy archive: Skiddy variant of the Day 9 work",
+      "image": "/assets/collection/art-4f6c29827e47efa9.webp",
+      "thumbnail": "/assets/collection/art-4f6c29827e47efa9-thumb.webp",
+      "dimensions": [
+        1904,
+        2384
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-fe81d74cd67de1b6"
+      ],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
+      "classificationEvidence": "Skiddy archive catalog.csv row (Skiddy variant of the Day 9 work). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
     }
   ],
   "categories": [

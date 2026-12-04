@@ -81,7 +81,7 @@ assert(!w.document.querySelector('.collection-panel small'),'No import-count clu
 assert(!w.document.querySelector('.collection-pending'),'No repeated review-status labels on index');
 // One entry per artist record, whatever the count is today.
 render('gallery-artists');assert.equal(w.document.querySelectorAll('.collection-letter li').length,w.GZR_GALLERY.artists.length);
-$('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-letter li').length,1);
+$('#collection-artist-search').value='TOUZI';$('#collection-artist-search').dispatchEvent(new w.Event('input',{bubbles:true}));/* two artists match: the Drive-folder TOUZI and the separate Rednote account TOUZI骰子 (artist-281) */assert.equal(w.document.querySelectorAll('.collection-letter li').length,2);
 render('gallery-recent');assert.equal(w.document.querySelectorAll('.collection-card').length,w.GZR_GALLERY.files.length);assert.equal(w.OMNIARCH_ARTICLES['gallery-recent'].t,'Recent uploads','sub-page registered as Recent uploads');
 $('#collection-file-search').value='nonexistent867';$('#collection-file-search').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(w.document.querySelectorAll('.collection-card').length,0);assert($('.collection-empty'));
 render('gallery-artist-097');assert.equal(w.document.querySelectorAll('.collection-card').length,67,'large-source artist batch visible');

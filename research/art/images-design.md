@@ -6,11 +6,11 @@ reviewed so far; collection-wide classification remains incomplete.
 ## Reference inspection
 
 Inspected the two supplied screenshots and fetched:
-- https://tolkiengateway.net/wiki/Portal:Images (both text chunks)
-- https://tolkiengateway.net/wiki/Category:Images_of_characters_in_The_Lord_of_the_Rings (first chunk)
-- https://tolkiengateway.net/wiki/Category:Images_by_John_Howe (first chunk)
-- https://tolkiengateway.net/wiki/File:John_Howe_-_A_Black_Rider.jpg (complete)
-- https://tolkiengateway.net/wiki/Category:Images_from_The_Fellowship_of_the_Ring (complete)
+- Tolkien Gateway: Portal:Images (both text chunks)
+- Tolkien Gateway: Category:Images of characters in The Lord of the Rings (first chunk)
+- Tolkien Gateway: Category:Images by John Howe (first chunk)
+- Tolkien Gateway: File:John Howe - A Black Rider.jpg (complete)
+- Tolkien Gateway: Category:Images from The Fellowship of the Ring (complete)
 
 This is a representative navigation-path study, not an exhaustive crawl or a
 browser interaction/accessibility audit. Screenshots supply the visual evidence;
