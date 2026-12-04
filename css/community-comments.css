@@ -369,3 +369,11 @@ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;grid-row:2}
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{grid-column:2;grid-row:2}
 }
+/* Desktop: move left to the extreme left, retain a visible right frame edge. */
+@media(min-width:721px){
+ .wiki-view.is-account.is-index:has(.profile-panel.is-signup-route.is-guest){width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){width:100%;max-width:100%;min-width:0;margin:0;padding:0 12px 0 0;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{min-width:0;max-width:100%;margin:0}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{width:100%;max-width:100%;min-width:0;border-right:1px solid var(--community-outline-strong)}
+ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-right-color:#b8862a}
+}
