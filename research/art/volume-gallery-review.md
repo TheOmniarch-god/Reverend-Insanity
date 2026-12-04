@@ -1,6 +1,6 @@
 # Six-volume gallery: editorial connections
 
-The Images section spans the whole novel independently of the encyclopedia's translation progress. The six displayed English titles and published chapter totals are also listed in [Wikipedia's publication history](https://en.wikipedia.org/wiki/Reverend_Insanity#Publication_history). English translations of titles vary. Volume 6 is unfinished; the range shown stops at the last published chapter.
+The Images section spans the whole novel independently of the encyclopedia's translation progress. The six displayed English titles and published chapter totals are also listed in [Wikipedia's publication history](Wikipedia: Reverend Insanity – Publication history). English translations of titles vary. Volume 6 is unfinished; the range shown stops at the last published chapter.
 
 These are **related-subject galleries**, not claims that every image illustrates a scene in the corresponding volume. The selections below are provisional editorial associations, not exhaustive lists or independently verified scene placements. A work explicitly labelled for a different volume is excluded. Other works can occur in multiple galleries or remain in the unassigned list. Individual subject labels derive from collection filenames, folders and image review; most have not been matched to the artist's original post. The underlying `volume` and `placementEvidence` fields have not been changed.
 
