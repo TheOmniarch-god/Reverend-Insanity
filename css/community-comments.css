@@ -412,3 +412,5 @@ html .is-signup-route.is-guest .profile-email-auth nav{border-color:var(--signup
 html .is-signup-route.is-guest .profile-email-auth nav button[aria-pressed="true"]{border-color:var(--signup-accent);box-shadow:0 0 0 1px var(--signup-accent)}
 html .is-signup-route.is-guest .profile-email-auth form>button[type="submit"]{color:var(--signup-ink,#17120a)!important}
 html .is-signup-route.is-guest :is(.account-auth-kicker,.profile-email-auth label,.profile-email-auth nav button[aria-pressed="true"],a){color:color-mix(in srgb,var(--signup-accent) 55%,white)}
+
+/* Artwork-matched signup navigation and frame. */
