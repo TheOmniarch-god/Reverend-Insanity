@@ -447,3 +447,9 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-line{display:block;font-size:8cqw;white-space:nowrap;letter-spacing:-.06em}
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title em{font-family:'Dancing Script','Segoe Script',cursive;font-weight:700;font-size:1.15em;letter-spacing:-.03em;text-transform:none}
 }
+/* Center the welcome within the artwork frame. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{align-items:center;justify-content:center}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-large{font-size:12cqw}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-line{font-size:5.65cqw;letter-spacing:-.055em}
+}
