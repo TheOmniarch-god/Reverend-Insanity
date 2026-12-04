@@ -394,3 +394,12 @@ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-
 @media(min-width:721px){
  .profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-position:center center;background-size:cover;filter:none;transform:none}
 }
+/* The signup form takes its accent from the current artwork, in either site theme. */
+.profile-panel.is-signup-route.is-guest{--signup-accent:#d5ad70;--tg-color-progressive:var(--signup-accent);--tg-color-link:var(--signup-accent)}
+.profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-position:var(--signup-art-position,center top)}
+html .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(18,18,22,.86);color:#fff;border-top-color:var(--signup-accent)!important}
+html .is-signup-route.is-guest :is(.account-auth-kicker,.profile-email-auth label,.profile-email-auth nav button[aria-pressed="true"],a){color:var(--signup-accent)}
+html .is-signup-route.is-guest .profile-email-auth nav button[aria-pressed="true"]{border-color:var(--signup-accent)}
+html .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-color:var(--signup-accent)}
+html .is-signup-route.is-guest .profile-email-auth form>button[type="submit"]{background:var(--signup-accent);border-color:var(--signup-accent);color:#17120a!important}
+.profile-panel.is-signup-route.is-guest{--tg-color-base:#f8f5f2;--tg-color-emphasized:#fff;--tg-color-subtle:#d4d0d0;--tg-color-surface-1:#17171d;--tg-color-surface-2:#202028;--tg-color-surface-3:#292933;--community-outline:#6b666a;--community-outline-strong:#9a9293}

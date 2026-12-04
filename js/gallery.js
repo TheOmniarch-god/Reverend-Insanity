@@ -472,18 +472,18 @@
   document.addEventListener('input',function(ev){if(ev.target.id==='collection-artist-search')fillDirectory(ev.target.value);if(ev.target.id==='collection-file-search')fillFiles(ev.target.value);});
   document.addEventListener('click',function(ev){var button=ev.target.closest('[data-artist-category]');if(!button)return;var results=document.getElementById('collection-results');if(!results)return;results.dataset.category=button.dataset.artistCategory;document.querySelectorAll('[data-artist-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});fillFiles((document.getElementById('collection-file-search')||{}).value||'');});
 
-  var viewer=null, sequence=[], position=0, returnFocus=null;
-  function closeViewer(){if(!viewer)return;if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});viewer.close();viewer.remove();viewer=null;if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
+  var viewer=null, sequence=[], position=0, returnFocus=null, viewerOrigin=null, viewerURL=null;
+  function closeViewer(restore){if(!viewer)return;if(restore!==false&&viewerOrigin&&location.pathname===viewerURL)history.replaceState(viewerOrigin.state,'',viewerOrigin.url);viewerOrigin=null;viewerURL=null;if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});viewer.close();viewer.remove();viewer=null;if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
   function showArtwork(){
-    var f=D.files.find(function(f){return f.id===sequence[position];});if(!f)return;
+    var f=D.files.find(function(f){return f.id===sequence[position];});if(!f)return;viewerURL=url('gallery-file-'+f.id);history.replaceState(history.state,'',viewerURL);
     if(mature(f)&&!confirmed[f.id]){viewer.querySelector('.art-viewer-stage').innerHTML='<div class="collection-mature-tile"><span>Mature</span><small>Open this file from its detail page to see the warning</small></div>';viewer.querySelector('.art-viewer-info').innerHTML='<h3>Mature artwork held</h3><p>'+link('gallery-mature','Open the mature gate settings')+'</p>';return;}
     viewer.querySelector('.art-viewer-stage').innerHTML='<img src="'+e(f.image)+'" alt="'+e(artworkName(f).name+', '+f.title)+'">';
     var a=artist(f.artist);
-    viewer.querySelector('.art-viewer-info').innerHTML=artworkNaming(f)+sourceContributor(f,a)+(f.creatorCredit?'<p>Artist credit on the artwork: '+e(f.creatorCredit)+'</p>':'')+'<p>Source: '+e(sourceLabel(a,f))+'</p><p>'+f.dimensions.join(' × ')+' · '+(position+1)+' / '+sequence.length+'</p><p>'+link('gallery-file-'+f.id,'Artwork details & source')+' · <a href="'+e(f.image)+'" target="_blank" rel="noopener">Open image</a>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?' · <a href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">Creator post ↗</a>':'')+'</p><p class="collection-note">Rights remain with their respective holders. No licence or permission is inferred.</p>';
+    viewer.querySelector('.art-viewer-info').innerHTML='<button type="button" class="art-viewer-share" data-view-share>Share</button>'+artworkNaming(f)+sourceContributor(f,a)+(f.creatorCredit?'<p>Artist credit on the artwork: '+e(f.creatorCredit)+'</p>':'')+'<p>Source: '+e(sourceLabel(a,f))+'</p><p>'+f.dimensions.join(' × ')+' · '+(position+1)+' / '+sequence.length+'</p><p>'+link('gallery-file-'+f.id,'Artwork details & source')+' · <a href="'+e(f.image)+'" target="_blank" rel="noopener">Open image</a>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?' · <a href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">Creator post ↗</a>':'')+'</p><p class="collection-note">Rights remain with their respective holders. No licence or permission is inferred.</p>';
     viewer.querySelector('[data-view-prev]').disabled=sequence.length<2;viewer.querySelector('[data-view-next]').disabled=sequence.length<2;
   }
   function openViewer(id,trigger){
-    if(viewer)closeViewer();returnFocus=trigger;
+    if(viewer)closeViewer();returnFocus=trigger;viewerOrigin={url:location.pathname+location.search+location.hash,state:history.state};
     sequence=Array.from(document.querySelectorAll('[data-view-art]')).map(function(a){return a.dataset.viewArt;}).filter(function(id,i,all){return all.indexOf(id)===i;});
     if(!sequence.includes(id))sequence=[id];position=sequence.indexOf(id);
     viewer=document.createElement('dialog');viewer.className='art-viewer';viewer.setAttribute('aria-label','Artwork viewer');
@@ -495,7 +495,7 @@
     handle.addEventListener('keydown',function(e){if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();e.stopPropagation();resizeInfo(info.getBoundingClientRect().height+(e.key==='ArrowUp'?24:-24))}});
     showArtwork();viewer.addEventListener('cancel',function(ev){ev.preventDefault();closeViewer();});
     viewer.addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){ev.preventDefault();position=(position+(ev.key==='ArrowLeft'?-1:1)+sequence.length)%sequence.length;showArtwork();}});
-    viewer.addEventListener('click',function(ev){if(ev.target.closest('[data-view-close]'))closeViewer();else if(ev.target.closest('[data-view-prev],[data-view-next]')){position=(position+(ev.target.closest('[data-view-prev]')?-1:1)+sequence.length)%sequence.length;showArtwork();}else if(ev.target.closest('[data-view-full]')){if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen().catch(function(){});}else if(viewer.requestFullscreen)viewer.requestFullscreen().catch(function(){});}else if(ev.target.closest('a')&&!ev.target.closest('a[target]'))closeViewer();});
+    viewer.addEventListener('click',function(ev){if(ev.target.closest('[data-view-close]'))closeViewer();else if(ev.target.closest('[data-view-prev],[data-view-next]')){position=(position+(ev.target.closest('[data-view-prev]')?-1:1)+sequence.length)%sequence.length;showArtwork();}else if(ev.target.closest('[data-view-share]')){var shareURL=new URL(viewerURL,location.origin).href,button=ev.target.closest('[data-view-share]');if(navigator.share){navigator.share({title:document.title,url:shareURL}).catch(function(){});}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareURL).then(function(){button.textContent='Link copied';},function(){window.prompt('Copy artwork link:',shareURL);});}else window.prompt('Copy artwork link:',shareURL);}else if(ev.target.closest('[data-view-full]')){if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen().catch(function(){});}else if(viewer.requestFullscreen)viewer.requestFullscreen().catch(function(){});}else if(ev.target.closest('a')&&!ev.target.closest('a[target]'))closeViewer();});
     viewer.showModal();viewer.querySelector('[data-view-close]').focus();
   }
   // Mature gate controls. Re-rendering the current route keeps every other
@@ -546,6 +546,6 @@
     rerender();
   },true);
   document.addEventListener('click',function(ev){var a=ev.target.closest('[data-view-art]');if(a&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){ev.preventDefault();openViewer(a.dataset.viewArt,a);}});
-  window.addEventListener('popstate',closeViewer);
+  window.addEventListener('popstate',function(){closeViewer(false);});
   window.GZR_MEDIA_SEARCH=function(q){var query=(q||'').toLowerCase();return D.files.filter(function(f){return artworkSearch(f).toLowerCase().includes(query);}).map(function(f){return {slug:'gallery-file-'+f.id,title:f.title,image:f.thumbnail,mature:!!f.mature,kind:(f.mature?'NSFW artwork · ':'Artwork · ')+cardByline(f)};});};
 })();
