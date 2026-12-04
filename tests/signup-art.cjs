@@ -5,7 +5,7 @@ async function check(reduced){
  w.matchMedia=()=>({matches:reduced,addEventListener(){}});w.setInterval=(fn,ms)=>(callback=fn,delay=ms,1);w.clearInterval=()=>{callback=null};w.Image=class{set src(url){this.url=url;this.onload()}};w.eval(fs.readFileSync('js/signup-art.js','utf8'));
  const profile=w.document.querySelector('.profile-panel'),credit=w.document.querySelector('#signup-art-credit');profile.classList.add('is-guest');await new Promise(r=>setTimeout(r,0));assert.equal(w.document.querySelector('#signup-art-pause'),null);
  if(reduced){assert.equal(callback,null);dom.window.close();return}
- assert.equal(delay,30000);callback();assert(credit.href.endsWith('/wiki/gallery-file-snowy-encounter/'));assert(profile.style.getPropertyValue('--signup-art-image').includes('signup-snowy-encounter-4k.webp'));
+ assert.equal(delay,5000);callback();assert(credit.href.endsWith('/wiki/gallery-file-snowy-encounter/'));assert(profile.style.getPropertyValue('--signup-art-image').includes('signup-snowy-encounter-4k.webp'));
  for(let i=0;i<3;i++)callback();assert(credit.textContent.includes('轮回画室丶不修'));for(let i=0;i<2;i++)callback();assert(credit.textContent.includes('OSOT'));callback();assert(credit.textContent.includes('瑞光Pro'));
  w.history.pushState(null,'','/wiki/account/');w.dispatchEvent(new w.Event('route'));assert(callback);w.history.pushState(null,'','/wiki/contents/');w.dispatchEvent(new w.Event('route'));assert.equal(callback,null);dom.window.close();
 }
