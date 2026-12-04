@@ -439,3 +439,11 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome h2 span{white-space:nowrap;color:inherit}
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls{position:fixed;left:50%;bottom:.5rem;transform:translateX(-50%);max-width:calc(100vw - 2rem);text-align:center}
 }
+/* Oversized mixed-type welcome, inspired by an editorial poster. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome>div:first-child{width:100%;container-type:inline-size}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome h2.signup-welcome-title{font-family:'Poppins',Arial,sans-serif;font-weight:700;line-height:.95;letter-spacing:-.055em;text-align:center;margin:0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-large{display:block;font-size:14cqw;white-space:nowrap}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-line{display:block;font-size:8cqw;white-space:nowrap;letter-spacing:-.06em}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title em{font-family:'Dancing Script','Segoe Script',cursive;font-weight:700;font-size:1.15em;letter-spacing:-.03em;text-transform:none}
+}
