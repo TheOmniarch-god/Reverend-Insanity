@@ -7,13 +7,12 @@ import manifest from './page-identities.json';
 import {addRoleBadges} from './site-role-badges.js';
 import {addAvatars} from './site-avatars.js';
 import {renderCitations,citationControl} from './site-citations.js';
+import {confirmDialog} from './site-dialog.js';
 const config=window.OMNIARCH_COMMUNITY_CONFIG;
 const pages=Object.fromEntries(manifest.pages.flatMap(page=>[page.canonicalPath,...page.aliases].map(path=>[path.slice(6,-1),page.id])));
 if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhudtxqzwke.supabase.co' && typeof config.publishableKey==='string' && config.publishableKey.startsWith('sb_publishable_')){
  const client=createClient(config.projectUrl,config.publishableKey);
- initForum(client);
- initProfile(client);
- initSuggestions(client);
+ if(!document.getElementById('reader-comments')){initForum(client);initProfile(client);initSuggestions(client);}else if(!window.OMNIARCH_ARTICLES){window.OMNIARCH_ARTICLES=Object.fromEntries(manifest.pages.map(p=>{const slug=p.canonicalPath.slice(6,-1);return [slug,{t:slug.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}]}));}
  let generation=0;
  const el=(tag,text,className)=>{let node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node};
  const button=(text,action)=>{const b=el('button',text,'live-community-button');b.type='button';b.addEventListener('click',action);return b};
@@ -40,7 +39,7 @@ if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhud
   }catch{/* Non-moderators and unavailable moderation receive no private queue. */}
  }
  async function mount(){
-  const n=++generation,match=location.pathname.match(/^\/wiki\/([^/]+)\/?$/),id=match&&pages[match[1]],article=document.querySelector('#wiki-article');
+  const n=++generation,match=location.pathname.match(/^\/wiki\/([^/]+)\/?$/),reader=document.getElementById('reader-comments'),slug=reader?.dataset.wikiSlug||(match&&match[1]),id=slug&&pages[slug],article=reader||document.querySelector('#wiki-article');
   if(!id||!article)return;
   article.querySelectorAll('.live-community').forEach(node=>node.remove());
   const section=el('section',undefined,'live-community');section.setAttribute('aria-label','Comments');
@@ -66,7 +65,7 @@ if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhud
     if(comment.spoiler){let d=el('details');d.append(el('summary','Spoiler · reveal comment'),content);card.append(d)}else card.append(content);
     const actions=el('div',undefined,'live-comment-actions');if(user && status.data===true && !comment.parent_id)actions.append(button('Reply',()=>{replyTarget=comment.id;replyInfo.textContent='Replying to '+comment.display_name;cancelReply.hidden=false;bodyField.focus()}));
     if(owned.has(comment.id)){
-     const edit=button('Edit',()=>{if(card.querySelector('.live-comment-edit'))return;const form=el('form',undefined,'live-community-form live-comment-edit'),label=el('label','Edit your comment'),field=el('textarea'),sp=el('label',' Mark as a spoiler','live-community-check'),check=el('input'),save=el('button','Save changes','live-community-button'),cancel=button('Cancel',()=>form.remove()),message=el('p','','live-community-status');field.value=comment.body;field.maxLength=2000;field.required=true;check.type='checkbox';check.checked=comment.spoiler;label.append(field);sp.prepend(check);save.type='submit';message.setAttribute('role','status');form.append(label,sp,save,cancel,message);card.append(form);field.focus();form.onsubmit=async e=>{e.preventDefault();if(!field.value.trim())return;save.disabled=true;try{const r=await client.rpc('community_edit_my_comment',{p_id:comment.id,p_body:field.value.trim(),p_spoiler:check.checked});if(r.error)throw r.error;if(live())mount()}catch{message.textContent='Could not save your changes. Please try again.';save.disabled=false}}}),remove=button('Delete',async()=>{if(!window.confirm('Delete this comment? Replies to it will no longer be visible.'))return;remove.disabled=true;try{const r=await client.rpc('community_delete_my_comment',{p_id:comment.id});if(r.error)throw r.error;if(live())mount()}catch{remove.disabled=false;remove.textContent='Could not delete. Try again';}});actions.append(edit,remove);
+     const edit=button('Edit',()=>{if(card.querySelector('.live-comment-edit'))return;const form=el('form',undefined,'live-community-form live-comment-edit'),label=el('label','Edit your comment'),field=el('textarea'),sp=el('label',' Mark as a spoiler','live-community-check'),check=el('input'),save=el('button','Save changes','live-community-button'),cancel=button('Cancel',()=>form.remove()),message=el('p','','live-community-status');field.value=comment.body;field.maxLength=2000;field.required=true;check.type='checkbox';check.checked=comment.spoiler;label.append(field);sp.prepend(check);save.type='submit';message.setAttribute('role','status');form.append(label,sp,save,cancel,message);card.append(form);field.focus();form.onsubmit=async e=>{e.preventDefault();if(!field.value.trim())return;save.disabled=true;try{const r=await client.rpc('community_edit_my_comment',{p_id:comment.id,p_body:field.value.trim(),p_spoiler:check.checked});if(r.error)throw r.error;if(live())mount()}catch{message.textContent='Could not save your changes. Please try again.';save.disabled=false}}}),remove=button('Delete',async()=>{if(!await confirmDialog({title:'Delete comment?',description:'This comment will be removed and its replies will no longer be visible. This cannot be undone.',trigger:remove,confirmLabel:'Delete comment'})||!live())return;remove.disabled=true;try{const r=await client.rpc('community_delete_my_comment',{p_id:comment.id});if(r.error)throw r.error;if(live())mount()}catch{remove.disabled=false;remove.textContent='Could not delete. Try again';}});actions.append(edit,remove);
     }
     if(user && status.data===true){let report=button('Report',()=>{
       if(card.querySelector('form'))return;

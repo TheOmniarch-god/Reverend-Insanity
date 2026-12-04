@@ -193,3 +193,274 @@ html[data-theme="dark"]{--community-outline:rgba(242,231,208,.24);--community-ou
 .is-signup-route.is-guest .signup-welcome{background:linear-gradient(180deg,rgba(15,10,8,.5),rgba(15,10,8,.12) 45%,rgba(15,10,8,.82)),url('/assets/community/signup-ordinary-abyss-4k.webp') center/cover;color:#fff}.is-signup-route.is-guest .profile-panel-actions{border-top:4px solid var(--tg-color-progressive)}
 html[data-theme="dark"] .is-signup-route .account-auth-kicker,html[data-theme="dark"] .is-signup-route .profile-email-auth label,html[data-theme="dark"] .is-signup-route .profile-email-auth nav button[aria-pressed="true"]{color:#e7bd6e}
 html[data-theme="dark"] .is-signup-route .profile-email-auth nav button[aria-pressed="true"]{border-color:#b8862a}html[data-theme="dark"] .is-signup-route .profile-email-auth input:focus{outline:2px solid #d5aa5b;outline-offset:1px}
+.signup-art-controls{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;position:relative;z-index:1}.signup-art-controls a{color:#f4ddaa}.signup-art-controls button{padding:.55rem .8rem;background:rgba(10,8,7,.72);color:#f4eadb;border:1px solid rgba(255,255,255,.45);border-radius:8px;font:600 .68rem var(--tg-font-family-body);cursor:pointer}.signup-art-controls button:hover{background:rgba(10,8,7,.92)}.signup-art-controls :is(a,button):focus-visible{outline:3px solid #f4ddaa;outline-offset:3px}
+/* Centered community dialogs, shared by citations and destructive actions. */
+.community-dialog-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;box-sizing:border-box;padding:1rem;background:rgba(8,8,12,.7)}
+.community-dialog{box-sizing:border-box;width:min(100%,500px);max-height:min(90dvh,760px);overflow:auto;padding:clamp(1.3rem,3vw,2rem);border:1px solid var(--community-outline-strong);border-radius:18px;background:var(--tg-color-surface-1);color:var(--tg-color-base);box-shadow:0 24px 70px #0006;font-family:var(--tg-font-family-body)}
+.community-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}.community-dialog-header h2{margin:0;color:var(--tg-color-emphasized);font:600 1.4rem/1.3 var(--tg-font-family-body)}.community-dialog-close{border:0;background:transparent;color:var(--tg-color-subtle);font-size:1.8rem;line-height:1;cursor:pointer}.community-dialog-description{margin:.65rem 0 1.4rem;color:var(--tg-color-subtle);font-size:.85rem;line-height:1.6}.community-dialog-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.25rem;flex-wrap:wrap}.community-dialog-actions button{min-height:42px;padding:.7rem 1rem;border:1px solid var(--community-outline-strong);border-radius:9px;background:var(--tg-color-surface-2);color:var(--tg-color-base);font:600 .78rem var(--tg-font-family-body);cursor:pointer}.community-dialog-actions .community-dialog-primary,.community-dialog-actions .community-dialog-danger{background:var(--tg-color-progressive);border-color:var(--tg-color-progressive);color:var(--tg-color-inverted-progressive)}html[data-theme="dark"] .community-dialog-actions :is(.community-dialog-primary,.community-dialog-danger){color:#17120b}
+.community-citation-form{display:grid;gap:.55rem}.community-citation-form label{font-size:.76rem;font-weight:600}.community-citation-form input{box-sizing:border-box;width:100%;min-height:46px;padding:.7rem .8rem;border:1px solid var(--community-outline-strong);border-radius:9px;background:var(--tg-color-surface-0);color:var(--tg-color-base);font:inherit}.community-citation-results{display:grid;gap:.25rem}.community-citation-results:empty{display:none}.community-citation-results button{display:block;width:100%;padding:.65rem .75rem;border:1px solid transparent;border-radius:8px;background:var(--tg-color-surface-2);color:var(--tg-color-base);text-align:left;cursor:pointer}.community-citation-results button:hover{border-color:var(--tg-color-link)}.community-citation-results strong,.community-citation-results small{display:block}.community-citation-results small{margin-top:.2rem;color:var(--tg-color-subtle);font-size:.68rem}.community-dialog-error{margin:0;color:var(--tg-color-link);font-size:.75rem}.community-dialog :is(button,input):focus-visible{outline:3px solid var(--tg-color-link);outline-offset:2px}
+.community-cite-button{border:0;border-radius:0;background:transparent;color:var(--tg-color-link);padding:.25rem 0;text-decoration:none}.community-cite-button:hover{text-decoration:underline}.live-community-form button[type="submit"].live-community-button{background:#8e2622;color:#fff!important;border-color:#8e2622}html[data-theme="dark"] .live-community-form button[type="submit"].live-community-button{background:#b8862a;border-color:#b8862a;color:#17120a!important}
+#profile-watch-current{border:0;background:transparent;color:var(--tg-color-link);padding:.5rem 0;cursor:pointer}#profile-watch-items>div,#profile-notification-items>div{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--community-outline);padding:1rem 0}#profile-watch-items a{color:var(--tg-color-link);text-transform:capitalize}#profile-watch-items button,#profile-notification-items button{border:0;background:transparent;color:var(--tg-color-link);cursor:pointer}.notification-empty{padding:1.5rem 0;color:var(--tg-color-subtle)}
+.profile-panel.is-signup-route.is-guest .signup-route-link{display:block}
+.notification-item{align-items:flex-start!important}.notification-item.is-unread{border-left:3px solid var(--tg-color-link);padding-left:1rem!important}.notification-item p{margin:0 0 .4rem}.notification-item a{display:inline-block;color:var(--tg-color-link);font-size:.75rem}.notification-item time{display:block;margin-top:.45rem;color:var(--tg-color-subtle);font-size:.68rem}
+/* The form is the only panel; the artwork has room to breathe beside it. */
+.wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){width:calc(100% - 56px);max-width:none;margin-left:56px;padding:0 clamp(1rem,4vw,4rem)!important}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){display:grid;grid-template-columns:minmax(320px,490px) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:stretch;max-width:1500px;margin:clamp(2rem,4vh,3rem) auto;border:0;border-radius:0;overflow:visible;background:transparent}
+.is-signup-route.is-guest .profile-panel-actions{grid-column:1;grid-row:1;align-self:start;border:1px solid var(--community-outline)!important;border-top:3px solid var(--tg-color-progressive)!important;border-radius:12px!important;padding:clamp(1.25rem,2.5vw,2rem)!important;background:var(--tg-color-surface-1)}
+.is-signup-route.is-guest .signup-welcome{grid-column:2;grid-row:1;min-height:620px;border-radius:0;padding:clamp(1.5rem,4vw,3.5rem);background-position:center;background-size:cover}
+.is-signup-only .signup-route-link{display:none!important}.profile-panel.is-signup-route .profile-email-auth{margin-top:.8rem;padding-top:.8rem}.is-signup-route .profile-panel-actions .profile-email-auth nav{margin:.55rem 0}.is-signup-route .profile-email-auth form,.is-signup-route #profile-signup-fields:not([hidden]){gap:.3rem}.is-signup-route .profile-email-auth input{min-height:40px;padding:.55rem}.is-signup-route .profile-panel-actions p:not(:empty){margin-top:.35rem}.is-signup-route #profile-signup-info h2{font-size:clamp(1.6rem,2.4vw,2rem);margin:.3rem 0}.profile-panel.is-signup-route.is-guest #profile-auth{margin:.8rem 0 .2rem}
+@media(max-width:720px){.wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){width:100%;margin:0;padding:1rem!important}.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){display:flex;flex-direction:column;gap:1.25rem;margin:1rem auto}.is-signup-route.is-guest .profile-panel-actions{order:0}.is-signup-route.is-guest .signup-welcome{order:1;min-height:320px;width:100%}}
+/* Forum controls and imagery */
+.live-forum-head .live-forum-start{color:#fff!important}html[data-theme="dark"] .live-forum-head .live-forum-start{color:#17120b!important}.live-forum-head .live-forum-kicker,.live-forum-head .live-forum-art-credit{color:#fff!important}html[data-theme="dark"] .live-forum-head .live-forum-kicker,html[data-theme="dark"] .live-forum-head .live-forum-art-credit{color:#e4c988!important}
+.live-forum-filters{align-items:center;gap:.45rem .6rem}.live-forum-filters button{min-height:38px;padding:.5rem .9rem;border-radius:7px;font-size:.75rem}.live-forum-filters button[aria-pressed=true]{background:var(--tg-color-progressive);border-color:var(--tg-color-progressive);color:#fff}html[data-theme="dark"] .live-forum-filters button[aria-pressed=true]{color:#17120b}.live-forum-date{margin-left:auto;display:flex;align-items:center;gap:.6rem}.live-forum-feed-images{margin:1rem 0 0;background:transparent}.live-forum-feed-images img{width:auto;max-width:100%;max-height:440px;height:auto;object-fit:contain;border-radius:8px}
+@media(max-width:600px){.live-forum-date{width:100%;margin:.5rem 0 0}.live-forum-feed-images img{max-height:320px}}
+html:not([data-theme="dark"]) :is(.live-forum-compose,.live-forum-replies) button[type="submit"],html:not([data-theme="dark"]) .profile-panel-actions .profile-email-auth form>button[type="submit"]{color:#fff!important}
+/* An atmospheric full-page artwork backdrop with a compact, left-aligned form. */
+.wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){width:calc(100% - 56px);margin-left:56px;padding:0!important;max-width:none}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){--signup-art-image:url('/assets/community/signup-ordinary-abyss-4k.webp');position:relative;isolation:isolate;box-sizing:border-box;width:100%;max-width:none;min-height:calc(100svh - 2rem);margin:0;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:clamp(1.5rem,4vw,5rem);padding:clamp(1rem,3vh,2rem) clamp(1rem,3vw,2.5rem);align-items:start}
+.profile-panel.is-signup-route.is-guest::before{content:'';position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(244,236,225,.86),rgba(244,236,225,.86)),var(--signup-art-image);background-size:cover;background-position:center;filter:blur(15px);transform:scale(1.05);pointer-events:none}
+html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-image:linear-gradient(rgba(15,14,15,.82),rgba(15,14,15,.82)),var(--signup-art-image)}
+.is-signup-route.is-guest .profile-panel-actions{width:100%;padding:clamp(1rem,2vw,1.55rem)!important}
+.is-signup-route.is-guest .signup-welcome{align-self:stretch;min-height:calc(100svh - 4rem);border:1px solid color-mix(in srgb,var(--tg-color-progressive) 70%,#fff);border-left:0;border-radius:0 12px 12px 0;box-shadow:8px 0 30px rgba(25,13,8,.2);background-position:center right}
+.profile-panel.is-signup-route .profile-email-auth{margin-top:.55rem;padding-top:.55rem}.profile-panel.is-signup-route .profile-email-auth nav{margin:.4rem 0}.profile-panel.is-signup-route .profile-email-auth input{min-height:36px;padding:.45rem .65rem}.profile-panel.is-signup-route .profile-panel-actions p:not(:empty){margin-top:.25rem}.profile-panel.is-signup-route #profile-auth{min-height:40px}.profile-panel.is-signup-route .profile-email-notice{padding:.55rem .7rem;font-size:.7rem}
+#profile-email-password-fields{position:relative}#profile-email-password-fields input{padding-right:5rem!important}.profile-panel-actions #profile-email-password-fields .password-visibility{position:absolute;right:.3rem;bottom:.25rem;width:auto;min-height:28px;margin:0;padding:.25rem .5rem;border:0;background:transparent;color:var(--tg-color-link);font-size:.68rem;box-shadow:none}#profile-email-password-fields:has(#profile-email-password-help:not([hidden])) .password-visibility{bottom:1.6rem}
+@media(max-width:720px){.wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){width:100%;margin:0;padding:0!important}.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){padding:1rem;gap:1rem;min-height:0}.is-signup-route.is-guest .signup-welcome{min-height:320px;border-radius:0 10px 10px 0}}
+/* The rotating artwork is the page background, not a second image card. */
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:0;padding:clamp(.65rem,2vh,1rem) clamp(.65rem,1.5vw,1.25rem);min-height:100svh;align-items:start}
+.profile-panel.is-signup-route.is-guest::before{inset:0;transform:none;filter:none;background-image:linear-gradient(90deg,rgba(244,236,225,.94) 0%,rgba(244,236,225,.82) 35%,rgba(20,13,12,.12) 76%,rgba(10,8,8,.25) 100%),var(--signup-art-image);background-position:center,right center;background-size:cover;pointer-events:none}
+html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-image:linear-gradient(90deg,rgba(18,16,17,.94) 0%,rgba(18,16,17,.82) 35%,rgba(14,12,13,.22) 76%,rgba(10,8,8,.3) 100%),var(--signup-art-image)}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{width:100%;max-width:none;margin:0;padding:clamp(.85rem,1.5vw,1.25rem)!important;grid-column:1;grid-row:1}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{grid-column:2;grid-row:1;min-height:calc(100svh - 2rem);margin:0;padding:1rem;display:flex;justify-content:flex-end;align-items:flex-end;border:0;border-radius:0;box-shadow:none;background:none!important}
+.is-signup-route.is-guest .signup-welcome>div:first-child{display:none}.is-signup-route.is-guest .signup-art-controls a{display:inline-block;padding:.35rem .55rem;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font-size:.68rem}
+.profile-panel.is-signup-route #profile-signup-info h2{font-size:clamp(1.35rem,2.2vw,1.85rem);margin:.2rem 0}.profile-panel.is-signup-route #profile-signup-info p{font-size:.73rem;line-height:1.4}.profile-panel.is-signup-route #profile-auth{min-height:38px;margin:.55rem 0 .15rem;padding:.5rem}.profile-panel.is-signup-route .signup-route-link{margin:.2rem 0;font-size:.7rem}.profile-panel.is-signup-route .profile-email-auth{margin-top:.4rem;padding-top:.4rem}.profile-panel.is-signup-route .profile-email-auth h2{margin:0 0 .3rem;font-size:.85rem}.profile-panel.is-signup-route .profile-email-notice{margin:.25rem 0!important;padding:.4rem .6rem;font-size:.68rem;line-height:1.35}.profile-panel.is-signup-route .profile-email-auth nav{margin:.35rem 0;padding:.2rem}.profile-panel.is-signup-route .profile-email-auth nav button{min-height:34px;padding:.35rem .5rem}
+@media(min-width:721px){
+ .profile-panel.is-signup-route #profile-email-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'names names' 'email-label password' 'email password' 'agreement agreement' 'submit submit' 'status status';gap:.25rem .75rem;align-items:end}
+ #profile-signup-fields:not([hidden]){grid-area:names;display:grid;grid-template-columns:1fr 1fr;gap:.2rem .75rem}
+ #profile-signup-fields label[for="profile-signup-display"]{grid-column:1;grid-row:1}#profile-signup-display{grid-column:1;grid-row:2}#profile-signup-fields label[for="profile-signup-first"]{grid-column:2;grid-row:1}#profile-signup-first{grid-column:2;grid-row:2}#profile-signup-fields p{grid-column:1/-1;grid-row:3;margin:0!important}
+ #profile-email-form>label[for="profile-email"]{grid-area:email-label}#profile-email{grid-area:email}#profile-email-password-fields{grid-area:password}#profile-signup-agreement{grid-area:agreement}#profile-email-submit{grid-area:submit}#profile-email-status{grid-area:status}
+ .profile-panel.is-signup-route #profile-email-form input:not([type="checkbox"]){min-height:36px}.profile-panel.is-signup-route #profile-email-submit{min-height:38px;padding:.55rem}
+}
+@media(max-width:720px){.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){display:flex;padding:.75rem;min-height:100svh}.wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{min-height:4rem;width:100%;padding:0;align-items:flex-end}.profile-panel.is-signup-route.is-guest::before{background-position:center,65% center}}
+/* Signed-in account overview: raise and compact the workspace without clipping
+   expanded editors or affecting the separate signup and account-tool pages. */
+.wiki-view.is-account .profile-panel:not(.is-guest)[data-account-tool=""]{margin:clamp(2.75rem,5vh,3.5rem) auto 2rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-intro{padding:clamp(.85rem,1.8vw,1.25rem) clamp(1rem,2vw,1.5rem);gap:1rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .account-avatar{width:clamp(52px,5vw,64px)}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-intro h1{font-size:clamp(1.5rem,3vw,2.15rem);margin:.25rem 0}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-intro p{font-size:.76rem;line-height:1.4}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links{padding-top:.7rem;gap:.65rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links>a,.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links button#profile-preferences,.profile-panel:not(.is-guest)[data-account-tool=""] .account-tool-cards>a{min-height:62px;padding:.65rem .9rem;gap:.75rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .account-tool-icon{width:34px;height:34px;border-radius:9px;font-size:1rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-edit-main{padding:.65rem .9rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-edit-main summary span{margin-top:.1rem}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-actions{padding:.7rem 0 0}
+.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-actions button{min-height:40px;padding:.6rem 1rem}
+@media(max-width:720px){.wiki-view.is-account .profile-panel:not(.is-guest)[data-account-tool=""]{margin:3.5rem auto 5rem}.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.profile-panel:not(.is-guest)[data-account-tool=""] .profile-panel-links{grid-template-columns:1fr}.profile-panel:not(.is-guest)[data-account-tool=""] .profile-edit-shortcut{margin-left:0}}
+/* Keep the form at the left of the usable viewport and vertically centred;
+   allow the page to grow naturally when text or the viewport is taller. */
+@media(min-width:1025px){.wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){margin-left:56px!important;margin-right:0!important;width:calc(100% - 56px)}}
+@media(max-width:1024px){.wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){margin-left:0!important;margin-right:0!important;width:100%}}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){align-items:center;min-height:100svh}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{align-self:center;min-width:0}
+@media(min-width:721px){
+ .profile-panel.is-signup-route #profile-email-form{grid-template-areas:'names names' 'email password' 'agreement agreement' 'submit submit' 'status status';align-items:start}
+ .profile-panel.is-signup-route #profile-email-fields{grid-area:email;min-width:0}
+ .profile-panel.is-signup-route #profile-email-password-fields{grid-area:password;min-width:0}
+ .profile-panel.is-signup-route #profile-email-fields,.profile-panel.is-signup-route #profile-email-password-fields{display:grid;gap:.25rem;align-content:start}
+ .profile-panel.is-signup-route #profile-email-fields input,.profile-panel.is-signup-route #profile-email-password-fields input{grid-area:auto;width:100%;box-sizing:border-box;height:40px}
+ .profile-panel.is-signup-route #profile-email-password-fields .password-visibility,.profile-panel.is-signup-route #profile-email-password-fields:has(#profile-email-password-help:not([hidden])) .password-visibility{top:1.65rem;bottom:auto;height:32px}
+}
+.profile-panel.is-signup-route #profile-email-status:not(:empty){padding:.65rem .75rem;border:1px solid var(--community-outline);border-radius:8px;background:var(--tg-color-surface-2);color:var(--tg-color-base);font-size:.75rem;line-height:1.45}
+@media(max-width:720px){.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){align-items:stretch;justify-content:center}.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{align-self:stretch}.profile-panel.is-signup-route #profile-email-fields{display:grid;gap:.25rem}}
+/* Artwork remains continuous across the signup page, without a light fade. */
+.profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-image:var(--signup-art-image);background-color:#121416;background-position:center;background-size:contain;background-repeat:no-repeat;filter:blur(3px);transform:scale(1.01)}
+/* The account backdrop is the member's own saved image, never a public URL. */
+.wiki-view.is-account .profile-panel:not(.is-guest){position:relative;isolation:isolate}
+.wiki-view.is-account .profile-panel:not(.is-guest)::before{content:'';position:fixed;inset:-12px;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--tg-color-surface-0) 72%,transparent),color-mix(in srgb,var(--tg-color-surface-0) 72%,transparent)),var(--account-cover,none) center/cover no-repeat;filter:blur(8px);pointer-events:none}
+.profile-panel .profile-edit-link{grid-column:1/-1;display:flex;align-items:center;gap:.15rem .5rem;flex-wrap:wrap;padding:.65rem .9rem;border:1px solid var(--community-outline);border-radius:12px;background:var(--tg-color-surface-1);color:var(--tg-color-base);text-decoration:none;font-size:.9rem}.profile-edit-link strong{flex-basis:90%}.profile-edit-link small{color:var(--tg-color-subtle);flex:1}.profile-edit-link:hover,.profile-edit-link:focus-visible{border-color:var(--tg-color-link)}
+.profile-panel[data-account-tool=""] #profile-edit,.profile-panel:not([data-account-tool=""]) .profile-edit-link{display:none}
+.profile-panel[data-account-tool="edit"] #profile-edit{display:block;grid-column:1/-1;padding:clamp(1rem,3vw,2rem)}
+.profile-panel[data-account-tool="edit"] .profile-edit-main form{max-width:720px;margin:0;gap:.8rem}
+.profile-panel[data-account-tool="edit"] .profile-image-editor{padding:1.25rem;border:1px solid var(--community-outline);border-radius:12px;background:var(--tg-color-surface-2)}
+.profile-panel[data-account-tool="edit"] .profile-image-upload{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:42px;padding:.55rem 1rem;border-radius:8px;background:var(--tg-color-progressive);color:#fff;font-weight:600;cursor:pointer}
+.profile-panel[data-account-tool="edit"] #profile-image{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.profile-panel[data-account-tool="edit"] #profile-image:focus-visible + small{outline:3px solid var(--tg-color-link);outline-offset:3px}
+.profile-panel[data-account-tool="edit"] .profile-image-fields{position:relative}.profile-panel[data-account-tool="edit"] #profile-image:focus-visible ~ .profile-image-upload{outline:3px solid var(--tg-color-link)}
+.profile-edit-shortcut{text-decoration:none}
+@media(max-width:540px){.profile-panel[data-account-tool="edit"] .profile-image-editor{flex-direction:column}}
+.profile-panel[data-account-tool="edit"] .profile-image-fields:has(#profile-image:focus-visible) .profile-image-upload{outline:3px solid var(--tg-color-link);outline-offset:3px}
+/* Keep the page artwork crisp and continuous; soften only the form surface. */
+.profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-image:var(--signup-art-image);background-position:35% center;background-size:cover;background-repeat:no-repeat;filter:none;transform:none}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(255,250,244,.91);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(19,18,20,.91)}
+/* Comment sign-in uses legible white on the red theme, including link states. */
+html:not([data-theme="dark"]) .live-community-signin a.live-community-button:any-link,html:not([data-theme="dark"]) .live-community-signin a.live-community-button:hover{background:#8e2622;border-color:#8e2622;color:#fff!important}
+html[data-theme="dark"] .live-community-signin a.live-community-button:any-link{background:#b8862a;border-color:#b8862a;color:#17120b!important}
+/* Mobile signup: form first, credit immediately below, no empty art card. */
+@media(max-width:720px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:.5rem;min-height:100svh;padding:calc(.75rem + env(safe-area-inset-top,0px)) .75rem calc(1rem + env(safe-area-inset-bottom,0px))}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{order:0;box-sizing:border-box;width:100%;min-width:0;padding:1rem!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{order:1;display:flex;align-items:flex-start;justify-content:flex-start;flex:none;min-height:0;width:100%;padding:0 .1rem;margin:0}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls{display:block;max-width:100%}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls a{font-size:.65rem;line-height:1.4;padding:.3rem .45rem;overflow-wrap:anywhere}
+ .profile-panel.is-signup-route .profile-email-auth nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.15rem}
+ .profile-panel.is-signup-route .profile-email-auth nav button{min-width:0;min-height:40px;padding:.35rem .2rem;font-size:.7rem;line-height:1.2}
+ .profile-panel.is-signup-route .profile-email-auth input:not([type="checkbox"]){min-height:42px}
+ .profile-panel.is-signup-route #profile-signup-fields:not([hidden]){display:grid;grid-template-columns:1fr;gap:.25rem}
+ .profile-panel.is-signup-route #profile-signup-agreement{line-height:1.5}
+}
+/* Center the signup form and allow a little more artwork through the surface. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1fr)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:2;grid-row:1}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{grid-column:3;grid-row:1}
+}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(255,250,244,.84);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(19,18,20,.84)}
+/* Center the form in the page; keep the small credit at the page's foot. */
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:stretch;gap:0;min-height:100svh}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:2;grid-row:2;align-self:center;justify-self:stretch;min-width:0;background:rgba(255,250,244,.78);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(19,18,20,.82)}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{grid-column:1/-1;grid-row:4;order:1;display:flex;align-items:center;justify-content:center;min-height:0;width:100%;box-sizing:border-box;padding:.65rem 0 0;margin:0}
+.wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls a{font-size:.65rem;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:720px){.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) auto}.wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;grid-row:2}.wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{grid-column:1;grid-row:4;justify-content:center}}
+/* Desktop: a half-width form beside the rail; mobile stays centered. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-columns:minmax(0,320px) minmax(0,1fr);padding-left:clamp(.75rem,1.5vw,1.25rem);padding-right:clamp(.75rem,1.5vw,1.25rem)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;grid-row:2}
+ .profile-panel.is-signup-route #profile-email-form{grid-template-columns:minmax(0,1fr);grid-template-areas:'names' 'email' 'password' 'agreement' 'submit' 'status'}
+ .profile-panel.is-signup-route #profile-signup-fields:not([hidden]){grid-template-columns:minmax(0,1fr)}
+ .profile-panel.is-signup-route #profile-signup-fields label[for="profile-signup-display"]{grid-column:1;grid-row:1}.profile-panel.is-signup-route #profile-signup-display{grid-column:1;grid-row:2}.profile-panel.is-signup-route #profile-signup-fields label[for="profile-signup-first"]{grid-column:1;grid-row:3}.profile-panel.is-signup-route #profile-signup-first{grid-column:1;grid-row:4}.profile-panel.is-signup-route #profile-signup-fields p{grid-column:1;grid-row:5}
+}
+@media(max-width:720px){
+ .wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){box-sizing:border-box;width:100%!important;max-width:none;margin-left:0!important;margin-right:0!important;padding:0!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){width:100%;max-width:none;box-sizing:border-box;grid-template-columns:minmax(0,1fr);padding-left:max(.75rem,env(safe-area-inset-left,0px));padding-right:max(.75rem,env(safe-area-inset-right,0px))}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;justify-self:center;box-sizing:border-box;width:100%;max-width:640px;margin:0}
+}
+/* Desktop signup follows the wider, shorter reference outline. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-columns:minmax(0,600px) minmax(0,1fr)}
+ .profile-panel.is-signup-route #profile-email-form{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'names names' 'email password' 'agreement agreement' 'submit submit' 'status status';align-items:start}
+ .profile-panel.is-signup-route #profile-signup-fields:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile-panel.is-signup-route #profile-signup-fields label[for="profile-signup-display"]{grid-column:1;grid-row:1}.profile-panel.is-signup-route #profile-signup-display{grid-column:1;grid-row:2}.profile-panel.is-signup-route #profile-signup-fields label[for="profile-signup-first"]{grid-column:2;grid-row:1}.profile-panel.is-signup-route #profile-signup-first{grid-column:2;grid-row:2}.profile-panel.is-signup-route #profile-signup-fields p{grid-column:1/-1;grid-row:3}
+}
+/* Desktop: equal space above and below the left-aligned signup card. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);padding:1rem .5rem;min-height:100svh}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{display:none}
+}
+/* Guest account pages must not inherit index-page offsets or breadcrumbs. */
+@media(min-width:721px){
+ .wiki-view.is-account.is-index:has(.profile-panel.is-signup-route.is-guest){box-sizing:border-box;max-width:none!important;width:calc(100% - 56px)!important;margin:0 0 0 56px!important;padding:0!important}
+ .wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest) .wiki-crumb{display:none!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){min-height:100svh;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);padding:0 2px}
+}
+/* A matching, empty, open-left frame continues the signup card on desktop. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){grid-template-columns:repeat(2,minmax(0,600px));padding-left:2px}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{content:"";display:block;grid-column:2;grid-row:2;align-self:stretch;min-width:0;box-sizing:border-box;border:1px solid var(--community-outline-strong);border-left:0;border-radius:0 12px 12px 0;background:transparent;pointer-events:none}
+ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-color:#b8862a}
+}
+/* Two separate desktop panels, balanced against the viewport edges. */
+@media(min-width:721px){
+ .wiki-view.is-account.is-index:has(.profile-panel.is-signup-route.is-guest){width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){box-sizing:border-box;width:100%;min-height:100dvh;margin:0;padding:0 clamp(1rem,2.3vw,30px);grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(.75rem,1.2vw,1rem);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;grid-row:2}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{grid-column:2;grid-row:2}
+}
+/* Desktop: move left to the extreme left, retain a visible right frame edge. */
+@media(min-width:721px){
+ .wiki-view.is-account.is-index:has(.profile-panel.is-signup-route.is-guest){width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){width:100%;max-width:100%;min-width:0;margin:0;padding:0 12px 0 0;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{min-width:0;max-width:100%;margin:0}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{width:100%;max-width:100%;min-width:0;border-right:1px solid var(--community-outline-strong)}
+ html[data-theme="dark"] .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-right-color:#b8862a}
+}
+/* Reset the old fixed profile popover offsets: they shifted the whole signup grid. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){left:auto;right:auto;top:auto;bottom:auto;padding-right:clamp(1rem,2.3vw,30px)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-radius:0 12px 12px 0}
+}
+/* On wide screens the fixed side rail is the left edge, not the viewport. */
+@media(min-width:1025px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{margin-left:calc(56px + clamp(1rem,2.3vw,30px));width:calc(100% - 56px - clamp(1rem,2.3vw,30px))}
+}
+/* Coarse-pointer layouts use a bottom toolbar, not the side rail. */
+@media(min-width:1025px) and (hover:none) and (pointer:coarse){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{margin-left:0;width:100%}
+}
+/* Center and fill the desktop artwork while keeping the form layout unchanged. */
+@media(min-width:721px){
+ .profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-position:center center;background-size:cover;filter:none;transform:none}
+}
+/* The signup form takes its accent from the current artwork, in either site theme. */
+.profile-panel.is-signup-route.is-guest{--signup-accent:#d5ad70;--tg-color-progressive:var(--signup-accent);--tg-color-link:var(--signup-accent)}
+.profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{background-position:var(--signup-art-position,center top)}
+html .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{background:rgba(18,18,22,.86);color:#fff;border-top-color:var(--signup-accent)!important}
+html .is-signup-route.is-guest :is(.account-auth-kicker,.profile-email-auth label,.profile-email-auth nav button[aria-pressed="true"],a){color:var(--signup-accent)}
+html .is-signup-route.is-guest .profile-email-auth nav button[aria-pressed="true"]{border-color:var(--signup-accent)}
+html .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-color:var(--signup-accent)}
+html .is-signup-route.is-guest .profile-email-auth form>button[type="submit"]{background:var(--signup-accent);border-color:var(--signup-accent);color:#17120a!important}
+.profile-panel.is-signup-route.is-guest{--tg-color-base:#f8f5f2;--tg-color-emphasized:#fff;--tg-color-subtle:#d4d0d0;--tg-color-surface-1:#17171d;--tg-color-surface-2:#202028;--tg-color-surface-3:#292933;--community-outline:#6b666a;--community-outline-strong:#9a9293}
+/* The live artwork accent also reaches the navigation and the open frame. */
+body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .rail{background:color-mix(in srgb,var(--signup-current-accent,#ba913f) 20%,#101014);border-color:var(--signup-current-accent,#ba913f)}
+body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .rail button.rail-logo{background:var(--signup-current-accent,#ba913f)!important;color:#fff!important}
+body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .rail button:not(.rail-logo){color:color-mix(in srgb,var(--signup-current-accent,#ba913f) 45%,white)}
+html .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{border-color:var(--signup-accent)!important;border-left:0!important}
+html .is-signup-route.is-guest .profile-email-auth nav{border-color:var(--signup-accent);background:color-mix(in srgb,var(--signup-accent) 16%,#101014)}
+html .is-signup-route.is-guest .profile-email-auth nav button[aria-pressed="true"]{border-color:var(--signup-accent);box-shadow:0 0 0 1px var(--signup-accent)}
+html .is-signup-route.is-guest .profile-email-auth form>button[type="submit"]{color:var(--signup-ink,#17120a)!important}
+html .is-signup-route.is-guest :is(.account-auth-kicker,.profile-email-auth label,.profile-email-auth nav button[aria-pressed="true"],a){color:color-mix(in srgb,var(--signup-accent) 55%,white)}
+
+/* Artwork-matched signup navigation and frame. */
+/* The guest rail blends with the artwork; the Hanzi follows its current accent. */
+body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .rail{border:0!important}
+body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .rail button.rail-logo{background:var(--signup-current-accent,#ba913f)!important}
+body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .rail-logo .face-seal img{display:none!important}
+body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .rail-logo .face-seal::after{content:"";display:block;position:absolute;inset:0;background:var(--signup-current-ink,#17120a);-webkit-mask:url('/assets/community/gu-seal-glyph.png') center/contain no-repeat;mask:url('/assets/community/gu-seal-glyph.png') center/contain no-repeat}
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{background-image:var(--signup-art-image)!important;background-color:rgba(0,0,0,.35)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
+}
+/* Keep one consistent frame, filling it with the active artwork. The focal
+   position follows the same per-work setting as the page background. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{position:relative;z-index:0;background-image:linear-gradient(180deg,rgba(8,8,12,.75),rgba(8,8,12,.08) 48%,rgba(8,8,12,.48)),var(--signup-art-image)!important;background-position:center,var(--signup-art-position,center)!important;background-size:cover!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{display:flex;position:relative;z-index:1;grid-column:2;grid-row:2;align-self:stretch;align-items:flex-start;justify-content:space-between;box-sizing:border-box;width:100%;height:100%;min-height:0;margin:0;padding:clamp(1.2rem,2.5vw,2.5rem);pointer-events:none}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome>div:first-child{display:block}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome h2{font-size:clamp(1.6rem,2.7vw,2.8rem);line-height:1.1;margin:.6rem 0;color:#fff;text-shadow:0 2px 12px #000}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome p{font-size:.85rem;line-height:1.5;margin:0;color:#fff;text-shadow:0 2px 8px #000}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome span{color:#f4ddaa;text-shadow:0 2px 8px #000}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls a{pointer-events:auto}
+}
+/* A quiet two-line welcome; the artist credit sits outside the frame. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome h2{font-family:'Dancing Script','Segoe Script',cursive;font-size:clamp(1.25rem,2.5vw,2.6rem);font-weight:700;line-height:1.18;letter-spacing:.01em;margin:0;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome h2 span{white-space:nowrap;color:inherit}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls{position:fixed;left:50%;bottom:.5rem;transform:translateX(-50%);max-width:calc(100vw - 2rem);text-align:center}
+}
+/* Oversized mixed-type welcome, inspired by an editorial poster. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome>div:first-child{width:100%;container-type:inline-size}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome h2.signup-welcome-title{font-family:'Poppins',Arial,sans-serif;font-weight:700;line-height:.95;letter-spacing:-.055em;text-align:center;margin:0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-large{display:block;font-size:14cqw;white-space:nowrap}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-line{display:block;font-size:8cqw;white-space:nowrap;letter-spacing:-.06em}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title em{font-family:'Dancing Script','Segoe Script',cursive;font-weight:700;font-size:1.15em;letter-spacing:-.03em;text-transform:none}
+}
+/* Center the welcome within the artwork frame. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{align-items:center;justify-content:center}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-large{font-size:12cqw}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome-title .signup-welcome-line{font-size:5.65cqw;letter-spacing:-.055em}
+}
+
+/* Centered welcome publication refresh. */
+/* Mobile uses the whole viewport, not the inherited popover's right offset. */
+@media(max-width:720px){
+ .wiki-view.is-account:has(.profile-panel.is-signup-route.is-guest){box-sizing:border-box;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden]){left:auto;right:auto;top:auto;bottom:auto;width:100%;max-width:100%;margin:0;grid-template-columns:minmax(0,1fr);padding-left:max(.75rem,env(safe-area-inset-left,0px));padding-right:max(.75rem,env(safe-area-inset-right,0px))}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .profile-panel-actions{grid-column:1;justify-self:center;width:100%;max-width:640px;margin:0}
+}
+/* Make the one-time recovery form prominent until the password is saved. */
+.profile-panel.is-recovering .profile-panel-links,.profile-panel.is-recovering .profile-panel-intro,.profile-panel.is-recovering #profile-auth,.profile-panel.is-recovering .profile-edit-shortcut{display:none!important}
+.wiki-view.is-account .profile-panel.is-recovering .profile-panel-actions{max-width:560px;width:100%;box-sizing:border-box;margin:2rem auto;padding:1.5rem;border:1px solid var(--community-outline);border-radius:12px;background:var(--tg-color-surface-1)}

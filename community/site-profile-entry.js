@@ -9,6 +9,12 @@ export function initProfile(client){
  const notifications=document.getElementById('profile-notifications'),notificationItems=document.getElementById('profile-notification-items'),notificationStatus=document.getElementById('profile-notification-status');
  const contributions=document.getElementById('profile-contributions'),contributionItems=document.getElementById('profile-contribution-items'),contributionStatus=document.getElementById('profile-contribution-status');
  let user=null,ready=false,draftRevision=0,toolGeneration=0,draftLoaded=false,recoveryActive=false,emailMode='signin',emailBusy=false;
+ let recoveryRequested=new URLSearchParams(location.search).get('recovery')==='1'||new URLSearchParams(location.hash.slice(1)).get('type')==='recovery';
+ const recoveryLinkError=new URLSearchParams(location.hash.slice(1)).get('error');
+ const recoveryKey='gzr-password-recovery';
+ function clearRecovery(){try{sessionStorage.removeItem(recoveryKey)}catch{}}
+ function rememberRecovery(id){try{sessionStorage.setItem(recoveryKey,JSON.stringify({id,time:Date.now()}))}catch{}}
+ function storedRecovery(id){try{const value=JSON.parse(sessionStorage.getItem(recoveryKey)||'null');return !!value&&value.id===id&&Date.now()-value.time<3600000&&Date.now()>=value.time}catch{return false}}
  const emailSection=document.getElementById('profile-email-auth'),emailForm=document.getElementById('profile-email-form'),emailInput=document.getElementById('profile-email'),emailPassword=document.getElementById('profile-email-password'),emailPasswordFields=document.getElementById('profile-email-password-fields'),emailHelp=document.getElementById('profile-email-password-help'),emailSubmit=document.getElementById('profile-email-submit'),emailStatus=document.getElementById('profile-email-status');
  const signupFields=document.getElementById('profile-signup-fields'),signupName=document.getElementById('profile-signup-display'),signupFirst=document.getElementById('profile-signup-first'),signupAgreement=document.getElementById('profile-signup-agreement'),signupTerms=document.getElementById('profile-signup-terms');
  const recoverySection=document.getElementById('profile-password-recovery'),recoveryForm=document.getElementById('profile-recovery-form'),newPassword=document.getElementById('profile-new-password'),recoverySubmit=document.getElementById('profile-recovery-submit'),recoveryStatus=document.getElementById('profile-recovery-status');
@@ -22,6 +28,7 @@ export function initProfile(client){
   const valid=typeof encoded==='string'&&encoded.length<=87384&&/^[A-Za-z0-9+/]+={0,2}$/.test(encoded);
   const url=valid?'url("data:image/webp;base64,'+encoded+'")':'';
   avatar.style.backgroundImage=url;quickAvatar.style.backgroundImage=url;
+  panel.style.setProperty('--account-cover',url||'none');
   panel.querySelector('.profile-panel-intro').style.setProperty('--account-cover',url||'none');
   const letter=user?Array.from(heading.textContent.trim())[0]?.toUpperCase()||'G':'G';
   avatar.textContent=valid?'':letter;quickAvatar.textContent=valid?'':letter;
@@ -48,7 +55,7 @@ export function initProfile(client){
  function show(session){
   const next=session?.user||null,accountChanged=user?.id!==next?.id;user=next;ready=true;action.disabled=false;status.textContent='';
   if(!user){recoveryActive=false;newPassword.value='';recoveryStatus.textContent=''}if(user)emailPassword.value='';
-  panel.classList.toggle('is-guest',!user);memberLinks.hidden=!user;signupInfo.hidden=!!user;emailSection.hidden=!!user;recoverySection.hidden=!user||!recoveryActive;editShortcut.hidden=!user;if(accountChanged){savedAvatar=null;avatarPublic.checked=false;resetPreview();saveProfile.disabled=false;removeImage.disabled=true;imageInput.disabled=false;toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();popupItems.replaceChildren();notificationStatus.textContent=popupStatus.textContent='';closePopup();contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
+  panel.classList.toggle('is-guest',!user);panel.classList.toggle('is-recovering',!!user&&recoveryActive);setTimeout(updatePageWatch,0);memberLinks.hidden=!user;signupInfo.hidden=!!user;emailSection.hidden=!!user;recoverySection.hidden=!user||!recoveryActive;editShortcut.hidden=!user;if(accountChanged){savedAvatar=null;avatarPublic.checked=false;resetPreview();saveProfile.disabled=false;removeImage.disabled=true;imageInput.disabled=false;toolGeneration++;editForm.parentElement.open=false;editStatus.textContent='';sandbox.open=false;watch.open=false;contributions.open=false;notifications.open=false;notificationItems.replaceChildren();popupItems.replaceChildren();notificationStatus.textContent=popupStatus.textContent='';closePopup();contributionItems.replaceChildren();contributionStatus.textContent='';draftLoaded=false;draft.value='';draft.disabled=true;draftForm.querySelector('button').disabled=true;watchItems.replaceChildren();watchStatus.textContent='';watchCurrent.disabled=true}
   if(user){const raw=user.user_metadata?.display_name||user.user_metadata?.full_name||user.user_metadata?.name;if(accountChanged||!editDetails.open)nameInput.value=typeof raw==='string'?raw.slice(0,80):'';heading.textContent=typeof raw==='string'&&raw.trim()?raw.trim().slice(0,80):'Signed in';description.textContent='You are signed in to your account.';action.textContent='Sign out';}
   else{heading.textContent='Welcome, reader';description.textContent='Sign in or create an account to access your tools.';action.textContent='Sign in or sign up with Google';}
   quickName.textContent=heading.textContent;quickStatus.textContent=user?'Signed in':'Sign in or create an account';
@@ -66,11 +73,10 @@ export function initProfile(client){
  document.addEventListener('click',event=>{if(!quick.hidden&&!quick.contains(event.target)&&!trigger.contains(event.target))closeQuick()});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!quick.hidden){closeQuick();trigger.focus()}});
  quick.addEventListener('click',event=>{if(event.target.closest('a'))closeQuick()});
- function openSection(){const match=location.pathname.match(/^\/wiki\/account-(notifications|sandbox|watchlist|contributions)\/?$/),name=match?.[1]||null;panel.dataset.accountTool=name||'';const header=panel.querySelector('.account-tool-header');header.hidden=!name||!user;const descriptions={notifications:'Updates about your edit suggestions.',sandbox:'A private place to draft and save your writing.',watchlist:'Keep the pages you want to revisit in one place.',contributions:'Your edit suggestions and their review status.'};if(name){panel.querySelector('#account-tool-title').textContent=name.charAt(0).toUpperCase()+name.slice(1);panel.querySelector('#account-tool-description').textContent=descriptions[name]}for(const key of Object.keys(descriptions)){const section=document.getElementById('profile-'+key);section.open=!!user&&key===name}}
+ function openSection(){const match=location.pathname.match(/^\/wiki\/account-(notifications|sandbox|watchlist|contributions|edit)\/?$/),name=match?.[1]||null;panel.dataset.accountTool=name||'';const header=panel.querySelector('.account-tool-header');header.hidden=!name||!user;const descriptions={notifications:'Replies and edit suggestion decisions.',sandbox:'A private place to draft and save your writing.',watchlist:'Keep the pages you want to revisit in one place.',contributions:'Your edit suggestions and their review status.',edit:'Update your display name and profile image.'};if(name){panel.querySelector('#account-tool-title').textContent=name==='edit'?'Edit profile':name.charAt(0).toUpperCase()+name.slice(1);panel.querySelector('#account-tool-description').textContent=descriptions[name]}for(const key of Object.keys(descriptions)){const section=document.getElementById('profile-'+key);section.open=!!user&&key===name}}
  window.addEventListener('route',openSection);
 
  document.getElementById('profile-preferences').addEventListener('click',event=>{event.stopPropagation();document.getElementById('rail-gear').click()});
- editShortcut.addEventListener('click',()=>{editDetails.open=true;editDetails.scrollIntoView({behavior:'smooth',block:'start'});imageInput.focus({preventScroll:true})});
  imageInput.addEventListener('change',async()=>{
   const file=imageInput.files[0],generation=++previewGeneration,id=user?.id;pendingAvatar=null;
   if(!file){previewAvatar(savedAvatar);return}
@@ -116,15 +122,20 @@ export function initProfile(client){
   }catch{if(user&&user.id===id)watchStatus.textContent='Watchlist unavailable. Please try again later.'}
  }
  async function setWatch(path,value){if(!user||!path)return;const id=user.id;watchCurrent.disabled=true;watchStatus.textContent='Saving…';try{const result=await client.rpc('community_watchlist_set',{p_path:path,p_watch:value});if(result.error)throw result.error;if(user&&user.id===id)await loadWatch()}catch{if(user&&user.id===id){watchStatus.textContent='Could not save. The watchlist holds up to 200 pages.';watchCurrent.disabled=false}}}
+ const pageWatch=document.querySelector('#page-tools [data-act="watch"]');let watchRequest=0;
+ async function updatePageWatch(){if(!pageWatch)return;const match=location.pathname.match(/^\/wiki\/([a-z0-9-]{1,160})\/?$/);const path=match&&!/^account(?:-|$)/.test(match[1])&&match[1]!=='signup'?'/wiki/'+match[1]+'/':null;const request=++watchRequest;pageWatch.hidden=!user||!path;if(pageWatch.hidden)return;pageWatch.dataset.path=path;pageWatch.querySelector('.lbl').textContent='☆ Save';try{const result=await client.rpc('community_watchlist_get');if(result.error)throw result.error;if(request!==watchRequest)return;const saved=(result.data||[]).some(row=>row.path===path);pageWatch.dataset.saved=String(saved);pageWatch.querySelector('.lbl').textContent=saved?'★ Saved':'☆ Save'}catch{if(request===watchRequest)pageWatch.querySelector('.lbl').textContent='☆ Save unavailable'}}
+ if(pageWatch)pageWatch.addEventListener('click',async event=>{event.preventDefault();event.stopPropagation();if(!user||!pageWatch.dataset.path)return;const path=pageWatch.dataset.path;try{const r=await client.rpc('community_watchlist_set',{p_path:path,p_watch:pageWatch.dataset.saved!=='true'});if(r.error)throw r.error;await updatePageWatch()}catch{pageWatch.querySelector('.lbl').textContent='Could not save'}});
+ window.addEventListener('route',()=>setTimeout(updatePageWatch,0));
  watch.addEventListener('toggle',()=>{if(watch.open)loadWatch()});
  watchCurrent.addEventListener('click',()=>setWatch(currentPath(),watchCurrent.dataset.watching!=='true'));
  window.addEventListener('route',()=>{if(watch.open&&user)loadWatch()});
  async function loadNotifications(){
   if(!user)return;const id=user.id;notificationStatus.textContent='Loading…';popupStatus.textContent='Loading…';
-  try{const result=await client.rpc('community_my_notifications');if(result.error)throw result.error;if(!user||user.id!==id)return;
+  try{const [result,activity]=await Promise.all([client.rpc('community_my_notifications'),client.rpc('community_my_activity')]);if(result.error||activity.error)throw Error('unavailable');if(!user||user.id!==id)return;
+   const rows=[...(result.data||[]).map(row=>({...row,kind:'suggestion'})),...(activity.data||[])].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
    for(const target of [notificationItems,popupItems]){
-    target.replaceChildren();const welcome=document.createElement('p');welcome.textContent='Welcome to the Gu Zhen Ren Encyclopedia! Explore the community and make this space your own.';target.append(welcome);
-    for(const row of result.data||[]){const item=document.createElement('div'),text=document.createElement('p');text.textContent=(row.read_at?'':'New · ')+'Your suggestion for '+row.path+' ('+row.section+') was '+row.status+'.';item.append(text);if(!row.read_at){const mark=document.createElement('button');mark.type='button';mark.textContent='Mark read';mark.addEventListener('click',async()=>{mark.disabled=true;try{const r=await client.rpc('community_notification_read',{p_id:row.id});if(r.error)throw r.error;if(user&&user.id===id)await loadNotifications()}catch{if(user&&user.id===id){notificationStatus.textContent=popupStatus.textContent='Could not update notification.';mark.disabled=false}}});item.append(mark)}target.append(item)}
+    target.replaceChildren();if(!rows.length){const empty=document.createElement('p');empty.className='notification-empty';empty.textContent='No notifications yet.';target.append(empty)}
+    for(const row of rows){const item=document.createElement('div'),content=document.createElement('div'),text=document.createElement('p'),time=document.createElement('time');item.className='notification-item'+(row.read_at?'':' is-unread');const safePath=/^\/wiki\/[a-z0-9-]+\/$/.test(row.path||'')||/^\/wiki\/discussion-center\/\?post=[a-f0-9-]{36}$/.test(row.path||'');text.textContent=row.kind==='suggestion'?'Your edit suggestion was '+row.status+'.':row.kind==='comment_reply'?'Someone replied to your comment.':'Someone replied to your discussion.';content.append(text);if(safePath){const link=document.createElement('a');link.href=row.path;link.textContent='View conversation →';if(row.kind==='suggestion')link.textContent='View page →';content.append(link)}const date=new Date(row.created_at);if(!Number.isNaN(date.getTime())){time.dateTime=date.toISOString();time.textContent=date.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});content.append(time)}item.append(content);if(!row.read_at){const mark=document.createElement('button');mark.type='button';mark.textContent='Mark read';mark.addEventListener('click',async()=>{mark.disabled=true;try{const r=await client.rpc(row.kind==='suggestion'?'community_notification_read':'community_activity_read',{p_id:row.id});if(r.error)throw r.error;if(user&&user.id===id)await loadNotifications()}catch{if(user&&user.id===id){notificationStatus.textContent=popupStatus.textContent='Could not update notification.';mark.disabled=false}}});item.append(mark)}target.append(item)}
    }notificationStatus.textContent=popupStatus.textContent='';
   }catch{if(user&&user.id===id)notificationStatus.textContent=popupStatus.textContent='Notifications unavailable. Please try again later.'}
  }
@@ -146,9 +157,9 @@ export function initProfile(client){
     // returning to Discussion Center. Wiki pages return to the current article.
     const path=/^\/wiki\/[a-z0-9-]+\/?$/i.test(location.pathname)?location.pathname:'/wiki/discussion-center/';
     const redirectTo=location.origin+path;
-    const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo}});if(result.error)throw result.error;
+    window.GZR_AUTH_RETURN?.mark();const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo}});if(result.error)throw result.error;
    }
-  }catch{status.textContent=user?'Could not sign out. Please try again.':'Sign-in is unavailable right now. Please try again.';action.disabled=false}
+  }catch{if(!user)window.GZR_AUTH_RETURN?.cancel();status.textContent=user?'Could not sign out. Please try again.':'Sign-in is unavailable right now. Please try again.';action.disabled=false}
  });
  function setEmailMode(mode){
   emailMode=mode;emailStatus.textContent='';emailPassword.value='';emailPasswordFields.hidden=mode==='forgot';emailPassword.required=mode!=='forgot';emailPassword.minLength=mode==='signup'?8:0;emailPassword.autocomplete=mode==='signup'?'new-password':'current-password';emailHelp.hidden=mode!=='signup';signupFields.hidden=mode!=='signup';signupAgreement.hidden=mode!=='signup';signupName.required=mode==='signup';signupTerms.required=mode==='signup';
@@ -156,7 +167,7 @@ export function initProfile(client){
   emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.emailMode===mode)));
  }
  emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.addEventListener('click',()=>{if(!emailBusy)setEmailMode(button.dataset.emailMode)}));
- function syncAccountRoute(){const signup=/^\/wiki\/signup\/?$/.test(location.pathname);panel.classList.toggle('is-signup-route',signup);signupInfo.querySelector('h2').textContent=signup?'Create your account':'Sign in or create an account';if(!user&&!emailBusy&&signup)setEmailMode('signup')}
+ function syncAccountRoute(){const signup=/^\/wiki\/signup\/?$/.test(location.pathname);panel.classList.toggle('is-signup-route',signup||/^\/wiki\/account\/?$/.test(location.pathname));panel.classList.toggle('is-signup-only',signup);signupInfo.querySelector('h2').textContent=signup?'Create your account':'Sign in or create an account';if(!user&&!emailBusy&&signup)setEmailMode('signup')}
  window.addEventListener('route',syncAccountRoute);syncAccountRoute();
  emailForm.addEventListener('submit',async event=>{
   event.preventDefault();if(!ready||user||emailBusy||!emailForm.reportValidity())return;
@@ -164,22 +175,25 @@ export function initProfile(client){
   emailBusy=true;emailSubmit.disabled=true;emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.disabled=true);emailStatus.textContent=mode==='signin'?'Signing in…':'Sending request…';
   try{
    let result;if(mode==='signup')result=await client.auth.signUp({email:address,password,options:{emailRedirectTo:redirectTo,data:{display_name:signupName.value.trim(),first_name:signupFirst.value.trim()}}});
-   else if(mode==='forgot')result=await client.auth.resetPasswordForEmail(address,{redirectTo});
-   else result=await client.auth.signInWithPassword({email:address,password});
+   else if(mode==='forgot')result=await client.auth.resetPasswordForEmail(address,{redirectTo:redirectTo+'?recovery=1'});
+   else {window.GZR_AUTH_RETURN?.mark();result=await client.auth.signInWithPassword({email:address,password});}
    if(result.error)throw result.error;emailPassword.value='';
-   if(mode==='signin'){if(result.data?.session)show(result.data.session);else emailStatus.textContent='Sign-in could not be completed. Please try again.'}
-   else if(mode==='signup')emailStatus.textContent='If this address can be registered, check your email for a confirmation link. If you already have an account, try signing in.';
-   else emailStatus.textContent='If an account exists for this address, check your email for a recovery link.';
-  }catch{emailStatus.textContent=mode==='signin'?'Could not sign in. Check your details and confirm your email, then try again.':'Could not send the request. Please try again later.'}
+   if(mode==='signup')window.GZR_AUTH_RETURN?.mark();
+   if(mode==='signin'){if(result.data?.session){show(result.data.session);returnAfterAuth()} else emailStatus.textContent='Sign-in could not be completed. Please try again.'}
+   else if(mode==='signup'&&result.data?.session){show(result.data.session);returnAfterAuth()}
+   else if(mode==='signup')emailStatus.textContent='If this address can be registered, check your inbox or spam folder for a confirmation link. If you already have an account, try signing in.';
+   else emailStatus.textContent='If an account exists for this address, check your inbox or spam folder for a password recovery link.';
+  }catch{if(mode==='signin')window.GZR_AUTH_RETURN?.cancel();emailStatus.textContent=mode==='signin'?'Could not sign in. Check your details and confirm your email, then try again.':'Could not send the request. Please try again later.'}
   finally{emailBusy=false;emailSubmit.disabled=false;emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.disabled=false)}
  });
  recoveryForm.addEventListener('submit',async event=>{
   event.preventDefault();if(!recoveryActive||!user||recoverySubmit.disabled||!recoveryForm.reportValidity())return;
   const id=user.id,password=newPassword.value;recoverySubmit.disabled=true;recoveryStatus.textContent='Saving…';
-  try{const result=await client.auth.updateUser({password});if(result.error)throw result.error;if(user?.id!==id)return;newPassword.value='';recoveryActive=false;recoverySection.hidden=true;status.textContent='Password updated.'}
+  try{const result=await client.auth.updateUser({password});if(result.error)throw result.error;if(user?.id!==id)return;newPassword.value='';recoveryActive=false;recoveryRequested=false;clearRecovery();const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('recovery');history.replaceState(history.state,'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);panel.classList.remove('is-recovering');recoverySection.hidden=true;status.textContent='Password updated.'}
   catch{if(user?.id===id)recoveryStatus.textContent='Could not update your password. Request a new recovery link and try again.'}
   finally{recoverySubmit.disabled=false}
  });
- client.auth.getSession().then(result=>{if(result.error)throw result.error;show(result.data.session)}).catch(()=>{heading.textContent='Account unavailable';description.textContent='Please try again later.';status.textContent='Could not check your sign-in.';action.disabled=true});
- if(typeof client.auth.onAuthStateChange==='function')client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')recoveryActive=true;else if(event==='SIGNED_OUT')recoveryActive=false;show(session)});
+ function returnAfterAuth(){if(recoveryRequested||recoveryActive||!user)return;setTimeout(()=>{if(!user||recoveryRequested||recoveryActive)return;const destination=window.GZR_AUTH_RETURN?.take();if(destination)location.assign(destination)},50)}
+ client.auth.getSession().then(result=>{if(result.error)throw result.error;const session=result.data.session;if(session?.user&&storedRecovery(session.user.id))recoveryActive=true;show(session);if(recoveryRequested&&(!session||recoveryLinkError)){if(!session)setEmailMode('forgot');status.textContent='This recovery link is invalid or expired. Request a new one.';if(!session)emailStatus.textContent=status.textContent}returnAfterAuth()}).catch(()=>{heading.textContent='Account unavailable';description.textContent='Please try again later.';status.textContent='Could not check your sign-in.';action.disabled=true});
+ if(typeof client.auth.onAuthStateChange==='function')client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session?.user){recoveryActive=true;rememberRecovery(session.user.id);window.GZR_AUTH_RETURN?.cancel()}else if(event==='SIGNED_OUT'){recoveryActive=false;clearRecovery()}show(session);if(event==='SIGNED_IN')returnAfterAuth()});
 }

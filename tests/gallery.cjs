@@ -43,9 +43,9 @@ assert(w.document.querySelector('#wiki-view .collection-artist-head').textConten
 w.history.replaceState(null,'','/wiki/gallery-artist-104/');w.dispatchEvent(new w.Event('route'));
 w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
 const bootCard=w.document.querySelector('#wiki-view [data-view-art="art-797144f9c9f3134a"]');assert(bootCard);bootCard.click();
-assert.equal(w.location.pathname,'/wiki/'+w.GZR_ARTIST_ROUTE('artist-104')+'/','viewer click must not trigger the site router');
+assert.equal(w.location.pathname,'/wiki/gallery-file-art-797144f9c9f3134a/','preview URL follows the artwork without triggering the site router');assert(w.document.querySelector('[data-view-share]'),'preview provides a share button');
 assert.equal(w.document.querySelector('.art-viewer-info h3').textContent,'Fang Yuan and Treasure lotus');
-assert(bootCard.isConnected);w.document.querySelector('.art-viewer [data-view-close]').click();assert.equal(w.document.activeElement,bootCard);
+assert(bootCard.isConnected);w.document.querySelector('.art-viewer [data-view-close]').click();assert.equal(w.document.activeElement,bootCard);assert.equal(w.location.pathname,'/wiki/'+w.GZR_ARTIST_ROUTE('artist-104')+'/','closing restores gallery URL');
 w.document.getElementById('wiki-view').remove(); // boot checked; drop boot view so unit assertions see only #gallery
 const $=s=>w.document.querySelector(s);
 function render(id){$('#gallery').innerHTML=w.renderImagesGallery(id);w.mountImagesGallery();}
@@ -242,7 +242,7 @@ const sharedCard=$('[data-view-art="art-897af48333e6f1cc"]');
 assert.equal(sharedCard.querySelector('h4').textContent,'Reverend Insanity artwork 17, Ullasseu','a shared source title is qualified by the credited artist');
 const creatorCard=$('[data-view-art="art-797144f9c9f3134a"]');
 assert.equal(creatorCard.querySelector('h4').textContent,'Reverend Insanity artwork 16','a title that is no longer shared is not qualified');
-creatorCard.focus();const initialPath=w.location.pathname;creatorCard.click();assert.equal(w.location.pathname,initialPath,'opening viewer does not navigate away');
+creatorCard.focus();const initialPath=w.location.pathname;creatorCard.click();assert.equal(w.location.pathname,'/wiki/gallery-file-art-797144f9c9f3134a/','preview URL identifies the artwork');
 assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan and Treasure lotus');
 assert(/Creator’s project title/.test($('.art-viewer-info').textContent));
 assert(/Collection: Reverend Insanity artwork 16/.test($('.art-viewer-info').textContent));
@@ -251,7 +251,7 @@ assert($('.art-viewer-stage img').alt.includes('Fang Yuan and Treasure lotus'));
 // toward older imports; the neighbour here is whatever was catalogued right
 // before this file, not after it.
 $('.art-viewer [data-view-next]').click();assert.equal($('.art-viewer-info h3').textContent,'Fang Yuan · Red Lotus');
-$('.art-viewer [data-view-close]').click();assert(!$('.art-viewer'));assert(creatorCard.isConnected);assert.equal(w.document.activeElement,creatorCard);
+$('.art-viewer [data-view-close]').click();assert(!$('.art-viewer'));assert.equal(w.location.pathname,initialPath,'close restores gallery URL');assert(creatorCard.isConnected);assert.equal(w.document.activeElement,creatorCard);
 render('gallery-file-art-f840d2230087fb37');assert.equal($('.collection-detail h3').textContent,'Bai Ning Bing');assert(/Related subjects · provisional/.test($('.collection-detail').textContent));
 const PENDING_SUBJECT_IDS=new Set(fs.readFileSync('research/art/manifest/identification-pending-2026-11-16.jsonl','utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l).id));
 render('gallery-file-art-a05bc6fee7c8ef8c');assert.equal($('.collection-detail h3').textContent,'Page 2');assert(/Creator’s project: Spectral Soul memories manga part 1/.test($('.collection-detail').textContent));

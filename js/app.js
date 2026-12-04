@@ -124,8 +124,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   // Private account tools have their own route, not a popover.
   A.account={t:'Your account',k:'Index',index:'account',b:['Manage your account and community tools.'],ib:[],see:[],cat:[]};
   A.signup={t:'Create an account',k:'Index',index:'account',b:['Join the Gu Zhen Ren community.'],ib:[],see:[],cat:[]};
-  ['notifications','sandbox','watchlist','contributions'].forEach(function(name){A['account-'+name]={t:name.charAt(0).toUpperCase()+name.slice(1),k:'Index',index:'account',b:['Your private account tools.'],ib:[],see:[],cat:[]};});
-  function isAccountRoute(slug){return slug==='account'||slug==='signup'||/^account-(notifications|sandbox|watchlist|contributions)$/.test(slug);}
+  ['notifications','sandbox','watchlist','contributions','edit'].forEach(function(name){A['account-'+name]={t:name.charAt(0).toUpperCase()+name.slice(1),k:'Index',index:'account',b:['Your private account tools.'],ib:[],see:[],cat:[]};});
+  function isAccountRoute(slug){return slug==='account'||slug==='signup'||/^account-(notifications|sandbox|watchlist|contributions|edit)$/.test(slug);}
 
   // Community profiles are registered before export so each has a real, shareable route.
   var COMMUNITY_PROFILES = {
@@ -382,36 +382,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function renderNewsPortal(){
     var items=newsList();
     if(!items.length) return '<p class="stub-note">No posts yet. Check back soon.</p>';
-    // Group posts into topic sections (see CATEGORY ORDER in js/news-data.js).
-    var buckets={}, catOrder=[];
-    items.forEach(function(n){
-      var cat=newsCategory(n);
-      if(!buckets[cat]){ buckets[cat]=[]; catOrder.push(cat); }
-      buckets[cat].push(n);
-    });
-    catOrder.sort(function(a,b){
-      var ia=a==='More'?999:NEWS_CATEGORY_ORDER.indexOf(a); if(ia<0) ia=NEWS_CATEGORY_ORDER.length;
-      var ib=b==='More'?999:NEWS_CATEGORY_ORDER.indexOf(b); if(ib<0) ib=NEWS_CATEGORY_ORDER.length;
-      return ia-ib;
-    });
-    var flat=[];
-    catOrder.forEach(function(cat){ buckets[cat].forEach(function(n){ flat.push({n:n,cat:cat}); }); });
-    var visible=flat.slice(0,8), more=flat.slice(8);
-    function renderChunk(chunk){
-      var html='', curCat=null, buf=[];
-      function flush(){
-        if(!buf.length) return;
-        html += '<div class="tg-section-divider"><span>'+esc(curCat)+'</span></div><div class="news-grid">'
-          +buf.map(function(f){return newsCardHTML(f.n);}).join('')+'</div>';
-        buf=[];
-      }
-      chunk.forEach(function(f){ if(f.cat!==curCat){ flush(); curCat=f.cat; } buf.push(f); });
-      flush();
-      return html;
-    }
-    return '<div class="news-portal">'+renderChunk(visible)
-      +(more.length?'<div class="news-grid-more" hidden>'+renderChunk(more)+'</div><button type="button" class="news-see-more" data-news-more>See more posts ('+more.length+') ↓</button>':'')
-      +'</div>';
+    var categories=Array.from(new Set(items.map(newsCategory))).sort();
+    return '<div class="news-portal"><div class="news-filters"><label>Search posts <input type="search" data-post-search placeholder="Search by title or topic"></label><label>Topic <select data-post-topic><option value="">All topics</option>'+categories.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'</select></label></div><p class="news-result-count" aria-live="polite"></p><div class="news-grid">'+items.map(function(n){return '<div class="news-filter-item" data-topic="'+esc(newsCategory(n))+'" data-search="'+esc((n.title+' '+(n.excerpt||'')+' '+newsCategory(n)).toLowerCase())+'">'+newsCardHTML(n)+'</div>';}).join('')+'</div></div>';
+
   }
   function renderHomeNewsHTML(){
     var items=newsList();
@@ -496,7 +469,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ['locations','Locations & World','Places of the story','/assets/inline/qing-mao-mountain.webp','Artist not credited'],
       ['clans','Factions & Clans','Clans and paths','/assets/inline/tile-clans.webp','Artist not credited'],
       ['the-legends-of-ren-zu','Legends of Ren Zu','The ancestral stories','/assets/inline/art-ren-zu.webp','mc人祖'],
-      ['glossary','Glossary','Terms and ideas','/assets/inline/tile-glossary.webp','Artist not credited'],
+      ['glossary','Glossary','Terms and ideas','/assets/collection/art-f05e207e90cde76b-thumb.webp','Collection: mc人祖'],
       ['chapters','Chapters','Guides to the story','/assets/inline/ri-cover.jpg','Artist not credited']
     ];
     var feature=['fang-yuan','spring-autumn-cicada','ren-zu','fang-zheng','bai-ning-bing','qing-mao-mountain'];
@@ -505,7 +478,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var groups={};keys.sort(function(a,b){return A[a].t.localeCompare(A[b].t);}).forEach(function(k){var letter=A[k].t.charAt(0).toUpperCase();(groups[letter]=groups[letter]||[]).push(k);});
     var letters=Object.keys(groups).sort();
     return portalTabs('contents')+'<div class="encyclopedia-index"><header class="encyclopedia-intro"><span>THE GU ZHEN REN ENCYCLOPEDIA</span><h2>Explore the Gu world.</h2><p>Characters, Gu, places and ideas from the translation so far.</p><a href="/reader/">Open the reader →</a></header>'
-      +'<section aria-labelledby="index-subjects"><div class="index-heading"><div><small>EXPLORE BY SUBJECT</small><h2 id="index-subjects">Browse the encyclopedia</h2></div></div><div class="index-subjects">'+subjects.map(function(item){return '<a class="index-subject" href="/wiki/'+item[0]+'/"><div class="index-subject-image"><img src="'+item[3]+'" alt="" loading="lazy"><span>'+esc(item[4]==='Artist not credited'?item[4]:'Art: '+item[4])+'</span></div><strong>'+esc(item[1])+'</strong><small>'+esc(item[2])+' →</small></a>';}).join('')+'</div></section>'
+      +'<section aria-labelledby="index-subjects"><div class="index-heading"><div><small>EXPLORE BY SUBJECT</small><h2 id="index-subjects">Browse the encyclopedia</h2></div></div><div class="index-subjects">'+subjects.map(function(item){return '<a class="index-subject" href="/wiki/'+item[0]+'/"><div class="index-subject-image"><img src="'+item[3]+'" alt="" loading="lazy"><span>'+esc(item[4]==='Artist not credited'||item[4].startsWith('Collection: ')?item[4]:'Art: '+item[4])+'</span></div><strong>'+esc(item[1])+'</strong><small>'+esc(item[2])+' →</small></a>';}).join('')+'</div></section>'
       +'<section aria-labelledby="index-featured"><div class="index-heading"><div><small>START HERE</small><h2 id="index-featured">Featured articles</h2></div></div><div class="index-features">'+feature.filter(function(k){return A[k]&&A[k].img;}).map(function(k){var a=A[k];return '<a class="index-feature" href="/wiki/'+k+'/"><img src="'+esc(a.img)+'" alt="" loading="lazy"><div><small>'+esc(a.k)+' · '+esc(a.art||'Artist not credited')+'</small><strong>'+esc(a.t)+'</strong><span>Read article →</span></div></a>';}).join('')+'</div></section>'
       +'<section class="index-directory" aria-labelledby="index-directory-title"><div class="index-heading"><div><small>FIND A PAGE</small><h2 id="index-directory-title">Encyclopedia A–Z</h2></div><span>'+keys.length+' pages</span></div><label for="index-filter">Filter pages by title</label><input type="search" id="index-filter" placeholder="Search the index" autocomplete="off"><p id="index-filter-status" role="status">'+keys.length+' pages</p><nav class="index-alphabet" aria-label="Browse index by letter">'+letters.map(function(c){return '<a href="#index-letter-'+esc(c)+'" data-index-letter="'+esc(c)+'">'+esc(c)+'</a>';}).join('')+'</nav><div class="index-directory-grid">'+letters.map(function(c){return '<section class="index-letter" id="index-letter-'+esc(c)+'"><h3>'+esc(c)+'</h3><ul>'+groups[c].map(function(k){return '<li data-index-title="'+esc(A[k].t.toLowerCase())+'">'+link(k)+'</li>';}).join('')+'</ul></section>';}).join('')+'</div><p id="index-no-results" hidden>No pages match your search.</p></section>'
       +'<section class="index-more" aria-labelledby="index-more-title"><div class="index-heading"><div><small>BEYOND THE STORY</small><h2 id="index-more-title">Art & community</h2></div></div><div class="index-more-grid"><a href="/wiki/gallery/"><strong>Artwork gallery →</strong><span>Explore the collection. May contain later-story spoilers.</span></a><a href="/wiki/community/"><strong>Community hub →</strong><span>Meet readers and creators. External spaces may contain spoilers.</span></a></div></section></div>';
@@ -549,7 +522,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   function infoboxHTML(a){
     var rows=(a.ib||[]).map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('');
-    var img=a.img ? '<div class="ib-img"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="ib-cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>' : '';
+    var img=a.img ? '<div class="ib-img"><img src="'+esc(a.img)+'" alt="'+esc(a.artRoute?'Fan artwork related to '+a.t:a.t)+'"><div class="ib-cap">'+(a.artRoute?'<a href="/wiki/gallery-file-'+esc(a.artRoute)+'/">Fan artwork · Collection: '+esc(a.art)+' ↗</a>':'Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.')+'</div></div>' : '';
     return '<aside class="infobox"><div class="ib-name">'+esc(a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
       +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
   }
@@ -743,6 +716,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     articleEl.innerHTML = html;
     if(!talk && slug==='contents') mountEncyclopediaIndex();
     if(!talk) mountCommunityExtras(slug);
+    if(a.index==='news-portal') filterPosts();
     if((slug==='gallery' || a.index==='art-library') && !talk && window.mountImagesGallery) window.mountImagesGallery();
     sideEl.innerHTML = (talk || a.k==='Index' || a.k==='Category' || a.index) ? '' : sideHTML(a,slug);
     retrievedEl.innerHTML = (a.cat&&a.cat.length ? '<div class="pf-h">Categories</div><div class="pf-chips">'+a.cat.map(function(c){return '<a class="pf-chip" href="/wiki/'+catKey(c)+'">'+esc(c)+'</a>';}).join('')+'</div>' : '')+'<div class="pf-cols"><div><div class="pf-h">About this project</div><div>Novel and artwork rights belong to their respective holders.</div></div></div>';
@@ -802,6 +776,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     render(curSlug);
   });
 
+  function filterPosts(){var portal=articleEl.querySelector('.news-portal');if(!portal)return;var search=portal.querySelector('[data-post-search]').value.trim().toLowerCase(),topic=portal.querySelector('[data-post-topic]').value,count=0;portal.querySelectorAll('.news-filter-item').forEach(function(item){item.hidden=!!((search&&!item.dataset.search.includes(search))||(topic&&item.dataset.topic!==topic));if(!item.hidden)count++;});portal.querySelector('.news-result-count').textContent=count+' '+(count===1?'post':'posts');}
+  articleEl.addEventListener('input',function(e){if(e.target.matches('[data-post-search]'))filterPosts()});
+  articleEl.addEventListener('change',function(e){if(e.target.matches('[data-post-topic]'))filterPosts()});
   document.addEventListener('click', function(e){
     var more=e.target.closest('[data-news-more]'); if(!more) return;
     var hidden=more.previousElementSibling;
@@ -849,7 +826,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         wikiView.classList.toggle('is-account', isAccountRoute(slug) && routeMode!=='talk');
         document.getElementById('profile-panel').hidden=!isAccountRoute(slug) || routeMode==='talk';
         wikiView.classList.toggle('wide', (A[slug].k==='Index' || A[slug].k==='Category') && A[slug].k!=='Article');
-        wikiView.classList.toggle('is-index', A[slug].k==='Index' && A[slug].index!=='news-portal');
+        wikiView.classList.toggle('is-index', A[slug].k==='Index');
         wikiView.classList.toggle('is-news-portal', A[slug].index==='news-portal');
         wikiView.classList.toggle('is-article', A[slug].k!=='Index' && A[slug].k!=='Category');
         wikiView.classList.toggle('is-news', !!A[slug].news);

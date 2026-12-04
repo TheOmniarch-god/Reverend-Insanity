@@ -3735,6 +3735,33 @@ html[data-theme="dark"]{--tg-color-link:#e7bd6e}
 html[data-theme="dark"] .wiki-view .lead a,html[data-theme="dark"] .wiki-view .sec-body a,html[data-theme="dark"] .info-content a,html[data-theme="dark"] .info-toc a[aria-current="location"],html[data-theme="dark"] .news-card-category,html[data-theme="dark"] .news-byline{color:#e7bd6e!important}
 .gu-introduction{margin:1.5rem 0 2rem;padding:1.2rem 1.4rem;border-left:3px solid var(--tg-color-progressive);background:var(--tg-color-surface-1)}.gu-introduction h2{margin:0 0 .5rem}.gu-introduction p{line-height:1.7}.gu-introduction a{font-weight:600;color:var(--tg-color-link)}
 
+/* The light theme has its own red-and-paper footer; dark keeps its gold palette. */
+html:not([data-theme="dark"]) .tg-footer-plate{background:#efe0c6!important}
+html:not([data-theme="dark"]) .tg-footer-panel{background:linear-gradient(180deg,#efe0c6 0%,rgba(239,224,198,.3) 16%,rgba(47,14,12,.38) 48%,rgba(32,10,9,.5) 100%),url('/assets/inline/footer-blur-light.webp') center 40%/cover no-repeat!important}
+html:not([data-theme="dark"]) .tg-footer .footer-intro,html:not([data-theme="dark"]) .tg-footer-col a{color:#4a3a30!important}
+html:not([data-theme="dark"]) .tg-footer-col h4,html:not([data-theme="dark"]) .tg-footer-dedication b{color:#241a14!important}
+html:not([data-theme="dark"]) .tg-footer-col a:hover{color:#8e2622!important}
+html:not([data-theme="dark"]) .tg-footer-meta{color:#6b5a4c!important;border-color:rgba(58,43,34,.22)!important}
+html:not([data-theme="dark"]) .tg-footer-pill{background:#8e2622!important;border-color:#8e2622!important;color:#fff9ef!important}
+html:not([data-theme="dark"]) .tg-footer-pill:hover{background:#a12c2f!important}
+html:not([data-theme="dark"]) .tg-footer-pill.is-ghost{background:transparent!important;color:#77241f!important;border-color:rgba(142,38,34,.5)!important}
+html:not([data-theme="dark"]) .tg-footer-pill.is-ghost:hover{background:rgba(142,38,34,.09)!important}
+html:not([data-theme="dark"]) .tg-footer .logo-light{display:inline-block!important}
+html:not([data-theme="dark"]) .tg-footer .logo-dark{display:none!important}
 /* Keep the plate's left curve clear of the fixed desktop rail. Touch layouts
    move the rail to the bottom, so the plate remains full-width there. */
 @media(min-width:1025px) and (hover:hover){html .tg-footer-plate{margin-left:56px!important;width:calc(100% - 56px)!important}}
+/* Keep the artwork panel identical across themes: a crisp seam, no red wash. */
+html:not([data-theme="dark"]) .tg-footer-panel,html[data-theme="dark"] .tg-footer-panel{background:linear-gradient(rgba(12,8,6,.45),rgba(12,8,6,.45)),url('/assets/inline/footer-blur-dark.webp') center 40%/cover no-repeat!important;border-top:0!important}
+/* The posts desk uses the full canvas and one filterable feed. */
+.wiki-view.is-news-portal .wiki-cols{display:block!important}.wiki-view.is-news-portal .wiki-article{max-width:none;width:100%;box-sizing:border-box}.wiki-view.is-news-portal .wiki-side{display:none!important}.news-filters{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}.news-filters label{display:grid;gap:.4rem;color:var(--tg-color-link);font-weight:600;font-size:.75rem}.news-filters input,.news-filters select{min-height:44px;padding:.7rem;border:1px solid var(--tg-border-color-base);border-radius:8px;background:var(--tg-color-surface-1);color:var(--tg-color-base);font:inherit}.news-filters label:first-child{flex:1;min-width:220px}.news-result-count{color:var(--tg-color-subtle);font-size:.75rem}.news-filter-item[hidden]{display:none}.news-portal .news-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:850px){.news-portal .news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.news-portal .news-grid{grid-template-columns:1fr}}
+html[data-theme="dark"] .tg-section-divider,html[data-theme="dark"] .home-section-title{color:#e7bd6e}
+.wiki-view .page-tools a[hidden]{display:none!important}
+/* Give the artwork most of the viewer; the details remain scrollable and resizable. */
+.art-viewer-info{flex:0 0 24dvh;max-height:55dvh;min-height:105px;padding:12px max(22px,calc((100vw - 1000px)/2));overflow-y:auto;touch-action:pan-y}.art-viewer-info h3{margin:0 0 5px}.art-viewer-info p{margin:.35rem 0}.art-viewer-resize{flex:0 0 18px;display:grid;place-items:center;cursor:ns-resize;background:#232329;touch-action:none}.art-viewer-resize::after{content:'';width:46px;height:4px;border-radius:4px;background:#93939e}.art-viewer-resize:focus-visible{outline:2px solid #e4c789;outline-offset:-3px}.art-viewer-stage{padding-top:48px;padding-bottom:8px}
+/* Homepage section labels and rules follow the active accent. */
+#main-view > .tg-section-divider{color:var(--tg-color-progressive)}
+#main-view > .tg-section-divider::before,#main-view > .tg-section-divider::after{background:var(--tg-color-progressive)!important;opacity:.6}
+
+/* Share the current artwork directly from its preview information bar. */
+.art-viewer .art-viewer-info .art-viewer-share{float:right;min-height:36px;padding:.4rem .9rem;margin:0 0 .5rem 1rem;font:600 .8rem/1.2 Poppins,sans-serif;color:#f3dfb1;border-color:#a88b52}
