@@ -422,3 +422,14 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
 @media(min-width:721px){
  .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{background-image:var(--signup-art-image)!important;background-color:rgba(0,0,0,.35)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
 }
+/* Keep one consistent frame, filling it with the active artwork. The focal
+   position follows the same per-work setting as the page background. */
+@media(min-width:721px){
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest::after{position:relative;z-index:0;background-image:linear-gradient(180deg,rgba(8,8,12,.75),rgba(8,8,12,.08) 48%,rgba(8,8,12,.48)),var(--signup-art-image)!important;background-position:center,var(--signup-art-position,center)!important;background-size:cover!important}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome{display:flex;position:relative;z-index:1;grid-column:2;grid-row:2;align-self:stretch;align-items:flex-start;justify-content:space-between;box-sizing:border-box;width:100%;height:100%;min-height:0;margin:0;padding:clamp(1.2rem,2.5vw,2.5rem);pointer-events:none}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome>div:first-child{display:block}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome h2{font-size:clamp(1.6rem,2.7vw,2.8rem);line-height:1.1;margin:.6rem 0;color:#fff;text-shadow:0 2px 12px #000}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome p{font-size:.85rem;line-height:1.5;margin:0;color:#fff;text-shadow:0 2px 8px #000}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-welcome span{color:#f4ddaa;text-shadow:0 2px 8px #000}
+ .wiki-view.is-account .profile-panel.is-signup-route.is-guest .signup-art-controls a{pointer-events:auto}
+}
