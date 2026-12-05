@@ -9,7 +9,9 @@
     ['art-6190ebdf48aa65a4','Day 6: Hu Immortal Blessed Land · Art: Skiddy','/assets/community/signup-clean-art-6190ebdf48aa65a4-4k.webp','#c7d27c','center top'],
     ['art-a6fdcd78c589307b','Day 8: Sword Immortal Bo Qing · Art: Skiddy','/assets/community/signup-clean-art-a6fdcd78c589307b-4k.webp','#486269','center top'],
     ['art-46db0bee44bb284e','Day 3: Fang Yuan & Bai Ning Bing · Art: Skiddy','/assets/community/signup-clean-art-46db0bee44bb284e-4k.webp','#9f9929','center 22%'],
-    ['art-0ac02e21a25659c0','Man-Beast Life Burial Gu · Collection: 轮回画室丶不修','/assets/community/signup-clean-art-0ac02e21a25659c0-4k.webp','#922219','center top']
+    ['art-0ac02e21a25659c0','Man-Beast Life Burial Gu · Collection: 轮回画室丶不修','/assets/community/signup-clean-art-0ac02e21a25659c0-4k.webp','#922219','center top'],
+    ['art-b3006c033e8c92b3','The Feathermen, Freedom, and Love · Art: Skiddy','/assets/community/signup-clean-art-b3006c033e8c92b3-4k.webp','#597982','center center'],
+    ['art-eb6c200bb6b10d3c','Fang Yuan’s Perseverance · Art: Skiddy','/assets/community/signup-clean-art-eb6c200bb6b10d3c-4k.webp','#617984','center center']
   ];
   var panel=document.querySelector('.signup-welcome'),credit=document.getElementById('signup-art-credit');
   if(!panel||!credit)return;
