@@ -478,3 +478,8 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
  .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]){width:100%!important;margin:0!important}
  .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]) .wiki-cols{padding:calc(1rem + env(safe-area-inset-top,0px)) max(1rem,env(safe-area-inset-right,0px)) calc(4.5rem + env(safe-area-inset-bottom,0px)) max(1rem,env(safe-area-inset-left,0px))}
 }
+/* Account setup is available to existing and Google sign-in users. */
+.profile-username-setup[hidden]{display:none!important}
+.profile-username-setup{box-sizing:border-box;margin:.8rem 0;padding:1rem;border:1px solid var(--community-outline-strong);border-radius:12px;background:var(--tg-color-surface-1)}
+.profile-username-setup h2{margin:0 0 .3rem;font-size:1.15rem}.profile-username-setup p,.profile-username-setup small{font-size:.75rem;line-height:1.5}
+.profile-username-setup form{display:grid;gap:.4rem;margin-top:.8rem}.profile-username-setup input{box-sizing:border-box;width:100%;min-height:42px;padding:.6rem;border:1px solid var(--community-outline);border-radius:6px;background:var(--tg-color-surface-0);color:var(--tg-color-base);font:inherit}.profile-username-setup button{min-height:42px;padding:.6rem;border:0;border-radius:6px;background:var(--tg-color-progressive);color:var(--tg-color-inverted-progressive);font-weight:700;cursor:pointer}
