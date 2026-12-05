@@ -495,3 +495,6 @@ html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not(
 html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .tg-footer-pill.is-ghost{background:transparent!important;color:#fff!important;border-color:color-mix(in srgb,var(--signup-current-accent,#ba913f) 45%,white)!important}
 /* Continue the same page artwork behind the rounded footer corners. */
 html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .tg-footer{margin-top:0!important;background-image:var(--signup-current-art,url('/assets/community/signup-clean-ordinary-abyss-4k.webp'))!important;background-position:var(--signup-current-position,center)!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+
+/* Soften only the page-wide signup artwork; the framed artwork stays crisp. */
+.profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{filter:blur(3px);transform:scale(1.01)}
