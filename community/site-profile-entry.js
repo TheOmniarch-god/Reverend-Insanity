@@ -188,6 +188,11 @@ export function initProfile(client){
   emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.emailMode===mode)));
  }
  emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.addEventListener('click',()=>{if(!emailBusy)setEmailMode(button.dataset.emailMode)}));
+ function offerExistingAccount(message){
+  emailStatus.textContent=message+' If you already have an account, you can sign in or reset your password. ';
+  const signIn=document.createElement('button');signIn.type='button';signIn.className='email-status-action';signIn.textContent='Sign in';signIn.addEventListener('click',()=>{if(emailBusy)return;setEmailMode('signin');emailStatus.textContent='Enter your existing password to sign in, or choose Forgot password.';emailPassword.focus()});emailStatus.append(signIn);
+ }
+
  function syncAccountRoute(){const signup=/^\/wiki\/signup\/?$/.test(location.pathname);panel.classList.toggle('is-signup-route',signup||/^\/wiki\/account\/?$/.test(location.pathname));panel.classList.toggle('is-signup-only',signup);signupInfo.querySelector('h2').textContent=signup?'Create your account':'Sign in or create an account';if(!user&&!emailBusy&&signup)setEmailMode('signup')}
  window.addEventListener('route',syncAccountRoute);syncAccountRoute();
  emailForm.addEventListener('submit',async event=>{
@@ -203,9 +208,9 @@ export function initProfile(client){
    if(mode==='signup')window.GZR_AUTH_RETURN?.mark();
    if(mode==='signin'){if(result.data?.session){show(result.data.session);returnAfterAuth()} else emailStatus.textContent='Sign-in could not be completed. Please try again.'}
    else if(mode==='signup'&&result.data?.session){show(result.data.session);returnAfterAuth()}
-   else if(mode==='signup')emailStatus.textContent='If this address can be registered, check your inbox or spam folder for a confirmation link. If you already have an account, try signing in.';
+   else if(mode==='signup')offerExistingAccount('If this address can be registered, check your inbox or spam folder for a confirmation link.');
    else emailStatus.textContent='If an account exists for this address, check your inbox or spam folder for a password recovery link.';
-  }catch{if(mode==='signin')window.GZR_AUTH_RETURN?.cancel();emailStatus.textContent=mode==='signin'?'Could not sign in. Check your details and confirm your email, then try again.':'Could not send the request. Please try again later.'}
+  }catch{if(mode==='signin'){window.GZR_AUTH_RETURN?.cancel();emailStatus.textContent='Could not sign in. Check your details and confirm your email, then try again.'}else if(mode==='signup')offerExistingAccount('We could not complete signup. Please try again later.');else emailStatus.textContent='Could not send the recovery request. Please try again later.'}
   finally{emailBusy=false;emailSubmit.disabled=false;emailSection.querySelectorAll('[data-email-mode]').forEach(button=>button.disabled=false)}
  });
  recoveryForm.addEventListener('submit',async event=>{
