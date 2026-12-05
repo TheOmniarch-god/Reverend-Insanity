@@ -496,7 +496,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       var open='<div class="open-tile"><div class="sq"></div><div class="lb">Open</div></div>';
       return tabs0+'<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'
         +'<a href="/wiki/category-men"><div class="sq" style="background-image:url(\'/assets/inline/art-ren-zu.webp\')"></div><div class="lb">Men</div></a>'
-        +open+open+open+open+open+'</div>'+catBoxes('characters');
+        +open+open+open+open+open+'</div>'+catBoxes('characters')+'<div class="tg-section-divider"><span>All characters</span></div>'+letterList(indexKeys('characters').filter(function(k){return k!==slug;}),'characters-',false);
     }
     if((slug==='gallery' || a.index==='art-library') && window.renderImagesGallery) return portalTabs(slug)+window.renderImagesGallery(slug);
     var kind=a.index, keys=indexKeys(kind).filter(function(k){return k!==slug;});
@@ -679,6 +679,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       } else if(isArt){
         html += infoboxHTML(a);
         html += '<div class="lead">'+a.b.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</div>';
+        if(Array.isArray(a.sections)) html += a.sections.map(function(section){return '<section class="wiki-article-section"><h2>'+esc(section.title)+'</h2>'+section.paragraphs.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</section>';}).join('');
       } else {
         if(a.img && !a.index) html += '<div class="wiki-fig"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>';
         if(!lean) html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</div>';
