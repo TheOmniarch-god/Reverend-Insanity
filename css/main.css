@@ -2980,7 +2980,7 @@ html[data-theme="dark"] .tg-footer-masked-credit b{color:#e2ac4e !important}
 }
 @media(max-width:720px){
   .tg-footer{margin-top:2.5rem !important;
-    padding-bottom:calc(64px + env(safe-area-inset-bottom,0px)) !important}
+    padding-bottom:0 !important}
   .tg-footer .inner{padding:1.9rem 1.25rem 1.6rem !important}
   .tg-footer-top{flex-direction:column !important;align-items:flex-start !important;
     gap:1.1rem !important;margin-bottom:1.8rem !important}
@@ -2994,7 +2994,8 @@ html[data-theme="dark"] .tg-footer-masked-credit b{color:#e2ac4e !important}
     flex-direction:column !important;align-items:flex-start !important;font-size:0.63rem !important}
   .tg-footer-dedication{white-space:normal !important;flex:none !important;
     align-self:stretch !important}
-  .tg-footer-panel{padding-bottom:calc(1.8rem + env(safe-area-inset-bottom,0px)) !important}
+  /* Keep mobile navigation clearance inside the artwork on every page. */
+  .tg-footer-panel{padding-bottom:calc(1.8rem + 64px + env(safe-area-inset-bottom,0px)) !important}
 }
 
 /* Light is paper and red; the shared gold accents remain for the dark theme. */

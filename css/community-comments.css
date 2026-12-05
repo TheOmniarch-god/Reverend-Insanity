@@ -498,8 +498,3 @@ html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not(
 
 /* Soften only the page-wide signup artwork; the framed artwork stays crisp. */
 .profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{filter:blur(3px);transform:scale(1.01)}
-/* Keep the mobile navigation clearance inside the footer artwork, not below it. */
-@media(max-width:720px){
- html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .tg-footer{padding-bottom:0!important}
- html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .tg-footer-panel{padding-bottom:calc(1.8rem + 64px + env(safe-area-inset-bottom,0px))!important}
-}
