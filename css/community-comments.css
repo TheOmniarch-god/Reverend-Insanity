@@ -470,7 +470,7 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
 .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]) .wiki-crumb{display:none!important}
 .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]) .wiki-cols{display:flex!important;flex-direction:column;box-sizing:border-box;min-height:100dvh;padding:clamp(1rem,3vh,2rem) clamp(1rem,3vw,2rem)}
 .wiki-view.is-account .profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]{position:relative;left:auto;right:auto;top:auto;bottom:auto;box-sizing:border-box;width:min(100%,850px);max-width:850px;margin:auto!important}
-.wiki-view.is-account .profile-panel:not(.is-guest)::before{inset:0;background-color:var(--tg-color-surface-0);background-image:linear-gradient(color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent),color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent)),var(--account-cover,none);background-size:cover,contain;background-position:center,center;background-repeat:no-repeat;filter:blur(5px)}
+.wiki-view.is-account .profile-panel:not(.is-guest)::before{inset:0;background-color:var(--tg-color-surface-0);background-image:linear-gradient(color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent),color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent)),var(--account-cover,none),var(--account-cover,none);background-size:cover,contain,cover;background-position:center,center,center;background-repeat:no-repeat;filter:blur(5px)}
 @media(max-width:1024px) and (hover:none) and (pointer:coarse){
  .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]){width:100%!important;margin:0!important}
 }
