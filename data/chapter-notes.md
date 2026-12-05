@@ -76,10 +76,10 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Fang Zheng walks forty-three steps, which the Academy Elder reads as Grade A. (Ch. 6)
 - The clan elders quarrel over who will take Fang Zheng in. Gu Yue Chi Lian says the Fang lineage split from his Chi lineage. Gu Yue Mo Chen objects. The clan leader, Gu Yue Bo, says he will groom the child himself. (Ch. 6)
 
-## Chapter 7: Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Hidden Treasure (fully read)
+## Chapter 7: Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Treasure Behind (fully read)
 - The Academy Elder is named Gu Yue Shi. (Ch. 7)
 - Gu Masters have nine revolutions. Each has four minor stages: initial, middle, upper, peak. (Ch. 7)
-- Primeval sea share by grade: Grade D 20 to 30 percent of the aperture, Grade C 40 to 50 percent, Grade B 60 to 70 percent, Grade A 80 to 90 percent. (Ch. 7)
+- Primeval sea share by grade: Grade D 20 to 39 percent of the aperture, Grade C 40 to 59 percent, Grade B 60 to 79 percent, Grade A 80 to 99 percent. (Ch. 7)
 - Grade D usually reaches First or Second Revolution, Grade C usually stalls at Second Revolution, Grade B reaches Third or Fourth Revolution, Grade A can reach Fifth. (Ch. 7)
 - The Gu Yue Clan has never had a Sixth Revolution Gu Master, but has had Fourth and Fifth Revolution Gu Masters. (Ch. 7)
 - The class has fifty-seven youths. (Ch. 7)

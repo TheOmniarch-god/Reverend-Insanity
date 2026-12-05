@@ -1,0 +1,48 @@
+name: Check translation for encyclopedia review
+on:
+  schedule:
+    - cron: '29 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out translation
+        uses: actions/checkout@v4
+        with:
+          repository: TheOmniarch-god/ri-public-site
+          path: translation-source
+          persist-credentials: false
+      - name: Compare published chapters
+        id: compare
+        shell: bash
+        run: |
+          set +e
+          python3 scripts/check-translation-updates.py translation-source > translation-review.txt
+          result=$?
+          set -e
+          cat translation-review.txt
+          if [ "$result" = 1 ]; then exit 1; fi
+          if [ "$result" = 2 ]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - name: Save change report
+        if: steps.compare.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: translation-change-report
+          path: translation-review.txt
+      - name: Flag editorial review
+        if: steps.compare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title='Translation changes need encyclopedia review'
+          if [ "$(gh issue list --state open --search '"Translation changes need encyclopedia review" in:title' --json title --jq '[.[] | select(.title == "Translation changes need encyclopedia review")] | length')" = 0 ]; then
+            gh issue create --title "$title" --body 'The translation chapter text or titles have changed. Review the translation-check workflow artifact, update the reader and all affected encyclopedia articles, categories and citations, then close this issue. No article facts are published automatically.'
+          fi
