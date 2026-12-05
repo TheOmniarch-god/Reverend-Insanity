@@ -1,6 +1,6 @@
 # Translation audit: chapters 1–12
 
-Source: `TheOmniarch-god/ri-public-site` at `fc6ade542a00a4c89616dbbd40e1ac4386a55662`, as mirrored in `reader/chapters.js`. All source paragraphs were read in order. Numbers below refer to the reader snapshot's paragraph order, not to a claim that every sentence warrants a standalone article. Facts from memories, inference and stories are attributed accordingly. Later translation revisions require re-review.
+Source: `TheOmniarch-god/ri-public-site` at `fc6ade542a00a4c89616dbbd40e1ac4386a55662`, as mirrored in `reader/chapters.js`. All source paragraphs were read in order. Chapter 1 paragraphs 9–10 were rechecked after the soft wording change at source revision `446a8e01cee1d6b4327a453b10f593e2c4d2a2bf`; the reader and quotation note were updated, and no other chapter or article quotation was affected. Numbers below refer to the reader snapshot's paragraph order, not to a claim that every sentence warrants a standalone article. Facts from memories, inference and stories are attributed accordingly. Later translation revisions require re-review.
 
 | Chapter | Reviewed material and main affected subjects |
 | --- | --- |

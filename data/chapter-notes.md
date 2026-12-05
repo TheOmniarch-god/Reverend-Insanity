@@ -5,7 +5,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 ## Chapter 1: Though the Flesh Perish, the Demonic Heart Knows No Regret (fully read)
 - Opening: Fang Yuan, in a tattered emerald robe with hair wild and unkempt and body bathed in blood, stands surrounded by Righteous Path sects on a mountain. (Ch. 1)
 - Sect speakers accuse him of refining the Spring Autumn Cicada by slaughtering ten million people. (Ch. 1)
-- Fang Yuan recites a poem: "Green mountains, setting sun..." containing "in the morning one's hair is like black silk, by dusk it turns to snow". (Ch. 1)
+- Fang Yuan recites a poem: "Green mountains, the setting sun; autumn moon, spring breeze" and "in the morning one’s hair is like black silk; by dusk, it turns to snow". (Ch. 1)
 - Memories: a student of Huaxia on Earth, carried into this world; 300 years of wandering and struggle, then 200 years of dominion; more than five centuries in total. (Ch. 1)
 - He detonates himself at the end of the siege. (Ch. 1)
 - Rebirth: Gu Yue Village, Qing Mao Mountain, "five hundred years ago"; the Spring Autumn Cicada reverses time and ranks seventh among the Ten Great Mystical Gu. (Ch. 1)
