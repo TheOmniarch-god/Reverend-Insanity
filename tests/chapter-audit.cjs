@@ -22,6 +22,13 @@ assert(w.document.querySelector('.wiki-article-section').textContent.includes('Q
 assert(w.document.querySelectorAll('.wiki-article-section')[1].textContent.includes('demonstrating Grade A aptitude'));
 
 assert(w.document.querySelector('#wiki-side a[href="#section-before-rebirth"]'),'section appears in the actual contents');
+w.history.replaceState(null,'','/wiki/gu-master/');w.dispatchEvent(new w.Event('route'));
+const masterLead=w.document.querySelector('.lead').textContent;
+assert(masterLead.includes('Fang Yuan’s primeval sea has not yet opened'),'identify the subject in Gu Master');
+assert(!masterLead.includes('In Chapter 2 his primeval sea'),'no unexplained pronoun');
+assert(w.document.querySelector('.lead a[href="/wiki/fang-yuan/"]'),'subject links to his article');
+assert(A['gu-yue-dong-tu'].b[0].includes('Fang Yuan and Fang Zheng'),'uncle article identifies brothers');
+assert(A['granny-shen'].b[0].includes('Fang Yuan and Fang Zheng’s aunt'),'Matron Shen article identifies household');
 w.history.replaceState(null,'','/wiki/characters/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('a[href="/wiki/brother-feng"]'),'characters portal lists minor characters');
 w.history.replaceState(null,'','/wiki/shen-cui/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('.infobox .ib-cap a[href="/wiki/gallery-file-art-61977d691e839e4f/"]'),'Shen Cui gallery attribution');
 dom.window.close();console.log('PASS: chapter audit articles, citations, contents, character index and gallery credit');
