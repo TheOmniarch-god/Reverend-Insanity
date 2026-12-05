@@ -81,7 +81,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Characters': 'Characters are the people of the story: protagonists, clan members, masters and others.',
     'Men': 'Men are the humans of the Gu world. Ren Zu is called the first human (Ch. 5), and the people of the story are gathered here.',
     'Gu Yue Clan': 'The Gu Yue clan is the family into which the protagonist is born; its members are gathered here.',
-    'Gu Masters': 'Gu Masters are the practitioners of Gu, with their ranks, lineages and deeds.',
+    'Gu Masters': 'Characters identified as Gu Masters in the chapters covered by the encyclopedia.',
+    'Objects': 'Objects and materials documented in the encyclopedia.',
+    'Property': 'Property and estates documented in the encyclopedia.',
+    'Hidden inheritances': 'Concealed legacies and treasures documented in the encyclopedia.',
     'Demonic Path': 'The Demonic Path is the road the protagonist walks without compromise.',
     'Bai Clan': 'The Bai clan is one of the clans of the Gu world, with its own members and history.',
     'Locations': 'Locations are the places of the Gu world, from clan lands to regions, mountains and cosmic realms.',
@@ -208,7 +211,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ['By Arc', [[null,'Arcs not yet named']]]
     ],
     characters: [
-      ['By Rank', [['fang-yuan','Protagonist: Fang Yuan'], ['jiang-ya','Jiang Ya'], [null,'Venerables'], [null,'Immortal characters'], [null,'Mortal characters']]],
+      ['By role', [['category-gu-masters','Gu Masters'], ['fang-yuan','Fang Yuan'], ['jiang-ya','Jiang Ya']]],
       ['By Clan', [['gu-yue-clan','Gu Yue Clan'], ['bai-clan','Bai Clan'], [null,'Other clans']]]
     ],
     gu: [
@@ -216,7 +219,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ['By Recipe', [[null,'Recipes and refinements']]]
     ],
     cultivation: [
-      ['By Stage', [['aperture','Aperture'], ['aptitude-grades','Aptitude grades'], ['primeval-essence','Primeval Essence'], [null,'Immortal Essence'], [null,'Dao Marks'], [null,'Tribulations']]],
+      ['By Stage', [['aperture','Aperture'], ['aptitude-grades','Aptitude grades'], ['primeval-sea','Primeval sea'], ['primeval-essence','Primeval Essence'], [null,'Immortal Essence'], [null,'Dao Marks'], [null,'Tribulations']]],
       ['By Path', [['righteous-path','Righteous Path'], ['demonic-path','Demonic Path'], ['ancestral-path','Ancestral Path'], [null,'Blood, Time, Refinement and other paths']]]
     ],
     'the-legends-of-ren-zu': [
@@ -339,7 +342,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     ['Liquor Worm','liquor-worm'], ['Hope Gu','hope-gu'], ['Strength Gu','strength-gu'], ['Wisdom Gu','wisdom-gu'],
     ['Qing Mao Mountain','qing-mao-mountain'], ['Gu Yue Village','gu-yue-village'],
     ['Gu Yue Clan','gu-yue-clan'], ['Gu Yue Academy','gu-yue-academy'], ['Green Bamboo Wine','green-bamboo-wine'],
-    ['Aperture Opening Ceremony','aperture-opening-ceremony'], ['River of Time','river-of-time']
+    ['Aperture Opening Ceremony','aperture-opening-ceremony'], ['River of Time','river-of-time'], ['primeval sea','primeval-sea'], ['Primeval sea','primeval-sea']
   ].sort(function(a,b){return b[0].length-a[0].length;});
   function proseLinker(slug){
     var seen=Object.create(null), names=WIKI_PROSE_NAMES.filter(function(item){return A[item[1]];});
@@ -513,9 +516,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var groups={};keys.sort(function(a,b){return A[a].t.localeCompare(A[b].t);}).forEach(function(k){var letter=A[k].t.charAt(0).toUpperCase();(groups[letter]=groups[letter]||[]).push(k);});
     var letters=Object.keys(groups).sort();
     return portalTabs('contents')+'<div class="encyclopedia-index"><header class="encyclopedia-intro"><span>THE GU ZHEN REN ENCYCLOPEDIA</span><h2>Explore the Gu world.</h2><p>Characters, Gu, places and ideas from the translation so far.</p><a href="/reader/">Open the reader →</a></header>'
-      +'<section aria-labelledby="index-subjects"><div class="index-heading"><div><small>EXPLORE BY SUBJECT</small><h2 id="index-subjects">Browse the encyclopedia</h2></div></div><div class="index-subjects">'+subjects.map(function(item){return '<a class="index-subject" href="/wiki/'+item[0]+'/"><div class="index-subject-image"><img src="'+item[3]+'" alt="" loading="lazy"><span>'+esc(item[4]==='Artist not credited'||item[4].startsWith('Collection: ')?item[4]:'Art: '+item[4])+'</span></div><strong>'+esc(item[1])+'</strong><small>'+esc(item[2])+' →</small></a>';}).join('')+'</div></section>'
+      +'<p><a href="#browse-categories">Browse all categories ↓</a></p><section aria-labelledby="index-subjects"><div class="index-heading"><div><small>EXPLORE BY SUBJECT</small><h2 id="index-subjects">Browse the encyclopedia</h2></div></div><div class="index-subjects">'+subjects.map(function(item){return '<a class="index-subject" href="/wiki/'+item[0]+'/"><div class="index-subject-image"><img src="'+item[3]+'" alt="" loading="lazy"><span>'+esc(item[4]==='Artist not credited'||item[4].startsWith('Collection: ')?item[4]:'Art: '+item[4])+'</span></div><strong>'+esc(item[1])+'</strong><small>'+esc(item[2])+' →</small></a>';}).join('')+'</div></section>'
       +'<section aria-labelledby="index-featured"><div class="index-heading"><div><small>START HERE</small><h2 id="index-featured">Featured articles</h2></div></div><div class="index-features">'+feature.filter(function(k){return A[k]&&A[k].img;}).map(function(k){var a=A[k];return '<a class="index-feature" href="/wiki/'+k+'/"><img src="'+esc(a.img)+'" alt="" loading="lazy"><div><small>'+esc(a.k)+' · '+esc(a.art||'Artist not credited')+'</small><strong>'+esc(a.t)+'</strong><span>Read article →</span></div></a>';}).join('')+'</div></section>'
       +'<section class="index-directory" aria-labelledby="index-directory-title"><div class="index-heading"><div><small>FIND A PAGE</small><h2 id="index-directory-title">Encyclopedia A–Z</h2></div><span>'+keys.length+' pages</span></div><label for="index-filter">Filter pages by title</label><input type="search" id="index-filter" placeholder="Search the index" autocomplete="off"><p id="index-filter-status" role="status">'+keys.length+' pages</p><nav class="index-alphabet" aria-label="Browse index by letter">'+letters.map(function(c){return '<a href="#index-letter-'+esc(c)+'" data-index-letter="'+esc(c)+'">'+esc(c)+'</a>';}).join('')+'</nav><div class="index-directory-grid">'+letters.map(function(c){return '<section class="index-letter" id="index-letter-'+esc(c)+'"><h3>'+esc(c)+'</h3><ul>'+groups[c].map(function(k){return '<li data-index-title="'+esc(A[k].t.toLowerCase())+'">'+link(k)+'</li>';}).join('')+'</ul></section>';}).join('')+'</div><p id="index-no-results" hidden>No pages match your search.</p></section>'
+      +'<section class="index-directory" id="browse-categories" aria-labelledby="categories-title"><div class="index-heading"><div><small>EXPLORE BY CATEGORY</small><h2 id="categories-title">All categories</h2></div></div><p>Browse subjects grouped by their relationships.</p><div class="index-directory-grid">'+Object.keys(catMembers).sort(function(a,b){return a.localeCompare(b);}).map(function(c){return '<div>'+link(catKey(c),c)+' <small>('+catMembers[c].length+')</small></div>';}).join('')+'</div></section>'
       +'<section class="index-more" aria-labelledby="index-more-title"><div class="index-heading"><div><small>BEYOND THE STORY</small><h2 id="index-more-title">Art & community</h2></div></div><div class="index-more-grid"><a href="/wiki/gallery/"><strong>Artwork gallery →</strong><span>Explore the collection. May contain later-story spoilers.</span></a><a href="/wiki/community/"><strong>Community hub →</strong><span>Meet readers and creators. External spaces may contain spoilers.</span></a></div></section></div>';
   }
   function mountEncyclopediaIndex(){
@@ -556,7 +560,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
 
   function infoboxHTML(a){
-    var rows=(a.ib||[]).map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('');
+    var rows=(a.ib||[]).map(function(r){var label=r[0]==='Primeval sea' && A['primeval-sea'] && a!==A['primeval-sea'] ? '<a class="wiki-prose-link" href="/wiki/primeval-sea/">'+esc(r[0])+'</a>' : esc(r[0]);return '<tr><th>'+label+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('');
     var img=a.img ? '<div class="ib-img"><img src="'+esc(a.img)+'" alt="'+esc(a.artRoute?'Fan artwork related to '+a.t:a.t)+'"><div class="ib-cap">'+(a.artRoute?'<a href="/wiki/gallery-file-'+esc(a.artRoute)+'/">Fan artwork · Collection: '+esc(a.art)+' ↗</a>':'Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.')+'</div></div>' : '';
     return '<aside class="infobox"><div class="ib-name">'+esc(a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
       +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
@@ -834,7 +838,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var a=A[slug]; if(!a) return;
     var t=(a.t||slug)+' | Gu Zhen Ren Encyclopedia | Reverend Insanity';
     document.title=t;
-    var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\s+/g,' ').slice(0,155):'';
+    var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\s+/g,' ').slice(0,155):'';
     var m=document.querySelector('meta[name="description"]'); if(m&&d) m.setAttribute('content',d);
     var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',t);
     var c=document.querySelector('link[rel="canonical"]');

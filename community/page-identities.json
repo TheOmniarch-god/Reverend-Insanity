@@ -178,6 +178,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-category-hidden-inheritances",
+      "canonicalPath": "/wiki/category-hidden-inheritances/",
+      "aliases": []
+    },
+    {
       "id": "wiki-category-indexes",
       "canonicalPath": "/wiki/category-indexes/",
       "aliases": []
@@ -220,6 +225,11 @@
     {
       "id": "wiki-category-portals",
       "canonicalPath": "/wiki/category-portals/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-property",
+      "canonicalPath": "/wiki/category-property/",
       "aliases": []
     },
     {
@@ -340,6 +350,11 @@
     {
       "id": "wiki-flower-wine-monk",
       "canonicalPath": "/wiki/flower-wine-monk/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-flower-wine-monk-treasure",
+      "canonicalPath": "/wiki/flower-wine-monk-treasure/",
       "aliases": []
     },
     {
@@ -505,6 +520,11 @@
     {
       "id": "wiki-primeval-essence",
       "canonicalPath": "/wiki/primeval-essence/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-primeval-sea",
+      "canonicalPath": "/wiki/primeval-sea/",
       "aliases": []
     },
     {
