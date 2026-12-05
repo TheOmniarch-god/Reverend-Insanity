@@ -24,10 +24,17 @@ class ProseParser(HTMLParser):
         self.title = None
         self.in_title = False
         self.poem_depth = None
+        self.note_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         classes = attrs.get('class', '').split()
+        if self.note_depth:
+            self.note_depth += 1
+            return
+        if self.paragraph is not None and tag == 'a' and 'note-ref' in classes:
+            self.note_depth = 1
+            return
         if tag == 'p' and 'ch-title' in classes:
             self.in_title = True
             self.title = ''
@@ -49,6 +56,9 @@ class ProseParser(HTMLParser):
             self.paragraph['html'] += '<br>'
 
     def handle_endtag(self, tag):
+        if self.note_depth:
+            self.note_depth -= 1
+            return
         if self.in_title and tag == 'p':
             self.in_title = False
         if not self.depth:
@@ -66,6 +76,8 @@ class ProseParser(HTMLParser):
             self.depth -= 1
 
     def handle_data(self, data):
+        if self.note_depth:
+            return
         if self.in_title:
             self.title += data
         if self.paragraph is not None:
@@ -80,7 +92,10 @@ def main():
     if not re.fullmatch(r'[0-9a-f]{40}', revision):
         raise SystemExit('Source revision must be a full commit SHA')
     chapters = []
-    for n in range(1, 13):
+    numbers = sorted(int(p.stem.split("-")[1]) for p in directory.glob("chapter-[0-9]*.html") if re.fullmatch(r"chapter-[0-9]+", p.stem))
+    if not numbers or numbers != list(range(1, max(numbers) + 1)):
+        raise SystemExit("Chapter files must form an uninterrupted sequence starting at 1")
+    for n in numbers:
         source = (directory / f'chapter-{n}.html').read_text(encoding='utf8')
         parser = ProseParser()
         parser.feed(source)

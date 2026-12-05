@@ -108,6 +108,16 @@
       "aliases": []
     },
     {
+      "id": "wiki-category-cosmology",
+      "canonicalPath": "/wiki/category-cosmology/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-creatures",
+      "canonicalPath": "/wiki/category-creatures/",
+      "aliases": []
+    },
+    {
       "id": "wiki-category-cultivation",
       "canonicalPath": "/wiki/category-cultivation/",
       "aliases": []
@@ -175,6 +185,11 @@
     {
       "id": "wiki-category-mythic-figures",
       "canonicalPath": "/wiki/category-mythic-figures/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-objects",
+      "canonicalPath": "/wiki/category-objects/",
       "aliases": []
     },
     {
@@ -303,6 +318,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-green-bamboo-wine",
+      "canonicalPath": "/wiki/green-bamboo-wine/",
+      "aliases": []
+    },
+    {
       "id": "wiki-gu-master",
       "canonicalPath": "/wiki/gu-master/",
       "aliases": []
@@ -368,6 +388,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-gu-yue-village-inn",
+      "canonicalPath": "/wiki/gu-yue-village-inn/",
+      "aliases": []
+    },
+    {
       "id": "wiki-gu-yue-zao-xie",
       "canonicalPath": "/wiki/gu-yue-zao-xie/",
       "aliases": []
@@ -388,6 +413,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-jiang-ya",
+      "canonicalPath": "/wiki/jiang-ya/",
+      "aliases": []
+    },
+    {
       "id": "wiki-liquor-worm",
       "canonicalPath": "/wiki/liquor-worm/",
       "aliases": []
@@ -400,6 +430,11 @@
     {
       "id": "wiki-nine-ranks",
       "canonicalPath": "/wiki/nine-ranks/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-predicaments",
+      "canonicalPath": "/wiki/predicaments/",
       "aliases": []
     },
     {
@@ -438,6 +473,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-river-of-time",
+      "canonicalPath": "/wiki/river-of-time/",
+      "aliases": []
+    },
+    {
       "id": "wiki-shen-cui",
       "canonicalPath": "/wiki/shen-cui/",
       "aliases": []
@@ -448,8 +488,23 @@
       "aliases": []
     },
     {
+      "id": "wiki-strength-gu",
+      "canonicalPath": "/wiki/strength-gu/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-vital-gu",
+      "canonicalPath": "/wiki/vital-gu/",
+      "aliases": []
+    },
+    {
       "id": "wiki-volume-1",
       "canonicalPath": "/wiki/volume-1/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-wisdom-gu",
+      "canonicalPath": "/wiki/wisdom-gu/",
       "aliases": []
     }
   ]

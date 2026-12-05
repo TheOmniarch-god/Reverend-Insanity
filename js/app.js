@@ -208,11 +208,11 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ['By Arc', [[null,'Arcs not yet named']]]
     ],
     characters: [
-      ['By Rank', [['fang-yuan','Protagonist: Fang Yuan'], [null,'Venerables'], [null,'Immortal characters'], [null,'Mortal characters']]],
+      ['By Rank', [['fang-yuan','Protagonist: Fang Yuan'], ['jiang-ya','Jiang Ya'], [null,'Venerables'], [null,'Immortal characters'], [null,'Mortal characters']]],
       ['By Clan', [['gu-yue-clan','Gu Yue Clan'], ['bai-clan','Bai Clan'], [null,'Other clans']]]
     ],
     gu: [
-      ['By Kind', [['moonlight-gu','Moonlight Gu'], ['liquor-worm','Liquor Worm'], ['hope-gu','Hope Gu'], [null,'Mortal Gu'], [null,'Immortal Gu']]],
+      ['By Kind', [['moonlight-gu','Moonlight Gu'], ['liquor-worm','Liquor Worm'], ['hope-gu','Hope Gu'], ['strength-gu','Strength Gu'], ['wisdom-gu','Wisdom Gu'], [null,'Mortal Gu'], [null,'Immortal Gu']]],
       ['By Recipe', [[null,'Recipes and refinements']]]
     ],
     cultivation: [
@@ -225,7 +225,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     ],
     locations: [
       ['By Region', [['five-regions','Five Regions'], [null,'Nine Heavens'], [null,'Blessed Lands and Grotto-Heavens']]],
-      ['By Place', [['gu-yue-village','Gu Yue Village'], [null,'Other places']]]
+      ['By Place', [['gu-yue-village','Gu Yue Village'], ['gu-yue-village-inn','Gu Yue Village inn'], [null,'Other places']]]
     ],
     clans: [
       ['By Kind', [['gu-yue-clan','Gu Yue Clan'], ['bai-clan','Bai Clan'], [null,'Super Forces'], [null,'Heavenly Court'], [null,'Shadow Sect'], [null,'Regional alliances']]]
