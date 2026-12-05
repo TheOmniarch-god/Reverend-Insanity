@@ -136,3 +136,13 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - A Gu with a strong will resists refinement. One that has given up is easy to refine. (Ch. 11)
 - The Flower-Wine Monk was a Fifth Revolution Gu Master and a famous demonic-path expert, so his inheritance may hold many primeval stones. (Ch. 11)
 - An ordinary family of three spends no more than one primeval stone a month. (Ch. 11)
+
+
+## Chapter 12: The Fragrance of Green Bamboo Wine, a Gu Master Flaunts His Power (initial notes; coverage audit pending)
+- Fang Yuan worries that, despite more than a week trying to draw out the Liquor Worm, he has not found the Flower-Wine Monk’s treasure (Ch. 12).
+- Six hunters drink at the inn. One addresses another as Younger Brother Zhang; Elder Brother Feng is praised for bringing down a black wild boar alone (Ch. 12).
+- The inn serves Green Bamboo Wine in a jar half the size of an ordinary wine jar, priced at two primeval stones. The waiter says only this inn in the mountain village serves it; the opened jar has a clear, mellow fragrance (Ch. 12).
+- The chapter describes two primeval stones as the living cost of an ordinary household for two months; a black wild boar can be worth half a primeval stone. Hunting can be dangerous (Ch. 12).
+- The village has three wine shops selling mostly ordinary rice and cloudy wine; Fang Yuan bought wine for seven consecutive days in an effort to draw out the Liquor Worm (Ch. 12).
+- Jiang Ya, a tall, thin, pale young Gu Master in dark-blue martial clothes, provokes the hunters and smashes their wine. A bronze plate bearing “One” marks him as a First Revolution Gu Master. Fang Yuan estimates his stage and aptitude from his appearance and primeval essence, and considers it likely he is a logistics Gu Master; these are assessments, not independently established facts (Ch. 12).
+- Jiang Ya’s unnamed female companion intervenes. He warns the hunters against drinking Green Bamboo Wine; Fang Yuan orders a jar, and Jiang Ya changes his manner after sensing Fang Yuan’s primeval essence. Fang Yuan leaves with the wine (Ch. 12).
