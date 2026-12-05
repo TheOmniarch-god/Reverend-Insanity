@@ -73,6 +73,21 @@
       "aliases": []
     },
     {
+      "id": "wiki-bai-village",
+      "canonicalPath": "/wiki/bai-village/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-black-wild-boar",
+      "canonicalPath": "/wiki/black-wild-boar/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-brother-feng",
+      "canonicalPath": "/wiki/brother-feng/",
+      "aliases": []
+    },
+    {
       "id": "wiki-category-authors",
       "canonicalPath": "/wiki/category-authors/",
       "aliases": []
@@ -198,6 +213,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-category-plants",
+      "canonicalPath": "/wiki/category-plants/",
+      "aliases": []
+    },
+    {
       "id": "wiki-category-portals",
       "canonicalPath": "/wiki/category-portals/",
       "aliases": []
@@ -288,6 +308,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-fang-lineage-inheritance",
+      "canonicalPath": "/wiki/fang-lineage-inheritance/",
+      "aliases": []
+    },
+    {
       "id": "wiki-fang-yuan",
       "canonicalPath": "/wiki/fang-yuan/",
       "aliases": []
@@ -295,6 +320,11 @@
     {
       "id": "wiki-fang-zheng",
       "canonicalPath": "/wiki/fang-zheng/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-first-gu-yue-clan-leader",
+      "canonicalPath": "/wiki/first-gu-yue-clan-leader/",
       "aliases": []
     },
     {
@@ -313,6 +343,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-fourth-gu-yue-clan-leader",
+      "canonicalPath": "/wiki/fourth-gu-yue-clan-leader/",
+      "aliases": []
+    },
+    {
       "id": "wiki-granny-shen",
       "canonicalPath": "/wiki/granny-shen/",
       "aliases": []
@@ -323,13 +358,33 @@
       "aliases": []
     },
     {
+      "id": "wiki-gu-chamber",
+      "canonicalPath": "/wiki/gu-chamber/",
+      "aliases": []
+    },
+    {
       "id": "wiki-gu-master",
       "canonicalPath": "/wiki/gu-master/",
       "aliases": []
     },
     {
+      "id": "wiki-gu-refinement",
+      "canonicalPath": "/wiki/gu-refinement/",
+      "aliases": []
+    },
+    {
       "id": "wiki-gu-worm",
       "canonicalPath": "/wiki/gu-worm/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-academy",
+      "canonicalPath": "/wiki/gu-yue-academy/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-aunt",
+      "canonicalPath": "/wiki/gu-yue-aunt/",
       "aliases": []
     },
     {
@@ -355,6 +410,11 @@
     {
       "id": "wiki-gu-yue-clan-leader",
       "canonicalPath": "/wiki/gu-yue-clan-leader/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-gu-yue-clan-leaders-pavilion",
+      "canonicalPath": "/wiki/gu-yue-clan-leaders-pavilion/",
       "aliases": []
     },
     {
@@ -423,6 +483,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-moon-orchid",
+      "canonicalPath": "/wiki/moon-orchid/",
+      "aliases": []
+    },
+    {
       "id": "wiki-moonlight-gu",
       "canonicalPath": "/wiki/moonlight-gu/",
       "aliases": []
@@ -483,6 +548,16 @@
       "aliases": []
     },
     {
+      "id": "wiki-spear-bamboo",
+      "canonicalPath": "/wiki/spear-bamboo/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-spirit-spring",
+      "canonicalPath": "/wiki/spirit-spring/",
+      "aliases": []
+    },
+    {
       "id": "wiki-spring-autumn-cicada",
       "canonicalPath": "/wiki/spring-autumn-cicada/",
       "aliases": []
@@ -490,6 +565,11 @@
     {
       "id": "wiki-strength-gu",
       "canonicalPath": "/wiki/strength-gu/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-ten-great-mystical-gu",
+      "canonicalPath": "/wiki/ten-great-mystical-gu/",
       "aliases": []
     },
     {
@@ -505,6 +585,16 @@
     {
       "id": "wiki-wisdom-gu",
       "canonicalPath": "/wiki/wisdom-gu/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-xiong-village",
+      "canonicalPath": "/wiki/xiong-village/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-younger-brother-zhang",
+      "canonicalPath": "/wiki/younger-brother-zhang/",
       "aliases": []
     }
   ]
