@@ -3766,3 +3766,8 @@ html[data-theme="dark"] .tg-section-divider,html[data-theme="dark"] .home-sectio
 
 /* Share the current artwork directly from its preview information bar. */
 .art-viewer .art-viewer-info .art-viewer-share{float:right;min-height:36px;padding:.4rem .9rem;margin:0 0 .5rem 1rem;font:600 .8rem/1.2 Poppins,sans-serif;color:#f3dfb1;border-color:#a88b52}
+
+/* Wiki-style links remain recognisable in both article sections and guides. */
+.wiki-view a.wiki-prose-link{color:var(--tg-color-link);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.16em}
+.wiki-view a.wiki-prose-link:hover{text-decoration-thickness:.12em}
+html[data-theme="dark"] .wiki-view .lead a.wiki-prose-link,html[data-theme="dark"] .wiki-view .sec-body a.wiki-prose-link{color:var(--tg-color-link)!important}

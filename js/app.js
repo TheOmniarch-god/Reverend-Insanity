@@ -327,6 +327,41 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       fetch('https://www.reddit.com/r/ReverendInsanity/top.json?t='+period+'&limit=15',{credentials:'omit'}).then(function(r){if(!r.ok)throw Error('Reddit unavailable');return r.json();}).then(function(data){var posts=data.data.children.map(function(c){return c.data;}).filter(function(p){return !p.over_18 && typeof p.title==='string' && /^\/r\/ReverendInsanity\/comments\/[a-z0-9]+\//i.test(p.permalink);}).slice(0,5).map(function(p){return {title:p.title,permalink:p.permalink,score:p.score};});if(!posts.length)throw Error('No posts');var stamp=Date.now();try{localStorage.setItem(key,JSON.stringify({stamp:stamp,posts:posts}));}catch(e){}show(posts,stamp);}).catch(fail);
     });
   }
+  // Only unambiguous, editorially reviewed names are linked automatically.
+  // Prefer explicit [[slug|label]] links for contextual terms such as inheritance.
+  var WIKI_PROSE_NAMES = [
+    ['Fang Yuan','fang-yuan'], ['Fang Zheng','fang-zheng'], ['Shen Cui','shen-cui'],
+    ['Matron Shen','granny-shen'], ['Gu Yue Dong Tu','gu-yue-dong-tu'], ['Gu Yue Bo','gu-yue-clan-leader'],
+    ['Gu Yue Shi','gu-yue-shi'], ['Gu Yue Mo Bei','gu-yue-mo-bei'], ['Gu Yue Chi Cheng','gu-yue-chi-cheng'],
+    ['Gu Yue Mo Chen','gu-yue-mo-chen'], ['Gu Yue Chi Lian','gu-yue-chi-lian'], ['Bai Ning Bing','bai-ning-bing'],
+    ['Flower-Wine Monk','flower-wine-monk'], ['Jiang Ya','jiang-ya'], ['Ren Zu','ren-zu'],
+    ['Spring Autumn Cicada','spring-autumn-cicada'], ['Moonlight Gu','moonlight-gu'],
+    ['Liquor Worm','liquor-worm'], ['Hope Gu','hope-gu'], ['Strength Gu','strength-gu'], ['Wisdom Gu','wisdom-gu'],
+    ['Qing Mao Mountain','qing-mao-mountain'], ['Gu Yue Village','gu-yue-village'],
+    ['Gu Yue Clan','gu-yue-clan'], ['Gu Yue Academy','gu-yue-academy'], ['Green Bamboo Wine','green-bamboo-wine'],
+    ['Aperture Opening Ceremony','aperture-opening-ceremony'], ['River of Time','river-of-time']
+  ].sort(function(a,b){return b[0].length-a[0].length;});
+  function proseLinker(slug){
+    var seen=Object.create(null), names=WIKI_PROSE_NAMES.filter(function(item){return A[item[1]];});
+    var escaped=names.map(function(item){return item[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');});
+    var pattern=new RegExp('\\[\\[([a-z0-9-]+)\\|([^\\]\\n]+)\\]\\]|(?:'+escaped.join('|')+')','g');
+    return function(text){
+      text=String(text); var result='', last=0, match;
+      pattern.lastIndex=0;
+      while((match=pattern.exec(text))){
+        var explicit=!!match[1], entry=explicit ? [match[2],match[1]] : names.find(function(item){return item[0]===match[0];});
+        var before=text.charAt(match.index-1), after=text.charAt(pattern.lastIndex);
+        if(!entry || (!explicit && (entry[1]===slug || seen[entry[1]] || /[A-Za-z0-9_]/.test(before) || /[A-Za-z0-9_]/.test(after)))) continue;
+        result+=chapterRefs(text.slice(last,match.index));
+        if(A[entry[1]] && entry[1]!==slug && !seen[entry[1]]){
+          result+='<a class="wiki-prose-link" href="/wiki/'+esc(entry[1])+'/">'+esc(entry[0])+'</a>';
+          seen[entry[1]]=true;
+        } else result+=esc(entry[0]);
+        last=pattern.lastIndex;
+      }
+      return result+chapterRefs(text.slice(last));
+    };
+  }
   function chapterRefs(text){return esc(text).replace(/\b(Chapter|Chp\.?|Ch\.)\s*(\d+)\b/gi,function(match,kind,num){return S.chapters.some(function(c){return c.n===Number(num);})?'<a class="chapter-reference" href="/reader/chapter-'+Number(num)+'/">'+match+'</a>':match;}).replace(/\(Preface\)/g,'(<a class="chapter-reference" href="/reader/preface/">Preface</a>)');}
 
   /* Posts desk: long-read dispatches distinct from wiki/gallery articles.
@@ -661,7 +696,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     document.querySelectorAll('[data-act="talk"]').forEach(function(e){ e.style.display = (A[slug].k==='Index' && !talk) ? 'none' : ''; });
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
-    var html='';
+    var html='', prose=proseLinker(slug);
     if(!talk && isAccountRoute(slug)){articleEl.innerHTML='';sideEl.innerHTML='';retrievedEl.innerHTML='';return true;}
     if(!talk && (slug==='about' || slug==='privacy' || slug==='terms-of-service')){
       articleEl.innerHTML=informationHTML(slug);sideEl.innerHTML='';retrievedEl.innerHTML='';updateInformationNavigation();return true;
@@ -678,11 +713,11 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         html += newsArticleHTML(a);
       } else if(isArt){
         html += infoboxHTML(a);
-        html += '<div class="lead">'+a.b.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</div>';
-        if(Array.isArray(a.sections)) html += a.sections.map(function(section){return '<section class="wiki-article-section"><h2>'+esc(section.title)+'</h2>'+section.paragraphs.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</section>';}).join('');
+        html += '<div class="lead">'+a.b.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</div>';
+        if(Array.isArray(a.sections)) html += a.sections.map(function(section){return '<section class="wiki-article-section"><h2>'+esc(section.title)+'</h2>'+section.paragraphs.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</section>';}).join('');
       } else {
         if(a.img && !a.index) html += '<div class="wiki-fig"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>';
-        if(!lean) html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</div>';
+        if(!lean) html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</div>';
         if(!lean && a.ib&&a.ib.length) html += '<h2 class="sec" id="sec-details"><span class="caret">⌃</span>Details</h2><div class="sec-body"><table class="wiki-table">'+a.ib.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('')+'</table></div>';
       }
       if(a.index && slug==='contents') html += encyclopediaIndex();
@@ -703,15 +738,15 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
           ['Family, resources and ambition','Fang Zheng’s rise changes his position within the household. Meanwhile Fang Yuan confronts the costs of cultivation: aptitude affects his primeval essence, and refining Gu consumes stones he can scarcely spare. He leaves the household and continues his search (Ch. 9, Ch. 10, Ch. 11).'],
           ['An encounter at the inn','Fang Yuan watches Jiang Ya intimidate hunters over Green Bamboo Wine, then orders a jar himself. The encounter reveals the gulf in power between Gu Masters and mortals (Ch. 12).']
         ];
-        html += volumeSections.map(function(x,i){return '<section'+(i===0?' id="volume-story"':'')+'><h2>'+esc(x[0])+'</h2><p>'+chapterRefs(x[1])+'</p></section>';}).join('');
+        html += volumeSections.map(function(x,i){return '<section'+(i===0?' id="volume-story"':'')+'><h2>'+esc(x[0])+'</h2><p>'+prose(x[1])+'</p></section>';}).join('');
         html += '<section id="volume-ideas"><h2>Ideas to follow</h2><p>The opening chapters contrast public expectations with personal ambition: the clan measures promise through aptitude, while Fang Yuan’s long experience shapes a different idea of opportunity. The brothers’ changing treatment also shows how resources and status shape family relationships (Ch. 3, Ch. 6, Ch. 9, Ch. 10).</p></section>'.replace(/Ch\. (\d+)/g,function(m,n){return chapterRefs(m);});
         html += '<section id="volume-chapters"><h2>Chapter by chapter</h2><p>Read each chapter or open its guide for a closer look.</p><div class="volume-chapter-grid">'+S.chapters.map(function(c){return '<div><span>CHAPTER '+esc(c.n)+'</span><strong>'+esc(c.title)+'</strong><div><a href="/reader/chapter-'+c.n+'/">Read →</a><a href="/wiki/chapter-'+c.n+'/">Guide →</a></div></div>';}).join('')+'</div></section></div>';
       }
       var chapterNo=/^chapter-(\d+)$/.exec(slug);
-      if(chapterNo && CHAPTER_SUMMARIES[chapterNo[1]]) html += '<section class="chapter-summary" id="chapter-summary"><h2>Chapter summary</h2><p class="guide-status">Spoilers for this chapter.</p><p>'+chapterRefs(CHAPTER_SUMMARIES[chapterNo[1]])+'</p></section>';
+      if(chapterNo && CHAPTER_SUMMARIES[chapterNo[1]]) html += '<section class="chapter-summary" id="chapter-summary"><h2>Chapter summary</h2><p class="guide-status">Spoilers for this chapter.</p><p>'+prose(CHAPTER_SUMMARIES[chapterNo[1]])+'</p></section>';
       if(!lean && window.renderArticleArtLinks) html += window.renderArticleArtLinks(a);
       if(!lean && a.see&&a.see.length) html += '<h2 class="sec" id="sec-see"><span class="caret">⌃</span>See also</h2><div class="sec-body"><ul class="index-list">'+a.see.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
-      if(a.k==='Category' && a.b&&a.b.length) html += '<div class="category-description">'+a.b.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</div>';
+      if(a.k==='Category' && a.b&&a.b.length) html += '<div class="category-description">'+a.b.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</div>';
       if(a.members&&a.members.length) html += '<h2 class="sec" id="sec-members"><span class="caret">⌃</span>Pages in this category</h2><div class="sec-body">'+letterList(a.members)+'</div>';
     }
     articleEl.innerHTML = html;

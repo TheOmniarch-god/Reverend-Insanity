@@ -12,6 +12,15 @@ assert(A['spring-autumn-cicada'].sections[0].paragraphs.join(' ').includes('spec
 assert.equal(A['granny-shen'].t,'Matron Shen');
 assert(w.document.querySelector('.wiki-article-section h2').textContent==='Before rebirth');
 assert(w.document.querySelector('.wiki-article-section .chapter-reference[href="/reader/chapter-1/"]'));
+for(const [slug,label] of [['liquor-worm','Liquor Worm'],['flower-wine-monk','Flower-Wine Monk'],['qing-mao-mountain','Qing Mao Mountain'],['gu-yue-village','Gu Yue Village'],['fang-lineage-inheritance','the property left by his parents']]){
+ const a=w.document.querySelector('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"] , .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]');
+ assert(a,slug+' inline link');assert.equal(a.textContent,label);assert.equal(w.document.querySelectorAll('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"], .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]').length,1);
+}
+assert(!w.document.querySelector('.lead a.wiki-prose-link[href="/wiki/fang-yuan/"]'),'no self-link');
+assert(!w.document.querySelector('.wiki-article-section').textContent.includes('[['),'no markup leaked');
+assert(w.document.querySelector('.wiki-article-section').textContent.includes('Qing Mao Mountain'));
+assert(w.document.querySelectorAll('.wiki-article-section')[1].textContent.includes('demonstrating Grade A aptitude'));
+
 assert(w.document.querySelector('#wiki-side a[href="#section-before-rebirth"]'),'section appears in the actual contents');
 w.history.replaceState(null,'','/wiki/characters/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('a[href="/wiki/brother-feng"]'),'characters portal lists minor characters');
 w.history.replaceState(null,'','/wiki/shen-cui/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('.infobox .ib-cap a[href="/wiki/gallery-file-art-61977d691e839e4f/"]'),'Shen Cui gallery attribution');
