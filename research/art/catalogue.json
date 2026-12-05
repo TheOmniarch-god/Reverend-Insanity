@@ -147804,6 +147804,38 @@
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
       "classificationEvidence": "Skiddy archive catalog.csv row (X 2128152793689305482). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-451f06831e0ccc0c",
+      "title": "Fang Yuan and Bai Ning Bing 16",
+      "originalFilename": "Fang Yuan and Bai Ning Bing 16.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1cuk97_wlMUpy7CIGBIOiHHZsf_J3boBq",
+      "image": "/assets/collection/art-451f06831e0ccc0c.webp",
+      "thumbnail": "/assets/collection/art-451f06831e0ccc0c-thumb.webp",
+      "dimensions": [
+        1341,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 1 file (sourceId = Drive file ID). Composite post with Arabic captions that stacks two artworks; both panels already exist in the gallery. Imported as a whole per user instruction (no skips). Subjects read from the image.",
+      "creatorCreditBasis": "Unattributed: Volume 1 archive gives no creator; user decision 2026-12-05"
     }
   ],
   "categories": [
