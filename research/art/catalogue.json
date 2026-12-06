@@ -144345,8 +144345,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "visual review: two look-alike figures and a crowd read as Fang Yuan and his double Fang Zheng, matching this artist's existing \"shadow of Fang Yuan\" pieces; attribution is a judgement call flagged to the user, who confirmed it",
-      "creatorCredit": "琼楼魔尊",
-      "creatorCreditBasis": "\"私人稿件\" (private commission) caption and a red seal in the same hand as this artist's other signed work in this batch; the seal itself could not be read with full confidence"
+      "creatorCreditBasis": "Unattributed: no artist name legible in the image (seal or partial caption only); user decision 2026-12-05"
     },
     {
       "id": "art-f7bf72c32b264b1a",
@@ -144539,8 +144538,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "visual review: seal identifies the artist; a giant unnamed beast could not be matched to a named Gu, no source caption",
-      "creatorCredit": "琼楼魔尊",
-      "creatorCreditBasis": "\"琼楼\" seal on the artwork"
+      "creatorCreditBasis": "Unattributed: no artist name legible in the image (seal or partial caption only); user decision 2026-12-05"
     },
     {
       "id": "art-8bdbebc47d942b7f",
@@ -144606,8 +144604,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "visual review: seal identifies the artist; the three panels (a vial of eyes, cutting hair, a bleeding eye by candlelight) read as the Moonlight Gu refinement scene, no source caption",
-      "creatorCredit": "琼楼魔尊",
-      "creatorCreditBasis": "\"琼楼\" seal on the artwork"
+      "creatorCreditBasis": "Unattributed: no artist name legible in the image (seal or partial caption only); user decision 2026-12-05"
     },
     {
       "id": "art-330aaec3fd51c942",
@@ -147804,6 +147801,38 @@
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
       "classificationEvidence": "Skiddy archive catalog.csv row (X 2128152793689305482). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+    },
+    {
+      "id": "art-451f06831e0ccc0c",
+      "title": "Fang Yuan and Bai Ning Bing 16",
+      "originalFilename": "Fang Yuan and Bai Ning Bing 16.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1cuk97_wlMUpy7CIGBIOiHHZsf_J3boBq",
+      "image": "/assets/collection/art-451f06831e0ccc0c.webp",
+      "thumbnail": "/assets/collection/art-451f06831e0ccc0c-thumb.webp",
+      "dimensions": [
+        1341,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 1 file (sourceId = Drive file ID). Composite post with Arabic captions that stacks two artworks; both panels already exist in the gallery. Imported as a whole per user instruction (no skips). Subjects read from the image.",
+      "creatorCreditBasis": "Unattributed: Volume 1 archive gives no creator; user decision 2026-12-05"
     },
     {
       "id": "art-b3006c033e8c92b3",
