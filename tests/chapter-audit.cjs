@@ -25,6 +25,16 @@ for(const id of ['fang-yuan','fang-zheng','gu-yue-shi','gu-yue-mo-bei','gu-yue-c
 for(const id of ['shen-cui','granny-shen','gu-yue-chen-bo','gu-yue-zao-xie','gu-yue-aunt']) assert(!A['category-gu-masters'].members.includes(id),id+' is not assumed a Gu Master');
 assert(A['category-hidden-inheritances'].members.includes('flower-wine-monk-treasure'));
 assert(!A['category-objects'].members.includes('fang-lineage-inheritance'));
+assert(A['category-characters'].subcategories.includes('category-gu-masters'));
+assert(A['category-gu-masters'].cat.includes('Characters'));
+assert(A['category-objects'].subcategories.includes('category-property'));
+assert(A['category-objects'].subcategories.includes('category-hidden-inheritances'));
+assert(A['category-objects'].members.includes('primeval-stones'));
+assert(A['category-concepts'].subcategories.includes('category-cultivation'));
+assert.equal(A['aptitude-grades'].t,'Aptitude');
+assert(A['aptitude-grades'].sections.some(s=>s.title==='Aptitude grades'));
+assert(!JSON.stringify(A['gu-yue-aunt']).includes('the brothers’ parents'));
+
 
 assert(!w.document.querySelector('.wiki-article-section').textContent.includes('[['),'no markup leaked');
 assert(w.document.querySelector('.wiki-article-section').textContent.includes('Qing Mao Mountain'));
@@ -42,6 +52,11 @@ w.history.replaceState(null,'','/wiki/contents/');w.dispatchEvent(new w.Event('r
 assert(w.document.querySelector('#browse-categories a[href="/wiki/category-objects"]'),'objects discoverable');
 assert(w.document.querySelector('#browse-categories a[href="/wiki/category-gu-masters"]'),'Gu Masters discoverable');
 assert(w.document.querySelector('#browse-categories a[href="/wiki/category-hidden-inheritances"]'),'hidden inheritances discoverable');
+assert(w.document.querySelector('.index-subject[href="/wiki/category-objects/"]'),'broader objects tile');
+assert(w.document.querySelector('a[href="/wiki/the-legends-of-ren-zu"]'),'Legends remains indexed');
+w.history.replaceState(null,'','/wiki/category-characters/');w.dispatchEvent(new w.Event('route'));
+assert(w.document.querySelector('#sec-subcategories'),'subcategories displayed');
+assert(w.document.querySelector('a[href="/wiki/category-gu-masters"]'),'Gu Masters nested visibly');
 w.history.replaceState(null,'','/wiki/characters/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('a[href="/wiki/brother-feng"]'),'characters portal lists minor characters');assert(w.document.querySelector('a[href="/wiki/category-gu-masters"]'),'characters portal links Gu Masters');
 w.history.replaceState(null,'','/wiki/shen-cui/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('.infobox .ib-cap a[href="/wiki/gallery-file-art-61977d691e839e4f/"]'),'Shen Cui gallery attribution');
 dom.window.close();console.log('PASS: chapter audit articles, citations, contents, character index and gallery credit');
