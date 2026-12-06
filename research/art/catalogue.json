@@ -147898,6 +147898,670 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "User-supplied artwork; title and Skiddy credit appear on the image; scene identified from text and visual review."
+    },
+    {
+      "id": "art-c3d21e57546c7815",
+      "title": "Corpse Mountain",
+      "originalFilename": "11ybGP_F0tIf4xZeKITyJtzNbtFHau6cM.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "scenes",
+        "locations"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "11ybGP_F0tIf4xZeKITyJtzNbtFHau6cM",
+      "image": "/assets/collection/art-c3d21e57546c7815.webp",
+      "thumbnail": "/assets/collection/art-c3d21e57546c7815-thumb.webp",
+      "dimensions": [
+        1224,
+        608
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-02af861665e47561",
+      "title": "Fang Yuan Besieged",
+      "originalFilename": "12VdQYBiYQmlh4uhOFhaSEOh2W7zq57Vc.webp",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12VdQYBiYQmlh4uhOFhaSEOh2W7zq57Vc",
+      "image": "/assets/collection/art-02af861665e47561.webp",
+      "thumbnail": "/assets/collection/art-02af861665e47561-thumb.webp",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-9912b20d18e20b3e",
+      "title": "Three Kings Inheritance Mountain",
+      "originalFilename": "13l9Wm-TVJG2o8RnLczChWd8GApBgzHmD.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "scenes",
+        "locations"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "13l9Wm-TVJG2o8RnLczChWd8GApBgzHmD",
+      "image": "/assets/collection/art-9912b20d18e20b3e.webp",
+      "thumbnail": "/assets/collection/art-9912b20d18e20b3e-thumb.webp",
+      "dimensions": [
+        1224,
+        670
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-79a87d30bbb24c8b",
+      "title": "Round Gate on the Bamboo Path",
+      "originalFilename": "14eZ_aneZ3FPJztPx7nHzowERytlU_ZfZ.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "scenes",
+        "locations"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "14eZ_aneZ3FPJztPx7nHzowERytlU_ZfZ",
+      "image": "/assets/collection/art-79a87d30bbb24c8b.webp",
+      "thumbnail": "/assets/collection/art-79a87d30bbb24c8b-thumb.webp",
+      "dimensions": [
+        1224,
+        660
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-0f5bb6d5d0d29f0f",
+      "title": "Fang Yuan and Bai Ning Bing in Disguise",
+      "originalFilename": "1A-jgWhrMzSMROFrdu2EROKigrAsZK6JY.webp",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1A-jgWhrMzSMROFrdu2EROKigrAsZK6JY",
+      "image": "/assets/collection/art-0f5bb6d5d0d29f0f.webp",
+      "thumbnail": "/assets/collection/art-0f5bb6d5d0d29f0f-thumb.webp",
+      "dimensions": [
+        1402,
+        1979
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-488b91415da30691",
+      "title": "Eating the Monkey Brain",
+      "originalFilename": "1AmfohDh9W-aTRiJIeHUSYLR8H7y6gAn0.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1AmfohDh9W-aTRiJIeHUSYLR8H7y6gAn0",
+      "image": "/assets/collection/art-488b91415da30691.webp",
+      "thumbnail": "/assets/collection/art-488b91415da30691-thumb.webp",
+      "dimensions": [
+        1440,
+        2560
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-ddf551dcc015fab0",
+      "title": "Bai Ning Bing's Betrayal (ink)",
+      "originalFilename": "1Bt98BBsuaxOObpt2NmL4Exu2ublqqXz5.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Bt98BBsuaxOObpt2NmL4Exu2ublqqXz5",
+      "image": "/assets/collection/art-ddf551dcc015fab0.webp",
+      "thumbnail": "/assets/collection/art-ddf551dcc015fab0-thumb.webp",
+      "dimensions": [
+        1224,
+        1225
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-5de1e1e1e40c224f",
+      "title": "Red-Robed Figure with Seal",
+      "originalFilename": "1DNBfvxIbQp5Xyhb8p61No-cWZMAHkHvJ.webp",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1DNBfvxIbQp5Xyhb8p61No-cWZMAHkHvJ",
+      "image": "/assets/collection/art-5de1e1e1e40c224f.webp",
+      "thumbnail": "/assets/collection/art-5de1e1e1e40c224f-thumb.webp",
+      "dimensions": [
+        1685,
+        3214
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-35af9c9b727c4872",
+      "title": "Teal-Eyed Figure in Ruins",
+      "originalFilename": "1GvuoK77Jlv7OzxuoSHv5GGLGBZZUE3J5.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1GvuoK77Jlv7OzxuoSHv5GGLGBZZUE3J5",
+      "image": "/assets/collection/art-35af9c9b727c4872.webp",
+      "thumbnail": "/assets/collection/art-35af9c9b727c4872-thumb.webp",
+      "dimensions": [
+        1224,
+        603
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-cd969c33d9be63c4",
+      "title": "White-Haired Figure and Black Robe",
+      "originalFilename": "1KBWpOnO0bvUuGOMuHtcVvyKGChJ9ROA-.webp",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1KBWpOnO0bvUuGOMuHtcVvyKGChJ9ROA-",
+      "image": "/assets/collection/art-cd969c33d9be63c4.webp",
+      "thumbnail": "/assets/collection/art-cd969c33d9be63c4-thumb.webp",
+      "dimensions": [
+        5613,
+        11885
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-f824be1a4e1b61ae",
+      "title": "Fang Yuan and Bai Ning Bing Escape",
+      "originalFilename": "1PdzgP7hx_cFHy_FgFMCjqQfXr8-HB0_c.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1PdzgP7hx_cFHy_FgFMCjqQfXr8-HB0_c",
+      "image": "/assets/collection/art-f824be1a4e1b61ae.webp",
+      "thumbnail": "/assets/collection/art-f824be1a4e1b61ae-thumb.webp",
+      "dimensions": [
+        1224,
+        847
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-986e30a90393baa2",
+      "title": "Red-Robed Figure with Spear",
+      "originalFilename": "1SdHENi7hp_g2eOOWqF0V6_DYYGnm3n3j.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1SdHENi7hp_g2eOOWqF0V6_DYYGnm3n3j",
+      "image": "/assets/collection/art-986e30a90393baa2.webp",
+      "thumbnail": "/assets/collection/art-986e30a90393baa2-thumb.webp",
+      "dimensions": [
+        1440,
+        2560
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-5e698ad5816a1608",
+      "title": "Bai Ning Bing's Betrayal (blue)",
+      "originalFilename": "1Yd9dYoG6SAmlRk6TaDDliSUSvvGSx8iS.png",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1Yd9dYoG6SAmlRk6TaDDliSUSvvGSx8iS",
+      "image": "/assets/collection/art-5e698ad5816a1608.webp",
+      "thumbnail": "/assets/collection/art-5e698ad5816a1608-thumb.webp",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-d6cb670b340fbdd2",
+      "title": "Hei Tu and Shang Xin Ci",
+      "originalFilename": "1bdiwrPm_B2Qtvq1owcJwS3MLc36aQSBo.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Shang Xin Ci"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1bdiwrPm_B2Qtvq1owcJwS3MLc36aQSBo",
+      "image": "/assets/collection/art-d6cb670b340fbdd2.webp",
+      "thumbnail": "/assets/collection/art-d6cb670b340fbdd2-thumb.webp",
+      "dimensions": [
+        1224,
+        1601
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-68d60dd1597f8e70",
+      "title": "Fang Yuan with Green Light",
+      "originalFilename": "1cTCQSIsFbGonpPy2VLdyzX91sbqiJovC.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1cTCQSIsFbGonpPy2VLdyzX91sbqiJovC",
+      "image": "/assets/collection/art-68d60dd1597f8e70.webp",
+      "thumbnail": "/assets/collection/art-68d60dd1597f8e70-thumb.webp",
+      "dimensions": [
+        1224,
+        621
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-bbcacf4f595e725f",
+      "title": "Burning Path",
+      "originalFilename": "1fpyIMSGRxCMhPAL4NSSr2WDb6YeGy26a.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1fpyIMSGRxCMhPAL4NSSr2WDb6YeGy26a",
+      "image": "/assets/collection/art-bbcacf4f595e725f.webp",
+      "thumbnail": "/assets/collection/art-bbcacf4f595e725f-thumb.webp",
+      "dimensions": [
+        1224,
+        609
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-c7d7e05fb485e8a2",
+      "title": "Bamboo Path with Two Figures",
+      "originalFilename": "1h-HhBQ6MDF5b86ViOpP31Xrss6dqV0uS.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "scenes",
+        "locations"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1h-HhBQ6MDF5b86ViOpP31Xrss6dqV0uS",
+      "image": "/assets/collection/art-c7d7e05fb485e8a2.webp",
+      "thumbnail": "/assets/collection/art-c7d7e05fb485e8a2-thumb.webp",
+      "dimensions": [
+        1224,
+        672
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-c479b4c37eae2efb",
+      "title": "Fire and Green Bridge",
+      "originalFilename": "1jH1GaQb_ny_s-mgzVNg6SvXJ9e8ys1sg.webp",
+      "artist": "artist-257",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1jH1GaQb_ny_s-mgzVNg6SvXJ9e8ys1sg",
+      "image": "/assets/collection/art-c479b4c37eae2efb.webp",
+      "thumbnail": "/assets/collection/art-c479b4c37eae2efb-thumb.webp",
+      "dimensions": [
+        2160,
+        2880
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-03aca5f29592e98b",
+      "title": "Ti Ru Nan Rescues Ti Bai Xiu",
+      "originalFilename": "1j1AIqihpwNCknNPElxKN8ON3_27Hyq4Y.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1j1AIqihpwNCknNPElxKN8ON3_27Hyq4Y",
+      "image": "/assets/collection/art-03aca5f29592e98b.webp",
+      "thumbnail": "/assets/collection/art-03aca5f29592e98b-thumb.webp",
+      "dimensions": [
+        1224,
+        605
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-3f79327095563abf",
+      "title": "Two Figures Embracing",
+      "originalFilename": "1qIOaIreRDmASWeeZ0wf27Vh7lBv9SvRR.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1qIOaIreRDmASWeeZ0wf27Vh7lBv9SvRR",
+      "image": "/assets/collection/art-3f79327095563abf.webp",
+      "thumbnail": "/assets/collection/art-3f79327095563abf-thumb.webp",
+      "dimensions": [
+        1224,
+        601
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-b5dc679263c63a75",
+      "title": "The Footless Bird (second)",
+      "originalFilename": "1sc3IxCTKuFWR5Vq07W43rgAryG4RFrTQ.png",
+      "artist": "artist-257",
+      "categories": [
+        "characters",
+        "beasts"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1sc3IxCTKuFWR5Vq07W43rgAryG4RFrTQ",
+      "image": "/assets/collection/art-b5dc679263c63a75.webp",
+      "thumbnail": "/assets/collection/art-b5dc679263c63a75-thumb.webp",
+      "dimensions": [
+        2158,
+        1224
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-a82507731e2d2eea",
+      "title": "Shang Xin Ci in the Caravan",
+      "originalFilename": "1xEsaR_GcFF9I1cys--qCzGmEAbCS2Q-F.jpg",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Shang Xin Ci"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1xEsaR_GcFF9I1cys--qCzGmEAbCS2Q-F",
+      "image": "/assets/collection/art-a82507731e2d2eea.webp",
+      "thumbnail": "/assets/collection/art-a82507731e2d2eea-thumb.webp",
+      "dimensions": [
+        1224,
+        679
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
     }
   ],
   "categories": [
