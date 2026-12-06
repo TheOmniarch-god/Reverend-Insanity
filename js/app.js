@@ -29,18 +29,18 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   /* spoiler-free narrator briefs, one per typeset chapter; the bench adds new entries as chapters are typeset */
   var BRIEFS = {
-    1: "Before the first page turns, the narrator sets you on a mountaintop where a standoff has reached its height. The voice is cold and sure of itself, and it does not explain itself yet. Then the scene moves to the Gu Yue clan on Qing Mao Mountain, where the Aperture Opening Ceremony is approaching and every family is watching who will be chosen.",
-    2: "The narrator now slows and turns the story back on itself. Expect the ground to shift: this chapter asks you to watch a familiar figure begin again, and it offers very little explanation at first. Read it for the questions it raises rather than the answers it withholds.",
-    3: "A chapter of blunt, sharp exchanges. The narrator leans into the everyday friction of the clan and the people who live inside it. Read it for the voices and the tempers, and let the consequences arrive on their own.",
-    4: "The clan and its protagonist are named aloud, placing you firmly inside the Gu Yue household and its daily rhythm. The narrator treats the ordinary as important here, because the chapter is building the ground that later events will stand on.",
-    5: "This chapter reaches back to the myth of Ren Zu. Its title names an ancestral tradition of Gu, and the narrator invites you to read it as the deep foundation beneath the story rather than a detour from it.",
-    6: "A chapter that looks ahead. Its title is a promise about what is to come, and the narrator asks you to hold on to the uncertainty it creates. Pay attention to who is planning and who is only reacting.",
-    7: "The chapter introduces the idea of ranks and the inheritances passed down among masters. Watch how a legacy is set up and how the ranking system frames every ambition in the volume. The narrator treats the rules here as the rules the characters live by.",
-    11: "The title is a warning about a lure: something that looks like a gift may be the bait. The narrator keeps the details close, so watch who offers help, and what each offer quietly asks in return.",
-    12: "At the inn, a costly jar of wine draws attention and tempers flare. Watch how status shapes the encounter, and how Fang Yuan responds.",
-    8: "A chapter about change, and about the people who remain. The narrator asks you to read the quiet moments as closely as the dramatic ones, because the shifts here are gradual and easy to miss.",
-    9: "The title gives the tone away: relationships are pulling apart. The narrator keeps the focus on the spaces between characters, so read the silences and the distances as closely as the lines they speak.",
-    10: "The title is a warning in itself: heaven does not behave predictably, and refining Gu is hard work that costs something at every step. The narrator asks you to watch what each choice demands, and to read the effort as closely as the outcome that the chapter lets you guess at."
+    1:'Fang Yuan faces a siege as the Gu Yue Clan prepares for the Aperture Opening Ceremony (Ch. 1).',
+    2:'Fang Yuan considers his situation, his memories and the family that raised him (Ch. 2).',
+    3:'On the morning of the ceremony, Fang Yuan encounters Shen Cui and Fang Zheng in their uncle and aunt’s household (Ch. 3).',
+    4:'The Gu Yue Clan gathers its fifteen-year-olds for the Aperture Opening Ceremony (Ch. 4).',
+    5:'The ceremony continues alongside a legend of Ren Zu and the Gu he encounters (Ch. 5).',
+    6:'The Gu Yue elders respond to the results of the brothers’ aptitude tests (Ch. 6).',
+    7:'At the academy, Gu Yue Shi teaches the students about cultivation and recounts the clan’s story of the Flower-Wine Monk (Ch. 7).',
+    8:'Academy students enter the Gu chamber to choose their first Gu (Ch. 8).',
+    9:'Gu Yue Dong Tu and his wife discuss the future of their nephews, Fang Yuan and Fang Zheng (Ch. 9).',
+    10:'Rain interrupts Fang Yuan’s search as he begins the work of refining a Gu (Ch. 10).',
+    11:'Shen Cui visits Fang Yuan, who later goes to the Gu Yue Village inn (Ch. 11).',
+    12:'At the inn, an encounter over Green Bamboo Wine reveals tensions between a Gu Master and a group of hunters (Ch. 12).'
   };
   // Chapter-by-chapter notes are confined to the sourced translation available here.
   var CHAPTER_SUMMARIES = {
@@ -52,7 +52,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     6:'The elders react with disappointment to Fang Yuan’s Grade C aptitude. Fang Zheng, long overshadowed by his brother, reaches Grade A instead, and the clan’s leading figures compete to claim and nurture him (Ch. 6).',
     7:'At the academy the elder introduces the nine revolutions of Gu Masters and recounts the clan’s version of the Flower-Wine Monk’s story. Fang Yuan searches for the Liquor Worm associated with the Monk’s hidden inheritance; the students are then tasked with choosing and refining their vital Gu (Ch. 7).',
     8:'The students visit the Gu chamber to select their first Gu. Fang Yuan continues spending on wine for his search while Fang Zheng adjusts to his new status and struggles with the changing balance between the brothers (Ch. 8).',
-    9:'Their aunt and uncle favour Fang Zheng, giving him resources and drawing him closer to the household. Their conversation reveals their concern over the brothers’ inheritance, while Fang Yuan’s distance from the family grows (Ch. 9).',
+    9:'Gu Yue Dong Tu and his wife favour their nephew Fang Zheng, giving him resources and drawing him closer to the household. Their conversation reveals their concern over the inheritance left by Fang Yuan and Fang Zheng’s parents, while Fang Yuan’s distance from the family grows (Ch. 9).',
     10:'With his search delayed by rain, Fang Yuan begins refining the Moonlight Gu. The effort shows how aptitude and primeval stones affect refinement: his Grade C reserves and limited money put him at a disadvantage in the academy’s contest. Shen Cui arrives at his door as the rain eases (Ch. 10).',
     11:'Fang Yuan recognises Shen Cui’s visit as a trap and confronts her before leaving the household. At the inn he weighs the cost of refining Gu against his dwindling stones and decides to continue searching for the Liquor Worm and the Flower-Wine Monk’s inheritance (Ch. 11).',
     12:'At the inn, a Gu Master named Jiang Ya humiliates a group of hunters over an expensive jar of Green Bamboo Wine. Fang Yuan orders the same wine despite Jiang Ya’s warning, revealing his own status before leaving with the jar (Ch. 12).'
@@ -82,7 +82,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Men': 'Men are the humans of the Gu world. Ren Zu is called the first human (Ch. 5), and the people of the story are gathered here.',
     'Gu Yue Clan': 'The Gu Yue clan is the family into which the protagonist is born; its members are gathered here.',
     'Gu Masters': 'Characters identified as Gu Masters in the chapters covered by the encyclopedia.',
-    'Objects': 'Objects and materials documented in the encyclopedia.',
+    'Objects': 'Physical objects, materials and collections of property documented in the encyclopedia.',
     'Property': 'Property and estates documented in the encyclopedia.',
     'Hidden inheritances': 'Concealed legacies and treasures documented in the encyclopedia.',
     'Demonic Path': 'The Demonic Path is the road the protagonist walks without compromise.',
@@ -117,11 +117,22 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   Object.keys(A).forEach(function(k){
     (A[k].cat||[]).forEach(function(c){ (catMembers[c] = catMembers[c] || []).push(k); });
   });
+  // Explicit taxonomy: parents describe category relationships, not inherited
+  // article membership. Direct pages and subcategories are shown separately.
+  var CATEGORY_PARENTS = {
+    'Gu Masters':['Characters'],
+    'Property':['Objects'],
+    'Hidden inheritances':['Objects'],
+    'Cultivation':['Concepts'],
+    'Cosmology':['Concepts']
+  };
   Object.keys(catMembers).forEach(function(c){
     var key = catKey(c), mem = catMembers[c].filter(function(k){ return k !== key; });
     var desc = CATDESC[c] || ('Pages filed under '+c+'.');
+    var parents=(CATEGORY_PARENTS[c]||[]).filter(function(parent){return !!catMembers[parent];});
+    var children=Object.keys(CATEGORY_PARENTS).filter(function(child){return catMembers[child] && CATEGORY_PARENTS[child].indexOf(c)>=0;}).map(catKey);
     A[key] = { t:'Category: '+c, k:'Category', b:[desc],
-      ib:[['Pages', String(mem.length)], ['Name', c]], members: mem, see: [], cat: [] };
+      ib:[['Pages', String(mem.length)], ['Name', c]], members: mem, subcategories:children, see: [], cat: parents };
   });
 
   // Private account tools have their own route, not a popover.
@@ -219,7 +230,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ['By Recipe', [[null,'Recipes and refinements']]]
     ],
     cultivation: [
-      ['By Stage', [['aperture','Aperture'], ['aptitude-grades','Aptitude grades'], ['primeval-sea','Primeval sea'], ['primeval-essence','Primeval Essence'], [null,'Immortal Essence'], [null,'Dao Marks'], [null,'Tribulations']]],
+      ['By Stage', [['aperture','Aperture'], ['aptitude-grades','Aptitude'], ['primeval-sea','Primeval sea'], ['primeval-essence','Primeval Essence'], [null,'Immortal Essence'], [null,'Dao Marks'], [null,'Tribulations']]],
       ['By Path', [['righteous-path','Righteous Path'], ['demonic-path','Demonic Path'], ['ancestral-path','Ancestral Path'], [null,'Blood, Time, Refinement and other paths']]]
     ],
     'the-legends-of-ren-zu': [
@@ -342,7 +353,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     ['Liquor Worm','liquor-worm'], ['Hope Gu','hope-gu'], ['Strength Gu','strength-gu'], ['Wisdom Gu','wisdom-gu'],
     ['Qing Mao Mountain','qing-mao-mountain'], ['Gu Yue Village','gu-yue-village'],
     ['Gu Yue Clan','gu-yue-clan'], ['Gu Yue Academy','gu-yue-academy'], ['Green Bamboo Wine','green-bamboo-wine'],
-    ['Aperture Opening Ceremony','aperture-opening-ceremony'], ['River of Time','river-of-time'], ['primeval sea','primeval-sea'], ['Primeval sea','primeval-sea']
+    ['Aperture Opening Ceremony','aperture-opening-ceremony'], ['River of Time','river-of-time'], ['primeval sea','primeval-sea'], ['Primeval sea','primeval-sea'], ['primeval essence','primeval-essence'], ['Primeval essence','primeval-essence'], ['primeval stones','primeval-stones'], ['Primeval stones','primeval-stones'], ['aperture','aperture'], ['Aperture','aperture'], ['aptitude','aptitude-grades'], ['Aptitude','aptitude-grades']
   ].sort(function(a,b){return b[0].length-a[0].length;});
   function proseLinker(slug){
     var seen=Object.create(null), names=WIKI_PROSE_NAMES.filter(function(item){return A[item[1]];});
@@ -506,7 +517,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ['cultivation','Cultivation','Ranks, apertures and paths','/assets/inline/tile-cultivation.webp','Artist not credited'],
       ['locations','Locations & World','Places of the story','/assets/inline/qing-mao-mountain.webp','Artist not credited'],
       ['clans','Factions & Clans','Clans and paths','/assets/inline/tile-clans.webp','Artist not credited'],
-      ['the-legends-of-ren-zu','Legends of Ren Zu','The ancestral stories','/assets/inline/art-ren-zu.webp','mc人祖'],
+      ['category-objects','Objects & possessions','Materials, property and treasures',null,null],
       ['glossary','Glossary','Terms and ideas','/assets/collection/art-f05e207e90cde76b-thumb.webp','Collection: mc人祖'],
       ['chapters','Chapters','Guides to the story','/assets/inline/ri-cover.jpg','Artist not credited']
     ];
@@ -516,7 +527,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var groups={};keys.sort(function(a,b){return A[a].t.localeCompare(A[b].t);}).forEach(function(k){var letter=A[k].t.charAt(0).toUpperCase();(groups[letter]=groups[letter]||[]).push(k);});
     var letters=Object.keys(groups).sort();
     return portalTabs('contents')+'<div class="encyclopedia-index"><header class="encyclopedia-intro"><span>THE GU ZHEN REN ENCYCLOPEDIA</span><h2>Explore the Gu world.</h2><p>Characters, Gu, places and ideas from the translation so far.</p><a href="/reader/">Open the reader →</a></header>'
-      +'<p><a href="#browse-categories">Browse all categories ↓</a></p><section aria-labelledby="index-subjects"><div class="index-heading"><div><small>EXPLORE BY SUBJECT</small><h2 id="index-subjects">Browse the encyclopedia</h2></div></div><div class="index-subjects">'+subjects.map(function(item){return '<a class="index-subject" href="/wiki/'+item[0]+'/"><div class="index-subject-image"><img src="'+item[3]+'" alt="" loading="lazy"><span>'+esc(item[4]==='Artist not credited'||item[4].startsWith('Collection: ')?item[4]:'Art: '+item[4])+'</span></div><strong>'+esc(item[1])+'</strong><small>'+esc(item[2])+' →</small></a>';}).join('')+'</div></section>'
+      +'<p><a href="#browse-categories">Browse all categories ↓</a></p><section aria-labelledby="index-subjects"><div class="index-heading"><div><small>EXPLORE BY SUBJECT</small><h2 id="index-subjects">Browse the encyclopedia</h2></div></div><div class="index-subjects">'+subjects.map(function(item){return '<a class="index-subject" href="/wiki/'+item[0]+'/"><div class="index-subject-image">'+(item[3]?'<img src="'+item[3]+'" alt="" loading="lazy"><span>'+esc(item[4]==='Artist not credited'||item[4].startsWith('Collection: ')?item[4]:'Art: '+item[4])+'</span>':'<div class="index-subject-symbol" aria-hidden="true">✦</div>')+'</div><strong>'+esc(item[1])+'</strong><small>'+esc(item[2])+' →</small></a>';}).join('')+'</div></section>'
       +'<section aria-labelledby="index-featured"><div class="index-heading"><div><small>START HERE</small><h2 id="index-featured">Featured articles</h2></div></div><div class="index-features">'+feature.filter(function(k){return A[k]&&A[k].img;}).map(function(k){var a=A[k];return '<a class="index-feature" href="/wiki/'+k+'/"><img src="'+esc(a.img)+'" alt="" loading="lazy"><div><small>'+esc(a.k)+' · '+esc(a.art||'Artist not credited')+'</small><strong>'+esc(a.t)+'</strong><span>Read article →</span></div></a>';}).join('')+'</div></section>'
       +'<section class="index-directory" aria-labelledby="index-directory-title"><div class="index-heading"><div><small>FIND A PAGE</small><h2 id="index-directory-title">Encyclopedia A–Z</h2></div><span>'+keys.length+' pages</span></div><label for="index-filter">Filter pages by title</label><input type="search" id="index-filter" placeholder="Search the index" autocomplete="off"><p id="index-filter-status" role="status">'+keys.length+' pages</p><nav class="index-alphabet" aria-label="Browse index by letter">'+letters.map(function(c){return '<a href="#index-letter-'+esc(c)+'" data-index-letter="'+esc(c)+'">'+esc(c)+'</a>';}).join('')+'</nav><div class="index-directory-grid">'+letters.map(function(c){return '<section class="index-letter" id="index-letter-'+esc(c)+'"><h3>'+esc(c)+'</h3><ul>'+groups[c].map(function(k){return '<li data-index-title="'+esc(A[k].t.toLowerCase())+'">'+link(k)+'</li>';}).join('')+'</ul></section>';}).join('')+'</div><p id="index-no-results" hidden>No pages match your search.</p></section>'
       +'<section class="index-directory" id="browse-categories" aria-labelledby="categories-title"><div class="index-heading"><div><small>EXPLORE BY CATEGORY</small><h2 id="categories-title">All categories</h2></div></div><p>Browse subjects grouped by their relationships.</p><div class="index-directory-grid">'+Object.keys(catMembers).sort(function(a,b){return a.localeCompare(b);}).map(function(c){return '<div>'+link(catKey(c),c)+' <small>('+catMembers[c].length+')</small></div>';}).join('')+'</div></section>'
@@ -751,6 +762,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(!lean && window.renderArticleArtLinks) html += window.renderArticleArtLinks(a);
       if(!lean && a.see&&a.see.length) html += '<h2 class="sec" id="sec-see"><span class="caret">⌃</span>See also</h2><div class="sec-body"><ul class="index-list">'+a.see.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
       if(a.k==='Category' && a.b&&a.b.length) html += '<div class="category-description">'+a.b.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</div>';
+      if(a.subcategories&&a.subcategories.length) html += '<h2 class="sec" id="sec-subcategories"><span class="caret">⌃</span>Subcategories</h2><div class="sec-body">'+letterList(a.subcategories)+'</div>';
       if(a.members&&a.members.length) html += '<h2 class="sec" id="sec-members"><span class="caret">⌃</span>Pages in this category</h2><div class="sec-body">'+letterList(a.members)+'</div>';
     }
     articleEl.innerHTML = html;
@@ -908,6 +920,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var a=A[k]||{}, parts=[];
     (a.b||[]).forEach(function(x){ parts.push(String(x)); });
     (a.ib||[]).forEach(function(r){ parts.push(r.join(' ')); });
+    (a.sections||[]).forEach(function(section){ parts.push(section.title); (section.paragraphs||[]).forEach(function(p){parts.push(p);}); });
     return parts.join(' ').toLowerCase();
   }
   function findHits(q){
