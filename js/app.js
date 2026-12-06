@@ -29,18 +29,18 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   /* spoiler-free narrator briefs, one per typeset chapter; the bench adds new entries as chapters are typeset */
   var BRIEFS = {
-    1: "Before the first page turns, the narrator sets you on a mountaintop where a standoff has reached its height. The voice is cold and sure of itself, and it does not explain itself yet. Then the scene moves to the Gu Yue clan on Qing Mao Mountain, where the Aperture Opening Ceremony is approaching and every family is watching who will be chosen.",
-    2: "The narrator now slows and turns the story back on itself. Expect the ground to shift: this chapter asks you to watch a familiar figure begin again, and it offers very little explanation at first. Read it for the questions it raises rather than the answers it withholds.",
-    3: "A chapter of blunt, sharp exchanges. The narrator leans into the everyday friction of the clan and the people who live inside it. Read it for the voices and the tempers, and let the consequences arrive on their own.",
-    4: "The clan and its protagonist are named aloud, placing you firmly inside the Gu Yue household and its daily rhythm. The narrator treats the ordinary as important here, because the chapter is building the ground that later events will stand on.",
-    5: "This chapter reaches back to the myth of Ren Zu. Its title names an ancestral tradition of Gu, and the narrator invites you to read it as the deep foundation beneath the story rather than a detour from it.",
-    6: "A chapter that looks ahead. Its title is a promise about what is to come, and the narrator asks you to hold on to the uncertainty it creates. Pay attention to who is planning and who is only reacting.",
-    7: "The chapter introduces the idea of ranks and the inheritances passed down among masters. Watch how a legacy is set up and how the ranking system frames every ambition in the volume. The narrator treats the rules here as the rules the characters live by.",
-    11: "The title is a warning about a lure: something that looks like a gift may be the bait. The narrator keeps the details close, so watch who offers help, and what each offer quietly asks in return.",
-    12: "At the inn, a costly jar of wine draws attention and tempers flare. Watch how status shapes the encounter, and how Fang Yuan responds.",
-    8: "A chapter about change, and about the people who remain. The narrator asks you to read the quiet moments as closely as the dramatic ones, because the shifts here are gradual and easy to miss.",
-    9: "The title gives the tone away: relationships are pulling apart. The narrator keeps the focus on the spaces between characters, so read the silences and the distances as closely as the lines they speak.",
-    10: "The title is a warning in itself: heaven does not behave predictably, and refining Gu is hard work that costs something at every step. The narrator asks you to watch what each choice demands, and to read the effort as closely as the outcome that the chapter lets you guess at."
+    1:'Fang Yuan faces a siege as the Gu Yue Clan prepares for the Aperture Opening Ceremony (Ch. 1).',
+    2:'Fang Yuan considers his situation, his memories and the family that raised him (Ch. 2).',
+    3:'On the morning of the ceremony, Fang Yuan encounters Shen Cui and Fang Zheng in their uncle and aunt’s household (Ch. 3).',
+    4:'The Gu Yue Clan gathers its fifteen-year-olds for the Aperture Opening Ceremony (Ch. 4).',
+    5:'The ceremony continues alongside a legend of Ren Zu and the Gu he encounters (Ch. 5).',
+    6:'The Gu Yue elders respond to the results of the brothers’ aptitude tests (Ch. 6).',
+    7:'At the academy, Gu Yue Shi teaches the students about cultivation and recounts the clan’s story of the Flower-Wine Monk (Ch. 7).',
+    8:'Academy students enter the Gu chamber to choose their first Gu (Ch. 8).',
+    9:'Gu Yue Dong Tu and his wife discuss the future of their nephews, Fang Yuan and Fang Zheng (Ch. 9).',
+    10:'Rain interrupts Fang Yuan’s search as he begins the work of refining a Gu (Ch. 10).',
+    11:'Shen Cui visits Fang Yuan, who later goes to the Gu Yue Village inn (Ch. 11).',
+    12:'At the inn, an encounter over Green Bamboo Wine reveals tensions between a Gu Master and a group of hunters (Ch. 12).'
   };
   // Chapter-by-chapter notes are confined to the sourced translation available here.
   var CHAPTER_SUMMARIES = {
@@ -52,7 +52,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     6:'The elders react with disappointment to Fang Yuan’s Grade C aptitude. Fang Zheng, long overshadowed by his brother, reaches Grade A instead, and the clan’s leading figures compete to claim and nurture him (Ch. 6).',
     7:'At the academy the elder introduces the nine revolutions of Gu Masters and recounts the clan’s version of the Flower-Wine Monk’s story. Fang Yuan searches for the Liquor Worm associated with the Monk’s hidden inheritance; the students are then tasked with choosing and refining their vital Gu (Ch. 7).',
     8:'The students visit the Gu chamber to select their first Gu. Fang Yuan continues spending on wine for his search while Fang Zheng adjusts to his new status and struggles with the changing balance between the brothers (Ch. 8).',
-    9:'Their aunt and uncle favour Fang Zheng, giving him resources and drawing him closer to the household. Their conversation reveals their concern over the brothers’ inheritance, while Fang Yuan’s distance from the family grows (Ch. 9).',
+    9:'Gu Yue Dong Tu and his wife favour their nephew Fang Zheng, giving him resources and drawing him closer to the household. Their conversation reveals their concern over the inheritance left by Fang Yuan and Fang Zheng’s parents, while Fang Yuan’s distance from the family grows (Ch. 9).',
     10:'With his search delayed by rain, Fang Yuan begins refining the Moonlight Gu. The effort shows how aptitude and primeval stones affect refinement: his Grade C reserves and limited money put him at a disadvantage in the academy’s contest. Shen Cui arrives at his door as the rain eases (Ch. 10).',
     11:'Fang Yuan recognises Shen Cui’s visit as a trap and confronts her before leaving the household. At the inn he weighs the cost of refining Gu against his dwindling stones and decides to continue searching for the Liquor Worm and the Flower-Wine Monk’s inheritance (Ch. 11).',
     12:'At the inn, a Gu Master named Jiang Ya humiliates a group of hunters over an expensive jar of Green Bamboo Wine. Fang Yuan orders the same wine despite Jiang Ya’s warning, revealing his own status before leaving with the jar (Ch. 12).'
@@ -76,12 +76,31 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Gu': 'Gu are the true essence of heaven and earth, refined, cultivated and used by Gu Masters. Articles here cover individual Gu and how they are used.',
     'Legendary': 'Legendary Gu are the rarest and most storied Gu of the novel, whose names carry weight across the world.',
     'Myth': 'Myth gathers the legends, mythic figures and parables of the Gu world, including the companion scripture The Legends of Ren Zu.',
-    'Concepts': 'Concepts are the ideas the story relies on: principles, systems and terms of the Gu world.',
+    'Concepts': 'Abstract ideas and systems in the story. This is a cross-cutting classification, not a glossary or a catch-all for every subject; cultivation is one of its branches.',
     'Cultivation': 'Cultivation covers the ranks, methods and paths by which Gu Masters grow in power.',
     'Characters': 'Characters are the people of the story: protagonists, clan members, masters and others.',
-    'Men': 'Men are the humans of the Gu world. Ren Zu is called the first human (Ch. 5), and the people of the story are gathered here.',
-    'Gu Yue Clan': 'The Gu Yue clan is the family into which the protagonist is born; its members are gathered here.',
-    'Gu Masters': 'Gu Masters are the practitioners of Gu, with their ranks, lineages and deeds.',
+    'Men': 'Male characters identified in the story. This is not a category for all humans.',
+    'Gu Yue Clan': 'Characters identified with the Gu Yue Clan. Household service or marriage alone does not establish clan membership.',
+    'Gu Masters': 'Characters identified as Gu Masters in the chapters covered by the encyclopedia.',
+    'Objects': 'Physical objects and collections of property, including food and drink, possessions and treasures. Resources and inheritances overlap with this category but are not always physical objects.',
+    'Materials and resources': 'Materials and resources documented in the translation, whether or not they are ordinary manufactured objects.',
+    'Inheritances': 'Legacies and property passed on or left for discovery, including hidden inheritances. An inheritance may contain more than physical objects.',
+    'Treasures': 'Individual treasures and caches, distinct from the general idea of an inheritance.',
+    'Food and drink': 'Foods and drinks documented in the story.',
+    'Organizations': 'Clans, factions and other organised groups in the story.',
+    'Living world': 'Plants and creatures of the story. Gu and people have their own main categories.',
+    'Creatures': 'Animals and other creatures documented in the story, separate from Gu.',
+    'Plants': 'Plants documented in the story.',
+    'Cultivation anatomy': 'Apertures, primeval essence and related foundations of cultivation.',
+    'Cultivation practices': 'Practices used in cultivation, including the refinement of Gu.',
+    'Cultivation ranks': 'The ranks and stages described in the translation.',
+    'Social paths': 'Broad social paths described in the story, distinct from named organizations or specialized cultivation disciplines.',
+    'Buildings and institutions': 'Buildings and institutions documented as places in the story.',
+    'Settlements': 'Villages and other settlements documented in the story.',
+    'Natural places': 'Mountains, fields, springs and other natural places.',
+    'Mythic figures': 'Figures appearing in the legends of the Gu world.',
+    'Property': 'Property and estates documented in the encyclopedia.',
+    'Hidden inheritances': 'Concealed legacies documented in the encyclopedia; individual caches may also be categorised as treasures.',
     'Demonic Path': 'The Demonic Path is the road the protagonist walks without compromise.',
     'Bai Clan': 'The Bai clan is one of the clans of the Gu world, with its own members and history.',
     'Locations': 'Locations are the places of the Gu world, from clan lands to regions, mountains and cosmic realms.',
@@ -106,19 +125,66 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Rites': 'Rites are the ceremonies and rituals of the Gu world.',
     'Chapters': 'Chapters lists the chapters typeset so far, in order, with the translator’s titles.'
   };
-  /* Every person named so far is a human of the Gu world (see chapter notes). Other races get their own categories only once the translation names them. */
-  ['fang-yuan','fang-zheng','shen-cui','granny-shen','bai-ning-bing','ren-zu'].forEach(function(k){
-    if(A[k] && A[k].cat && A[k].cat.indexOf('Men')<0) A[k].cat.push('Men');
-  });
-  var catMembers = {};
+  // Membership is evidence-based and independent of the category tree.
+  // Keep broad direct memberships for legacy portals; add precise categories
+  // only where the opening translation supports them.
+  var CATEGORY_ADDITIONS = {
+    'Cultivation anatomy':['aperture','primeval-sea','primeval-essence','aptitude-grades'],
+    'Cultivation practices':['gu-refinement'],
+    'Cultivation ranks':['nine-ranks'],
+    'Materials and resources':['primeval-stones','moon-orchid'],
+    'Social paths':['righteous-path','demonic-path'],
+    'Food and drink':['green-bamboo-wine'],
+    'Inheritances':['hidden-inheritances','fang-lineage-inheritance'],
+    'Hidden inheritances':['flower-wine-monk-treasure'],
+    'Treasures':['flower-wine-monk-treasure'],
+    'Organizations':['gu-yue-clan','bai-clan'],
+    'Buildings and institutions':['gu-yue-village-inn','gu-yue-academy','gu-chamber','gu-yue-clan-leaders-pavilion'],
+    'Settlements':['gu-yue-village','xiong-village','bai-village'],
+    'Natural places':['qing-mao-mountain','flower-field','spirit-spring'],
+    'Mythic figures':['ren-zu'],
+    'Myth':['hope-gu'],
+    'Men':['fang-yuan','fang-zheng','gu-yue-dong-tu','ren-zu']
+  };
+  Object.keys(CATEGORY_ADDITIONS).forEach(function(category){CATEGORY_ADDITIONS[category].forEach(function(k){
+    if(A[k] && (A[k].cat||[]).indexOf(category)<0) (A[k].cat=A[k].cat||[]).push(category);
+  });});
+  // Household service or marriage alone does not establish clan membership.
+  ['shen-cui','granny-shen','gu-yue-aunt'].forEach(function(k){if(A[k]) A[k].cat=(A[k].cat||[]).filter(function(c){return c!=='Gu Yue Clan';});});
+  // In the legend the Predicaments are allegorical; do not assume they are
+  // an actual animal species. The spring is a place, not a cultivation system.
+  if(A.predicaments) A.predicaments.cat=A.predicaments.cat.filter(function(c){return c!=='Creatures';});
+  if(A['spirit-spring']) A['spirit-spring'].cat=A['spirit-spring'].cat.filter(function(c){return c!=='Cultivation';});
+  ['righteous-path','demonic-path'].forEach(function(k){if(A[k]) A[k].cat=A[k].cat.filter(function(c){return c!=='Factions';});});
+  // Preserve the existing Factions route even before group articles are filed.
+  var catMembers = {'Factions':[]};
   Object.keys(A).forEach(function(k){
     (A[k].cat||[]).forEach(function(c){ (catMembers[c] = catMembers[c] || []).push(k); });
   });
+  // Multiple parents are allowed, but only when each is a true broader class.
+  // Pages are not recursively copied into parents; direct members remain distinct.
+  var CATEGORY_PARENTS = {
+    'Gu Masters':['Characters'], 'Men':['Characters'], 'Mythic figures':['Characters','Myth'],
+    'Gu Yue Clan':['Characters'], 'Bai Clan':['Characters'],
+    'Cultivation anatomy':['Cultivation'], 'Cultivation practices':['Cultivation'], 'Cultivation ranks':['Cultivation'],
+    'Paths':['Cultivation'], 'Social paths':['Concepts'], 'Cultivation':['Concepts'], 'Cosmology':['Concepts'],
+    'Buildings and institutions':['Locations'], 'Settlements':['Locations'], 'Natural places':['Locations'],
+    'Clans':['Organizations'], 'Factions':['Organizations'],
+    'Creatures':['Living world'], 'Plants':['Living world'],
+    'Food and drink':['Objects'], 'Property':['Objects'],
+    'Treasures':['Objects'], 'Hidden inheritances':['Inheritances'],
+    'Volumes':['Works'], 'Chapters':['Works'], 'Front matter':['Works'],
+    'Volume 1':['Chapters'], 'Authors':['People']
+  };
+  // Parents with no direct members still have meaningful, navigable children.
+  Object.keys(CATEGORY_PARENTS).forEach(function(child){ if(catMembers[child]) CATEGORY_PARENTS[child].forEach(function(parent){catMembers[parent]=catMembers[parent]||[];}); });
   Object.keys(catMembers).forEach(function(c){
     var key = catKey(c), mem = catMembers[c].filter(function(k){ return k !== key; });
     var desc = CATDESC[c] || ('Pages filed under '+c+'.');
+    var parents=(CATEGORY_PARENTS[c]||[]).filter(function(parent){return !!catMembers[parent];});
+    var children=Object.keys(CATEGORY_PARENTS).filter(function(child){return catMembers[child] && CATEGORY_PARENTS[child].indexOf(c)>=0;}).map(catKey);
     A[key] = { t:'Category: '+c, k:'Category', b:[desc],
-      ib:[['Pages', String(mem.length)], ['Name', c]], members: mem, see: [], cat: [] };
+      ib:[['Pages', String(mem.length)], ['Name', c]], members: mem, subcategories:children, see: [], cat: parents };
   });
 
   // Private account tools have their own route, not a popover.
@@ -140,7 +206,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       {title:'Fan-Made Donghua', type:'VIDEO · 纵横AIGC', image:'https://i.ytimg.com/vi/e8SkqCzoqDs/maxresdefault.jpg', url:'https://www.youtube.com/watch?v=e8SkqCzoqDs'}], socials:[['YouTube','https://www.youtube.com/@GodofPeakFiction'],['TikTok','https://www.tiktok.com/@GodOfPeakFiction'],['X','https://x.com/GodofPeakFic'],['Discord','https://discord.gg/UgwTKn4sQf']]},
     'community-kodoku': {title:'Kodoku Studio', type:'Fan manhua', image:'/assets/collection/art-5c74a5ce3b04e09d.webp', site:'https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/', description:'A fan-led Reverend Insanity adaptation.', projects:[{title:'Reverend Insanity', type:'FAN MANHUA', image:'/assets/collection/art-5c74a5ce3b04e09d.webp', url:'https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/',credit:'Artwork: Kodoku Studio'}]},
     'community-reddit': {title:'Reddit', type:'Discussion', image:'/assets/community/reddit-logo.png', site:'https://www.reddit.com/r/ReverendInsanity/', description:'Community discussion and fan creations.', projects:[{title:'r/ReverendInsanity', type:'COMMUNITY', image:'/assets/community/reddit-logo.png', url:'https://www.reddit.com/r/ReverendInsanity/'},{title:'r/NeverEndInsanity', type:'COMMUNITY', image:'/assets/community/reddit-logo.png', url:'https://www.reddit.com/r/NeverEndInsanity/'}]},
-    'community-infinite-aperture': {title:'Infinite Aperture', type:'Fan game', image:'/assets/community/social/tiktok.svg', site:'https://discord.com/channels/1542846232815341569/1549502947027583046', description:'A Roblox fan project in development.', projects:[{title:'Infinite Aperture on TikTok', type:'FAN GAME · TIKTOK', image:'/assets/community/social/tiktok.svg', url:'https://www.tiktok.com/@infiniteaperturee'}],socials:[['Discord channel','https://discord.com/channels/1542846232815341569/1549502947027583046'],['TikTok','https://www.tiktok.com/@infiniteaperturee']]},
+    'community-infinite-aperture': {title:'Infinite Aperture', type:'Fan game', image:'https://i.ytimg.com/vi/lSFNtn0N0_s/hqdefault.jpg', site:'https://discord.com/channels/1542846232815341569/1549502947027583046', description:'A fan-made Roblox project inspired by Reverend Insanity. Access and development details can change; follow the project’s channels for current information.', projects:[{title:'Infinite Aperture gameplay preview', type:'FAN GAME · VIDEO', image:'https://i.ytimg.com/vi/lSFNtn0N0_s/hqdefault.jpg', url:'https://www.youtube.com/watch?v=lSFNtn0N0_s',credit:'Preview: Dostoevsky, Fyodor / YouTube'}],socials:[['Discord channel','https://discord.com/channels/1542846232815341569/1549502947027583046'],['TikTok','https://www.tiktok.com/@infiniteaperturee']]},
     'community-saga-of-gu': {title:'Saga of Gu', type:'Companion wiki', image:'/assets/inline/saga-of-gu.svg', site:'https://sagaofgu.com', description:'A companion wiki for the Gu world.', projects:[{title:'Saga of Gu', type:'WIKI', image:'/assets/inline/saga-of-gu.svg', url:'https://sagaofgu.com'}],socials:[['Discord channel','https://discord.com/channels/1533739700941095036/1564533989736456244']]},
     'community-gu-art': {title:'Gu Zhen Ren Art', type:'Art community', image:'/assets/inline/art-gu-zhen-ren.webp', site:'https://discord.com/channels/1408047207575453796/1408076789582135307', description:'A community for Gu Zhen Ren art.', projects:[{title:'Gu Zhen Ren Art', type:'DISCORD CHANNEL', image:'/assets/inline/art-gu-zhen-ren.webp', url:'https://discord.com/channels/1408047207575453796/1408076789582135307',credit:'Artwork: mc人祖'}]},
     'community-readers-discord': {title:'Heaven', type:'The Omniarch community', image:'/assets/inline/discord-heaven.webp', site:'https://discord.gg/UgwTKn4sQf', description:'Join the translation team and meet The Omniarch community.', projects:[{title:'Heaven', type:'THE OMNIARCH COMMUNITY', image:'/assets/inline/discord-heaven.webp', url:'https://discord.gg/UgwTKn4sQf'}],socials:[['YouTube','https://www.youtube.com/@Oudenarch']]},
@@ -194,7 +260,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return keys;
   }
 
-  var PORTALS = [['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','Legends of Ren Zu'],['locations','Locations & World'],['clans','Factions & Clans'],['timeline','Timeline & History'],['gallery','Gallery'],['glossary','Glossary'],['adaptations','Adaptations & Media'],['community','Community Hub']];
+  var PORTALS = [['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','The Legends of Ren Zu'],['locations','Locations & World'],['clans','Clans & Sects'],['timeline','Timeline & History'],['gallery','Gallery'],['glossary','Glossary'],['adaptations','Adaptations & Media'],['community','Community Hub']];
   function portalTabs(slug){
     return '<div class="tabs-wrap"><button class="tab-arrow" data-dir="-1" aria-label="Scroll tabs left">&#8249;</button><div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div><button class="tab-arrow" data-dir="1" aria-label="Scroll tabs right">&#8250;</button></div>';
   }
@@ -208,16 +274,16 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ['By Arc', [[null,'Arcs not yet named']]]
     ],
     characters: [
-      ['By Rank', [['fang-yuan','Protagonist: Fang Yuan'], [null,'Venerables'], [null,'Immortal characters'], [null,'Mortal characters']]],
+      ['By role', [['category-gu-masters','Gu Masters'], ['fang-yuan','Fang Yuan'], ['jiang-ya','Jiang Ya']]],
       ['By Clan', [['gu-yue-clan','Gu Yue Clan'], ['bai-clan','Bai Clan'], [null,'Other clans']]]
     ],
     gu: [
-      ['By Kind', [['moonlight-gu','Moonlight Gu'], ['liquor-worm','Liquor Worm'], ['hope-gu','Hope Gu'], [null,'Mortal Gu'], [null,'Immortal Gu']]],
+      ['By Kind', [['moonlight-gu','Moonlight Gu'], ['liquor-worm','Liquor Worm'], ['hope-gu','Hope Gu'], ['strength-gu','Strength Gu'], ['wisdom-gu','Wisdom Gu'], [null,'Mortal Gu'], [null,'Immortal Gu']]],
       ['By Recipe', [[null,'Recipes and refinements']]]
     ],
     cultivation: [
-      ['By Stage', [['aperture','Aperture'], ['aptitude-grades','Aptitude grades'], ['primeval-essence','Primeval Essence'], [null,'Immortal Essence'], [null,'Dao Marks'], [null,'Tribulations']]],
-      ['By Path', [['righteous-path','Righteous Path'], ['demonic-path','Demonic Path'], ['ancestral-path','Ancestral Path'], [null,'Blood, Time, Refinement and other paths']]]
+      ['By Stage', [['aperture','Aperture'], ['aptitude-grades','Aptitude'], ['primeval-sea','Primeval sea'], ['primeval-essence','Primeval Essence'], [null,'Immortal Essence'], [null,'Dao Marks'], [null,'Tribulations']]],
+      ['By Path', [['righteous-path','Righteous Path'], ['demonic-path','Demonic Path'], ['ancestral-path','Ancestral Path'], [null,'More paths as the translation introduces them']]]
     ],
     'the-legends-of-ren-zu': [
       ['By Figure', [['ren-zu','Ren Zu'], [null,'Other figures']]],
@@ -225,10 +291,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     ],
     locations: [
       ['By Region', [['five-regions','Five Regions'], [null,'Nine Heavens'], [null,'Blessed Lands and Grotto-Heavens']]],
-      ['By Place', [['gu-yue-village','Gu Yue Village'], [null,'Other places']]]
+      ['By Place', [['gu-yue-village','Gu Yue Village'], ['gu-yue-village-inn','Gu Yue Village inn'], [null,'Other places']]]
     ],
     clans: [
-      ['By Kind', [['gu-yue-clan','Gu Yue Clan'], ['bai-clan','Bai Clan'], [null,'Super Forces'], [null,'Heavenly Court'], [null,'Shadow Sect'], [null,'Regional alliances']]]
+      ['Clans', [['gu-yue-clan','Gu Yue Clan'], ['bai-clan','Bai Clan']]]
     ],
     timeline: [
       ['By Era', [[null,'Eras not yet named']]],
@@ -310,9 +376,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var primaryLabel = p.site.indexOf('https://discord.com/channels/') === 0 ? 'Discord channel' : p.site.indexOf('https://discord.gg/') === 0 ? 'Join Discord' : p.site.indexOf('reddit.com/') >= 0 ? 'Visit Reddit' : 'Visit website';
     var links=[[primaryLabel,p.site]].concat((p.socials||[]).filter(function(l){return l[1]!==p.site;}));
     function profileLink(l){var brand=/discord/i.test(l[0])?'discord':/youtube/i.test(l[0])?'youtube':/tiktok/i.test(l[0])?'tiktok':l[0]==='X'?'x':/reddit/i.test(l[0])?'reddit':null;return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+(brand?'<img class="community-social-icon" src="/assets/community/social/'+brand+'.svg" alt="">':'')+esc(l[0])+' ↗</a>';}
-    return portalTabs('community')+'<section class="community-profile"><a class="community-back" href="/wiki/community/">← Community Hub</a><div class="community-profile-head" style="--community-cover:url(&quot;'+esc(p.image)+'&quot;)"><div class="community-profile-copy"><small>'+esc(p.type)+'</small><h2>'+esc(p.title)+'</h2><p>'+esc(p.description)+'</p><div class="community-profile-links">'+links.map(profileLink).join('')+'</div></div><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy"></div><h3 class="community-hub-label">Explore</h3><div class="community-project-grid">'+p.projects.map(function(item){return '<a class="community-project" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><span class="community-project-image"><img src="'+esc(item.image)+'" alt="" loading="lazy"></span><small>'+esc(item.type)+'</small><strong>'+esc(item.title)+'</strong>'+(item.credit?'<span>'+esc(item.credit)+'</span>':'')+'</a>';}).join('')+'</div>'+(slug==='community-reddit'?redditShelf():'')+(slug==='community-infinite-aperture'?tiktokShelf():'')+'<p class="community-hub-note">External links may contain spoilers.</p></section>';
+    return portalTabs('community')+'<section class="community-profile"><a class="community-back" href="/wiki/community/">← Community Hub</a><div class="community-profile-head" style="--community-cover:url(&quot;'+esc(p.image)+'&quot;)"><div class="community-profile-copy"><small>'+esc(p.type)+'</small><h2>'+esc(p.title)+'</h2><p>'+esc(p.description)+'</p><div class="community-profile-links">'+links.map(profileLink).join('')+'</div></div><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy"></div><h3 class="community-hub-label">Explore</h3><div class="community-project-grid">'+p.projects.map(function(item){return '<a class="community-project" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><span class="community-project-image"><img src="'+esc(item.image)+'" alt="" loading="lazy"></span><small>'+esc(item.type)+'</small><strong>'+esc(item.title)+'</strong>'+(item.credit?'<span>'+esc(item.credit)+'</span>':'')+'</a>';}).join('')+'</div>'+(slug==='community-reddit'?redditShelf():'')+(slug==='community-infinite-aperture'?gamePreviews()+tiktokShelf():'')+'<p class="community-hub-note">External links may contain spoilers.</p></section>';
   }
 
+  function gamePreviews(){return '<section class="adaptation-previews"><h3 class="community-hub-label">Game previews</h3><p>A published gameplay preview; footage and availability may change as the project develops. Preview uploaded by Dostoevsky, Fyodor. The game is a fan project; this upload is not attributed to the developers.</p><a class="game-preview" href="https://www.youtube.com/watch?v=lSFNtn0N0_s" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/lSFNtn0N0_s/hqdefault.jpg" alt=""><span><small>YOUTUBE · GAMEPLAY PREVIEW</small><strong>Watch the Infinite Aperture sneak peek ↗</strong><small>Uploaded by Dostoevsky, Fyodor</small></span></a><p>For more current clips, open the project’s TikTok profile below. Social posts may contain spoilers.</p></section>';}
   function tiktokShelf(){return '<section class="community-tiktok"><h3 class="community-hub-label">Latest from TikTok</h3><p>Watch Infinite Aperture’s latest videos on TikTok.</p><button type="button" id="load-tiktok">Load TikTok profile</button> <a href="https://www.tiktok.com/@infiniteaperturee" target="_blank" rel="noopener noreferrer">Open TikTok ↗</a><div id="tiktok-embed"></div></section>';}
   function redditShelf(){return '<section class="reddit-feed"><h3 class="community-hub-label">Trending on Reddit</h3><p>Posts may contain spoilers beyond the translation. Rankings are provided by Reddit.</p><div id="reddit-week"><h4>Top this week</h4><p>Loading posts…</p></div><div id="reddit-all"><h4>Top of all time</h4><p>Loading posts…</p></div></section>';}
   function mountCommunityExtras(slug){
@@ -326,6 +393,41 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(typeof fetch!=='function'){fail();return;}
       fetch('https://www.reddit.com/r/ReverendInsanity/top.json?t='+period+'&limit=15',{credentials:'omit'}).then(function(r){if(!r.ok)throw Error('Reddit unavailable');return r.json();}).then(function(data){var posts=data.data.children.map(function(c){return c.data;}).filter(function(p){return !p.over_18 && typeof p.title==='string' && /^\/r\/ReverendInsanity\/comments\/[a-z0-9]+\//i.test(p.permalink);}).slice(0,5).map(function(p){return {title:p.title,permalink:p.permalink,score:p.score};});if(!posts.length)throw Error('No posts');var stamp=Date.now();try{localStorage.setItem(key,JSON.stringify({stamp:stamp,posts:posts}));}catch(e){}show(posts,stamp);}).catch(fail);
     });
+  }
+  // Only unambiguous, editorially reviewed names are linked automatically.
+  // Prefer explicit [[slug|label]] links for contextual terms such as inheritance.
+  var WIKI_PROSE_NAMES = [
+    ['Fang Yuan','fang-yuan'], ['Fang Zheng','fang-zheng'], ['Shen Cui','shen-cui'],
+    ['Matron Shen','granny-shen'], ['Gu Yue Dong Tu','gu-yue-dong-tu'], ['Gu Yue Bo','gu-yue-clan-leader'],
+    ['Gu Yue Shi','gu-yue-shi'], ['Gu Yue Mo Bei','gu-yue-mo-bei'], ['Gu Yue Chi Cheng','gu-yue-chi-cheng'],
+    ['Gu Yue Mo Chen','gu-yue-mo-chen'], ['Gu Yue Chi Lian','gu-yue-chi-lian'], ['Bai Ning Bing','bai-ning-bing'],
+    ['Flower-Wine Monk','flower-wine-monk'], ['Jiang Ya','jiang-ya'], ['Ren Zu','ren-zu'],
+    ['Spring Autumn Cicada','spring-autumn-cicada'], ['Moonlight Gu','moonlight-gu'],
+    ['Liquor Worm','liquor-worm'], ['Hope Gu','hope-gu'], ['Strength Gu','strength-gu'], ['Wisdom Gu','wisdom-gu'],
+    ['Qing Mao Mountain','qing-mao-mountain'], ['Gu Yue Village','gu-yue-village'],
+    ['Gu Yue Clan','gu-yue-clan'], ['Gu Yue Academy','gu-yue-academy'], ['Green Bamboo Wine','green-bamboo-wine'],
+    ['Aperture Opening Ceremony','aperture-opening-ceremony'], ['River of Time','river-of-time'], ['primeval sea','primeval-sea'], ['Primeval sea','primeval-sea'], ['primeval essence','primeval-essence'], ['Primeval essence','primeval-essence'], ['primeval stones','primeval-stones'], ['Primeval stones','primeval-stones'], ['aperture','aperture'], ['Aperture','aperture'], ['aptitude','aptitude-grades'], ['Aptitude','aptitude-grades']
+  ].sort(function(a,b){return b[0].length-a[0].length;});
+  function proseLinker(slug){
+    var seen=Object.create(null), names=WIKI_PROSE_NAMES.filter(function(item){return A[item[1]];});
+    var escaped=names.map(function(item){return item[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');});
+    var pattern=new RegExp('\\[\\[([a-z0-9-]+)\\|([^\\]\\n]+)\\]\\]|(?:'+escaped.join('|')+')','g');
+    return function(text){
+      text=String(text); var result='', last=0, match;
+      pattern.lastIndex=0;
+      while((match=pattern.exec(text))){
+        var explicit=!!match[1], entry=explicit ? [match[2],match[1]] : names.find(function(item){return item[0]===match[0];});
+        var before=text.charAt(match.index-1), after=text.charAt(pattern.lastIndex);
+        if(!entry || (!explicit && (entry[1]===slug || seen[entry[1]] || /[A-Za-z0-9_]/.test(before) || /[A-Za-z0-9_]/.test(after)))) continue;
+        result+=chapterRefs(text.slice(last,match.index));
+        if(A[entry[1]] && entry[1]!==slug && !seen[entry[1]]){
+          result+='<a class="wiki-prose-link" href="/wiki/'+esc(entry[1])+'/">'+esc(entry[0])+'</a>';
+          seen[entry[1]]=true;
+        } else result+=esc(entry[0]);
+        last=pattern.lastIndex;
+      }
+      return result+chapterRefs(text.slice(last));
+    };
   }
   function chapterRefs(text){return esc(text).replace(/\b(Chapter|Chp\.?|Ch\.)\s*(\d+)\b/gi,function(match,kind,num){return S.chapters.some(function(c){return c.n===Number(num);})?'<a class="chapter-reference" href="/reader/chapter-'+Number(num)+'/">'+match+'</a>':match;}).replace(/\(Preface\)/g,'(<a class="chapter-reference" href="/reader/preface/">Preface</a>)');}
 
@@ -460,17 +562,38 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       +'<p class="donghua-carousel-note">Videos are independently produced and found through YouTube search. Last updated '+esc(updatedLabel)+'.</p>';
   }
   window.renderDonghuaVideosPortal = renderDonghuaVideosPortal;
+  var CATEGORY_ROOTS=['Characters','Gu','Cultivation','Locations','Organizations','Objects','Materials and resources','Living world','Myth','Inheritances','Concepts','Events','Works'];
+  function categoryBranch(c,ancestors){
+    if(!A[catKey(c)] || ancestors.indexOf(c)>=0) return '';
+    var children=Object.keys(CATEGORY_PARENTS).filter(function(child){return catMembers[child] && CATEGORY_PARENTS[child].indexOf(c)>=0;}).sort();
+    return '<li>'+link(catKey(c),c)+' <small>('+catMembers[c].length+' direct pages)</small>'+(children.length?'<ul>'+children.map(function(child){return categoryBranch(child,ancestors.concat(c));}).join('')+'</ul>':'')+'</li>';
+  }
+  function categoryMap(){return '<section class="index-directory" id="category-map"><div class="index-heading"><div><small>HOW THE ENCYCLOPEDIA IS ORGANISED</small><h2>Category map</h2></div></div><p>Branches show broader and narrower subjects. A category can have more than one parent; counts are direct pages, not totals including subcategories. The glossary is an alphabetical guide to terms, not a category containing everything.</p><div class="category-map-grid">'+CATEGORY_ROOTS.filter(function(c){return !!A[catKey(c)];}).map(function(c){return '<div><ul>'+categoryBranch(c,[])+'</ul></div>';}).join('')+'</div><p>Only categories with documented pages or active subcategories are shown. This map grows with the translation.</p></section>';}
+  function adaptationsPortal(){
+    var items=[
+      {title:'Kodoku Studio',kind:'FAN MANHUA',image:'/assets/collection/art-5c74a5ce3b04e09d-thumb.webp',credit:'Artwork: Kodoku Studio',description:'A fan-made manhua adaptation by Kodoku Studio.',href:'https://kodokustudio.com/manhua/reverend-insanity-manhwa-en/',more:'/wiki/community-kodoku/',action:'Read at Kodoku Studio'},
+      {title:'Reverend Insanity',kind:'MANHUA · RANHUI CULTURE',image:'https://book-pic.webnovel.com/bookcover/16914029906866101?imageMogr2/thumbnail/600&imageId=1589359237640',credit:'Cover: Ranhui Culture / Webnovel',description:'The earlier manhua adaptation, available in English on Webnovel.',href:'https://www.webnovel.com/comic/reverend-insanity_16914029906866101',more:'/wiki/community-webnovel/',action:'Read on Webnovel'},
+      {title:'Fan-Made Donghua',kind:'AI ANIMATION · 纵横AIGC',image:'https://i.ytimg.com/vi/e8SkqCzoqDs/hqdefault.jpg',credit:'Animation: 纵横AIGC · subtitles: The Omniarch',description:'Fan-made AI animation by 纵横AIGC, shared with subtitles by The Omniarch.',href:'https://www.youtube.com/watch?v=e8SkqCzoqDs',more:'/wiki/videos/',action:'Watch on YouTube'},
+      {title:'Infinite Aperture',kind:'FAN GAME · ROBLOX',image:'https://i.ytimg.com/vi/lSFNtn0N0_s/hqdefault.jpg',credit:'Preview: Dostoevsky, Fyodor / YouTube',description:'A fan-made Roblox project. Explore a gameplay preview and project updates.',href:'https://www.youtube.com/watch?v=lSFNtn0N0_s',more:'/wiki/community-infinite-aperture/',action:'Watch preview'}
+    ];
+    return portalTabs('adaptations')+'<section class="adaptations-portal"><p class="adaptations-intro">Explore comics, animation and games inspired by Gu Zhen Ren. These projects are separate from the novel and translation, and may contain later-story spoilers. Fan projects are labelled below.</p><div class="adaptation-grid">'+items.map(function(x){return '<article class="adaptation-card"><a class="adaptation-image" href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.action)+': '+esc(x.title)+'"><img src="'+esc(x.image)+'" alt="" loading="lazy"><span>'+esc(x.credit)+'</span></a><div class="adaptation-copy"><small>'+esc(x.kind)+'</small><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p><a href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer">'+esc(x.action)+' ↗</a><a href="'+esc(x.more)+'">See more →</a></div></article>';}).join('')+'</div></section>';
+  }
   // The main index is a curated door into the story, not a gallery-file dump.
   function encyclopediaIndex(){
     var subjects=[
+      ['reader','Reader','Read the translation','/assets/collection/art-4dff79b85fa74993-thumb.webp','mc人祖','/reader/'],
       ['characters','Characters','People of the Gu world','/assets/inline/liu-guanyi-fang-yuan.webp','Liu Guanyi'],
       ['gu','Gu Worms','Refine · nurture · use','/assets/inline/art-spring-autumn-cicada.webp','mc人祖'],
-      ['cultivation','Cultivation','Ranks, apertures and paths','/assets/inline/tile-cultivation.webp','Artist not credited'],
+      ['cultivation','Cultivation System','Aptitude, apertures and methods','/assets/inline/tile-cultivation.webp','Artist not credited'],
+      ['the-legends-of-ren-zu','The Legends of Ren Zu','The ancestral stories','/assets/inline/art-ren-zu.webp','mc人祖'],
       ['locations','Locations & World','Places of the story','/assets/inline/qing-mao-mountain.webp','Artist not credited'],
-      ['clans','Factions & Clans','Clans and paths','/assets/inline/tile-clans.webp','Artist not credited'],
-      ['the-legends-of-ren-zu','Legends of Ren Zu','The ancestral stories','/assets/inline/art-ren-zu.webp','mc人祖'],
+      ['clans','Clans & Sects','Groups and their histories','/assets/inline/tile-clans.webp','Artist not credited'],
+      ['category-objects','Objects & Treasures','Possessions, property and treasures','/assets/collection/art-61c6e65731c760b6-thumb.webp','mc人祖'],
+      ['timeline','Timeline & History','Events and chronology','/assets/inline/tile-timeline.webp','Artist not credited'],
+      ['gallery','Gallery','Artwork and artists','/assets/inline/art-gu-zhen-ren.webp','Artist not credited'],
       ['glossary','Glossary','Terms and ideas','/assets/collection/art-f05e207e90cde76b-thumb.webp','Collection: mc人祖'],
-      ['chapters','Chapters','Guides to the story','/assets/inline/ri-cover.jpg','Artist not credited']
+      ['adaptations','Adaptations & Media','Comics, animation and games','/assets/inline/tile-adaptations.webp','Kodoku Studio'],
+      ['community','Community Hub','People and projects','/assets/inline/tile-community.webp','Artist not credited']
     ];
     var feature=['fang-yuan','spring-autumn-cicada','ren-zu','fang-zheng','bai-ning-bing','qing-mao-mountain'];
     var excluded=['contents','community','gallery','adaptations','about','privacy'];
@@ -478,9 +601,11 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var groups={};keys.sort(function(a,b){return A[a].t.localeCompare(A[b].t);}).forEach(function(k){var letter=A[k].t.charAt(0).toUpperCase();(groups[letter]=groups[letter]||[]).push(k);});
     var letters=Object.keys(groups).sort();
     return portalTabs('contents')+'<div class="encyclopedia-index"><header class="encyclopedia-intro"><span>THE GU ZHEN REN ENCYCLOPEDIA</span><h2>Explore the Gu world.</h2><p>Characters, Gu, places and ideas from the translation so far.</p><a href="/reader/">Open the reader →</a></header>'
-      +'<section aria-labelledby="index-subjects"><div class="index-heading"><div><small>EXPLORE BY SUBJECT</small><h2 id="index-subjects">Browse the encyclopedia</h2></div></div><div class="index-subjects">'+subjects.map(function(item){return '<a class="index-subject" href="/wiki/'+item[0]+'/"><div class="index-subject-image"><img src="'+item[3]+'" alt="" loading="lazy"><span>'+esc(item[4]==='Artist not credited'||item[4].startsWith('Collection: ')?item[4]:'Art: '+item[4])+'</span></div><strong>'+esc(item[1])+'</strong><small>'+esc(item[2])+' →</small></a>';}).join('')+'</div></section>'
+      +'<p><a href="#category-map">Explore the category map ↓</a> · <a href="#browse-categories">All categories</a></p><section aria-labelledby="index-subjects"><div class="index-heading"><div><small>EXPLORE BY SUBJECT</small><h2 id="index-subjects">Browse the encyclopedia</h2></div></div><div class="index-subjects">'+subjects.map(function(item){return '<a class="index-subject" href="'+(item[5]||('/wiki/'+item[0]+'/'))+'"><div class="index-subject-image">'+(item[3]?'<img src="'+item[3]+'" alt="" loading="lazy"><span>'+esc(item[4]==='Artist not credited'||item[4].startsWith('Collection: ')?item[4]:'Art: '+item[4])+'</span>':'<div class="index-subject-symbol" aria-hidden="true">✦</div>')+'</div><strong>'+esc(item[1])+'</strong><small>'+esc(item[2])+' →</small></a>';}).join('')+'</div></section>'
       +'<section aria-labelledby="index-featured"><div class="index-heading"><div><small>START HERE</small><h2 id="index-featured">Featured articles</h2></div></div><div class="index-features">'+feature.filter(function(k){return A[k]&&A[k].img;}).map(function(k){var a=A[k];return '<a class="index-feature" href="/wiki/'+k+'/"><img src="'+esc(a.img)+'" alt="" loading="lazy"><div><small>'+esc(a.k)+' · '+esc(a.art||'Artist not credited')+'</small><strong>'+esc(a.t)+'</strong><span>Read article →</span></div></a>';}).join('')+'</div></section>'
       +'<section class="index-directory" aria-labelledby="index-directory-title"><div class="index-heading"><div><small>FIND A PAGE</small><h2 id="index-directory-title">Encyclopedia A–Z</h2></div><span>'+keys.length+' pages</span></div><label for="index-filter">Filter pages by title</label><input type="search" id="index-filter" placeholder="Search the index" autocomplete="off"><p id="index-filter-status" role="status">'+keys.length+' pages</p><nav class="index-alphabet" aria-label="Browse index by letter">'+letters.map(function(c){return '<a href="#index-letter-'+esc(c)+'" data-index-letter="'+esc(c)+'">'+esc(c)+'</a>';}).join('')+'</nav><div class="index-directory-grid">'+letters.map(function(c){return '<section class="index-letter" id="index-letter-'+esc(c)+'"><h3>'+esc(c)+'</h3><ul>'+groups[c].map(function(k){return '<li data-index-title="'+esc(A[k].t.toLowerCase())+'">'+link(k)+'</li>';}).join('')+'</ul></section>';}).join('')+'</div><p id="index-no-results" hidden>No pages match your search.</p></section>'
+      +categoryMap()
+      +'<section class="index-directory" id="browse-categories" aria-labelledby="categories-title"><div class="index-heading"><div><small>EXPLORE BY CATEGORY</small><h2 id="categories-title">All categories</h2></div></div><p>Browse subjects grouped by their relationships.</p><div class="index-directory-grid">'+Object.keys(catMembers).sort(function(a,b){return a.localeCompare(b);}).map(function(c){return '<div>'+link(catKey(c),c)+' <small>('+catMembers[c].length+')</small></div>';}).join('')+'</div></section>'
       +'<section class="index-more" aria-labelledby="index-more-title"><div class="index-heading"><div><small>BEYOND THE STORY</small><h2 id="index-more-title">Art & community</h2></div></div><div class="index-more-grid"><a href="/wiki/gallery/"><strong>Artwork gallery →</strong><span>Explore the collection. May contain later-story spoilers.</span></a><a href="/wiki/community/"><strong>Community hub →</strong><span>Meet readers and creators. External spaces may contain spoilers.</span></a></div></section></div>';
   }
   function mountEncyclopediaIndex(){
@@ -495,8 +620,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       var tabs0=portalTabs(slug);
       var open='<div class="open-tile"><div class="sq"></div><div class="lb">Open</div></div>';
       return tabs0+'<div class="tg-section-divider"><span>Featured</span></div><div class="portal-grid">'
-        +'<a href="/wiki/category-men"><div class="sq" style="background-image:url(\'/assets/inline/art-ren-zu.webp\')"></div><div class="lb">Men</div></a>'
-        +open+open+open+open+open+'</div>'+catBoxes('characters');
+        +'<a href="/wiki/category-gu-masters"><div class="sq" style="background-image:url(\'/assets/inline/art-ren-zu.webp\')"></div><div class="lb">Gu Masters</div></a>'
+        +open+open+open+open+open+'</div>'+catBoxes('characters')+'<div class="tg-section-divider"><span>All characters</span></div>'+letterList(indexKeys('characters').filter(function(k){return k!==slug;}),'characters-',false);
     }
     if((slug==='gallery' || a.index==='art-library') && window.renderImagesGallery) return portalTabs(slug)+window.renderImagesGallery(slug);
     var kind=a.index, keys=indexKeys(kind).filter(function(k){return k!==slug;});
@@ -521,7 +646,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
 
   function infoboxHTML(a){
-    var rows=(a.ib||[]).map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('');
+    var rows=(a.ib||[]).map(function(r){var label=r[0]==='Primeval sea' && A['primeval-sea'] && a!==A['primeval-sea'] ? '<a class="wiki-prose-link" href="/wiki/primeval-sea/">'+esc(r[0])+'</a>' : esc(r[0]);return '<tr><th>'+label+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('');
     var img=a.img ? '<div class="ib-img"><img src="'+esc(a.img)+'" alt="'+esc(a.artRoute?'Fan artwork related to '+a.t:a.t)+'"><div class="ib-cap">'+(a.artRoute?'<a href="/wiki/gallery-file-'+esc(a.artRoute)+'/">Fan artwork · Collection: '+esc(a.art)+' ↗</a>':'Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.')+'</div></div>' : '';
     return '<aside class="infobox"><div class="ib-name">'+esc(a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
       +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
@@ -661,7 +786,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     document.querySelectorAll('[data-act="talk"]').forEach(function(e){ e.style.display = (A[slug].k==='Index' && !talk) ? 'none' : ''; });
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
-    var html='';
+    var html='', prose=proseLinker(slug);
     if(!talk && isAccountRoute(slug)){articleEl.innerHTML='';sideEl.innerHTML='';retrievedEl.innerHTML='';return true;}
     if(!talk && (slug==='about' || slug==='privacy' || slug==='terms-of-service')){
       articleEl.innerHTML=informationHTML(slug);sideEl.innerHTML='';retrievedEl.innerHTML='';updateInformationNavigation();return true;
@@ -678,16 +803,18 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         html += newsArticleHTML(a);
       } else if(isArt){
         html += infoboxHTML(a);
-        html += '<div class="lead">'+a.b.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</div>';
+        html += '<div class="lead">'+a.b.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</div>';
+        if(Array.isArray(a.sections)) html += a.sections.map(function(section){return '<section class="wiki-article-section"><h2>'+esc(section.title)+'</h2>'+section.paragraphs.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</section>';}).join('');
       } else {
         if(a.img && !a.index) html += '<div class="wiki-fig"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>';
-        if(!lean) html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</div>';
+        if(!lean) html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</div>';
         if(!lean && a.ib&&a.ib.length) html += '<h2 class="sec" id="sec-details"><span class="caret">⌃</span>Details</h2><div class="sec-body"><table class="wiki-table">'+a.ib.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('')+'</table></div>';
       }
       if(a.index && slug==='contents') html += encyclopediaIndex();
       else if(a.index && slug==='community') html += renderCommunityPortal(slug,a);
+      else if(a.index==='adaptations') html += adaptationsPortal();
       else if(a.index==='discussion-center') html += discussionCenterHTML();
-      else if(a.index==='site-menu') html += '<section class="site-menu-page"><p>Explore the encyclopedia, the reader and the community.</p><div class="site-menu-grid">'+[['Home','/'],['Encyclopedia','/wiki/contents/'],['Reader','/reader/'],['Posts','/wiki/articles/'],['Gallery','/wiki/gallery/'],['Community','/wiki/community/'],['Discussion Center','/wiki/discussion-center/'],['Characters','/wiki/characters/'],['Gu Worms','/wiki/gu/'],['Cultivation','/wiki/cultivation/'],['Locations','/wiki/locations/'],['Clans','/wiki/clans/'],['Chapters','/wiki/chapters/'],['Timeline','/wiki/timeline/'],['Glossary','/wiki/glossary/']].map(function(item){return '<a href="'+item[1]+'">'+item[0]+' <span aria-hidden="true">→</span></a>';}).join('')+'</div></section>';
+      else if(a.index==='site-menu') html += '<section class="site-menu-page"><p>Explore the encyclopedia, the reader and the community.</p><div class="site-menu-grid">'+[['Home','/'],['Encyclopedia','/wiki/contents/'],['Reader','/reader/'],['Posts','/wiki/articles/'],['Gallery','/wiki/gallery/'],['Community','/wiki/community/'],['Discussion Center','/wiki/discussion-center/'],['Characters','/wiki/characters/'],['Gu Worms','/wiki/gu/'],['Cultivation System','/wiki/cultivation/'],['Locations & World','/wiki/locations/'],['Clans & Sects','/wiki/clans/'],['Chapters','/wiki/chapters/'],['Timeline & History','/wiki/timeline/'],['Glossary','/wiki/glossary/']].map(function(item){return '<a href="'+item[1]+'">'+item[0]+' <span aria-hidden="true">→</span></a>';}).join('')+'</div></section>';
       else if(a.index==='community-profile') html += renderCommunityProfile(slug);
       else if(a.index==='news-portal') html += renderNewsPortal();
       else if(a.index==='donghua-videos') html += renderDonghuaVideosPortal();
@@ -702,15 +829,16 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
           ['Family, resources and ambition','Fang Zheng’s rise changes his position within the household. Meanwhile Fang Yuan confronts the costs of cultivation: aptitude affects his primeval essence, and refining Gu consumes stones he can scarcely spare. He leaves the household and continues his search (Ch. 9, Ch. 10, Ch. 11).'],
           ['An encounter at the inn','Fang Yuan watches Jiang Ya intimidate hunters over Green Bamboo Wine, then orders a jar himself. The encounter reveals the gulf in power between Gu Masters and mortals (Ch. 12).']
         ];
-        html += volumeSections.map(function(x,i){return '<section'+(i===0?' id="volume-story"':'')+'><h2>'+esc(x[0])+'</h2><p>'+chapterRefs(x[1])+'</p></section>';}).join('');
+        html += volumeSections.map(function(x,i){return '<section'+(i===0?' id="volume-story"':'')+'><h2>'+esc(x[0])+'</h2><p>'+prose(x[1])+'</p></section>';}).join('');
         html += '<section id="volume-ideas"><h2>Ideas to follow</h2><p>The opening chapters contrast public expectations with personal ambition: the clan measures promise through aptitude, while Fang Yuan’s long experience shapes a different idea of opportunity. The brothers’ changing treatment also shows how resources and status shape family relationships (Ch. 3, Ch. 6, Ch. 9, Ch. 10).</p></section>'.replace(/Ch\. (\d+)/g,function(m,n){return chapterRefs(m);});
         html += '<section id="volume-chapters"><h2>Chapter by chapter</h2><p>Read each chapter or open its guide for a closer look.</p><div class="volume-chapter-grid">'+S.chapters.map(function(c){return '<div><span>CHAPTER '+esc(c.n)+'</span><strong>'+esc(c.title)+'</strong><div><a href="/reader/chapter-'+c.n+'/">Read →</a><a href="/wiki/chapter-'+c.n+'/">Guide →</a></div></div>';}).join('')+'</div></section></div>';
       }
       var chapterNo=/^chapter-(\d+)$/.exec(slug);
-      if(chapterNo && CHAPTER_SUMMARIES[chapterNo[1]]) html += '<section class="chapter-summary" id="chapter-summary"><h2>Chapter summary</h2><p class="guide-status">Spoilers for this chapter.</p><p>'+chapterRefs(CHAPTER_SUMMARIES[chapterNo[1]])+'</p></section>';
+      if(chapterNo && CHAPTER_SUMMARIES[chapterNo[1]]) html += '<section class="chapter-summary" id="chapter-summary"><h2>Chapter summary</h2><p class="guide-status">Spoilers for this chapter.</p><p>'+prose(CHAPTER_SUMMARIES[chapterNo[1]])+'</p></section>';
       if(!lean && window.renderArticleArtLinks) html += window.renderArticleArtLinks(a);
       if(!lean && a.see&&a.see.length) html += '<h2 class="sec" id="sec-see"><span class="caret">⌃</span>See also</h2><div class="sec-body"><ul class="index-list">'+a.see.filter(function(x){return A[x];}).map(function(x){return '<li>'+link(x)+'</li>';}).join('')+'</ul></div>';
-      if(a.k==='Category' && a.b&&a.b.length) html += '<div class="category-description">'+a.b.map(function(p){return '<p>'+chapterRefs(p)+'</p>';}).join('')+'</div>';
+      if(a.k==='Category' && a.b&&a.b.length) html += '<div class="category-description">'+a.b.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</div>';
+      if(a.subcategories&&a.subcategories.length) html += '<h2 class="sec" id="sec-subcategories"><span class="caret">⌃</span>Subcategories</h2><div class="sec-body">'+letterList(a.subcategories)+'</div>';
       if(a.members&&a.members.length) html += '<h2 class="sec" id="sec-members"><span class="caret">⌃</span>Pages in this category</h2><div class="sec-body">'+letterList(a.members)+'</div>';
     }
     articleEl.innerHTML = html;
@@ -798,7 +926,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var a=A[slug]; if(!a) return;
     var t=(a.t||slug)+' | Gu Zhen Ren Encyclopedia | Reverend Insanity';
     document.title=t;
-    var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\s+/g,' ').slice(0,155):'';
+    var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\s+/g,' ').slice(0,155):'';
     var m=document.querySelector('meta[name="description"]'); if(m&&d) m.setAttribute('content',d);
     var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',t);
     var c=document.querySelector('link[rel="canonical"]');
@@ -868,6 +996,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var a=A[k]||{}, parts=[];
     (a.b||[]).forEach(function(x){ parts.push(String(x)); });
     (a.ib||[]).forEach(function(r){ parts.push(r.join(' ')); });
+    (a.sections||[]).forEach(function(section){ parts.push(section.title); (section.paragraphs||[]).forEach(function(p){parts.push(p);}); });
     return parts.join(' ').toLowerCase();
   }
   function findHits(q){
@@ -1047,7 +1176,7 @@ document.addEventListener('click', function(e){
 /* Mobile/desktop menu: all 12 categories, a blurred backdrop behind the open menu, and labelled header figures */
 (function(){
   var d=document.getElementById('drawer'); if(!d) return;
-  var P=[['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','Legends of Ren Zu'],['locations','Locations & World'],['clans','Factions & Clans'],['timeline','Timeline & History'],['gallery','Gallery'],['glossary','Glossary'],['adaptations','Adaptations & Media'],['community','Community Hub']];
+  var P=[['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','The Legends of Ren Zu'],['locations','Locations & World'],['clans','Clans & Sects'],['timeline','Timeline & History'],['gallery','Gallery'],['glossary','Glossary'],['adaptations','Adaptations & Media'],['community','Community Hub']];
   var cols=d.querySelectorAll('.drawer-cols > div');
   if(cols[1]) cols[1].innerHTML='<h4>Categories</h4>'+P.map(function(t){return '<a href="/wiki/'+t[0]+'">'+t[1]+'</a>';}).join('');
   d.querySelectorAll('.drawer-stats span[title]').forEach(function(sp){

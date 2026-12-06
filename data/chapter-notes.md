@@ -5,7 +5,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 ## Chapter 1: Though the Flesh Perish, the Demonic Heart Knows No Regret (fully read)
 - Opening: Fang Yuan, in a tattered emerald robe with hair wild and unkempt and body bathed in blood, stands surrounded by Righteous Path sects on a mountain. (Ch. 1)
 - Sect speakers accuse him of refining the Spring Autumn Cicada by slaughtering ten million people. (Ch. 1)
-- Fang Yuan recites a poem: "Green mountains, setting sun..." containing "in the morning one's hair is like black silk, by dusk it turns to snow". (Ch. 1)
+- Fang Yuan recites a poem: "Green mountains, the setting sun; autumn moon, spring breeze" and "in the morning one’s hair is like black silk; by dusk, it turns to snow". (Ch. 1)
 - Memories: a student of Huaxia on Earth, carried into this world; 300 years of wandering and struggle, then 200 years of dominion; more than five centuries in total. (Ch. 1)
 - He detonates himself at the end of the siege. (Ch. 1)
 - Rebirth: Gu Yue Village, Qing Mao Mountain, "five hundred years ago"; the Spring Autumn Cicada reverses time and ranks seventh among the Ten Great Mystical Gu. (Ch. 1)
@@ -18,7 +18,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 ## Chapter 2: Reversing Time, Five Hundred Years of Enlightenment (fully read)
 - Legend of a River of Time; the Spring Autumn Cicada travels upstream against it. Each use costs the user's life, body and cultivation base. (Ch. 2)
 - Fang Yuan refined the Spring Autumn Cicada at the cost of hundreds of thousands of lives. (Ch. 2)
-- The Cicada did not travel back with him; it was a Gu usable once. (Ch. 2)
+- The Cicada did not appear to travel back with him; Fang Yuan speculates that it may be usable only once. (Ch. 2)
 - He keeps the memories of five hundred years, including hidden treasures, historical events, figures, and battle experience. (Ch. 2)
 - He is not yet a Gu Master: his primeval sea has not opened. His first goal is Third Revolution Gu Master. (Ch. 2)
 - Qing Mao Mountain and Gu Yue Village are described as a cage. (Ch. 2)
@@ -32,7 +32,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Fang Yuan wakes at the fifth watch after about two hours of sleep. (Ch. 3)
 - The brothers live on the second floor of a two-storey stilt house. (Ch. 3)
 - Shen Cui is Fang Yuan's personal maidservant, a green tunic, a pearl hairpin. She reports to the uncle and aunt. (Ch. 3)
-- Shen Cui's mother is Granny Shen, who attends the aunt and manages the household. (Ch. 3)
+- Shen Cui's mother is Matron Shen, who attends the aunt and manages the household. (Ch. 3)
 - Fang Zheng is given an older servant, a stout woman. (Ch. 3)
 - Fang Yuan rejects Shen Cui's advances. In his past life he was deceived by her, and she turned against him after the ceremony. (Ch. 3)
 - Fang Zheng woke in the fourth watch, too nervous to sleep. (Ch. 3)
@@ -55,7 +55,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Gu Yue Chi Cheng, Chi Lian's grandson: thirty-six steps, reported as Grade B. Fang Yuan recalls that Chi Cheng cheated, that his aptitude was only Grade C, and that Chi Lian covered for him. (Ch. 4, Fang Yuan's recollection)
 - Clan tradition: about half of those tested have no aptitude. Five in ten able to cultivate is good; the Gu Yue Clan has about six in ten. (Ch. 4)
 - The first clan leader was a renowned expert; his bloodline gave descendants higher aptitude. (Ch. 4)
-- The fourth clan leader was the clan's only Fifth Revolution expert; he perished with the Flower-Wine Monk and left no descendants. (Ch. 4)
+- Gu Yue Bo says the fourth clan leader was the clan's only Fifth Revolution expert, died with the Flower-Wine Monk and left no descendants; Gu Yue Shi later names both the founder and fourth leader as Fifth Revolution experts (Ch. 7). (Ch. 4)
 - Aptitude grades and training horizons (Ch. 4): Grade D reaches First Revolution in about three years; Grade C reaches Second Revolution in about two years; Grade B is groomed as a future elder and reaches Third Revolution in six or seven years; Grade A reaches Fourth Revolution in about ten years and can compete to become clan leader.
 - Fang Yuan's counted steps: fewer than ten means no aptitude; ten to twenty is Grade D; twenty to thirty is Grade C; thirty to forty is Grade B; forty to fifty is Grade A. (Ch. 5, Fang Yuan's count)
 
@@ -76,15 +76,15 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Fang Zheng walks forty-three steps, which the Academy Elder reads as Grade A. (Ch. 6)
 - The clan elders quarrel over who will take Fang Zheng in. Gu Yue Chi Lian says the Fang lineage split from his Chi lineage. Gu Yue Mo Chen objects. The clan leader, Gu Yue Bo, says he will groom the child himself. (Ch. 6)
 
-## Chapter 7: Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Hidden Treasure (fully read)
+## Chapter 7: Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Treasure Behind (fully read)
 - The Academy Elder is named Gu Yue Shi. (Ch. 7)
 - Gu Masters have nine revolutions. Each has four minor stages: initial, middle, upper, peak. (Ch. 7)
-- Primeval sea share by grade: Grade D 20 to 30 percent of the aperture, Grade C 40 to 50 percent, Grade B 60 to 70 percent, Grade A 80 to 90 percent. (Ch. 7)
+- Primeval sea share by grade: Grade D 20 to 39 percent of the aperture, Grade C 40 to 59 percent, Grade B 60 to 79 percent, Grade A 80 to 99 percent. (Ch. 7)
 - Grade D usually reaches First or Second Revolution, Grade C usually stalls at Second Revolution, Grade B reaches Third or Fourth Revolution, Grade A can reach Fifth. (Ch. 7)
 - The Gu Yue Clan has never had a Sixth Revolution Gu Master, but has had Fourth and Fifth Revolution Gu Masters. (Ch. 7)
 - The class has fifty-seven youths. (Ch. 7)
 - Two Fifth Revolution experts in clan history: the first generation clan leader, who founded Gu Yue Village, and the fourth generation clan leader. (Ch. 7)
-- The Flower-Wine Monk, a Fifth Revolution Gu Master known as a predator, attacked Qing Mao Mountain several hundred years ago. The fourth generation clan leader beat him, spared him, and was then gravely wounded by a sneak attack. He killed the Flower-Wine Monk and died of his wounds. (Ch. 7)
+- The Flower-Wine Monk, a Fifth Revolution Gu Master known as a predator, attacked Qing Mao Mountain several hundred years ago. The fourth generation clan leader beat him, intended to spare him, and was then gravely wounded by a sneak attack. He killed the Flower-Wine Monk and died of his wounds. (Ch. 7)
 - Fang Yuan's memory: about two months later, a clan Gu Master drunk over a broken heart finds a Liquor Worm, follows it into a cave, and finds the Flower-Wine Monk's skeleton and treasure. (Ch. 7, Fang Yuan's memory)
 - The assessment: refine a vital Gu. The first to finish gets twenty primeval stones. (Ch. 7)
 - Spear bamboo grows only on Qing Mao Mountain. (Ch. 7)
@@ -112,7 +112,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - The uncle offers Fang Yuan two hundred primeval stones to set up his own household. (Ch. 9)
 - The clan rule: the eldest son at sixteen may inherit family property. The parents' estate is held by the uncle and aunt. (Ch. 9)
 - The uncle and aunt plan to frame Fang Yuan, using Shen Cui to seduce him and then accusing him, so they can expel him before he is sixteen. (Ch. 9)
-- Granny Shen is the aunt's most trusted servant and manages the household. Shen Cui is Granny Shen's daughter. (Ch. 9)
+- Matron Shen is the aunt's most trusted servant and manages the household. Shen Cui is Matron Shen's daughter. (Ch. 9)
 - Fang Zheng is given a larger room with a sandalwood desk and a soft carpet. (Ch. 9)
 - Fang Yuan's previous life: after the uncle and aunt took the inheritance, he wasted two years before reaching the peak of First Revolution. (Ch. 9)
 - Fang Yuan leaves the village with two jars of wine. Shen Cui goes to Fang Zheng's room with bath water. (Ch. 9)
@@ -130,9 +130,19 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 ## Chapter 11: Nothing but a Honey Trap (fully read)
 - Fang Yuan senses a plot. Shen Cui comes with food and wine, sits in his lap, and offers herself. (Ch. 11)
 - Fang Yuan calls it "a honey trap", holds her throat, then lets go and sends her back to Fang Zheng. Shen Cui is Fang Yuan's personal maid "for all these years". (Ch. 11)
-- Fang Yuan leaves the household and takes a room at the village's only inn, paying two primeval stones. (Ch. 11)
+- Fang Yuan leaves for the village's only inn, giving two primeval stones toward a room, food and wine, subject to adjustment. (Ch. 11)
 - Fang Yuan has four primeval stones left after paying. He estimates that refining the Moonlight Gu will take five to eight stones. (Ch. 11)
 - Refining a Gu costs an average of about seven primeval stones for Fang Yuan. A Liquor Worm with his aptitude would cost at least ten-odd more. (Ch. 11)
 - A Gu with a strong will resists refinement. One that has given up is easy to refine. (Ch. 11)
 - The Flower-Wine Monk was a Fifth Revolution Gu Master and a famous demonic-path expert, so his inheritance may hold many primeval stones. (Ch. 11)
 - An ordinary family of three spends no more than one primeval stone a month. (Ch. 11)
+
+
+## Chapter 12: The Fragrance of Green Bamboo Wine, a Gu Master Flaunts His Power (initial notes; coverage audit pending)
+- Fang Yuan worries that, despite more than a week trying to draw out the Liquor Worm, he has not found the Flower-Wine Monk’s treasure (Ch. 12).
+- Six hunters drink at the inn. One addresses another as Younger Brother Zhang; Elder Brother Feng is praised for bringing down a black wild boar alone (Ch. 12).
+- The inn serves Green Bamboo Wine in a jar half the size of an ordinary wine jar, priced at two primeval stones. The waiter says only this inn in the mountain village serves it; the opened jar has a clear, mellow fragrance (Ch. 12).
+- The chapter describes two primeval stones as the living cost of an ordinary household for two months; a black wild boar can be worth half a primeval stone. Hunting can be dangerous (Ch. 12).
+- The village has three wine shops selling mostly ordinary rice and cloudy wine; Fang Yuan bought wine for seven consecutive days in an effort to draw out the Liquor Worm (Ch. 12).
+- Jiang Ya, a tall, thin, pale young Gu Master in dark-blue martial clothes, provokes the hunters and smashes their wine. A bronze plate bearing “One” marks him as a First Revolution Gu Master. Fang Yuan estimates his stage and aptitude from his appearance and primeval essence, and considers it likely he is a logistics Gu Master; these are assessments, not independently established facts (Ch. 12).
+- Jiang Ya’s unnamed female companion intervenes. He warns the hunters against drinking Green Bamboo Wine; Fang Yuan orders a jar, and Jiang Ya changes his manner after sensing Fang Yuan’s primeval essence. Fang Yuan leaves with the wine (Ch. 12).

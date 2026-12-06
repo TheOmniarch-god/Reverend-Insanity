@@ -147833,6 +147833,71 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "Drive archive Volume 1 file (sourceId = Drive file ID). Composite post with Arabic captions that stacks two artworks; both panels already exist in the gallery. Imported as a whole per user instruction (no skips). Subjects read from the image.",
       "creatorCreditBasis": "Unattributed: Volume 1 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-b3006c033e8c92b3",
+      "title": "The Legend of Ren Zu: The Feathermen, Freedom, and Love",
+      "categories": [
+        "legends",
+        "scenes"
+      ],
+      "subjects": [
+        "Ren Zu",
+        "Featherman"
+      ],
+      "dimensions": [
+        2048,
+        973
+      ],
+      "chapterLabel": null,
+      "originalFilename": "HYrJc5FbcAAavEr.jpg",
+      "artist": "artist-149",
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "sourceId": "https://www.reverendinsanity.com.ng/assets/collection/art-b3006c033e8c92b3.webp",
+      "image": "/assets/collection/art-b3006c033e8c92b3.webp",
+      "thumbnail": "/assets/collection/art-b3006c033e8c92b3-thumb.webp",
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "User-supplied artwork; title and Skiddy credit appear on the image; scene identified from text and visual review."
+    },
+    {
+      "id": "art-eb6c200bb6b10d3c",
+      "title": "Fang Yuan’s Perseverance",
+      "categories": [
+        "characters",
+        "locations",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Reverse Flow River"
+      ],
+      "dimensions": [
+        2048,
+        956
+      ],
+      "chapterLabel": "Chapter 1285",
+      "originalFilename": "HYxLkosaQAAC8pi.jpg",
+      "artist": "artist-149",
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "artwork text",
+      "sourceId": "https://www.reverendinsanity.com.ng/assets/collection/art-eb6c200bb6b10d3c.webp",
+      "image": "/assets/collection/art-eb6c200bb6b10d3c.webp",
+      "thumbnail": "/assets/collection/art-eb6c200bb6b10d3c-thumb.webp",
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "User-supplied artwork; title and Skiddy credit appear on the image; scene identified from text and visual review."
     }
   ],
   "categories": [

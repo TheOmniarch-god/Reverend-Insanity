@@ -13,3 +13,7 @@ for(const [pattern,message] of [
 assert(css.includes('html[data-theme="dark"] .tg-footer-plate{background:#14100c!important}'),'dark plate remains');
 assert(html.includes('class="tg-footer-seal-img logo-light"')&&html.includes('class="tg-footer-seal-img logo-dark"'));
 console.log('PASS: light footer uses red and cream; dark footer remains dark and gold');
+
+const mobile=css.slice(css.lastIndexOf("@media(max-width:720px){",css.lastIndexOf("/* Light is paper and red")),css.lastIndexOf("/* Light is paper and red"));
+assert(mobile.includes("padding-bottom:0 !important")&&mobile.includes(".tg-footer-panel{padding-bottom:calc(1.8rem + 64px + env(safe-area-inset-bottom,0px)) !important}"),"all pages keep mobile navigation clearance inside the footer artwork");
+console.log("PASS: mobile footer artwork extends to the bottom on all pages");

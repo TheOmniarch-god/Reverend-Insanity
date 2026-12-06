@@ -1,0 +1,28 @@
+# Translation audit: chapters 1–12
+
+Source: `TheOmniarch-god/ri-public-site` at `fc6ade542a00a4c89616dbbd40e1ac4386a55662`, as mirrored in `reader/chapters.js`. All source paragraphs were read in order. Chapter 1 paragraphs 9–10 were rechecked after the soft wording change at source revision `446a8e01cee1d6b4327a453b10f593e2c4d2a2bf`; the reader and quotation note were updated, and no other chapter or article quotation was affected. Numbers below refer to the reader snapshot's paragraph order, not to a claim that every sentence warrants a standalone article. Facts from memories, inference and stories are attributed accordingly. Later translation revisions require re-review.
+
+| Chapter | Reviewed material and main affected subjects |
+| --- | --- |
+| 1 (53 paragraphs) | Siege, time reversal and poem: Fang Yuan, Righteous and Demonic Paths, Spring Autumn Cicada and Ten Great Mystical Gu. Clan ceremony preparations, Bai Ning Bing, Bai Village, Xiong Village, Gu Yue Bo, elders and village. |
+| 2 (36) | River of Time, Gu use and rebirth costs; Fang Yuan's prior life and plans; Fang Zheng, aunt, uncle and inheritance. The Cicada's one-use nature is a speculation, not an established fact. |
+| 3 (28) | Stilt houses and village life; Shen Cui, Matron Shen, Fang Zheng and household dynamics; Fang Yuan's perspective and memories. |
+| 4 (30) | Pavilion, cavern, spring, river and moon orchids; aptitude test and clan history; Chen Bo, Zao Xie, Mo Bei, Mo Chen, Chi Cheng and Chi Lian. Fang Yuan's knowledge of Chi Cheng's deception is attributed to his memory. |
+| 5 (31) | Ren Zu's legend, Strength, Wisdom and Hope Gu, Predicaments; spring pressure and Fang Yuan's aperture-opening test. |
+| 6 (51) | Aperture membrane, primeval sea and Fang Yuan's result; Fang Zheng's fall and Grade A outcome; Chi Lian, Mo Chen and Bo contest his upbringing. |
+| 7 (56) | Academy, Gu Masters, revolutions, aptitude and Gu habitats; clan account of the fourth leader and Flower-Wine Monk; Fang Yuan's remembered future discovery, Liquor Worm, spear bamboo and vital-Gu assessment. |
+| 8 (46) | Gu chamber, Gu ranks, maintenance and vital Gu; Moonlight Gu; wine purchases and primeval stones; Fang Zheng's changed standing and perceptions. |
+| 9 (76) | Gu Yue Dong Tu, aunt, proposed adoption, inheritance and planned deception; Matron Shen, Shen Cui, the brothers and Fang Yuan's search. |
+| 10 (31) | Rain halting search; primeval sea, Moonlight Gu refinement, Gu wills, natural recovery, aptitude, primeval stones and the academy contest. |
+| 11 (42) | Shen Cui's visit, Fang Yuan's response and departure; village inn, caravans, price and anticipated cost of refinement. Two stones were advanced toward room, wine and food, not established as room price alone. |
+| 12 (75) | Brother Feng, Younger Brother Zhang, hunters, black wild boar, inn and Green Bamboo Wine; Jiang Ya, unnamed companion and Fang Yuan. No unsupported identity assigned to the companion or other unnamed patrons. |
+
+## Source ambiguities and limits
+
+- Chapter 4 has Gu Yue Bo say the fourth leader was the clan's only Fifth Revolution expert, while in Chapter 7 Gu Yue Shi names both the founding and fourth leaders as Fifth Revolution experts. Preserve both attributed accounts rather than silently reconciling them.
+- Chapter 2 says the brothers were orphaned at three; their aunt says in Chapter 9 that she and their uncle raised them since age five. The intervening period is not explained.
+- The Chapter 7 account of the Flower-Wine Monk is the story taught to Gu Yue clansmen; Fang Yuan's remembered future discovery is not a present event.
+- A source statement or character's recollection can change as the translation develops. The current daily change detector signals review; it does not autonomously edit articles.
+- Chapter 12 leaves several people unnamed. Do not infer their identities or relations beyond what is stated.
+
+The audit covers the current twelve chapters and the listed subject articles. It is not a claim of knowledge from later chapters, permission to reuse comic panels, or a guarantee that no editorial improvement is possible.

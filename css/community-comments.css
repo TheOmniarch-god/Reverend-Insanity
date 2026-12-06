@@ -470,7 +470,7 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
 .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]) .wiki-crumb{display:none!important}
 .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]) .wiki-cols{display:flex!important;flex-direction:column;box-sizing:border-box;min-height:100dvh;padding:clamp(1rem,3vh,2rem) clamp(1rem,3vw,2rem)}
 .wiki-view.is-account .profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]{position:relative;left:auto;right:auto;top:auto;bottom:auto;box-sizing:border-box;width:min(100%,850px);max-width:850px;margin:auto!important}
-.wiki-view.is-account .profile-panel:not(.is-guest)::before{background-image:linear-gradient(color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent),color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent)),var(--account-cover,none);background-size:cover;background-position:center;background-repeat:no-repeat;filter:blur(5px)}
+.wiki-view.is-account .profile-panel:not(.is-guest)::before{inset:0;background-color:var(--tg-color-surface-0);background-image:linear-gradient(color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent),color-mix(in srgb,var(--tg-color-surface-0) 42%,transparent)),var(--account-cover,none),var(--account-cover,none);background-size:cover,contain,cover;background-position:center,center,center;background-repeat:no-repeat;filter:blur(7px)}
 @media(max-width:1024px) and (hover:none) and (pointer:coarse){
  .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]){width:100%!important;margin:0!important}
 }
@@ -478,3 +478,23 @@ body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidd
  .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]){width:100%!important;margin:0!important}
  .wiki-view.is-account:has(.profile-panel:not(.is-guest):not(.is-recovering)[data-account-tool=""]) .wiki-cols{padding:calc(1rem + env(safe-area-inset-top,0px)) max(1rem,env(safe-area-inset-right,0px)) calc(4.5rem + env(safe-area-inset-bottom,0px)) max(1rem,env(safe-area-inset-left,0px))}
 }
+/* Account setup is available to existing and Google sign-in users. */
+.profile-username-setup[hidden]{display:none!important}
+.profile-username-setup{box-sizing:border-box;margin:.8rem 0;padding:1rem;border:1px solid var(--community-outline-strong);border-radius:12px;background:var(--tg-color-surface-1)}
+.profile-username-setup h2{margin:0 0 .3rem;font-size:1.15rem}.profile-username-setup p,.profile-username-setup small{font-size:.75rem;line-height:1.5}
+.profile-username-setup form{display:grid;gap:.4rem;margin-top:.8rem}.profile-username-setup input{box-sizing:border-box;width:100%;min-height:42px;padding:.6rem;border:1px solid var(--community-outline);border-radius:6px;background:var(--tg-color-surface-0);color:var(--tg-color-base);font:inherit}.profile-username-setup button{min-height:42px;padding:.6rem;border:0;border-radius:6px;background:var(--tg-color-progressive);color:var(--tg-color-inverted-progressive);font-weight:700;cursor:pointer}
+/* Guest account focus and footer use the currently displayed artwork accent. */
+html .wiki-view.is-account .profile-panel.is-signup-route.is-guest :is(input,textarea,select):focus{outline:2px solid var(--signup-accent)!important;outline-offset:2px;border-color:var(--signup-accent)!important;box-shadow:0 0 0 1px var(--signup-accent)}
+html .wiki-view.is-account .profile-panel.is-signup-route.is-guest :is(button,a):focus-visible{outline:3px solid color-mix(in srgb,var(--signup-accent) 70%,white)!important;outline-offset:3px}
+.profile-panel-actions .email-status-action{display:inline;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .tg-footer-plate{background:color-mix(in srgb,var(--signup-current-accent,#ba913f) 35%,#101014)!important}
+html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) :is(.tg-footer .footer-intro,.tg-footer-col a,.tg-footer-meta){color:#eeeae5!important}
+html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) :is(.tg-footer-col h4,.tg-footer-dedication b){color:#fff!important}
+html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .tg-footer-col a:hover{color:color-mix(in srgb,var(--signup-current-accent,#ba913f) 45%,white)!important}
+html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .tg-footer-pill:not(.is-ghost){background:var(--signup-current-accent,#ba913f)!important;border-color:var(--signup-current-accent,#ba913f)!important;color:var(--signup-current-ink,#17120a)!important}
+html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .tg-footer-pill.is-ghost{background:transparent!important;color:#fff!important;border-color:color-mix(in srgb,var(--signup-current-accent,#ba913f) 45%,white)!important}
+/* Continue the same page artwork behind the rounded footer corners. */
+html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not([hidden])) .tg-footer{margin-top:0!important;background-image:var(--signup-current-art,url('/assets/community/signup-clean-ordinary-abyss-4k.webp'))!important;background-position:var(--signup-current-position,center)!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+
+/* Soften only the page-wide signup artwork; the framed artwork stays crisp. */
+.profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{filter:blur(3px);transform:scale(1.01)}

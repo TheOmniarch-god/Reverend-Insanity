@@ -45,7 +45,7 @@ const esc = s => String(s)
 function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
   const title = esc(override ? override.t + ' | ' + BASE_TITLE : (a.t || slug) + ' | ' + BASE_TITLE);
-  const desc = esc((override && override.d) || ((a.b && a.b[0]) ? String(a.b[0]).replace(/\s+/g, ' ').slice(0, 155) : '') || title);
+  const desc = esc((override && override.d) || ((a.b && a.b[0]) ? String(a.b[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, '$1').replace(/\s+/g, ' ').slice(0, 155) : '') || title);
   const url = SITE + '/wiki/' + (override ? override.slug : slug);
   let shell = versionedShell(html)
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')

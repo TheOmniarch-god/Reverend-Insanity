@@ -362,7 +362,7 @@ assert(cw.querySelector('a.chapter-reference[href="/reader/chapter-1/"]'),'chapt
 // The encyclopedia index is populated, searchable and its category pages have members.
 w2.history.pushState({},'', '/wiki/contents/');w2.dispatchEvent(new w2.Event('route'));
 assert.equal(w2.document.getElementById('wiki-title').textContent,'Encyclopedia Index');
-assert.equal(cw.querySelectorAll('.index-subject').length,8,'visual subject cards');
+assert.equal(cw.querySelectorAll('.index-subject').length,13,'visual entry cards');
 assert(cw.querySelectorAll('.index-feature').length>=6,'featured article shelf');
 assert(cw.querySelector('.index-letter a[href="/wiki/fang-yuan"]'),'A–Z contains story pages');
 assert(cw.querySelector('a[href="/wiki/gallery/"]') && /spoilers/i.test(cw.querySelector('.index-more').textContent),'gallery is separate with spoiler warning');
@@ -383,9 +383,9 @@ for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){co
 w3.eval(fs.readFileSync('js/gallery-data.js','utf8'));w3.eval(fs.readFileSync('js/gallery.js','utf8'));w3.eval(fs.readFileSync('js/app.js','utf8'));
 const a3=w3.document.getElementById('wiki-article');
 assert.equal(w3.document.querySelector('#wiki-view .portal-tabs .on').textContent,'Adaptations & Media');
-assert(/By Medium/.test(a3.textContent),'adaptations renders the By Medium boxes');
-assert(/Open: Manhua/.test(a3.textContent),'adaptations keeps its labelled Open slots');
-assert.ok(a3.querySelectorAll('.portal-box').length>=1,'adaptations is not blank below the rail');w3.close();
+assert.equal(a3.querySelectorAll('.adaptation-card').length,4,'four sourced adaptation cards');
+assert(/Kodoku Studio/.test(a3.textContent)&&/Ranhui Culture/.test(a3.textContent)&&/纵横AIGC/.test(a3.textContent)&&/Infinite Aperture/.test(a3.textContent),'each project is identified');
+assert(a3.querySelector('a[href="/wiki/community-infinite-aperture/"]'),'game details route');w3.close();
 // --- NSFW tier: blurred in the grid, opens on tap -------------------------
 // A fresh window: earlier blocks close theirs, and a closed window ignores
 // events. The fixture is synthetic so the shipped catalogue stays at zero
