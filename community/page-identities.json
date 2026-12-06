@@ -98,6 +98,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-category-buildings-and-institutions",
+      "canonicalPath": "/wiki/category-buildings-and-institutions/",
+      "aliases": []
+    },
+    {
       "id": "wiki-category-chapters",
       "canonicalPath": "/wiki/category-chapters/",
       "aliases": []
@@ -138,6 +143,21 @@
       "aliases": []
     },
     {
+      "id": "wiki-category-cultivation-anatomy",
+      "canonicalPath": "/wiki/category-cultivation-anatomy/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-cultivation-practices",
+      "canonicalPath": "/wiki/category-cultivation-practices/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-cultivation-ranks",
+      "canonicalPath": "/wiki/category-cultivation-ranks/",
+      "aliases": []
+    },
+    {
       "id": "wiki-category-events",
       "canonicalPath": "/wiki/category-events/",
       "aliases": []
@@ -145,6 +165,11 @@
     {
       "id": "wiki-category-factions",
       "canonicalPath": "/wiki/category-factions/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-food-and-drink",
+      "canonicalPath": "/wiki/category-food-and-drink/",
       "aliases": []
     },
     {
@@ -188,8 +213,23 @@
       "aliases": []
     },
     {
+      "id": "wiki-category-inheritances",
+      "canonicalPath": "/wiki/category-inheritances/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-living-world",
+      "canonicalPath": "/wiki/category-living-world/",
+      "aliases": []
+    },
+    {
       "id": "wiki-category-locations",
       "canonicalPath": "/wiki/category-locations/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-materials-and-resources",
+      "canonicalPath": "/wiki/category-materials-and-resources/",
       "aliases": []
     },
     {
@@ -208,8 +248,18 @@
       "aliases": []
     },
     {
+      "id": "wiki-category-natural-places",
+      "canonicalPath": "/wiki/category-natural-places/",
+      "aliases": []
+    },
+    {
       "id": "wiki-category-objects",
       "canonicalPath": "/wiki/category-objects/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-organizations",
+      "canonicalPath": "/wiki/category-organizations/",
       "aliases": []
     },
     {
@@ -233,8 +283,23 @@
       "aliases": []
     },
     {
+      "id": "wiki-category-settlements",
+      "canonicalPath": "/wiki/category-settlements/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-social-paths",
+      "canonicalPath": "/wiki/category-social-paths/",
+      "aliases": []
+    },
+    {
       "id": "wiki-category-timeline",
       "canonicalPath": "/wiki/category-timeline/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-category-treasures",
+      "canonicalPath": "/wiki/category-treasures/",
       "aliases": []
     },
     {

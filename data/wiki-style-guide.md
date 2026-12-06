@@ -59,3 +59,6 @@ Modelled on Tolkien Gateway's character, place, object and concept articles, ada
 - Treat aptitude as the broader cultivation concept, with grades as a section of that article while preserving the existing article URL and community identity. Link key concepts in article prose, not only in a See also list.
 - The encyclopedia reflects evidence currently available to its readers, not omniscient truth. A claim, memory, clan legend or apparent fact may later be contradicted, revealed as a deception, or retranslated. Preserve attribution and distinguish it from confirmed narration; update the affected article, category and citations when new evidence arrives without inventing revelations.
 - Chapter guides use neutral standalone descriptions, not imagined narrators addressing the owner. Review every opening, infobox and section for unexplained family labels or missing antecedents.
+
+## 11. Category architecture
+The maintained category graph, current mapping, planned branches and evidence rules are in `data/category-architecture.md`. The index renders the active hierarchy from the same parent relationships used by category pages. A glossary is a cross-subject finding aid; it is not the category tree. Do not classify someone by clan, gender, occupation, or species without evidence, and do not treat an inheritance as necessarily a physical object.
