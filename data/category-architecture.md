@@ -12,7 +12,7 @@ This is the editorial map for a wiki that grows with the translation. The live i
 6. Use our translation as evidence and preserve attribution, timing and uncertainty. Outside wikis guide discovery and future planning, not truth, naming or an excuse to import later spoilers. Membership based on occupation, group or family needs evidence; being employed by a household does not prove clan membership.
 7. Preserve stable article, category and community URLs. Add the specific documented subject first; create a branch when it helps navigate actual material. A planned branch is not an empty public article, and a character's claimed past or a remembered future is not unqualified fact.
 
-## Main subject tiles (active)
+## Subject architecture (active categories)
 
 | Main subject | What belongs | Current examples and branches |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ This is the editorial map for a wiki that grows with the translation. The live i
 | Creatures & Plants | Living creatures and plants other than people and Gu, which have their own main entrances | Creatures → black wild boar; Plants → moon orchid and spear bamboo. The Predicaments are beings in a legend, not presumed an actual zoological species. |
 | Myth & Legends | Stories, figures and motifs of the fictional world's myths | The Legends of Ren Zu portal, Ren Zu, Hope Gu, Strength Gu, Wisdom Gu and the Predicaments in their mythic context; Mythic figures is also a Characters subcategory. |
 
-The main index also contains chapters, works, glossary and other navigational tools in its A–Z and navigation. The tiles are main story subjects, not a promise that the nine subjects are mutually exclusive or complete.
+The index tiles are curated entry points, not a one-to-one list of every root category: Reader, Characters, Gu Worms, Cultivation System, The Legends of Ren Zu, Locations & World, Clans & Sects, Objects & Treasures, Timeline & History, Gallery, Glossary, Adaptations & Media and Community Hub. Detailed categories, including Materials & Resources and Creatures and Plants, remain accessible in the category map without being promoted to main tiles. Clans & Sects is an extensible navigation label, not a claim that only these kinds of group exist or that sects have already been introduced. The existing Myth category remains useful for classifications, but the main tile uses the specific name The Legends of Ren Zu. The glossary and reader are tools, not story categories.
 
 ## Cross-cutting branches and current mapping
 

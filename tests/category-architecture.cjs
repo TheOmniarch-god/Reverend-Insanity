@@ -15,7 +15,9 @@ assert(!A['category-creatures'].members.includes('predicaments'));
 for(const [id,a] of Object.entries(A).filter(([id,a])=>a.k==='Category')){for(const child of a.subcategories||[])assert(A[child],id+' child route');
  const seen=new Set();function visit(k){assert(!seen.has(k),'cycle at '+k);seen.add(k);for(const x of A[k].subcategories||[])visit(x);seen.delete(k);}visit(id);
 }
-for(const slug of ['category-characters','category-gu','category-cultivation','category-locations','category-organizations','category-objects','category-materials-and-resources','category-living-world','category-myth'])assert(doc.querySelector('.index-subject[href="/wiki/'+slug+'/"]'),slug+' main tile');
+for(const slug of ['characters','gu','cultivation','locations','clans','category-objects','the-legends-of-ren-zu','timeline','gallery','glossary','adaptations','community'])assert(doc.querySelector('.index-subject[href="/wiki/'+slug+'/"]'),slug+' main tile');
+assert(doc.querySelector('.index-subject[href="/reader/"]'),'reader tile');
+assert(!doc.querySelector('.index-subject[href="/wiki/category-living-world/"]'),'living world remains in category map, not a tile');
 assert(doc.querySelector('#category-map a[href="/wiki/category-gu-masters"]'));assert(doc.querySelector('#category-map a[href="/wiki/category-hidden-inheritances"]'));
 const objectTile=doc.querySelector('.index-subject[href="/wiki/category-objects/"]');assert(objectTile.querySelector('img').getAttribute('src').includes('art-61c6e65731c760b6'));assert(objectTile.textContent.includes('mc人祖'));
 assert(doc.querySelector('a[href="/wiki/the-legends-of-ren-zu"]'));
