@@ -109,23 +109,29 @@
     e.preventDefault(); e.stopPropagation();
     var cur=sc.querySelector('.slide.on'); if(cur && cur.getAttribute('data-link')) window.open(cur.getAttribute('data-link'),'_blank','noopener'); }, true); })();
 
-// Load the third-party player only after an explicit click. The video id comes
-// from the button's data attribute (set from window.OMNIARCH_DONGHUA at render
-// time, see js/app.js and js/donghua-data.js) so this keeps working as the
-// featured episode changes, instead of a single id baked into this file.
+// Start the featured episode muted when it enters view; browsers commonly block
+// sound-on autoplay. The original link remains available if embedding is blocked.
 (function(){
-  var button=document.getElementById('play-donghua');
-  if(!button)return;
-  button.addEventListener('click',function(){
-    var vid=button.getAttribute('data-video-id')||'KBN76u1Z3YI';
-    var frame=document.createElement('iframe');
-    frame.title='Gu Zhen Ren fan-made donghua on YouTube';
-    frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1';
+  var button=document.getElementById('play-donghua'), player=document.getElementById('donghua-video');
+  if(!button || !player)return;
+  var vid=button.getAttribute('data-video-id');
+  if(!/^[A-Za-z0-9_-]{11}$/.test(vid||''))return;
+  var frame;
+  function start(){
+    if(frame)return;
+    frame=document.createElement('iframe');
+    frame.title='Gu Zhen Ren fan-made animation on YouTube';
+    frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&mute=1&playsinline=1&rel=0';
     frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     frame.allowFullscreen=true;
-    document.getElementById('donghua-video').replaceChildren(frame);
+    player.replaceChildren(frame);
     document.querySelector('.editorial-watch').classList.add('is-playing');
-  });
+  }
+  button.addEventListener('click',start);
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){start();}else if(frame){player.replaceChildren(button);frame=null;document.querySelector('.editorial-watch').classList.remove('is-playing');}});},{threshold:0.2});
+    observer.observe(player);
+  }
 })();
 
 /* Motion is progressive enhancement: content is visible without JS and on reduced motion. */

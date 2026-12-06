@@ -357,6 +357,7 @@ assert(cw.querySelector('a[href="https://www.reddit.com/r/NeverEndInsanity/"]'),
 assert(cw.querySelector('#reddit-week') && cw.querySelector('#reddit-all'),'two Reddit ranking shelves');
 w2.history.pushState({},'', '/wiki/community-infinite-aperture/');w2.dispatchEvent(new w2.Event('route'));
 assert(cw.querySelector('#load-tiktok') && cw.querySelector('a[href="https://www.tiktok.com/@infiniteaperturee"]'),'TikTok showcase');
+assert(cw.querySelector('.game-preview-player iframe[src*="autoplay=1"][src*="mute=1"]') && cw.querySelector('a[href="https://www.youtube.com/watch?v=lSFNtn0N0_s"]'),'inline game video and source fallback');
 w2.history.pushState({},'', '/wiki/fang-yuan/');w2.dispatchEvent(new w2.Event('route'));
 assert(cw.querySelector('a.chapter-reference[href="/reader/chapter-1/"]'),'chapter citations link to reader');
 // The encyclopedia index is populated, searchable and its category pages have members.

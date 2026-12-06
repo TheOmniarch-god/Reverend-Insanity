@@ -51,7 +51,7 @@ assert(app.includes("v.kind==='own'?'THE OMNIARCH':esc(v.channel||v.creator||'Co
 assert(app.includes('function formatViews') && app.includes('return (b.views||0)-(a.views||0);'), 'video pool sorts by views within its groups');
 assert(app.includes('Trending Reverend Insanity videos'), 'video page has a clear heading');
 assert(app.includes('function informationHTML(slug)') && app.includes('Browser storage'), 'information pages use a dedicated document layout');
-assert(fs.readFileSync('js/ui.js','utf8').includes("youtube-nocookie.com/embed/'+vid"), 'video loads on demand using the featured video id from the data file');
+assert(fs.readFileSync('js/ui.js','utf8').includes('autoplay=1&mute=1') && fs.readFileSync('js/ui.js','utf8').includes("youtube-nocookie.com/embed/'+vid"), 'featured video uses the id from the data file');
 assert.equal((html.match(/class="home-panel-image"/g) || []).length, 3, 'all three subject panels feature artwork');
 assert(html.includes('data-link="https://theomniarch.com.ng/"'), 'personal website is featured in the spotlight');
 assert(!html.includes('"the-omniarch":'), 'former translator profile is not searchable');
