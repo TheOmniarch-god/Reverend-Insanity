@@ -47,7 +47,7 @@ if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhud
   const live=()=>n===generation&&section.isConnected;
   try{
    const page=await client.from('community_pages').select('id').eq('id',id).maybeSingle();
-   if(!live())return;if(page.error)throw page.error;if(!page.data){section.remove();return}
+   if(!live())return;if(page.error)throw page.error;if(!page.data){section.replaceChildren(el('h2','Comments'),el('p','Comments are not available for this page yet.','live-community-status'));return}
    const [result,status,session]=await Promise.all([
      client.from('community_comments').select('id,parent_id,display_name,body,spoiler,created_at').eq('page_id',id).order('created_at',{ascending:true}).order('id',{ascending:true}).limit(100),
      client.rpc('community_write_status'),client.auth.getSession()
