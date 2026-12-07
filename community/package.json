@@ -4,7 +4,7 @@
   "description": "Offline-only community safety experiments; not a production backend",
   "scripts": {
     "test:images": "node ../tests/community-image-processing.cjs",
-    "build:comments": "esbuild site-comments-entry.js --bundle --minify --format=iife --target=es2020 --outfile=../js/community-comments.js"
+    "build:comments": "node ../scripts/build-community-bundle.cjs"
   },
   "dependencies": {
     "@imagemagick/magick-wasm": "0.0.46",
