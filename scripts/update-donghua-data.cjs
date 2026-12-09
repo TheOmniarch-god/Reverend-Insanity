@@ -118,6 +118,12 @@ async function ownChannelTop() {
 // Every community video found about Gu Zhen Ren / Reverend Insanity, sorted by
 // views, each tagged with its own creator. The caller decides how many go into
 // the small homepage strip ("passing by") versus the fuller "See more" pool.
+// YouTube search results can match descriptions or loosely related topics. Require
+// the title itself to identify the work or its protagonist before publishing.
+function relevantCommunityTitle(title) {
+  return /(?:\breverend\s+insanity\b|\bgu\s*zhen\s*ren\b|\bgu\s+daoist\s+master\b|\bmaster\s+of\s+gu\b|\bfang\s*yuan\b|蛊真人|蠱真人|古月方源|方源)/i.test(title || '');
+}
+
 async function communityAll(excludeIds) {
   const exclude = new Set(excludeIds);
   const ids = new Set();
@@ -130,7 +136,7 @@ async function communityAll(excludeIds) {
   const idList = Array.from(ids).filter(id => !exclude.has(id));
   const stats = await videoStats(idList);
   return Object.entries(stats)
-    .filter(([, s]) => s.duration >= MIN_DURATION_SECONDS)
+    .filter(([, s]) => s.duration >= MIN_DURATION_SECONDS && relevantCommunityTitle(s.title))
     .sort((a, b) => b[1].views - a[1].views)
     .slice(0, MAX_TRENDING)
     .map(([id, s]) => ({id, title: s.title, channel: s.channel, creator: s.channel, creatorUrl: s.channelId ? 'https://www.youtube.com/channel/' + s.channelId : undefined, url: 'https://www.youtube.com/watch?v=' + id, thumbnail: s.thumbnail, kind: 'community', views: s.views}));
