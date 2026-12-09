@@ -500,3 +500,7 @@ html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not(
 .profile-panel.is-signup-route.is-guest::before,html[data-theme="dark"] .profile-panel.is-signup-route.is-guest::before{filter:blur(3px);transform:scale(1.01)}
 /* Unread account notifications remain visible until explicitly read. */
 .rail #rail-profile{position:relative}.notification-badge,.notification-row-badge{display:inline-grid;place-items:center;min-width:1.1rem;height:1.1rem;padding:0 .2rem;box-sizing:border-box;border-radius:999px;background:#b6202e;color:#fff;font:700 .62rem/1 sans-serif}.notification-badge{position:absolute;top:0;right:0;transform:translate(25%,-20%)}.notification-badge[hidden],.notification-row-badge[hidden]{display:none}.notification-row-badge{margin-left:auto}#notifications-read-all{padding:.5rem .8rem;border:1px solid var(--community-outline);border-radius:8px;background:transparent;color:var(--tg-color-link);cursor:pointer}.notification-item details{margin:.5rem 0}.notification-item details summary{cursor:pointer;color:var(--tg-color-link)}.notification-item details p{max-width:62ch;margin-top:.5rem;line-height:1.6}
+
+/* Consistent, full-width discussion feed thumbnails; the post retains the complete image. */
+.live-forum-feed-images img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:cover;object-position:center}
+@media(max-width:600px){.live-forum-feed-images img{max-height:none}}
