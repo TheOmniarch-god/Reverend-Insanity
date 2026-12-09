@@ -28,7 +28,9 @@ const mock=`export function createClient(){window.clientCreated=true;return {
  w.history.pushState(null,'','/wiki/gallery/');w.dispatchEvent(new w.Event('route'));await new Promise(r=>setTimeout(r,60));
  w.history.pushState(null,'','/wiki/fang-yuan/');w.fixture.enabled=false;w.dispatchEvent(new w.Event('route'));await new Promise(r=>setTimeout(r,60));assert(w.document.querySelector('.live-community').textContent.includes('Comments are not available for this page yet.'));
  w.fixture.enabled=true;w.fixture.writes=true;
- for(const slug of ['wisdom-gu','strength-gu','primeval-sea','category-cultivation-anatomy']){w.history.pushState(null,'','/wiki/'+slug+'/');w.dispatchEvent(new w.Event('route'));await new Promise(r=>setTimeout(r,60));assert(w.document.querySelector('.live-community-form'),slug+' shows comment form');}
+ for(const slug of ['wisdom-gu','strength-gu','primeval-sea']){w.history.pushState(null,'','/wiki/'+slug+'/');w.dispatchEvent(new w.Event('route'));await new Promise(r=>setTimeout(r,60));assert(w.document.querySelector('.live-community-form'),slug+' shows comment form');}
+ for(const slug of ['category-cultivation','category-cultivation-anatomy','category-characters']){w.history.pushState(null,'','/wiki/'+slug+'/');w.dispatchEvent(new w.Event('route'));await new Promise(r=>setTimeout(r,60));assert.equal(w.document.querySelector('.live-community:not(.live-suggestions)'),null,slug+' has no comments');}
+ w.history.pushState(null,'','/wiki/wisdom-gu/');w.dispatchEvent(new w.Event('route'));await new Promise(r=>setTimeout(r,60));assert(w.document.querySelector('.live-community-form'),'comments return on an informational article');
  dom.window.close();
  const inactive=new JSDOM(html,{url:'https://example.test/wiki/fang-yuan/',runScripts:'outside-only'});inactive.window.OMNIARCH_COMMUNITY_CONFIG={enabled:false};inactive.window.eval(bundle.outputFiles[0].text);await new Promise(r=>setTimeout(r,30));assert(!inactive.window.clientCreated);inactive.window.close();
  console.log('PASS: live client disabled state, paused writes, safe text, spoiler and route handling');
