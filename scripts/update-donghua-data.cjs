@@ -109,8 +109,8 @@ async function ownChannelTop() {
   const ids = (data.items || []).map(it => it.contentDetails.videoId).filter(Boolean);
   const stats = await videoStats(ids);
   return Object.entries(stats)
-    .filter(([, s]) => s.duration >= MIN_DURATION_SECONDS)
-    .sort((a, b) => b[1].views - a[1].views)
+    .filter(([, s]) => s.duration >= MIN_DURATION_SECONDS && /reverend\s+insanity|gu\s*zhen\s*ren|蛊真人|蠱真人/i.test(s.title))
+    .sort((a, b) => new Date(b[1].publishedAt) - new Date(a[1].publishedAt))
     .slice(0, MAX_OWN)
     .map(([id, s]) => ({id, title: s.title, channel: 'The Omniarch', creator: 'The Omniarch', creatorUrl: s.channelId ? 'https://www.youtube.com/channel/' + s.channelId : undefined, url: 'https://www.youtube.com/watch?v=' + id, thumbnail: s.thumbnail, kind: 'own'}));
 }
@@ -138,8 +138,8 @@ async function communityAll(excludeIds) {
 
 async function main() {
   if (!KEY) {
-    console.log('No YOUTUBE_API_KEY secret set; keeping the existing curated donghua data.');
-    return;
+    console.error('YOUTUBE_API_KEY is missing; keeping existing data. Set the Actions secret to enable daily updates.');
+    process.exitCode = 1; return;
   }
   try {
     const featured = await latestFeatured();
@@ -161,7 +161,8 @@ async function main() {
     console.log('Updated js/donghua-data.js with ' + videos.length + ' videos (featured: ' + featured.title + ').');
   } catch (err) {
     console.error('Donghua refresh failed, keeping existing data untouched:', err.message);
-    // Never fail the workflow: the site keeps serving the last-known-good data.
+    // Fail visibly while the site keeps serving the last-known-good data.
+    process.exitCode = 1;
   }
 }
 

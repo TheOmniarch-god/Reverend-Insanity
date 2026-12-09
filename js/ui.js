@@ -109,8 +109,7 @@
     e.preventDefault(); e.stopPropagation();
     var cur=sc.querySelector('.slide.on'); if(cur && cur.getAttribute('data-link')) window.open(cur.getAttribute('data-link'),'_blank','noopener'); }, true); })();
 
-// Start the featured episode muted when it enters view; browsers commonly block
-// sound-on autoplay. The original link remains available if embedding is blocked.
+// Only load and play the video when a visitor chooses to play it.
 (function(){
   var button=document.getElementById('play-donghua'), player=document.getElementById('donghua-video');
   if(!button || !player)return;
@@ -128,10 +127,7 @@
     document.querySelector('.editorial-watch').classList.add('is-playing');
   }
   button.addEventListener('click',start);
-  if('IntersectionObserver' in window){
-    var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){start();}else if(frame){player.replaceChildren(button);frame=null;document.querySelector('.editorial-watch').classList.remove('is-playing');}});},{threshold:0.2});
-    observer.observe(player);
-  }
+
 })();
 
 /* Motion is progressive enhancement: content is visible without JS and on reduced motion. */
@@ -194,4 +190,14 @@
   var titles=document.querySelectorAll('#main-view .editorial-heading h2, #main-view .home-visual-heading h2, #main-view .home-section-head h2, #main-view .home-chapter-intro h2');
   var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('type-visible');observer.unobserve(entry.target);}});},{threshold:.1});
   titles.forEach(function(el){el.classList.add('type-reveal');observer.observe(el);});
+})();
+
+// Rotate the featured article without changing the user's reading position.
+(function(){
+  var card=document.querySelector('.featured-article-image'); if(!card)return;
+  var picks=[['spring-autumn-cicada','Spring Autumn Cicada','Fang Yuan’s time-rebirth Gu.','/assets/inline/card-sac-mc.webp','mc人祖'],['fang-yuan','Fang Yuan','A demon who walks his own path.','/assets/inline/fang-yuan.jpg',''],['moonlight-gu','Moonlight Gu','A Gu Yue clan signature Gu.','/assets/inline/art-moonlight-gu.webp',''],['ren-zu','Ren Zu','The legendary ancestor of humanity.','/assets/inline/ren-zu.jpg','']];
+  picks=picks.filter(function(p){return window.OMNIARCH_ARTICLES&&window.OMNIARCH_ARTICLES[p[0]]});
+  picks=picks.map(function(p){var a=window.OMNIARCH_ARTICLES[p[0]];return [p[0],p[1],p[2],a.img||p[3],a.art||p[4]]});
+  var i=0; function show(){var p=picks[i],hit=card.querySelector('.featured-card-hit'),img=card.querySelector('img'),name=card.querySelector('.bigcap a'); if(!p)return; hit.href=name.href='/wiki/'+p[0]+'/';hit.setAttribute('aria-label','Read '+p[1]);img.src=p[3];img.alt=p[1];name.textContent=p[1];card.querySelector('.smallcap').textContent=p[2];card.querySelector('.credit').textContent=p[4]?'Art: '+p[4]:'';}
+  if(picks.length>1)setInterval(function(){if(document.hidden||card.contains(document.activeElement)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;i=(i+1)%picks.length;show()},10000);
 })();

@@ -148446,7 +148446,7 @@
     },
     {
       "id": "art-03aca5f29592e98b",
-      "title": "Ti Ru Nan Rescues Ti Bai Xiu",
+      "title": "A Warrior Carries a Companion",
       "originalFilename": "1j1AIqihpwNCknNPElxKN8ON3_27Hyq4Y.jpg",
       "artist": "artist-257",
       "categories": [
@@ -148470,8 +148470,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
-      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Original Arabic filename describes Tie Ruo Nan being rescued by a name transliterated Tie Bai Xiu, not the reverse. Chapter 363 names Tie Ba Xiu as her rescuer; image identification and creator title remain unconfirmed.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05",
+      "provisionalTitle": true
     },
     {
       "id": "art-3f79327095563abf",

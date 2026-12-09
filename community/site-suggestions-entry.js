@@ -7,13 +7,13 @@ export function initSuggestions(client){
   const n=++generation,match=location.pathname.match(/^\/wiki\/([a-z0-9-]{1,160})\/?$/),article=document.getElementById('wiki-article');
   if(!match||!article||!window.OMNIARCH_ARTICLES?.[match[1]])return;
   article.querySelectorAll('.live-suggestions').forEach(x=>x.remove());
-  const path='/wiki/'+match[1]+'/',box=node('section',undefined,'live-suggestions live-community');
+  const path='/wiki/'+match[1]+'/',box=node('section',undefined,'live-suggestions');
   article.append(box);const live=()=>n===generation&&box.isConnected;
   try{
    const [status,session]=await Promise.all([client.rpc('community_suggestions_status'),client.auth.getSession()]);
    if(!live())return;if(status.error||session.error||status.data!==true){box.remove();return}
    const disclosure=node('details'),summary=node('summary','Suggest an edit');disclosure.append(summary,node('p','Send a correction and source for private review. An accepted suggestion does not automatically change the article.','live-community-muted'));box.append(disclosure);
-   if(!session.data.session?.user){disclosure.append(btn('Sign in or sign up with Google',async()=>{const result=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+path}});if(result.error&&live())disclosure.append(node('p','Sign-in is unavailable.','live-community-status'))}));return}
+   if(!session.data.session?.user){const link=node('a','Sign in or create an account','live-community-button');link.href='/wiki/account/';disclosure.append(link);return}
    const form=node('form',undefined,'live-community-form'),fields=[];
    for(const [label,max,tag] of [['Section',100,'input'],['What should change?',3000,'textarea'],['Source or explanation',1500,'textarea']]){const l=node('label',label),input=node(tag);input.maxLength=max;input.required=true;l.append(input);form.append(l);fields.push(input)}
    const submit=node('button','Send suggestion','live-community-button'),info=node('p','','live-community-status');submit.type='submit';info.setAttribute('role','status');form.append(submit,info);disclosure.append(form);
