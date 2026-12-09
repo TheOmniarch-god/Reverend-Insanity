@@ -258,6 +258,8 @@ render('gallery-file-art-a05bc6fee7c8ef8c');assert.equal($('.collection-detail h
 assert(/may still be provisional/.test($('.collection-detail').parentElement.textContent));
 render('gallery-file-art-a59dccf8ae1ad167');const unknown=w.GZR_GALLERY.files.find(f=>f.id==='art-a59dccf8ae1ad167');
 if(!unknown.subjects.length)assert(/Artwork title not yet identified/.test($('.collection-detail h3').textContent));
+// A record with no subjects shows its own catalogue title instead of the placeholder.
+render('gallery-file-art-cd4a79226a05dc99');assert.equal($('.collection-detail h3').textContent,'Giant Sun Immortal Venerable (Ch. 2334)');assert(/Catalogue title · not independently verified/.test($('.collection-detail').textContent));
 // The naming sweep left no plate blank. Importing a new collection can, until
 // its own naming pass runs, so this guards the set that is already named: a
 // reviewed record may not lose its subject, and any blank must be one of the

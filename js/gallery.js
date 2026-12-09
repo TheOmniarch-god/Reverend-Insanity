@@ -47,6 +47,9 @@
     if(f.creatorTitle)return {name:f.creatorTitle, basis:'Creator’s project title'};
     if(f.collectionSeries)return {name:f.collectionSeries, basis:'Collection series label · unverified for this individual image'};
     if(f.subjects.length)return {name:f.subjects.join(' · '), basis:'Related subjects · provisional collection labels'};
+    // The record's own catalogue title (the artist's label, the source file's title
+    // or an agreed working title). Machine placeholders such as "Reverend Insanity artwork 71" still fall through.
+    if(f.title&&!/^(Reverend Insanity artwork \d+|Untitled)/i.test(f.title))return {name:f.title, basis:'Catalogue title · not independently verified'};
     return {name:'Artwork title not yet identified', basis:'No confirmed title or individual subject recorded'};
   }
   function artworkNaming(f){
