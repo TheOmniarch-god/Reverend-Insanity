@@ -6,7 +6,8 @@ for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src
 for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
 const A=w.OMNIARCH_ARTICLES;
 assert(w.document.querySelector('.lead').textContent.includes('protagonist of Gu Zhen Ren'),'rendered Fang Yuan introduction identifies the protagonist');
-assert(w.document.querySelector('.lead').textContent.includes('popularly known as Reverend Insanity'),'rendered lead names the novel’s popular title');
+assert(!w.document.querySelector('.lead').textContent.includes('popularly known as Reverend Insanity'),'Fang Yuan lead does not include the novel title note');
+assert(A['reverend-insanity'].b[0].includes('popularly known as Reverend Insanity'),'novel introduction names its popular title');
 const fresh=['gu-yue-aunt','brother-feng','younger-brother-zhang','xiong-village','bai-village','gu-yue-academy','gu-chamber','gu-yue-clan-leaders-pavilion','spirit-spring','moon-orchid','spear-bamboo','black-wild-boar','fang-lineage-inheritance','gu-refinement','first-gu-yue-clan-leader','fourth-gu-yue-clan-leader','ten-great-mystical-gu'];
 for(const id of fresh){assert(A[id],id);assert(A[id].cat.length,id+' category');assert(A[id].b.every(p=>/Ch\. \d+/.test(p)),id+' citations');assert(A[id].see.every(k=>A[k]),id+' cross-links');}
 for(const [id,a] of Object.entries(A)){if(!a.sections)continue;assert(a.sections.every(s=>s.title&&s.paragraphs.every(p=>/Ch\. \d+/.test(p))),id+' section citations');}
