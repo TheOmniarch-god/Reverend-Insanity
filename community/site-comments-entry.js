@@ -40,8 +40,10 @@ if(config && config.enabled===true && config.projectUrl==='https://tvnbntywyqhud
  }
  async function mount(){
   const n=++generation,match=location.pathname.match(/^\/wiki\/([^/]+)\/?$/),reader=document.getElementById('reader-comments'),slug=reader?.dataset.wikiSlug||(match&&match[1]),id=slug&&pages[slug],article=reader||document.querySelector('#wiki-article');
-  if(!id||!article)return;
+  if(!article)return;
   article.querySelectorAll('.live-community:not(.live-suggestions)').forEach(node=>node.remove());
+  // Category pages are navigation directories, not informational articles.
+  if(!id||(!reader&&(slug.startsWith('category-')||window.OMNIARCH_ARTICLES?.[slug]?.k==='Category')))return;
   const section=el('section',undefined,'live-community');section.setAttribute('aria-label','Comments');
   section.append(el('h2','Comments'),el('p','Loading comments…','live-community-status'));article.append(section);
   const live=()=>n===generation&&section.isConnected;
