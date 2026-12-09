@@ -216,7 +216,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   // Quote-house routes are real, refreshable pages, not inline expanding panels.
   for(var qv=1;qv<=6;qv++) A['quotes-volume-'+qv]={t:'Volume '+qv+' · Quote House',k:'Index',index:'quote-volume',b:[],ib:[],see:[],cat:[]};
-  ['fang-yuan','about','voices','poems','scenery'].forEach(function(key){A['quotes-volume-1-'+key]={t:'Volume 1 · Quote House',k:'Index',index:'quote-volume',b:[],ib:[],see:[],cat:[]};});
+  [['fang-yuan','Fang Yuan’s monologues'],['about','On Fang Yuan'],['voices','Other characters'],['poems','Poems & verse'],['scenery','Scenery & poetic writing']].forEach(function(item){A['quotes-volume-1-'+item[0]]={t:item[1]+' · Volume 1 Quote House',k:'Index',index:'quote-volume',b:[],ib:[],see:[],cat:[]};});
 
   /* ---- growth counters on the main page ---- */
   var typeset = S.chapters.length;
