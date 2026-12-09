@@ -138,7 +138,7 @@ async function communityAll(excludeIds) {
 
 async function main() {
   if (!KEY) {
-    console.error('YOUTUBE_API_KEY is missing; keeping existing data. Set the Actions secret to enable daily updates.');
+    console.error('::error::YOUTUBE_API_KEY is missing; configure the Actions secret to enable daily updates. Existing data is preserved.');
     process.exitCode = 1; return;
   }
   try {
@@ -162,7 +162,7 @@ async function main() {
     fs.writeFileSync(OUT, body);
     console.log('Updated js/donghua-data.js with ' + videos.length + ' videos (featured: ' + featured.title + ').');
   } catch (err) {
-    console.error('Donghua refresh failed, keeping existing data untouched:', err.message);
+    console.error('::error::Donghua refresh failed; existing data preserved. ' + String(err.message).replace(/[\r\n]/g, ' '));
     // Fail visibly while the site keeps serving the last-known-good data.
     process.exitCode = 1;
   }
