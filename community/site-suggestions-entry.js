@@ -7,7 +7,7 @@ export function initSuggestions(client){
   const n=++generation,match=location.pathname.match(/^\/wiki\/([a-z0-9-]{1,160})\/?$/),article=document.getElementById('wiki-article');
   if(!match||!article||!window.OMNIARCH_ARTICLES?.[match[1]])return;
   article.querySelectorAll('.live-suggestions').forEach(x=>x.remove());
-  const path='/wiki/'+match[1]+'/',box=node('section',undefined,'live-suggestions');
+  const path='/wiki/'+match[1]+'/',box=node('section',undefined,'live-suggestions live-community');
   article.append(box);const live=()=>n===generation&&box.isConnected;
   try{
    const [status,session]=await Promise.all([client.rpc('community_suggestions_status'),client.auth.getSession()]);
