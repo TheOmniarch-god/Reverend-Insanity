@@ -109,7 +109,7 @@ async function ownChannelTop() {
   const ids = (data.items || []).map(it => it.contentDetails.videoId).filter(Boolean);
   const stats = await videoStats(ids);
   return Object.entries(stats)
-    .filter(([, s]) => s.duration >= MIN_DURATION_SECONDS && /reverend\s+insanity|gu\s*zhen\s*ren|蛊真人|蠱真人/i.test(s.title))
+    .filter(([, s]) => s.duration >= MIN_DURATION_SECONDS && /reverend\s+insanity|gu\s*zhen\s*ren|gu\s+daoist|fang\s*yuan|蛊真人|蠱真人|方源/i.test(s.title))
     .sort((a, b) => new Date(b[1].publishedAt) - new Date(a[1].publishedAt))
     .slice(0, MAX_OWN)
     .map(([id, s]) => ({id, title: s.title, channel: 'The Omniarch', creator: 'The Omniarch', creatorUrl: s.channelId ? 'https://www.youtube.com/channel/' + s.channelId : undefined, url: 'https://www.youtube.com/watch?v=' + id, thumbnail: s.thumbnail, kind: 'own'}));
@@ -145,7 +145,9 @@ async function main() {
     const featured = await latestFeatured();
     if (!featured) throw new Error('No video found in the fan donghua playlist');
     const own = await ownChannelTop();
+    if (!own.length) throw new Error('No relevant recent channel videos found; keeping the previous selection');
     const trending = await communityAll(own.map(v => v.id).concat([featured.id]));
+    if (!trending.length) throw new Error('No community videos found; keeping the previous selection');
     // Small, rotating "passing by" homepage strip: The Omniarch's own picks plus
     // a handful of the current top community videos. The rest of "trending"
     // (and any overlap) lives behind the "See more" link, not crowded onto the strip.
