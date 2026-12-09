@@ -42,7 +42,7 @@ assert(!JSON.stringify(A['gu-yue-aunt']).includes('the brothers’ parents'));
 
 assert(!w.document.querySelector('.wiki-article-section').textContent.includes('[['),'no markup leaked');
 assert(w.document.querySelector('.wiki-article-section').textContent.includes('Qing Mao Mountain'));
-assert(w.document.querySelectorAll('.wiki-article-section')[1].textContent.includes('demonstrating Grade A aptitude'));
+assert(w.document.querySelector('#section-family-and-the-ceremony').parentElement.textContent.includes('demonstrating Grade A aptitude'));
 
 assert(w.document.querySelector('#wiki-side a[href="#section-before-rebirth"]'),'section appears in the actual contents');
 w.history.replaceState(null,'','/wiki/gu-master/');w.dispatchEvent(new w.Event('route'));
