@@ -53,3 +53,7 @@ The live category map and category pages are the canonical complete *current* li
 ## Maintenance checklist
 
 For each new or revised chapter: verify wording and context; record chapter references; add or correct the article; inspect whether direct membership and every broader parent are defensible; update related articles and contextual links; test routes, breadcrumbs/categories and the live map; revise old entries when a later revelation or corrected translation changes them. Avoid automatically multiplying categories from a name, role, image or third-party wiki. Existing URLs and discussion identities should survive reclassification.
+
+## Portal navigation
+
+Subject portals draw their category links and article lists from this same graph. Category boxes link to the relevant root and populated child categories rather than mixing individual examples into category lists. Portal article directories include documented descendants, deduplicated across multiple parents; empty future categories are not advertised. This keeps roles, clan membership, places, and other classifications extensible without presenting speculative subjects as established pages. The A–Z index remains a separate site-wide directory.
