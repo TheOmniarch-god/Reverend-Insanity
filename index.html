@@ -34,8 +34,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/main.css?v=quotes-346">
-<link rel="stylesheet" href="/css/community-comments.css?v=signup-footer-end-37">
+<link rel="stylesheet" href="/css/main.css?v=quote-house-348">
+<link rel="stylesheet" href="/css/community-comments.css?v=inbox-348">
 
 </head>
 <body>
@@ -96,7 +96,7 @@
   <button id="rail-menu" type="button" title="Main menu" aria-label="Main menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#glyph-menu"/></svg></button>
   <div class="spacer"></div>
   <button id="rail-gear" class="rail-gear" title="Appearance" aria-label="Appearance settings"><svg><use href="#glyph-gear"/></svg></button>
-  <button id="rail-profile" type="button" title="Your account" aria-label="Your account" aria-expanded="false" aria-controls="account-quick"><svg aria-hidden="true"><use href="#glyph-person"/></svg></button>
+  <button id="rail-profile" type="button" title="Your account" aria-label="Your account" aria-expanded="false" aria-controls="account-quick"><svg aria-hidden="true"><use href="#glyph-person"/></svg><span class="notification-badge" id="profile-unread-badge" hidden></span></button>
 </div>
 
 <aside class="drawer" id="drawer" aria-label="Site menu">
@@ -143,7 +143,7 @@
 <aside class="account-quick" id="account-quick" aria-label="Account shortcuts" hidden>
   <div class="account-quick-head"><div class="account-quick-avatar" id="account-quick-avatar" aria-hidden="true">G</div><div><small>YOUR ACCOUNT</small><strong id="account-quick-name">Welcome, reader</strong><span id="account-quick-status">Your space on the encyclopedia</span></div></div>
   <a class="account-quick-main" href="/wiki/account/">Open profile <span aria-hidden="true">→</span></a>
-  <nav aria-label="Account shortcuts"><a href="/wiki/discussion-center/">Talk <span>↗</span></a><a id="account-notifications-toggle" href="/wiki/account-notifications/">Notifications <span>→</span></a><a href="/wiki/account-watchlist/">Watchlist <span>→</span></a><a href="/wiki/account-sandbox/">Sandbox <span>→</span></a></nav>
+  <nav aria-label="Account shortcuts"><a href="/wiki/discussion-center/">Talk <span>↗</span></a><a id="account-notifications-toggle" href="/wiki/account-notifications/">Notifications <span class="notification-row-badge" id="account-unread-badge" hidden></span><span>→</span></a><a href="/wiki/account-watchlist/">Watchlist <span>→</span></a><a href="/wiki/account-sandbox/">Sandbox <span>→</span></a></nav>
   <section class="account-notifications-popup" id="account-notifications-popup" aria-label="Notifications" hidden><div class="account-notifications-head"><strong>Notifications</strong><button type="button" id="account-notifications-close" aria-label="Close notifications">×</button></div><div id="account-notifications-items"></div><p id="account-notifications-status" role="status"></p><a href="/wiki/account-notifications/">Open notifications →</a></section>
 </aside>
 <div class="settings-pop" id="settings-pop" role="dialog" aria-label="Appearance settings">
@@ -460,7 +460,7 @@
         <a href="/wiki/account-watchlist/"><span class="account-tool-icon" aria-hidden="true">☆</span><span><strong>Watchlist</strong><small>Pages saved for later</small></span><span aria-hidden="true">→</span></a>
         <a href="/wiki/account-contributions/"><span class="account-tool-icon" aria-hidden="true">▤</span><span><strong>Contributions</strong><small>Review your suggestions</small></span><span aria-hidden="true">→</span></a>
       </nav>
-      <details class="profile-edit" id="profile-notifications"><summary>Notifications</summary><p class="profile-tool-note"></p><div id="profile-notification-items"></div><p id="profile-notification-status" role="status" aria-live="polite"></p></details>
+      <details class="profile-edit" id="profile-notifications"><summary>Notifications</summary><p class="profile-tool-note">Unread notifications stay highlighted until you mark them as read.</p><button type="button" id="notifications-read-all" hidden>Mark all as read</button><div id="profile-notification-items"></div><p id="profile-notification-status" role="status" aria-live="polite"></p></details>
       <details class="profile-edit" id="profile-sandbox"><summary>Sandbox</summary><form id="profile-sandbox-form"><label for="profile-sandbox-text">Private draft</label><small>Not public. Site operators may access stored data. Save before leaving.</small><textarea id="profile-sandbox-text" maxlength="20000" rows="7" disabled></textarea><button type="submit" disabled>Save draft</button><p id="profile-sandbox-status" role="status" aria-live="polite"></p></form></details>
       <details class="profile-edit" id="profile-watchlist"><summary>Watchlist</summary><p class="profile-tool-note">Save pages for later. Activity notifications are not available yet.</p><button id="profile-watch-current" type="button" disabled>Save previous page</button><div id="profile-watch-items"></div><p id="profile-watch-status" role="status" aria-live="polite"></p></details>
       <details class="profile-edit" id="profile-contributions"><summary>Contributions</summary><p class="profile-tool-note">Your edit suggestions and their review status. Accepted does not mean published.</p><div id="profile-contribution-items"></div><p id="profile-contribution-status" role="status" aria-live="polite"></p></details>
@@ -821,11 +821,11 @@ window.OMNIARCH_ARTICLES = {
 <script defer src="/js/news-data.js?v=1"></script>
 <script defer src="/js/donghua-data.js?v=0b923d1e59"></script>
 <script defer src="/js/gallery.js?v=preview-share-1"></script>
-<script defer src="/js/app.js?v=quotes-346"></script>
+<script defer src="/js/app.js?v=quote-house-348"></script>
 <script defer src="/js/auth-return.js"></script>
 <script defer src="/js/community-config.js"></script>
 <script defer src="/js/signup-art.js?v=9"></script>
-<script defer src="/js/community-comments.js?v=category-comments-345"></script>
+<script defer src="/js/community-comments.js?v=inbox-348"></script>
 <script defer src="/js/ui.js?v=highlights-3"></script>
 </body>
 </html>
