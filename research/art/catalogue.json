@@ -148565,6 +148565,35 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename.",
       "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-2987b1aa79ea936a",
+      "title": "Day 16: Giant Sun",
+      "originalFilename": "HZHG4CoaUAAItsV.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy X post 2130702788690858331 (DAY16 Giant Sun)",
+      "image": "/assets/collection/art-2987b1aa79ea936a.webp",
+      "thumbnail": "/assets/collection/art-2987b1aa79ea936a-thumb.webp",
+      "dimensions": [
+        539,
+        680
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Skiddy X post 2130702788690858331 (artSkiddy69, 2026-12-09), caption \"DAY16 Giant Sun\". Image supplied by the owner from that post. Not in the gallery (nearest 32x32 match difference 85). Category follows the other Giant Sun works.",
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) X post supplied by the owner; not verified against the original post"
     }
   ],
   "categories": [
