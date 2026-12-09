@@ -1,4 +1,4 @@
-// Expose only avatars whose owners opted in and only for visible content.
+// Profile images accompany visible public content; hidden content is excluded.
 export async function addAvatars(client,kind,items,live){
  for(let i=0;i<items.length;i+=25){
   const batch=items.slice(i,i+25);try{

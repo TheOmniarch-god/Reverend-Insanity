@@ -649,11 +649,12 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       ]],
       ['hosting','Information involved in a visit',[
         'When your browser requests a page, image or other file, the hosting provider and network services may receive technical information such as your IP address, request time, browser information and the address requested. This information is used to deliver and protect the service; the hosting provider determines its own logging and retention practices.',
-        'The encyclopedia offers Google sign-in through Supabase for the community. On-site posting is currently paused. Following a link or contacting us on a third-party service is subject to that service’s own practices.'
+        'The encyclopedia offers email and Google sign-in through Supabase for the community. Following a link or contacting us on a third-party service is subject to that service’s own practices.'
       ]],
       ['accounts','Google sign-in and community accounts',[
         'If you choose to sign in, Google authenticates you and Supabase manages your account and session. Basic account information such as your email address, Google account identifier, name and profile picture may be provided for sign-in. The site does not receive your Google password. Supabase may process technical and authentication information to operate and secure the service; Google and Supabase have their own privacy practices.',
         'Your browser stores a Supabase session so you can remain signed in. You can sign out using the community interface or clear site data in your browser. Clearing browser data does not delete your server-side account. To request account deletion or raise a privacy concern, contact the project through the contact option below; deletion and any retained records are subject to operational and legal requirements.',
+        'Profile images you upload are public alongside your visible comments, discussions and replies. You can remove your image in Edit profile; removing it returns your posts to an initial. Your watchlist, sandbox, notifications and edit suggestions are not made public by this.',
         'If you use the account tools, your chosen account display name, private sandbox draft and watchlist are stored with your account. Edit suggestions and their review decisions are stored for the review process; moderators can read suggestions, and site operators may access stored data. Notifications about review decisions are stored with your account. Do not put sensitive personal information in drafts or submissions.'
       ]],
       ['storage','Browser storage and preferences',[

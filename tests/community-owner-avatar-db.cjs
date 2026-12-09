@@ -19,6 +19,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{PGlite}=requir
  await db.exec(`reset role;insert into community_private.moderators(user_id) values('${a}');insert into community_private.edit_suggestions(author_id,path,section,proposal,source,status,reviewed_at,reviewed_by) values('${b}','/wiki/fang-yuan/','Appearance','Add detail','Chapter 8','accepted',now(),'${a}');set role authenticated;select set_config('request.jwt.claim.sub','${a}',false)`);
  const history=(await db.query('select * from community_review_suggestion_history()')).rows;assert.equal(history.length,1);assert.equal(history[0].status,'accepted');
  await db.exec(`select set_config('request.jwt.claim.sub','${b}',false)`);assert.equal((await db.query('select * from community_my_comment_ids(array[$1]::uuid[])',[id])).rows.length,0);await assert.rejects(db.query("select community_edit_my_comment($1,'steal',false)",[id]),/unavailable/);await assert.rejects(db.query('select community_delete_my_comment($1)',[id]),/unavailable/);
+ await db.exec(`reset role; update community_private.profile_avatars set public_visible=false where user_id='${a}'`);
+ await db.exec(fs.readFileSync('community/migrations/029_public_profile_images.sql','utf8'));
+ await db.exec(`set role anon;select set_config('request.jwt.claim.sub','',false)`);
+ assert.equal((await db.query("select * from community_content_avatars('discussion',array['aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa']::uuid[])")).rows[0].image,image,'formerly private images appear beside visible discussions');
+ await db.exec(`reset role;update public.community_discussions set visibility='hidden' where id='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';set role anon`);
+ assert.equal((await db.query("select * from community_content_avatars('discussion',array['aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa']::uuid[])")).rows.length,0,'hidden discussion does not expose its avatar');
+ await db.exec(`reset role;set role authenticated;select set_config('request.jwt.claim.sub','${a}',false)`);
+ await assert.rejects(db.query('select community_avatar_visibility_set(false)'),/public/);
  await db.exec(`select set_config('request.jwt.claim.sub','${a}',false)`);await db.query('select community_delete_my_comment($1)',[id]);assert.equal((await db.query("select * from community_content_avatars('comment',array[$1]::uuid[])",[id])).rows.length,0);assert.equal((await db.query('select id from community_comments')).rows.length,0);
- console.log('PASS: owner-only comment editing/deletion; private-by-default avatars visible only on eligible public content');
+ console.log('PASS: owner-only comment editing/deletion; public avatars appear only beside eligible public content');
  }finally{await db.close()}})().catch(e=>{console.error(e);process.exitCode=1});
