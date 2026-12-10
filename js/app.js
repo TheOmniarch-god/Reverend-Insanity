@@ -187,7 +187,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   });
 
   // Preserve old links to the former category without exposing outdated terminology.
-  if(A['category-indexes']) A['category-portals']=Object.assign({},A['category-indexes']);
+  if(A['category-indexes']) A['category-portals']=Object.assign({},A['category-indexes'],{t:'Browse indexes'});
 
   // Private account tools have their own route, not a popover.
   A.account={t:'Your account',k:'Index',index:'account',b:['Manage your account and community tools.'],ib:[],see:[],cat:[]};
