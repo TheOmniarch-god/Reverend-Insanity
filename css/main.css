@@ -3821,3 +3821,16 @@ input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit
 .tabs-wrap .tab-scrollbar::-moz-range-thumb{width:38px;height:10px;border:0;border-radius:8px;background:var(--tg-color-progressive)}
 .tabs-wrap .tab-scrollbar:disabled{opacity:.35;cursor:default}
 .tabs-wrap .tab-scrollbar:focus-visible{outline:2px solid var(--tg-color-progressive);outline-offset:2px}
+
+/* Quotes: centered headings, breathing room and understated dark surfaces. */
+.quote-house .house-volume-header{text-align:center}
+.quote-house .house-heading{display:block;text-align:center;margin:0 auto 1.8rem;max-width:42rem}
+.quote-house .house-heading h3{margin:.55rem 0}
+.quote-house .house-section{margin-top:clamp(3.5rem,7vw,6rem)}
+.quote-house .house-section-page{margin-top:2.5rem}
+.quote-house .house-copy{display:inline-block;margin:.9rem 1rem 0 0;padding:.4rem .7rem;border:1px solid var(--tg-border-color-base);border-radius:6px;background:transparent;color:var(--tg-color-link);font:600 .75rem var(--tg-font-family-body);cursor:pointer}
+.quote-house .house-copy:hover,.quote-house .house-copy:focus-visible{border-color:var(--tg-color-link)}
+html[data-theme="dark"] .house-quote,html[data-theme="dark"] .house-empty,html[data-theme="dark"] .house-volume-header{background-color:#1b1b20;border-color:rgba(255,255,255,.13)}
+.reading-more{display:flex;flex-wrap:wrap;gap:.8rem 1.8rem;margin:1.5rem 0}.reading-more a{color:var(--tg-color-link);font-weight:700;font-size:.85rem}
+/* Raise selected card surfaces slightly in dark mode without changing artwork. */
+html[data-theme="dark"] .index-feature,html[data-theme="dark"] .adaptation-card,html[data-theme="dark"] .archive-portal-link,html[data-theme="dark"] .community-tile{background-color:#15151a;border-color:rgba(255,255,255,.12)}
