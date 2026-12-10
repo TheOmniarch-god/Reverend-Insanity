@@ -262,10 +262,12 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       talkLabel = document.getElementById('talk-tab-label'),
       routeMode = 'article', curSlug = null;
 
+  // A glossary is a guide to terms, not a list of every chapter or page.
+  var GLOSSARY_TERMS=['gu-worm','gu-master','aperture','primeval-sea','primeval-essence','aptitude-grades','nine-ranks','gu-refinement','vital-gu','ten-great-mystical-gu','primeval-stones','hidden-inheritances','righteous-path','demonic-path','river-of-time','five-regions'];
   function indexKeys(kind){
-    var keys = Object.keys(A).filter(function(k){ return (A[k].cat||[]).some(function(c){return c.toLowerCase()===kind;}) || (k.indexOf('chapter-')===0 && kind==='chapters'); });
-    if(kind==='chapters') keys = (A.chapters.indexList||[]).slice();
-    return keys;
+    if(kind==='chapters') return (A.chapters.indexList||[]).slice();
+    if(kind==='glossary') return GLOSSARY_TERMS.filter(function(k){return !!A[k];});
+    return Object.keys(A).filter(function(k){ return A[k].k!=='Chapter' && (A[k].cat||[]).some(function(c){return c.toLowerCase()===kind;}); });
   }
 
   var PORTALS = [['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','The Legends of Ren Zu'],['locations','Locations & World'],['clans','Clans & Sects'],['timeline','Timeline & History'],['gallery','Gallery'],['glossary','Glossary'],['adaptations','Adaptations & Media'],['community','Community Hub']];
@@ -589,7 +591,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     ];
     var feature=['fang-yuan','spring-autumn-cicada','ren-zu','fang-zheng','bai-ning-bing','qing-mao-mountain'];
     var excluded=['contents','community','gallery','adaptations','about','privacy'];
-    var keys=Object.keys(A).filter(function(k){return A[k].k!=='Category' && A[k].index!=='quote-volume' && excluded.indexOf(k)<0 && !/^gallery-/.test(k) && !/^community-/.test(k);});
+    var keys=Object.keys(A).filter(function(k){return A[k].k!=='Category' && A[k].k!=='Chapter' && A[k].index!=='quote-volume' && excluded.indexOf(k)<0 && !/^gallery-/.test(k) && !/^community-/.test(k);});
     var groups={};keys.sort(function(a,b){return A[a].t.localeCompare(A[b].t);}).forEach(function(k){var letter=A[k].t.charAt(0).toUpperCase();(groups[letter]=groups[letter]||[]).push(k);});
     var letters=Object.keys(groups).sort();
     return portalTabs('contents')+'<div class="encyclopedia-index"><header class="encyclopedia-intro"><span>THE GU ZHEN REN ENCYCLOPEDIA</span><h2>Explore the Gu world.</h2><p>Characters, Gu, places and ideas from the translation so far.</p><a href="/reader/">Open the reader →</a></header>'
