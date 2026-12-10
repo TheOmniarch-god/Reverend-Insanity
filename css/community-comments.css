@@ -504,3 +504,5 @@ html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not(
 /* Consistent, full-width discussion feed thumbnails; the post retains the complete image. */
 .live-forum-feed-images img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:cover;object-position:center}
 @media(max-width:600px){.live-forum-feed-images img{max-height:none}}
+
+input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
