@@ -271,7 +271,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var PORTALS = [['chapters','Volumes & Chapters'],['characters','Characters'],['gu','Gu Worms'],['cultivation','Cultivation System'],['the-legends-of-ren-zu','The Legends of Ren Zu'],['locations','Locations & World'],['clans','Clans & Sects'],['timeline','Timeline & History'],['gallery','Gallery'],['glossary','Glossary'],['adaptations','Adaptations & Media'],['community','Community Hub']];
   function portalTabs(slug){
     if(slug.indexOf('gallery-')===0) slug='gallery';
-    return '<div class="tabs-wrap"><button class="tab-arrow" data-dir="-1" aria-label="Scroll tabs left">&#8249;</button><div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div><button class="tab-arrow" data-dir="1" aria-label="Scroll tabs right">&#8250;</button></div>';
+    return '<div class="tabs-wrap"><button class="tab-arrow" data-dir="-1" aria-label="Scroll tabs left">&#8249;</button><div class="portal-tabs">'+PORTALS.map(function(t){return '<a href="/wiki/'+t[0]+'" class="'+(t[0]===slug?'on':'')+'">'+t[1]+'</a>';}).join('')+'</div><button class="tab-arrow" data-dir="1" aria-label="Scroll tabs right">&#8250;</button><input class="tab-scrollbar" type="range" min="0" max="1000" value="0" aria-label="Scroll category navigation"></div>';
   }
 
   // Portal directories reuse the same category graph as the encyclopedia index.
@@ -1150,9 +1150,11 @@ function updTabArrows(){
     var l=w.querySelector('.tab-arrow[data-dir="-1"]'), r=w.querySelector('.tab-arrow[data-dir="1"]');
     if(l) l.disabled = strip.scrollLeft<=2;
     if(r) r.disabled = strip.scrollLeft>=max-2;
+    var slider=w.querySelector('.tab-scrollbar'); if(slider){slider.disabled=max<=1; slider.value=max>0?Math.round(strip.scrollLeft/max*1000):0;}
   });
 }
 document.addEventListener('scroll', function(e){ if(e.target && e.target.classList && e.target.classList.contains('portal-tabs')) updTabArrows(); }, true);
+document.addEventListener('input',function(e){if(!e.target.matches('.tab-scrollbar'))return;var strip=e.target.parentNode.querySelector('.portal-tabs');if(!strip)return;strip.setAttribute('data-user','1');strip.scrollTo({left:(strip.scrollWidth-strip.clientWidth)*Number(e.target.value)/1000,behavior:'instant'});});
 window.addEventListener('resize', updTabArrows);
 window.addEventListener('route', function(){ setTimeout(updTabArrows, 60); });
 document.addEventListener('click', function(e){
