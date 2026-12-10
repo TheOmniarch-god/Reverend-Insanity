@@ -1,0 +1,3 @@
+# Ranhui Culture / Webnovel comic cover
+
+`assets/inline/ranhui-webnovel-cover.webp` is a 200 × 267 pixel crop of the cover visible in a Webnovel comic-page screenshot published by NovelBrief: https://www.novelbrief.com/images/posts/reverend-insanity-anime-webnovel-comic.webp (page: https://novelbrief.com/blog/reverend-insanity-anime). The official Webnovel listing is https://www.webnovel.com/comic/reverend-insanity_16914029906866101 and credits Ranhui Culture as publisher. The source screenshot is used because the external cover URL previously embedded by this site was unreliable. The image is credited to Ranhui Culture / Webnovel in the interface; this is provenance, not a claim of a license or ownership.
