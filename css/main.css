@@ -3834,3 +3834,12 @@ html[data-theme="dark"] .house-quote,html[data-theme="dark"] .house-empty,html[d
 .reading-more{display:flex;flex-wrap:wrap;gap:.8rem 1.8rem;margin:1.5rem 0}.reading-more a{color:var(--tg-color-link);font-weight:700;font-size:.85rem}
 /* Raise selected card surfaces slightly in dark mode without changing artwork. */
 html[data-theme="dark"] .index-feature,html[data-theme="dark"] .adaptation-card,html[data-theme="dark"] .archive-portal-link,html[data-theme="dark"] .community-tile{background-color:#15151a;border-color:rgba(255,255,255,.12)}
+/* Copy stays in the free corner, with room for the quote attribution. */
+.quote-house .house-quote{position:relative}
+.quote-house .house-quote-label{padding-right:2.5rem}
+.quote-house .house-copy{position:absolute;top:.65rem;right:.65rem;display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--tg-color-subtle)}
+.quote-house .house-copy:hover,.quote-house .house-copy:focus-visible{color:var(--tg-color-link);border-color:var(--tg-border-color-base);background:var(--tg-color-surface-1)}
+.quote-house .house-copy svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.quote-house .house-copy-check,.quote-house .house-copy.is-copied .house-copy-icon{display:none}
+.quote-house .house-copy.is-copied .house-copy-check{display:block;color:var(--tg-color-link)}
+.house-copy-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
