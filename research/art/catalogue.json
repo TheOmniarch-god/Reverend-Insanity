@@ -148657,7 +148657,7 @@
     },
     {
       "id": "art-6598d9877a1bb3f8",
-      "title": "The Countless Self (fist)",
+      "title": "Myriad Self (fist)",
       "originalFilename": "1uAsa_fmscFCTDW58y41DG5p7afDZB1B5",
       "artist": "artist-257",
       "categories": [
@@ -148686,7 +148686,7 @@
     },
     {
       "id": "art-5aba4d0196b09ce2",
-      "title": "The Countless Self (silhouettes)",
+      "title": "Myriad Self (silhouettes)",
       "originalFilename": "1wIU9ieamHyYiq8yLOX3tlCQ9L3WfSEt3",
       "artist": "artist-257",
       "categories": [
@@ -149013,6 +149013,68 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
       "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-a33ac0d73dc35787",
+      "title": "Day 18: Bai Ning Bing",
+      "originalFilename": "artskiddy-day18-bai-ning-bing.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy X post, Day 18 (Reverend Insanity, Bai Ning Bing)",
+      "image": "/assets/collection/art-a33ac0d73dc35787.webp",
+      "thumbnail": "/assets/collection/art-a33ac0d73dc35787-thumb.webp",
+      "dimensions": [
+        4096,
+        1954
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) image supplied by the owner from the creator post; not verified against the original post",
+      "classificationEvidence": "Skiddy X post, Day 18 (Reverend Insanity, Bai Ning Bing), full-resolution download (4096x1954). Title is the creator's caption text in the image. Not in the gallery (signature check: no match)."
+    },
+    {
+      "id": "art-cc2701f6592e3bcb",
+      "title": "Day 17: Zhan Bu Du",
+      "originalFilename": "artskiddy-day17-zhan-bu-du.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Zhan Bu Du"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy X post, Day 17 (Reverend Insanity, Zhan Bu Du)",
+      "image": "/assets/collection/art-cc2701f6592e3bcb.webp",
+      "thumbnail": "/assets/collection/art-cc2701f6592e3bcb-thumb.webp",
+      "dimensions": [
+        4096,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) image supplied by the owner from the creator post; not verified against the original post",
+      "classificationEvidence": "Skiddy X post, Day 17 (Reverend Insanity, Zhan Bu Du), full-resolution download (4096x2048). Title is the creator's caption text in the image. Not in the gallery (signature check: no match)."
     }
   ],
   "categories": [
