@@ -670,7 +670,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   function infoboxHTML(a){
     var rows=(a.ib||[]).map(function(r){var label=r[0]==='Primeval sea' && A['primeval-sea'] && a!==A['primeval-sea'] ? '<a class="wiki-prose-link" href="/wiki/primeval-sea/">'+esc(r[0])+'</a>' : esc(r[0]);return '<tr><th>'+label+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('');
-    var img=a.img ? '<div class="ib-img"><img src="'+esc(a.img)+'" alt="'+esc(a.artRoute?'Fan artwork related to '+a.t:a.t)+'"><div class="ib-cap">'+(a.artRoute?'<a href="/wiki/gallery-file-'+esc(a.artRoute)+'/">Fan artwork · Collection: '+esc(a.art)+' ↗</a>':'Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.')+'</div></div>' : '';
+    var img=a.img ? '<div class="ib-img"><img src="'+esc(a.img)+'" alt="'+esc(a.imageAlt||(a.artRoute?'Fan artwork related to '+a.t:a.t))+'"><div class="ib-cap">'+(a.artRoute?'<a href="/wiki/gallery-file-'+esc(a.artRoute)+'/">Fan artwork · Collection: '+esc(a.art)+' ↗</a>':(a.imageCaption?esc(a.imageCaption):'Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.'))+'</div></div>' : '';
     return '<aside class="infobox"><div class="ib-name">'+esc(a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
       +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
   }
@@ -831,7 +831,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         html += '<div class="lead">'+a.b.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</div>';
         if(Array.isArray(a.sections)) html += a.sections.map(function(section){return '<section class="wiki-article-section"><h2>'+esc(section.title)+'</h2>'+section.paragraphs.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</section>';}).join('');
       } else {
-        if(a.img && !a.index) html += '<div class="wiki-fig"><img src="'+a.img+'" alt="'+esc(a.t)+'"><div class="cap">Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.</div></div>';
+        if(a.img && !a.index) html += '<div class="wiki-fig"><img src="'+a.img+'" alt="'+esc(a.imageAlt||a.t)+'"><div class="cap">'+(a.imageCaption?esc(a.imageCaption):'Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.')+'</div></div>';
         if(!lean) html += '<h2 class="sec" id="sec-overview"><span class="caret">⌃</span>Overview</h2><div class="sec-body">'+a.b.map(function(p){return '<p>'+prose(p)+'</p>';}).join('')+'</div>';
         if(!lean && a.ib&&a.ib.length) html += '<h2 class="sec" id="sec-details"><span class="caret">⌃</span>Details</h2><div class="sec-body"><table class="wiki-table">'+a.ib.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('')+'</table></div>';
       }

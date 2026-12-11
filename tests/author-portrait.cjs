@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),{JSDOM}=require('jsdom');
+const html=fs.readFileSync('index.html','utf8'),dom=new JSDOM(html,{url:'https://example.test/wiki/gu-zhen-ren/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
+w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});w.scrollTo=()=>{};
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
+for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
+assert.equal(w.document.querySelector('.infobox img').getAttribute('src'),'/assets/inline/gu-zhen-ren-portrait-4k.webp');assert.match(w.document.querySelector('.ib-cap').textContent,/original source not established/);assert(!w.document.querySelector('.ib-cap').textContent.includes('Art:'));
+assert(!w.document.querySelector('#wiki-article').textContent.includes('has never published a photograph'));
+w.history.replaceState(null,'','/wiki/articles-the-ten-year-author-qa/');w.dispatchEvent(new w.Event('route'));assert.equal(w.document.querySelector('.news-cover img').getAttribute('src'),'/assets/inline/gu-zhen-ren-portrait-square-4k.webp');assert.match(w.document.querySelector('.news-cover-credit').textContent,/not an image of the Q&A/);assert(!w.document.querySelector('.news-body').textContent.includes('He never did livestream.'));
+dom.window.close();console.log('PASS: author photographs, honest captions and corrected public-appearance claims');
