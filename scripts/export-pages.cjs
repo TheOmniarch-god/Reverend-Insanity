@@ -193,8 +193,11 @@ function versionedShell(source) {
       ? `${attr}="${url}?v=${contentVersion(url.slice(1))}"`
       : whole);
 }
-const shellHtml = versionedShell(html);
+const shellHtml = versionedShell(html).replace('</head>', '<link rel="canonical" href="https://www.reverendinsanity.com.ng/mainpage/"></head>');
 fs.writeFileSync(path.join(out, 'index.html'), shellHtml);
+// A shareable Main Page URL; the root remains available for existing links.
+fs.mkdirSync(path.join(out, 'mainpage'), {recursive:true});
+fs.writeFileSync(path.join(out, 'mainpage', 'index.html'), shellHtml);
 // High/Small reconciliation index contains raw Drive IDs, source filenames and
 // checksums. It is editorial evidence, not a public catalogue asset.
 const privateAssetFiles = new Set([

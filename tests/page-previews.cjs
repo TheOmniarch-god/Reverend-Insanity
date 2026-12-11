@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');
+const html=fs.readFileSync('index.html','utf8');
+const dom=new JSDOM(html,{url:'https://example.test/mainpage/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window,d=w.document;
+w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
+for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js','js/page-previews.js'])w.eval(fs.readFileSync(f,'utf8'));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ assert(!d.querySelector('#main-view').hidden,'mainpage URL opens homepage');
+ const link=d.querySelector('#discover a[href="/wiki/fang-yuan"]'),card=d.querySelector('#page-preview');assert(link&&card);
+ link.dispatchEvent(new w.MouseEvent('pointerover',{bubbles:true}));await wait(450);
+ assert(!card.hidden);assert.match(card.textContent,/Fang Yuan/);assert(card.querySelector('img'));assert(link.getAttribute('aria-describedby').includes('page-preview'));
+ d.dispatchEvent(new w.KeyboardEvent('keydown',{bubbles:true,key:'Escape'}));assert(card.hidden);assert(!link.hasAttribute('aria-describedby'));
+ link.focus();await wait(200);assert(!card.hidden,'keyboard focus shows preview');link.blur();await wait(220);assert(card.hidden);
+ const chapter=d.querySelector('a[href="/wiki/chapter-13"]');chapter.dispatchEvent(new w.MouseEvent('pointerover',{bubbles:true}));await wait(450);assert(!card.hidden);assert.match(card.textContent,/Bamboo Grove/);assert(!card.querySelector('img'),'articles without an image still show text');
+ w.dispatchEvent(new w.Event('route'));assert(card.hidden,'navigation closes preview');
+ assert(fs.readFileSync('scripts/export-pages.cjs','utf8').includes("path.join(out, 'mainpage', 'index.html')"));
+ dom.window.close();console.log('PASS: homepage alias, hover and keyboard previews, image fallback, Escape and navigation');
+})().catch(e=>{console.error(e);dom.window.close();process.exitCode=1});
