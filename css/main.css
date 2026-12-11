@@ -3843,3 +3843,7 @@ html[data-theme="dark"] .index-feature,html[data-theme="dark"] .adaptation-card,
 .quote-house .house-copy-check,.quote-house .house-copy.is-copied .house-copy-icon{display:none}
 .quote-house .house-copy.is-copied .house-copy-check{display:block;color:var(--tg-color-link)}
 .house-copy-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Article previews stay above the page without changing link behaviour. */
+.page-preview[hidden]{display:none!important}.page-preview{position:fixed;z-index:9000;width:min(340px,calc(100vw - 24px));max-height:min(390px,calc(100vh - 24px));overflow:auto;box-sizing:border-box;border:1px solid var(--tg-border-color-base);border-radius:12px;background:var(--tg-color-surface-1);color:var(--tg-color-base);box-shadow:0 12px 32px #0004;font-family:var(--tg-font-family-body)}
+.page-preview img{display:block;width:100%;height:145px;object-fit:cover;background:var(--tg-color-surface-2)}.page-preview-body{padding:1rem 1.1rem}.page-preview strong{display:block;color:var(--tg-color-emphasized);font-size:.9rem;line-height:1.35}.page-preview p{margin:.5rem 0 0;font-size:.76rem;line-height:1.55;color:var(--tg-color-base)}

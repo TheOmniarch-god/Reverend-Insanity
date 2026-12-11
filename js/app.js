@@ -1,11 +1,11 @@
 /* ---- clean URLs: real paths like /wiki/chapter-9 (no #). Legacy /wiki/... links are rewritten on load. ---- */
 function hashOf(){
   var p = location.pathname;
-  if(p && p !== '/' && p !== '/index.html') return '#' + p.replace(/\/+$/,'');
+  if(p && p !== '/' && p !== '/index.html' && !/^\/mainpage\/?$/.test(p)) return '#' + p.replace(/\/+$/,'');
   return location.hash || '';
 }
 function goTo(h){
-  var path = (!h || h === '#main' || h === '#') ? '/' : (h.charAt(0) === '#' ? h.slice(1) : h);
+  var path = (!h || h === '#main' || h === '#') ? '/mainpage/' : (h.charAt(0) === '#' ? h.slice(1) : h);
   if(path !== location.pathname) history.pushState(null, '', path);
   window.dispatchEvent(new Event('route'));
 }
@@ -1002,6 +1002,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       }
     }
     document.title=BASE_TITLE;
+    var homeCanonical=document.querySelector('link[rel="canonical"]');if(homeCanonical)homeCanonical.setAttribute('href','https://www.reverendinsanity.com.ng/mainpage/');
     document.getElementById('profile-panel').hidden=true; wikiView.classList.remove('is-account');
     mainView.hidden = false; wikiView.hidden = true; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(mainView);
     window.dispatchEvent(new Event('resize'));
