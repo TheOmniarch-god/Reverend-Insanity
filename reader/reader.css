@@ -109,3 +109,9 @@ html[data-reader-theme="night"] #reader-comments{--community-outline:#554b3d;--c
 /* Author postscripts are separate from the translated story. */
 .reader-postscript{max-width:var(--reader-width);margin:0 auto 3rem;padding:1.5rem;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink)}
 .reader-postscript[hidden]{display:none}.reader-postscript h2{margin:0 0 .4rem;font:600 1.6rem/1.2 'Cormorant Garamond',Georgia,serif}.postscript-label,.postscript-attribution{font:600 .7rem/1.6 'Poppins',sans-serif;color:var(--muted)}.postscript-label{margin:0 0 1rem}.postscript-text{font:400 var(--reader-size)/var(--reader-leading) var(--reader-font);white-space:pre-line}.reader-postscript a{color:var(--accent);font-size:.75rem}
+
+/* The Reader has its own theme attribute; wiki light-theme rules must not
+   override its night palette on the community sign-in link. */
+html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-community-button:any-link,
+html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-community-button:hover,
+html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-community-button:focus-visible{background:var(--accent);border-color:var(--accent);color:#17120b!important}
