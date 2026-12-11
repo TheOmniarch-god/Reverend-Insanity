@@ -66,8 +66,9 @@
     "group": "fang-yuan",
     "speaker": "Fang Yuan",
     "chapter": 3,
-    "kind": "thought",
-    "text": "But I have no wish to do any of that…"
+    "kind": "thought and narration",
+    "text": "“But I have no wish to do any of that…” Fang Yuan sighed inwardly, untroubled.\n\nEven if he were my own younger brother by blood, so what? Without any affection to speak of, he was nothing but an outsider. If I cast him aside, so be it. However beautiful Shen Cui might be, so what? Without love and loyalty, she was nothing but a piece of flesh. Take her into my harem? She was not worthy. Even if they were my uncle and aunt, the clan leader and the elders, so what? They were all but passersby in my life. Why exhaust my ingenuity and waste my energy putting these passersby in their place?\n\nHeh. As long as they do not block my path, they can piss off. I would not even deign to step on them.",
+    "id": "quote-fang-yuan-15536cd"
   },
   {
     "group": "fang-yuan",
@@ -297,8 +298,9 @@
     "group": "voices",
     "speaker": "Ren Zu",
     "chapter": 5,
-    "kind": "spoken",
-    "text": "Then I’ll give you my heart,"
+    "kind": "spoken and narration",
+    "text": "“Then I’ll give you my heart,” Ren Zu said. “But, Gu, what can you give me? In this desperate situation, even if Strength Gu and Wisdom Gu returned to my side, they could not change anything.”",
+    "id": "quote-voices-99e04786"
   },
   {
     "group": "voices",
@@ -368,49 +370,46 @@
     "speaker": "Narration",
     "chapter": 6,
     "kind": "narration",
-    "text": "Five hundred years of living had taught him one truth: what makes a life interesting is the pursuit of one’s own dreams. There is no need to demand that others withhold their disappointment, or grant their approval."
-  },
-  {
-    "group": "scenery",
-    "speaker": "Narration",
-    "chapter": 6,
-    "kind": "narration",
-    "text": "Go your own way, and let others be disappointed and disapprove."
-  },
-  {
-    "group": "scenery",
-    "speaker": "Narration",
-    "chapter": 7,
-    "kind": "narration",
-    "text": "Under blue sky and white cloud, green mountains stretched away without end. Close by lay a bamboo grove."
+    "text": "Five hundred years of living had taught him one truth: what makes a life interesting is the pursuit of one’s own dreams. There is no need to demand that others withhold their disappointment, or grant their approval.\n\nGo your own way, and let others be disappointed and disapprove.",
+    "id": "quote-scenery-703ae350",
+    "aliases": [
+      "quote-scenery-f5c22fd4"
+    ]
   },
   {
     "group": "scenery",
     "speaker": "Narration",
     "chapter": 7,
     "kind": "narration",
-    "text": "Not far off, the woods had come into new leaf. The tender buds formed a spread of yellow-green. From time to time, pretty, colourful little birds alighted on the branches."
+    "text": "Under blue sky and white cloud, green mountains stretched away without end. Close by lay a bamboo grove.\n\nThis was the spear bamboo found only on Qing Mao Mountain, each stalk straight as a line, its tip sharp as a spearhead.",
+    "id": "quote-scenery-e2a0464e"
   },
   {
     "group": "scenery",
     "speaker": "Narration",
     "chapter": 7,
     "kind": "narration",
-    "text": "A spring wind blew in, carrying the clean scent of green hills and clear water."
+    "text": "Not far off, the woods had come into new leaf. The tender buds formed a spread of yellow-green. From time to time, pretty, colourful little birds alighted on the branches.\n\nA spring wind blew in, carrying the clean scent of green hills and clear water.",
+    "id": "quote-scenery-51010f23",
+    "aliases": [
+      "quote-scenery-845d1557"
+    ]
   },
   {
     "group": "scenery",
     "speaker": "Narration",
     "chapter": 8,
     "kind": "narration",
-    "text": "The brothers' gazes collided. A gust of wind howled past, lifting the elder brother's dishevelled black hair and fluttering the younger brother's robes."
+    "text": "The brothers' gazes collided. A gust of wind howled past, lifting the elder brother's dishevelled black hair and fluttering the younger brother's robes.\n\nA mere month, yet things remained while people had changed.",
+    "id": "quote-scenery-88fb8c85"
   },
   {
     "group": "scenery",
     "speaker": "Narration",
     "chapter": 9,
     "kind": "narration",
-    "text": "The sky still held a little light, yet all things seemed veiled in grey. Through the window, the distant mountains could be seen slowly sinking into heavy, thickening darkness."
+    "text": "Westward the red sun sank, yet had not wholly set.\n\nThe sky still held a little light, yet all things seemed veiled in grey. Through the window, the distant mountains could be seen slowly sinking into heavy, thickening darkness.",
+    "id": "quote-scenery-9c2bc4d3"
   },
   {
     "group": "scenery",
@@ -431,35 +430,28 @@
     "speaker": "Narration",
     "chapter": 9,
     "kind": "narration",
-    "text": "The night sky grew ever more overcast, dark clouds veiling the starlight, the mountain wind whistling with a rising howl, ever stronger."
+    "text": "The night sky grew ever more overcast, dark clouds veiling the starlight, the mountain wind whistling with a rising howl, ever stronger.\n\nMountain rain was about to break.",
+    "id": "quote-scenery-571bd5c1"
   },
   {
     "group": "scenery",
     "speaker": "Narration",
     "chapter": 9,
     "kind": "narration",
-    "text": "Ahead, gloom lay thicker. Wind pressed upon the mountain forest, branches swaying in the night, whistling as though beasts roared."
-  },
-  {
-    "group": "scenery",
-    "speaker": "Narration",
-    "chapter": 9,
-    "kind": "narration",
-    "text": "Fang Yuan's steps did not falter. He passed beyond the village gate and went on, his figure receding further and further into the dark road."
-  },
-  {
-    "group": "scenery",
-    "speaker": "Narration",
-    "chapter": 9,
-    "kind": "narration",
-    "text": "Behind him lay the myriad lights of home, bright and glorious."
+    "text": "Ahead, gloom lay thicker. Wind pressed upon the mountain forest, branches swaying in the night, whistling as though beasts roared.\n\nFang Yuan's steps did not falter. He passed beyond the village gate and went on, his figure receding further and further into the dark road.\n\nBehind him lay the myriad lights of home, bright and glorious.",
+    "id": "quote-scenery-15ff5924",
+    "aliases": [
+      "quote-scenery-92c9d258",
+      "quote-scenery-3c880030"
+    ]
   },
   {
     "group": "scenery",
     "speaker": "Narration",
     "chapter": 10,
     "kind": "narration",
-    "text": "Rain fell heavily, hitting the verdant bamboo buildings with crisp sounds."
+    "text": "Rain fell heavily, hitting the verdant bamboo buildings with crisp sounds.\n\nIn the pond before the bamboo buildings, the water surface was pelted by raindrops, fish darted happily back and forth through the water, and water weeds swayed at the bottom. Dark clouds lay thick, and the entire view was veiled by a dense, heavy curtain of rain.",
+    "id": "quote-scenery-9c0dc0fe"
   },
   {
     "group": "scenery",
@@ -474,5 +466,54 @@
     "chapter": 4,
     "kind": "narration",
     "text": "On the opposite bank lay a field of flowers. These were moon orchids, deliberately cultivated by the Gu Yue Clan. Their crescent-shaped petals had a delicate blue-pink hue. Their stems resembled jade, and their centres shone with the soft lustre of pearls catching the light. At first glance, against the dark backdrop, the flower field beside the river resembled a vast blue-green carpet studded with countless pearls."
+  },
+  {
+    "group": "fang-yuan",
+    "speaker": "Fang Yuan",
+    "chapter": 13,
+    "kind": "thought",
+    "text": "“Putting myself in his place, suppose I were that Gu Master and had discovered the Flower-Wine Monk’s cache: why would I not keep it all to myself, instead of reporting it to the clan? Never mind any sense of clan honour; everyone has greedy desires. What was it that prompted that Gu Master to go against the desires in his heart, willingly giving up all the benefits to report this discovery to the clan’s higher-ups?”"
+  },
+  {
+    "group": "fang-yuan",
+    "speaker": "Fang Yuan",
+    "chapter": 13,
+    "kind": "thought and narration",
+    "text": "“So the night has come to nothing after all?” he murmured to himself. “All three advantages have converged tonight, yet I still cannot find so much as a shadow of the Liquor Worm. The odds will only worsen from here. I have only two primeval stones left on me, and I still need to refine the Moonlight Gu. I cannot afford another gamble.”"
+  },
+  {
+    "group": "fang-yuan",
+    "speaker": "Fang Yuan",
+    "chapter": 13,
+    "kind": "spoken",
+    "text": "This is the helplessness of life; this is also the charm of life."
+  },
+  {
+    "group": "scenery",
+    "speaker": "Narration",
+    "chapter": 13,
+    "kind": "narration",
+    "text": "Risk-taking often brings less-than-ideal results. Yet when it pays off, the returns are bound to be substantial.\n\nFang Yuan had a taste for risk, but no appetite for gambling. He was not the sort to lose his head after a string of losses, consumed by the need to win back his stake.\n\nHe had his own bottom line and knew what he could afford to stake.\n\nAfter five hundred years of living, he knew when to stop. Now was the time."
+  },
+  {
+    "group": "scenery",
+    "speaker": "Narration",
+    "chapter": 13,
+    "kind": "narration",
+    "text": "Sometimes, life was just like this: there was often a goal so beautiful and alluring that it seemed within arm’s reach. Yet, after all the twists and turns, it remained out of reach, leaving one tossing and turning, thinking of it day and night."
+  },
+  {
+    "group": "scenery",
+    "speaker": "Narration",
+    "chapter": 13,
+    "kind": "narration",
+    "text": "A gust of wind, like a gentle arm, brushed the clouds aside in the night sky.\n\nThe clouds drifted on, revealing the crescent moon they had obscured.\n\nThe crescent moon hung in the sky, curved like a cup of white jade, pouring down moonlight clear as water.\n\nMoonlight spilled over the bamboo grove on Qing Mao Mountain, over the rocks, through the mountain streams and ravines, and over Fang Yuan.\n\nClad in simple garments, Fang Yuan’s youthful face appeared fairer still beneath the moonlight’s gentle touch.\n\nThe darkness seemed to recede in an instant, and in its place a frostlike sheen, white as snow, spread across the ground."
+  },
+  {
+    "group": "scenery",
+    "speaker": "Narration",
+    "chapter": 13,
+    "kind": "narration",
+    "text": "The nightingales, which had fallen silent, seemed stirred by the moonlight and began calling again. This time, several were scattered throughout the bamboo grove, their calls rising and falling as they answered one another.\n\nAt the same time, Dragon Pill Crickets, active in the mountains beneath the moon, also raised their soft, rustling song of life.\n\nThese nocturnal insects sprang forth in swarms, each one aglow with the lustre of red agate.\n\nAt first glance, the Dragon Pill Crickets resembled a leaping stream of red water, coursing over the green grass and wildflowers through the moonlit bamboo grove.\n\nThe grove was as clear and luminous as a pool of water. Beneath the moonlight, the jade-green spear-bamboo shone with jade’s soft, polished lustre.\n\nAt that moment, amid willow shade and bright blossoms, nature revealed her radiant beauty to Fang Yuan."
   }
 ]

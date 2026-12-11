@@ -57,7 +57,7 @@ explicitLight.window.eval(data);explicitLight.window.eval(prefaceData);explicitL
 assert.equal(explicitLight.window.document.documentElement.dataset.readerTheme,'paper','an explicit reader theme choice overrides site dark mode');
 assert(library.document.querySelector('.book-introduction').textContent.includes('Translated by The Omniarch'),'translation credit is present');
 assert.equal(library.document.getElementById('chapter-layout').hidden,true,'chapter prose is not shown in the library');
-assert.equal(library.document.querySelectorAll('.library-chapter').length,12,'library lists all published chapters');
+assert.equal(library.document.querySelectorAll('.library-chapter').length,13,'library lists all published chapters');
 assert.equal(library.document.querySelector('.library-chapter').getAttribute('href'),'/reader/chapter-1/');
 library.document.getElementById('show-guide').click();
 assert.equal(library.document.getElementById('library-guide').hidden,false);
@@ -92,9 +92,9 @@ prefaceResume.window.localStorage.setItem('gzr-reading-room-progress',JSON.strin
 prefaceResume.window.eval(data);prefaceResume.window.eval(prefaceData);prefaceResume.window.eval(script);
 assert.equal(prefaceResume.window.document.getElementById('library-resume').getAttribute('href'),'/reader/preface/');
 const w=open('?chapter=1');
-assert.equal(w.READER_DATA.chapters.length,12);
+assert.equal(w.READER_DATA.chapters.length,13);
 assert.equal(w.document.querySelector('.hero-caption'),null,'chapter headings do not add an invented tagline');
-for (let n=1;n<=12;n++){
+for (let n=1;n<=13;n++){
   const chapter=open('chapter-'+n+'/');
   assert.equal(chapter.document.getElementById('chapter-layout').hidden,false);
   assert.equal(chapter.document.getElementById('wiki-guide').getAttribute('href'),'/wiki/chapter-'+n+'/');
@@ -102,13 +102,13 @@ for (let n=1;n<=12;n++){
   assert.equal(chapter.document.getElementById('chapter-title').textContent,chapter.READER_DATA.chapters[n-1].title);
 }
 
-assert.deepEqual(Array.from(w.READER_DATA.chapters,c=>c.paragraphs.length),[53,36,28,30,31,51,56,46,76,31,42,75]);
+assert.deepEqual(Array.from(w.READER_DATA.chapters,c=>c.paragraphs.length),[53,36,28,30,31,51,56,46,76,31,42,75,79]);
 assert.equal(w.document.querySelectorAll('#chapter-prose p').length,53);
 assert(w.document.querySelector('#chapter-prose').textContent.startsWith('“Fang Yuan!'));
 assert(w.document.querySelector('#chapter-prose em'),'emphasis from the published text is preserved');
 assert.equal(w.document.getElementById('next-chapter').getAttribute('href'),'/reader/chapter-2/');
 assert.equal(w.document.getElementById('previous-chapter').getAttribute('href'),'/reader/preface/');
-assert.equal(w.document.querySelectorAll('#chapter-rail .chapter-link').length,13);
+assert.equal(w.document.querySelectorAll('#chapter-rail .chapter-link').length,14);
 w.document.getElementById('settings-toggle').click();
 assert.equal(w.document.getElementById('reader-settings').hidden,false);
 w.document.querySelector('[data-theme="night"]').click();
@@ -117,11 +117,11 @@ assert.equal(JSON.parse(w.localStorage.getItem('gzr-reading-room-settings')).the
 w.document.querySelector('[data-font="sans"]').click();assert.equal(w.document.documentElement.dataset.readerFont,'sans');
 w.document.getElementById('settings-reset').click();assert.equal(w.document.documentElement.dataset.readerTheme,'paper');
 w.document.getElementById('settings-close').click();assert(w.document.getElementById('reader-settings').hidden);
-const last=open('?chapter=12',{theme:'night',themeExplicit:true,font:'serif',size:24,width:60,leading:2});
+const last=open('?chapter=13',{theme:'night',themeExplicit:true,font:'serif',size:24,width:60,leading:2});
 assert.equal(last.document.documentElement.dataset.readerTheme,'night');
 assert.equal(last.document.getElementById('next-chapter').getAttribute('aria-disabled'),'true');
-assert.equal(last.document.getElementById('previous-chapter').getAttribute('href'),'/reader/chapter-11/');
-assert.equal(last.document.getElementById('source-chapter').getAttribute('href'),'https://ri.theomniarch.com.ng/chapter-12');
+assert.equal(last.document.getElementById('previous-chapter').getAttribute('href'),'/reader/chapter-12/');
+assert.equal(last.document.getElementById('source-chapter').getAttribute('href'),'https://ri.theomniarch.com.ng/chapter-13');
 assert.equal(open('?chapter=5').document.getElementById('chapter-number').textContent,'05','old query links remain valid');
 assert.equal(open('?chapter=999').document.getElementById('chapter-number').textContent,'01');
-console.log('PASS: twelve sourced chapters, navigation, reader settings and fallback');
+console.log('PASS: thirteen sourced chapters, navigation, reader settings and fallback');

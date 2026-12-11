@@ -338,6 +338,11 @@
       "aliases": []
     },
     {
+      "id": "wiki-chapter-13",
+      "canonicalPath": "/wiki/chapter-13/",
+      "aliases": []
+    },
+    {
       "id": "wiki-chapter-2",
       "canonicalPath": "/wiki/chapter-2/",
       "aliases": []
@@ -380,6 +385,11 @@
     {
       "id": "wiki-demonic-path",
       "canonicalPath": "/wiki/demonic-path/",
+      "aliases": []
+    },
+    {
+      "id": "wiki-dragon-pill-crickets",
+      "canonicalPath": "/wiki/dragon-pill-crickets/",
       "aliases": []
     },
     {
