@@ -65,7 +65,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var prev = S.chapters[i-1], next = S.chapters[i+1];
     var rows = [["Volume","Volume 1: Demonic Nature Never Changes"],["Number","Chapter "+c.n],["Position",(prev?"After Chapter "+prev.n:"Opens the volume")+(next?" · before Chapter "+next.n:"")]];
     var body;
-    body = BRIEFS[c.n] ? [BRIEFS[c.n]] : ["This chapter’s brief is being written from the translation bench."];
+    body = BRIEFS[c.n] ? [BRIEFS[c.n]] : ["A summary for this chapter is not yet available."];
     A["chapter-"+c.n] = { t:"Chapter "+c.n+": "+c.title, k:"Chapter", ib:rows, b:body,
       see:[ prev?"chapter-"+prev.n:"volume-1", next?"chapter-"+next.n:"chapters", "chapters" ],
       cat:["Chapters","Volume 1"] };
@@ -85,7 +85,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Gu Yue Clan': 'Characters identified with the Gu Yue Clan. Household service or marriage alone does not establish clan membership.',
     'Gu Masters': 'Characters identified as Gu Masters in the chapters covered by the encyclopedia.',
     'Objects': 'Physical objects and collections of property, including food and drink, possessions and treasures. Resources and inheritances overlap with this category but are not always physical objects.',
-    'Materials and resources': 'Materials and resources documented in the translation, whether or not they are ordinary manufactured objects.',
+    'Materials and resources': 'Materials and resources found in the Gu world.',
     'Inheritances': 'Legacies and property passed on or left for discovery, including hidden inheritances. An inheritance may contain more than physical objects.',
     'Treasures': 'Individual treasures and caches, distinct from the general idea of an inheritance.',
     'Food and drink': 'Foods and drinks documented in the story.',
@@ -95,7 +95,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Plants': 'Plants documented in the story.',
     'Cultivation anatomy': 'Apertures, primeval essence and related foundations of cultivation.',
     'Cultivation practices': 'Practices used in cultivation, including the refinement of Gu.',
-    'Cultivation ranks': 'The ranks and stages described in the translation.',
+    'Cultivation ranks': 'The ranks and stages of cultivation.',
     'Social paths': 'Broad social paths described in the story, distinct from named organizations or specialized cultivation disciplines.',
     'Buildings and institutions': 'Buildings and institutions documented as places in the story.',
     'Settlements': 'Villages and other settlements documented in the story.',
@@ -110,21 +110,21 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Clans': 'Clans are the families and organisations of the Gu world, each with its own lineage and inheritance.',
     'Factions': 'Factions are the powers and alliances that shape the politics of the Gu world.',
     'Paths': 'Paths are the cultivation roads followed by Gu Masters, each with its own philosophy and rules.',
-    'Works': 'Works are the books, volumes and texts that make up the translation and its companion scripture.',
-    'Volumes': 'Volumes are the book divisions of the translation, each with its own chapters.',
-    'Volume 1': 'Volume 1, Demonic Nature Never Changes, is the opening volume of the translation.',
+    'Works': 'Books and related texts, including Gu Zhen Ren and The Legends of Ren Zu.',
+    'Volumes': 'The volumes of Gu Zhen Ren and their chapters.',
+    'Volume 1': 'Demonic Nature Never Changes is the first volume of Gu Zhen Ren.',
     'Gu Zhen Ren': 'Gu Zhen Ren is the novel by Gu Zhen Ren.',
     'Front matter': 'Front matter is the material that opens the book: prefaces and the author’s own words.',
-    'Timeline': 'The timeline gathers the events and dates of the story and of the translation.',
+    'Timeline': 'Events in the story and milestones in the novel’s publication.',
     'Glossary': 'The glossary gathers the terms and names of the Gu world, with short explanations.',
     'Community': 'Community covers the readers’ spaces: the Discord clan hall, the channels and the discussion.',
     'People': 'People covers the people behind the work and the wider world of the story.',
     'Translators': 'Translators are the people who put the novel into English.',
     'Authors': 'Authors are the people who wrote the novel and its companion works.',
     'Indexes': 'Indexes are lists that help readers find articles by topic.',
-    'Events': 'Events are the happenings of the story and the translation’s timeline.',
+    'Events': 'Events in the story and the novel’s publication history.',
     'Rites': 'Rites are the ceremonies and rituals of the Gu world.',
-    'Chapters': 'Chapters lists the chapters typeset so far, in order, with the translator’s titles.'
+    'Chapters': 'Chapter guides, listed in reading order.'
   };
   // Membership is evidence-based and independent of the category tree.
   // Keep broad direct memberships for legacy portals; add precise categories
@@ -599,7 +599,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var keys=Object.keys(A).filter(function(k){return A[k].k!=='Category' && A[k].k!=='Chapter' && A[k].index!=='quote-volume' && excluded.indexOf(k)<0 && !/^gallery-/.test(k) && !/^community-/.test(k);});
     var groups={};keys.sort(function(a,b){return A[a].t.localeCompare(A[b].t);}).forEach(function(k){var letter=A[k].t.charAt(0).toUpperCase();(groups[letter]=groups[letter]||[]).push(k);});
     var letters=Object.keys(groups).sort();
-    return portalTabs('contents')+'<div class="encyclopedia-index"><header class="encyclopedia-intro"><span>THE GU ZHEN REN ENCYCLOPEDIA</span><h2>Explore the Gu world.</h2><p>Characters, Gu, places and ideas from the translation so far.</p><a href="/reader/">Open the reader →</a></header>'
+    return portalTabs('contents')+'<div class="encyclopedia-index"><header class="encyclopedia-intro"><span>THE GU ZHEN REN ENCYCLOPEDIA</span><h2>Explore the Gu world.</h2><p>Characters, Gu, places and ideas from the Gu world.</p><a href="/reader/">Open the reader →</a></header>'
       +'<p><a href="#category-map">Explore the category map ↓</a> · <a href="#browse-categories">All categories</a></p><section aria-labelledby="index-subjects"><div class="index-heading"><div><small>EXPLORE BY SUBJECT</small><h2 id="index-subjects">Browse the encyclopedia</h2></div></div><div class="index-subjects">'+subjects.map(function(item){return '<a class="index-subject" href="'+(item[5]||('/wiki/'+item[0]+'/'))+'"><div class="index-subject-image">'+(item[3]?'<img src="'+item[3]+'" alt="" loading="lazy"><span>'+esc(item[4]==='Artist not credited'||item[4].startsWith('Collection: ')?item[4]:'Art: '+item[4])+'</span>':'<div class="index-subject-symbol" aria-hidden="true">✦</div>')+'</div><strong>'+esc(item[1])+'</strong><small>'+esc(item[2])+' →</small></a>';}).join('')+'</div></section>'
       +'<section aria-labelledby="index-featured"><div class="index-heading"><div><small>START HERE</small><h2 id="index-featured">Featured articles</h2></div></div><div class="index-features">'+feature.filter(function(k){return A[k]&&A[k].img;}).map(function(k){var a=A[k];return '<a class="index-feature" href="/wiki/'+k+'/"><img src="'+esc(a.img)+'" alt="" loading="lazy"><div><small>'+esc(a.k)+' · '+esc(a.art||'Artist not credited')+'</small><strong>'+esc(a.t)+'</strong><span>Read article →</span></div></a>';}).join('')+'</div></section>'
       +'<section class="index-directory" aria-labelledby="index-directory-title"><div class="index-heading"><div><small>FIND A PAGE</small><h2 id="index-directory-title">Encyclopedia A–Z</h2></div><span>'+keys.length+' pages</span></div><label for="index-filter">Filter pages by title</label><input type="search" id="index-filter" placeholder="Search the index" autocomplete="off"><p id="index-filter-status" role="status">'+keys.length+' pages</p><nav class="index-alphabet" aria-label="Browse index by letter">'+letters.map(function(c){return '<a href="#index-letter-'+esc(c)+'" data-index-letter="'+esc(c)+'">'+esc(c)+'</a>';}).join('')+'</nav><div class="index-directory-grid">'+letters.map(function(c){return '<section class="index-letter" id="index-letter-'+esc(c)+'"><h3>'+esc(c)+'</h3><ul>'+groups[c].map(function(k){return '<li data-index-title="'+esc(A[k].t.toLowerCase())+'">'+link(k)+'</li>';}).join('')+'</ul></section>';}).join('')+'</div><p id="index-no-results" hidden>No pages match your search.</p></section>'
