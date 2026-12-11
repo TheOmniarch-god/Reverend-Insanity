@@ -506,3 +506,6 @@ html body:has(.wiki-view.is-account .profile-panel.is-signup-route.is-guest:not(
 @media(max-width:600px){.live-forum-feed-images img{max-height:none}}
 
 input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+
+/* Optional inline wiki-page suggestions while composing. */
+.community-page-suggestions[hidden]{display:none!important}.community-page-suggestions{display:grid;gap:.2rem;max-height:14rem;overflow:auto;margin:.25rem 0 .5rem;padding:.35rem;border:1px solid var(--community-outline-strong);border-radius:9px;background:var(--tg-color-surface-1);box-shadow:0 8px 22px #0002}.community-page-suggestions button{display:flex;justify-content:space-between;gap:1rem;width:100%;padding:.65rem .75rem;border:0;border-radius:6px;background:transparent;color:var(--tg-color-base);text-align:left;cursor:pointer}.community-page-suggestions button[aria-selected="true"],.community-page-suggestions button:hover,.community-page-suggestions button:focus-visible{background:var(--tg-color-surface-3);color:var(--tg-color-emphasized)}.community-page-suggestions small{color:var(--tg-color-subtle)}

@@ -6,8 +6,28 @@ export function renderCitations(node,text){
  while((match=citation.exec(value))){node.append(document.createTextNode(value.slice(last,match.index)));const link=document.createElement('a'),slug=match[1]?match[1].slice(6,-1):match[2];link.href='/wiki/'+slug+'/';link.className='community-citation';link.textContent='❖ '+(window.OMNIARCH_ARTICLES?.[slug]?.t||slug.replace(/-/g,' '));node.append(link);last=citation.lastIndex;}
  node.append(document.createTextNode(value.slice(last)));
 }
+// Typing * followed by a page name offers an optional inline shortcut.
+// Nothing is replaced until the reader chooses a suggestion.
+function inlinePageSuggestions(field){
+ const list=document.createElement('div');list.className='community-page-suggestions';list.hidden=true;list.setAttribute('role','listbox');list.setAttribute('aria-label','Matching encyclopedia pages');
+ const id='page-suggestions-'+Math.random().toString(36).slice(2);list.id=id;let matches=[],range=null,selected=0,dismissed=false;
+ function hide(){list.hidden=true;list.replaceChildren();field.removeAttribute('aria-activedescendant');field.removeAttribute('aria-controls');field.removeAttribute('aria-autocomplete');range=null;matches=[]}
+ function choose(index){const item=matches[index],r=range;if(!item||!r)return;hide();field.focus();field.setRangeText('wiki/'+item[0]+' ',r.start,r.end,'end');field.dispatchEvent(new Event('input',{bubbles:true}));}
+ function paint(){list.replaceChildren();matches.forEach(([slug,a],i)=>{const option=document.createElement('button'),name=document.createElement('strong'),kind=document.createElement('small');option.type='button';option.id=id+'-'+i;option.setAttribute('role','option');option.setAttribute('aria-selected',String(i===selected));name.textContent=a.t;kind.textContent=a.k||'Page';option.append(name,kind);option.addEventListener('mousedown',e=>e.preventDefault());option.addEventListener('click',()=>choose(i));list.append(option)});field.setAttribute('aria-activedescendant',id+'-'+selected)}
+ function update(){
+  if(dismissed){hide();return}const pos=field.selectionStart??field.value.length;if(pos!==field.selectionEnd){hide();return}
+  const found=field.value.slice(0,pos).match(/(?:^|\s)\*([^*\n]{2,70})$/);if(!found){hide();return}const query=found[1].trim().toLowerCase();if(query.length<2){hide();return}
+  const parent=field.closest('label')||field;if(!parent.isConnected){hide();return}if(!list.isConnected)parent.insertAdjacentElement('afterend',list);
+  matches=Object.entries(window.OMNIARCH_ARTICLES||{}).filter(([slug,a])=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)&&a?.t&&!/^(account|signup)(-|$)/.test(slug)&&(a.t.toLowerCase().includes(query)||slug.includes(query.replace(/\s+/g,'-')))).sort((a,b)=>Number(!a[1].t.toLowerCase().startsWith(query))-Number(!b[1].t.toLowerCase().startsWith(query))).slice(0,6);
+  if(!matches.length){hide();return}range={start:pos-found[1].length-1,end:pos};selected=0;list.hidden=false;field.setAttribute('aria-controls',id);field.setAttribute('aria-autocomplete','list');paint();
+ }
+ field.addEventListener('input',()=>{dismissed=false;update()});field.addEventListener('click',()=>{dismissed=false;update()});field.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){dismissed=false;update()}});
+ field.addEventListener('keydown',e=>{if(list.hidden)return;if(e.key==='Escape'){e.preventDefault();dismissed=true;hide()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();selected=(selected+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;paint()}else if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();choose(selected)}});
+ field.addEventListener('blur',()=>setTimeout(()=>{if(!list.contains(document.activeElement))hide()},150));
+}
 export function citationControl(field){
- const button=document.createElement('button');button.type='button';button.className='community-cite-button';button.textContent='❖ Cite a wiki page';
+ inlinePageSuggestions(field);
+ const button=document.createElement('button');button.type='button';button.className='community-cite-button';button.textContent='❖ Cite a wiki page';button.title='Or type * followed by a page name';
  button.addEventListener('click',()=>{
   const start=field.selectionStart??field.value.length,end=field.selectionEnd??start;
   const modal=openDialog({title:'Cite a wiki page',description:'Search for a page or paste its link to add a reference to your message.',trigger:button});
