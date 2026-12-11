@@ -5,11 +5,12 @@ const html = fs.readFileSync('reader/index.html', 'utf8');
 const data = fs.readFileSync('reader/chapters.js', 'utf8');
 const prefaceData = fs.readFileSync('reader/preface.js', 'utf8');
 const script = fs.readFileSync('reader/reader.js', 'utf8');
+const notes = fs.readFileSync('reader/author-notes.js', 'utf8');
 function open(query, saved){
   const dom = new JSDOM(html,{url:'https://www.reverendinsanity.com.ng/reader/'+query,runScripts:'outside-only'});
   const w=dom.window;
   if(saved)w.localStorage.setItem('gzr-reading-room-settings',JSON.stringify(saved));
-  w.eval(data);w.eval(prefaceData);w.eval(script);
+  w.eval(data);w.eval(prefaceData);w.eval(notes);w.eval(script);
   return w;
 }
 const library=open('');
@@ -125,3 +126,9 @@ assert.equal(last.document.getElementById('source-chapter').getAttribute('href')
 assert.equal(open('?chapter=5').document.getElementById('chapter-number').textContent,'05','old query links remain valid');
 assert.equal(open('?chapter=999').document.getElementById('chapter-number').textContent,'01');
 console.log('PASS: thirteen sourced chapters, navigation, reader settings and fallback');
+
+for(const n of [1,2,6,10]){const d=open('chapter-'+n+'/').document;assert.equal(d.getElementById('author-postscript').hidden,false);assert.equal(d.querySelector('#author-postscript a').getAttribute('href'),'/wiki/authors-archive/#chapter-'+n);assert(d.querySelector('#author-postscript').textContent.includes('Gu Zhen Ren'));}
+assert(open('chapter-2/').document.getElementById('author-postscript').textContent.includes('Abbreviated'));
+assert(open('chapter-10/').document.getElementById('author-postscript').textContent.includes('Condensed'));
+assert.equal(open('chapter-13/').document.getElementById('author-postscript').hidden,true);
+assert.equal(open('preface/').document.getElementById('author-postscript').hidden,true);

@@ -209,7 +209,7 @@ for (const name of ['chooser.html', 'assets', 'css', 'js', 'wiki', 'reader', 'ro
 // Version reader assets independently so updates are not hidden by browser caches.
 const readerIndex = path.join(out, 'reader', 'index.html');
 fs.writeFileSync(readerIndex, versionedShell(fs.readFileSync(readerIndex, 'utf8')).replace(
-  /\/(reader\/(?:reader\.css|reader\.js|chapters\.js|preface\.js))\?v=[^"']+/g,
+  /\/(reader\/(?:reader\.css|reader\.js|chapters\.js|preface\.js|author-notes\.js))\?v=[^"']+/g,
   (_, rel) => '/' + rel + '?v=' + contentVersion(rel)));
 // Static hosts need a real document for every shareable, clean reader URL.
 // Keep the query-string entry point working for existing links.
