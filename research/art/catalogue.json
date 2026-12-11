@@ -148594,6 +148594,124 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "Skiddy X post 2130702788690858331 (artSkiddy69, 2026-12-09), caption \"DAY16 Giant Sun\". Image supplied by the owner from that post. Not in the gallery (nearest 32x32 match difference 85). Category follows the other Giant Sun works.",
       "creatorCreditBasis": "Skiddy (@artSkiddy69) X post supplied by the owner; not verified against the original post"
+    },
+    {
+      "id": "art-1957f1f7211d4124",
+      "title": "Giant Sun's Will",
+      "originalFilename": "1cPDN2KezVfx3EeVb8ZLl9dYdIgJiWq2p",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1cPDN2KezVfx3EeVb8ZLl9dYdIgJiWq2p",
+      "image": "/assets/collection/art-1957f1f7211d4124.webp",
+      "thumbnail": "/assets/collection/art-1957f1f7211d4124-thumb.webp",
+      "dimensions": [
+        2944,
+        3924
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 3 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 3 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-ce41e09d3485cc97",
+      "title": "Chang Shan Yin Comic Page (Arabic captions)",
+      "originalFilename": "1kFwtQqtc3dW52rqsFMxF5QHurSdfVzfp",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Chang Shan Yin"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1kFwtQqtc3dW52rqsFMxF5QHurSdfVzfp",
+      "image": "/assets/collection/art-ce41e09d3485cc97.webp",
+      "thumbnail": "/assets/collection/art-ce41e09d3485cc97-thumb.webp",
+      "dimensions": [
+        1072,
+        1840
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 3 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 3 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-6598d9877a1bb3f8",
+      "title": "The Countless Self (fist)",
+      "originalFilename": "1uAsa_fmscFCTDW58y41DG5p7afDZB1B5",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1uAsa_fmscFCTDW58y41DG5p7afDZB1B5",
+      "image": "/assets/collection/art-6598d9877a1bb3f8.webp",
+      "thumbnail": "/assets/collection/art-6598d9877a1bb3f8-thumb.webp",
+      "dimensions": [
+        1224,
+        688
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 3 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 3 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-5aba4d0196b09ce2",
+      "title": "The Countless Self (silhouettes)",
+      "originalFilename": "1wIU9ieamHyYiq8yLOX3tlCQ9L3WfSEt3",
+      "artist": "artist-257",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wIU9ieamHyYiq8yLOX3tlCQ9L3WfSEt3",
+      "image": "/assets/collection/art-5aba4d0196b09ce2.webp",
+      "thumbnail": "/assets/collection/art-5aba4d0196b09ce2-thumb.webp",
+      "dimensions": [
+        1224,
+        684
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 3 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 3 archive gives no creator; user decision 2026-12-05"
     }
   ],
   "categories": [
