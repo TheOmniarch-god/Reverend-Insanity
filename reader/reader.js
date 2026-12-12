@@ -58,7 +58,7 @@
     post.hidden=false;summary.id='postscript-heading';summary.textContent='Show author’s postscript';
     details.addEventListener('toggle',function(){summary.textContent=details.open?'Hide author’s postscript':'Show author’s postscript';});
     label.className='postscript-label';label.textContent=note.status;body.className='postscript-text';body.textContent=note.quote;
-    attribution.className='postscript-attribution';attribution.textContent='Attributed to Gu Zhen Ren · Translated from Chinese (AI-assisted)';
+    attribution.className='postscript-attribution';attribution.textContent='Attributed to Gu Zhen Ren · Translated from Chinese';
     link.href='/wiki/authors-archive/#chapter-'+chapter.number;link.textContent='Source and version notes →';
     content.className='postscript-content';content.append(label,body,attribution,link);details.append(summary,content);post.append(details);
   }

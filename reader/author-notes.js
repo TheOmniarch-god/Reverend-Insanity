@@ -6,7 +6,7 @@ window.READER_AUTHOR_NOTES = [
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 1. The character sequence for “bookmark” is damaged in this copy; the reading is apparent from context. Another reproduced copy differs in wording. Neither witness establishes the original publication date.",
     "source": "https://zhuanlan.zhihu.com/p/475132799",
     "sourceLabel": "Other reproduced copy",
-    "status": "Translated from Chinese · AI-assisted"
+    "status": "Translated from Chinese"
   },
   {
     "chapter": 2,
@@ -15,7 +15,7 @@ window.READER_AUTHOR_NOTES = [
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 2. This witness contains the group announcement but not the update schedule in the previously displayed English version. Another reproduced copy differs; the complete original sequence is not established.",
     "source": "https://zhuanlan.zhihu.com/p/475132799",
     "sourceLabel": "Other reproduced copy",
-    "status": "Translated from Chinese · AI-assisted"
+    "status": "Translated from Chinese"
   },
   {
     "chapter": 6,
@@ -24,13 +24,13 @@ window.READER_AUTHOR_NOTES = [
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 6. The phrase after “a little more” is incomplete in this copy, so the missing words are not supplied. Another fan compilation preserves a different, fuller variant.",
     "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=3736083005",
     "sourceLabel": "Other fan compilation",
-    "status": "Translated from Chinese · AI-assisted"
+    "status": "Translated from Chinese"
   },
   {
     "chapter": 10,
     "title": "A young book needs support",
     "quote": "PS: Thanks to 粉絲789, 藍浪魔, 頹廢wudi, 甜甜圈現象 and q62552217 for their tips. Thanks to 粉絲789, 藍浪魔 and the other readers for their full-score ratings, and to the friends who have kept voting with recommendation tickets. Our momentum is returning, more old friends are arriving, and our strength is slowly recovering. A new book is like an infant or a young blade of grass: it needs to be watered with [words missing] and recommendation tickets so that it can grow strong. Please keep watering and supporting it, everyone!",
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 10. The source names supporters; their handles are retained as printed. Words before “and recommendation tickets” are missing from the witness and are not reconstructed.",
-    "status": "Translated from Chinese · AI-assisted"
+    "status": "Translated from Chinese"
   }
 ];

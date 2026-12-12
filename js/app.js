@@ -482,7 +482,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 1. The character sequence for “bookmark” is damaged in this copy; the reading is apparent from context. Another reproduced copy differs in wording. Neither witness establishes the original publication date.",
     "source": "https://zhuanlan.zhihu.com/p/475132799",
     "sourceLabel": "Other reproduced copy",
-    "status": "Translated from Chinese · AI-assisted"
+    "status": "Translated from Chinese"
   },
   {
     "chapter": 2,
@@ -491,7 +491,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 2. This witness contains the group announcement but not the update schedule in the previously displayed English version. Another reproduced copy differs; the complete original sequence is not established.",
     "source": "https://zhuanlan.zhihu.com/p/475132799",
     "sourceLabel": "Other reproduced copy",
-    "status": "Translated from Chinese · AI-assisted"
+    "status": "Translated from Chinese"
   },
   {
     "chapter": 6,
@@ -500,14 +500,14 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 6. The phrase after “a little more” is incomplete in this copy, so the missing words are not supplied. Another fan compilation preserves a different, fuller variant.",
     "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=3736083005",
     "sourceLabel": "Other fan compilation",
-    "status": "Translated from Chinese · AI-assisted"
+    "status": "Translated from Chinese"
   },
   {
     "chapter": 10,
     "title": "A young book needs support",
     "quote": "PS: Thanks to 粉絲789, 藍浪魔, 頹廢wudi, 甜甜圈現象 and q62552217 for their tips. Thanks to 粉絲789, 藍浪魔 and the other readers for their full-score ratings, and to the friends who have kept voting with recommendation tickets. Our momentum is returning, more old friends are arriving, and our strength is slowly recovering. A new book is like an infant or a young blade of grass: it needs to be watered with [words missing] and recommendation tickets so that it can grow strong. Please keep watering and supporting it, everyone!",
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 10. The source names supporters; their handles are retained as printed. Words before “and recommendation tickets” are missing from the witness and are not reconstructed.",
-    "status": "Translated from Chinese · AI-assisted"
+    "status": "Translated from Chinese"
   }
 ];
     var essayParagraphs=[
@@ -534,7 +534,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       'If I can bring you that knowing smile, I will be content with this life. Thank you, everyone!!'
     ];
     var essay='<section class="archive-essays" id="standalone-essays"><h3 class="archive-section-title">Essays and reflections</h3><details class="archive-entry"><summary>Half-year review: some thoughts from the heart</summary><p class="archive-attribution">Attributed to Gu Zhen Ren · English translation: encyclopedia (AI-assisted)</p><p>Source: the supplied Golden House EPUB, entry 1318. Its date and attribution are not independently verified. The witness omits book titles in several places; those gaps are marked below. Advertising fragments have been removed. The heading and numbering are the EPUB compiler’s and may not establish original publication order.</p>'+essayParagraphs.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</details></section>';
-    return '<div class="author-archive"><p class="archive-back"><a href="/wiki/articles/">← Posts</a></p><header class="archive-intro"><span>POSTS · AUTHOR’S ARCHIVE</span><h2>In the author’s words</h2><p>An evolving collection of notes and statements attributed to Gu Zhen Ren, beginning with the early chapter postscripts.</p></header><section class="archive-method"><h3>About these entries</h3><p>Explore chapter postscripts attributed to Gu Zhen Ren, translated from Chinese with AI assistance. Each entry includes notes on its source and variations.</p><p>Read the <a href="/reader/preface/">Author’s Preface</a> in the encyclopedia Reader.</p></section><h3 class="archive-section-title">Chapter postscripts</h3><nav class="archive-chapters" aria-label="Archive chapters">'+entries.map(function(e){return '<a href="#chapter-'+e.chapter+'">Chapter '+e.chapter+'</a>';}).join('')+'</nav>'+entries.map(function(e){return '<article class="archive-entry" id="chapter-'+e.chapter+'"><div class="archive-entry-head"><span>VOLUME 1 · CHAPTER '+e.chapter+'</span><h3>'+esc(e.title)+'</h3></div><blockquote>'+esc(e.quote)+'</blockquote><p class="archive-attribution">Attributed to Gu Zhen Ren · English translation from Chinese: encyclopedia (AI-assisted)</p><details><summary>Source and version notes</summary><p>'+esc(e.note)+'</p><p>Chinese witness: supplied Golden House EPUB, chapter '+e.chapter+'. <a href="https://tw.hjwzw.com/Book/Read/32808,'+({1:'6420546',2:'6420547',6:'6420551',10:'6420555'}[e.chapter])+'" target="_blank" rel="noopener noreferrer">Chinese chapter ↗</a>'+(e.source?' <a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+esc(e.sourceLabel)+' ↗</a>':'')+'</p></details><a class="archive-read" href="/reader/chapter-'+e.chapter+'/">Read Chapter '+e.chapter+' in the Reader →</a></article>';}).join('')+essay+'</div>';
+    return '<div class="author-archive"><p class="archive-back"><a href="/wiki/articles/">← Posts</a></p><header class="archive-intro"><span>POSTS · AUTHOR’S ARCHIVE</span><h2>In the author’s words</h2><p>An evolving collection of notes and statements attributed to Gu Zhen Ren, beginning with the early chapter postscripts.</p></header><section class="archive-method"><h3>About these entries</h3><p>Explore chapter postscripts attributed to Gu Zhen Ren, translated from Chinese. Each entry includes notes on its source and variations.</p><p>Read the <a href="/reader/preface/">Author’s Preface</a> in the encyclopedia Reader.</p></section><h3 class="archive-section-title">Chapter postscripts</h3><nav class="archive-chapters" aria-label="Archive chapters">'+entries.map(function(e){return '<a href="#chapter-'+e.chapter+'">Chapter '+e.chapter+'</a>';}).join('')+'</nav>'+entries.map(function(e){return '<article class="archive-entry" id="chapter-'+e.chapter+'"><div class="archive-entry-head"><span>VOLUME 1 · CHAPTER '+e.chapter+'</span><h3>'+esc(e.title)+'</h3></div><blockquote>'+esc(e.quote)+'</blockquote><p class="archive-attribution">Attributed to Gu Zhen Ren · English translation from Chinese: encyclopedia</p><details><summary>Source and version notes</summary><p>'+esc(e.note)+'</p><p>Chinese witness: supplied Golden House EPUB, chapter '+e.chapter+'. <a href="https://tw.hjwzw.com/Book/Read/32808,'+({1:'6420546',2:'6420547',6:'6420551',10:'6420555'}[e.chapter])+'" target="_blank" rel="noopener noreferrer">Chinese chapter ↗</a>'+(e.source?' <a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+esc(e.sourceLabel)+' ↗</a>':'')+'</p></details><a class="archive-read" href="/reader/chapter-'+e.chapter+'/">Read Chapter '+e.chapter+' in the Reader →</a></article>';}).join('')+essay+'</div>';
   }
   function renderNewsPortal(){
     var items=newsList();
