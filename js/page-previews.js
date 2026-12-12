@@ -13,7 +13,7 @@
     var slug=url.pathname.split('/')[2],a=articles[slug];if(!a||a.mature||a.k==='Category'||a.k==='Index'||a.k==='Information'||/^gallery-/.test(slug))return null;
     var summary=a.news?(a.news.spoiler?'This article contains spoilers.':(a.news.dek||a.news.excerpt)):(a.b&&a.b[0]);if(!summary)return null;
     var clean=document.createElement('div');clean.innerHTML=String(summary).replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,'$2').replace(/\[\[([^\]]+)\]\]/g,'$1');
-    var text=clean.textContent.replace(/\s+/g,' ').trim();if(!text)return null;
+    var text=clean.textContent.replace(/\s*\(((?:(?:Chapter|Chp\.?|Ch\.)\s*\d+|Preface)(?:\s*,\s*(?:(?:Chapter|Chp\.?|Ch\.)\s*\d+|Preface))*)\)/gi,'').replace(/\s+/g,' ').trim();if(!text)return null;
     if(text.length>245){text=text.slice(0,242).replace(/\s+\S*$/,'')+'…'}
     var img=a.news?(a.news.spoiler?null:(a.news.coverThumb||a.news.cover)):a.img;if(img&&!/^\/assets\//.test(img))img=null;
     return {title:a.t,summary:text,image:img};
