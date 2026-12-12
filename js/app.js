@@ -403,7 +403,25 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       return result+chapterRefs(text.slice(last));
     };
   }
-  function chapterRefs(text){return esc(text).replace(/\b(Chapter|Chp\.?|Ch\.)\s*(\d+)\b/gi,function(match,kind,num){return S.chapters.some(function(c){return c.n===Number(num);})?'<a class="chapter-reference" href="/reader/chapter-'+Number(num)+'/">'+match+'</a>':match;}).replace(/\(Preface\)/g,'(<a class="chapter-reference" href="/reader/preface/">Preface</a>)');}
+  function chapterRefs(text){
+    var safe=esc(text);
+    function linkChapter(match,kind,num){return S.chapters.some(function(c){return c.n===Number(num);})?'<a class="chapter-reference" href="/reader/chapter-'+Number(num)+'/">'+match+'</a>':match;}
+    // Source-only parentheticals are unobtrusive references, not prose.
+    var pattern=/\s*\(((?:(?:Chapter|Chp\.?|Ch\.)\s*\d+|Preface)(?:\s*,\s*(?:(?:Chapter|Chp\.?|Ch\.)\s*\d+|Preface))*)\)/gi;
+    var result='',last=0,match;while((match=pattern.exec(safe))){
+      result+=safe.slice(last,match.index).replace(/\b(Chapter|Chp\.?|Ch\.)\s*(\d+)\b/gi,linkChapter);
+      result+='<sub class="chapter-source">'+match[1].replace(/\b(Chapter|Chp\.?|Ch\.)\s*(\d+)\b/gi,linkChapter).replace(/\bPreface\b/gi,'<a class="chapter-reference" href="/reader/preface/">Preface</a>')+'</sub>';last=pattern.lastIndex;
+    }
+    return result+safe.slice(last).replace(/\b(Chapter|Chp\.?|Ch\.)\s*(\d+)\b/gi,linkChapter);
+  }
+  // Preserve readable prose when a reader copies a selection containing source markers.
+  document.addEventListener('copy',function(e){
+    var selection=window.getSelection();if(!selection||selection.isCollapsed||!selection.rangeCount||!e.clipboardData)return;
+    var range=selection.getRangeAt(0);if(!articleEl.contains(range.commonAncestorContainer))return;
+    var fragment=range.cloneContents(),refs=fragment.querySelectorAll('.chapter-source');if(!refs.length)return;
+    refs.forEach(function(ref){ref.remove()});var container=document.createElement('div');container.appendChild(fragment);
+    e.clipboardData.setData('text/plain',container.innerText||container.textContent);e.preventDefault();
+  });
 
   /* Posts desk: long-read dispatches distinct from wiki/gallery articles.
      Data lives in js/news-data.js, which merges Article-kind entries straight
@@ -1048,18 +1066,26 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     (a.sections||[]).forEach(function(section){ parts.push(section.title); (section.paragraphs||[]).forEach(function(p){parts.push(p);}); });
     return parts.join(' ').toLowerCase();
   }
+  function searchWords(value){return String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/['’]s\b/g,'').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');}
   function findHits(q){
-    var titles=[], bodies=[];
+    var query=searchWords(q),terms=query.split(' ').filter(Boolean);if(!terms.length)return [];
+    var hits=[];
     Object.keys(A).forEach(function(k){
-      if(!A[k] || k.indexOf('atoz')===0) return;
-      var t=(A[k].t||'').toLowerCase(), kind=(A[k].k||'').toLowerCase();
-      if(t.indexOf(q)>-1 || kind.indexOf(q)>-1) titles.push(k);
-      else if(bodyText(k).indexOf(q)>-1) bodies.push(k);
+      if(!A[k]||k.indexOf('atoz')===0)return;
+      var title=searchWords(A[k].t||''),kind=searchWords(A[k].k||''),slug=searchWords(k),aliases=searchWords((A[k].aliases||[]).join(' ')),body=searchWords(bodyText(k));
+      var titleWords=title.split(' '), combined=title+' '+slug+' '+aliases+' '+kind+' '+body;
+      if(!terms.every(function(term){return combined.indexOf(term)!==-1;}))return;
+      var score=title===query?1000:kind===query?900:title.indexOf(query)===0?800:title.indexOf(query)>=0?650:0;
+      if(!score&&terms.every(function(term){return titleWords.some(function(word){return word.indexOf(term)===0;});}))score=550;
+      if(!score&&aliases.indexOf(query)>=0)score=500;
+      if(!score&&slug.indexOf(query)>=0)score=450;
+      if(!score&&kind===query)score=350;
+      if(!score)score=body.indexOf(query)>=0?200:100;
+      hits.push({key:k,score:score});
     });
-    titles.sort(function(x,y){ var px=(A[x].t||'').toLowerCase().indexOf(q)===0?0:1, py=(A[y].t||'').toLowerCase().indexOf(q)===0?0:1; return px-py; });
-    return titles.concat(bodies).slice(0,8);
+    hits.sort(function(a,b){return b.score-a.score||(A[a.key].t||'').localeCompare(A[b.key].t||'');});
+    return hits.slice(0,8).map(function(hit){return hit.key;});
   }
-  function searchWords(value){return value.toLocaleLowerCase().replace(/['’]s\b/g,'').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');}
   function quoteSearch(q){
     var query=searchWords(q);if(!query)return [];
     var quoteRequest=/\b(?:quotes?|monologues?)\b/.test(query),person=query.replace(/\b(?:quotes?|monologues?|by|from|the|of)\b/g,' ').replace(/\s+/g,' ').trim(),results=[];
@@ -1072,7 +1098,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var quoteHits=quoteSearch(q);
     var entries=findHits(q).map(function(k){var record=A[k],art=window.GZR_GALLERY&&window.GZR_GALLERY.files.find(function(f){return 'gallery-file-'+f.id===k;});return {slug:k,title:record.t,image:art?art.thumbnail:record.img,mature:!!(art&&art.mature),kind:art?(art.mature?'NSFW artwork':'Artwork'):(k.indexOf('gallery-')===0?'Gallery':(record.k||''))};});
     var media=(window.GZR_MEDIA_SEARCH?window.GZR_MEDIA_SEARCH(q):[]);
-    return quoteHits.concat(entries,media).slice(0,12);
+    var exact=entries.length&&searchWords(entries[0].title)===searchWords(q);
+    return (exact?entries.concat(quoteHits,media):quoteHits.concat(entries,media)).slice(0,12);
   }
   function renderHits(q){
     var hits=searchRecords(q);

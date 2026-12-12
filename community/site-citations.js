@@ -3,7 +3,7 @@ import {openDialog} from './site-dialog.js';
 const citation=/〔wiki:(\/wiki\/[a-z0-9]+(?:-[a-z0-9]+)*\/)〕|\bwiki\/([a-z0-9]+(?:-[a-z0-9]+)*)\b/g;
 export function renderCitations(node,text){
  const value=String(text||'');let last=0,match;citation.lastIndex=0;
- while((match=citation.exec(value))){node.append(document.createTextNode(value.slice(last,match.index)));const link=document.createElement('a'),slug=match[1]?match[1].slice(6,-1):match[2];link.href='/wiki/'+slug+'/';link.className='community-citation';link.textContent='❖ '+(window.OMNIARCH_ARTICLES?.[slug]?.t||slug.replace(/-/g,' '));node.append(link);last=citation.lastIndex;}
+ while((match=citation.exec(value))){node.append(document.createTextNode(value.slice(last,match.index)));const link=document.createElement('a'),slug=match[1]?match[1].slice(6,-1):match[2];link.href='/wiki/'+slug+'/';link.className='community-citation';link.textContent=window.OMNIARCH_ARTICLES?.[slug]?.t||slug.replace(/-/g,' ');node.append(link);last=citation.lastIndex;}
  node.append(document.createTextNode(value.slice(last)));
 }
 // Typing * followed by a page name offers an optional inline shortcut.

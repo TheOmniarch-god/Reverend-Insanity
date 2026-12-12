@@ -169,7 +169,7 @@ html[data-theme="dark"]{--community-outline:rgba(242,231,208,.24);--community-ou
 
 .live-comment-avatar,.live-forum-initial{background-position:center;background-size:cover}.profile-avatar-public{display:flex;gap:.5rem;align-items:flex-start;font-size:.73rem;line-height:1.45}.profile-avatar-public input{width:auto!important;min-height:0!important;margin-top:.2rem}
 
-.community-citation{display:inline;color:var(--tg-color-link);font-weight:600;text-decoration:underline;text-underline-offset:3px}.community-cite-button{align-self:flex-start;border:1px solid var(--community-outline);border-radius:8px;padding:.5rem .8rem;color:var(--tg-color-base);background:var(--tg-color-surface-2);cursor:pointer}
+.community-citation{display:inline;color:var(--tg-color-link);font-weight:600;text-decoration:none}.community-cite-button{align-self:flex-start;border:1px solid var(--community-outline);border-radius:8px;padding:.5rem .8rem;color:var(--tg-color-base);background:var(--tg-color-surface-2);cursor:pointer}
 .live-forum-head{background:linear-gradient(90deg,rgba(12,14,19,.95) 0%,rgba(12,14,19,.82) 44%,rgba(12,14,19,.35) 100%),url('/assets/collection/art-ec41e07d2713eb1d.webp') center 48%/cover no-repeat}
 .live-forum-head h2,.live-forum-head p{color:#f8f5f0}.live-forum-head .live-forum-kicker{color:#e4c988}
 @media(max-width:600px){.live-forum-head{background-position:64% center}.live-forum-head p{color:#eee9e0}}
