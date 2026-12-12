@@ -11,7 +11,7 @@ window.READER_AUTHOR_NOTES = [
   {
     "chapter": 2,
     "title": "Reader groups",
-    "quote": "One more announcement: the reader groups for my previous book, Supreme Tamer of Yao, will also be changed. Its first and second groups will become Gu Zhen Ren groups one and two, and its VIP group will become Gu Zhen Ren group three. For the next forty days or so, I will personally manage them. During the holidays, I ask old friends to pop in and say hello; that should not be difficult. On the day this book goes on sale, we will clear out members who have never spoken. We will also set up a Gu Zhen Ren VIP group, which will require subscription verification.",
+    "quote": "P.S. There is one more notice. The reader groups for my older book, 《御妖至尊》 (Supreme Monster Tamer), will also change. Groups One and Two for 《御妖至尊》 become Groups One and Two for 《蠱真人》 (Gu Zhen Ren), and the VIP group for 《御妖至尊》 becomes Group Three for 《蠱真人》. For about the next forty days, I will personally manage the groups. So during the holidays, please, old friends, pop up and post something; it won't be hard. On the day this book goes on the shelves, I will do a general clear-out and remove anyone who has never spoken. A VIP group for 《蠱真人》 will also be set up, and it will require subscription verification.",
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 2. This witness contains the group announcement but not the update schedule in the previously displayed English version. Another reproduced copy differs; the complete original sequence is not established.",
     "source": "https://zhuanlan.zhihu.com/p/475132799",
     "sourceLabel": "Other reproduced copy",
