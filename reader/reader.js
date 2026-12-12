@@ -54,12 +54,13 @@
   chapter.paragraphs.forEach(function(p){var el=document.createElement('p');if(p.scene)el.classList.add('scene-break');if(p.poem)el.classList.add('prose-poem');el.innerHTML=p.html;prose.appendChild(el);});
   var note=!isLibrary&&!isPreface&&Array.isArray(window.READER_AUTHOR_NOTES)&&window.READER_AUTHOR_NOTES.find(function(n){return n.chapter===chapter.number;});
   if(note){
-    var post=$('author-postscript'), heading=document.createElement('h2'), label=document.createElement('p'), body=document.createElement('p'), attribution=document.createElement('p'), link=document.createElement('a');
-    post.hidden=false; heading.id='postscript-heading'; heading.textContent='Author’s postscript';
-    label.className='postscript-label';label.textContent=note.status; body.className='postscript-text';body.textContent=note.quote;
-    attribution.className='postscript-attribution';attribution.textContent='Attributed to Gu Zhen Ren · English version: The Omniarch';
+    var post=$('author-postscript'), details=document.createElement('details'), summary=document.createElement('summary'), content=document.createElement('div'), label=document.createElement('p'), body=document.createElement('p'), attribution=document.createElement('p'), link=document.createElement('a');
+    post.hidden=false;summary.id='postscript-heading';summary.textContent='Show author’s postscript';
+    details.addEventListener('toggle',function(){summary.textContent=details.open?'Hide author’s postscript':'Show author’s postscript';});
+    label.className='postscript-label';label.textContent=note.status;body.className='postscript-text';body.textContent=note.quote;
+    attribution.className='postscript-attribution';attribution.textContent='Attributed to Gu Zhen Ren · Translated from Chinese (AI-assisted)';
     link.href='/wiki/authors-archive/#chapter-'+chapter.number;link.textContent='Source and version notes →';
-    post.append(heading,label,body,attribution,link);
+    content.className='postscript-content';content.append(label,body,attribution,link);details.append(summary,content);post.append(details);
   }
   var count=(prose.textContent.trim().match(/\S+/g)||[]).length;$('reading-words').textContent=count.toLocaleString()+' WORDS';$('reading-estimate').textContent='~'+Math.max(1,Math.ceil(count/220))+' MIN READ';
   $('wiki-guide').href=isPreface?'/wiki/authors-preface/':'/wiki/chapter-'+chapter.number+'/';
