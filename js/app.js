@@ -478,7 +478,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   {
     "chapter": 1,
     "title": "A new book begins",
-    "quote": "PS: All right, the new book has finally arrived! As I mentioned at the end of Supreme Tamer of Yao, the protagonist is very wicked, and this book will be controversial. I hope you will read the preface to understand what kind of book this is; everything I wanted to say is there. If you enjoy it, then let us embark on this wonderful adventure together. As the new book begins, your bookmarks, recommendation tickets and comments are the best encouragement.",
+    "quote": "P.S. Well, the new book is finally meeting everyone. As my closing note in 《御妖至尊》 (Supreme Monster Tamer) made clear, the protagonist is very evil, and this book will be highly controversial. I hope readers will read the preface to see what kind of book this is. Everything I wanted to say is in the preface. If you enjoy it, let us go on this wonderful adventure together. In these early days of the new book, your favourites, recommendation votes and comments are the best encouragement.",
     "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 1. The character sequence for “bookmark” is damaged in this copy; the reading is apparent from context. Another reproduced copy differs in wording. Neither witness establishes the original publication date.",
     "source": "https://zhuanlan.zhihu.com/p/475132799",
     "sourceLabel": "Other reproduced copy",
