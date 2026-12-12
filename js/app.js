@@ -921,6 +921,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if(a.members&&a.members.length) {var sequenceCategory=/^category-(?:chapters|volume-\d+)$/.test(slug);html += '<h2 class="sec" id="sec-members"><span class="caret">⌃</span>'+(sequenceCategory?'Chapters in reading order':'Pages in this category')+'</h2><div class="sec-body">'+(sequenceCategory?chapterSequence(a.members)+letterList(a.members.filter(function(k){return !/^chapter-\d+$/.test(k);})):letterList(a.members))+'</div>';}
     }
     articleEl.innerHTML = html;
+    if(!talk && slug==='authors-archive') updateArchiveSection();
     if(!talk && slug==='contents') mountEncyclopediaIndex();
     if(!talk) mountCommunityExtras(slug);
     if(a.index==='news-portal') filterPosts();
@@ -984,6 +985,23 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   });
 
   function filterPosts(){var portal=articleEl.querySelector('.news-portal');if(!portal)return;var search=portal.querySelector('[data-post-search]').value.trim().toLowerCase(),topic=portal.querySelector('[data-post-topic]').value,count=0;portal.querySelectorAll('.news-filter-item').forEach(function(item){item.hidden=!!((search&&!item.dataset.search.includes(search))||(topic&&item.dataset.topic!==topic));if(!item.hidden)count++;});portal.querySelector('.news-result-count').textContent=count+' '+(count===1?'post':'posts');}
+  function updateArchiveSection(hash){
+    var archive=articleEl.querySelector('.author-archive');
+    if(!archive)return;
+    var fragment=hash || location.hash;
+    var posts=fragment==='#chapter-postscripts' || /^#chapter-\d+$/.test(fragment);
+    archive.querySelector('#standalone-essays').hidden=posts;
+    archive.querySelector('#chapter-postscripts').hidden=!posts;
+    archive.querySelectorAll('.archive-sections a').forEach(function(link){
+      if(link.getAttribute('href')===(posts?'#chapter-postscripts':'#standalone-essays')) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange',function(){updateArchiveSection();});
+  articleEl.addEventListener('click',function(e){
+    var link=e.target.closest('.archive-sections a');
+    if(link)updateArchiveSection(link.getAttribute('href'));
+  });
   articleEl.addEventListener('click',function(e){var button=e.target.closest('[data-writing-language]');if(!button)return;var card=button.closest('.archive-essay-card'),english=card.querySelector('[data-writing-text="en"]'),chinese=card.querySelector('[data-writing-text="zh"]'),showChinese=chinese.hidden;english.hidden=showChinese;chinese.hidden=!showChinese;button.setAttribute('aria-pressed',String(showChinese));button.setAttribute('aria-label',showChinese?'Switch to English':'Switch to Chinese');button.querySelector('.archive-language-label').textContent=showChinese?'English':'中文';});
   articleEl.addEventListener('input',function(e){if(e.target.matches('[data-post-search]'))filterPosts()});
   articleEl.addEventListener('change',function(e){if(e.target.matches('[data-post-topic]'))filterPosts()});
