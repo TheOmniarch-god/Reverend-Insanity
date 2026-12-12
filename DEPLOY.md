@@ -162,3 +162,37 @@ Social platforms (Discord, X/Twitter, WhatsApp, iMessage, etc.) fetch and
 cache a link's preview image once on their own servers; they have no way to
 detect a viewer's device theme, so a single design is used for every card
 rather than separate light/dark variants.
+
+## Manual staging if private GitHub Actions cannot run
+
+The Pages source is a **separate public repository**. Its previous branch-based
+Pages deployments have succeeded independently of the private publishing job,
+although GitHub billing or service restrictions can still prevent a future Pages
+build. This fallback does not alter billing, credentials, DNS or Pages settings.
+It requires an authorised person with both repositories locally checked out.
+
+1. In a trusted local checkout of this source, install Node.js 22, Python 3,
+   Pillow (`python3 -m pip install Pillow==13.0.0`) and community dependencies
+   (`npm ci --prefix community --no-audit --no-fund`). Check out the desired
+   source revision. Do not put credentials in the repository or in chat.
+2. Separately obtain a **clean** local checkout of the public repository,
+   `TheOmniarch-god/TheOmniarch-god.github.io`, already on `main` and up to date.
+3. From this source checkout, run:
+
+   ```sh
+   python3 scripts/stage-pages-manually.py /path/to/public-pages-checkout
+   ```
+
+   The script checks the destination, rebuilds the allowlisted public export with
+   its custom domain, runs the normal checks, and copies it into the public
+   checkout. It does **not** commit, push, switch branches or remove existing
+   files. It refuses a dirty checkout and symlinks. Existing destination-only
+   files, including previews, are deliberately retained, so removals must be
+   reviewed and handled separately; this is not an exact `rsync --delete` mirror.
+4. Review `git status` and `git diff` in the public checkout, especially CNAME,
+   then an authorised owner can commit and publish those reviewed changes through
+   their usual GitHub process. Verify the separate Pages build and the live site.
+   A successful staging operation alone does **not** mean the site is live.
+
+This is an operational fallback, not a guarantee that GitHub will accept or
+complete a Pages deployment while the account has a billing or service issue.
