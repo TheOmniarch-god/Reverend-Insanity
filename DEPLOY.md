@@ -196,3 +196,22 @@ It requires an authorised person with both repositories locally checked out.
 
 This is an operational fallback, not a guarantee that GitHub will accept or
 complete a Pages deployment while the account has a billing or service issue.
+
+### Manual public-runner fallback
+
+`scripts/public-backup-publisher.yml` is a template for the **public** Pages
+repository's `.github/workflows/` directory, not an active source-repo workflow.
+It is manual-only and needs two separately scoped public-repository Actions secrets:
+`PRIVATE_SOURCE_READ_TOKEN` (private source, Contents read-only) and
+`PUBLIC_PAGES_WRITE_TOKEN` (public Pages repository, Contents read/write). Never
+put either token in chat, logs, source code, or artifacts. Review who can edit
+public workflows or run them before granting them access to a private repository.
+Only the source's trusted `main` is built; no pull-request code or arbitrary ref.
+The checked export is copied without deletions; public-only files, previews, and
+`.github` are preserved. This is not an exact mirror; review obsolete public
+files separately. The push is non-force and fails if public `main` moved.
+The regular publisher likewise preserves `.github`, so backup workflows survive
+when private Actions resume. Do not run both publishers simultaneously. Confirm
+the separate Pages deployment and live site after a backup run. GitHub may still
+block the public job or token-backed push; a successful dry run does not prove a
+publish succeeded. Rotate tokens and revoke them when no longer needed.

@@ -32,6 +32,13 @@ with TemporaryDirectory() as tmp:
     except ValueError:
         pass
     (export / 'previews').rmdir()
+    (export / '.github').mkdir()
+    try:
+        module.copy_export(export, target)
+        raise AssertionError('workflow directory accepted in export')
+    except ValueError:
+        pass
+    (export / '.github').rmdir()
     (export / 'js' / 'bad').symlink_to('/etc/passwd')
     try:
         module.copy_export(export, target)
