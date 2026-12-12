@@ -107,7 +107,7 @@ html[data-reader-theme="night"] #reader-comments{--community-outline:#554b3d;--c
 @media(max-width:750px){.book-opening{min-height:calc(100svh - 62px);padding:1.25rem;gap:1rem}.opening-edition{margin:0 0 .75rem}.book-opening h1{font-size:clamp(3rem,10vw,4.5rem)}.opening-bottom{margin-top:1.25rem}.book-opening .book-cover img{max-height:calc(100svh - 170px)}}
 
 /* Author postscripts are separate from the translated story. */
-.reader-postscript{max-width:var(--reader-width);margin:0 auto 3rem;padding:1.5rem;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink)}
+.reader-postscript{max-width:var(--reader-width);margin:0 auto 3rem;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink)}
 .reader-postscript[hidden]{display:none}.reader-postscript h2{margin:0 0 .4rem;font:600 1.6rem/1.2 'Cormorant Garamond',Georgia,serif}.postscript-label,.postscript-attribution{font:600 .7rem/1.6 'Poppins',sans-serif;color:var(--muted)}.postscript-label{margin:0 0 1rem}.postscript-text{font:400 var(--reader-size)/var(--reader-leading) var(--reader-font);white-space:pre-line}.reader-postscript a{color:var(--accent);font-size:.75rem}
 
 /* The Reader has its own theme attribute; wiki light-theme rules must not
@@ -115,3 +115,5 @@ html[data-reader-theme="night"] #reader-comments{--community-outline:#554b3d;--c
 html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-community-button:any-link,
 html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-community-button:hover,
 html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-community-button:focus-visible{background:var(--accent);border-color:var(--accent);color:#17120b!important}
+
+.reader-postscript summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.2rem;color:var(--accent);font:600 .8rem/1.5 Poppins,sans-serif}.reader-postscript summary::-webkit-details-marker{display:none}.reader-postscript summary::after{content:'+';font-size:1.2rem}.reader-postscript details[open] summary::after{content:'−'}.reader-postscript summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.postscript-content{padding:.2rem 1.2rem 1.3rem}

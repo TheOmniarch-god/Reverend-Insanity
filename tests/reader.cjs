@@ -127,8 +127,8 @@ assert.equal(open('?chapter=5').document.getElementById('chapter-number').textCo
 assert.equal(open('?chapter=999').document.getElementById('chapter-number').textContent,'01');
 console.log('PASS: thirteen sourced chapters, navigation, reader settings and fallback');
 
-for(const n of [1,2,6,10]){const d=open('chapter-'+n+'/').document;assert.equal(d.getElementById('author-postscript').hidden,false);assert.equal(d.querySelector('#author-postscript a').getAttribute('href'),'/wiki/authors-archive/#chapter-'+n);assert(d.querySelector('#author-postscript').textContent.includes('Gu Zhen Ren'));}
-assert(open('chapter-2/').document.getElementById('author-postscript').textContent.includes('Abbreviated'));
-assert(open('chapter-10/').document.getElementById('author-postscript').textContent.includes('Condensed'));
+for(const n of [1,2,6,10]){const d=open('chapter-'+n+'/').document;assert.equal(d.getElementById('author-postscript').hidden,false);assert.equal(d.querySelector('#author-postscript a').getAttribute('href'),'/wiki/authors-archive/#chapter-'+n);assert(d.querySelector('#author-postscript').textContent.includes('Gu Zhen Ren'));const details=d.querySelector('#author-postscript details');assert(details&&!details.open);assert.match(details.querySelector('summary').textContent,/Show author’s postscript/);details.open=true;assert(details.open);}
+assert(open('chapter-2/').document.getElementById('author-postscript').textContent.includes('subscription verification'));
+assert(open('chapter-10/').document.getElementById('author-postscript').textContent.includes('粉絲789'));
 assert.equal(open('chapter-13/').document.getElementById('author-postscript').hidden,true);
 assert.equal(open('preface/').document.getElementById('author-postscript').hidden,true);
