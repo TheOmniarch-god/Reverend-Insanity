@@ -52,7 +52,7 @@ def copy_export(export: Path, destination: Path) -> None:
     files = list(export.rglob('*'))
     for source in files:
         rel = source.relative_to(export)
-        if rel.parts[0] in ('.git', 'previews'):
+        if rel.parts[0] in ('.git', '.github', 'previews'):
             raise ValueError(f'Unexpected protected export path: {rel}')
         target = destination / rel
         if source.is_symlink() or any(p.is_symlink() for p in (target, *target.parents) if p != destination.parent):

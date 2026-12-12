@@ -80,7 +80,7 @@ jobs:
           test "$(cat source/dist/CNAME)" = "reverendinsanity.com.ng"
           # Retire only the gallery preview; preserve unrelated preview folders.
           rm -rf public-site/previews/gallery
-          rsync -a --delete --exclude='.git/' --exclude='/previews/' source/dist/ public-site/
+          rsync -a --delete --exclude='.git/' --exclude='/.github/' --exclude='/previews/' source/dist/ public-site/
           cd public-site
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

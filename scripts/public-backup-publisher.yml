@@ -1,0 +1,95 @@
+# Install this file in the public Pages repository's .github/workflows folder.
+# Manual fallback only. Never use an untrusted source ref or pull request.
+name: Publish website backup
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: backup-website-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read private source
+        env:
+          SOURCE_TOKEN: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$SOURCE_TOKEN" ]; then
+            echo 'PRIVATE_SOURCE_READ_TOKEN is not configured.'
+            exit 1
+          fi
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$SOURCE_TOKEN" | base64 -w0)"
+          if ! git clone --quiet --depth 1 --single-branch --branch main https://github.com/TheOmniarch-god/Reverend-Insanity.git source > "$RUNNER_TEMP/clone.log" 2>&1; then
+            echo 'Private checkout failed. Check token access and expiry.'
+            exit 1
+          fi
+          unset SOURCE_TOKEN GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          echo 'Private checkout succeeded.'
+      - name: Build and validate export
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          # This public job does not print potentially private source diagnostics.
+          if ! (
+            npm ci --prefix community --no-audit --no-fund
+            node scripts/generate-community-article-pages.cjs --check
+            node scripts/check-community-bundle.cjs
+            python3 -m pip install --quiet 'Pillow==13.0.0'
+            node scripts/export-pages.cjs --custom-domain
+            python3 scripts/check-pages.py
+            python3 tests/share-cards.py
+            node tests/catalogue.cjs
+            test "$(cat dist/CNAME)" = 'reverendinsanity.com.ng'
+          ) > "$RUNNER_TEMP/private-export.log" 2>&1; then
+            echo 'Export or validation failed; nothing was published.'
+            exit 1
+          fi
+          echo 'Export and checks passed.'
+      - name: Publish checked export
+        env:
+          PUBLIC_TOKEN: ${{ secrets.PUBLIC_PAGES_WRITE_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$PUBLIC_TOKEN" ]; then
+            echo 'PUBLIC_PAGES_WRITE_TOKEN is not configured; nothing was published.'
+            exit 1
+          fi
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUBLIC_TOKEN" | base64 -w0)"
+          if ! git clone --quiet --depth 1 --single-branch --branch main https://github.com/TheOmniarch-god/TheOmniarch-god.github.io.git public-site > "$RUNNER_TEMP/public-clone.log" 2>&1; then
+            echo 'Public checkout failed; nothing was published.'
+            exit 1
+          fi
+          test "$(cat source/dist/CNAME)" = 'reverendinsanity.com.ng'
+          test "$(cat public-site/CNAME)" = 'reverendinsanity.com.ng'
+          # Copy only the checked export, without deleting public-only files.
+          # Never modify the public workflows, Git metadata, or previews.
+          rsync -a --exclude='.git/' --exclude='/.github/' --exclude='/previews/' source/dist/ public-site/
+          cd public-site
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          if git diff --cached --quiet; then
+            echo 'Public website is already up to date.'
+            exit 0
+          fi
+          git commit -q -m 'Publish checked website export'
+          if ! git push --quiet origin HEAD:main > "$RUNNER_TEMP/public-push.log" 2>&1; then
+            echo 'Push failed; public main was not updated by this run. Check token permissions or concurrent changes.'
+            exit 1
+          fi
+          unset PUBLIC_TOKEN GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          echo 'Checked export pushed. Verify the separate GitHub Pages deployment.'
