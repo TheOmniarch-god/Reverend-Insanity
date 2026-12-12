@@ -1,7 +1,7 @@
 {"decision": "import", "id": "art-1957f1f7211d4124", "driveId": "1cPDN2KezVfx3EeVb8ZLl9dYdIgJiWq2p", "title": "Giant Sun's Will", "categories": ["characters"], "dimensions": [2944, 3924], "provisionalTitle": true}
 {"decision": "import", "id": "art-ce41e09d3485cc97", "driveId": "1kFwtQqtc3dW52rqsFMxF5QHurSdfVzfp", "title": "Chang Shan Yin Comic Page (Arabic captions)", "categories": ["characters"], "dimensions": [1072, 1840], "provisionalTitle": true}
-{"decision": "import", "id": "art-6598d9877a1bb3f8", "driveId": "1uAsa_fmscFCTDW58y41DG5p7afDZB1B5", "title": "The Countless Self (fist)", "categories": ["characters"], "dimensions": [1224, 688], "provisionalTitle": true}
-{"decision": "import", "id": "art-5aba4d0196b09ce2", "driveId": "1wIU9ieamHyYiq8yLOX3tlCQ9L3WfSEt3", "title": "The Countless Self (silhouettes)", "categories": ["scenes"], "dimensions": [1224, 684], "provisionalTitle": true}
+{"decision": "import", "id": "art-6598d9877a1bb3f8", "driveId": "1uAsa_fmscFCTDW58y41DG5p7afDZB1B5", "title": "Myriad Self (fist)", "categories": ["characters"], "dimensions": [1224, 688], "provisionalTitle": true}
+{"decision": "import", "id": "art-5aba4d0196b09ce2", "driveId": "1wIU9ieamHyYiq8yLOX3tlCQ9L3WfSEt3", "title": "Myriad Self (silhouettes)", "categories": ["scenes"], "dimensions": [1224, 684], "provisionalTitle": true}
 {"decision": "duplicate", "driveId": "16JCa1hoXtYYeqie6ln3AcJGQROgRkrAQ", "matchesRecord": "art-96c9eb8acedf732e"}
 {"decision": "duplicate", "driveId": "16fPGqYN9xAt-ON3G5O0aFiUsozEkY9j2", "matchesRecord": "art-51c8eed46d05fad4"}
 {"decision": "duplicate", "driveId": "1CfUHXJ5gudQbb-5WMoqribD7IEUXVqwS", "matchesRecord": "art-a48f23edaf94ae15"}
