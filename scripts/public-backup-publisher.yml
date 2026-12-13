@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -35,8 +36,17 @@ jobs:
           fi
           unset SOURCE_TOKEN GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
           echo 'Private checkout succeeded.'
+      # Cache only generated public share cards; never the private checkout.
+      # The exact key covers every potential image/font/metadata input and Pillow version.
+      - name: Cache artwork share cards
+        uses: actions/cache@v4
+        with:
+          path: source/.pages-share-cache
+          key: share-cards-v1-pillow13-${{ runner.os }}-${{ hashFiles('source/scripts/build-share-cards.py', 'source/scripts/share-card-cache.cjs', 'source/scripts/assets/fonts/**', 'source/research/art/catalogue.json', 'source/assets/**') }}
       - name: Build and validate export
         working-directory: source
+        env:
+          PAGES_SHARE_CACHE: '1'
         shell: bash
         run: |
           set -euo pipefail

@@ -73,14 +73,28 @@ fs.mkdirSync(out, {recursive: true});
 // skipped by that script; see its own header comment for why, and the
 // og:image fallback for those routes below.
 const shareCardDir = path.join(out, 'assets', 'share');
-try {
-  execFileSync('python3', [
-    path.join(root, 'scripts', 'build-share-cards.py'),
-    '--catalogue', path.join(root, 'research/art/catalogue.json'),
-    '--out', shareCardDir
-  ], {stdio: 'inherit'});
-} catch (e) {
-  throw new Error('Share-card generation failed. Is Pillow installed? Run: pip install Pillow\n' + e.message);
+const shareCache = path.join(root, '.pages-share-cache');
+const useShareCache = process.env.PAGES_SHARE_CACHE === '1';
+const cacheHelpers = require('./share-card-cache.cjs');
+const cacheCatalogue = JSON.parse(fs.readFileSync(path.join(root, 'research/art/catalogue.json'), 'utf8'));
+if (useShareCache && cacheHelpers.validCache(root, shareCache, cacheCatalogue)) {
+  fs.mkdirSync(path.dirname(shareCardDir), {recursive: true});
+  fs.cpSync(shareCache, shareCardDir, {recursive: true});
+  console.log('Reused validated artwork share cards from the exact-key CI cache.');
+} else {
+  try {
+    execFileSync('python3', [
+      path.join(root, 'scripts', 'build-share-cards.py'),
+      '--catalogue', path.join(root, 'research/art/catalogue.json'),
+      '--out', shareCardDir
+    ], {stdio: 'inherit'});
+  } catch (e) {
+    throw new Error('Share-card generation failed. Is Pillow installed? Run: pip install Pillow\n' + e.message);
+  }
+  if (useShareCache && cacheHelpers.validCache(root, shareCardDir, cacheCatalogue)) {
+    fs.rmSync(shareCache, {recursive: true, force: true});
+    fs.cpSync(shareCardDir, shareCache, {recursive: true});
+  }
 }
 const galleryFileById = {};
 for (const file of context.window.GZR_GALLERY.files) galleryFileById[file.id] = file;

@@ -19,3 +19,6 @@ research/art/manifest/drive-stage/
 
 # Local synthetic community database (never store real users here)
 .local-community.sqlite*
+
+# Public share-card build cache (reproducible, not source)
+.pages-share-cache/
