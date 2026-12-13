@@ -215,3 +215,5 @@ when private Actions resume. Do not run both publishers simultaneously. Confirm
 the separate Pages deployment and live site after a backup run. GitHub may still
 block the public job or token-backed push; a successful dry run does not prove a
 publish succeeded. Rotate tokens and revoke them when no longer needed.
+
+The manual backup workflow template optionally caches only generated **public** artwork share cards. Its exact key includes the artwork assets, catalogue, fonts, builder and pinned Pillow version; a missing or incomplete cache triggers a full rebuild. It does not cache private source. The first run after installing the updated public workflow fills the cache; later unchanged-artwork runs can reuse it. The public workflow must be dispatched from its trusted `main` branch. Normal validation and Pages deployment still run, and cache storage/eviction follows GitHub's applicable limits.
