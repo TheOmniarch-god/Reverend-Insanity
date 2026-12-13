@@ -220,13 +220,12 @@
   .dir-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 2.25rem}
   @media(max-width:760px){.dir-grid{grid-template-columns:1fr}}
   /* No more hairline rules boxing every row in: each heading carries its own
-     small accent mark and a short underline sized to the words themselves,
+     short underline sized to the words themselves,
      the same quiet language the rest of the homepage's new sections use. */
   .dir-sec{margin-top:1.5rem;padding-top:0}
   .dir-sec:nth-child(-n+2){margin-top:0}
   @media(max-width:760px){.dir-sec:nth-child(2){margin-top:1.5rem}}
   .dir-sec h3{margin:0 0 0.65rem;display:inline-flex;align-items:baseline;gap:0.55rem;padding-bottom:0.45rem;border-bottom:2px solid var(--tg-color-progressive);font-family:'Cormorant Garamond',Georgia,var(--tg-font-family-heading);font-size:1.18rem;font-weight:700;letter-spacing:0.01em;color:var(--tg-color-emphasized);white-space:nowrap}
-  .dir-sec h3::before{content:"";width:0.4rem;height:0.4rem;flex:none;background:var(--tg-color-progressive);transform:rotate(45deg)}
   .dir-sec p{margin:0;font-size:var(--tg-font-size-small);line-height:1.75}
 
   .meta-card{margin-top:1.5rem}

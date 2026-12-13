@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('css/main.css','utf8'),app=fs.readFileSync('js/app.js','utf8');
+const doc=new JSDOM(html).window.document,dir=doc.querySelector('#discover .dir-grid');
+assert(dir);assert.equal(dir.querySelectorAll('a[href^="/wiki/chapter-"]').length,0);
+const volume=dir.querySelectorAll('a[href="/wiki/volume-1/"]');assert.equal(volume.length,1);assert(volume[0].textContent.includes('Demonic Nature Never Changes'));
+assert(!dir.querySelector('#dir-chapters-list'));assert(!app.includes('dir-chapters-list'));
+assert(!/\.dir-sec\s+h3::before\s*\{/.test(css));
+assert(doc.querySelector('.home-chapter-list a[href="/wiki/chapter-1"]'));assert(doc.querySelector('a[href="/reader/"]'));
+console.log('PASS: concise Discover volume link, no decorative diamonds, chapter navigation retained');
