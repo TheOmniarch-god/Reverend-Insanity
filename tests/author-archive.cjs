@@ -26,7 +26,7 @@ for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272'])
  assert(en.textContent.length>100&&zh.textContent.length>100);assert(!en.hidden&&zh.hidden);
  card.querySelector('[data-archive-copy]').click();assert(text.includes(en.querySelector('p').textContent));
  toggle.click();assert(en.hidden&&!zh.hidden);card.querySelector('[data-archive-copy]').click();assert(text.includes(zh.querySelector('p').textContent));
- if(id==='326'){assert(card.querySelector('.archive-compiler-note').textContent.includes('Eight Honours and Eight Disgraces'));assert(card.querySelector('.archive-commentary-jump a'));assert(!text.includes('Compiler’s commentary'));}
+ if(id==='326'){assert(card.querySelector('.archive-compiler-note').textContent.includes('Eight Honours and Eight Disgraces'));assert(!card.querySelector('.archive-commentary-jump'));assert(en.compareDocumentPosition(card.querySelector('.archive-compiler-note')) & page.window.Node.DOCUMENT_POSITION_FOLLOWING);assert(!text.includes('Compiler’s commentary'));}
  if(id==='1318')assert(card.querySelector('.archive-source-details').textContent.includes('2016-07-02 03:51:00'));
  if(id==='1403')assert(en.textContent.includes('character verses'));
  page.window.close();
