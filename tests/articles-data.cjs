@@ -1,8 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c={window:{OMNIARCH_ARTICLES:{}}};vm.runInNewContext(fs.readFileSync('js/news-data.js','utf8'),c);
 const all=c.window.OMNIARCH_NEWS;
-assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-mythbusting-gu-zhen-ren-rumors','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book']);
-assert.equal(all.length,7,'the cover refresh covers all seven published posts');
+assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-apology-eight-honours','articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-mythbusting-gu-zhen-ren-rumors','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book']);
+assert.equal(all.length,8,'all eight published posts are present');
 for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);assert(n.sources.length,n.slug+' has sources');assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');}
 
 // Read the dimensions from the actual WebP container instead of trusting only
@@ -66,4 +66,4 @@ for(const n of all){
   assert(cat && typeof cat==='string', n.slug+' resolves to a non-empty category');
 }
 
-console.log('PASS: all seven current articles are sourced, ordered/grouped, and backed by verified 4K WebPs plus 2K card thumbnails');
+console.log('PASS: all current articles are sourced, ordered/grouped, and backed by verified 4K WebPs plus 2K card thumbnails');
