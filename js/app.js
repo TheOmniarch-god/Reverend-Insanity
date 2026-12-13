@@ -241,11 +241,6 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var typeset = S.chapters.length;
   var stats = document.getElementById('browse-stats');
   if(stats) stats.textContent = typeset+' chapters typeset of '+fmt(S.total)+' · '+S.parables+' parables of Ren Zu in the companion scripture';
-  var list = document.getElementById('dir-chapters-list');
-  if(list){
-    list.innerHTML = S.chapters.map(function(c){ return '<a href="/wiki/chapter-'+c.n+'">'+c.n+' · '+esc(c.title)+'</a>'; }).join(' · ')
-      + ' (<i><b><a href="/wiki/chapters">'+fmt(S.total-typeset)+' chapters to go, Chapter '+S.atBench+' at the bench</a></b></i>)';
-  }
 
   /* ---- wiki router ---- */
   /* One skip link, two mutually exclusive views: it must point at whichever one
