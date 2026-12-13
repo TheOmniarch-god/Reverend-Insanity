@@ -414,15 +414,15 @@ window.OMNIARCH_NEWS = [
 ,
   {
     "slug": "articles-apology-eight-honours",
-    "category": "Author Updates",
-    "title": "The Apology and the Eight Honours",
-    "spoiler": "Contains spoilers and discussion of violence in Volume 2, Chapter 27.",
+    "category": "Publishing History",
+    "title": "The Eight Honours and Eight Disgraces",
+    "spoiler": "The final section discusses violence in Volume 2, Chapter 27.",
     "author": "The Omniarch",
-    "dek": "A statement after a disturbing chapter invokes a familiar public moral code. What does the text actually say, and what can its language tell us?",
+    "dek": "The history, public campaign and contested meaning of China’s eight moral pairings, and why they appear in Gu Zhen Ren’s public statement.",
     "date": "2026-11-15",
     "dateLabel": "November 15, 2026",
     "tags": [
-      "Author Updates",
+      "History",
       "Publishing History",
       "Analysis"
     ],
@@ -432,41 +432,60 @@ window.OMNIARCH_NEWS = [
       3840,
       2160
     ],
-    "coverCredit": "Editorial illustration created for this article; not a photograph of the original statement.",
-    "coverCaption": "An apology, a moral code, and the distance between a text and its author’s intentions.",
-    "excerpt": "After a controversial chapter, Gu Zhen Ren apologised and reproduced the Eight Honours and Eight Disgraces. The statement invites more than one reading—but its limits matter too.",
+    "coverCredit": "Editorial illustration created for this article; not a historical photograph.",
+    "coverCaption": "A public moral code and its unexpected appearance in an author’s statement.",
+    "excerpt": "A closer look at the 2006 moral campaign, its public presence and its appearance in a statement by Gu Zhen Ren.",
     "body": [
-      "<p>In a statement preserved by <a href=\"https://tw.hjwzw.com/Book/Read/32808,6827762\" target=\"_blank\" rel=\"noopener noreferrer\">Golden House</a>, Gu Zhen Ren apologises for an “inappropriate” passage in Volume 2, Chapter 27. He says editors had corrected him, acknowledges an adverse effect on readers and society, and reports that Chapters 27, 28, 32 and 34 had been revised on Qidian. The statement then makes an unexpected turn: it reproduces a public moral code before asking older readers to let the book endure as a witness to freedom of speech.</p>",
-      "<p>The statement is available in English and Chinese in the <a href=\"/wiki/author-writing-326/\">Author’s Archive</a>. This article distinguishes what that text says from what can only be inferred about its tone and circumstances.</p>",
-      "<h3>The chapter behind the apology</h3>",
-      "<p>In the <a href=\"https://tw.hjwzw.com/Book/Read/32808,6691610\" target=\"_blank\" rel=\"noopener noreferrer\">Golden House copy of Volume 2, Chapter 27</a>, Fang Yuan sacrifices the Bai clan siblings Bai Sheng and Bai Hua in a fire while he and Bai Ning Bing attempt to refine Bone Flesh Unity Gu. The scene is violent and involves children. The apology names the chapter but does not identify a particular sentence or describe the full editorial discussion. It says the description was exaggerated to portray a demon’s cruelty and had provoked misunderstanding and opposition among some readers.</p>",
-      "<h3>A public code inside a private apology</h3>",
-      "<p>The eight paired lines are the <strong>Eight Honours and Eight Disgraces</strong> (八榮八恥), also known as the Socialist Concept of Honour and Disgrace. They contrast patriotism with harming the country, service with betrayal, science with ignorance, diligence with indolence, mutual aid with self-interest at others’ expense, honesty with sacrificing integrity for profit, lawfulness with lawbreaking, and hard struggle with extravagance.</p>",
-      "<p>Hu Jintao put forward the code on 4 March 2006. Contemporary coverage described a campaign to promote it widely, including through education; a <a href=\"https://www.theguardian.com/guardianweekly/story/0,,1742975,00.html\" target=\"_blank\" rel=\"noopener noreferrer\">Guardian report</a> and a <a href=\"https://www.hoover.org/sites/default/files/research/docs/clm20am.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Hoover Institution analysis</a> place it in the public language of the “harmonious society.” The Chinese wording in the statement follows the eight familiar pairings. The English in our archive is a translation of the statement, not a claim that its English wording is an official translation.</p>",
-      "<p>That context matters. The passage does not simply say the author wants readers to be good to one another: it adopts a recognisable set of state-promoted formulations, immediately after acknowledging editorial correction. The contrast is striking in an apology for a novel about a protagonist prepared to sacrifice others for his own goals. The text makes the contrast visible; it does not tell us, on its own, exactly how the author expected every reader to hear it.</p>",
-      "<h3>Compliance, irony—or both?</h3>",
-      "<p>One reading is that the statement uses conspicuously orthodox language to satisfy the situation while letting readers notice the distance between the code and the novel. The concluding appeal to let the book survive as proof of online freedom of speech can reinforce that ironic reading. Another possibility is that the apology, warnings and defence of fiction express sincere concerns as well. Those readings are not mutually exclusive.</p>",
-      "<p>What we can establish is narrower: the author’s statement invokes editorial guidance, reports revisions and reproduces the eight maxims. We have not found the editors’ instructions or an authorial explanation establishing that the passage was a deliberate parody, nor evidence that a government official ordered this particular apology. Calling the entire statement a joke—or treating it as a transcript of an official order—would go beyond the available evidence.</p>",
-      "<h3>The versions we can and cannot compare</h3>",
-      "<p>The statement says Qidian revised four sections. The surviving Golden House copy of Chapter 27 still contains the violent episode, but its presence there does not by itself establish when the mirror captured it, that it is a complete original, or exactly what Qidian changed. Without dated, authoritative versions from before and after the reported edits, the full extent and timing of the changes remain open.</p>",
-      "<p>The statement also draws a distinction between depicting a demon and endorsing evil. Its four age brackets ask younger readers to avoid or approach the book cautiously, while asking older readers to read tolerantly. These warnings coexist with its final defence of the book’s continued existence. Whether read as careful self-defence, irony, or a mixture, the apology shows an author negotiating the reception of a deliberately dark protagonist in public.</p>"
+      "<p>The <strong>Eight Honours and Eight Disgraces</strong> (八榮八恥, <em>ba rong ba chi</em>) were a set of paired moral instructions promoted across China in 2006. Each contrasts conduct presented as honourable with its supposed opposite. The campaign reached schools, workplaces and public spaces, forming part of a larger official effort to define the values of a “harmonious society.”</p>",
+      "<p>Years later, Gu Zhen Ren reproduced the eight pairs in a public statement apologising for a controversial chapter of <em>Reverend Insanity</em>. To understand why those lines are recognisable, it helps to look at the campaign in its own right before considering the novel.</p>",
+      "<h3>Who introduced the idea?</h3>",
+      "<figure class=\"news-history-image news-history-portrait\"><img src=\"/assets/inline/hu-jintao-2011-roberto-stuckert-filho.jpg\" width=\"500\" height=\"638\" loading=\"lazy\" alt=\"Hu Jintao in Beijing in 2011\"><figcaption>Hu Jintao in Beijing, 2011. Photograph by Roberto Stuckert Filho / Presidência da República, via <a href=\"https://commons.wikimedia.org/wiki/File:Chinese_President_Hu_Jintao_in_2011.jpg\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>. Resized from the original; the photograph is not from the 2006 speech.</figcaption></figure>",
+      "<p>On 4 March 2006, Hu Jintao, then China’s president and Communist Party general secretary, set out eight standards of honour and disgrace during a meeting with delegates to the Chinese People’s Political Consultative Conference. Political scientist Alice Miller describes them as a foundation for civic ethics within the leadership’s wider programme for a socialist harmonious society. They were formally promoted as the <em>socialist concept of honour and disgrace</em>. <a href=\"https://www.hoover.org/sites/default/files/research/docs/clm20am.pdf\">[1]</a></p>",
+      "<p>The campaign responded to official concern about social trust, corruption and the uneven consequences of rapid economic change. Its language joined familiar ethical appeals, such as honesty and mutual help, to explicitly political expectations, including patriotism, service to the people, and obedience to law and discipline. Its eight pairings were designed to be short and memorable, not to resolve the practical question of who decides what counts as a violation.</p>",
+      "<h3>The eight pairs</h3>",
+      "<p>The following is a concise English rendering of the eight principles. English versions differ: the official Xinhua summary, for example, renders the science pairing as “follow science; discard superstition,” while other translations contrast science with ignorance. <a href=\"https://web.archive.org/web/20080303120342/http:/news3.xinhuanet.com/english/2006-10/18/content_5220576.htm\">[2]</a></p>",
+      "<ol class=\"news-principles\"><li><strong>Love the country;</strong> do not harm it.</li><li><strong>Serve the people;</strong> do not turn away from them.</li><li><strong>Uphold science;</strong> reject ignorance.</li><li><strong>Work diligently;</strong> do not be idle and averse to work.</li><li><strong>Unite and help one another;</strong> do not profit at others’ expense.</li><li><strong>Be honest and trustworthy;</strong> do not sacrifice integrity for profit.</li><li><strong>Observe law and discipline;</strong> do not break them.</li><li><strong>Work hard and live plainly;</strong> do not indulge in extravagance.</li></ol>",
+      "<p>The Chinese uses the repeated construction 以…為榮, 以…為恥: treating one thing as honour and its opposite as disgrace. The parallel wording makes the list suitable for recitation. The campaign’s English name is also translated as “Eight Honours and Eight Shames”; the differing words do not indicate a different set of principles.</p>",
+      "<h3>From political slogan to everyday surroundings</h3>",
+      "<figure class=\"news-history-image\"><img src=\"/assets/inline/eight-honours-haikou-school-banner.jpg\" width=\"1600\" height=\"1200\" loading=\"lazy\" alt=\"A banner displaying the eight honours and eight shames near a school in Haikou\"><figcaption>A banner bearing the principles near a school in Haikou, Hainan. The photographer dated it 18 August 2006, though the camera metadata differs. Photograph: Watashiwabakayo, public domain, via <a href=\"https://commons.wikimedia.org/wiki/File:Eight_Honors_and_Eight_Shames_sign.jpeg\">Wikimedia Commons</a>.</figcaption></figure>",
+      "<p>The campaign was not confined to a single speech. In March 2006, <a href=\"https://www.irishtimes.com/news/china-combats-moral-disgraces-1.1289379\">The Irish Times</a> reported on public events in Beijing, volunteer activities and printed posters. Contemporary reporting also described the principles appearing in educational material and children’s rhymes. A photograph of a school-area banner in Haikou gives one concrete example of the slogans in the built environment, although it cannot establish how everyone there responded to them. <a href=\"https://www.koreajoongangdaily.com/opinion/observertouting-chinas-moral-minority/10594703\">[3]</a></p>",
+      "<p>By October 2006, the Communist Party had incorporated the socialist sense of honour and disgrace into its discussion of a broader socialist core value system. Xinhua reported that the system was to be integrated into education and the promotion of ethics. This was a political programme as well as a list of personal virtues: it linked individual conduct to the state’s vision of order and social harmony. <a href=\"https://web.archive.org/web/20080303120342/http:/news3.xinhuanet.com/english/2006-10/18/content_5220576.htm\">[2]</a></p>",
+      "<h3>Reception and criticism</h3>",
+      "<p>Accounts of the campaign differed. Some observers welcomed a reminder of integrity amid rapid commercialisation; others questioned whether slogans could address the incentives behind corruption or inequality. Reporting in 2006 noted public frustration with dishonest officials, while a later research discussion by Thomas Boutonnet interpreted the campaign as an attempt to discourage consumerism and respond to concerns about social stability. These are interpretations and reported reactions, not a reliable measure of what all Chinese citizens thought. <a href=\"https://www.irishtimes.com/news/china-combats-moral-disgraces-1.1289379\">[4]</a> <a href=\"https://www.wgtn.ac.nz/chinaresearchcentre/programmes-and-projects/seminars/2013/shame-on-those-who-wallow-in-luxury,-extravagance,-pleasures-and-leisure-president-hu-jintaos-crusade-against-consumerism\">[5]</a></p>",
+      "<p>Commentators have compared the maxims with older moral teaching. Miller cautions against treating the campaign as simply a restoration of Confucianism: similarities in public moral instruction do not erase differences in political setting and content. The list is best understood as a 2006 Communist Party initiative drawing on a longer history of organised moral campaigns. <a href=\"https://www.hoover.org/sites/default/files/research/docs/clm20am.pdf\">[1]</a></p>",
+      "<h3>Why the code appears in Gu Zhen Ren’s statement</h3>",
+      "<p>In the <a href=\"https://tw.hjwzw.com/Book/Read/32808,6827762\">public statement preserved by Golden House</a>, Gu Zhen Ren apologises for an “inappropriate” passage in Volume 2, Chapter 27, says editors corrected him, and reports revisions to Chapters 27, 28, 32 and 34 on Qidian. He reproduces the eight principles, discusses the portrayal of evil in fiction, offers age-based warnings, and ends with an appeal for the book to endure as a witness to freedom of speech online. The <a href=\"/wiki/author-writing-326/\">full statement</a> is available in the Author’s Archive.</p>",
+      "<p>The surviving <a href=\"https://tw.hjwzw.com/Book/Read/32808,6691610\">Golden House copy of Chapter 27</a> depicts Fang Yuan sacrificing the Bai clan siblings in a fire to refine Bone Flesh Unity Gu. The statement identifies the chapter but does not specify a particular sentence or supply the editors’ instructions. The mirror’s survival does not establish when it captured the text, whether it preserves an uncensored original, or the exact changes made on Qidian.</p>",
+      "<p>The juxtaposition of a public moral code, a novel about a ruthless protagonist and an appeal to freedom of speech can invite an ironic reading. It can also be read as self-defence or an attempt to comply with editorial expectations. We have not found evidence establishing the author’s intended tone or an order from a government official to issue this particular statement. Those possibilities should not be presented as established fact.</p>"
     ],
     "sources": [
       {
-        "label": "Golden House: statement and apology (Chinese mirror)",
+        "label": "1. Alice Miller, Hoover Institution: Hu Jintao and the Sixth Plenum",
+        "url": "https://www.hoover.org/sites/default/files/research/docs/clm20am.pdf"
+      },
+      {
+        "label": "2. Xinhua: the socialist core value system, October 2006 (archived)",
+        "url": "https://web.archive.org/web/20080303120342/http:/news3.xinhuanet.com/english/2006-10/18/content_5220576.htm"
+      },
+      {
+        "label": "3. Maria Siow: Touting China’s moral minority, 2006",
+        "url": "https://www.koreajoongangdaily.com/opinion/observertouting-chinas-moral-minority/10594703"
+      },
+      {
+        "label": "4. The Irish Times: China combats moral disgraces, 2006",
+        "url": "https://www.irishtimes.com/news/china-combats-moral-disgraces-1.1289379"
+      },
+      {
+        "label": "5. Victoria University of Wellington: Thomas Boutonnet on the campaign and consumerism",
+        "url": "https://www.wgtn.ac.nz/chinaresearchcentre/programmes-and-projects/seminars/2013/shame-on-those-who-wallow-in-luxury,-extravagance,-pleasures-and-leisure-president-hu-jintaos-crusade-against-consumerism"
+      },
+      {
+        "label": "Golden House: Gu Zhen Ren’s statement (Chinese mirror)",
         "url": "https://tw.hjwzw.com/Book/Read/32808,6827762"
       },
       {
-        "label": "Golden House: Volume 2, Chapter 27 (Chinese mirror; contains graphic violence)",
+        "label": "Golden House: Volume 2, Chapter 27 (graphic violence)",
         "url": "https://tw.hjwzw.com/Book/Read/32808,6691610"
-      },
-      {
-        "label": "The Guardian: contemporary reporting on the Eight Honours",
-        "url": "https://www.theguardian.com/guardianweekly/story/0,,1742975,00.html"
-      },
-      {
-        "label": "Hoover Institution: Hu Jintao and the Sixth Plenum",
-        "url": "https://www.hoover.org/sites/default/files/research/docs/clm20am.pdf"
       }
     ],
     "related": [
@@ -475,6 +494,7 @@ window.OMNIARCH_NEWS = [
       "reverend-insanity"
     ]
   }
+
   /* Add future articles above this line, following the template at the top of this file. */
 ];
 
