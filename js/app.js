@@ -1058,7 +1058,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var a=A[slug]; if(!a) return;
     var t=(a.t||slug)+' | Gu Zhen Ren Encyclopedia | Reverend Insanity';
     document.title=t;
-    var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\s+/g,' ').slice(0,155):'';
+    var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\s+/g,' ').trim():'';if(d.length>155){var end=d.lastIndexOf('. ',155),cut=d.lastIndexOf(' ',152);d=end>=70?d.slice(0,end+1):d.slice(0,cut>0?cut:152).trimEnd()+'…';}
     var m=document.querySelector('meta[name="description"]'); if(m&&d) m.setAttribute('content',d);
     var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',t);
     var c=document.querySelector('link[rel="canonical"]');
@@ -1105,7 +1105,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       }
     }
     document.title=BASE_TITLE;
-    var homeCanonical=document.querySelector('link[rel="canonical"]');if(homeCanonical)homeCanonical.setAttribute('href','https://www.reverendinsanity.com.ng/mainpage/');
+    var homeCanonical=document.querySelector('link[rel="canonical"]');if(homeCanonical)homeCanonical.setAttribute('href','https://www.reverendinsanity.com.ng/');
     document.getElementById('profile-panel').hidden=true; wikiView.classList.remove('is-account');
     mainView.hidden = false; wikiView.hidden = true; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(mainView);
     window.dispatchEvent(new Event('resize'));

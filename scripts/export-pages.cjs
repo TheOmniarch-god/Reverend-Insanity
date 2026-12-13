@@ -33,19 +33,55 @@ const articles = context.window.OMNIARCH_ARTICLES;
 if (!articles || !Object.keys(articles).length) throw new Error('No article routes found');
 const SITE = 'https://www.reverendinsanity.com.ng';
 const BASE_TITLE = 'Gu Zhen Ren Encyclopedia | Reverend Insanity';
-const today = new Date().toISOString().slice(0, 10);
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+// Give crawlers and visitors without JavaScript the same article content, not
+// the unrelated home-page shell. The browser hydrates the normal interactive UI.
+function plainText(text) {
+  return String(text || '').replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, '$2');
+}
+function staticArticle(a, override) {
+  if (override) return '<p>' + esc(override.d || '') + '</p>';
+  if (a.news && Array.isArray(a.news.body)) return a.news.body.join('');
+  const paragraphs = (a.b || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('');
+  const sections = (a.sections || []).map(section => '<section><h2>' + esc(section.title) + '</h2>' +
+    (section.paragraphs || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('') + '</section>').join('');
+  const links = (a.see || []).filter(slug => articles[slug]).map(slug =>
+    '<li><a href="/wiki/' + esc(slug) + '/">' + esc(articles[slug].t || slug) + '</a></li>').join('');
+  return paragraphs + sections + (links ? '<h2>Related pages</h2><ul>' + links + '</ul>' : '');
+}
+function routeContent(shell, a, override) {
+  const start = '<div class="page" id="main-view">';
+  const end = '<!-- ================================================= ARTICLE VIEW ================================================= -->';
+  if (!shell.includes(start) || !shell.includes(end)) throw new Error('Home shell boundaries changed');
+  // Templates are inert to crawlers and no-JS visitors; restore the real home
+  // view synchronously before the app initializes so client navigation works.
+  shell = shell.replace(start, '<template id="home-template">' + start)
+    .replace(end, '</template><script>(function(){var t=document.getElementById("home-template");t.before(t.content);t.remove();})();</script>\n' + end)
+    .replace('<div class="wiki-view" id="wiki-view" hidden>', '<div class="wiki-view" id="wiki-view">')
+    .replace('<h1 id="wiki-title">Article</h1>', '<h1 id="wiki-title">' + esc(override ? override.t : a.t) + '</h1>')
+    .replace('<article class="wiki-article" id="wiki-article"></article>', '<article class="wiki-article" id="wiki-article">' + staticArticle(a, override) + '</article>');
+  return shell;
+}
 // Every route must answer for itself without JavaScript: its own <title>,
 // description and canonical in the served HTML. Until this existed, all 2,276
 // generated pages shipped the hub's title and no canonical at all, so search
 // engines saw thousands of identical documents and shared pages unfurled with
 // the wrong name. The client router still overwrites these on navigation.
+function searchDescription(value) {
+  const text = plainText(value).replace(/\s+/g, ' ').trim();
+  if (text.length <= 155) return text;
+  const sentence = text.lastIndexOf('. ', 155);
+  if (sentence >= 70) return text.slice(0, sentence + 1);
+  const cut = text.lastIndexOf(' ', 152);
+  return text.slice(0, cut > 0 ? cut : 152).trimEnd() + '…';
+}
+function privateUtility(slug) { return slug === 'signup' || slug === 'account' || /^account-(notifications|sandbox|watchlist|contributions|edit)$/.test(slug); }
 function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
   const title = esc(override ? override.t + ' | ' + BASE_TITLE : (a.t || slug) + ' | ' + BASE_TITLE);
-  const desc = esc((override && override.d) || ((a.b && a.b[0]) ? String(a.b[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, '$1').replace(/\s+/g, ' ').slice(0, 155) : '') || title);
+  const desc = esc(searchDescription((override && override.d) || (a.b && a.b[0]) || (a.t || slug)));
   const url = SITE + '/wiki/' + (override ? override.slug : slug);
   let shell = versionedShell(html)
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
@@ -54,13 +90,18 @@ function metaShell(slug, override, ogImage) {
     .replace(/(<meta property="og:description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
     .replace(/(<meta property="og:url" content=")[^"]*(")/i, (m, p, s) => p + url + s)
     .replace(/<\/head>/i, '<link rel="canonical" href="' + url + '"></head>');
+  shell = routeContent(shell, a, override);
+  if (privateUtility(slug)) shell = shell.replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
   // Artwork pages get their own framed share card (built by
   // scripts/build-share-cards.py) instead of the generic site image. Mature
   // artwork never gets one: see that script for why.
   if (ogImage) {
     shell = shell
       .replace(/(<meta property="og:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage + s)
-      .replace(/(<meta name="twitter:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage + s);
+      .replace(/(<meta name="twitter:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage + s)
+      .replace('<meta property="og:image:width" content="1024">', '<meta property="og:image:width" content="1200">')
+      .replace('<meta property="og:image:height" content="1024">', '<meta property="og:image:height" content="630">')
+      .replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">');
   }
   return shell;
 }
@@ -207,7 +248,7 @@ function versionedShell(source) {
       ? `${attr}="${url}?v=${contentVersion(url.slice(1))}"`
       : whole);
 }
-const shellHtml = versionedShell(html).replace('</head>', '<link rel="canonical" href="https://www.reverendinsanity.com.ng/mainpage/"></head>');
+const shellHtml = versionedShell(html).replace('</head>', '<link rel="canonical" href="https://www.reverendinsanity.com.ng/"></head>');
 fs.writeFileSync(path.join(out, 'index.html'), shellHtml);
 // A shareable Main Page URL; the root remains available for existing links.
 fs.mkdirSync(path.join(out, 'mainpage'), {recursive:true});
@@ -285,7 +326,7 @@ for (const slug of Object.keys(articles)) {
     fs.writeFileSync(file, text);
     pendingPages.push(slug);
   }
-  written.add(slug);
+  if (!privateUtility(slug)) written.add(slug);
 }
 // GitHub Pages has no server-side redirect rules. Give every former Images
 // address a small redirect page, so existing deep links work on direct loads
@@ -346,12 +387,11 @@ const priority = slug => slug === 'reverend-insanity' ? '1.0'
   : /^gallery/.test(slug) ? '0.5' : '0.8';
 const urls = [...written].sort().map(slug =>
   '  <url><loc>' + SITE + '/wiki/' + slug + '</loc>' +
-  '<lastmod>' + today + '</lastmod>' +
   '<priority>' + priority(slug) + '</priority></url>').join('\n');
 fs.writeFileSync(path.join(out, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  '  <url><loc>' + SITE + '/</loc><lastmod>' + today + '</lastmod><priority>1.0</priority></url>\n' +
+  '  <url><loc>' + SITE + '/</loc><priority>1.0</priority></url>\n' +
   urls + '\n</urlset>\n');
 console.log(`Exported ${Object.keys(articles).length} article routes (${generated} shells) and ${aliases} legacy Gallery redirects to dist/`);
 console.log(`Each route carries its own title, description and canonical; sitemap lists ${written.size + 1} URLs.`);
