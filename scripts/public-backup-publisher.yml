@@ -88,7 +88,23 @@ jobs:
           fi
           git commit -q -m 'Publish checked website export'
           if ! git push --quiet origin HEAD:main > "$RUNNER_TEMP/public-push.log" 2>&1; then
-            echo 'Push failed; public main was not updated by this run. Check token permissions or concurrent changes.'
+            echo 'Push failed; public main was not updated by this run.'
+            # Classify known failures without printing the raw log or credentials.
+            if grep -Eqi 'non-fast-forward|fetch first|stale info' "$RUNNER_TEMP/public-push.log"; then
+              echo 'Reason: public main changed during this run.'
+            elif grep -Eqi 'GH001|file.*exceeds.*(limit|100\.00 MB)|large files detected' "$RUNNER_TEMP/public-push.log"; then
+              echo 'Reason: GitHub rejected an oversized file.'
+            elif grep -Eqi 'pack.*(exceeds|too large)|exceeds.*2[ .]*(GB|GiB)' "$RUNNER_TEMP/public-push.log"; then
+              echo 'Reason: GitHub rejected an oversized push.'
+            elif grep -Eqi 'GH006|GH013|protected branch|branch protection' "$RUNNER_TEMP/public-push.log"; then
+              echo 'Reason: a branch protection rule rejected the push.'
+            elif grep -Eqi '403|permission|denied|authentication failed|write access' "$RUNNER_TEMP/public-push.log"; then
+              echo 'Reason: permission or authentication was rejected; check the public write token.'
+            elif grep -Eqi 'RPC failed|remote end hung up|connection|early EOF' "$RUNNER_TEMP/public-push.log"; then
+              echo 'Reason: the connection or Git transfer failed.'
+            else
+              echo 'Reason could not be classified safely; no raw log was printed.'
+            fi
             exit 1
           fi
           unset PUBLIC_TOKEN GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
