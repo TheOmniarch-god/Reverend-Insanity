@@ -16,6 +16,8 @@ const note=d.querySelector('.archive-postscript-card');note.querySelector('[data
 for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272']){
  const page=mount('/wiki/author-writing-'+id+'/'),doc=page.window.document,card=doc.querySelector('.archive-essay-card');
  assert(card && card.tagName==='ARTICLE',id);assert.equal(doc.querySelectorAll('.archive-essay-card').length,1);
+ assert(card.querySelector('[data-archive-copy]').compareDocumentPosition(card.querySelector('.archive-writing-heading')) & page.window.Node.DOCUMENT_POSITION_FOLLOWING);
+ assert(card.querySelector('.archive-writing-heading .archive-essay-type'));assert(card.querySelector('.archive-writing-heading strong'));
  assert(card.querySelector('.archive-author').textContent.includes('Author: Gu Zhen Ren'));
  assert(card.querySelector('.archive-source-details summary'),id+' source details');
  assert(card.querySelector('.archive-back')===null);
