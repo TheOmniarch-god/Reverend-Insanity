@@ -1,8 +1,10 @@
 # Install this file in the public Pages repository's .github/workflows folder.
-# Manual fallback only. Never use an untrusted source ref or pull request.
+# Manual and scheduled fallback. Never use an untrusted source ref or pull request.
 name: Publish website backup
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
 permissions:
   contents: read
 concurrency:
@@ -14,10 +16,53 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Check for source updates
+        id: check
+        env:
+          SOURCE_TOKEN: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Manual runs always rebuild, even if the revision has not changed.
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -z "$SOURCE_TOKEN" ]; then
+            echo 'PRIVATE_SOURCE_READ_TOKEN is not configured.'
+            exit 1
+          fi
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$SOURCE_TOKEN" | base64 -w0)"
+          if ! refs=$(git ls-remote --exit-code https://github.com/TheOmniarch-god/Reverend-Insanity.git refs/heads/main 2> "$RUNNER_TEMP/source-check.log"); then
+            echo 'Cannot check private source; nothing was published.'
+            exit 1
+          fi
+          unset SOURCE_TOKEN GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          source_revision=${refs%%$'\t'*}
+          if ! [[ "$source_revision" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'Unexpected source revision; nothing was published.'
+            exit 1
+          fi
+          fingerprint=$(printf '%s' "$source_revision" | sha256sum | cut -d' ' -f1)
+          # Only an irreversible fingerprint is public, not the private commit ID.
+          published=$(curl -fsSL --max-time 20 -H 'Accept: application/vnd.github.raw+json' -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/TheOmniarch-god/TheOmniarch-god.github.io/contents/source-revision.sha256 2>/dev/null || true)
+          if [ "$published" = "$fingerprint" ]; then
+            echo 'No source changes; skipping the build.'
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Source changes detected or marker unavailable; building.'
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.publish == 'true'
         with:
           node-version: '22'
       - name: Read private source
+        if: steps.check.outputs.publish == 'true'
         env:
           SOURCE_TOKEN: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
         shell: bash
@@ -39,11 +84,13 @@ jobs:
       # Cache only generated public share cards; never the private checkout.
       # The exact key covers every potential image/font/metadata input and Pillow version.
       - name: Cache artwork share cards
+        if: steps.check.outputs.publish == 'true'
         uses: actions/cache@v4
         with:
           path: source/.pages-share-cache
           key: share-cards-v1-pillow13-${{ runner.os }}-${{ hashFiles('source/scripts/build-share-cards.py', 'source/scripts/share-card-cache.cjs', 'source/scripts/assets/fonts/**', 'source/research/art/catalogue.json', 'source/assets/**') }}
       - name: Build and validate export
+        if: steps.check.outputs.publish == 'true'
         working-directory: source
         env:
           PAGES_SHARE_CACHE: '1'
@@ -67,6 +114,7 @@ jobs:
           fi
           echo 'Export and checks passed.'
       - name: Publish checked export
+        if: steps.check.outputs.publish == 'true'
         env:
           PUBLIC_TOKEN: ${{ secrets.PUBLIC_PAGES_WRITE_TOKEN }}
         shell: bash
@@ -88,6 +136,8 @@ jobs:
           # Copy only the checked export, without deleting public-only files.
           # Never modify the public workflows, Git metadata, or previews.
           rsync -a --exclude='.git/' --exclude='/.github/' --exclude='/previews/' source/dist/ public-site/
+          # Record the exact checkout that was built, only after validation.
+          git -C source rev-parse HEAD | tr -d '\n' | sha256sum | cut -d' ' -f1 > public-site/source-revision.sha256
           cd public-site
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
