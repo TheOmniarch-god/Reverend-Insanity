@@ -3881,3 +3881,8 @@ html[data-theme="dark"] .tabs-wrap .tab-scrollbar::-moz-range-track{background:c
 .author-writing-page .archive-writing-heading{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;padding-left:0}
 .author-writing-page .archive-writing-heading strong{display:block}
 .author-archive.author-writing-page .archive-essay-card .archive-writing-text p{max-width:none;width:100%}
+
+/* Keep the Reader feature full-bleed on wide screens, without affecting mobile. */
+@media(min-width:701px){
+  .editorial-reader .reader-promo-art{inset:0 0 0 42%;background-size:cover;background-position:center top;background-color:transparent;mask-image:linear-gradient(90deg,transparent 0%,#000 32%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
+}
