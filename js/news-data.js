@@ -411,6 +411,70 @@ window.OMNIARCH_NEWS = [
     ],
     related: ['articles-mythbusting-gu-zhen-ren-rumors', 'gu-zhen-ren', 'community-omniarch']
   }
+,
+  {
+    "slug": "articles-apology-eight-honours",
+    "category": "Author Updates",
+    "title": "The Apology and the Eight Honours",
+    "spoiler": "Contains spoilers and discussion of violence in Volume 2, Chapter 27.",
+    "author": "The Omniarch",
+    "dek": "A statement after a disturbing chapter invokes a familiar public moral code. What does the text actually say, and what can its language tell us?",
+    "date": "2026-11-15",
+    "dateLabel": "November 15, 2026",
+    "tags": [
+      "Author Updates",
+      "Publishing History",
+      "Analysis"
+    ],
+    "cover": "/assets/inline/eight-honours-editorial-4k.webp",
+    "coverThumb": "/assets/inline/eight-honours-editorial-2k.webp",
+    "coverDimensions": [
+      3840,
+      2160
+    ],
+    "coverCredit": "Editorial illustration created for this article; not a photograph of the original statement.",
+    "coverCaption": "An apology, a moral code, and the distance between a text and its author’s intentions.",
+    "excerpt": "After a controversial chapter, Gu Zhen Ren apologised and reproduced the Eight Honours and Eight Disgraces. The statement invites more than one reading—but its limits matter too.",
+    "body": [
+      "<p>In a statement preserved by <a href=\"https://tw.hjwzw.com/Book/Read/32808,6827762\" target=\"_blank\" rel=\"noopener noreferrer\">Golden House</a>, Gu Zhen Ren apologises for an “inappropriate” passage in Volume 2, Chapter 27. He says editors had corrected him, acknowledges an adverse effect on readers and society, and reports that Chapters 27, 28, 32 and 34 had been revised on Qidian. The statement then makes an unexpected turn: it reproduces a public moral code before asking older readers to let the book endure as a witness to freedom of speech.</p>",
+      "<p>The statement is available in English and Chinese in the <a href=\"/wiki/authors-archive/#writing-326\">Author’s Archive</a>. This article distinguishes what that text says from what can only be inferred about its tone and circumstances.</p>",
+      "<h3>The chapter behind the apology</h3>",
+      "<p>In the <a href=\"https://tw.hjwzw.com/Book/Read/32808,6691610\" target=\"_blank\" rel=\"noopener noreferrer\">Golden House copy of Volume 2, Chapter 27</a>, Fang Yuan sacrifices the Bai clan siblings Bai Sheng and Bai Hua in a fire while he and Bai Ning Bing attempt to refine Bone Flesh Unity Gu. The scene is violent and involves children. The apology names the chapter but does not identify a particular sentence or describe the full editorial discussion. It says the description was exaggerated to portray a demon’s cruelty and had provoked misunderstanding and opposition among some readers.</p>",
+      "<h3>A public code inside a private apology</h3>",
+      "<p>The eight paired lines are the <strong>Eight Honours and Eight Disgraces</strong> (八榮八恥), also known as the Socialist Concept of Honour and Disgrace. They contrast patriotism with harming the country, service with betrayal, science with ignorance, diligence with indolence, mutual aid with self-interest at others’ expense, honesty with sacrificing integrity for profit, lawfulness with lawbreaking, and hard struggle with extravagance.</p>",
+      "<p>Hu Jintao put forward the code on 4 March 2006. Contemporary coverage described a campaign to promote it widely, including through education; a <a href=\"https://www.theguardian.com/guardianweekly/story/0,,1742975,00.html\" target=\"_blank\" rel=\"noopener noreferrer\">Guardian report</a> and a <a href=\"https://www.hoover.org/sites/default/files/research/docs/clm20am.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Hoover Institution analysis</a> place it in the public language of the “harmonious society.” The Chinese wording in the statement follows the eight familiar pairings. The English in our archive is a translation of the statement, not a claim that its English wording is an official translation.</p>",
+      "<p>That context matters. The passage does not simply say the author wants readers to be good to one another: it adopts a recognisable set of state-promoted formulations, immediately after acknowledging editorial correction. The contrast is striking in an apology for a novel about a protagonist prepared to sacrifice others for his own goals. The text makes the contrast visible; it does not tell us, on its own, exactly how the author expected every reader to hear it.</p>",
+      "<h3>Compliance, irony—or both?</h3>",
+      "<p>One reading is that the statement uses conspicuously orthodox language to satisfy the situation while letting readers notice the distance between the code and the novel. The concluding appeal to let the book survive as proof of online freedom of speech can reinforce that ironic reading. Another possibility is that the apology, warnings and defence of fiction express sincere concerns as well. Those readings are not mutually exclusive.</p>",
+      "<p>What we can establish is narrower: the author’s statement invokes editorial guidance, reports revisions and reproduces the eight maxims. We have not found the editors’ instructions or an authorial explanation establishing that the passage was a deliberate parody, nor evidence that a government official ordered this particular apology. Calling the entire statement a joke—or treating it as a transcript of an official order—would go beyond the available evidence.</p>",
+      "<h3>The versions we can and cannot compare</h3>",
+      "<p>The statement says Qidian revised four sections. The surviving Golden House copy of Chapter 27 still contains the violent episode, but its presence there does not by itself establish when the mirror captured it, that it is a complete original, or exactly what Qidian changed. Without dated, authoritative versions from before and after the reported edits, the full extent and timing of the changes remain open.</p>",
+      "<p>The statement also draws a distinction between depicting a demon and endorsing evil. Its four age brackets ask younger readers to avoid or approach the book cautiously, while asking older readers to read tolerantly. These warnings coexist with its final defence of the book’s continued existence. Whether read as careful self-defence, irony, or a mixture, the apology shows an author negotiating the reception of a deliberately dark protagonist in public.</p>"
+    ],
+    "sources": [
+      {
+        "label": "Golden House: statement and apology (Chinese mirror)",
+        "url": "https://tw.hjwzw.com/Book/Read/32808,6827762"
+      },
+      {
+        "label": "Golden House: Volume 2, Chapter 27 (Chinese mirror; contains graphic violence)",
+        "url": "https://tw.hjwzw.com/Book/Read/32808,6691610"
+      },
+      {
+        "label": "The Guardian: contemporary reporting on the Eight Honours",
+        "url": "https://www.theguardian.com/guardianweekly/story/0,,1742975,00.html"
+      },
+      {
+        "label": "Hoover Institution: Hu Jintao and the Sixth Plenum",
+        "url": "https://www.hoover.org/sites/default/files/research/docs/clm20am.pdf"
+      }
+    ],
+    "related": [
+      "authors-archive",
+      "gu-zhen-ren",
+      "reverend-insanity"
+    ]
+  }
   /* Add future articles above this line, following the template at the top of this file. */
 ];
 
