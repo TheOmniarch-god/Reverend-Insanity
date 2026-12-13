@@ -67,3 +67,12 @@ for(const n of all){
 }
 
 console.log('PASS: all current articles are sourced, ordered/grouped, and backed by verified 4K WebPs plus 2K card thumbnails');
+
+const history=bySlug['articles-apology-eight-honours'];
+assert.equal(history.title,'The Eight Honours and Eight Disgraces');
+assert(!history.body.join('').includes('private apology'));
+assert(history.body.join('').includes('hu-jintao-2011-roberto-stuckert-filho.jpg'));
+assert(history.body.join('').includes('eight-honours-haikou-school-banner.jpg'));
+assert(history.body.join('').includes('CC BY-SA 2.0'));
+assert(history.body.join('').includes('not a historical photograph') || history.coverCredit.includes('not a historical photograph'));
+for (const article of all) assert(![article.title,article.excerpt,article.dek,...article.body].join('').includes('—'),article.slug+' has no editorial em dashes');
