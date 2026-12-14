@@ -22,3 +22,7 @@
 {"filename": "19_2026-11-27_Day8_Sword_Immortal_Bo_Qing.jpg", "status": "already-present", "artworkId": "art-a6fdcd78c589307b"}
 {"filename": "20_2026-11-28_Day9_Changing_Fate_Wide.jpg", "status": "already-present", "artworkId": "art-fe81d74cd67de1b6"}
 {"filename": "20b_2026-11-28_Day9_Changing_Fate_Vertical_Portrait.jpg", "status": "already-present", "artworkId": "art-4f6c29827e47efa9"}
+{"decision": "import", "id": "art-a33ac0d73dc35787", "sourceId": "Skiddy X post, Day 18 (Reverend Insanity, Bai Ning Bing)", "title": "Day 18: Bai Ning Bing", "dimensions": [4096, 1954]}
+{"decision": "import", "id": "art-cc2701f6592e3bcb", "sourceId": "Skiddy X post, Day 17 (Reverend Insanity, Zhan Bu Du)", "title": "Day 17: Zhan Bu Du", "dimensions": [4096, 2048]}
+{"decision": "rename", "from": "The Countless Self (fist)", "to": "Myriad Self (fist)", "reason": "owner naming: Myriad Self"}
+{"decision": "rename", "from": "The Countless Self (silhouettes)", "to": "Myriad Self (silhouettes)", "reason": "owner naming: Myriad Self"}

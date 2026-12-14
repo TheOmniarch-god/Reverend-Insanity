@@ -148594,6 +148594,487 @@
       "hideOriginalFilename": true,
       "classificationEvidence": "Skiddy X post 2130702788690858331 (artSkiddy69, 2026-12-09), caption \"DAY16 Giant Sun\". Image supplied by the owner from that post. Not in the gallery (nearest 32x32 match difference 85). Category follows the other Giant Sun works.",
       "creatorCreditBasis": "Skiddy (@artSkiddy69) X post supplied by the owner; not verified against the original post"
+    },
+    {
+      "id": "art-1957f1f7211d4124",
+      "title": "Giant Sun's Will",
+      "originalFilename": "1cPDN2KezVfx3EeVb8ZLl9dYdIgJiWq2p",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1cPDN2KezVfx3EeVb8ZLl9dYdIgJiWq2p",
+      "image": "/assets/collection/art-1957f1f7211d4124.webp",
+      "thumbnail": "/assets/collection/art-1957f1f7211d4124-thumb.webp",
+      "dimensions": [
+        2944,
+        3924
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 3 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 3 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-ce41e09d3485cc97",
+      "title": "Chang Shan Yin Comic Page (Arabic captions)",
+      "originalFilename": "1kFwtQqtc3dW52rqsFMxF5QHurSdfVzfp",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Chang Shan Yin"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1kFwtQqtc3dW52rqsFMxF5QHurSdfVzfp",
+      "image": "/assets/collection/art-ce41e09d3485cc97.webp",
+      "thumbnail": "/assets/collection/art-ce41e09d3485cc97-thumb.webp",
+      "dimensions": [
+        1072,
+        1840
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 3 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 3 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-6598d9877a1bb3f8",
+      "title": "Myriad Self (fist)",
+      "originalFilename": "1uAsa_fmscFCTDW58y41DG5p7afDZB1B5",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1uAsa_fmscFCTDW58y41DG5p7afDZB1B5",
+      "image": "/assets/collection/art-6598d9877a1bb3f8.webp",
+      "thumbnail": "/assets/collection/art-6598d9877a1bb3f8-thumb.webp",
+      "dimensions": [
+        1224,
+        688
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 3 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 3 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-5aba4d0196b09ce2",
+      "title": "Myriad Self (silhouettes)",
+      "originalFilename": "1wIU9ieamHyYiq8yLOX3tlCQ9L3WfSEt3",
+      "artist": "artist-257",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1wIU9ieamHyYiq8yLOX3tlCQ9L3WfSEt3",
+      "image": "/assets/collection/art-5aba4d0196b09ce2.webp",
+      "thumbnail": "/assets/collection/art-5aba4d0196b09ce2-thumb.webp",
+      "dimensions": [
+        1224,
+        684
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 3 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 3 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-ed082ff8a14db4d5",
+      "title": "Hai Lu Lan and Fang Yuan in the Star Constellation Dream",
+      "originalFilename": "12sSMygNZnEwB5G1BaZb2rEGauSjrbLeV",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Hai Lu Lan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "12sSMygNZnEwB5G1BaZb2rEGauSjrbLeV",
+      "image": "/assets/collection/art-ed082ff8a14db4d5.webp",
+      "thumbnail": "/assets/collection/art-ed082ff8a14db4d5-thumb.webp",
+      "dimensions": [
+        2634,
+        1500
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-33243b1d74388749",
+      "title": "Untitled",
+      "originalFilename": "16hG5trxeu6_Df6iTz2VOKh0lxQ8EwOFa",
+      "artist": "artist-257",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "16hG5trxeu6_Df6iTz2VOKh0lxQ8EwOFa",
+      "image": "/assets/collection/art-33243b1d74388749.webp",
+      "thumbnail": "/assets/collection/art-33243b1d74388749-thumb.webp",
+      "dimensions": [
+        1100,
+        568
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-d4f4bcd23615bd86",
+      "title": "Untitled",
+      "originalFilename": "17EZMxhPygri7HYwUvQJKje5iehG5TaXn",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "17EZMxhPygri7HYwUvQJKje5iehG5TaXn",
+      "image": "/assets/collection/art-d4f4bcd23615bd86.webp",
+      "thumbnail": "/assets/collection/art-d4f4bcd23615bd86-thumb.webp",
+      "dimensions": [
+        1224,
+        1841
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-fddfa10576668b54",
+      "title": "Supreme Immortal Fetus Gu",
+      "originalFilename": "17sDM6GEfOw50LQMC4-cM1o4t9xcMn2c7",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "17sDM6GEfOw50LQMC4-cM1o4t9xcMn2c7",
+      "image": "/assets/collection/art-fddfa10576668b54.webp",
+      "thumbnail": "/assets/collection/art-fddfa10576668b54-thumb.webp",
+      "dimensions": [
+        1680,
+        2581
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-f5e67782dc9e4e5b",
+      "title": "Mo Yao and Bo Qing",
+      "originalFilename": "1CbQGm4k2WvP-mfT7nYi9428c8kHKnClA",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Mo Yao",
+        "Bo Qing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1CbQGm4k2WvP-mfT7nYi9428c8kHKnClA",
+      "image": "/assets/collection/art-f5e67782dc9e4e5b.webp",
+      "thumbnail": "/assets/collection/art-f5e67782dc9e4e5b-thumb.webp",
+      "dimensions": [
+        1224,
+        1639
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-0e82d1b614beba34",
+      "title": "Untitled",
+      "originalFilename": "1EGoJw_B2GlFLhGbeDEJ3-ecQDzkG9iBg",
+      "artist": "artist-257",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1EGoJw_B2GlFLhGbeDEJ3-ecQDzkG9iBg",
+      "image": "/assets/collection/art-0e82d1b614beba34.webp",
+      "thumbnail": "/assets/collection/art-0e82d1b614beba34-thumb.webp",
+      "dimensions": [
+        735,
+        406
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-7399ae42e1bdc2dc",
+      "title": "Spectral Soul: Three-Headed Thousand-Armed Demon Soul",
+      "originalFilename": "1SUY-2ivcuMaB0GKRTHY2_v1nfdWYPxqC",
+      "artist": "artist-257",
+      "categories": [
+        "scenes"
+      ],
+      "subjects": [
+        "Spectral Soul"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1SUY-2ivcuMaB0GKRTHY2_v1nfdWYPxqC",
+      "image": "/assets/collection/art-7399ae42e1bdc2dc.webp",
+      "thumbnail": "/assets/collection/art-7399ae42e1bdc2dc-thumb.webp",
+      "dimensions": [
+        1224,
+        686
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-ee88a5b2609bd1e9",
+      "title": "Rebellion Against Heaven for the Venerable Rank",
+      "originalFilename": "1VZuWIpHyH__YNJ6it7M-mERwt_4Tw7RE",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1VZuWIpHyH__YNJ6it7M-mERwt_4Tw7RE",
+      "image": "/assets/collection/art-ee88a5b2609bd1e9.webp",
+      "thumbnail": "/assets/collection/art-ee88a5b2609bd1e9-thumb.webp",
+      "dimensions": [
+        1224,
+        691
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-9ca4ae58d694eefc",
+      "title": "Qin Bai Sheng versus Feng Jiu Ge",
+      "originalFilename": "1r4gedzLR2Jc8gTz0bXaGN9zr_c9NcAvL",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Qin Bai Sheng",
+        "Feng Jiu Ge"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1r4gedzLR2Jc8gTz0bXaGN9zr_c9NcAvL",
+      "image": "/assets/collection/art-9ca4ae58d694eefc.webp",
+      "thumbnail": "/assets/collection/art-9ca4ae58d694eefc-thumb.webp",
+      "dimensions": [
+        1224,
+        642
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-c2a47706a27f2311",
+      "title": "Bai Ning Bing and Fang Yuan",
+      "originalFilename": "1rRGK1n3usDP9ujW9E5AO9_tGXGoHHUnJ",
+      "artist": "artist-257",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "1rRGK1n3usDP9ujW9E5AO9_tGXGoHHUnJ",
+      "image": "/assets/collection/art-c2a47706a27f2311.webp",
+      "thumbnail": "/assets/collection/art-c2a47706a27f2311-thumb.webp",
+      "dimensions": [
+        1080,
+        1824
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "classificationEvidence": "Drive archive Volume 4 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename gives no name for this file.",
+      "creatorCreditBasis": "Unattributed: Volume 4 archive gives no creator; user decision 2026-12-05"
+    },
+    {
+      "id": "art-a33ac0d73dc35787",
+      "title": "Day 18: Bai Ning Bing",
+      "originalFilename": "artskiddy-day18-bai-ning-bing.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy X post, Day 18 (Reverend Insanity, Bai Ning Bing)",
+      "image": "/assets/collection/art-a33ac0d73dc35787.webp",
+      "thumbnail": "/assets/collection/art-a33ac0d73dc35787-thumb.webp",
+      "dimensions": [
+        4096,
+        1954
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) image supplied by the owner from the creator post; not verified against the original post",
+      "classificationEvidence": "Skiddy X post, Day 18 (Reverend Insanity, Bai Ning Bing), full-resolution download (4096x1954). Title is the creator's caption text in the image. Not in the gallery (signature check: no match)."
+    },
+    {
+      "id": "art-cc2701f6592e3bcb",
+      "title": "Day 17: Zhan Bu Du",
+      "originalFilename": "artskiddy-day17-zhan-bu-du.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Zhan Bu Du"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "Skiddy X post, Day 17 (Reverend Insanity, Zhan Bu Du)",
+      "image": "/assets/collection/art-cc2701f6592e3bcb.webp",
+      "thumbnail": "/assets/collection/art-cc2701f6592e3bcb-thumb.webp",
+      "dimensions": [
+        4096,
+        2048
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) image supplied by the owner from the creator post; not verified against the original post",
+      "classificationEvidence": "Skiddy X post, Day 17 (Reverend Insanity, Zhan Bu Du), full-resolution download (4096x2048). Title is the creator's caption text in the image. Not in the gallery (signature check: no match)."
     }
   ],
   "categories": [
