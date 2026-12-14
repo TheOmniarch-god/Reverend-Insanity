@@ -29,6 +29,13 @@ for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272'])
  if(id==='326'){assert(card.querySelector('.archive-compiler-note').textContent.includes('Eight Honours and Eight Disgraces'));assert(!card.querySelector('.archive-commentary-jump'));assert(en.compareDocumentPosition(card.querySelector('.archive-compiler-note')) & page.window.Node.DOCUMENT_POSITION_FOLLOWING);assert(!text.includes('Compiler’s commentary'));}
  if(id==='1318')assert(card.querySelector('.archive-source-details').textContent.includes('2016-07-02 03:51:00'));
  if(id==='1403')assert(en.textContent.includes('character verses'));
+ if(id==='1753'){
+  for(const phrase of ['pronounced personal style','fellow traveller on the same path','my previous book.','left a novel unfinished','demon lord','[《Gu Zhen Ren》]'])assert(en.textContent.includes(phrase),phrase);
+  const details=card.querySelector('.archive-source-details').textContent;
+  for(const phrase of ['items 2 and 3 are missing','Volume 1','Volume 5','has not been verified','第五卷：宿命大戰前奏（魔王縱橫）'])assert(details.includes(phrase),phrase);
+  assert(zh.textContent.includes('帶著強烈的個人風格'));
+ }
+
  page.window.close();
 }
 const legacy=mount('/wiki/authors-archive/#writing-326');assert(legacy.window.document.querySelector('.archive-essay-card'));assert.equal(legacy.window.location.pathname,'/wiki/author-writing-326/');legacy.window.close();
