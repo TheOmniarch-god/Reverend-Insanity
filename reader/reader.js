@@ -51,6 +51,7 @@
   else{$('chapter-number').textContent=pad(chapter.number);$('hero-chapter').textContent=words[index]||pad(chapter.number);$('bar-chapter').textContent='CHAPTER '+pad(chapter.number);$('chapter-count').textContent=pad(chapter.number)+' / '+pad(chapters.length);document.title='Chapter '+chapter.number+': '+chapter.title+' · Reader';}
   $('chapter-title').textContent=chapter.title;
   var prose=$('chapter-prose');
+  prose.replaceChildren(); // Replace the crawlable static text rather than duplicating it.
   chapter.paragraphs.forEach(function(p){var el=document.createElement('p');if(p.scene)el.classList.add('scene-break');if(p.poem)el.classList.add('prose-poem');el.innerHTML=p.html;prose.appendChild(el);});
   var note=!isLibrary&&!isPreface&&Array.isArray(window.READER_AUTHOR_NOTES)&&window.READER_AUTHOR_NOTES.find(function(n){return n.chapter===chapter.number;});
   if(note){
@@ -80,6 +81,7 @@
   if(isLibrary){
     document.title='Reader · Gu Zhen Ren Encyclopaedia';
     $('library-count').textContent=chapters.length+' chapters available · Translation in progress';
+    $('library-chapter-list').replaceChildren();
     chapters.forEach(function(c){var a=document.createElement('a'), num=document.createElement('span'), title=document.createElement('strong'), arrow=document.createElement('span');a.className='library-chapter';a.href=chapterUrl(c.number);num.textContent=pad(c.number);title.textContent=c.title;arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');a.append(num,title,arrow);$('library-chapter-list').appendChild(a);});
     var savedChapter=chapters.find(function(c){return c.number===savedProgress.chapter;});
     if(savedChapter || savedProgress.chapter==='preface'){var resume=$('library-resume');resume.href=savedChapter?chapterUrl(savedChapter.number):'/reader/preface/';resume.textContent=savedChapter?'Continue chapter '+savedChapter.number+' →':'Continue the preface →';resume.hidden=false;}

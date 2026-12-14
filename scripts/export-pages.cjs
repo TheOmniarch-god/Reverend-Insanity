@@ -272,20 +272,43 @@ fs.writeFileSync(readerIndex, versionedShell(fs.readFileSync(readerIndex, 'utf8'
 // Static hosts need a real document for every shareable, clean reader URL.
 // Keep the query-string entry point working for existing links.
 vm.runInContext(fs.readFileSync(path.join(root, 'reader/chapters.js'), 'utf8'), context, {timeout: 1000});
+vm.runInContext(fs.readFileSync(path.join(root, 'reader/preface.js'), 'utf8'), context, {timeout: 1000});
+const readerLinks = context.window.READER_DATA.chapters.map(c => '<a class="library-chapter" href="/reader/chapter-' + c.number + '/"><span>' + String(c.number).padStart(2, '0') + '</span><strong>' + esc(c.title) + '</strong><span aria-hidden="true">↗</span></a>').join('');
+const readerBase = fs.readFileSync(readerIndex, 'utf8').replace('<div class="library-chapter-list" id="library-chapter-list"></div>', '<div class="library-chapter-list" id="library-chapter-list">' + readerLinks + '</div>');
+fs.writeFileSync(readerIndex, readerBase);
+function readerTextShell(entry, title, url, description, preface) {
+  const chapters = context.window.READER_DATA.chapters;
+  const index = preface ? -1 : chapters.findIndex(c => c.number === entry.number);
+  const previous = preface ? '/reader/' : index === 0 ? '/reader/preface/' : '/reader/chapter-' + chapters[index - 1].number + '/';
+  const next = preface ? '/reader/chapter-' + chapters[0].number + '/' : chapters[index + 1] ? '/reader/chapter-' + chapters[index + 1].number + '/' : '/reader/';
+  const paragraphs = entry.paragraphs.map(p => '<p' + (p.scene || p.poem ? ' class="' + [p.scene ? 'scene-break' : '', p.poem ? 'prose-poem' : ''].filter(Boolean).join(' ') + '"' : '') + '>' + p.html + '</p>').join('');
+  return readerBase
+    .replace('<title>Reader · Gu Zhen Ren Encyclopaedia</title>', '<title>' + esc(title) + '</title>')
+    .replace('href="https://reverendinsanity.com.ng/reader/"', 'href="' + esc(url) + '"')
+    .replace(/(<meta name="description" content=")[^"]*(")/, (m,a,b) => a + esc(description) + b)
+    .replace('<div class="library" id="reader-library">', '<div class="library" id="reader-library" hidden>')
+    .replace('<div class="reader-layout" id="chapter-layout" hidden>', '<div class="reader-layout" id="chapter-layout">')
+    .replace('<h1 id="chapter-title">Though the Flesh Perish, the Demonic Heart Knows No Regret</h1>', '<h1 id="chapter-title">' + esc(entry.title) + '</h1>')
+    .replace('<div class="chapter-number" id="chapter-number">01</div>', '<div class="chapter-number" id="chapter-number"' + (preface ? ' hidden' : '') + '>' + (preface ? '' : String(entry.number).padStart(2, '0')) + '</div>')
+    .replace('<div class="chapter-label" id="chapter-label">CHAPTER <span id="hero-chapter">ONE</span></div>', '<div class="chapter-label" id="chapter-label">' + (preface ? 'AUTHOR’S PREFACE' : 'CHAPTER <span id="hero-chapter">' + entry.number + '</span>') + '</div>')
+    .replace('<strong id="bar-chapter">CHAPTER 01</strong>', '<strong id="bar-chapter">' + (preface ? 'AUTHOR’S PREFACE' : 'CHAPTER ' + String(entry.number).padStart(2, '0')) + '</strong>')
+    .replace('<span id="chapter-count">01 / 11</span>', '<span id="chapter-count">' + (preface ? 'BEFORE CHAPTER 01' : String(entry.number).padStart(2, '0') + ' / ' + String(chapters.length).padStart(2, '0')) + '</span>')
+    .replace('id="previous-chapter" href="/reader/chapter-1/"', 'id="previous-chapter" href="' + previous + '"')
+    .replace('id="next-chapter" href="/reader/chapter-2/"', 'id="next-chapter" href="' + next + '"')
+    .replace('id="wiki-guide" href="/wiki/chapter-1/"', 'id="wiki-guide" href="/wiki/' + (preface ? 'authors-preface' : 'chapter-' + entry.number) + '/"')
+    .replaceAll('https://ri.theomniarch.com.ng/chapter-1"', 'https://ri.theomniarch.com.ng/' + (preface ? 'preface' : 'chapter-' + entry.number) + '"')
+    .replace('<article id="chapter-prose" class="chapter-prose" aria-live="polite"></article>', '<article id="chapter-prose" class="chapter-prose" aria-live="polite">' + paragraphs + '</article>');
+}
 for (const chapter of context.window.READER_DATA.chapters) {
   if (!Number.isSafeInteger(chapter.number) || chapter.number < 1) throw new Error('Invalid reader chapter number');
   const target = path.join(out, 'reader', `chapter-${chapter.number}`, 'index.html');
   fs.mkdirSync(path.dirname(target), {recursive: true});
-  const chapterShell = fs.readFileSync(readerIndex, 'utf8')
-    .replace('<title>Reader · Gu Zhen Ren Encyclopaedia</title>', '<title>Chapter ' + chapter.number + ': ' + chapter.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' · Reader</title>')
-    .replace('href="https://reverendinsanity.com.ng/reader/"', 'href="https://reverendinsanity.com.ng/reader/chapter-' + chapter.number + '/"');
+  const chapterShell = readerTextShell(chapter, 'Chapter ' + chapter.number + ': ' + chapter.title + ' · Reader', SITE + '/reader/chapter-' + chapter.number + '/', 'Read chapter ' + chapter.number + ' of Gu Zhen Ren (Reverend Insanity), written by Gu Zhen Ren and translated by The Omniarch.', false);
   fs.writeFileSync(target, chapterShell);
 }
 const prefaceDir = path.join(out, 'reader', 'preface');
 fs.mkdirSync(prefaceDir, {recursive:true});
-const prefaceShell=fs.readFileSync(readerIndex,'utf8')
-  .replace('<title>Reader · Gu Zhen Ren Encyclopaedia</title>', '<title>Author’s Preface · Reader</title>')
-  .replace('href="https://reverendinsanity.com.ng/reader/"', 'href="https://reverendinsanity.com.ng/reader/preface/"');
+const prefaceShell=readerTextShell(context.window.READER_PREFACE, 'Author’s Preface: ' + context.window.READER_PREFACE.title + ' · Reader', SITE + '/reader/preface/', 'Read Gu Zhen Ren’s preface to Reverend Insanity, translated by The Omniarch.', true);
 fs.writeFileSync(path.join(prefaceDir,'index.html'),prefaceShell);
 let generated = 0;
 const written = new Set();
@@ -389,6 +412,7 @@ if (process.argv.includes('--custom-domain')) {
 const priority = slug => slug === 'reverend-insanity' ? '1.0'
   : /^(chapter|volume)-/.test(slug) ? '0.7'
   : /^gallery/.test(slug) ? '0.5' : '0.8';
+const readerUrls = ['/reader/', '/reader/preface/', ...context.window.READER_DATA.chapters.map(chapter => '/reader/chapter-' + chapter.number + '/')];
 const urls = [...written].sort().map(slug =>
   '  <url><loc>' + SITE + '/wiki/' + slug + '/</loc>' +
   '<priority>' + priority(slug) + '</priority></url>').join('\n');
@@ -396,7 +420,7 @@ fs.writeFileSync(path.join(out, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   '  <url><loc>' + SITE + '/</loc><priority>1.0</priority></url>\n' +
-  urls + '\n</urlset>\n');
+  urls + '\n' + readerUrls.map(route => '  <url><loc>' + SITE + route + '</loc></url>').join('\n') + '\n</urlset>\n');
 console.log(`Exported ${Object.keys(articles).length} article routes (${generated} shells) and ${aliases} legacy Gallery redirects to dist/`);
-console.log(`Each route carries its own title, description and canonical; sitemap lists ${written.size + 1} URLs.`);
+console.log(`Each route carries its own title, description and canonical; sitemap lists ${written.size + readerUrls.length + 1} URLs.`);
 console.log(`${pendingPages.length} artist pages state that their collection is still queued, not empty.`);

@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://reverendinsanity.com.ng/reader/">
   <meta name="description" content="A focused reading space for Gu Zhen Ren, with adjustable typography and reading preferences.">
   <title>Reader · Gu Zhen Ren Encyclopaedia</title>
@@ -29,7 +28,7 @@
     <div class="reader-actions"><a class="reader-home" href="/wiki/chapters/">Chapter guide</a><button id="settings-toggle" class="reader-button" type="button" aria-expanded="false" aria-controls="reader-settings"><span aria-hidden="true">Aa</span><span> Reading settings</span></button></div>
   </header>
   <main id="reader-main" tabindex="-1">
-    <div class="library" id="reader-library" hidden>
+    <div class="library" id="reader-library">
       <section class="book-introduction" aria-labelledby="book-title">
         <div class="book-opening">
           <div class="opening-art" aria-hidden="true"></div>
@@ -52,7 +51,7 @@
       <section class="library-guide" id="library-guide" aria-label="Volume guide" hidden><div><span class="library-kicker">A GROWING COMPANION</span><h2>A world beyond the page.</h2><p>The volume guide follows the published chapters, connecting the story to its people, places and ideas. It is an in-progress guide, not a summary of the complete volume.</p><a class="library-primary" href="/wiki/volume-1/">Open the volume guide →</a></div><div class="guide-links"><a href="/wiki/chapters/">Chapter guides <span>↗</span></a><a href="/wiki/fang-yuan/">Fang Yuan <span>↗</span></a><a href="/wiki/qing-mao-mountain/">Qing Mao Mountain <span>↗</span></a><a href="/wiki/cultivation/">Cultivation system <span>↗</span></a></div></section>
       <p class="library-note">Translation © The Omniarch · <a href="https://ri.theomniarch.com.ng/" target="_blank" rel="noopener noreferrer">Original reader edition ↗</a></p>
     </div>
-    <div class="reader-layout" id="chapter-layout">
+    <div class="reader-layout" id="chapter-layout" hidden>
       <aside class="chapter-rail" aria-label="Chapter navigation">
         <div class="rail-label">THE READER <span>01–13</span></div>
         <h2>Volume I</h2><p class="rail-subtitle">Demonic Nature Never Changes</p>
@@ -86,6 +85,6 @@
     <fieldset><legend>Line spacing <output id="leading-output">1.9</output></legend><input id="line-height" type="range" min="1.5" max="2.3" step="0.1" value="1.9" aria-label="Line spacing"></fieldset>
     <button type="button" id="settings-reset" class="settings-reset">Reset to defaults</button><p>Preferences and reading position are saved in this browser.</p>
   </section>
-  <noscript><div class="no-script">The reader needs JavaScript. <a href="https://ri.theomniarch.com.ng/">Read on the original site instead.</a></div></noscript>
+  <noscript><div class="no-script">Reading settings require JavaScript. <a href="https://ri.theomniarch.com.ng/">Visit the original reader edition.</a></div></noscript>
 </body>
 </html>
