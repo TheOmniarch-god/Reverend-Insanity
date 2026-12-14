@@ -25,6 +25,7 @@ for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
 }
 vm.runInContext(fs.readFileSync(path.join(root, 'js/gallery-data.js'), 'utf8'), context, {timeout: 1000});
 vm.runInContext(fs.readFileSync(path.join(root, 'js/news-data.js'), 'utf8'), context, {timeout: 1000});
+vm.runInContext(fs.readFileSync(path.join(root, 'js/donghua-data.js'), 'utf8'), context, {timeout: 1000});
 // Reuse the exact browser renderers for public information and directory pages.
 // Stop before DOM-dependent route mounting; failures are fatal rather than
 // silently publishing abbreviated or stale search content.
@@ -51,14 +52,26 @@ function staticArticle(a, override, slug) {
   if (slug.startsWith('gallery-file-')) return context.window.renderImagesGallery(slug);
   if (slug.startsWith('gallery-subject-')) {
     const subjectSlug = name => 'gallery-subject-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const files = context.window.GZR_GALLERY.files.filter(file => !file.mature && file.subjects.some(name => subjectSlug(name) === slug));
+    const files = context.window.GZR_GALLERY.files.filter(file => file.subjects.some(name => subjectSlug(name) === slug));
     const links = files.map(file => '<li><a href="/wiki/gallery-file-' + esc(file.id) + '/">' + esc(file.title) + '</a></li>').join('');
     return '<section><p>Artwork related to ' + esc(a.t.replace(/^Images of /, '')) + '. Subject labels are provisional and do not establish a specific scene.</p>' + (links ? '<ul>' + links + '</ul>' : '<p>No public artwork is currently listed for this subject.</p>') + '</section>';
+  }
+  if (a.index === 'art-library') {
+    const rendered = context.window.renderImagesGallery(slug);
+    // The interactive grid is populated after hydration; include ordinary links
+    // in the initial document so crawlers and no-JS visitors can explore it.
+    const match = rendered.match(/data-files="([^"]*)"/);
+    if (!match) return rendered;
+    const ids = new Set(match[1].split(','));
+    const files = context.window.GZR_GALLERY.files.filter(file => ids.has(file.id));
+    const links = files.map(file => '<li><a href="/wiki/gallery-file-' + esc(file.id) + '/">' + esc(file.title) + '</a></li>').join('');
+    return rendered + (links ? '<section><h2>Artwork in this collection</h2><ul>' + links + '</ul></section>' : '');
   }
   if (slug === 'quotes' || a.index === 'quote-volume') return renderers.quotesPortal(slug);
   if (a.index === 'author-archive') return renderers.authorArchiveHTML();
   if (a.index === 'author-writing') return renderers.authorArchiveHTML(a.writingId);
   if (a.index === 'community-profile') return renderers.renderCommunityProfile(slug);
+  if (a.index === 'site-menu') return '<section><p>Explore the encyclopaedia, the reader and the community.</p><ul>' + [['Home','/'],['Encyclopaedia','/wiki/contents/'],['Reader','/reader/'],['Posts','/wiki/articles/'],['Gallery','/wiki/gallery/'],['Community','/wiki/community/'],['Discussion Center','/wiki/discussion-center/'],['Characters','/wiki/characters/'],['Gu Worms','/wiki/gu/'],['Cultivation System','/wiki/cultivation/'],['Locations & World','/wiki/locations/'],['Clans & Sects','/wiki/clans/'],['Chapters','/wiki/chapters/'],['Timeline & History','/wiki/timeline/'],['Glossary','/wiki/glossary/']].map(item => '<li><a href="' + item[1] + '">' + esc(item[0]) + '</a></li>').join('') + '</ul></section>';
   if (a.index === 'news-portal') return renderers.renderNewsPortal();
   if (a.index === 'donghua-videos') return renderers.renderDonghuaVideosPortal();
   if (a.index === 'discussion-center') return renderers.discussionCenterHTML();
@@ -111,8 +124,8 @@ function searchDescription(value) {
 function privateUtility(slug) { return slug === 'signup' || slug === 'account' || /^account-(notifications|sandbox|watchlist|contributions|edit)$/.test(slug); }
 function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
-  const title = esc(override ? override.t + ' | ' + BASE_TITLE : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug)) + ' | ' + BASE_TITLE);
-  const desc = esc(searchDescription((override && override.d) || (a.b && a.b[0]) || (a.t || slug)));
+  const title = esc(override ? override.t + ' | ' + BASE_TITLE : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug) + (a.index === 'art-library' && !slug.startsWith('gallery-file-') ? ' · Gallery' : '')) + ' | ' + BASE_TITLE);
+  const desc = esc(searchDescription((override && override.d) || (a.index === 'author-writing' ? a.t + ': an author writing attributed to Gu Zhen Ren, with Chinese text and English translation.' : privateUtility(slug) ? a.t + ' on the Gu Zhen Ren Encyclopaedia.' : (a.b && a.b[0])) || (a.t || slug)));
   const url = SITE + '/wiki/' + (override ? override.slug : slug) + '/';
   let shell = versionedShell(html)
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')

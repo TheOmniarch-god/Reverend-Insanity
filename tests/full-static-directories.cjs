@@ -28,6 +28,9 @@ for(const slug of ['quotes','quotes-volume-1','quotes-volume-1-fang-yuan','autho
   assert.equal(stat.textContent,live.textContent,slug+' static text matches browser');
 }
 assert(exported('articles').querySelector('#wiki-article').textContent.includes('The Eight Honours and Eight Disgraces'));
+assert(exported('videos').querySelector('#wiki-article .donghua-card'), 'videos are present without JavaScript');
+assert(exported('menu').querySelector('#wiki-article a[href="/wiki/contents/"]'), 'menu has crawlable navigation');
+assert(exported('gallery-artist-kodoku-studio').querySelector('#wiki-article a[href^="/wiki/gallery-file-"]'), 'artist gallery links are crawlable');
 for(const slug of ['quotes-volume-1','quotes-volume-1-fang-yuan']){
  const doc=exported(slug);assert(doc.querySelector('#wiki-article').textContent.includes('I shall yet remain a demon in the life to come!'));assert(!doc.querySelector('meta[name=robots][content*=noindex]'));
 }

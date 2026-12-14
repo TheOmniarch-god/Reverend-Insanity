@@ -36,5 +36,5 @@ for(const m of raw.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) if(!/src
 for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
 assert(w.document.querySelector('#main-view').hidden);assert(w.document.querySelector('#wiki-article').textContent.includes('Flower-Wine Monk'));
 w.history.pushState({},'','/mainpage/');w.dispatchEvent(new w.Event('route'));assert(!w.document.querySelector('#main-view').hidden);
-assert.equal(w.document.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');dom.window.close();
+assert.equal(w.document.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');assert.equal(w.document.querySelector('meta[property="og:title"]').content,'Gu Zhen Ren Encyclopaedia | Reverend Insanity');assert(w.document.querySelector('meta[name=description]').content.includes('Reverend Insanity wiki'));dom.window.close();
 console.log('PASS: crawlable route content, correct home metadata, Gu icon, artwork cards and interactive navigation');

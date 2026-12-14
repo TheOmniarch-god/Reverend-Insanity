@@ -773,7 +773,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         'If you use the account tools, your chosen account display name, private sandbox draft and watchlist are stored with your account. Edit suggestions and their review decisions are stored for the review process; moderators can read suggestions, and site operators may access stored data. Notifications about review decisions are stored with your account. Do not put sensitive personal information in drafts or submissions.'
       ]],
       ['storage','Browser storage and preferences',[
-        'The site uses local browser storage to remember appearance settings, the gallery’s mature-content preference, and Reader settings and reading progress. Reader settings can include your chosen theme, font, text size, width and line spacing. These preferences remain in the browser on the device where they are saved; they are not an account or a cross-device sync service.',
+        'The site uses local browser storage to remember appearance settings, and Reader settings and reading progress. Reader settings can include your chosen theme, font, text size, width and line spacing. These preferences remain in the browser on the device where they are saved; they are not an account or a cross-device sync service.',
         'Unposted comment and discussion text may be saved in browser storage on this device so you can resume it. Drafts are separated by account and destination but are accessible to anyone who can access this browser. Discard them in the composer or clear site data. Drafts are removed after posting, and drafts older than 30 days are removed when reopened. Selected images are not saved. Do not write sensitive information in drafts.',
         'The Reddit community feature may cache public post information locally for up to a week before requesting a refresh. Your browser may retain older cache entries until they are replaced or cleared. You can remove this site’s stored data through your browser settings; doing so also resets saved preferences and reading progress. Blocking storage may prevent these features from remembering your choices.'
       ]],
@@ -1056,11 +1056,14 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function setPageMeta(slug){
     var letter=/^atoz\/([A-Z])$/.exec(slug);
     var a=A[slug] || (letter ? {t:'Articles beginning with '+letter[1], b:['Browse Gu Zhen Ren Encyclopaedia articles beginning with '+letter[1]+', covering Reverend Insanity and its community.']} : null); if(!a) return;
-    var t=displayTitle(slug,a.t||slug)+' | Gu Zhen Ren Encyclopaedia | Reverend Insanity';
+    var t=displayTitle(slug,a.t||slug)+(a.index==='art-library' && slug.indexOf('gallery-file-')!==0?' · Gallery':'')+' | Gu Zhen Ren Encyclopaedia | Reverend Insanity';
     document.title=t;
-    var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\s+/g,' ').trim():'';if(d.length>155){var end=d.lastIndexOf('. ',155),cut=d.lastIndexOf(' ',152);d=end>=70?d.slice(0,end+1):d.slice(0,cut>0?cut:152).trimEnd()+'…';}
+    var metaText=a.index==='author-writing'?a.t+': an author writing attributed to Gu Zhen Ren, with Chinese text and English translation.':((a.b&&a.b[0])||a.t||'');
+    var d=metaText?String(metaText).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\s+/g,' ').trim():'';if(d.length>155){var end=d.lastIndexOf('. ',155),cut=d.lastIndexOf(' ',152);d=end>=70?d.slice(0,end+1):d.slice(0,cut>0?cut:152).trimEnd()+'…';}
     var m=document.querySelector('meta[name="description"]'); if(m&&d) m.setAttribute('content',d);
     var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',t);
+    var ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc&&d)ogDesc.setAttribute('content',d);
+    var ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.setAttribute('content','https://reverendinsanity.com.ng/wiki/'+slug+'/');
     var c=document.querySelector('link[rel="canonical"]');
     if(!c){ c=document.createElement('link'); c.setAttribute('rel','canonical'); document.head.appendChild(c); }
     c.setAttribute('href','https://reverendinsanity.com.ng/wiki/'+slug+'/');
@@ -1106,6 +1109,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       }
     }
     document.title=BASE_TITLE;
+    var homeMeta={'meta[name="description"]':'A Reverend Insanity wiki exploring Gu Zhen Ren’s novel: characters, Gu, cultivation, story guides and community. An encyclopaedia by The Omniarch.','meta[property="og:title"]':BASE_TITLE,'meta[property="og:description"]':'Explore Gu Zhen Ren’s Reverend Insanity: characters, Gu, cultivation, story guides and community in an encyclopaedia by The Omniarch.','meta[property="og:url"]':'https://reverendinsanity.com.ng/'};
+    Object.keys(homeMeta).forEach(function(selector){var meta=document.querySelector(selector);if(meta)meta.setAttribute('content',homeMeta[selector]);});
     var homeCanonical=document.querySelector('link[rel="canonical"]');if(homeCanonical)homeCanonical.setAttribute('href','https://reverendinsanity.com.ng/');
     document.getElementById('profile-panel').hidden=true; wikiView.classList.remove('is-account');
     mainView.hidden = false; wikiView.hidden = true; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(mainView);
@@ -1183,7 +1188,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function renderHits(q){
     var hits=searchRecords(q);
     function marked(t){if(!q)return esc(t);var i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length));}
-    sug.innerHTML=(hits.length?hits.map(function(r){return '<button data-slug="'+esc(r.slug)+'"><span class="s-thumb'+(r.image?'':' empty')+(r.mature?' s-thumb-nsfw':'')+'">'+(r.image?'<img src="'+esc(r.image)+'" alt="">':'◇')+(r.mature?'<b class="s-nsfw">NSFW</b>':'')+'</span><span class="s-txt"><span class="s-title">'+marked(r.title)+'</span><span class="s-kind">'+esc(r.kind)+'</span></span></button>';}).join(''):'<div class="s-empty">No entries match “'+esc(q)+'”.</div>');
+    sug.innerHTML=(hits.length?hits.map(function(r){return '<button data-slug="'+esc(r.slug)+'"><span class="s-thumb'+(r.image?'':' empty')+'">'+(r.image?'<img src="'+esc(r.image)+'" alt="">':'◇')+(r.mature?'<b class="s-nsfw">NSFW</b>':'')+'</span><span class="s-txt"><span class="s-title">'+marked(r.title)+'</span><span class="s-kind">'+esc(r.kind)+'</span></span></button>';}).join(''):'<div class="s-empty">No entries match “'+esc(q)+'”.</div>');
     sug.style.display='block';
   }
   input.addEventListener('input', function(){

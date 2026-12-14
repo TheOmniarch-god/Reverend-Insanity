@@ -80,7 +80,7 @@ for(const slug of ['gallery',...Object.keys(ctx.window.OMNIARCH_ARTICLES)]){
  const alias=fs.readFileSync('dist/wiki/'+decodeURIComponent(old)+'/index.html','utf8');
  assert(alias.includes('url='+target+'"'),old+' has a no-JavaScript fallback');
  assert(alias.includes(JSON.stringify(target)+'+location.search+location.hash'),old+' preserves query and fragment');
- assert(alias.includes('rel="canonical" href="https://www.reverendinsanity.com.ng'+target+'"'),old+' has a canonical destination');
+ assert(alias.includes('rel="canonical" href="https://reverendinsanity.com.ng'+target+'"'),old+' has a canonical destination');
 }
 for(const f of data.files){
  assert(data.artists.some(a=>a.id===f.artist));

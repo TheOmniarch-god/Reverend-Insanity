@@ -1,4 +1,4 @@
-(function(){var A=window.OMNIARCH_ARTICLES,D=window.GZR_GALLERY;function plain(id,title){A[id]={t:title,k:'Index',b:[],ib:[],see:[],cat:[],index:'art-library'};}plain('gallery-artists','Artists');plain('gallery-recent','Recent uploads');plain('gallery-mature','NSFW artwork (blurred)');// Keep internal catalogue IDs stable; public routes use names in every script.
+(function(){var A=window.OMNIARCH_ARTICLES,D=window.GZR_GALLERY;function plain(id,title){A[id]={t:title,k:'Index',b:[],ib:[],see:[],cat:[],index:'art-library'};}plain('gallery-artists','Artists');plain('gallery-recent','Recent uploads');plain('gallery-mature','NSFW artwork');// Keep internal catalogue IDs stable; public routes use names in every script.
 var artistRoutes=Object.create(null),legacyRoutes=Object.create(null);
 D.artists.forEach(function(a){
  var name=a.name.normalize('NFKC').toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'');
