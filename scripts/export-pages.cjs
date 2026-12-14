@@ -48,6 +48,13 @@ function plainText(text) {
 function staticArticle(a, override, slug) {
   if (override) return '<p>' + esc(override.d || '') + '</p>' + (override.content || '');
   if (['about', 'privacy', 'terms-of-service', 'how-to-use'].includes(slug)) return renderers.informationHTML(slug);
+  if (slug.startsWith('gallery-file-')) return context.window.renderImagesGallery(slug);
+  if (slug.startsWith('gallery-subject-')) {
+    const subjectSlug = name => 'gallery-subject-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const files = context.window.GZR_GALLERY.files.filter(file => !file.mature && file.subjects.some(name => subjectSlug(name) === slug));
+    const links = files.map(file => '<li><a href="/wiki/gallery-file-' + esc(file.id) + '/">' + esc(file.title) + '</a></li>').join('');
+    return '<section><p>Artwork related to ' + esc(a.t.replace(/^Images of /, '')) + '. Subject labels are provisional and do not establish a specific scene.</p>' + (links ? '<ul>' + links + '</ul>' : '<p>No public artwork is currently listed for this subject.</p>') + '</section>';
+  }
   if (slug === 'quotes' || a.index === 'quote-volume') return renderers.quotesPortal(slug);
   if (a.index === 'author-archive') return renderers.authorArchiveHTML();
   if (a.index === 'author-writing') return renderers.authorArchiveHTML(a.writingId);
