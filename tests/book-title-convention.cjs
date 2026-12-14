@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const staticDoc=slug=>new JSDOM(fs.readFileSync('dist/wiki/'+slug+'/index.html','utf8')).window.document;
+assert.equal(staticDoc('reverend-insanity').querySelector('#wiki-title').textContent,'《Gu Zhen Ren》');
+assert.equal(staticDoc('gu-zhen-ren').querySelector('#wiki-title').textContent,'Gu Zhen Ren');
+assert(staticDoc('reverend-insanity').title.includes('Reverend Insanity'));
+assert(staticDoc('atoz/G').querySelector('a[href="/wiki/reverend-insanity/"]').textContent.includes('《Gu Zhen Ren》'));
+const html=fs.readFileSync('index.html','utf8'),dom=new JSDOM(html,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/reverend-insanity/',pretendToBeVisual:true}),w=dom.window;
+w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
+for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
+assert.equal(w.document.querySelector('#wiki-title').textContent,'《Gu Zhen Ren》');assert(w.document.querySelector('.ib-name').textContent.includes('《Gu Zhen Ren》'));
+w.history.replaceState(null,'','/wiki/gu-zhen-ren/');w.dispatchEvent(new w.Event('route'));assert.equal(w.document.querySelector('#wiki-title').textContent,'Gu Zhen Ren');
+const input=w.document.querySelector('#search-input');input.value='Gu Zhen Ren';input.dispatchEvent(new w.Event('input',{bubbles:true}));const result=w.document.querySelector('[data-slug="reverend-insanity"]');assert(result&&result.textContent.includes('《Gu Zhen Ren》'));assert(w.document.querySelector('[data-slug="gu-zhen-ren"]'));
+dom.window.close();console.log('PASS: distinct book and author titles, metadata, index and search');
