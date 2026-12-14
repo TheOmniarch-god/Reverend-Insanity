@@ -103,7 +103,7 @@ assert not unexplained, f'pages share a title instead of naming themselves: {lis
 assert len(canonicals) > 2000, f'only {len(canonicals)} canonical addresses: export incomplete'
 # The sitemap must describe the site that was actually written, not a stale list.
 sitemap = (root / 'sitemap.xml').read_text()
-listed = set(re.findall(r'<loc>https://www\.reverendinsanity\.com\.ng/([^<]*)</loc>', sitemap))
+listed = set(re.findall(r'<loc>https://reverendinsanity\.com\.ng/([^<]*)</loc>', sitemap))
 published = {url.split('reverendinsanity.com.ng/', 1)[1] for url in canonicals}
 listed_norm = {l.rstrip('/') for l in listed}
 missing_from_sitemap = {p for p in published if p and p.rstrip('/') not in listed_norm}

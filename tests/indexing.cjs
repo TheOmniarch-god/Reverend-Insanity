@@ -3,10 +3,11 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
 function doc(path){return new JSDOM(fs.readFileSync('dist/'+path,'utf8')).window.document;}
 const home=doc('index.html');
-assert.equal(home.querySelector('link[rel=canonical]').href,'https://www.reverendinsanity.com.ng/');
+assert.equal(home.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');
 assert(!home.querySelector('meta[name=description]').content.includes('Omniarch Translation'));
 assert(home.querySelector('link[rel=icon][sizes="96x96"]'));
 const liquor=doc('wiki/liquor-worm/index.html');
+assert.equal(liquor.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/wiki/liquor-worm/');
 assert(liquor.querySelector('#home-template'));
 assert(!liquor.querySelector('#main-view')); // home exists only inside inert template
 assert(!liquor.querySelector('#wiki-view').hidden);
@@ -15,10 +16,12 @@ assert(liquor.querySelector('#wiki-article').textContent.includes('Flower-Wine M
 assert(!liquor.querySelector('#wiki-article').textContent.includes('Artwork remains with'));
 assert(liquor.querySelector('meta[name=description]').content.endsWith('(Ch. 7).'));
 assert(liquor.querySelector('meta[property="og:image"]').content.endsWith('/assets/inline/gu-seal-icon.png'));
+const letter=doc('wiki/atoz/I/index.html');assert.equal(letter.querySelector('#wiki-title').textContent,'Articles beginning with I');assert(letter.querySelector('#wiki-article .index-list a'));assert(!letter.querySelector('#wiki-article a[href^="/wiki/account"]'));
 const hope=doc('wiki/hope-gu/index.html');assert(hope.querySelector('#wiki-article').textContent.includes('Ren Zu'));
 const news=doc('wiki/articles-apology-eight-honours/index.html');assert(news.querySelector('#wiki-article').textContent.includes('Hu Jintao'));
 const gallery=doc('wiki/gallery-file-hope-gu/index.html');assert(gallery.querySelector('meta[property="og:image"]').content.includes('/assets/share/'));
 assert.equal(gallery.querySelector('meta[property="og:image:width"]').content,'1200');
+assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>https://reverendinsanity.com.ng/wiki/liquor-worm/</loc>'));
 assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('<lastmod>'));
 assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/account</loc>'));
 assert.equal(doc('wiki/account/index.html').querySelector('meta[name=robots]').content,'noindex,follow');
@@ -30,5 +33,5 @@ for(const m of raw.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) if(!/src
 for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
 assert(w.document.querySelector('#main-view').hidden);assert(w.document.querySelector('#wiki-article').textContent.includes('Flower-Wine Monk'));
 w.history.pushState({},'','/mainpage/');w.dispatchEvent(new w.Event('route'));assert(!w.document.querySelector('#main-view').hidden);
-assert.equal(w.document.querySelector('link[rel=canonical]').href,'https://www.reverendinsanity.com.ng/');dom.window.close();
+assert.equal(w.document.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');dom.window.close();
 console.log('PASS: crawlable route content, correct home metadata, Gu icon, artwork cards and interactive navigation');

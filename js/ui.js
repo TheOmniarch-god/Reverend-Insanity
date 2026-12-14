@@ -119,7 +119,7 @@
   function start(){
     if(frame)return;
     frame=document.createElement('iframe');
-    frame.title='Gu Zhen Ren fan-made animation on YouTube';
+    frame.title=button.getAttribute('aria-label') || 'Video on YouTube';
     frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&mute=1&playsinline=1&rel=0';
     frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     frame.allowFullscreen=true;
