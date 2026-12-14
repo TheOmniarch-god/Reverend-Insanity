@@ -14,7 +14,7 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
 const context = {
   window: {addEventListener() {}},
-  document: {addEventListener() {}},
+  document: {addEventListener() {}, getElementById() { return null; }, querySelector() { return null; }},
   location: {pathname: '/', hash: ''}, history: {}
 };
 vm.createContext(context);
@@ -25,10 +25,14 @@ for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
 }
 vm.runInContext(fs.readFileSync(path.join(root, 'js/gallery-data.js'), 'utf8'), context, {timeout: 1000});
 vm.runInContext(fs.readFileSync(path.join(root, 'js/news-data.js'), 'utf8'), context, {timeout: 1000});
-// Run the same chapter/category generation as the browser, before DOM rendering.
-const marker = '  /* ---- growth counters on the main page ---- */';
-if (!app.includes(marker)) throw new Error('Route generation boundary changed; review exporter.');
-vm.runInContext(app.split(marker)[0] + '\n})();', context, {timeout: 1000});
+// Reuse the exact browser renderers for public information and directory pages.
+// Stop before DOM-dependent route mounting; failures are fatal rather than
+// silently publishing abbreviated or stale search content.
+const marker = '  function render(slug){';
+if (!app.includes(marker)) throw new Error('Static rendering boundary changed; review exporter.');
+vm.runInContext(fs.readFileSync(path.join(root, 'js/gallery.js'), 'utf8'), context, {timeout: 5000});
+vm.runInContext(app.split(marker)[0] + '\nwindow.EXPORT_RENDERERS = {informationHTML, portalHTML, encyclopediaIndex, chaptersHTML, letterList, chapterSequence, renderCommunityPortal, adaptationsPortal};\n})();', context, {timeout: 5000});
+const renderers = context.window.EXPORT_RENDERERS;
 const articles = context.window.OMNIARCH_ARTICLES;
 if (!articles || !Object.keys(articles).length) throw new Error('No article routes found');
 const SITE = 'https://reverendinsanity.com.ng';
@@ -41,8 +45,21 @@ const esc = s => String(s)
 function plainText(text) {
   return String(text || '').replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, '$2');
 }
-function staticArticle(a, override) {
+function staticArticle(a, override, slug) {
   if (override) return '<p>' + esc(override.d || '') + '</p>' + (override.content || '');
+  if (['about', 'privacy', 'terms-of-service', 'how-to-use'].includes(slug)) return renderers.informationHTML(slug);
+  if (slug === 'contents') return renderers.encyclopediaIndex();
+  if (slug === 'chapters') return renderers.chaptersHTML();
+  if (slug === 'community') return renderers.renderCommunityPortal(slug, a);
+  if (slug === 'adaptations') return renderers.adaptationsPortal();
+  if (['characters', 'gu', 'cultivation', 'locations', 'clans', 'timeline', 'glossary', 'the-legends-of-ren-zu', 'gallery'].includes(slug)) return renderers.portalHTML(slug, a);
+  if (a.k === 'Category') {
+    const prose = (a.b || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('');
+    const subcategories = a.subcategories && a.subcategories.length ? '<h2>Subcategories</h2>' + renderers.letterList(a.subcategories) : '';
+    const sequence = /^category-(?:chapters|volume-\d+)$/.test(slug);
+    const members = a.members && a.members.length ? '<h2>' + (sequence ? 'Chapters in reading order' : 'Pages in this category') + '</h2>' + (sequence ? renderers.chapterSequence(a.members) + renderers.letterList(a.members.filter(k => !/^chapter-\d+$/.test(k))) : renderers.letterList(a.members)) : '';
+    return prose + subcategories + members;
+  }
   if (a.news && Array.isArray(a.news.body)) return a.news.body.join('');
   const paragraphs = (a.b || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('');
   const sections = (a.sections || []).map(section => '<section><h2>' + esc(section.title) + '</h2>' +
@@ -51,7 +68,7 @@ function staticArticle(a, override) {
     '<li><a href="/wiki/' + esc(slug) + '/">' + esc(articles[slug].t || slug) + '</a></li>').join('');
   return paragraphs + sections + (links ? '<h2>Related pages</h2><ul>' + links + '</ul>' : '');
 }
-function routeContent(shell, a, override) {
+function routeContent(shell, a, override, slug) {
   const start = '<div class="page" id="main-view">';
   const end = '<!-- ================================================= ARTICLE VIEW ================================================= -->';
   if (!shell.includes(start) || !shell.includes(end)) throw new Error('Home shell boundaries changed');
@@ -61,7 +78,7 @@ function routeContent(shell, a, override) {
     .replace(end, '</template><script>(function(){var t=document.getElementById("home-template");t.before(t.content);t.remove();})();</script>\n' + end)
     .replace('<div class="wiki-view" id="wiki-view" hidden>', '<div class="wiki-view" id="wiki-view">')
     .replace('<h1 id="wiki-title">Article</h1>', '<h1 id="wiki-title">' + esc(override ? override.t : a.t) + '</h1>')
-    .replace('<article class="wiki-article" id="wiki-article"></article>', '<article class="wiki-article" id="wiki-article">' + staticArticle(a, override) + '</article>');
+    .replace('<article class="wiki-article" id="wiki-article"></article>', '<article class="wiki-article" id="wiki-article">' + staticArticle(a, override, slug) + '</article>');
   return shell;
 }
 // Every route must answer for itself without JavaScript: its own <title>,
@@ -90,7 +107,7 @@ function metaShell(slug, override, ogImage) {
     .replace(/(<meta property="og:description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
     .replace(/(<meta property="og:url" content=")[^"]*(")/i, (m, p, s) => p + url + s)
     .replace(/<\/head>/i, '<link rel="canonical" href="' + url + '"></head>');
-  shell = routeContent(shell, a, override);
+  shell = routeContent(shell, a, override, slug);
   if (privateUtility(slug)) shell = shell.replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
   // Artwork pages get their own framed share card (built by
   // scripts/build-share-cards.py) instead of the generic site image. Mature
