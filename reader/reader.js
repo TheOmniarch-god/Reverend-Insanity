@@ -78,7 +78,7 @@
   $('settings-toggle').addEventListener('click',function(){openSettings($('reader-settings').hidden);});$('settings-close').addEventListener('click',function(){openSettings(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('reader-settings').hidden)openSettings(false);});
   var savedProgress=get(progressKey,{});
   if(isLibrary){
-    document.title='Reader · Gu Zhen Ren Encyclopedia';
+    document.title='Reader · Gu Zhen Ren Encyclopaedia';
     $('library-count').textContent=chapters.length+' chapters available · Translation in progress';
     chapters.forEach(function(c){var a=document.createElement('a'), num=document.createElement('span'), title=document.createElement('strong'), arrow=document.createElement('span');a.className='library-chapter';a.href=chapterUrl(c.number);num.textContent=pad(c.number);title.textContent=c.title;arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');a.append(num,title,arrow);$('library-chapter-list').appendChild(a);});
     var savedChapter=chapters.find(function(c){return c.number===savedProgress.chapter;});

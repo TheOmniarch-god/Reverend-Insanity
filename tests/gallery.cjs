@@ -364,7 +364,7 @@ w2.history.pushState({},'', '/wiki/fang-yuan/');w2.dispatchEvent(new w2.Event('r
 assert(cw.querySelector('a.chapter-reference[href="/reader/chapter-1/"]'),'chapter citations link to reader');
 // The encyclopedia index is populated, searchable and its category pages have members.
 w2.history.pushState({},'', '/wiki/contents/');w2.dispatchEvent(new w2.Event('route'));
-assert.equal(w2.document.getElementById('wiki-title').textContent,'Encyclopedia Index');
+assert.equal(w2.document.getElementById('wiki-title').textContent,'Encyclopaedia Index');
 assert.equal(cw.querySelectorAll('.index-subject').length,13,'visual entry cards');
 assert(cw.querySelectorAll('.index-feature').length>=6,'featured article shelf');
 assert(cw.querySelector('.index-letter a[href="/wiki/fang-yuan"]'),'A–Z contains story pages');

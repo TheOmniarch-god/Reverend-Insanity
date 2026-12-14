@@ -68,7 +68,7 @@ for page in root.rglob('*.html'):
     meta_counts[title] = meta_counts.get(title, 0) + 1
 dupes = {url: n for url, n in canonicals.items() if n > 1}
 assert not dupes, f'two pages claim the same address: {list(dupes)[:3]}'
-bare = 'Gu Zhen Ren Encyclopedia | Reverend Insanity'
+bare = 'Gu Zhen Ren Encyclopaedia | Reverend Insanity'
 assert bare not in titles, 'a wiki page still shows the site title instead of its own'
 # Two pages may legitimately carry the same title when they describe the same
 # subject: the prose article and the artwork gallery for it, or the two names

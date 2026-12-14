@@ -32,7 +32,7 @@ vm.runInContext(app.split(marker)[0] + '\n})();', context, {timeout: 1000});
 const articles = context.window.OMNIARCH_ARTICLES;
 if (!articles || !Object.keys(articles).length) throw new Error('No article routes found');
 const SITE = 'https://www.reverendinsanity.com.ng';
-const BASE_TITLE = 'Gu Zhen Ren Encyclopedia | Reverend Insanity';
+const BASE_TITLE = 'Gu Zhen Ren Encyclopaedia | Reverend Insanity';
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -277,14 +277,14 @@ for (const chapter of context.window.READER_DATA.chapters) {
   const target = path.join(out, 'reader', `chapter-${chapter.number}`, 'index.html');
   fs.mkdirSync(path.dirname(target), {recursive: true});
   const chapterShell = fs.readFileSync(readerIndex, 'utf8')
-    .replace('<title>Reader · Gu Zhen Ren Encyclopedia</title>', '<title>Chapter ' + chapter.number + ': ' + chapter.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' · Reader</title>')
+    .replace('<title>Reader · Gu Zhen Ren Encyclopaedia</title>', '<title>Chapter ' + chapter.number + ': ' + chapter.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' · Reader</title>')
     .replace('href="https://www.reverendinsanity.com.ng/reader/"', 'href="https://www.reverendinsanity.com.ng/reader/chapter-' + chapter.number + '/"');
   fs.writeFileSync(target, chapterShell);
 }
 const prefaceDir = path.join(out, 'reader', 'preface');
 fs.mkdirSync(prefaceDir, {recursive:true});
 const prefaceShell=fs.readFileSync(readerIndex,'utf8')
-  .replace('<title>Reader · Gu Zhen Ren Encyclopedia</title>', '<title>Author’s Preface · Reader</title>')
+  .replace('<title>Reader · Gu Zhen Ren Encyclopaedia</title>', '<title>Author’s Preface · Reader</title>')
   .replace('href="https://www.reverendinsanity.com.ng/reader/"', 'href="https://www.reverendinsanity.com.ng/reader/preface/"');
 fs.writeFileSync(path.join(prefaceDir,'index.html'),prefaceShell);
 let generated = 0;
@@ -368,7 +368,7 @@ for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
   fs.writeFileSync(path.join(directory, 'index.html'), metaShell(null, {
     slug: 'atoz/' + letter,
     t: 'Index · ' + letter,
-    d: 'Articles beginning with ' + letter + ' in the Gu Zhen Ren Encyclopedia, an index to the omnibus and its companion pages.'
+    d: 'Articles beginning with ' + letter + ' in the Gu Zhen Ren Encyclopaedia, an index to the omnibus and its companion pages.'
   }));
 }
 // Unknown routes still load the client router; GitHub returns HTTP 404 for these.

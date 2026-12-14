@@ -166,7 +166,7 @@ def paste_hero_seal(img, cx, cy, size, rotate=-11, with_ring=False, seal_path=LI
     if with_ring:
         ring_font = F.sans_semibold(14)
         rc = ring_color or (*RED, 46)
-        draw_ring_text(rgba, cx, cy, size * 0.82, 'GU ZHEN REN ENCYCLOPEDIA  •  ', ring_font, rc)
+        draw_ring_text(rgba, cx, cy, size * 0.82, 'GU ZHEN REN ENCYCLOPAEDIA  •  ', ring_font, rc)
     echo = _seal_image(int(size * 1.22), rotate - 5, seal_path=seal_path)
     echo = echo.copy()
     alpha = echo.split()[3].point(lambda a: int(a * 0.16))
@@ -347,7 +347,7 @@ def _apply_default_overlay(img, theme, with_ring=False):
     draw = ImageDraw.Draw(img)
     cx = CARD_W / 2
 
-    kicker = 'GU ZHEN REN ENCYCLOPEDIA'
+    kicker = 'GU ZHEN REN ENCYCLOPAEDIA'
     kf = F.sans_bold(25)
     draw_mixed_line_centered(draw, cx, 254, kicker, kf, kf, a['kicker_color'], letter_spacing=4)
 
@@ -540,7 +540,7 @@ def build_artwork_card(image_path, title, credit_label, credit_name):
     # Text panel on the right, over the lightened/scrimmed backdrop.
     panel_x = 560
     panel_w = CARD_W - 60 - panel_x
-    kicker = 'GU ZHEN REN ENCYCLOPEDIA'
+    kicker = 'GU ZHEN REN ENCYCLOPAEDIA'
     kf = F.sans_semibold(17)
     draw_mixed_line(draw, (panel_x, 96), kicker, kf, kf, RED_DIM, letter_spacing=2)
 
