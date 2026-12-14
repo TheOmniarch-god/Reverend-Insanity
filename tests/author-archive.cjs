@@ -30,11 +30,11 @@ for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272'])
  if(id==='1318')assert(card.querySelector('.archive-source-details').textContent.includes('2016-07-02 03:51:00'));
  if(id==='1403')assert(en.textContent.includes('character verses'));
  if(id==='1753'){
-  assert(card.querySelector('a[href="https://www.69shuba.com/txt/1364/4698078"]'));assert(card.textContent.includes('redirect to the book landing page'));assert(!en.textContent.includes('first-day subscriptions; if results are strong'));
-  for(const phrase of ['pronounced personal style','fellow traveller on the same path','my previous book.','left a novel unfinished','demon lord','[《Gu Zhen Ren》]'])assert(en.textContent.includes(phrase),phrase);
+  assert(card.querySelector('a[href="https://www.69shuba.com/txt/1364/4698078"]'));assert(card.textContent.includes('redirect to the book landing page'));assert(en.textContent.includes('2. First-day and full subscriptions.'));assert(en.textContent.includes('3. Updates.'));assert(zh.textContent.includes('2求首订、全订。'));assert(!en.textContent.includes('first-day subscriptions; if results are strong'));
+  for(const phrase of ['pronounced personal style','fellow traveller on the same path','my previous book.','left a novel unfinished','demon lord','《Gu Zhen Ren》'])assert(en.textContent.includes(phrase),phrase);
   const details=card.querySelector('.archive-source-details').textContent;
-  for(const phrase of ['items 2 and 3 are missing','Volume 1','Volume 5','has not been verified','第五卷：宿命大戰前奏（魔王縱橫）'])assert(details.includes(phrase),phrase);
-  assert(zh.textContent.includes('帶著強烈的個人風格'));
+  for(const phrase of ['supplies items 2 and 3','Volume 1','Volume 5','has not been verified','第五卷：宿命大戰前奏（魔王縱橫）'])assert(details.includes(phrase),phrase);
+  assert(zh.textContent.includes('带着强烈的个人风格'));
  }
 
  page.window.close();
