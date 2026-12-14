@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');
+const html=fs.readFileSync('index.html','utf8'),dom=new JSDOM(html,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true}),w=dom.window;
+w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
+for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
+const file=w.GZR_GALLERY.files.find(f=>f.mature);assert(file,'mature fixture');const doc=w.document;
+assert(doc.querySelector('.collection-card-mature img[src="'+file.thumbnail+'"]'));assert(!doc.querySelector('[data-mature-tap]'));assert(!doc.querySelector('[data-mature]'));
+w.history.replaceState(null,'','/wiki/gallery-file-'+file.id+'/');w.dispatchEvent(new w.Event('route'));
+assert(doc.querySelector('#wiki-article img[src="'+file.image+'"]'));assert(!doc.querySelector('[data-mature]'));assert(doc.querySelector('#wiki-article').textContent.includes('NSFW'));
+const input=doc.querySelector('#search-input');input.value=file.title;input.dispatchEvent(new w.Event('input',{bubbles:true}));const result=doc.querySelector('[data-slug="gallery-file-'+file.id+'"]');if(result)assert(!result.querySelector('.s-thumb-nsfw'));
+dom.window.close();console.log('PASS: mature collection, detail and search are openly browsable');

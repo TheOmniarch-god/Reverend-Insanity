@@ -16,7 +16,7 @@ function visit(p){w.history.replaceState(null,'',p);w.dispatchEvent(new w.Event(
 for(const a of [artists.find(a=>a.id==='artist-117'),artists.find(a=>/[^\x00-\x7f]/.test(a.name))]){
  const slug=w.GZR_ARTIST_ROUTE(a.id);visit('/wiki/'+slug+'/');assert(w.document.querySelector('#wiki-view .collection-artist-head').textContent.includes(a.name));
  visit('/wiki/images-'+a.id+'/?source=old#piece');assert.equal(w.location.pathname+w.location.search+w.location.hash,'/wiki/'+slug+'/?source=old#piece');
- assert(w.document.querySelector('link[rel=canonical]').href.endsWith('/wiki/'+slug));
+ assert(w.document.querySelector('link[rel=canonical]').href.endsWith('/wiki/'+slug+'/'));
 }
 visit('/wiki/gallery-artists/');const hrefs=Array.from(w.document.querySelectorAll('.collection-letter a'),a=>a.getAttribute('href'));assert.equal(hrefs.length,artists.length);assert(hrefs.every(h=>!/^\/wiki\/gallery-artist-\d+\/$/.test(h)));
 console.log('PASS: unique named artist URLs, multilingual routing, directory links and legacy redirects');dom.window.close();

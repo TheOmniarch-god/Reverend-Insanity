@@ -148,8 +148,7 @@ render('gallery-maps');assert($('.collection-empty'));
 for(const a of w.GZR_GALLERY.artists){render('gallery-'+a.id);assert($('#collection-results'));}
 for(const f of w.GZR_GALLERY.files){
   render('gallery-file-'+f.id);
-  if(f.mature){assert($('.collection-mature-gate'),'NSFW file opens on a warning, not the artwork');}
-  else if(/^https?:\/\//.test(f.sourceId)){assert($('.collection-original img'));assert($('.collection-detail a[href="'+f.sourceId+'"]'),'non-Drive source links straight to its origin');}
+  if(/^https?:\/\//.test(f.sourceId)){assert($('.collection-original img'));assert($('.collection-detail a[href="'+f.sourceId+'"]'),'non-Drive source links straight to its origin');}
   else{assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
 }
 render('gallery');
@@ -389,145 +388,17 @@ assert.equal(w3.document.querySelector('#wiki-view .portal-tabs .on').textConten
 assert.equal(a3.querySelectorAll('.adaptation-card').length,4,'four sourced adaptation cards');
 assert(/Kodoku Studio/.test(a3.textContent)&&/Ranhui Culture/.test(a3.textContent)&&/纵横AIGC/.test(a3.textContent)&&/Infinite Aperture/.test(a3.textContent),'each project is identified');
 assert(a3.querySelector('a[href="/wiki/community-infinite-aperture/"]'),'game details route');w3.close();
-// --- NSFW tier: blurred in the grid, opens on tap -------------------------
-// A fresh window: earlier blocks close theirs, and a closed window ignores
-// events. The fixture is synthetic so the shipped catalogue stays at zero
-// mature files until a reviewed one is deliberately imported.
-const domN=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true}),w4=domN.window;
-w4.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w4.scrollTo=function(){};
-for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src||/type=["']application\/ld\+json["']/i.test(m[1]))continue;if(/\S/.test(m[2]))w4.eval(m[2]);}
-w4.eval(fs.readFileSync('js/gallery-data.js','utf8'));w4.eval(fs.readFileSync('js/gallery.js','utf8'));w4.eval(fs.readFileSync('js/app.js','utf8'));
-const mDraft=JSON.parse(JSON.stringify(w4.GZR_GALLERY.files.find(f=>f.id==='art-3c2c11a9ab16d789')));
-mDraft.id='art-maturetest00000001';mDraft.mature=true;mDraft.title='Mature fixture';
-mDraft.image='/assets/collection/art-maturetest00000001.webp';mDraft.thumbnail='/assets/collection/art-maturetest00000001-thumb.webp';
-w4.GZR_GALLERY.files.push(mDraft);
-// A window only counts as new if nothing has closed it: jsdom ignores events
-// on a closed window, silently. Assert it explicitly so a broken setup fails
-// loudly instead of looking like a product bug.
-function assertLive(win,label){assert(!('_closed' in win)||win.location, label+' window is live');}
-const N=s=>w4.document.querySelector(s);
-const rN=id=>{N('#gallery').innerHTML=w4.renderImagesGallery(id);w4.mountImagesGallery();};
-w4.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
-const built=fs.readFileSync('js/gallery-data.js','utf8');
-assert(!built.includes('matureBasis')&&!built.includes('creatorCreditBasis'),'gate basis is a private editorial field and never enters public data');
-assert(w4.OMNIARCH_ARTICLES['gallery-mature'],'NSFW route registered');
-// Searching for the word people actually use must reach the tier.
-// Real catalogue now ships NSFW records, so this searches the live data.
-{const hits=w4.GZR_MEDIA_SEARCH('nsfw');
- assert(hits.length>0,'searching "nsfw" finds the tier');
- assert(hits.every(h=>h.mature),'every hit for that word is marked mature');
- assert(hits.every(h=>/NSFW/.test(h.kind)),'each result labels itself NSFW');}
-assert.equal(w4.OMNIARCH_ARTICLES['gallery-mature'].t,'NSFW artwork (blurred)','route is labelled the way people search for it');
-assert(!w4.localStorage.getItem('ri-gallery-mature'),'the tier starts blurred');
-
-rN('gallery-mature');
-assert(N('.collection-mature-gate')&&/NSFW/.test(N('.collection-mature-gate').textContent),'NSFW page states what it is');
-assert(N('.collection-card-mature'),'the file is listed, so the folder has a visible home');
-assert(!N('.collection-card-mature .is-revealed'),'listed tile renders blurred, not the artwork');
-assert(N('.collection-nsfw'),'tile carries an NSFW badge');
-assert(N('[data-mature-tap]'),'blurred tile is tappable');
-assert(w4.GZR_GALLERY.files.filter(f=>f.mature).every(f=>!f.unblurred),'no separate unblurred derivative is published');
-
-// Tapping reveals in place, without navigating.
-const pathBefore=w4.location.pathname;
-N('[data-mature-tap]').click();
-assert.equal(w4.location.pathname,pathBefore,'tap does not navigate away from the gallery');
-assert(N('.collection-card-mature .is-revealed'),'tap reveals the artwork on its tile');
-assert(!w4.localStorage.getItem('ri-gallery-mature'),'tap-open is never stored as a preference');
-// The blur is a filter over the real thumbnail: one file, no unblurred twin.
-assert(/\.collection-blur img\{[^}]*filter:blur\(/.test(galleryStyles),'blur is a CSS filter on the thumbnail');
-// Very light blur only: the artwork must stay readable, and the tile must not
-// be tinted, dimmed or desaturated. The collection is pencil work on white,
-// which any heavy blur erases completely.
-{const m=galleryStyles.match(/\.collection-blur img\{[^}]*filter:blur\(([\d.]+)px\)/);
- assert(m,'blur radius is a plain px value');
- assert(Number(m[1])<=3,'blur stays very light so the art is visible (got '+m[1]+'px)');
- const rule=galleryStyles.match(/\.collection-blur img\{[^}]*\}/)[0];
- assert(!/saturate|brightness|grayscale|sepia|hue-rotate/.test(rule),'no colour tint or dimming on the blurred artwork');
- assert(!/red|b3261e/.test(rule),'no red wash');}
-assert(!/repeating-linear-gradient\(135deg/.test(galleryStyles.split('Mature gate')[1]||''),'no hatching behind mature tiles');
-assert(/\.collection-blur\.is-revealed img\{filter:none/.test(galleryStyles),'revealing clears the filter rather than swapping the file');
-assert(!/\.collection-nsfw\{[^}]*b3261e/.test(galleryStyles),'the NSFW badge is not red');
-// A higher-specificity .collection-picture>span rule with inset:0 once stretched
-// .collection-nsfw (rgba(20,20,22,.7)) across the whole tile, dimming every NSFW
-// image both before and after reveal. Verify computed styles on the real DOM.
-{const st=w4.document.createElement('style');st.textContent=galleryStyles;w4.document.head.appendChild(st);
- const badge=w4.getComputedStyle(N('.collection-card-mature .collection-nsfw'));
- assert.equal(badge.top,'6px','NSFW badge stays pinned to top-left');
- assert.equal(badge.left,'6px','NSFW badge stays pinned to top-left');
- assert(['','auto'].includes(badge.right),'NSFW badge does not stretch across the tile to dim the image');
- assert(['','auto'].includes(badge.bottom),'NSFW badge does not stretch down the tile to dim the image');
- assert.equal(badge.color,'rgb(255, 255, 255)','NSFW badge text stays white');
- const blurWrap=w4.getComputedStyle(N('.collection-card-mature .collection-blur'));
- assert.equal(blurWrap.backgroundColor,'rgba(0, 0, 0, 0)','blur wrapper adds no dim background');}
-// Every mature record that is actually published must still reach the gallery
-// with the flag set, and be filtered into the NSFW route. A catalogue edit that
-// lost the flag would publish the picture unblurred, which the fixture above
-// cannot catch because it builds its own record.
-// The fixture above is added to the same list, so count only real records and
-// name the three reviewed ones: a lost flag has to fail even with the fixture
-// in place.
-{const real=w4.GZR_GALLERY.files.filter(f=>f.mature&&!f.id.startsWith('art-maturetest'));
- // The gated set is not a hand-written count and not a folder label: it is the
- // per-image review. A collection's owner marking a folder adult says nothing
- // about an individual picture -- both gated collections turned out to mix
- // adult work with ordinary studies -- so the manifest of reviewed verdicts is
- // the source of truth, and a catalogue edit that drops a flag on a reviewed
- // image fails here rather than publishing the picture unblurred.
- const review=fs.readFileSync('research/art/manifest/mature-review-2026-11-17.jsonl','utf8')
-   .split('\n').filter(l=>l.trim()).map(l=>JSON.parse(l));
+// Mature policy and real runtime behavior are checked in the focused suite.
+require('./gallery-open-mature.cjs');
+{const review=fs.readFileSync('research/art/manifest/mature-review-2026-11-17.jsonl','utf8').split('\n').filter(Boolean).map(JSON.parse);
  const expected=review.filter(r=>r.verdict==='gated').map(r=>r.id);
- const unexpectedly=review.filter(r=>r.verdict==='ordinary').map(r=>r.id)
-   .filter(id=>real.some(f=>f.id===id));
- assert(!unexpectedly.length,'a record reviewed as ordinary is not still gated ('+unexpectedly.length+')');
- const missing=expected.filter(id=>!real.some(f=>f.id===id));
- assert(!missing.length,'reviewed records still carry the mature flag (missing '+missing.length+': '+missing.slice(0,3).join(', ')+')');
- assert.equal(real.length,expected.length,'only reviewed records are gated (got '+real.length+', expected '+expected.length+')');
- assert(real.every(f=>f.image&&f.thumbnail&&!f.unblurred),'each gated record has a blurred-derivative pair, not an unblurred twin');
- const nsfw=real.map(f=>f.id).sort();
- const listed=(w4.OMNIARCH_ARTICLES['gallery-mature']&&w4.OMNIARCH_ARTICLES['gallery-mature'].ids)||[];
- if(listed.length)assert.equal(listed.map(x=>typeof x==='string'?x:x.id).sort().join(','),nsfw.join(','),'the NSFW route lists exactly the gated records');}
-// The gate container and its button must be ordinary surfaces. The site's
-// --tg-color-progressive is #8e2622 in the light theme, so using it here paints
-// a dark red panel; that is what the collection owner saw and rejected.
-{const gate=galleryStyles.match(/\.collection-mature-gate\{[^}]*\}/)[0];
- assert(!/progressive/.test(gate),'gate container is not painted with the red accent');
- const btn=galleryStyles.match(/\.collection-mature-open\{[^}]*\}/)[0];
- assert(!/progressive/.test(btn),'gate button is not painted with the red accent');}
-// The tile says NSFW plainly; the caption is not a blurry run-on title.
-assert(!/NSFW · /.test(fs.readFileSync('js/gallery.js','utf8')),'card title is not "NSFW · <title>"');
-assert(/<h4>'\+e\(held\?'NSFW':cardTitle\(f\)\)/.test(fs.readFileSync('js/gallery.js','utf8')),'mature card title is simply NSFW');
-
-// The blur returns for a new visit.
-const domR=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-mature/',pretendToBeVisual:true});
-assert(!domR.window.localStorage.getItem('ri-gallery-mature'),'a new visit starts blurred again');
-
-// The tier appears in ordinary browsing too, still blurred and still tappable.
-// A fresh window so the earlier tap on this fixture is not still remembered.
-const domB=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery-recent/',pretendToBeVisual:true}),w5=domB.window;
-w5.matchMedia=function(){return {matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}};w5.scrollTo=function(){};
-for(const m of shellHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){const src=(m[1].match(/src=\"([^\"]+)\"/)||[])[1];if(src||/type=["']application\/ld\+json["']/i.test(m[1]))continue;if(/\S/.test(m[2]))w5.eval(m[2]);}
-w5.eval(fs.readFileSync('js/gallery-data.js','utf8'));w5.eval(fs.readFileSync('js/gallery.js','utf8'));w5.eval(fs.readFileSync('js/app.js','utf8'));
-const mDraft2=JSON.parse(JSON.stringify(mDraft));w5.GZR_GALLERY.files.push(mDraft2);
-const N5=s=>w5.document.querySelector('#gallery '+s);
-w5.document.body.insertAdjacentHTML('beforeend','<main id="gallery"></main>');
-w5.document.getElementById('gallery').innerHTML=w5.renderImagesGallery('gallery-recent');w5.mountImagesGallery();
-const recentIds=w5.document.querySelector('#gallery #collection-results').dataset.files.split(',');
-assert(recentIds.includes('art-maturetest00000001'),'Recent uploads lists the tier so it has a home');
-assert(N5('.collection-card-mature [data-mature-tap]'),'and it is still blurred and tappable there');
-assert(N5('.collection-card-mature .collection-nsfw'),'the NSFW badge follows the file everywhere');
-w5.close();
-
-// Switching the tier on is separate from tapping a single file.
-w4.localStorage.setItem('ri-gallery-mature','open');
-rN('gallery-mature');
-assert(N('.collection-mature-gate'),'page still explains itself when the tier is on');
-N('[data-mature="close"]').click();
-assert(!w4.localStorage.getItem('ri-gallery-mature'),'switching the tier off clears the stored preference');
-rN('gallery-mature');
-assert(!N('.collection-card-mature .is-revealed'),'switching off re-blurs the tile');
-w4.close();
-console.log(`PASS: category hub, all ${w.GZR_GALLERY.artists.length} artist pages, all artwork detail pages, artist/file search, AI cross-category, volume, pending states, always-visible artwork; images rail restored; community rail-first; adaptations no longer blank; Recent uploads heading live; NSFW tier blurs, opens on tap, and forgets on reload`);
+ const ctx={window:{OMNIARCH_ARTICLES:{}}};require('node:vm').createContext(ctx);require('node:vm').runInContext(fs.readFileSync('js/gallery-data.js','utf8'),ctx);
+ const mature=ctx.window.GZR_GALLERY.files.filter(f=>f.mature);
+ assert(expected.every(id=>mature.some(f=>f.id===id)), 'reviewed mature flags are preserved');
+ assert.equal(mature.length,expected.length,'only reviewed artwork carries a mature flag');
+ assert(!fs.readFileSync('js/gallery-data.js','utf8').includes('matureBasis'),'private editorial data is not exported');
+}
+console.log('PASS: gallery routes, files, attribution and mature labelling');
 
 // --- Shared source titles, queued collections and private filenames ---
 const domQ=new JSDOM(shellHtml,{runScripts:'outside-only',url:'https://reverendinsanity.com.ng/wiki/gallery/',pretendToBeVisual:true}),w6=domQ.window;

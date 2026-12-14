@@ -15,30 +15,9 @@
   var link = function(id,title){return '<a href="'+url(id)+'">'+e(title)+'</a>';};
   var artist = function(id){return D.artists.find(function(a){return a.id===id;});};
   var count = function(id){return visible(D.files).filter(function(f){return f.artist===id;}).length;};
-  // Works imported from a mature room stay in the catalogue so the record is
-  // never lost, but they are not browsable anywhere by default. Enabling the
-  // gate is a deliberate, session-local act: the preference lives in
-  // localStorage under one key and never enters the published data.
-  var MATURE_KEY = 'ri-gallery-mature';
-  // Confirmation is deliberately in memory only: a reload forgets it.
-  var confirmed = {};
+  // Mature-labelled records remain labelled, but are openly browsable.
   function mature(f){return !!(f && f.mature);}
-  // What a browse page may list: ordinary records, plus mature ones once this
-  // browser has opted in. Listing a mature record is not the same as showing
-  // it: the tile stays blurred and still needs a tap.
-  function visible(files){return gateOpen()?files.slice():files.filter(function(f){return !mature(f);});}
-  function gateOpen(){
-    try{return window.localStorage.getItem(MATURE_KEY)==='open';}catch(err){return false;}
-  }
-  function setGate(open){
-    try{ if(open)window.localStorage.setItem(MATURE_KEY,'open'); else window.localStorage.removeItem(MATURE_KEY); }catch(err){}
-  }
-  function matureNotice(count,what){
-    if(!count)return '';
-    return '<section class="collection-mature-notice" aria-labelledby="mature-notice-title"><h4 id="mature-notice-title">'+count+' '+(what||'artwork files')+' held behind the mature gate</h4>'+
-      '<p>These were imported from a source folder the collection owner labelled as mature. They are kept out of ordinary browsing, search, counts and the artwork viewer until this browser opts in, and each file is still opened behind a confirmation.</p>'+
-      '<p><button type="button" class="collection-mature-open" data-mature="open">Show mature artwork in this browser</button></p></section>';
-  }
+  function visible(files){return files.slice();}
   // Collection numbers stay on cards. A creator project title or provisional
   // related subjects give the opened artwork useful context without inventing a scene.
   function artworkName(f){
@@ -91,18 +70,6 @@
   }
   function artworkSearch(f){return (f.mature?'NSFW mature adult ':'')+f.title+' '+(f.creatorTitle||'')+' '+(f.creatorAssetTitle||'')+' '+(f.creatorScene||'')+' '+(f.collectionSeries||'')+' '+f.subjects.join(' ')+' '+artist(f.artist).name;}
   function image(f,full,style){return '<img src="'+e(full?f.image:f.thumbnail)+'" alt="'+e(full?artworkName(f).name+', '+f.title:f.title)+'"'+(style?' style="'+style+'"':'')+' loading="lazy" decoding="async">';}
-  // NSFW tiles follow the pattern the collection owner asked for: the artwork
-  // is in the grid, blurred, and tapping opens it. The blur is a CSS filter on
-  // the real thumbnail rather than a cover image, so the tile keeps the
-  // artwork's own shape, and the unblurred file is never a separate URL a
-  // crawler could index.
-  function matureTile(f,revealed){
-    return '<span class="collection-blur'+(revealed?' is-revealed':'')+'">'+
-      '<img src="'+e(f.thumbnail)+'" alt="" aria-hidden="true" loading="lazy" decoding="async">'+
-      '</span>'+
-      '<span class="collection-nsfw">NSFW</span>'+
-      (revealed?'':'<span class="collection-blur-hint">Tap to view</span>');
-  }
   // The collection reuses source titles: "Reverend Insanity artwork 38" names
   // five different pictures, and several artists each number their own files
   // from "Artwork 1". Neither is a real title, so neither is invented here.
@@ -141,16 +108,16 @@
   function cards(files){
     return '<div class="collection-grid">'+files.map(function(f){
       var ratio=Math.max(.5,Math.min(2.4,f.dimensions[0]/f.dimensions[1]));
-      var held=mature(f),revealed=held&&confirmed[f.id];
+      var held=mature(f);
       return '<article class="collection-card'+(held?' collection-card-mature':'')+'" style="--art-ratio:'+ratio+'">'+
-        '<a class="collection-picture" data-view-art="'+e(f.id)+'"'+(held&&!revealed?' data-mature-tap="'+e(f.id)+'"':'')+' href="'+url('gallery-file-'+f.id)+'">'+
-        (held?matureTile(f,revealed):image(f,false))+
-        '<div class="collection-caption"><h4>'+e(held?'NSFW':cardTitle(f))+'</h4>'+
+        '<a class="collection-picture" data-view-art="'+e(f.id)+'"'+' href="'+url('gallery-file-'+f.id)+'">'+
+        image(f,false)+
+        '<div class="collection-caption"><h4>'+e(cardTitle(f))+'</h4>'+
         '<p>'+e(cardByline(f))+'</p><small>'+f.dimensions.join(' × ')+'</small>'+
         (f.creatorCredit?'<small>Credit on the artwork</small>':'')+
         (unverifiedArtist(artist(f.artist))?'<small class="collection-unverified-badge">Artist unconfirmed</small>':'')+
         (f.method==='collection-labelled AI'?'<small>AI-labelled</small>':'')+
-        (held&&revealed?'<small>Shown for this visit</small>':'')+
+        (held?'<small>NSFW · mature content</small>':'')+
         (/^gallery-volume-[1-6]$/.test(current)?'<small>'+(f.volume===current.slice(8)?'Volume in collection filename':'Related subject · scene unverified')+'</small>':'')+
         '</div></a></article>';
     }).join('')+'</div>';
@@ -314,7 +281,7 @@
     var rows=D.artists.filter(function(a){return (a.name+' '+a.folderName).toLowerCase().includes((q||'').toLowerCase());}).sort(function(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true});});
     var groups={};rows.forEach(function(a){var letter=/^[a-z]/i.test(a.name)?a.name[0].toUpperCase():/^\d/.test(a.name)?'0–9':'Other scripts';(groups[letter]=groups[letter]||[]).push(a);});
     var nsfwCount=D.files.filter(mature).length;
-    var nsfwHint=(q&&/^(nsfw|mature|adult)$/i.test(q.trim())&&nsfwCount)?'<p class="collection-note">No artist is named that. '+link('gallery-mature','NSFW artwork')+' is a tier, not an artist: '+nsfwCount+' '+(nsfwCount===1?'file is':'files are')+' blurred behind it.</p>':'';
+    var nsfwHint=(q&&/^(nsfw|mature|adult)$/i.test(q.trim())&&nsfwCount)?'<p class="collection-note">No artist is named that. '+link('gallery-mature','NSFW artwork')+' is a tier, not an artist: '+nsfwCount+' '+(nsfwCount===1?'file is':'files are')+' in the collection.</p>':'';
     el.innerHTML='<p role="status">'+rows.length+' matching artist/source records</p>'+nsfwHint+'<nav class="collection-az" aria-label="Artist letters">'+Object.keys(groups).map(function(g){return '<a href="#artists-'+e(g.replace(/\W/g,''))+'">'+e(g)+'</a>';}).join('')+'</nav>'+Object.keys(groups).map(function(g){return '<section class="collection-letter" id="artists-'+e(g.replace(/\W/g,''))+'"><h4>'+e(g)+'</h4><ul>'+groups[g].map(function(a){return '<li>'+link('gallery-'+a.id,a.name)+'<small>'+ (count(a.id)?count(a.id)+' imported':'Not yet imported')+'</small></li>';}).join('')+'</ul></section>';}).join('')+(rows.length?'':'<p>No artist matches that search.</p>');
   }
   function home(){
@@ -346,36 +313,15 @@
         {id:'gallery-others',title:'Others',n:catN('others')},
         {id:'gallery-ai',title:'AI-labelled artwork',n:catN('ai')},
         {id:'gallery-recent',title:'All imported artwork',n:visible(D.files).length},
-        {id:'gallery-mature',title:'NSFW artwork (blurred)',n:D.files.filter(mature).length}
+        {id:'gallery-mature',title:'NSFW artwork',n:D.files.filter(mature).length}
       ]}
     ];
     var tree='<div class="collection-tree-columns">'+groups.map(function(g){var head=g.id?link(g.id,g.title):e(g.title);return '<section class="collection-tree-group"><h4>'+head+'</h4>'+(g.children.length?'<ul>'+g.children.map(item).join('')+'</ul>':'')+'</section>';}).join('')+'</div>';
-    return heading('Featured artists',link('gallery-artists','Artists & sources →'))+'<div class="collection-featured">'+featured+'</div>'+heading('Categories','','collection-categories-heading')+tree+heading('Recent uploads',link('gallery-recent','All uploads →'))+cards(visible(D.files).slice(-6).reverse())+matureNotice(D.files.filter(mature).length);
+    return heading('Featured artists',link('gallery-artists','Artists & sources →'))+'<div class="collection-featured">'+featured+'</div>'+heading('Categories','','collection-categories-heading')+tree+heading('Recent uploads',link('gallery-recent','All uploads →'))+cards(visible(D.files).slice(-6).reverse());
   }
-  // A mature file is never rendered until this browser has both opened the
-  // gate page and pressed through a confirmation on this specific artwork.
-  function matureInterstitial(f){
-    var a=artist(f.artist);
-    return '<div class="collection-mature-gate"><p class="collection-overline">NSFW</p><h3>Adult artwork</h3>'+
-      '<p>This file is adult material. It is blurred in the gallery until it is opened.</p>'+
-      '<dl><dt>Collection</dt><dd>'+e(f.title)+'</dd><dt>Credited collection</dt><dd>'+e(a?a.name:'Unresolved')+'</dd><dt>Original dimensions</dt><dd>'+f.dimensions.join(' × ')+'</dd></dl>'+
-      '<p><button type="button" class="collection-mature-open" data-mature="confirm" data-file="'+e(f.id)+'">Show the artwork</button> '+
-      '<button type="button" class="collection-mature-open" data-mature="close">Keep this tier blurred</button></p>'+
-      '<p class="collection-note">Opening it lasts for this visit only; the blur comes back next time. '+link('gallery-mature','About the NSFW tier')+' · '+link('gallery','Back to the gallery')+'</p></div>';
-  }
-  // The gate room: the only place mature files are listed, and even here the
-  // tiles stay inert until the browser has opted in.
   function matureRoom(){
-    var held=D.files.filter(mature),a;
-    var head='<section class="collection-mature-gate"><p class="collection-overline">NSFW</p><h3>Mature artwork</h3>'+
-      '<p>'+held.length+' imported '+(held.length===1?'file':'files')+' '+(held.length===1?'is':'are')+' adult material. They are blurred in every grid and open when you tap them; the tile then stays revealed for this visit only.</p>'+
-      '<p>Tap open is deliberately not a cookie. Nothing is remembered about which files you have opened, and the blur returns on your next visit unless you keep the tier switched on below.</p>'+
-      '<p class="collection-mature-state" role="status">'+(gateOpen()?'This browser keeps the NSFW tier switched on.':'This browser blurs the NSFW tier and opens one file at a time.')+'</p>'+
-      '<p>'+(gateOpen()?'<button type="button" class="collection-mature-open" data-mature="close">Blur the NSFW tier again in this browser</button>':'<button type="button" class="collection-mature-open" data-mature="open">Keep the NSFW tier switched on in this browser</button>')+'</p>'+
-      '<p class="collection-note">This tier covers adult material only. Artwork depicting sexualised minors is excluded from publication outright: it is not in this tier, it is not blurrable, and it is not reachable from this page or any other.</p></section>';
-    if(!held.length)return head+'<p>No mature artwork has been imported yet. Source folders are still being reviewed.</p>';
-    return head+heading('Adult artwork in this collection','<span>'+held.length+' '+(held.length===1?'file':'files')+'</span>')+cards(held)+
-      '<p class="collection-note">Counts elsewhere on the site leave this tier out. To see these files in ordinary browsing, switch the tier on above.</p>';
+    var held=D.files.filter(mature);
+    return '<section class="collection-mature-gate"><p class="collection-overline">NSFW</p><h3>Mature artwork</h3><p>This collection contains adult material. Artwork depicting sexualised minors is excluded from publication.</p></section>'+(held.length?heading('Adult artwork in this collection')+cards(held):'<p>No mature artwork has been imported yet.</p>');
   }
   function detail(f){
     var a=artist(f.artist),kind=sourceKind(a,f);
@@ -389,7 +335,7 @@
     }
     var tierRow=kind==='kolev-drive'?'<dt>Source tier</dt><dd>'+e(a.tier)+' · collection label, not a quality rating</dd>':'';
     var originalLink=/^https?:\/\//.test(f.sourceId)?'<p><a href="'+e(f.sourceId)+'" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>':'<p><a href="https://drive.google.com/file/d/'+e(f.sourceId)+'/view" target="_blank" rel="noopener">'+(f.imageProvenance?'View earlier Drive version':'View original Drive file')+' ↗</a></p>';
-    return '<div class="collection-detail">'+('<a class="collection-original" aria-label="'+e('Open artwork: '+artworkName(f).name)+'" data-view-art="'+e(f.id)+'" href="'+e(f.image)+'" target="_blank" rel="noopener">'+image(f,true)+'</a>')+'<aside><p class="collection-overline">REVEREND INSANITY · '+e(f.format)+'</p>'+artworkNaming(f)+sourceContributor(f,a)+unverifiedNote(f,a,kind)+creatorNote+'<dl><dt>Source</dt><dd>'+e(sourceLabel(a,f))+'</dd><dt>Volume</dt><dd>'+(f.volume?link('gallery-'+f.volume,'Volume '+f.volume.slice(7))+' · source filename; not text-verified':'Not yet assigned')+'</dd><dt>Creation method</dt><dd>'+e(f.method)+'</dd>'+tierRow+'<dt>Original dimensions</dt><dd>'+f.dimensions.join(' × ')+'</dd><dt>Content notes</dt><dd>'+e(f.contentWarnings.join(', ')||'No warning recorded; review is not a safety guarantee')+'</dd></dl>'+(f.chapterLabel?'<p class="collection-note">Source filename references Chapter '+f.chapterLabel+'. Not text-verified; no chapter gallery is created.</p>':'')+originalLink+'<p>'+source(a)+'</p>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?'<p><a class="collection-creator-source" href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">View matched creator post ↗</a></p><p class="collection-note">The image has been visually matched to this creator post; other details may remain provisional.</p>':'')+'<p class="collection-note">Source and credit labels are retained for provenance. Artwork rights remain with their respective holders; no new licence is asserted.</p>'+(f.originalFilename?'<p class="collection-note">Original filename: '+e(f.originalFilename)+'</p>':'<p class="collection-note">The original filename is kept in the private catalogue and is not published here.</p>')+'</aside></div>'+variantNotice(f)+heading('Related subjects')+classificationNote(f,a)+subjectIndex([f])+(f.related.length?heading('Related versions & works')+cards(D.files.filter(function(x){return f.related.includes(x.id);})):'');
+    return '<div class="collection-detail">'+('<a class="collection-original" aria-label="'+e('Open artwork: '+artworkName(f).name)+'" data-view-art="'+e(f.id)+'" href="'+e(f.image)+'" target="_blank" rel="noopener">'+image(f,true)+'</a>')+'<aside><p class="collection-overline">REVEREND INSANITY · '+e(f.format)+(mature(f)?' · NSFW':'')+'</p>'+artworkNaming(f)+sourceContributor(f,a)+unverifiedNote(f,a,kind)+creatorNote+'<dl><dt>Source</dt><dd>'+e(sourceLabel(a,f))+'</dd><dt>Volume</dt><dd>'+(f.volume?link('gallery-'+f.volume,'Volume '+f.volume.slice(7))+' · source filename; not text-verified':'Not yet assigned')+'</dd><dt>Creation method</dt><dd>'+e(f.method)+'</dd>'+tierRow+'<dt>Original dimensions</dt><dd>'+f.dimensions.join(' × ')+'</dd><dt>Content notes</dt><dd>'+e(f.contentWarnings.join(', ')||'No warning recorded; review is not a safety guarantee')+'</dd></dl>'+(f.chapterLabel?'<p class="collection-note">Source filename references Chapter '+f.chapterLabel+'. Not text-verified; no chapter gallery is created.</p>':'')+originalLink+'<p>'+source(a)+'</p>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?'<p><a class="collection-creator-source" href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">View matched creator post ↗</a></p><p class="collection-note">The image has been visually matched to this creator post; other details may remain provisional.</p>':'')+'<p class="collection-note">Source and credit labels are retained for provenance. Artwork rights remain with their respective holders; no new licence is asserted.</p>'+(f.originalFilename?'<p class="collection-note">Original filename: '+e(f.originalFilename)+'</p>':'<p class="collection-note">The original filename is kept in the private catalogue and is not published here.</p>')+'</aside></div>'+variantNotice(f)+heading('Related subjects')+classificationNote(f,a)+subjectIndex([f])+(f.related.length?heading('Related versions & works')+cards(D.files.filter(function(x){return f.related.includes(x.id);})):'');
   }
   var emptyKnowledge={
     ranks:{h:'Gu Masters & ranks',p:'Power in 蛊真人 is measured in 转 (revolves/ranks), from 一转 (first revolve, beyond which no one without an opened aperture qualifies as a Gu Master) through to 九转, with legendary powers (大道) and the world’s rarest masters above them, the Venerables (尊者). Each revolve deepens a Master’s primeval essence and the quality of Gu they can refine and control. The story itself introduces the ranking system and inherited ranks in its early chapters (this wiki’s Chapter 7 brief covers rank inheritances), but the full rank table has not yet been cited on this wiki.'},
@@ -403,9 +349,8 @@
     if(sl==='gallery')return home();
     if(sl==='gallery-artists')return artistDirectory();
     if(sl==='gallery-mature')return matureRoom();
-    if(sl.startsWith('gallery-file-')){var f=D.files.find(function(x){return 'gallery-file-'+x.id===sl;});return f?(mature(f)&&!confirmed[f.id]?matureInterstitial(f):detail(f)):'<p>Artwork not found.</p>';}
-    // While the tier is shut, mature files are still listed where they live so
-    // the folder has a visible home, and they render blurred.
+    if(sl.startsWith('gallery-file-')){var f=D.files.find(function(x){return 'gallery-file-'+x.id===sl;});return f?detail(f):'<p>Artwork not found.</p>';}
+    // All published artworks participate in the collections.
     var files=D.files.slice(),intro='',a;
     if(sl.startsWith('gallery-artist-')){
       a=artist(sl.slice(8));files=files.filter(function(f){return f.artist===a.id;});
@@ -426,7 +371,7 @@
     }else if(sl==='gallery-volume-unassigned'){files=files.filter(function(f){return !f.volume;});intro='<p>These works have no explicit volume placement. Some also appear in volume galleries because of their related subjects; that does not assign them to a specific scene or chapter.</p>';
     }else if(sl==='gallery-volumes'){
       var panels=D.volumes.map(function(v){var matches=volumeFiles(v),cover=D.files.find(function(f){return f.id===v.coverId;});
-        return '<section class="collection-panel"><h4>'+link('gallery-volume-'+v.number,volumeTitle(v))+'</h4>'+(cover?'<a class="volume-cover" href="'+url('gallery-volume-'+v.number)+'">'+image(cover,false,'width:100%;height:180px;object-fit:cover;display:block')+'</a>':'')+'<p>Chapters '+e(v.chapters)+' · '+matches.length+' related images'+(cover?'<br>Cover art: '+link('gallery-file-'+cover.id,artist(cover.artist).name):'')+'</p></section>';
+        return '<section class="collection-panel"><h4>'+link('gallery-volume-'+v.number,volumeTitle(v))+'</h4>'+(cover?'<a class="volume-cover" aria-label="'+e('Browse artwork for '+volumeTitle(v))+'" href="'+url('gallery-volume-'+v.number)+'">'+image(cover,false,'width:100%;height:180px;object-fit:cover;display:block')+'</a>':'')+'<p>Chapters '+e(v.chapters)+' · '+matches.length+' related images'+(cover?'<br>Cover art: '+link('gallery-file-'+cover.id,artist(cover.artist).name):'')+'</p></section>';
       }).join('');
       panels+='<section class="collection-panel"><h4>'+link('gallery-volume-unassigned','Without an explicit volume assignment')+'</h4><p>'+D.files.filter(function(f){return !f.volume;}).length+' imported files have no explicit placement; some appear above as related-subject artwork.</p></section>';
       return heading('Browse by volume')+'<p>Explore all six volumes. Images include labelled artwork and related subjects, not necessarily scenes from that volume.</p><div class="collection-panels">'+panels+'</div>';
@@ -445,7 +390,7 @@
     files=files.slice().reverse();
     return intro+(isArtist?artistCategoryFilters(files):sl.startsWith('gallery-subject-')?'':subjectIndex(files,cat?cat.id:null))+heading(/^gallery-volume-[1-6]$/.test(sl)?'Related artwork':'Media in this collection')+'<label class="collection-search">Search this collection<input id="collection-file-search" type="search" placeholder="Title, subject or artist…"></label><p id="collection-result-count" role="status"></p><div id="collection-results" data-files="'+e(files.map(function(f){return f.id;}).join(','))+'"></div>'+(isArtist?artistNavigation(files):'');
   }
-  window.renderImagesGallery=function(sl){current=window.GZR_ARTIST_ROUTES[sl]?'gallery-'+window.GZR_ARTIST_ROUTES[sl]:(sl||'gallery');return '<section class="collection-library"><div class="collection-warning"><span>Art includes later-story scenes and fan interpretations.</span></div><div id="collection-body">'+page(current)+'</div><p class="collection-footer">A partial gallery from multiple sources; it is not a complete mirror of the KolevXD Drive collection or any other archive. Artwork pages show source and credit details. '+visible(D.files).length+' image files available.'+(D.files.length-visible(D.files).length?' ('+(D.files.length-visible(D.files).length)+' more behind the '+link('gallery-mature','mature gate')+')':'')+' Importing is ongoing. '+ '<a href="https://drive.google.com/drive/folders/'+D.rootId+'" target="_blank" rel="noopener">Browse KolevXD Drive collection ↗</a></p></section>';};
+  window.renderImagesGallery=function(sl){current=window.GZR_ARTIST_ROUTES[sl]?'gallery-'+window.GZR_ARTIST_ROUTES[sl]:(sl||'gallery');return '<section class="collection-library"><div class="collection-warning"><span>Art includes later-story scenes, fan interpretations and mature material.</span></div><div id="collection-body">'+page(current)+'</div><p class="collection-footer">A partial gallery from multiple sources; it is not a complete mirror of the KolevXD Drive collection or any other archive. Artwork pages show source and credit details. '+visible(D.files).length+' image files available.'+' Importing is ongoing. '+ '<a href="https://drive.google.com/drive/folders/'+D.rootId+'" target="_blank" rel="noopener">Browse KolevXD Drive collection ↗</a></p></section>';};
   function fillFiles(q){var el=mountedResults&&mountedResults.isConnected?mountedResults:(mountedBody||document).querySelector('#collection-results');if(!el)return;var ids=el.dataset.files.split(',');var byId={};D.files.forEach(function(f){byId[f.id]=f;});
     // The order baked into data-files by page() is the one that should reach
     // the screen (e.g. newest-added first on Recent uploads); a plain
@@ -470,7 +415,7 @@
     mountedResults=mountedBody?mountedBody.querySelector('#collection-results'):null;
     mountedCount=mountedBody?mountedBody.querySelector('#collection-result-count'):null;
     mountedDirectory=mountedBody?mountedBody.querySelector('#collection-directory'):null;
-    fillDirectory('');fillFiles('');bindMatureControls();
+    fillDirectory('');fillFiles('');
   };
   document.addEventListener('input',function(ev){if(ev.target.id==='collection-artist-search')fillDirectory(ev.target.value);if(ev.target.id==='collection-file-search')fillFiles(ev.target.value);});
   document.addEventListener('click',function(ev){var button=ev.target.closest('[data-artist-category]');if(!button)return;var results=document.getElementById('collection-results');if(!results)return;results.dataset.category=button.dataset.artistCategory;document.querySelectorAll('[data-artist-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});fillFiles((document.getElementById('collection-file-search')||{}).value||'');});
@@ -479,7 +424,6 @@
   function closeViewer(restore){if(!viewer)return;if(restore!==false&&viewerOrigin&&location.pathname===viewerURL)history.replaceState(viewerOrigin.state,'',viewerOrigin.url);viewerOrigin=null;viewerURL=null;if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});viewer.close();viewer.remove();viewer=null;if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
   function showArtwork(){
     var f=D.files.find(function(f){return f.id===sequence[position];});if(!f)return;viewerURL=url('gallery-file-'+f.id);history.replaceState(history.state,'',viewerURL);
-    if(mature(f)&&!confirmed[f.id]){viewer.querySelector('.art-viewer-stage').innerHTML='<div class="collection-mature-tile"><span>Mature</span><small>Open this file from its detail page to see the warning</small></div>';viewer.querySelector('.art-viewer-info').innerHTML='<h3>Mature artwork held</h3><p>'+link('gallery-mature','Open the mature gate settings')+'</p>';return;}
     viewer.querySelector('.art-viewer-stage').innerHTML='<img src="'+e(f.image)+'" alt="'+e(artworkName(f).name+', '+f.title)+'">';
     var a=artist(f.artist);
     viewer.querySelector('.art-viewer-info').innerHTML='<button type="button" class="art-viewer-share" data-view-share>Share</button>'+artworkNaming(f)+sourceContributor(f,a)+(f.creatorCredit?'<p>Artist credit on the artwork: '+e(f.creatorCredit)+'</p>':'')+'<p>Source: '+e(sourceLabel(a,f))+'</p><p>'+f.dimensions.join(' × ')+' · '+(position+1)+' / '+sequence.length+'</p><p>'+link('gallery-file-'+f.id,'Artwork details & suggest a correction')+' · <a href="'+e(f.image)+'" target="_blank" rel="noopener">Open image</a>'+(f.creatorSource && /^https:\/\//.test(f.creatorSource)?' · <a href="'+e(f.creatorSource)+'" target="_blank" rel="noopener noreferrer">Creator post ↗</a>':'')+'</p><p class="collection-note">Rights remain with their respective holders. No licence or permission is inferred.</p>';
@@ -501,53 +445,7 @@
     viewer.addEventListener('click',function(ev){if(ev.target.closest('[data-view-close]'))closeViewer();else if(ev.target.closest('[data-view-prev],[data-view-next]')){position=(position+(ev.target.closest('[data-view-prev]')?-1:1)+sequence.length)%sequence.length;showArtwork();}else if(ev.target.closest('[data-view-share]')){var shareURL=new URL(viewerURL,location.origin).href,button=ev.target.closest('[data-view-share]');if(navigator.share){navigator.share({title:document.title,url:shareURL}).catch(function(){});}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareURL).then(function(){button.textContent='Link copied';},function(){window.prompt('Copy artwork link:',shareURL);});}else window.prompt('Copy artwork link:',shareURL);}else if(ev.target.closest('[data-view-full]')){if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen().catch(function(){});}else if(viewer.requestFullscreen)viewer.requestFullscreen().catch(function(){});}else if(ev.target.closest('a')&&!ev.target.closest('a[target]'))closeViewer();});
     viewer.showModal();viewer.querySelector('[data-view-close]').focus();
   }
-  // Mature gate controls. Re-rendering the current route keeps every other
-  // surface consistent instead of patching tiles one at a time.
-  // The mounted view is recorded at mount time. A page can legitimately hold
-  // more than one gallery shell (the routed article and a test harness both
-  // can), and re-rendering must hit the one the visitor is looking at.
   var mountedBody=null;
-  function rerender(){
-    if(!window.renderImagesGallery)return;
-    var body=mountedBody&&mountedBody.isConnected?mountedBody:document.getElementById('collection-body');
-    if(body)body.innerHTML=page(current);
-    if(window.mountImagesGallery)window.mountImagesGallery();
-  }
-  function gateControl(ev){
-    var gate=ev.currentTarget;
-    ev.preventDefault();
-    var action=gate.getAttribute('data-mature');
-    if(action==='open'){setGate(true);rerender();return;}
-    // Turning the tier off means blurred again, immediately: the reveals held
-    // for this page load go with it.
-    if(action==='close'){setGate(false);confirmed={};rerender();return;}
-    if(action==='room'){if(window.go)window.go('gallery-mature');else location.href=url('gallery-mature');return;}
-    if(action==='confirm'){
-      var target=D.files.find(function(f){return f.id===gate.getAttribute('data-file');});
-      if(!target)return;
-      confirmed[target.id]=true;
-      rerender();
-    }
-  }
-  // Bind the gate controls to the nodes that actually exist after a render.
-  // Doing it here keeps the controls working whatever routed the page, instead
-  // of depending on one delegated listener catching the event.
-  function bindMatureControls(){
-    Array.prototype.forEach.call(document.querySelectorAll('[data-mature]'),function(el){
-      if(el._matureBound)return;
-      el._matureBound=true;
-      el.addEventListener('click',gateControl);
-    });
-  }
-  // A tap on a blurred tile reveals it in place. It does not navigate, and it
-  // records nothing beyond this page load.
-  document.addEventListener('click',function(ev){
-    var tap=ev.target.closest('[data-mature-tap]');if(!tap)return;
-    ev.preventDefault();ev.stopPropagation();
-    var id=tap.getAttribute('data-mature-tap');
-    confirmed[id]=true;
-    rerender();
-  },true);
   document.addEventListener('click',function(ev){var a=ev.target.closest('[data-view-art]');if(a&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){ev.preventDefault();openViewer(a.dataset.viewArt,a);}});
   window.addEventListener('popstate',function(){closeViewer(false);});
   window.GZR_MEDIA_SEARCH=function(q){var query=(q||'').toLowerCase();return D.files.filter(function(f){return artworkSearch(f).toLowerCase().includes(query);}).map(function(f){return {slug:'gallery-file-'+f.id,title:f.title,image:f.thumbnail,mature:!!f.mature,kind:(f.mature?'NSFW artwork · ':'Artwork · ')+cardByline(f)};});};
