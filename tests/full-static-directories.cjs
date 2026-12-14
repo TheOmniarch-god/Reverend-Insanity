@@ -22,6 +22,17 @@ for(const slug of ['contents','chapters','characters','gu','cultivation','locati
   const source=links(live), actual=links(stat);for(const href of source)assert(actual.has(href),slug+' missing '+href);
   assert(actual.size>=3,slug+' has navigable public links');
 }
+for(const slug of ['quotes','quotes-volume-1','quotes-volume-1-fang-yuan','author-writing-1753','authors-archive','community-kodoku','discussion-center']){
+  w.history.replaceState(null,'','/wiki/'+slug+'/');w.dispatchEvent(new w.Event('route'));
+  const stat=exported(slug).querySelector('#wiki-article'),live=w.document.querySelector('#wiki-article');
+  assert.equal(stat.textContent,live.textContent,slug+' static text matches browser');
+}
+assert(exported('articles').querySelector('#wiki-article').textContent.includes('The Eight Honours and Eight Disgraces'));
+for(const slug of ['quotes-volume-1','quotes-volume-1-fang-yuan']){
+ const doc=exported(slug);assert(doc.querySelector('#wiki-article').textContent.includes('I shall yet remain a demon in the life to come!'));assert(!doc.querySelector('meta[name=robots][content*=noindex]'));
+}
+assert(fs.readFileSync('dist/reader/chapter-1/index.html','utf8').includes('I shall yet remain a demon in the life to come!'));
+assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/quotes-volume-1-fang-yuan/'));
 const cat=exported('category-characters').querySelector('#wiki-article');assert(cat.textContent.includes('Pages in this category')||cat.textContent.includes('Subcategories'));assert(cat.querySelectorAll('a').length>2);
 const volume=exported('category-volume-1').querySelector('#wiki-article');assert(volume.textContent.includes('Chapters in reading order'));assert(volume.querySelector('a[href="/reader/chapter-1/"]'));
 dom.window.close();console.log('PASS: full static information, directories and category links match browser content');
