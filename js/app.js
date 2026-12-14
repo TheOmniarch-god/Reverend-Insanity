@@ -810,7 +810,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     ] : [
       ['our-project','An encyclopedia for the Gu world',[
         'Gu Zhen Ren Encyclopaedia, also known as Reverend Insanity Encyclopaedia, is a wiki and information center devoted to Gu Zhen Ren and the community around it. Created by The Omniarch, it brings the novel’s people, places, ideas and creative community together in a considered, accessible home.',
-        'At its heart is a simple ambition: to make a vast and intricate world inviting to explore without losing the detail that gives it life. Whether you have just opened the first chapter or are returning to a familiar idea, the encyclopedia is designed to offer a path into the story and room to look more closely.'
+        'At its heart is a simple ambition: to make a vast and intricate world inviting to explore without losing the detail that gives it life. Whether you have just opened the first chapter or are returning to a familiar idea, the encyclopaedia is designed to offer a path into the story and room to look more closely.',
+        'The project also aspires to create a masterpiece of an encyclopaedia for the Reverend Insanity community: a richly detailed, carefully sourced and welcoming reference worthy of standing among the best fan wikis. Tolkien Gateway, A Wiki of Ice and Fire and Bulbapedia are examples of the kind of depth and dedication we admire. This is an ambition to work towards, not a claim that the project has already reached it.'
       ]],
       ['the-work','The novel and its translation',[
         'Gu Zhen Ren (蛊真人), widely known in English as Reverend Insanity, is a xianxia novel by the author Gu Zhen Ren. It follows Fang Yuan through a world shaped by Gu, cultivation, ambition and consequence. The encyclopedia follows the literary translation published by The Omniarch Translations, using its terminology and its published progress as the foundation for story coverage.',
