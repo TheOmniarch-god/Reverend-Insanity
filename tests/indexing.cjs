@@ -23,8 +23,11 @@ const gallery=doc('wiki/gallery-file-hope-gu/index.html');assert(gallery.querySe
 assert.equal(gallery.querySelector('meta[property="og:image:width"]').content,'1200');
 assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>https://reverendinsanity.com.ng/wiki/liquor-worm/</loc>'));
 assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('<lastmod>'));
-assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/account</loc>'));
-assert.equal(doc('wiki/account/index.html').querySelector('meta[name=robots]').content,'noindex,follow');
+for(const slug of ['account','signup','account-notifications','account-sandbox','account-watchlist','account-contributions','account-edit']){
+  const page=doc('wiki/'+slug+'/index.html');assert(!page.querySelector('meta[name=robots][content*=noindex]'),slug);
+  assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/'+slug+'/</loc>'),slug+' sitemap');
+}
+const alias=doc('wiki/images/index.html');assert(!alias.querySelector('meta[name=robots][content*=noindex]'));assert.equal(alias.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/wiki/gallery/');
 // Hydration restores the home view before app startup; client navigation still works.
 const raw=fs.readFileSync('dist/wiki/liquor-worm/index.html','utf8');
 const dom=new JSDOM(raw,{url:'https://example.test/wiki/liquor-worm/',runScripts:'outside-only',pretendToBeVisual:true});

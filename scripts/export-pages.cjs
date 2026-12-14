@@ -115,7 +115,6 @@ function metaShell(slug, override, ogImage) {
     .replace(/(<meta property="og:url" content=")[^"]*(")/i, (m, p, s) => p + url + s)
     .replace(/<\/head>/i, '<link rel="canonical" href="' + url + '"></head>');
   shell = routeContent(shell, a, override, slug);
-  if (privateUtility(slug)) shell = shell.replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
   // Artwork pages get their own framed share card (built by
   // scripts/build-share-cards.py) instead of the generic site image. Mature
   // artwork never gets one: see that script for why.
@@ -373,7 +372,7 @@ for (const slug of Object.keys(articles)) {
     fs.writeFileSync(file, text);
     pendingPages.push(slug);
   }
-  if (!privateUtility(slug)) written.add(slug);
+  written.add(slug);
 }
 // GitHub Pages has no server-side redirect rules. Give every former Images
 // address a small redirect page, so existing deep links work on direct loads
@@ -387,7 +386,7 @@ for (const slug of Object.keys(articles)) {
   const alias = path.join(out, 'wiki', decodeURIComponent(oldSlug), 'index.html');
   fs.mkdirSync(path.dirname(alias), {recursive: true});
   fs.writeFileSync(alias, '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-    '<meta name="robots" content="noindex"><link rel="canonical" href="https://reverendinsanity.com.ng' + target + '">' +
+    '<link rel="canonical" href="https://reverendinsanity.com.ng' + target + '">' +
     '<meta http-equiv="refresh" content="0; url=' + target + '">' +
     '<title>Gallery</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash);</script>' +
     '</head><body><p>This page has moved to <a href="' + target + '">Gallery</a>.</p></body></html>\n');
@@ -400,7 +399,7 @@ for (const [oldSlug, newSlug] of Object.entries(context.window.GZR_ARTIST_LEGACY
     const alias = path.join(out, 'wiki', aliasSlug, 'index.html');
     fs.mkdirSync(path.dirname(alias), {recursive: true});
     fs.writeFileSync(alias, '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-      '<meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + target + '">' +
+      '<link rel="canonical" href="' + SITE + target + '">' +
       '<meta http-equiv="refresh" content="0; url=' + target + '">' +
       '<title>Artist gallery</title>' +
       '<script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash);</script>' +

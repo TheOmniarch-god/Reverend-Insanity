@@ -15,4 +15,4 @@ for(const route of ['reader/','reader/preface/','reader/chapter-1/','reader/chap
   else assert.equal(doc.querySelectorAll('#chapter-prose p').length,count,'hydration does not duplicate paragraphs');
   dom.window.close();
 }
-assert(!sitemap.includes('/wiki/account/</loc>'));console.log('PASS: indexable reader routes, static prose and safe hydration');
+assert(sitemap.includes('/wiki/account/</loc>')); console.log('PASS: indexable reader routes, static prose and safe hydration');
