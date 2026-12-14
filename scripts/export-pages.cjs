@@ -31,7 +31,7 @@ vm.runInContext(fs.readFileSync(path.join(root, 'js/news-data.js'), 'utf8'), con
 const marker = '  function render(slug){';
 if (!app.includes(marker)) throw new Error('Static rendering boundary changed; review exporter.');
 vm.runInContext(fs.readFileSync(path.join(root, 'js/gallery.js'), 'utf8'), context, {timeout: 5000});
-vm.runInContext(app.split(marker)[0] + '\nwindow.EXPORT_RENDERERS = {informationHTML, portalHTML, encyclopediaIndex, chaptersHTML, letterList, chapterSequence, renderCommunityPortal, adaptationsPortal};\n})();', context, {timeout: 5000});
+vm.runInContext(app.split(marker)[0] + '\nwindow.EXPORT_RENDERERS = {informationHTML, portalHTML, encyclopediaIndex, chaptersHTML, letterList, chapterSequence, renderCommunityPortal, adaptationsPortal, quotesPortal, authorArchiveHTML, renderCommunityProfile, renderNewsPortal, renderDonghuaVideosPortal, discussionCenterHTML};\n})();', context, {timeout: 5000});
 const renderers = context.window.EXPORT_RENDERERS;
 const articles = context.window.OMNIARCH_ARTICLES;
 if (!articles || !Object.keys(articles).length) throw new Error('No article routes found');
@@ -48,6 +48,13 @@ function plainText(text) {
 function staticArticle(a, override, slug) {
   if (override) return '<p>' + esc(override.d || '') + '</p>' + (override.content || '');
   if (['about', 'privacy', 'terms-of-service', 'how-to-use'].includes(slug)) return renderers.informationHTML(slug);
+  if (slug === 'quotes' || a.index === 'quote-volume') return renderers.quotesPortal(slug);
+  if (a.index === 'author-archive') return renderers.authorArchiveHTML();
+  if (a.index === 'author-writing') return renderers.authorArchiveHTML(a.writingId);
+  if (a.index === 'community-profile') return renderers.renderCommunityProfile(slug);
+  if (a.index === 'news-portal') return renderers.renderNewsPortal();
+  if (a.index === 'donghua-videos') return renderers.renderDonghuaVideosPortal();
+  if (a.index === 'discussion-center') return renderers.discussionCenterHTML();
   if (slug === 'contents') return renderers.encyclopediaIndex();
   if (slug === 'chapters') return renderers.chaptersHTML();
   if (slug === 'community') return renderers.renderCommunityPortal(slug, a);
