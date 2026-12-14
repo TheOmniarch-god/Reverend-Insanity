@@ -110,10 +110,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     'Clans': 'Clans are the families and organisations of the Gu world, each with its own lineage and inheritance.',
     'Factions': 'Factions are the powers and alliances that shape the politics of the Gu world.',
     'Paths': 'Paths are the cultivation roads followed by Gu Masters, each with its own philosophy and rules.',
-    'Works': 'Books and related texts, including Gu Zhen Ren and The Legends of Ren Zu.',
-    'Volumes': 'The volumes of Gu Zhen Ren and their chapters.',
-    'Volume 1': 'Demonic Nature Never Changes is the first volume of Gu Zhen Ren.',
-    'Gu Zhen Ren': 'Gu Zhen Ren is the novel by Gu Zhen Ren.',
+    'Works': 'Books and related texts, including 《Gu Zhen Ren》 and The Legends of Ren Zu.',
+    'Volumes': 'The volumes of 《Gu Zhen Ren》 and their chapters.',
+    'Volume 1': 'Demonic Nature Never Changes is the first volume of 《Gu Zhen Ren》.',
+    'Gu Zhen Ren': '《Gu Zhen Ren》 is the novel by Gu Zhen Ren.',
     'Front matter': 'Front matter is the material that opens the book: prefaces and the author’s own words.',
     'Timeline': 'Events in the story and milestones in the novel’s publication.',
     'Glossary': 'The glossary gathers the terms and names of the Gu world, with short explanations.',
@@ -256,7 +256,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       crumbEl = document.getElementById('crumb-here'),
       retrievedEl = document.getElementById('wiki-retrieved');
 
-  function link(slug,label){ return '<a href="/wiki/'+slug+'">'+esc(label||A[slug].t)+'</a>'; }
+  function displayTitle(slug,title){return slug==='reverend-insanity' ? '《Gu Zhen Ren》' : title;}
+  function link(slug,label){ return '<a href="/wiki/'+slug+'">'+esc(label||displayTitle(slug,A[slug].t))+'</a>'; }
 
   function indexBlock(kind){
     var keys = Object.keys(A).filter(function(k){ return (A[k].cat||[]).some(function(c){return c.toLowerCase()===kind;}) || k.indexOf('chapter-')===0&&kind==='chapters'; });
@@ -722,7 +723,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function infoboxHTML(a){
     var rows=(a.ib||[]).map(function(r){var label=r[0]==='Primeval sea' && A['primeval-sea'] && a!==A['primeval-sea'] ? '<a class="wiki-prose-link" href="/wiki/primeval-sea/">'+esc(r[0])+'</a>' : esc(r[0]);return '<tr><th>'+label+'</th><td>'+chapterRefs(r[1])+'</td></tr>';}).join('');
     var img=a.img ? '<div class="ib-img"><img src="'+esc(a.img)+'" alt="'+esc(a.imageAlt||(a.artRoute?'Fan artwork related to '+a.t:a.t))+'"><div class="ib-cap">'+(a.artRoute?'<a href="/wiki/gallery-file-'+esc(a.artRoute)+'/">Fan artwork · Collection: '+esc(a.art)+' ↗</a>':(a.imageCaption?esc(a.imageCaption):'Art: '+esc(a.art||'community artist')+', '+esc(a.t)+'.'))+'</div></div>' : '';
-    return '<aside class="infobox"><div class="ib-name">'+esc(a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
+    return '<aside class="infobox"><div class="ib-name">'+esc(a===A['reverend-insanity']?displayTitle('reverend-insanity',a.t):a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
       +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
   }
   // Build contents from what was actually rendered, rather than guessing which
@@ -814,7 +815,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         'The project also aspires to create a masterpiece of an encyclopaedia for the Reverend Insanity community: a richly detailed, carefully sourced and welcoming reference worthy of standing among the best fan wikis. Tolkien Gateway, A Wiki of Ice and Fire and Bulbapedia are examples of the kind of depth and dedication we admire. This is an ambition to work towards, not a claim that the project has already reached it.'
       ]],
       ['the-work','The novel and its translation',[
-        'Gu Zhen Ren (蛊真人), widely known in English as Reverend Insanity, is a xianxia novel by the author Gu Zhen Ren. It follows Fang Yuan through a world shaped by Gu, cultivation, ambition and consequence. The encyclopedia follows the literary translation published by The Omniarch Translations, using its terminology and its published progress as the foundation for story coverage.',
+        '《Gu Zhen Ren》 (蛊真人), widely known in English as Reverend Insanity, is a xianxia novel by the author Gu Zhen Ren. It follows Fang Yuan through a world shaped by Gu, cultivation, ambition and consequence. The encyclopedia follows the literary translation published by The Omniarch Translations, using its terminology and its published progress as the foundation for story coverage.',
         'Translation is an act of interpretation as well as language. Names and terms may differ from those used by other translations. Skyfarrow and ChibiGeneral helped introduce the novel to English readers through the early translation; their contribution is part of the wider community’s history.'
       ]],
       ['explore-encyclopedia','What you can explore',[
@@ -868,13 +869,13 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     curSlug = slug;
     wikiView.classList.toggle('is-author-archive',slug==='authors-archive'||a.index==='author-writing');
     var talk = routeMode==='talk';
-    titleEl.textContent = (talk?'Talk: ':'')+a.t;
+    titleEl.textContent = (talk?'Talk: ':'')+displayTitle(slug,a.t);
     var headerTitle=document.getElementById('site-header-title'); if(headerTitle) headerTitle.textContent=titleEl.textContent;
     subEl.innerHTML = talk ? 'Discussion page of '+esc(a.t) : (a.k && a.k!=='Index' ? '<span class="wiki-kind">'+esc(a.k)+' · </span>' : '')+'<span class="wiki-source">From the Gu Zhen Ren Encyclopaedia</span>';
     talkLabel.textContent = talk ? 'Page' : 'Discussion';
     document.querySelectorAll('[data-act="talk"]').forEach(function(e){ e.style.display = (A[slug].k==='Index' && !talk) ? 'none' : ''; });
     if(talkTab) talkTab.style.display = (A[slug].k==='Index' && !talk) ? 'none' : '';
-    crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+a.t : a.t);
+    crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+displayTitle(slug,a.t) : displayTitle(slug,a.t));
     var html='', prose=proseLinker(slug);
     if(!talk && isAccountRoute(slug)){articleEl.innerHTML='';sideEl.innerHTML='';retrievedEl.innerHTML='';return true;}
     if(!talk && (slug==='about' || slug==='privacy' || slug==='terms-of-service' || slug==='how-to-use')){
@@ -1053,7 +1054,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function setPageMeta(slug){
     var letter=/^atoz\/([A-Z])$/.exec(slug);
     var a=A[slug] || (letter ? {t:'Articles beginning with '+letter[1], b:['Browse Gu Zhen Ren Encyclopaedia articles beginning with '+letter[1]+', covering Reverend Insanity and its community.']} : null); if(!a) return;
-    var t=(a.t||slug)+' | Gu Zhen Ren Encyclopaedia | Reverend Insanity';
+    var t=displayTitle(slug,a.t||slug)+' | Gu Zhen Ren Encyclopaedia | Reverend Insanity';
     document.title=t;
     var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\s+/g,' ').trim():'';if(d.length>155){var end=d.lastIndexOf('. ',155),cut=d.lastIndexOf(' ',152);d=end>=70?d.slice(0,end+1):d.slice(0,cut>0?cut:152).trimEnd()+'…';}
     var m=document.querySelector('meta[name="description"]'); if(m&&d) m.setAttribute('content',d);
@@ -1172,7 +1173,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function searchRecords(q){
     if(!q) return [];
     var quoteHits=quoteSearch(q);
-    var entries=findHits(q).map(function(k){var record=A[k],art=window.GZR_GALLERY&&window.GZR_GALLERY.files.find(function(f){return 'gallery-file-'+f.id===k;});return {slug:k,title:record.t,image:art?art.thumbnail:record.img,mature:!!(art&&art.mature),kind:art?(art.mature?'NSFW artwork':'Artwork'):(k.indexOf('gallery-')===0?'Gallery':(record.k||''))};});
+    var entries=findHits(q).map(function(k){var record=A[k],art=window.GZR_GALLERY&&window.GZR_GALLERY.files.find(function(f){return 'gallery-file-'+f.id===k;});return {slug:k,title:displayTitle(k,record.t),image:art?art.thumbnail:record.img,mature:!!(art&&art.mature),kind:art?(art.mature?'NSFW artwork':'Artwork'):(k.indexOf('gallery-')===0?'Gallery':(record.k||''))};});
     var media=(window.GZR_MEDIA_SEARCH?window.GZR_MEDIA_SEARCH(q):[]);
     var exact=entries.length&&searchWords(entries[0].title)===searchWords(q);
     return (exact?entries.concat(quoteHits,media):quoteHits.concat(entries,media)).slice(0,12);

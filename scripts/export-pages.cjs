@@ -65,7 +65,7 @@ function staticArticle(a, override, slug) {
   const sections = (a.sections || []).map(section => '<section><h2>' + esc(section.title) + '</h2>' +
     (section.paragraphs || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('') + '</section>').join('');
   const links = (a.see || []).filter(slug => articles[slug]).map(slug =>
-    '<li><a href="/wiki/' + esc(slug) + '/">' + esc(articles[slug].t || slug) + '</a></li>').join('');
+    '<li><a href="/wiki/' + esc(slug) + '/">' + esc(slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (articles[slug].t || slug)) + '</a></li>').join('');
   return paragraphs + sections + (links ? '<h2>Related pages</h2><ul>' + links + '</ul>' : '');
 }
 function routeContent(shell, a, override, slug) {
@@ -77,7 +77,7 @@ function routeContent(shell, a, override, slug) {
   shell = shell.replace(start, '<template id="home-template">' + start)
     .replace(end, '</template><script>(function(){var t=document.getElementById("home-template");t.before(t.content);t.remove();})();</script>\n' + end)
     .replace('<div class="wiki-view" id="wiki-view" hidden>', '<div class="wiki-view" id="wiki-view">')
-    .replace('<h1 id="wiki-title">Article</h1>', '<h1 id="wiki-title">' + esc(override ? override.t : a.t) + '</h1>')
+    .replace('<h1 id="wiki-title">Article</h1>', '<h1 id="wiki-title">' + esc(override ? override.t : slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : a.t) + '</h1>')
     .replace('<article class="wiki-article" id="wiki-article"></article>', '<article class="wiki-article" id="wiki-article">' + staticArticle(a, override, slug) + '</article>');
   return shell;
 }
@@ -97,7 +97,7 @@ function searchDescription(value) {
 function privateUtility(slug) { return slug === 'signup' || slug === 'account' || /^account-(notifications|sandbox|watchlist|contributions|edit)$/.test(slug); }
 function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
-  const title = esc(override ? override.t + ' | ' + BASE_TITLE : (a.t || slug) + ' | ' + BASE_TITLE);
+  const title = esc(override ? override.t + ' | ' + BASE_TITLE : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug)) + ' | ' + BASE_TITLE);
   const desc = esc(searchDescription((override && override.d) || (a.b && a.b[0]) || (a.t || slug)));
   const url = SITE + '/wiki/' + (override ? override.slug : slug) + '/';
   let shell = versionedShell(html)
@@ -408,7 +408,7 @@ for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
   const matchingArticles = Object.keys(articles).filter(slug => !privateUtility(slug) && String(articles[slug].t || '').toUpperCase().startsWith(letter))
     .sort((a, b) => articles[a].t.localeCompare(articles[b].t));
   const content = matchingArticles.length ? '<ul class="index-list">' + matchingArticles.map(slug =>
-    '<li><a href="/wiki/' + esc(slug) + '/">' + esc(articles[slug].t) + '</a></li>').join('') + '</ul>' : '<p>No articles under this letter yet.</p>';
+    '<li><a href="/wiki/' + esc(slug) + '/">' + esc(slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : articles[slug].t) + '</a></li>').join('') + '</ul>' : '<p>No articles under this letter yet.</p>';
   fs.writeFileSync(path.join(directory, 'index.html'), metaShell(null, {
     slug: 'atoz/' + letter, content,
     t: 'Articles beginning with ' + letter,
