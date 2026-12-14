@@ -591,14 +591,14 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
   function renderDonghuaCarouselHTML(){
     var d=window.OMNIARCH_DONGHUA;
-    if(!d||!d.featured) return '<p class="stub-note">Fan donghua coming soon.</p>';
-    var f=d.featured, cards=(d.videos||[]).map(donghuaCardHTML).join('');
+    d=d||{};
+    var f={id:'kP0ifD2aARI',title:'Zhongyu Editor Interview: With Gu Zhen Ren (Complete Dialogue)',thumbnail:'https://i.ytimg.com/vi/kP0ifD2aARI/hqdefault.jpg'};
+    var cards=(d.videos||[]).map(donghuaCardHTML).join('');
     var poolCount=donghuaPool().length;
     var updated=d.updatedAt?new Date(d.updatedAt):null;
     var updatedLabel=updated && !isNaN(updated)?updated.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'recently';
-    var featuredCredit=f.creator||f.channel||'纵横AIGC';
     return '<div class="editorial-heading"><div><h2 id="watch-title">Watch &amp; discover<span>.</span></h2></div></div><p class="editorial-disclaimer">Fan-made donghua and community videos, including The Omniarch’s picks. The Omniarch maintains this site’s worldbuilding reference, translation and lore write-ups; video creators are credited individually.</p>'
-      +'<div class="editorial-watch"><div class="watch-player" id="donghua-video"><img src="'+esc(f.thumbnail||'')+'" alt="" loading="lazy" onerror="this.hidden=true"><button type="button" id="play-donghua" data-video-id="'+esc(f.id)+'" aria-label="Play '+esc(f.title)+' on YouTube"><span aria-hidden="true">▶</span> Play episode</button></div><div class="watch-copy"><span class="editorial-kicker">LATEST EPISODE</span><h3>'+esc(f.title)+'</h3><p>Watch the latest fan-made episode. Animation by '+esc(featuredCredit)+'; contains AI-generated content.</p>'+(f.playlistUrl?'<div class="editorial-actions"><a class="ed-button ed-button-light" href="'+esc(f.playlistUrl)+'" target="_blank" rel="noopener noreferrer">View the playlist ↗</a></div>':'')+'<small>Play when ready · <a href="https://www.youtube.com/watch?v='+esc(f.id)+'" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><br>Spoilers beyond the first 13 chapters · Not an official adaptation</small></div><span class="watch-credit">Credit: '+esc(featuredCredit)+' · Fallback art: 轮回画室丶不修</span></div>'
+      +'<div class="editorial-watch"><div class="watch-player" id="donghua-video"><img src="'+esc(f.thumbnail)+'" alt="" loading="lazy"><button type="button" id="play-donghua" data-video-id="'+esc(f.id)+'" aria-label="Play '+esc(f.title)+' on YouTube"><span aria-hidden="true">▶</span> Play interview</button></div><div class="watch-copy"><span class="editorial-kicker">FEATURED INTERVIEW</span><h3>'+esc(f.title)+'</h3><p>Editor Zhongyu speaks with Gu Zhen Ren about his writing and his works, including Reverend Insanity and Mysteries of Immortal Puppet Master.</p><small>Presented by The Omniarch · <a href="https://www.youtube.com/watch?v='+esc(f.id)+'" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></small></div><span class="watch-credit">Interview: Zhongyu · Video: The Omniarch</span></div>'
       +(cards?'<div class="donghua-track" tabindex="0" aria-label="More Gu Zhen Ren videos, scrollable"><div class="donghua-track-inner">'+cards+cards+'</div></div>':'')
       +(poolCount?'<div class="donghua-more"><a class="donghua-see-more" id="donghua-see-more" href="/wiki/videos/">See more <span aria-hidden="true">→</span></a></div>':'')
       +'<p class="donghua-carousel-note">Videos are independently produced; inclusion does not imply affiliation or endorsement. Last updated '+esc(updatedLabel)+'.</p>';
@@ -853,13 +853,13 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }
     var a = A[slug];
     if(!a){ // A-to-Z or unknown
-      if(slug && slug.indexOf('atoz/')===0){
+      if(/^atoz\/[A-Z]$/.test(slug||'')){
         var L = slug.slice(5).toUpperCase();
         var keys = Object.keys(A).filter(function(k){ return A[k].t.toUpperCase().indexOf(L)===0; }).sort(function(x,y){return A[x].t.localeCompare(A[y].t);});
-        titleEl.textContent='Index · '+L; subEl.textContent='From the Gu Zhen Ren Encyclopaedia'; talkLabel.textContent='Discussion';
+        titleEl.textContent='Articles beginning with '+L; subEl.textContent='From the Gu Zhen Ren Encyclopaedia'; talkLabel.textContent='Discussion';
         articleEl.innerHTML = (keys.length ? '<ul class="index-list">'+keys.map(function(k){return '<li>'+link(k)+'</li>';}).join('')+'</ul>' : '<div class="stub-note">No articles under this letter yet, the encyclopedia grows with the bench.</div>');
         sideEl.innerHTML='';
-        crumbEl.textContent = 'Index · '+L;
+        crumbEl.textContent = 'Articles beginning with '+L;
         retrievedEl.textContent = 'Retrieved from “Gu Zhen Ren Encyclopaedia, Index: '+L+'”. Growth ledger: '+S.chapters.length+' of '+fmt(S.total)+' chapters typeset.';
         return true;
       }
@@ -1051,7 +1051,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   var BASE_TITLE='Gu Zhen Ren Encyclopaedia | Reverend Insanity';
   function setPageMeta(slug){
-    var a=A[slug]; if(!a) return;
+    var letter=/^atoz\/([A-Z])$/.exec(slug);
+    var a=A[slug] || (letter ? {t:'Articles beginning with '+letter[1], b:['Browse Gu Zhen Ren Encyclopaedia articles beginning with '+letter[1]+', covering Reverend Insanity and its community.']} : null); if(!a) return;
     var t=(a.t||slug)+' | Gu Zhen Ren Encyclopaedia | Reverend Insanity';
     document.title=t;
     var d=(a.b&&a.b[0])?String(a.b[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\s+/g,' ').trim():'';if(d.length>155){var end=d.lastIndexOf('. ',155),cut=d.lastIndexOf(' ',152);d=end>=70?d.slice(0,end+1):d.slice(0,cut>0?cut:152).trimEnd()+'…';}
@@ -1059,7 +1060,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',t);
     var c=document.querySelector('link[rel="canonical"]');
     if(!c){ c=document.createElement('link'); c.setAttribute('rel','canonical'); document.head.appendChild(c); }
-    c.setAttribute('href','https://www.reverendinsanity.com.ng/wiki/'+slug);
+    c.setAttribute('href','https://reverendinsanity.com.ng/wiki/'+slug+'/');
   }
   function route(){
     // Preserve old account section links while giving each tool its own page.
@@ -1081,12 +1082,13 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         mainView.hidden = true; wikiView.hidden = false; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(wikiView);
         wikiView.classList.toggle('is-account', isAccountRoute(slug) && routeMode!=='talk');
         document.getElementById('profile-panel').hidden=!isAccountRoute(slug) || routeMode==='talk';
-        wikiView.classList.toggle('wide', (A[slug].k==='Index' || A[slug].k==='Category') && A[slug].k!=='Article');
-        wikiView.classList.toggle('is-index', A[slug].k==='Index');
-        wikiView.classList.toggle('is-news-portal', A[slug].index==='news-portal');
-        wikiView.classList.toggle('is-quote-house',(slug==='quotes'||A[slug].index==='quote-volume') && routeMode!=='talk');
-        wikiView.classList.toggle('is-article', A[slug].k!=='Index' && A[slug].k!=='Category');
-        wikiView.classList.toggle('is-news', !!A[slug].news);
+        var routeArticle=A[slug] || {k:'Index'};
+        wikiView.classList.toggle('wide', (routeArticle.k==='Index' || routeArticle.k==='Category') && routeArticle.k!=='Article');
+        wikiView.classList.toggle('is-index', routeArticle.k==='Index');
+        wikiView.classList.toggle('is-news-portal', routeArticle.index==='news-portal');
+        wikiView.classList.toggle('is-quote-house',(slug==='quotes'||routeArticle.index==='quote-volume') && routeMode!=='talk');
+        wikiView.classList.toggle('is-article', routeArticle.k!=='Index' && routeArticle.k!=='Category');
+        wikiView.classList.toggle('is-news', !!routeArticle.news);
         wikiView.classList.toggle('is-information', (slug==='about' || slug==='privacy' || slug==='terms-of-service' || slug==='how-to-use') && routeMode!=='talk');
         window.scrollTo(0,0);
         if(slug==='authors-archive' && /^#chapter-\d+$/.test(location.hash)){
@@ -1101,7 +1103,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       }
     }
     document.title=BASE_TITLE;
-    var homeCanonical=document.querySelector('link[rel="canonical"]');if(homeCanonical)homeCanonical.setAttribute('href','https://www.reverendinsanity.com.ng/');
+    var homeCanonical=document.querySelector('link[rel="canonical"]');if(homeCanonical)homeCanonical.setAttribute('href','https://reverendinsanity.com.ng/');
     document.getElementById('profile-panel').hidden=true; wikiView.classList.remove('is-account');
     mainView.hidden = false; wikiView.hidden = true; document.documentElement.classList.remove('initial-wiki-route'); setSkipTarget(mainView);
     window.dispatchEvent(new Event('resize'));

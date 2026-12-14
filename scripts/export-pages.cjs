@@ -31,7 +31,7 @@ if (!app.includes(marker)) throw new Error('Route generation boundary changed; r
 vm.runInContext(app.split(marker)[0] + '\n})();', context, {timeout: 1000});
 const articles = context.window.OMNIARCH_ARTICLES;
 if (!articles || !Object.keys(articles).length) throw new Error('No article routes found');
-const SITE = 'https://www.reverendinsanity.com.ng';
+const SITE = 'https://reverendinsanity.com.ng';
 const BASE_TITLE = 'Gu Zhen Ren Encyclopaedia | Reverend Insanity';
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -42,7 +42,7 @@ function plainText(text) {
   return String(text || '').replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, '$2');
 }
 function staticArticle(a, override) {
-  if (override) return '<p>' + esc(override.d || '') + '</p>';
+  if (override) return '<p>' + esc(override.d || '') + '</p>' + (override.content || '');
   if (a.news && Array.isArray(a.news.body)) return a.news.body.join('');
   const paragraphs = (a.b || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('');
   const sections = (a.sections || []).map(section => '<section><h2>' + esc(section.title) + '</h2>' +
@@ -82,7 +82,7 @@ function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
   const title = esc(override ? override.t + ' | ' + BASE_TITLE : (a.t || slug) + ' | ' + BASE_TITLE);
   const desc = esc(searchDescription((override && override.d) || (a.b && a.b[0]) || (a.t || slug)));
-  const url = SITE + '/wiki/' + (override ? override.slug : slug);
+  const url = SITE + '/wiki/' + (override ? override.slug : slug) + '/';
   let shell = versionedShell(html)
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
     .replace(/(<meta name="description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
@@ -248,7 +248,7 @@ function versionedShell(source) {
       ? `${attr}="${url}?v=${contentVersion(url.slice(1))}"`
       : whole);
 }
-const shellHtml = versionedShell(html).replace('</head>', '<link rel="canonical" href="https://www.reverendinsanity.com.ng/"></head>');
+const shellHtml = versionedShell(html).replace('</head>', '<link rel="canonical" href="https://reverendinsanity.com.ng/"></head>');
 fs.writeFileSync(path.join(out, 'index.html'), shellHtml);
 // A shareable Main Page URL; the root remains available for existing links.
 fs.mkdirSync(path.join(out, 'mainpage'), {recursive:true});
@@ -278,14 +278,14 @@ for (const chapter of context.window.READER_DATA.chapters) {
   fs.mkdirSync(path.dirname(target), {recursive: true});
   const chapterShell = fs.readFileSync(readerIndex, 'utf8')
     .replace('<title>Reader · Gu Zhen Ren Encyclopaedia</title>', '<title>Chapter ' + chapter.number + ': ' + chapter.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' · Reader</title>')
-    .replace('href="https://www.reverendinsanity.com.ng/reader/"', 'href="https://www.reverendinsanity.com.ng/reader/chapter-' + chapter.number + '/"');
+    .replace('href="https://reverendinsanity.com.ng/reader/"', 'href="https://reverendinsanity.com.ng/reader/chapter-' + chapter.number + '/"');
   fs.writeFileSync(target, chapterShell);
 }
 const prefaceDir = path.join(out, 'reader', 'preface');
 fs.mkdirSync(prefaceDir, {recursive:true});
 const prefaceShell=fs.readFileSync(readerIndex,'utf8')
   .replace('<title>Reader · Gu Zhen Ren Encyclopaedia</title>', '<title>Author’s Preface · Reader</title>')
-  .replace('href="https://www.reverendinsanity.com.ng/reader/"', 'href="https://www.reverendinsanity.com.ng/reader/preface/"');
+  .replace('href="https://reverendinsanity.com.ng/reader/"', 'href="https://reverendinsanity.com.ng/reader/preface/"');
 fs.writeFileSync(path.join(prefaceDir,'index.html'),prefaceShell);
 let generated = 0;
 const written = new Set();
@@ -340,7 +340,7 @@ for (const slug of Object.keys(articles)) {
   const alias = path.join(out, 'wiki', decodeURIComponent(oldSlug), 'index.html');
   fs.mkdirSync(path.dirname(alias), {recursive: true});
   fs.writeFileSync(alias, '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-    '<meta name="robots" content="noindex"><link rel="canonical" href="https://www.reverendinsanity.com.ng' + target + '">' +
+    '<meta name="robots" content="noindex"><link rel="canonical" href="https://reverendinsanity.com.ng' + target + '">' +
     '<meta http-equiv="refresh" content="0; url=' + target + '">' +
     '<title>Gallery</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash);</script>' +
     '</head><body><p>This page has moved to <a href="' + target + '">Gallery</a>.</p></body></html>\n');
@@ -365,10 +365,14 @@ for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
   const directory = path.join(out, 'wiki', 'atoz', letter);
   fs.mkdirSync(directory, {recursive: true});
   written.add('atoz/' + letter);
+  const matchingArticles = Object.keys(articles).filter(slug => !privateUtility(slug) && String(articles[slug].t || '').toUpperCase().startsWith(letter))
+    .sort((a, b) => articles[a].t.localeCompare(articles[b].t));
+  const content = matchingArticles.length ? '<ul class="index-list">' + matchingArticles.map(slug =>
+    '<li><a href="/wiki/' + esc(slug) + '/">' + esc(articles[slug].t) + '</a></li>').join('') + '</ul>' : '<p>No articles under this letter yet.</p>';
   fs.writeFileSync(path.join(directory, 'index.html'), metaShell(null, {
-    slug: 'atoz/' + letter,
-    t: 'Index · ' + letter,
-    d: 'Articles beginning with ' + letter + ' in the Gu Zhen Ren Encyclopaedia, an index to the omnibus and its companion pages.'
+    slug: 'atoz/' + letter, content,
+    t: 'Articles beginning with ' + letter,
+    d: 'Browse Gu Zhen Ren Encyclopaedia articles beginning with ' + letter + ', covering Reverend Insanity and its community.'
   }));
 }
 // Unknown routes still load the client router; GitHub returns HTTP 404 for these.
@@ -386,7 +390,7 @@ const priority = slug => slug === 'reverend-insanity' ? '1.0'
   : /^(chapter|volume)-/.test(slug) ? '0.7'
   : /^gallery/.test(slug) ? '0.5' : '0.8';
 const urls = [...written].sort().map(slug =>
-  '  <url><loc>' + SITE + '/wiki/' + slug + '</loc>' +
+  '  <url><loc>' + SITE + '/wiki/' + slug + '/</loc>' +
   '<priority>' + priority(slug) + '</priority></url>').join('\n');
 fs.writeFileSync(path.join(out, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +

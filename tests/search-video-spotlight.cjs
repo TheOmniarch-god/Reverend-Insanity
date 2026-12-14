@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const html=fs.readFileSync('index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'outside-only',url:'https://www.reverendinsanity.com.ng/',pretendToBeVisual:true});
+const w=dom.window;w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
+for(const file of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/donghua-data.js','js/app.js'])w.eval(fs.readFileSync(file,'utf8'));
+const feature=w.document.querySelector('.editorial-watch');
+assert(feature.textContent.includes('Zhongyu Editor Interview'));assert(feature.textContent.includes('FEATURED INTERVIEW'));assert(!feature.textContent.includes('LATEST EPISODE'));assert.equal(feature.querySelector('button').dataset.videoId,'kP0ifD2aARI');
+assert(w.document.querySelector('.donghua-track .donghua-card'),'other videos remain in the carousel');
+assert(w.document.querySelector('meta[name="description"]').content.includes('Reverend Insanity wiki'));
+assert(w.document.querySelector('meta[property="og:image"]').content.endsWith('/assets/inline/gu-seal-icon.png'));
+w.eval(fs.readFileSync('js/ui.js','utf8'));feature.querySelector('button').click();const frame=feature.querySelector('iframe');assert(frame.src.includes('/embed/kP0ifD2aARI'));assert(frame.title.includes('Zhongyu Editor Interview'));
+w.history.replaceState(null,'','/wiki/atoz/I/');w.dispatchEvent(new w.Event('route'));assert.equal(w.document.querySelector('#wiki-title').textContent,'Articles beginning with I');assert(w.document.title.startsWith('Articles beginning with I'));assert(w.document.querySelector('#wiki-view').classList.contains('is-index'));
+dom.window.close();console.log('PASS: homepage search signals, descriptive index and playable featured interview');
