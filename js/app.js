@@ -505,10 +505,10 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   {
     "chapter": 6,
     "title": "Supporting a new book",
-    "quote": "PS: A new book really needs everyone’s wholehearted support. A little more [words missing] is always helpful. Although the two-month gap before starting the new book has cost us some momentum, it will return with time. But right now we are trying to climb the new-book rankings and urgently need your support! Those of you on Tieba, please come over to Qidian and support the book there; the public chapters are free.",
-    "note": "Translated from the Chinese postscript in the supplied Golden House EPUB, chapter 6. The phrase after “a little more” is incomplete in this copy, so the missing words are not supplied. Another fan compilation preserves a different, fuller variant.",
+    "quote": "PS: A new book really needs everyone’s wholehearted support. A few more clicks are always helpful. Although the two-month gap before starting the new book has cost us some momentum, it will return with time. But right now we are trying to climb the new-book rankings and urgently need your support! Those of you on Tieba, please come over to Qidian and support the book there; the public chapters are free.",
+    "note": "Translated from the fuller Chapter 6 postscript in the linked fan compilation, which asks readers for more clicks. The supplied Golden House EPUB omits the word “clicks” in that sentence. Neither copy independently verifies the original wording or date.",
     "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=3736083005",
-    "sourceLabel": "Other fan compilation",
+    "sourceLabel": "Fuller fan compilation",
     "status": "Translated from Chinese"
   },
   {
