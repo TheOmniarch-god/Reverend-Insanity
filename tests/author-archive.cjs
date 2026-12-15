@@ -8,7 +8,7 @@ assert(d.querySelector('.wiki-view.is-author-archive'));
 assert.equal(d.querySelectorAll('.archive-essay-link').length,9);
 assert.equal(d.querySelectorAll('.archive-essay-card').length,0);
 assert(d.querySelector('.archive-essay-link[href="/wiki/author-writing-326/"]'));
-assert.equal(d.querySelectorAll('.archive-postscript-card').length,5);
+assert.equal(d.querySelectorAll('.archive-postscript-card').length,14);assert(!d.querySelector('#chapter-67 .archive-read'));assert(d.querySelector('#chapter-67 details a[href*="6420614"]'));assert.equal((d.querySelector('#chapter-35 blockquote').textContent.match(/PS:/g)||[]).length,2);
 assert(d.querySelector('#chapter-postscripts').hidden);
 d.querySelector('.archive-sections a[href="#chapter-postscripts"]').click();
 assert(!d.querySelector('#chapter-postscripts').hidden);
