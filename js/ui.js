@@ -118,7 +118,7 @@
   var initial={id:button.dataset.videoId,title:title.textContent,thumbnail:image.src,kicker:kicker.textContent,description:description.textContent,credit:credit.textContent,small:small.innerHTML,button:button.innerHTML};
   var choices=[initial],seen={};seen[initial.id]=true;
   var data=window.OMNIARCH_DONGHUA||{};
-  (data.videos||[]).concat(data.trending||[]).forEach(function(v){
+  (data.videos||[]).forEach(function(v){
     if(!v || !/^[A-Za-z0-9_-]{11}$/.test(v.id||'') || !v.title || seen[v.id])return;
     seen[v.id]=true;choices.push(v);
   });

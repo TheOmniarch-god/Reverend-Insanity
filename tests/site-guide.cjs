@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const html=fs.readFileSync('index.html','utf8');
+const dom=new JSDOM(html,{url:'https://example.test/',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;
+w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
+for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
+const d=w.document;assert.equal(d.querySelector('#home-news-feed .news-card').getAttribute('href'),'/wiki/articles-using-the-encyclopaedia/');
+const guide=w.OMNIARCH_NEWS.find(x=>x.slug==='articles-using-the-encyclopaedia');assert(guide.body.join('').includes('/wiki/contents/'));assert(guide.body.join('').includes('/wiki/how-to-use/'));
+const key=(target,init={})=>target.dispatchEvent(new w.KeyboardEvent('keydown',{key:'/',bubbles:true,cancelable:true,...init}));
+const box=d.querySelector('#search-box');const textarea=d.createElement('textarea');d.body.appendChild(textarea);textarea.focus();key(textarea);assert(!box.classList.contains('open'),'slash in textarea must not open search');key(d.body,{ctrlKey:true});assert(!box.classList.contains('open'),'modifier shortcuts must not open search');key(d.body);assert(box.classList.contains('open'));key(d.body);assert(box.classList.contains('open'),'slash leaves search open');d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert(!box.classList.contains('open'));
+dom.window.close();console.log('PASS: featured site guide and safe search shortcuts');
