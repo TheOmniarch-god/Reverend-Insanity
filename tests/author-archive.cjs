@@ -36,6 +36,9 @@ for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272'])
   assert(zh.textContent.includes('寒川遠［數字省略］幸運數字九77'));assert.equal((zh.textContent.match(/［數字省略］/g)||[]).length,3);
   const note=card.querySelector('.archive-compiler-note').textContent;for(const phrase of ['魔尊永生','第六卷：魔尊永恒','The Demon Venerable Lives Eternal','not independently verified'])assert(note.includes(phrase),phrase);
  }
+ if(id==='2272'){
+  assert(en.textContent.includes('around 13 chapters'));assert(!en.textContent.includes('10 to 30 chapters'));assert(en.textContent.includes('earlier chapters'));assert(en.textContent.includes('《Gu Zhen Ren》'));assert(en.textContent.includes('860,000 characters'));assert(en.textContent.includes('pictures'));assert(!zh.textContent.includes('166網'));const details=card.querySelector('.archive-source-details');assert(!details.open);for(const phrase of ['25 March 2019','13章左右','not establish the date or attribution','魔尊永恒','魔尊永生','166網'])assert(details.textContent.includes(phrase),phrase);
+ }
  if(id==='2250'){
   assert(en.textContent.includes('full-platform recommendation'));assert(en.textContent.includes('《Gu Zhen Ren》'));assert.equal((en.textContent.match(/\[term missing from source\]/g)||[]).length,2);assert(en.textContent.includes('dismembers someone'));assert(en.textContent.includes('upload pictures'));assert(!en.textContent.includes('dismembers the guards'));assert(!en.textContent.includes('Master of Gu'));const details=card.querySelector('.archive-source-details');assert(!details.open);for(const phrase of ['5 March 2019','not independently verified','魔尊永恒','魔尊永生','吞噬tsxsw','河蟹'])assert(details.textContent.includes(phrase),phrase);
  }
