@@ -740,6 +740,7 @@ html[data-theme="dark"] .wiki-topbar-img.logo-light{display:none}
 #search-suggest .s-txt{display:flex;flex-direction:column;min-width:0}
 #search-suggest .s-title{font-weight:600;font-size:0.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #search-suggest .s-kind{font-size:0.78rem;color:#b8a470;margin-top:0.15rem}
+#search-suggest .s-snippet{font-size:.78rem;line-height:1.35;color:var(--tg-color-subtle);margin-top:.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 #search-suggest .s-empty{padding:0.9rem 1.1rem;color:#b8a470;font-size:0.9rem}
 html:not([data-theme="dark"]) #search-suggest .s-kind,html:not([data-theme="dark"]) #search-suggest .s-empty{color:#8e2622}
 html:not([data-theme="dark"]) #search-suggest button:hover{background:rgba(60,30,10,0.05)}

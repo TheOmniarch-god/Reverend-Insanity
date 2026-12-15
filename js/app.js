@@ -1155,12 +1155,29 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   ['search-trigger','rail-search'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('click',toggleSearch); });
   document.addEventListener('keydown',function(e){ var target=e.target;var editing=target && (target.isContentEditable || (target.closest && target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))); if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!editing){e.preventDefault();if(!box.classList.contains('open'))toggleSearch();else input.focus();} if(e.key==='Escape'){sug.style.display='none';box.classList.remove('open');document.body.classList.remove('search-active');} });
   /* search: titles and categories rank first; article text and info rows (incl. Chinese) match too */
+  // Only public, static page content is indexed. Never read account state,
+  // community drafts, private profile data or the live DOM into search.
+  var publicSearchCache=Object.create(null);
+  function publicRenderedText(k,a){
+    if(Object.prototype.hasOwnProperty.call(publicSearchCache,k))return publicSearchCache[k];
+    var html='';
+    if(['about','privacy','terms-of-service','how-to-use'].indexOf(k)!==-1) html=informationHTML(k);
+    else if(a.index==='author-writing') html=authorArchiveHTML(a.writingId);
+    else if(a.index==='author-archive') html=authorArchiveHTML();
+    else if(a.index==='community-profile') html=renderCommunityProfile(k);
+    else if(a.index==='donghua-videos') html=renderDonghuaVideosPortal();
+    else if(a.news) html=(a.news.body||[]).join(' ');
+    var template=document.createElement('template');template.innerHTML=html;
+    publicSearchCache[k]=(template.content.textContent||'').replace(/\s+/g,' ').trim();
+    return publicSearchCache[k];
+  }
   function bodyText(k){
     var a=A[k]||{}, parts=[];
     (a.b||[]).forEach(function(x){ parts.push(String(x)); });
     (a.ib||[]).forEach(function(r){ parts.push(r.join(' ')); });
     (a.sections||[]).forEach(function(section){ parts.push(section.title); (section.paragraphs||[]).forEach(function(p){parts.push(p);}); });
-    return parts.join(' ').toLowerCase();
+    parts.push(publicRenderedText(k,a));
+    return parts.join(' ').replace(/\s+/g,' ').trim();
   }
   function searchWords(value){return String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/['’]s\b/g,'').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');}
   function findHits(q){
@@ -1180,27 +1197,27 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       hits.push({key:k,score:score});
     });
     hits.sort(function(a,b){return b.score-a.score||(A[a.key].t||'').localeCompare(A[b.key].t||'');});
-    return hits.slice(0,8).map(function(hit){return hit.key;});
+    return hits.map(function(hit){return hit.key;});
   }
   function quoteSearch(q){
     var query=searchWords(q);if(!query)return [];
     var quoteRequest=/\b(?:quotes?|monologues?)\b/.test(query),person=query.replace(/\b(?:quotes?|monologues?|by|from|the|of)\b/g,' ').replace(/\s+/g,' ').trim(),results=[];
     if(quoteRequest && person==='fang yuan')results.push({slug:'quotes-volume-1-fang-yuan/',title:'Fang Yuan’s monologues',kind:'Quote collection · Volume 1'});
     QUOTE_HOUSE.forEach(function(quote){var text=searchWords(quote.text),speaker=searchWords(quoteSpeaker(quote)),phrase=query.length>=3&&text.indexOf(query)>=0,bySpeaker=quoteRequest&&person.length>=3&&speaker===person;if(!phrase&&!bySpeaker)return;results.push({slug:'quotes-volume-1-'+quote.group+'/#'+quoteId(quote),title:quote.text.replace(/\s+/g,' '),kind:quoteSpeaker(quote)+' · '+quote.kind+' · Chapter '+quote.chapter});});
-    return results.slice(0,6);
+    return results;
   }
   function searchRecords(q){
     if(!q) return [];
     var quoteHits=quoteSearch(q);
-    var entries=findHits(q).map(function(k){var record=A[k],art=window.GZR_GALLERY&&window.GZR_GALLERY.files.find(function(f){return 'gallery-file-'+f.id===k;});return {slug:k,title:displayTitle(k,record.t),image:art?art.thumbnail:record.img,mature:!!(art&&art.mature),kind:art?(art.mature?'NSFW artwork':'Artwork'):(k.indexOf('gallery-')===0?'Gallery':(record.k||''))};});
+    var entries=findHits(q).map(function(k){var record=A[k],art=k.indexOf('gallery-file-')===0&&window.GZR_GALLERY&&window.GZR_GALLERY.files.find(function(f){return 'gallery-file-'+f.id===k;}),text=bodyText(k),at=text.toLocaleLowerCase().indexOf(q.toLocaleLowerCase()),snippet=at<0?'':(at>45?'…':'')+text.slice(Math.max(0,at-45),at+q.length+95).trim()+(at+q.length+95<text.length?'…':'');return {slug:k,title:displayTitle(k,record.t),image:art?art.thumbnail:record.img,mature:!!(art&&art.mature),kind:art?(art.mature?'NSFW artwork':'Artwork'):(k.indexOf('gallery-')===0?'Gallery':(record.k||'')),snippet:snippet};});
     var media=(window.GZR_MEDIA_SEARCH?window.GZR_MEDIA_SEARCH(q):[]);
     var exact=entries.length&&searchWords(entries[0].title)===searchWords(q);
-    return (exact?entries.concat(quoteHits,media):quoteHits.concat(entries,media)).slice(0,12);
+    var seen=Object.create(null);return (exact?entries.concat(quoteHits,media):quoteHits.concat(entries,media)).filter(function(r){if(seen[r.slug])return false;seen[r.slug]=true;return true;});
   }
-  function renderHits(q){
-    var hits=searchRecords(q);
+  function renderHits(q,limit){
+    var hits=searchRecords(q);limit=limit||20;
     function marked(t){if(!q)return esc(t);var i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length));}
-    sug.innerHTML=(hits.length?hits.map(function(r){return '<button data-slug="'+esc(r.slug)+'"><span class="s-thumb'+(r.image?'':' empty')+'">'+(r.image?'<img src="'+esc(r.image)+'" alt="">':'◇')+(r.mature?'<b class="s-nsfw">NSFW</b>':'')+'</span><span class="s-txt"><span class="s-title">'+marked(r.title)+'</span><span class="s-kind">'+esc(r.kind)+'</span></span></button>';}).join(''):'<div class="s-empty">No entries match “'+esc(q)+'”.</div>');
+    sug.innerHTML=(hits.length?hits.slice(0,limit).map(function(r){return '<button data-slug="'+esc(r.slug)+'"><span class="s-thumb'+(r.image?'':' empty')+'">'+(r.image?'<img src="'+esc(r.image)+'" alt="">':'◇')+(r.mature?'<b class="s-nsfw">NSFW</b>':'')+'</span><span class="s-txt"><span class="s-title">'+marked(r.title)+'</span><span class="s-kind">'+esc(r.kind)+'</span>'+(r.snippet?'<span class="s-snippet">'+esc(r.snippet)+'</span>':'')+'</span></button>';}).join('')+(hits.length>limit?'<button type="button" data-search-more="'+(limit+20)+'">Show more results ('+(hits.length-limit)+' remaining)</button>':''):'<div class="s-empty">No entries match “'+esc(q)+'”.</div>');
     sug.style.display='block';
   }
   input.addEventListener('input', function(){
@@ -1218,6 +1235,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     else { renderHits(q); }
   });
   sug.addEventListener('click', function(e){
+    var more=e.target.closest('button[data-search-more]');if(more){var previous=Number(more.dataset.searchMore)-20;renderHits(input.value.trim().toLowerCase(),Number(more.dataset.searchMore));var next=sug.querySelectorAll('button[data-slug]')[previous];if(next)next.focus();return;}
     var b = e.target.closest('button[data-slug]'); if(!b) return;
     goTo('/wiki/'+b.getAttribute('data-slug'));
     sug.style.display='none'; box.classList.remove('open'); document.body.classList.remove('search-active'); input.value='';
