@@ -7,7 +7,7 @@ const dom=new JSDOM(html,{runScripts:'outside-only',url:'https://reverendinsanit
 w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};
 for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
 for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
-for(const slug of ['about','privacy','terms-of-service','how-to-use']){
+for(const slug of ['about','privacy','terms-of-service']){
   w.history.replaceState(null,'','/wiki/'+slug+'/');w.dispatchEvent(new w.Event('route'));
   const stat=exported(slug).querySelector('#wiki-article'), live=w.document.querySelector('#wiki-article');
   assert.equal(stat.textContent,live.textContent,slug+' static information matches browser');
@@ -39,3 +39,5 @@ assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/quotes-volume-
 const cat=exported('category-characters').querySelector('#wiki-article');assert(cat.textContent.includes('Pages in this category')||cat.textContent.includes('Subcategories'));assert(cat.querySelectorAll('a').length>2);
 const volume=exported('category-volume-1').querySelector('#wiki-article');assert(volume.textContent.includes('Chapters in reading order'));assert(volume.querySelector('a[href="/reader/chapter-1/"]'));
 dom.window.close();console.log('PASS: full static information, directories and category links match browser content');
+
+const oldHelp=exported('how-to-use');assert.equal(oldHelp.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/wiki/articles-using-the-encyclopaedia/');assert(oldHelp.querySelector('meta[http-equiv=refresh]').content.includes('/wiki/articles-using-the-encyclopaedia/'));assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/how-to-use/'));

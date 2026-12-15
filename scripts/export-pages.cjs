@@ -48,7 +48,7 @@ function plainText(text) {
 }
 function staticArticle(a, override, slug) {
   if (override) return '<p>' + esc(override.d || '') + '</p>' + (override.content || '');
-  if (['about', 'privacy', 'terms-of-service', 'how-to-use'].includes(slug)) return renderers.informationHTML(slug);
+  if (['about', 'privacy', 'terms-of-service'].includes(slug)) return renderers.informationHTML(slug);
   if (slug.startsWith('gallery-file-')) return context.window.renderImagesGallery(slug);
   if (slug.startsWith('gallery-subject-')) {
     const subjectSlug = name => 'gallery-subject-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -393,6 +393,17 @@ for (const slug of Object.keys(articles)) {
     pendingPages.push(slug);
   }
   written.add(slug);
+}
+// The former help page is a compatibility redirect, not a second indexed guide.
+{
+  const target = '/wiki/articles-using-the-encyclopaedia/';
+  const alias = path.join(out, 'wiki', 'how-to-use', 'index.html');
+  fs.mkdirSync(path.dirname(alias), {recursive: true});
+  fs.writeFileSync(alias, '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+    '<link rel="canonical" href="' + SITE + target + '">' +
+    '<meta http-equiv="refresh" content="0; url=' + target + '">' +
+    '<title>Site help</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash.replace(/^#(start|explore|quotes-gallery|community|tag-pages|contribute)$/,"#help-$1"));</script>' +
+    '</head><body><p>Help has moved to <a href="' + target + '">the encyclopaedia guide</a>.</p></body></html>\n');
 }
 // GitHub Pages has no server-side redirect rules. Give every former Images
 // address a small redirect page, so existing deep links work on direct loads

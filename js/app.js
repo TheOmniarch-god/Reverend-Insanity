@@ -828,14 +828,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   // Information pages are documents, not encyclopedia articles with infoboxes.
   function informationHTML(slug){
-    var sections = slug==='how-to-use' ? [
-      ['start','Start reading',['Open the Reader to read the preface and available chapters. Use reading settings to change the theme, typeface, size, width and line spacing. Your reading position is saved on this device. Author postscripts, where available, appear separately after the chapter.']],
-      ['explore','Explore the encyclopedia',['Search by name or phrase, browse the chapter guides, glossary and categories, or follow links between articles. On a computer, hover over an article link to see a short preview; keyboard users can focus the link. Some previews include an image.']],
-      ['quotes-gallery','Quotes and gallery',['Explore Quotes by volume and collection. Search for a speaker or a phrase, and use the copy icon on a quote. The gallery credits artists where known; artwork and external links may contain later-story spoilers.']],
-      ['community','Comments and discussions',['Reading is public. Sign in to post a comment or join a discussion. Mark spoilers when appropriate. Your unfinished comment and discussion text can be saved in this browser on this device; discard it in the composer when you no longer need it. Images selected for a draft are not saved.']],
-      ['tag-pages','Link a page in a message',['In a comment, reply or discussion, type an asterisk followed by a page name, such as *Fang Yuan, then select a suggestion. Use the arrow keys and Enter, or choose with a pointer. You can also use Cite a wiki page to search for a title or paste a page link. The selected page becomes a link when the message is posted.']],
-      ['contribute','Corrections and credits',['If you spot an error, use the edit-suggestion tool where available or share the page and a source through the community. Suggestions are reviewed and do not automatically change an article.']]
-    ] : slug==='privacy' ? [
+    var sections = slug==='privacy' ? [
       ['scope','About this notice',[
         'This notice describes how the Gu Zhen Ren Encyclopaedia works and the information that may be involved when you use it. It covers this site, not the independent services we link to. Features and providers can change, so this notice will be updated as the site develops.'
       ]],
@@ -921,8 +914,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         'Found a mistake, a missing credit or a passage that deserves a closer look? Share the page and the relevant chapter or source when contacting us. Questions, corrections and constructive feedback are welcome through the community.'
       ]]
     ];
-    var title=slug==='how-to-use'?'How to use the encyclopedia':slug==='privacy'?'Privacy Policy':slug==='terms-of-service'?'Terms of Service':'About the Encyclopaedia';
-    var intro=slug==='how-to-use'?'A practical guide to reading, exploring and taking part.':slug==='privacy'?'How this site uses browser storage and connects to other services.':slug==='terms-of-service'?'Guidelines for using the encyclopedia and its community.':'A guide to the story, its world and the community around it.';
+    var title=slug==='privacy'?'Privacy Policy':slug==='terms-of-service'?'Terms of Service':'About the Encyclopaedia';
+    var intro=slug==='privacy'?'How this site uses browser storage and connects to other services.':slug==='terms-of-service'?'Guidelines for using the encyclopedia and its community.':'A guide to the story, its world and the community around it.';
     return '<div class="info-page"><div class="info-heading"><h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p></div><div class="info-layout"><nav class="info-toc" aria-label="On this page"><strong>ON THIS PAGE</strong>'+sections.map(function(x){return '<a href="#'+x[0]+'">'+esc(x[1])+'</a>';}).join('')+'</nav><div class="info-content">'+sections.map(function(x){return '<section id="'+x[0]+'"><h2>'+esc(x[1])+'</h2>'+x[2].map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+((x[0]==='privacy-contact'||x[0]==='get-in-touch'||x[0]==='terms-contact')?'<a href="https://discord.gg/UgwTKn4sQf" target="_blank" rel="noopener noreferrer">Contact via Discord ↗</a>':'')+'</section>';}).join('')+'<div class="info-more"><a href="/wiki/'+(slug==='privacy'?'about':'privacy')+'/">'+(slug==='privacy'?'About the encyclopedia':'Privacy policy')+' →</a><a href="/wiki/contents/">Encyclopaedia index →</a></div></div></div></div>';
   }
 
@@ -957,7 +950,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     crumbEl.textContent = (talk?'Talk · ':'')+((a.k && a.k!=='Category') ? a.k+' · '+displayTitle(slug,a.t) : displayTitle(slug,a.t));
     var html='', prose=proseLinker(slug);
     if(!talk && isAccountRoute(slug)){articleEl.innerHTML='';sideEl.innerHTML='';retrievedEl.innerHTML='';return true;}
-    if(!talk && (slug==='about' || slug==='privacy' || slug==='terms-of-service' || slug==='how-to-use')){
+    if(!talk && (slug==='about' || slug==='privacy' || slug==='terms-of-service')){
       articleEl.innerHTML=informationHTML(slug);sideEl.innerHTML='';retrievedEl.innerHTML='';updateInformationNavigation();return true;
     }
     if(talk){ html = talkHTML(a,slug); }
@@ -1146,6 +1139,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     c.setAttribute('href','https://reverendinsanity.com.ng/wiki/'+slug+'/');
   }
   function route(){
+    // The former help page is now the site guide; preserve old links.
+    if (/^\/wiki\/how-to-use\/?$/.test(location.pathname)){var helpHash=location.hash.replace(/^#(start|explore|quotes-gallery|community|tag-pages|contribute)$/, '#help-$1');history.replaceState(history.state,'','/wiki/articles-using-the-encyclopaedia/'+location.search+helpHash);}
     // Preserve old account section links while giving each tool its own page.
     var oldSection=location.pathname.match(/^\/wiki\/account\/?$/)&&new URLSearchParams(location.search).get('section');
     if(/^(notifications|sandbox|watchlist|contributions)$/.test(oldSection||'')){var params=new URLSearchParams(location.search);params.delete('section');history.replaceState(history.state,'','/wiki/account-'+oldSection+'/'+(params.toString()?'?'+params.toString():'')+location.hash);}
@@ -1172,8 +1167,9 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         wikiView.classList.toggle('is-quote-house',(slug==='quotes'||routeArticle.index==='quote-volume') && routeMode!=='talk');
         wikiView.classList.toggle('is-article', routeArticle.k!=='Index' && routeArticle.k!=='Category');
         wikiView.classList.toggle('is-news', !!routeArticle.news);
-        wikiView.classList.toggle('is-information', (slug==='about' || slug==='privacy' || slug==='terms-of-service' || slug==='how-to-use') && routeMode!=='talk');
+        wikiView.classList.toggle('is-information', (slug==='about' || slug==='privacy' || slug==='terms-of-service') && routeMode!=='talk');
         window.scrollTo(0,0);
+        if(slug==='articles-using-the-encyclopaedia' && /^#help-(start|explore|quotes-gallery|community|tag-pages|contribute)$/.test(location.hash)){var helpTarget=document.getElementById(location.hash.slice(1));if(helpTarget)setTimeout(function(){if(helpTarget.isConnected)helpTarget.scrollIntoView({block:'start'});},0);}
         if(slug==='authors-archive' && /^#chapter-\d+$/.test(location.hash)){
           var noteTarget=document.getElementById(location.hash.slice(1));
           if(noteTarget)setTimeout(function(){if(noteTarget.isConnected)noteTarget.scrollIntoView({block:'start'});},0);
@@ -1226,7 +1222,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function publicRenderedText(k,a){
     if(Object.prototype.hasOwnProperty.call(publicSearchCache,k))return publicSearchCache[k];
     var html='';
-    if(['about','privacy','terms-of-service','how-to-use'].indexOf(k)!==-1) html=informationHTML(k);
+    if(['about','privacy','terms-of-service'].indexOf(k)!==-1) html=informationHTML(k);
     else if(a.index==='author-writing') html=authorArchiveHTML(a.writingId);
     else if(a.index==='author-archive') html=authorArchiveHTML();
     else if(a.index==='community-profile') html=renderCommunityProfile(k);
