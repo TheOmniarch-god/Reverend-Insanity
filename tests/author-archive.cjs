@@ -3,6 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require
 const html=fs.readFileSync('index.html','utf8');
 function mount(url){const dom=new JSDOM(html,{url:'https://example.test'+url,runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));return dom;}
 const archive=mount('/wiki/authors-archive/'),d=archive.window.document;
+assert(!d.querySelector('.rail-band'));assert(d.querySelector('.rail'));
 assert(d.querySelector('.wiki-view.is-author-archive'));
 assert.equal(d.querySelectorAll('.archive-essay-link').length,9);
 assert.equal(d.querySelectorAll('.archive-essay-card').length,0);
