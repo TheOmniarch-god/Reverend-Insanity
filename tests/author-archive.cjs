@@ -29,6 +29,13 @@ for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272'])
  if(id==='326'){assert(card.querySelector('a[href="https://cn.wa01.com/novel/pagea/guzhenren-guzhenren_3.html"]'));assert(card.querySelector('.archive-compiler-note').textContent.includes('Eight Honours and Eight Disgraces'));assert(!card.querySelector('.archive-commentary-jump'));assert(en.compareDocumentPosition(card.querySelector('.archive-compiler-note')) & page.window.Node.DOCUMENT_POSITION_FOLLOWING);assert(!text.includes('Compiler’s commentary'));}
  if(id==='1318')assert(card.querySelector('.archive-source-details').textContent.includes('2016-07-02 03:51:00'));
  if(id==='1403')assert(en.textContent.includes('character verses'));
+ if(id==='1998'){
+  for(const bad of ['06180409737','160520214313504','20180326214126112150','20180326214126112 150','car100 888','Ge Minqiang 28, 222 Zhui 50','Shenmi De Shouhu 94 100'])assert(!card.textContent.includes(bad),bad+' not published as fact');
+  for(const phrase of ['car100888','戈敏強28222墜50','神秘的守護94100','numeric portion omitted'])assert(en.textContent.includes(phrase),phrase);
+  assert.equal((zh.textContent.match(/ps：打問號的是錢查不到啦/g)||[]).length,1,'postscript appears once');
+  assert(zh.textContent.includes('寒川遠［數字省略］幸運數字九77'));assert.equal((zh.textContent.match(/［數字省略］/g)||[]).length,3);
+  const note=card.querySelector('.archive-compiler-note').textContent;for(const phrase of ['魔尊永生','第六卷：魔尊永恒','The Demon Venerable Lives Eternal','not independently verified'])assert(note.includes(phrase),phrase);
+ }
  if(id==='1753'){
   assert(card.querySelector('a[href="https://www.69shuba.com/txt/1364/4698078"]'));assert(card.textContent.includes('redirect to the book landing page'));assert(en.textContent.includes('2. First-day and full subscriptions.'));assert(en.textContent.includes('3. Updates.'));assert(zh.textContent.includes('2求首订、全订。'));assert(!en.textContent.includes('first-day subscriptions; if results are strong'));
   for(const phrase of ['pronounced personal style','fellow traveller on the same path','my previous book.','left a novel unfinished','demon lord','《Gu Zhen Ren》'])assert(en.textContent.includes(phrase),phrase);
