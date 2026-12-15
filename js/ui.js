@@ -109,25 +109,47 @@
     e.preventDefault(); e.stopPropagation();
     var cur=sc.querySelector('.slide.on'); if(cur && cur.getAttribute('data-link')) window.open(cur.getAttribute('data-link'),'_blank','noopener'); }, true); })();
 
-// Only load and play the video when a visitor chooses to play it.
+// Rotate the featured video without interrupting a visitor who is watching or using it.
 (function(){
   var button=document.getElementById('play-donghua'), player=document.getElementById('donghua-video');
   if(!button || !player)return;
-  var vid=button.getAttribute('data-video-id');
-  if(!/^[A-Za-z0-9_-]{11}$/.test(vid||''))return;
-  var frame;
-  function start(){
-    if(frame)return;
-    frame=document.createElement('iframe');
-    frame.title=button.getAttribute('aria-label') || 'Video on YouTube';
-    frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&mute=1&playsinline=1&rel=0';
-    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    frame.allowFullscreen=true;
-    player.replaceChildren(frame);
-    document.querySelector('.editorial-watch').classList.add('is-playing');
+  var watch=player.closest('.editorial-watch'), copy=watch.querySelector('.watch-copy');
+  var image=player.querySelector('img'), title=copy.querySelector('h3'), kicker=copy.querySelector('.editorial-kicker'), description=copy.querySelector('p'), credit=watch.querySelector('.watch-credit'), small=copy.querySelector('small');
+  var initial={id:button.dataset.videoId,title:title.textContent,thumbnail:image.src,kicker:kicker.textContent,description:description.textContent,credit:credit.textContent,small:small.innerHTML,button:button.innerHTML};
+  var choices=[initial],seen={};seen[initial.id]=true;
+  var data=window.OMNIARCH_DONGHUA||{};
+  (data.videos||[]).concat(data.trending||[]).forEach(function(v){
+    if(!v || !/^[A-Za-z0-9_-]{11}$/.test(v.id||'') || !v.title || seen[v.id])return;
+    seen[v.id]=true;choices.push(v);
+  });
+  var index=0,playing=false;
+  function show(v){
+    button.dataset.videoId=v.id;button.setAttribute('aria-label','Play '+v.title+' on YouTube');
+    image.src=v.thumbnail || 'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
+    title.textContent=v.title;
+    if(v===initial){kicker.textContent=initial.kicker;description.textContent=initial.description;credit.textContent=initial.credit;small.innerHTML=initial.small;button.innerHTML=initial.button;return;}
+    var creator=v.creator||v.channel||'Community creator';
+    kicker.textContent=v.kind==='own'?'THE OMNIARCH':'COMMUNITY VIDEO';
+    description.textContent='Explore a video from the Reverend Insanity community.';
+    credit.textContent='Video: '+creator;
+    small.replaceChildren(document.createTextNode('By '+creator+' · '));
+    var link=document.createElement('a');link.href='https://www.youtube.com/watch?v='+v.id;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Watch on YouTube ↗';small.appendChild(link);
+    button.innerHTML='<span aria-hidden="true">▶</span> Play video';
   }
-  button.addEventListener('click',start);
-
+  button.addEventListener('click',function(){
+    var vid=button.dataset.videoId;if(playing || !/^[A-Za-z0-9_-]{11}$/.test(vid||''))return;
+    playing=true;
+    var frame=document.createElement('iframe');frame.title=button.getAttribute('aria-label') || 'Video on YouTube';
+    frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&mute=1&playsinline=1&rel=0';
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;
+    player.replaceChildren(frame);watch.classList.add('is-playing');
+  });
+  if(choices.length>1 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    window.setInterval(function(){
+      if(playing || document.hidden || watch.contains(document.activeElement))return;
+      index=(index+1)%choices.length;show(choices[index]);
+    },30000);
+  }
 })();
 
 /* Motion is progressive enhancement: content is visible without JS and on reduced motion. */

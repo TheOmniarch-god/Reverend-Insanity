@@ -10,6 +10,7 @@ assert(feature.textContent.includes('Zhongyu Editor Interview'));assert(feature.
 assert(w.document.querySelector('.donghua-track .donghua-card'),'other videos remain in the carousel');
 assert(w.document.querySelector('meta[name="description"]').content.includes('Reverend Insanity wiki'));
 assert(w.document.querySelector('meta[property="og:image"]').content.endsWith('/assets/inline/gu-seal-icon.png'));
-w.eval(fs.readFileSync('js/ui.js','utf8'));feature.querySelector('button').click();const frame=feature.querySelector('iframe');assert(frame.src.includes('/embed/kP0ifD2aARI'));assert(frame.title.includes('Zhongyu Editor Interview'));
+let rotate;const interval=w.setInterval;w.setInterval=(fn,ms)=>{if(ms===30000)rotate=fn;return 1;};
+w.eval(fs.readFileSync('js/ui.js','utf8'));assert(rotate,'30-second feature timer');rotate();const next=feature.querySelector('button').dataset.videoId;assert.notEqual(next,'kP0ifD2aARI');assert(feature.querySelector('h3').textContent);assert(feature.querySelector('.watch-copy a').href.includes(next));feature.querySelector('button').click();const frame=feature.querySelector('iframe');assert(frame.src.includes('/embed/'+next));rotate();assert.equal(feature.querySelector('iframe'),frame,'playing video is never replaced');w.setInterval=interval;
 w.history.replaceState(null,'','/wiki/atoz/I/');w.dispatchEvent(new w.Event('route'));assert.equal(w.document.querySelector('#wiki-title').textContent,'Articles beginning with I');assert(w.document.title.startsWith('Articles beginning with I'));assert(w.document.querySelector('#wiki-view').classList.contains('is-index'));
 dom.window.close();console.log('PASS: homepage search signals, descriptive index and playable featured interview');
