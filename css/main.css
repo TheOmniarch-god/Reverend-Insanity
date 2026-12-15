@@ -3901,3 +3901,18 @@ html[data-theme="dark"] .tabs-wrap .tab-scrollbar::-moz-range-track{background:c
 @media(min-width:701px){
   .editorial-reader .reader-promo-art{inset:0 0 0 42%;background-size:cover;background-position:center top;background-color:transparent;mask-image:linear-gradient(90deg,transparent 0%,#000 32%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
 }
+
+/* A distinct, welcoming editorial hierarchy for the home posts and archive. */
+.home-archive-link{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:1.2rem 0 0;padding:.85rem 1.1rem;border-left:3px solid #b98949;border-radius:4px 12px 12px 4px;background:linear-gradient(110deg,color-mix(in srgb,#b98949 16%,var(--tg-color-surface-1)),var(--tg-color-surface-1));color:var(--tg-color-emphasized);text-decoration:none}
+.home-archive-link span{font-size:.62rem;letter-spacing:.12em;color:var(--tg-color-link);font-weight:700}.home-archive-link strong{font-family:var(--editorial-display,Georgia,serif);font-size:1.05rem}.home-archive-link small{color:var(--tg-color-subtle);font-size:.72rem}
+.home-news-grid .news-card{box-shadow:0 8px 24px rgba(30,20,10,.1);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.home-news-grid .news-card:hover,.home-news-grid .news-card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(30,20,10,.18)}
+.home-news-grid .news-card:first-child{border:2px solid #ba8a49;background:linear-gradient(145deg,color-mix(in srgb,#bc8b47 17%,var(--tg-color-surface-1)),var(--tg-color-surface-1) 62%);box-shadow:0 12px 32px rgba(132,88,31,.17)}
+.home-news-grid .news-card:first-child h3{font-size:clamp(1.4rem,2vw,1.9rem)}
+.author-archive .archive-intro{background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,#ba8a49 22%,transparent),transparent 55%),var(--tg-color-surface-1);border-top:3px solid #ba8a49}
+.author-archive .archive-essay-link,.author-archive .archive-postscript-card{box-shadow:0 7px 20px rgba(35,24,14,.07)}
+.donghua-track-inner{animation:none}
+@media(max-width:1024px), (hover:none) and (pointer:coarse){.rail{position:fixed;top:auto;bottom:0;left:0;right:0;transform:translateZ(0);backface-visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.home-news-grid .news-card{transition:none}.home-news-grid .news-card:hover{transform:none}}
+
+@media(max-width:600px){.home-news-grid .news-card:first-child{grid-column:1 / -1}.home-news-grid .news-card:first-child .news-card-image{aspect-ratio:21/9}.home-news-grid .news-card:first-child p{display:block}}

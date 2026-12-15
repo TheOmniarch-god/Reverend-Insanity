@@ -673,13 +673,13 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var d=window.OMNIARCH_DONGHUA;
     d=d||{};
     var f={id:'kP0ifD2aARI',title:'Zhongyu Editor Interview: With Gu Zhen Ren (Complete Dialogue)',thumbnail:'https://i.ytimg.com/vi/kP0ifD2aARI/hqdefault.jpg'};
-    var cards=(d.videos||[]).map(donghuaCardHTML).join('');
+    var cards=donghuaPool().map(donghuaCardHTML).join('');
     var poolCount=donghuaPool().length;
     var updated=d.updatedAt?new Date(d.updatedAt):null;
     var updatedLabel=updated && !isNaN(updated)?updated.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'recently';
     return '<div class="editorial-heading"><div><h2 id="watch-title">Watch &amp; discover<span>.</span></h2></div></div><p class="editorial-disclaimer">Fan-made donghua and community videos, including The Omniarch’s picks. The Omniarch maintains this site’s worldbuilding reference, translation and lore write-ups; video creators are credited individually.</p>'
       +'<div class="editorial-watch"><div class="watch-player" id="donghua-video"><img src="'+esc(f.thumbnail)+'" alt="" loading="lazy"><button type="button" id="play-donghua" data-video-id="'+esc(f.id)+'" aria-label="Play '+esc(f.title)+' on YouTube"><span aria-hidden="true">▶</span> Play interview</button></div><div class="watch-copy"><span class="editorial-kicker">FEATURED INTERVIEW</span><h3>'+esc(f.title)+'</h3><p>Editor Zhongyu speaks with Gu Zhen Ren about his writing and his works, including Reverend Insanity and Mysteries of Immortal Puppet Master.</p><small>Presented by The Omniarch · <a href="https://www.youtube.com/watch?v='+esc(f.id)+'" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></small></div><span class="watch-credit">Interview: Zhongyu · Video: The Omniarch</span></div>'
-      +(cards?'<div class="donghua-track" tabindex="0" aria-label="More Gu Zhen Ren videos, scrollable"><div class="donghua-track-inner">'+cards+cards+'</div></div>':'')
+      +(cards?'<div class="donghua-track" tabindex="0" aria-label="More Gu Zhen Ren videos, scrollable"><div class="donghua-track-inner">'+cards+'</div></div>':'')
       +(poolCount?'<div class="donghua-more"><a class="donghua-see-more" id="donghua-see-more" href="/wiki/videos/">See more <span aria-hidden="true">→</span></a></div>':'')
       +'<p class="donghua-carousel-note">Videos are independently produced; inclusion does not imply affiliation or endorsement. Last updated '+esc(updatedLabel)+'.</p>';
   }
