@@ -37,9 +37,9 @@ for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272'])
   const note=card.querySelector('.archive-compiler-note').textContent;for(const phrase of ['魔尊永生','第六卷：魔尊永恒','The Demon Venerable Lives Eternal','not independently verified'])assert(note.includes(phrase),phrase);
  }
  if(id==='2060'){
-  assert(en.textContent.includes('Da Li Zhen Wu (Great Strength True Martial) is born'));assert(!en.textContent.includes('[《Gu Zhen Ren》]'));assert(en.textContent.includes('《Gu Zhen Ren》'));assert(card.querySelector('.archive-compiler-note').textContent.includes('大力真武體'));
+  assert(en.textContent.includes('Da Li Zhen Wu (Great Strength True Martial) is born'));assert(!en.textContent.includes('[《Gu Zhen Ren》]'));assert(en.textContent.includes('《Gu Zhen Ren》'));assert(card.querySelector('.archive-source-details').textContent.includes('大力真武體'));
   assert(en.textContent.includes('Myriad Year Battle Flying Car'));assert(en.textContent.includes("'dark novel' (黑暗文)"));assert(!en.textContent.includes('grimdark novel'));assert(en.textContent.includes('Qi Jue'));
-  assert(!zh.textContent.includes('您已閱讀完'));const note=card.querySelector('.archive-compiler-note').textContent;
+  assert(!zh.textContent.includes('您已閱讀完'));const note=card.querySelector('.archive-source-details').textContent;assert(card.querySelector('.archive-compiler-note').textContent.includes('not been independently verified'));assert(!card.querySelector('.archive-source-details').open);
   for(const phrase of ['1 September 2018','not an independently verified','第六卷：魔尊永恒','魔尊永生','tentative','attribution and chronology'])assert(note.includes(phrase),phrase);
   assert(en.compareDocumentPosition(card.querySelector('.archive-compiler-note')) & page.window.Node.DOCUMENT_POSITION_FOLLOWING);
  }
