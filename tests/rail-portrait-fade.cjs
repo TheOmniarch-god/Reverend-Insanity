@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const css=fs.readFileSync('css/main.css','utf8');
+const section=css.split('/* Fade the portrait into the rail at its lower edge as well as its right edge. */')[1].split('/* Quotes:')[0];
+assert.match(section,/html\[data-theme="dark"\] \.rail::after/);
+assert.match(section,/html:not\(\[data-theme="dark"\]\) \.rail::after/);
+assert.equal((section.match(/linear-gradient\(to bottom,#000 35%,transparent 100%\)/g)||[]).length,4);
+assert.match(section,/mask-composite:intersect/);assert.match(section,/-webkit-mask-composite:source-in/);
+assert(fs.readFileSync('index.html','utf8').includes('main.css?v=rail-portrait-fade-439'));
+console.log('PASS: rail portrait fades at the bottom in both themes while retaining the dark-mode horizontal fade');
