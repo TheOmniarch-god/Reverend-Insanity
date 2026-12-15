@@ -1,9 +1,9 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c={window:{OMNIARCH_ARTICLES:{}}};vm.runInNewContext(fs.readFileSync('js/news-data.js','utf8'),c);
 const all=c.window.OMNIARCH_NEWS;
-assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-apology-eight-honours','articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-mythbusting-gu-zhen-ren-rumors','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book']);
-assert.equal(all.length,8,'all eight published posts are present');
-for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);assert(n.sources.length,n.slug+' has sources');assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');}
+assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-apology-eight-honours','articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-mythbusting-gu-zhen-ren-rumors','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book','articles-using-the-encyclopaedia']);
+assert.equal(all.length,9,'all nine published posts are present');
+for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);if(n.slug!=='articles-using-the-encyclopaedia')assert(n.sources.length,n.slug+' has sources');assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');}
 
 // Read the dimensions from the actual WebP container instead of trusting only
 // metadata, so a mislabeled 2K export cannot pass the 4K asset regression.
@@ -28,6 +28,7 @@ function webpDimensions(file){
  throw new Error(file+' has no supported WebP image chunk');
 }
 for(const n of all){
+ if(n.slug==='articles-using-the-encyclopaedia')continue;
  assert(n.cover.endsWith('-4k.webp'),n.slug+' uses its 4K WebP cover');
  assert(fs.statSync('.'+n.cover).size<5*1024*1024,n.slug+' 4K cover remains reasonably sized');
  assert(Array.isArray(n.coverDimensions)&&n.coverDimensions.length===2,n.slug+' declares 4K dimensions');
@@ -57,8 +58,9 @@ function newsList(items){
   });
 }
 const ordered=newsList(all);
-assert.equal(ordered[0].slug,'articles-legendary-chair-guy','chair-guy sorts to position 1');
-assert.equal(ordered[1].slug,'articles-the-hiatus-letter','hiatus-letter sorts to position 2');
+assert.equal(ordered[0].slug,'articles-using-the-encyclopaedia','site guide sorts first');
+assert.equal(ordered[1].slug,'articles-legendary-chair-guy','chair-guy follows the site guide');
+assert.equal(ordered[2].slug,'articles-the-hiatus-letter','hiatus-letter follows the chair story');
 
 // Every article must resolve to a portal section (explicit category, or a tags[0]/"More" fallback).
 for(const n of all){

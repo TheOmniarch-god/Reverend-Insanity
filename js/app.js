@@ -455,7 +455,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function newsByline(n){ return !n.author ? '' : n.author==='The Omniarch' ? '<a class="news-byline" href="/wiki/community-omniarch/">By '+esc(n.author)+'</a>' : '<span class="news-byline">'+esc(n.author)+'</span>'; }
   function newsMetaHTML(n){ return '<div class="news-meta">'+newsByline(n)+(n.author?'<span class="news-meta-sep">·</span>':'')+'<time datetime="'+esc(n.date||'')+'">'+esc(n.dateLabel||n.date||'')+'</time></div>'; }
   function newsCategory(n){ return n.category || (n.tags&&n.tags.length?n.tags[0]:'') || 'More'; }
-  var NEWS_CATEGORY_ORDER = ['Author Updates','Mythbusting','Fan Culture','Satire'];
+  var NEWS_CATEGORY_ORDER = ['Site Guide','Author Updates','Mythbusting','Fan Culture','Satire'];
   function newsCardHTML(n){
     // One accessible link per story, with no nested byline link. The small
     // chip stays flavorful (tags[0]); `category` is only used to group
@@ -1153,7 +1153,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   document.addEventListener('click',function(ev){if(box.classList.contains('open')&&!box.contains(ev.target)&&!ev.target.closest('[data-act="search"],#search-trigger,#rail-search,#wiki-topbar-search')){box.classList.remove('open');document.body.classList.remove('search-active');}});
 
   ['search-trigger','rail-search'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('click',toggleSearch); });
-  document.addEventListener('keydown',function(e){ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();toggleSearch();} if(e.key==='Escape'){sug.style.display='none';box.classList.remove('open');document.body.classList.remove('search-active');} });
+  document.addEventListener('keydown',function(e){ var target=e.target;var editing=target && (target.isContentEditable || (target.closest && target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))); if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!editing){e.preventDefault();if(!box.classList.contains('open'))toggleSearch();else input.focus();} if(e.key==='Escape'){sug.style.display='none';box.classList.remove('open');document.body.classList.remove('search-active');} });
   /* search: titles and categories rank first; article text and info rows (incl. Chinese) match too */
   function bodyText(k){
     var a=A[k]||{}, parts=[];
