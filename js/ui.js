@@ -146,7 +146,7 @@
   });
   if(choices.length>1 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
     window.setInterval(function(){
-      if(playing || document.hidden || watch.contains(document.activeElement))return;
+      if(playing || watch.contains(document.activeElement))return;
       index=(index+1)%choices.length;show(choices[index]);
     },30000);
   }
@@ -222,4 +222,25 @@
   picks=picks.map(function(p){var a=window.OMNIARCH_ARTICLES[p[0]];return [p[0],p[1],p[2],a.img||p[3],a.art||p[4]]});
   var i=0; function show(){var p=picks[i],hit=card.querySelector('.featured-card-hit'),img=card.querySelector('img'),name=card.querySelector('.bigcap a'); if(!p)return; hit.href=name.href='/wiki/'+p[0]+'/';hit.setAttribute('aria-label','Read '+p[1]);img.src=p[3];img.alt=p[1];name.textContent=p[1];card.querySelector('.smallcap').textContent=p[2];card.querySelector('.credit').textContent=p[4]?'Art: '+p[4]:'';}
   if(picks.length>1)setInterval(function(){if(document.hidden||card.contains(document.activeElement)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;i=(i+1)%picks.length;show()},10000);
+})();
+
+// The video shelf rolls independently of page scroll; direct interaction takes priority.
+(function(){
+  var track=document.querySelector('.donghua-track');
+  if(!track || !window.requestAnimationFrame || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var paused=false, last=0, resume=0;
+  function interaction(){resume=Date.now()+5000;}
+  track.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')paused=true;});
+  track.addEventListener('pointerleave',function(){paused=false;last=0;});
+  track.addEventListener('pointerdown',interaction,{passive:true});
+  track.addEventListener('touchmove',interaction,{passive:true});
+  track.addEventListener('wheel',interaction,{passive:true});
+  track.addEventListener('keydown',interaction);
+  var position=0;
+  function frame(now){
+    if(!last || document.hidden || paused || track.contains(document.activeElement) || Date.now()<resume){last=now;position=track.scrollLeft;}
+    else {var max=track.scrollWidth-track.clientWidth;position+=Math.min(now-last,50)*.025;if(max>0)track.scrollLeft=position>=max?0:position;position=track.scrollLeft===0?0:position;last=now;}
+    window.requestAnimationFrame(frame);
+  }
+  window.requestAnimationFrame(frame);
 })();
