@@ -7,7 +7,7 @@ for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.
 const d=w.document,input=d.querySelector('#search-input'),results=d.querySelector('#search-suggest');
 function search(q){input.value=q;input.dispatchEvent(new w.Event('input',{bubbles:true}));}
 function reveal(slug){let hit;for(let i=0;i<500;i++){hit=results.querySelector('button[data-slug="'+slug+'"]');if(hit)return hit;const more=results.querySelector('[data-search-more]');if(!more)break;more.click();}return null;}
-search('heaven');let post=reveal('articles-the-vote-that-wasnt-about-the-book');assert(post,'heaven finds the full post, even beyond the initial results');assert(post.textContent.toLowerCase().includes('heaven'),'matching text or title is displayed');
+search('heaven');let community=reveal('community-readers-discord');assert(community&&/community\s+Heaven\s+Join/.test(community.querySelector('.s-snippet')?.textContent||''),'Heaven community snippet preserves word boundaries around link text');let post=reveal('articles-the-vote-that-wasnt-about-the-book');assert(post,'heaven finds the full post, even beyond the initial results');assert(post.textContent.toLowerCase().includes('heaven'),'matching text or title is displayed');
 search('fulfill a dream of storming the heavens');post=reveal('articles-the-vote-that-wasnt-about-the-book');assert(post&&post.textContent.includes('storming the heavens'),'post body is searchable with a matching excerpt');
 search('Da Li Zhen Wu’s name in this context');assert(reveal('author-writing-2060'),'compiler notes are searchable');
 search('Blocking storage may prevent these features');assert(reveal('privacy'),'full information pages are searchable');

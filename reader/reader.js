@@ -52,7 +52,8 @@
   $('chapter-title').textContent=chapter.title;
   var prose=$('chapter-prose');
   prose.replaceChildren(); // Replace the crawlable static text rather than duplicating it.
-  chapter.paragraphs.forEach(function(p){var el=document.createElement('p');if(p.scene)el.classList.add('scene-break');if(p.poem)el.classList.add('prose-poem');el.innerHTML=p.html;prose.appendChild(el);});
+  chapter.paragraphs.forEach(function(p,i){var el=document.createElement('p');el.id='passage-'+(i+1);if(p.scene)el.classList.add('scene-break');if(p.poem)el.classList.add('prose-poem');el.innerHTML=p.html;prose.appendChild(el);});
+  if(!isLibrary && /^#passage-\d+$/.test(location.hash)){var passage=document.getElementById(location.hash.slice(1));if(passage){passage.classList.add('linked-passage');setTimeout(function(){if(passage.scrollIntoView)passage.scrollIntoView({block:'center'});},0);}}
   var note=!isLibrary&&!isPreface&&Array.isArray(window.READER_AUTHOR_NOTES)&&window.READER_AUTHOR_NOTES.find(function(n){return n.chapter===chapter.number;});
   if(note){
     var post=$('author-postscript'), details=document.createElement('details'), summary=document.createElement('summary'), content=document.createElement('div'), label=document.createElement('p'), body=document.createElement('p'), attribution=document.createElement('p'), link=document.createElement('a');

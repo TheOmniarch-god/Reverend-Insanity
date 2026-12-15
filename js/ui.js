@@ -6,7 +6,7 @@
   });
   var sc=document.getElementById('slide-card');
   if(sc){ var slides=sc.querySelectorAll('.slide'), dots=sc.querySelectorAll('#slide-dots button'), i=0, t=null;
-    function go(n){ i=(n+slides.length)%slides.length; slides.forEach(function(s,k){s.classList.toggle('on',k===i)}); dots.forEach(function(d,k){d.classList.toggle('on',k===i)}); }
+    function go(n){ i=(n+slides.length)%slides.length; slides.forEach(function(s,k){s.classList.toggle('on',k===i)}); dots.forEach(function(d,k){d.classList.toggle('on',k===i)}); var color=slides[i].getAttribute('data-palette')||'#342c3d';slides[i].querySelectorAll('.tg-card-image,.tg-card-afterImage').forEach(function(el){el.style.setProperty('--slot',color);}); }
     function auto(){ clearInterval(t); if(!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) t=setInterval(function(){go(i+1)},7000); }
     dots.forEach(function(d,k){ d.addEventListener('click',function(e){e.stopPropagation();go(k);auto();}); });
     sc.addEventListener('mouseenter',function(){clearInterval(t)});
@@ -217,10 +217,10 @@
 // Rotate the featured article without changing the user's reading position.
 (function(){
   var card=document.querySelector('.featured-article-image'); if(!card)return;
-  var picks=[['spring-autumn-cicada','Spring Autumn Cicada','Fang Yuan’s time-rebirth Gu.','/assets/inline/card-sac-mc.webp','mc人祖'],['fang-yuan','Fang Yuan','A demon who walks his own path.','/assets/inline/fang-yuan.jpg',''],['moonlight-gu','Moonlight Gu','A Gu Yue clan signature Gu.','/assets/inline/art-moonlight-gu.webp',''],['ren-zu','Ren Zu','The legendary ancestor of humanity.','/assets/inline/ren-zu.jpg','']];
+  var picks=[['spring-autumn-cicada','Spring Autumn Cicada','Fang Yuan’s time-rebirth Gu.','/assets/inline/card-sac-mc.webp','mc人祖','#365640'],['fang-yuan','Fang Yuan','A demon who walks his own path.','/assets/inline/fang-yuan.jpg','','#793b4d'],['moonlight-gu','Moonlight Gu','A Gu Yue clan signature Gu.','/assets/inline/art-moonlight-gu.webp','','#2e507f'],['ren-zu','Ren Zu','The legendary ancestor of humanity.','/assets/inline/ren-zu.jpg','','#75623d']];
   picks=picks.filter(function(p){return window.OMNIARCH_ARTICLES&&window.OMNIARCH_ARTICLES[p[0]]});
-  picks=picks.map(function(p){var a=window.OMNIARCH_ARTICLES[p[0]];return [p[0],p[1],p[2],a.img||p[3],a.art||p[4]]});
-  var i=0; function show(){var p=picks[i],hit=card.querySelector('.featured-card-hit'),img=card.querySelector('img'),name=card.querySelector('.bigcap a'); if(!p)return; hit.href=name.href='/wiki/'+p[0]+'/';hit.setAttribute('aria-label','Read '+p[1]);img.src=p[3];img.alt=p[1];name.textContent=p[1];card.querySelector('.smallcap').textContent=p[2];card.querySelector('.credit').textContent=p[4]?'Art: '+p[4]:'';}
+  picks=picks.map(function(p){var a=window.OMNIARCH_ARTICLES[p[0]];return [p[0],p[1],p[2],a.img||p[3],a.art||p[4],p[5]]});
+  var i=0; function show(){var p=picks[i],hit=card.querySelector('.featured-card-hit'),img=card.querySelector('img'),name=card.querySelector('.bigcap a'); if(!p)return; hit.href=name.href='/wiki/'+p[0]+'/';hit.setAttribute('aria-label','Read '+p[1]);card.style.setProperty('--slot',p[5]);card.querySelector('.tg-card-afterImage').style.setProperty('--slot',p[5]);img.src=p[3];img.alt=p[1];name.textContent=p[1];card.querySelector('.smallcap').textContent=p[2];card.querySelector('.credit').textContent=p[4]?'Art: '+p[4]:'';}
   if(picks.length>1)setInterval(function(){if(document.hidden||card.contains(document.activeElement)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;i=(i+1)%picks.length;show()},10000);
 })();
 
