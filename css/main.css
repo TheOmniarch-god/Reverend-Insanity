@@ -3903,16 +3903,57 @@ html[data-theme="dark"] .tabs-wrap .tab-scrollbar::-moz-range-track{background:c
 }
 
 /* A distinct, welcoming editorial hierarchy for the home posts and archive. */
-.home-archive-link{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:1.2rem 0 0;padding:.85rem 1.1rem;border-left:3px solid #b98949;border-radius:4px 12px 12px 4px;background:linear-gradient(110deg,color-mix(in srgb,#b98949 16%,var(--tg-color-surface-1)),var(--tg-color-surface-1));color:var(--tg-color-emphasized);text-decoration:none}
+.home-archive-link{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:1.2rem 0 0;padding:.85rem 1.1rem;border-left:3px solid var(--tg-color-link);border-radius:4px 12px 12px 4px;background:linear-gradient(110deg,color-mix(in srgb,var(--tg-color-link) 12%,var(--tg-color-surface-1)),var(--tg-color-surface-1));color:var(--tg-color-emphasized);text-decoration:none}
 .home-archive-link span{font-size:.62rem;letter-spacing:.12em;color:var(--tg-color-link);font-weight:700}.home-archive-link strong{font-family:var(--editorial-display,Georgia,serif);font-size:1.05rem}.home-archive-link small{color:var(--tg-color-subtle);font-size:.72rem}
 .home-news-grid .news-card{box-shadow:0 8px 24px rgba(30,20,10,.1);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .home-news-grid .news-card:hover,.home-news-grid .news-card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(30,20,10,.18)}
-.home-news-grid .news-card:first-child{border:2px solid #ba8a49;background:linear-gradient(145deg,color-mix(in srgb,#bc8b47 17%,var(--tg-color-surface-1)),var(--tg-color-surface-1) 62%);box-shadow:0 12px 32px rgba(132,88,31,.17)}
+.home-news-grid .news-card:first-child{border:2px solid var(--tg-color-link);background:linear-gradient(145deg,color-mix(in srgb,var(--tg-color-link) 10%,var(--tg-color-surface-1)),var(--tg-color-surface-1) 68%);box-shadow:0 12px 32px color-mix(in srgb,var(--tg-color-link) 14%,transparent)}
 .home-news-grid .news-card:first-child h3{font-size:clamp(1.4rem,2vw,1.9rem)}
-.author-archive .archive-intro{background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,#ba8a49 22%,transparent),transparent 55%),var(--tg-color-surface-1);border-top:3px solid #ba8a49}
+.author-archive .archive-intro{background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--tg-color-link) 16%,transparent),transparent 55%),var(--tg-color-surface-1);border-top:3px solid var(--tg-color-link)}
 .author-archive .archive-essay-link,.author-archive .archive-postscript-card{box-shadow:0 7px 20px rgba(35,24,14,.07)}
 .donghua-track-inner{animation:none}
 @media(max-width:1024px), (hover:none) and (pointer:coarse){.rail{position:fixed;top:auto;bottom:0;left:0;right:0;transform:translateZ(0);backface-visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.home-news-grid .news-card{transition:none}.home-news-grid .news-card:hover{transform:none}}
 
 @media(max-width:600px){.home-news-grid .news-card:first-child{grid-column:1 / -1}.home-news-grid .news-card:first-child .news-card-image{aspect-ratio:21/9}.home-news-grid .news-card:first-child p{display:block}}
+
+/* The guide seal is a contained mark on the same progressive-red tile, not a cropped full-bleed photo. */
+.home-news-grid .news-card-image:has(img[src*="gu-seal-icon"]){background:var(--tg-color-progressive)}
+.home-news-grid .news-card-image img[src*="gu-seal-icon"]{object-fit:contain;padding:clamp(.7rem,3vw,1.6rem);box-sizing:border-box}
+/* Featured-post skins are intentional interior fills on one side of every card, not a faint text-only overlay. */
+.home-news-grid .news-card-body{position:relative;isolation:isolate;overflow:hidden}
+.home-news-grid .news-card-body::before{content:"";position:absolute;z-index:0;inset:0 0 0 auto;width:42%;pointer-events:none;background:radial-gradient(circle at 72% 28%,color-mix(in srgb,var(--tg-color-link) 21%,transparent) 0 1px,transparent 2px 100%),radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--tg-color-link) 16%,transparent),transparent 74%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--tg-color-link) 7%,transparent) 0 1px,transparent 1px 8px),repeating-linear-gradient(45deg,color-mix(in srgb,var(--tg-color-link) 4%,transparent) 0 1px,transparent 1px 11px);mask-image:linear-gradient(90deg,transparent 0%,#000 32%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
+.home-news-grid .news-card-body>*{position:relative;z-index:1}
+.home-news-grid .news-card:first-child .news-card-body::before{width:58%;background:radial-gradient(circle at 76% 24%,color-mix(in srgb,var(--tg-color-link) 28%,transparent) 0 1px,transparent 2px 100%),radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--tg-color-link) 23%,transparent),transparent 72%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--tg-color-link) 10%,transparent) 0 1px,transparent 1px 7px),repeating-linear-gradient(45deg,color-mix(in srgb,var(--tg-color-link) 6%,transparent) 0 1px,transparent 1px 10px)}
+/* Posts landing: put the Author’s Archive clearly first, styled by the active theme. */
+.news-portal>.archive-portal-link{position:relative;overflow:hidden;isolation:isolate;min-height:108px;justify-content:center;padding:1.4rem 1.6rem;border:1px solid color-mix(in srgb,var(--tg-color-link) 36%,var(--tg-border-color-base));border-left:4px solid var(--tg-color-link);border-radius:12px;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--tg-color-link) 13%,transparent),transparent 58%),var(--tg-color-surface-1);box-shadow:0 8px 24px color-mix(in srgb,var(--tg-color-link) 9%,transparent)}
+.news-portal>.archive-portal-link strong{font:600 clamp(1.45rem,3vw,2rem)/1.1 var(--editorial-display);color:var(--tg-color-emphasized)}
+.news-portal>.archive-portal-link span{font-size:.78rem;letter-spacing:.02em;color:var(--tg-color-subtle)}
+.news-portal>.archive-portal-link::after{content:"✦";position:absolute;z-index:-1;right:1.3rem;top:50%;transform:translateY(-50%);font-size:4rem;color:color-mix(in srgb,var(--tg-color-link) 12%,transparent)}
+.news-portal>.archive-portal-link:hover{border-color:var(--tg-color-link);transform:translateY(-2px)}
+/* Four homepage stories form a complete two-column mobile arrangement: the guide leads, its three companions occupy a pair plus a calm full-width final card. */
+@media(max-width:600px){.home-news-grid .news-card:last-child:not(:first-child){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.home-news-grid .news-card:last-child:not(:first-child) .news-card-image{margin:.45rem;aspect-ratio:1.35}.home-news-grid .news-card:last-child:not(:first-child) .news-card-body{padding:.75rem}.home-news-grid .news-card:last-child:not(:first-child) p{display:-webkit-box;-webkit-line-clamp:3}}
+/* Each changing feature and Spotlight slide tints its fade from its own art palette. */
+.featured-article-image .tg-card-afterImage .grad{background:linear-gradient(to top,var(--slot,#40503c) 8%,color-mix(in srgb,var(--slot,#40503c) 70%,transparent) 55%,transparent 100%)}
+.slide .tg-card-afterImage .grad{background:linear-gradient(to top,var(--slot,#342c3d) 8%,color-mix(in srgb,var(--slot,#342c3d) 72%,transparent) 56%,transparent 100%)}
+#search-suggest .search-more{position:sticky;bottom:0;justify-content:center;padding:.8rem 1rem;background:var(--tg-color-surface-1);border-top:1px solid var(--tg-border-color-base);color:var(--tg-color-link);font-size:.82rem;font-weight:700;box-shadow:0 -5px 12px color-mix(in srgb,var(--tg-color-base) 6%,transparent)}
+#search-suggest .search-more:hover,#search-suggest .search-more:focus-visible{background:var(--tg-color-surface-2)}
+.article-search-passage{scroll-margin-top:6rem}
+.search-passage{background:color-mix(in srgb,var(--tg-color-link) 12%,transparent);outline:1px solid color-mix(in srgb,var(--tg-color-link) 25%,transparent);border-radius:5px}
+
+/* Editorial surfaces (featured guide, Posts and Author’s Archive) follow the red theme in both appearance modes; they do not inherit the dark-mode gold navigation accent. */
+:root{--editorial-post-accent:#a12c2f}
+html[data-theme="dark"]{--editorial-post-accent:#df8580}
+.home-news,.home-news-grid,.news-portal,.author-archive{--tg-color-link:var(--editorial-post-accent);--tg-color-progressive:var(--editorial-post-accent)}
+
+/* The seal uses the same deep red as the supplied artwork, with no photo fade over its solid mark. */
+.home-news-grid .news-card-image:has(img[src*="gu-seal-icon"]){background:#8e2622}
+.home-news-grid .news-card-image:has(img[src*="gu-seal-icon"])::after{display:none}
+/* Dark-mode article/category defaults are gold globally; these editorial areas intentionally keep their red accent. */
+html[data-theme="dark"] .home-news-grid .news-card-category,html[data-theme="dark"] .home-news-grid .news-byline,html[data-theme="dark"] .news-portal .news-card-category,html[data-theme="dark"] .news-portal .news-byline,html[data-theme="dark"] .wiki-view.is-news .news-card-category,html[data-theme="dark"] .wiki-view.is-news .news-byline{color:var(--editorial-post-accent)!important}
+/* Give the Posts-page archive callout a real red edge in dark mode too; the generic archive-card rule otherwise replaces its left stripe with grey. */
+html[data-theme="dark"] .news-portal>.archive-portal-link{border-color:color-mix(in srgb,var(--editorial-post-accent) 38%,var(--tg-border-color-base));border-left-color:var(--editorial-post-accent)}
+/* Article tags on the guide and other posts follow the same editorial red rather than the site-wide gold token. */
+.wiki-view.is-news{--tg-color-link:var(--editorial-post-accent);--tg-color-progressive:var(--editorial-post-accent)}
+/* The card labels are part of the featured editorial treatment too, so keep them in the same red family instead of the global gold badge palette. */
+.featured-row .tg-card-label{background:var(--editorial-post-accent)!important;color:#fff!important}

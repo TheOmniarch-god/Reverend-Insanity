@@ -324,7 +324,7 @@ function readerTextShell(entry, title, url, description, preface) {
   const index = preface ? -1 : chapters.findIndex(c => c.number === entry.number);
   const previous = preface ? '/reader/' : index === 0 ? '/reader/preface/' : '/reader/chapter-' + chapters[index - 1].number + '/';
   const next = preface ? '/reader/chapter-' + chapters[0].number + '/' : chapters[index + 1] ? '/reader/chapter-' + chapters[index + 1].number + '/' : '/reader/';
-  const paragraphs = entry.paragraphs.map(p => '<p' + (p.scene || p.poem ? ' class="' + [p.scene ? 'scene-break' : '', p.poem ? 'prose-poem' : ''].filter(Boolean).join(' ') + '"' : '') + '>' + p.html + '</p>').join('');
+  const paragraphs = entry.paragraphs.map((p, i) => '<p id="passage-' + (i+1) + '"' + (p.scene || p.poem ? ' class="' + [p.scene ? 'scene-break' : '', p.poem ? 'prose-poem' : ''].filter(Boolean).join(' ') + '"' : '') + '>' + p.html + '</p>').join('');
   return readerBase
     .replace('<title>Reader · Gu Zhen Ren Encyclopaedia</title>', '<title>' + esc(title) + '</title>')
     .replace('href="https://reverendinsanity.com.ng/reader/"', 'href="' + esc(url) + '"')

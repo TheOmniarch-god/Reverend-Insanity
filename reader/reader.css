@@ -117,3 +117,5 @@ html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-c
 html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-community-button:focus-visible{background:var(--accent);border-color:var(--accent);color:#17120b!important}
 
 .reader-postscript summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.2rem;color:var(--accent);font:600 .8rem/1.5 Poppins,sans-serif}.reader-postscript summary::-webkit-details-marker{display:none}.reader-postscript summary::after{content:'+';font-size:1.2rem}.reader-postscript details[open] summary::after{content:'−'}.reader-postscript summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.postscript-content{padding:.2rem 1.2rem 1.3rem}
+
+.chapter-prose p.linked-passage{scroll-margin-block:30vh;background:color-mix(in srgb,var(--accent) 13%,transparent);outline:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:6px;padding:.15rem .3rem;margin-inline:-.3rem}

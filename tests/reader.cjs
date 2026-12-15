@@ -92,6 +92,9 @@ const prefaceResume=new JSDOM(html,{url:'https://www.reverendinsanity.com.ng/rea
 prefaceResume.window.localStorage.setItem('gzr-reading-room-progress',JSON.stringify({chapter:'preface',percent:45}));
 prefaceResume.window.eval(data);prefaceResume.window.eval(prefaceData);prefaceResume.window.eval(script);
 assert.equal(prefaceResume.window.document.getElementById('library-resume').getAttribute('href'),'/reader/preface/');
+const exact=open('chapter-1/#passage-9');
+assert.equal(exact.document.querySelector('#chapter-prose p#passage-9').classList.contains('linked-passage'),true,'direct passage links highlight the exact paragraph');
+assert.equal(exact.document.querySelector('#chapter-prose p#passage-1').id,'passage-1');
 const w=open('?chapter=1');
 assert.equal(w.READER_DATA.chapters.length,13);
 assert.equal(w.document.querySelector('.hero-caption'),null,'chapter headings do not add an invented tagline');
