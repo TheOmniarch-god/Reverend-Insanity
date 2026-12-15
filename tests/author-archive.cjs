@@ -36,6 +36,12 @@ for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272'])
   assert(zh.textContent.includes('寒川遠［數字省略］幸運數字九77'));assert.equal((zh.textContent.match(/［數字省略］/g)||[]).length,3);
   const note=card.querySelector('.archive-compiler-note').textContent;for(const phrase of ['魔尊永生','第六卷：魔尊永恒','The Demon Venerable Lives Eternal','not independently verified'])assert(note.includes(phrase),phrase);
  }
+ if(id==='2060'){
+  assert(en.textContent.includes('Myriad Year Battle Flying Car'));assert(en.textContent.includes("'dark novel' (黑暗文)"));assert(!en.textContent.includes('grimdark novel'));assert(en.textContent.includes('Qi Jue'));
+  assert(!zh.textContent.includes('您已閱讀完'));const note=card.querySelector('.archive-compiler-note').textContent;
+  for(const phrase of ['1 September 2018','not an independently verified','第六卷：魔尊永恒','魔尊永生','tentative','attribution and chronology'])assert(note.includes(phrase),phrase);
+  assert(en.compareDocumentPosition(card.querySelector('.archive-compiler-note')) & page.window.Node.DOCUMENT_POSITION_FOLLOWING);
+ }
  if(id==='1753'){
   assert(card.querySelector('a[href="https://www.69shuba.com/txt/1364/4698078"]'));assert(card.textContent.includes('redirect to the book landing page'));assert(en.textContent.includes('2. First-day and full subscriptions.'));assert(en.textContent.includes('3. Updates.'));assert(zh.textContent.includes('2求首订、全订。'));assert(!en.textContent.includes('first-day subscriptions; if results are strong'));
   for(const phrase of ['pronounced personal style','fellow traveller on the same path','my previous book.','left a novel unfinished','demon lord','《Gu Zhen Ren》'])assert(en.textContent.includes(phrase),phrase);
