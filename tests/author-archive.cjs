@@ -36,6 +36,9 @@ for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272'])
   assert(zh.textContent.includes('寒川遠［數字省略］幸運數字九77'));assert.equal((zh.textContent.match(/［數字省略］/g)||[]).length,3);
   const note=card.querySelector('.archive-compiler-note').textContent;for(const phrase of ['魔尊永生','第六卷：魔尊永恒','The Demon Venerable Lives Eternal','not independently verified'])assert(note.includes(phrase),phrase);
  }
+ if(id==='2250'){
+  assert(en.textContent.includes('full-platform recommendation'));assert(en.textContent.includes('《Gu Zhen Ren》'));assert.equal((en.textContent.match(/\[term missing from source\]/g)||[]).length,2);assert(en.textContent.includes('dismembers someone'));assert(en.textContent.includes('upload pictures'));assert(!en.textContent.includes('dismembers the guards'));assert(!en.textContent.includes('Master of Gu'));const details=card.querySelector('.archive-source-details');assert(!details.open);for(const phrase of ['5 March 2019','not independently verified','魔尊永恒','魔尊永生','吞噬tsxsw','河蟹'])assert(details.textContent.includes(phrase),phrase);
+ }
  if(id==='2218'){
   assert(en.textContent.includes('Logo Sheji Dasai Di Yi Ming'));assert(en.textContent.includes('Shuyou [number omitted]'));assert(zh.textContent.includes('書友［數字省略］'));assert(!card.textContent.includes('20181210224945184'));assert(en.textContent.includes('[policy wording missing from the source]'));assert(!en.textContent.includes('monthly ticket threshold'));assert(en.textContent.includes('three major benefits'));
   const note=card.querySelector('.archive-source-details').textContent;for(const phrase of ['29 October 2024','early 2019','魔尊永恒','魔尊永生','descriptive label','privacy precaution'])assert(note.includes(phrase),phrase);
