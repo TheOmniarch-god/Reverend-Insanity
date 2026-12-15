@@ -61,8 +61,7 @@
   .rail button:hover{background:var(--tg-color-surface-3)}
   .rail button svg{width:18px;height:18px}
   .rail .spacer{flex:1}
-  .rail-band{position:fixed;right:12px;top:0;bottom:0;width:16px;z-index:0;overflow:hidden;pointer-events:none;color:var(--tg-color-subtle);opacity:0.16;font-family:var(--tg-font-family-heading);font-size:0.7rem;letter-spacing:0.35em;writing-mode:vertical-rl;white-space:nowrap;padding-top:8px}
-  @media(max-width:720px){.rail-band{display:none}.rail{width:38px}}
+  @media(max-width:720px){.rail{width:38px}}
 
   .page{max-width:1000px;margin:0 auto;padding:0 1.25rem 0 calc(1.25rem + 56px);position:relative}
   @media(max-width:720px){.page{padding-right:1.25rem;padding-left:calc(1.25rem + 44px)}}

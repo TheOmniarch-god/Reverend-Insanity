@@ -13,5 +13,5 @@ for (const theme of ['light', 'dark']) {
     dom.window.close();
   }
 }
-assert(html.includes('main.css?v=appearance-light-chip-432'));
+assert.match(html, /main\.css\?v=[^" ]+/);
 console.log('PASS: Light appearance button stays white and legible in either theme');
