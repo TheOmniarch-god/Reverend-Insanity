@@ -4,8 +4,11 @@ const html=fs.readFileSync('index.html','utf8'),app=fs.readFileSync('js/app.js',
 assert(app.includes("items.slice(0,4).map(newsCardHTML)"),'homepage keeps four current posts, no invented fifth story');
 assert.match(app,/renderNewsPortal\(\)[\s\S]*?archive-portal-link/,'Posts portal begins with the Author’s Archive link');
 assert(news.includes("cover: '/assets/inline/gu-seal-icon.png'"),'the guide uses its Gu seal artwork');
-assert.match(css,/news-card-image:has\(img\[src\*="gu-seal-icon"\]\)\{background:var\(--tg-color-progressive\)\}/,'guide seal tile uses the theme red');
 assert.match(css,/news-card-image img\[src\*="gu-seal-icon"\]\{object-fit:contain/,'guide seal is contained rather than zoom-cropped');
+assert.match(css,/news-card-image:has\(img\[src\*="gu-seal-icon"\]\)\{background:#8e2622\}/,'guide background exactly matches the seal’s deep red');
+assert.match(css,/news-card-image:has\(img\[src\*="gu-seal-icon"\]\)::after\{display:none\}/,'the generic photo fade cannot tint the seal background');
+assert.match(css,/html\[data-theme=\"dark\"\] \.home-news-grid \.news-card-category[\s\S]*?color:var\(--editorial-post-accent\)!important/,'dark-mode gold category overrides are replaced by the red editorial accent');
+assert.match(css,/html\[data-theme=\"dark\"\] \.news-portal>\.archive-portal-link\{border-color:[^}]+border-left-color:var\(--editorial-post-accent\)/,'dark-mode Archive callout keeps its theme-red outline');
 assert.match(css,/news-card:first-child\{border:2px solid var\(--tg-color-link\)/,'featured guide outline follows the theme accent');
 assert.match(css,/:root\{--editorial-post-accent:#a12c2f\}\s*html\[data-theme=\"dark\"\]\{--editorial-post-accent:#df8580\}/,'featured posts and archive explicitly stay red-toned in light and dark themes');
 assert.match(css,/\.home-news,\.home-news-grid,\.news-portal,\.author-archive\{--tg-color-link:var\(--editorial-post-accent\);--tg-color-progressive:var\(--editorial-post-accent\)\}/,'scoped red accent overrides the gold global dark-mode accent for all affected surfaces');
@@ -15,5 +18,6 @@ assert.match(css,/news-card:first-child \.news-card-body::before\{width:58%/,'th
 assert.match(css,/news-card:last-child:not\(:first-child\)\{grid-column:1\/-1;display:grid/,'odd mobile card count fills the final row');
 for(const color of ['#793b4d','#2e507f'])assert(ui.includes(color),'rotating feature has an art-matched '+color+' palette');
 for(const color of ['#38558a','#70404d','#304953'])assert(html.includes('data-palette="'+color+'"'),'Spotlight has a palette per artwork');
+assert.match(css,/\.featured-row \.tg-card-label\{background:var\(--editorial-post-accent\)!important;color:#fff!important\}/,'featured article and Spotlight labels follow the same red theme accent');
 assert(readerCss.includes('.chapter-prose p.linked-passage'),'direct Reader passages are highlighted in context');
 console.log('PASS: theme-aware guide, in-card texture, archive prominence, balanced mobile cards and artwork-matched fades');
