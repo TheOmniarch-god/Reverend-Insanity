@@ -395,6 +395,10 @@
   .seg button:hover{background:var(--tg-color-surface-3)}
   .seg button.on{border-color:var(--tg-color-progressive);box-shadow:inset 0 0 0 1px var(--tg-color-progressive);background:var(--tg-color-surface-2)}
   .seg button.darkchip.on{background:#1d2416;color:#fff}
+  .seg[data-pref="color"] button[data-v="light"],
+  .seg[data-pref="color"] button[data-v="light"]:hover,
+  .seg[data-pref="color"] button[data-v="light"].on{background:#fff;color:#202124}
+  .seg[data-pref="color"] button[data-v="light"]:not(.on){border-color:#c8c8c8}
   html[data-text="small"]{font-size:92%}
   html[data-text="large"]{font-size:108%}
   html[data-width="wide"] .page{max-width:1280px}
