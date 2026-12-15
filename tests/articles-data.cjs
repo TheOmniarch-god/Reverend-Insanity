@@ -40,6 +40,7 @@ for(const n of all){
  assert(fs.statSync('.'+n.coverThumb).size<2*1024*1024,n.slug+' card thumbnail remains under 2 MB');
 }
 const chair=all.find(n=>n.slug==='articles-legendary-chair-guy');
+assert.equal(chair.tags[0],'Fang Yuan Stolen Arts');assert(chair.body.join('').includes('Fang Yuan Stolen Arts'));assert(!chair.body.join('').includes('Stolen Clone Arts'));
 assert.equal(chair.coverLayout,'square','the tall Chair Guy cover gets a screen-fitting frame');
 assert.deepEqual(Array.from(chair.coverDimensions),[2310,3840],'the Chair Guy artwork keeps its portrait ratio');
 assert(!c.window.OMNIARCH_ARTICLES['articles-fang-yuan-second-life'],'removed articles are not registered as routes');
