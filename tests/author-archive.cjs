@@ -28,7 +28,7 @@ for(const id of ['326','1318','1403','1753','1998','2060','2218','2250','2272'])
  card.querySelector('[data-archive-copy]').click();assert(text.includes(en.querySelector('p').textContent));
  toggle.click();assert(en.hidden&&!zh.hidden);card.querySelector('[data-archive-copy]').click();assert(text.includes(zh.querySelector('p').textContent));
  if(id==='326'){assert(card.querySelector('a[href="https://cn.wa01.com/novel/pagea/guzhenren-guzhenren_3.html"]'));assert(card.querySelector('.archive-compiler-note').textContent.includes('Eight Honours and Eight Disgraces'));assert(!card.querySelector('.archive-commentary-jump'));assert(en.compareDocumentPosition(card.querySelector('.archive-compiler-note')) & page.window.Node.DOCUMENT_POSITION_FOLLOWING);assert(!text.includes('Compiler’s commentary'));}
- if(id==='1318')assert(card.querySelector('.archive-source-details').textContent.includes('2016-07-02 03:51:00'));
+ if(id==='1318'){const note=card.querySelector('.archive-compiler-note').textContent;assert(note.includes('original publication date has not been independently verified'));assert(!note.includes('archival claims'));assert(en.textContent.includes('《Gu Zhen Ren》 will simply be there'));assert(!en.textContent.includes('[Gu Zhen Ren]'));const detail=card.querySelector('.archive-source-details').textContent;assert(detail.includes('2016-07-02 03:51:00'));assert(detail.includes('第五卷：宿命大戰前奏（魔王縱橫）'));}
  if(id==='1403')assert(en.textContent.includes('character verses'));
  if(id==='1998'){
   for(const bad of ['06180409737','160520214313504','20180326214126112150','20180326214126112 150','car100 888','Ge Minqiang 28, 222 Zhui 50','Shenmi De Shouhu 94 100'])assert(!card.textContent.includes(bad),bad+' not published as fact');
