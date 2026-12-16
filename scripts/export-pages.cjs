@@ -38,6 +38,12 @@ const articles = context.window.OMNIARCH_ARTICLES;
 if (!articles || !Object.keys(articles).length) throw new Error('No article routes found');
 const SITE = 'https://reverendinsanity.com.ng';
 const BASE_TITLE = 'Gu Zhen Ren Encyclopaedia | Reverend Insanity';
+const fileVersion = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12);
+const defaultOgImagePath = '/assets/og-image.jpg';
+const defaultOgImageUrl = SITE + defaultOgImagePath + '?v=' + fileVersion(path.join(root, defaultOgImagePath));
+function versionDefaultOgImage(shell) {
+  return shell.replaceAll(SITE + defaultOgImagePath, defaultOgImageUrl);
+}
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -127,7 +133,7 @@ function metaShell(slug, override, ogImage) {
   const title = esc(override ? override.t + ' | ' + BASE_TITLE : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug) + (a.index === 'art-library' && !slug.startsWith('gallery-file-') ? ' · Gallery' : '')) + ' | ' + BASE_TITLE);
   const desc = esc(searchDescription((override && override.d) || (a.index === 'author-writing' ? a.t + ': an author writing attributed to Gu Zhen Ren, with Chinese text and English translation.' : privateUtility(slug) ? a.t + ' on the Gu Zhen Ren Encyclopaedia.' : (a.b && a.b[0])) || (a.t || slug)));
   const url = SITE + '/wiki/' + (override ? override.slug : slug) + '/';
-  let shell = versionedShell(html)
+  let shell = versionDefaultOgImage(versionedShell(html))
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
     .replace(/(<meta name="description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
     .replace(/(<meta property="og:title" content=")[^"]*(")/i, (m, p, s) => p + title + s)
@@ -135,7 +141,7 @@ function metaShell(slug, override, ogImage) {
     .replace(/(<meta property="og:url" content=")[^"]*(")/i, (m, p, s) => p + url + s)
     .replace(/<\/head>/i, '<link rel="canonical" href="' + url + '"></head>');
   shell = routeContent(shell, a, override, slug);
-  // Artwork pages get their own framed share card (built by
+  // Artwork pages get their own image-led share image (built by
   // scripts/build-share-cards.py) instead of the generic site image. Mature
   // artwork never gets one: see that script for why.
   if (ogImage) {
@@ -150,7 +156,7 @@ function metaShell(slug, override, ogImage) {
 }
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
-// Every published, non-mature artwork gets its own framed share card (an
+// Every published, non-mature artwork gets its own image-led share image (an
 // Open Graph / twitter:image), built by a small Python+Pillow tool. This is
 // the one real external dependency in an otherwise dependency-free export:
 // `pip install Pillow` once, see DEPLOY.md. Mature artwork is deliberately
@@ -182,13 +188,16 @@ if (useShareCache && cacheHelpers.validCache(root, shareCache, cacheCatalogue)) 
 }
 const galleryFileById = {};
 for (const file of context.window.GZR_GALLERY.files) galleryFileById[file.id] = file;
+const artworkShareVersions = new Map();
 function artworkOgImage(slug) {
   if (!slug.startsWith('gallery-file-')) return null;
   const id = slug.slice('gallery-file-'.length);
   const file = galleryFileById[id];
   if (!file || file.mature) return null;
-  if (!fs.existsSync(path.join(shareCardDir, id + '.jpg'))) return null;
-  return SITE + '/assets/share/' + id + '.jpg';
+  const cardPath = path.join(shareCardDir, id + '.jpg');
+  if (!fs.existsSync(cardPath)) return null;
+  if (!artworkShareVersions.has(id)) artworkShareVersions.set(id, fileVersion(cardPath));
+  return SITE + '/assets/share/' + id + '.jpg?v=' + artworkShareVersions.get(id);
 }
 // Counts for the pages that explain why a collection is not on the site yet.
 const queue = JSON.parse(fs.readFileSync(path.join(root,
@@ -291,7 +300,7 @@ function versionedShell(source) {
       ? `${attr}="${url}?v=${contentVersion(url.slice(1))}"`
       : whole);
 }
-const shellHtml = versionedShell(html).replace('</head>', '<link rel="canonical" href="https://reverendinsanity.com.ng/"></head>');
+const shellHtml = versionDefaultOgImage(versionedShell(html)).replace('</head>', '<link rel="canonical" href="https://reverendinsanity.com.ng/"></head>');
 fs.writeFileSync(path.join(out, 'index.html'), shellHtml);
 // A shareable Main Page URL; the root remains available for existing links.
 fs.mkdirSync(path.join(out, 'mainpage'), {recursive:true});

@@ -36,4 +36,33 @@ for record, artist, expected in cases:
     actual = share_cards.share_card_credit(record, artist)
     assert actual == expected, (record, artist, actual, expected)
 
+# Generic and artwork previews share the restrained, image-led treatment.
+from PIL import Image
+
+default = share_cards.build_default_card()
+assert default.size == (1200, 630)
+tile_x = (1200 - 118) // 2 - 145
+assert tile_x >= (1200 - 630) // 2 and tile_x + 118 <= (1200 + 630) // 2
+tile_pixel = default.getpixel((tile_x + 22, 630 - 118 - 48 + 22))
+assert tile_pixel[0] > tile_pixel[1] * 1.4 and tile_pixel[0] > tile_pixel[2] * 1.4, tile_pixel
+
+art = Image.new('RGB', (320, 180), (220, 150, 80))
+art_path = ROOT / 'assets' / '.share-card-test-source.png'
+try:
+    art.save(art_path)
+    preview = share_cards.build_artwork_card(str(art_path), 'Unused title', 'Unused label', 'Unused credit')
+finally:
+    art_path.unlink(missing_ok=True)
+assert preview.size == (1200, 630)
+top = preview.getpixel((600, 60))
+bottom = preview.getpixel((600, 629))
+assert top[0] > bottom[0] + 100 and top[1] > bottom[1] + 80, (top, bottom)
+
+html = (ROOT / 'index.html').read_text(encoding='utf-8')
+assert 'content="https://reverendinsanity.com.ng/assets/og-image.jpg"' in html
+assert '<meta property="og:image:width" content="1200">' in html
+assert '<meta property="og:image:height" content="630">' in html
+assert '<meta name="twitter:card" content="summary_large_image">' in html
+
+print('PASS: share images are image-led with a restrained bottom fade and a contained seal tile')
 print('PASS: share cards separate creator credits from source folders and posting accounts')
