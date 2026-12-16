@@ -39,6 +39,25 @@ if (!articles || !Object.keys(articles).length) throw new Error('No article rout
 const SITE = 'https://reverendinsanity.com.ng';
 const BASE_TITLE = 'Gu Zhen Ren Encyclopaedia | Reverend Insanity';
 const fileVersion = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12);
+function jpegDimensions(file) {
+  const data = fs.readFileSync(file);
+  const frameMarkers = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+  let offset = 2;
+  while (offset < data.length) {
+    if (data[offset++] !== 0xff) throw new Error(`Invalid JPEG marker in ${file}`);
+    while (data[offset] === 0xff) offset++;
+    const marker = data[offset++];
+    if (marker === 0xd9 || marker === 0xda) break;
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+    const length = data.readUInt16BE(offset);
+    if (frameMarkers.has(marker)) {
+      return {height: data.readUInt16BE(offset + 3), width: data.readUInt16BE(offset + 5)};
+    }
+    if (length < 2) throw new Error(`Invalid JPEG segment in ${file}`);
+    offset += length;
+  }
+  throw new Error(`Could not read JPEG dimensions from ${file}`);
+}
 const defaultOgImagePath = '/assets/og-image.jpg';
 const defaultOgImageUrl = SITE + defaultOgImagePath + '?v=' + fileVersion(path.join(root, defaultOgImagePath));
 function versionDefaultOgImage(shell) {
@@ -146,10 +165,10 @@ function metaShell(slug, override, ogImage) {
   // artwork never gets one: see that script for why.
   if (ogImage) {
     shell = shell
-      .replace(/(<meta property="og:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage + s)
-      .replace(/(<meta name="twitter:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage + s)
-      .replace('<meta property="og:image:width" content="1024">', '<meta property="og:image:width" content="1200">')
-      .replace('<meta property="og:image:height" content="1024">', '<meta property="og:image:height" content="630">')
+      .replace(/(<meta property="og:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage.url + s)
+      .replace(/(<meta name="twitter:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage.url + s)
+      .replace(/(<meta property="og:image:width" content=")[^"]*(")/i, (m, p, s) => p + ogImage.width + s)
+      .replace(/(<meta property="og:image:height" content=")[^"]*(")/i, (m, p, s) => p + ogImage.height + s)
       .replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">');
   }
   return shell;
@@ -188,7 +207,7 @@ if (useShareCache && cacheHelpers.validCache(root, shareCache, cacheCatalogue)) 
 }
 const galleryFileById = {};
 for (const file of context.window.GZR_GALLERY.files) galleryFileById[file.id] = file;
-const artworkShareVersions = new Map();
+const artworkShareInfo = new Map();
 function artworkOgImage(slug) {
   if (!slug.startsWith('gallery-file-')) return null;
   const id = slug.slice('gallery-file-'.length);
@@ -196,8 +215,15 @@ function artworkOgImage(slug) {
   if (!file || file.mature) return null;
   const cardPath = path.join(shareCardDir, id + '.jpg');
   if (!fs.existsSync(cardPath)) return null;
-  if (!artworkShareVersions.has(id)) artworkShareVersions.set(id, fileVersion(cardPath));
-  return SITE + '/assets/share/' + id + '.jpg?v=' + artworkShareVersions.get(id);
+  if (!artworkShareInfo.has(id)) {
+    const size = jpegDimensions(cardPath);
+    artworkShareInfo.set(id, {
+      url: SITE + '/assets/share/' + id + '.jpg?v=' + fileVersion(cardPath),
+      width: size.width,
+      height: size.height
+    });
+  }
+  return artworkShareInfo.get(id);
 }
 // Counts for the pages that explain why a collection is not on the site yet.
 const queue = JSON.parse(fs.readFileSync(path.join(root,

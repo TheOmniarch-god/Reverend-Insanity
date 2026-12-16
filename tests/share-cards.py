@@ -53,10 +53,18 @@ try:
     preview = share_cards.build_artwork_card(str(art_path), 'Unused title', 'Unused label', 'Unused credit')
 finally:
     art_path.unlink(missing_ok=True)
-assert preview.size == (1200, 630)
-top = preview.getpixel((600, 60))
-bottom = preview.getpixel((600, 629))
-assert top[0] > bottom[0] + 100 and top[1] > bottom[1] + 80, (top, bottom)
+assert preview.size == (320, 180)
+top = preview.getpixel((160, 20))
+bottom = preview.getpixel((160, 179))
+assert 8 <= top[0] - bottom[0] <= 35 and 5 <= top[1] - bottom[1] <= 30, (top, bottom)
+
+portrait_path = ROOT / 'assets' / '.share-card-test-portrait.png'
+try:
+    Image.new('RGB', (300, 400), (120, 150, 180)).save(portrait_path)
+    portrait = share_cards.build_artwork_card(str(portrait_path), 'Unused', 'Unused', 'Unused')
+finally:
+    portrait_path.unlink(missing_ok=True)
+assert portrait.size == (300, 400), portrait.size
 
 html = (ROOT / 'index.html').read_text(encoding='utf-8')
 assert 'content="https://reverendinsanity.com.ng/assets/og-image.jpg"' in html
