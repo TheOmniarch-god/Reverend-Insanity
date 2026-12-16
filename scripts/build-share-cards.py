@@ -40,6 +40,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_DIR = os.path.join(ROOT, 'scripts', 'assets', 'fonts')
 
 CARD_W, CARD_H = 1200, 630
+MAX_ARTWORK_CARD_SIDE = 1600
 
 # Palette matches the site's own *light* theme CSS variables (css/main.css):
 # --tg-color-surface-0/2/3, --tg-color-progressive/link and friends. The site
@@ -382,9 +383,19 @@ def _apply_default_overlay(img, theme, with_ring=False):
     return img.convert('RGB')
 
 
-def bottom_fade(img, color=(22, 17, 16), start=0.68):
-    """A restrained bottom fade shared by image-led share cards."""
-    return vertical_fade(img, color, [(0.0, 0), (start, 0), (1.0, 245)])
+def bottom_fade(img, color=(0, 0, 0), start=0.60, max_alpha=28):
+    """Apply a very soft, low-opacity fade at the bottom of an image."""
+    w, h = img.size
+    row = []
+    for y in range(h):
+        t = min(1.0, max(0.0, (y / max(1, h - 1) - start) / (1.0 - start)))
+        smooth = t * t * (3 - 2 * t)
+        row.append(round(max_alpha * smooth))
+    gradient = Image.new('L', (1, h))
+    gradient.putdata(row)
+    mask = gradient.resize((w, h))
+    tint = Image.new('RGB', (w, h), color)
+    return Image.composite(tint, img, mask)
 
 
 def build_default_card():
@@ -500,14 +511,23 @@ def share_card_credit(file_record, artist):
     return 'SOURCE LABEL', name
 
 
-def build_artwork_card(image_path, title, credit_label, credit_name):
-    """Use the artwork itself as the preview; platform metadata supplies text.
+def fit_max_dimension(im, max_side=MAX_ARTWORK_CARD_SIDE):
+    """Reduce oversized art without changing its aspect ratio or enlarging it."""
+    scale = min(1.0, max_side / max(im.size))
+    if scale >= 1.0:
+        return im.copy()
+    size = (max(1, round(im.width * scale)), max(1, round(im.height * scale)))
+    return im.resize(size, Image.Resampling.LANCZOS)
 
-    A shared bottom fade gives the image a consistent, unobtrusive treatment
-    without framing it in a second composition or repeating its title/credits.
+
+def build_artwork_card(image_path, title, credit_label, credit_name):
+    """Use the source artwork at its own aspect ratio, without a frame or crop.
+
+    Social platforms supply titles and descriptions outside the image. The
+    small bottom fade is deliberately subtle so it nearly disappears into art.
     """
     art = Image.open(image_path).convert('RGB')
-    return bottom_fade(cover_crop(art, CARD_W, CARD_H)).convert('RGB')
+    return bottom_fade(fit_max_dimension(art)).convert('RGB')
 
 
 def main():
@@ -544,20 +564,20 @@ def main():
             if f.get('mature'):
                 skipped_mature += 1
                 continue
-            thumb_rel = f.get('thumbnail') or f.get('image')
-            if not thumb_rel:
+            image_rel = f.get('image') or f.get('thumbnail')
+            if not image_rel:
                 skipped_missing += 1
                 continue
-            thumb_path = os.path.join(ROOT, thumb_rel.lstrip('/'))
-            if not os.path.exists(thumb_path):
-                thumb_path = os.path.join(ROOT, (f.get('image') or '').lstrip('/'))
-            if not os.path.exists(thumb_path):
+            image_path = os.path.join(ROOT, image_rel.lstrip('/'))
+            if not os.path.exists(image_path) and f.get('thumbnail'):
+                image_path = os.path.join(ROOT, f['thumbnail'].lstrip('/'))
+            if not os.path.exists(image_path):
                 skipped_missing += 1
                 continue
             artist = artists.get(f['artist'], {})
             credit_label, credit_name = share_card_credit(f, artist)
             try:
-                card = build_artwork_card(thumb_path, f.get('title') or 'Untitled', credit_label, credit_name)
+                card = build_artwork_card(image_path, f.get('title') or 'Untitled', credit_label, credit_name)
             except Exception as e:
                 print('FAILED', f['id'], e, file=sys.stderr)
                 continue

@@ -131,27 +131,20 @@ downloads are not exported.
 ## Share cards
 
 `scripts/build-share-cards.py` (Pillow) renders the Open Graph / `twitter:image`
-preview shown when a link to the site is shared. It makes two kinds of card,
-both 1200×630 in the same gold-on-black brocade frame, built from the real
-brand assets (`assets/wordmark-dark-4k.webp`, `assets/brand/gu-seal-dark.png`):
+preview shown when a link to the site is shared:
 
-- The single site-wide default (`assets/og-image.jpg`), used on the home page
-  and every non-artwork page. This is a small, hand-approved brand asset
-  committed to the repository. Regenerate and review it manually if the brand
-  assets or tagline ever change:
+- The site-wide default (`assets/og-image.jpg`) is a 1200×630 image-led card for
+  the home page and non-artwork pages. It uses the site artwork, a subtle lower
+  fade and the Gu seal contained in its red tile. Regenerate and review it with:
   `python3 scripts/build-share-cards.py --default-out assets/og-image.jpg`.
-- One card per published, non-mature artwork, featuring that artwork's own
-  thumbnail, title and an evidence-aware creator/source label. An unverified
-  folder or posting account is labelled as a source, not as the artist.
-  `export-pages.cjs` regenerates these
-  automatically into `dist/assets/share/<id>.jpg` on every export and points
-  that artwork's `og:image`/`twitter:image` at its own card; output is
-  deterministic, so an unrelated publish only changes the files whose
-  underlying catalogue record changed. Mature-gated artwork is skipped and
-  keeps the generic default image instead: the site's own mature gate keeps
-  those thumbnails blurred until a visitor opts in per visit, and a statically
-  cached, always-visible preview image would defeat that on every platform
-  that unfurls links.
+- Each published, non-mature artwork gets a preview of the artwork itself,
+  uncropped and kept at its original aspect ratio (scaled down only when its
+  longest edge exceeds 1600 pixels). A nearly imperceptible lower fade is shared
+  across these previews; page titles and descriptions remain in metadata. The
+  exporter records each generated JPEG's actual dimensions and appends a
+  content-hash query to its image URL so updated previews use a fresh URL.
+  Mature-gated artwork is skipped and keeps the generic default image instead:
+  a statically cached preview would bypass the site's mature gate.
 
 Font files used only by this tool (never shipped to browsers) live under
 `scripts/assets/fonts/`: Cormorant Garamond, Poppins and Noto Sans SC, all

@@ -15,12 +15,14 @@ assert.equal(liquor.querySelector('#wiki-title').textContent,'Liquor Worm');
 assert(liquor.querySelector('#wiki-article').textContent.includes('Flower-Wine Monk'));
 assert(!liquor.querySelector('#wiki-article').textContent.includes('Artwork remains with'));
 assert(liquor.querySelector('meta[name=description]').content.endsWith('(Ch. 7).'));
-assert(liquor.querySelector('meta[property="og:image"]').content.endsWith('/assets/inline/gu-seal-icon.png'));
+assert(liquor.querySelector('meta[property="og:image"]').content.includes('/assets/og-image.jpg?v='));
 const letter=doc('wiki/atoz/I/index.html');assert.equal(letter.querySelector('#wiki-title').textContent,'Articles beginning with I');assert(letter.querySelector('#wiki-article .index-list a'));assert(!letter.querySelector('#wiki-article a[href^="/wiki/account"]'));
 const hope=doc('wiki/hope-gu/index.html');assert(hope.querySelector('#wiki-article').textContent.includes('Ren Zu'));
 const news=doc('wiki/articles-apology-eight-honours/index.html');assert(news.querySelector('#wiki-article').textContent.includes('Hu Jintao'));
 const gallery=doc('wiki/gallery-file-hope-gu/index.html');assert(gallery.querySelector('meta[property="og:image"]').content.includes('/assets/share/'));
-assert.equal(gallery.querySelector('meta[property="og:image:width"]').content,'1200');
+assert(gallery.querySelector('meta[property="og:image"]').content.includes('?v='));
+assert.equal(gallery.querySelector('meta[property="og:image:width"]').content,'1600');
+assert.equal(gallery.querySelector('meta[property="og:image:height"]').content,'900');
 assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>https://reverendinsanity.com.ng/wiki/liquor-worm/</loc>'));
 assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('<lastmod>'));
 for(const slug of ['account','signup','account-notifications','account-sandbox','account-watchlist','account-contributions','account-edit']){
