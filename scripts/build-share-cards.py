@@ -8,10 +8,9 @@ Two things can be produced:
    small, hand-approved brand asset meant to be committed to the repository,
    not regenerated on every export.
 
-2. One card per published, non-mature artwork (``--out``), each one framed in
-   the same light, Poppins-set layout and carrying that artwork's own
-   thumbnail, title and evidence-aware creator/source label. A folder or posting
-   account is never presented as the artist unless a separate credit is recorded.
+2. One image-led preview per published, non-mature artwork (``--out``), using
+   the artwork itself with the same simple bottom fade. Platform metadata carries
+   the title and description, so neither is duplicated inside the image.
    These are build output: regenerated on every export, written into ``dist/``
    and never committed to the private repository.
 
@@ -21,12 +20,9 @@ and a statically cached, always-visible share-card image would defeat that
 on every platform that unfurls links. Pages for mature files keep the
 generic site default image instead; see export-pages.cjs.
 
-Both cards use the site's *light* theme palette and Poppins typeface (the
-site's own ``--tg-font-family-heading``/``--tg-font-family-body``), since
-that is what unauthenticated/default visitors see — a static share image
-can't follow a viewer's own dark/light preference, so it follows the
-default rather than inventing a separate "fantasy dark mode" look that
-doesn't match the site itself.
+The static default card follows the site's red-theme appearance. Cards are
+image-led and avoid text overlays because social platforms already display
+page titles and descriptions alongside previews.
 
 Requires Pillow (`pip install Pillow`). No other dependencies.
 """
@@ -386,39 +382,28 @@ def _apply_default_overlay(img, theme, with_ring=False):
     return img.convert('RGB')
 
 
-def build_default_card(with_ring=False, theme='light'):
-    """Build the single site-wide default share card. `theme` selects which
-    of the site's own two CSS themes (light/dark) to follow — a static
-    share image can't react to a viewer's own preference, so it commits to
-    one; light is what unauthenticated/default visitors see and is what
-    ships, but a dark alternative (matching html[data-theme="dark"]) can be
-    produced from the same layout for comparison."""
-    return _apply_default_overlay(_themed_backdrop(theme), theme, with_ring=with_ring)
+def bottom_fade(img, color=(22, 17, 16), start=0.68):
+    """A restrained bottom fade shared by image-led share cards."""
+    return vertical_fade(img, color, [(0.0, 0), (start, 0), (1.0, 245)])
 
 
-def build_default_card_split(with_ring=False, seam_left_y=430, seam_right_y=10, feather=70):
-    """A dusk-to-dawn hybrid: the light and dark hero artworks meet along a
-    soft diagonal seam while both are still vivid (so you can actually see
-    two different pieces of art, not just two different fade-outs), then
-    both settle into a single dark, gold-lettered text panel — one
-    internally consistent theme for every word and the seal, so nothing
-    blends into illegible or muddy half-and-half colour. `seam_left_y` /
-    `seam_right_y` set the seam's height at the card's left/right edges."""
-    light_hero = cover_crop(Image.open(os.path.join(ROOT, 'assets', 'bg-light-4k.webp')).convert('RGB'), CARD_W, CARD_H)
-    dark_hero = cover_crop(Image.open(os.path.join(ROOT, 'assets', 'bg-dark-4k.webp')).convert('RGB'), CARD_W, CARD_H)
-    w, h = CARD_W, CARD_H
-    mask = Image.new('L', (w, h), 0)
-    ImageDraw.Draw(mask).polygon(
-        [(0, 0), (w, 0), (w, seam_right_y), (0, seam_left_y)], fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(feather))
-    combined = Image.composite(light_hero, dark_hero, mask)
-    # Settle the whole combined backdrop into ONE consistent dark surface
-    # tone, regardless of which art shows through above, so the type panel
-    # below is always legible gold-on-near-black rather than straddling two
-    # different target colours.
-    combined = Image.blend(combined, Image.new('RGB', (w, h), DARK_SURFACE), 0.12)
-    combined = vertical_fade(combined, DARK_SURFACE, [(0.0, 40), (0.46, 150), (0.72, 255), (1.0, 255)])
-    return _apply_default_overlay(combined, 'dark', with_ring=with_ring)
+def build_default_card():
+    """Build the restrained site-wide image-led share card.
+
+    Social platforms already show the page title and description beside the
+    image. Keep the image free of duplicate copy and use only the site seal,
+    contained in its existing red tile, over a generic bottom fade.
+    """
+    hero = Image.open(os.path.join(ROOT, 'assets', 'bg-light-4k.webp')).convert('RGB')
+    img = bottom_fade(cover_crop(hero, CARD_W, CARD_H))
+
+    tile = Image.open(os.path.join(ROOT, 'assets', 'inline', 'gu-seal-guide-cover.png')).convert('RGBA')
+    tile_size = 118
+    tile = tile.resize((tile_size, tile_size), Image.Resampling.LANCZOS)
+    # Keep the tile inside the central square-safe area, where Reddit and
+    # other feed views may crop the wide image to a thumbnail.
+    img.paste(tile, ((CARD_W - tile_size) // 2 - 145, CARD_H - tile_size - 48), tile)
+    return img.convert('RGB')
 
 
 def fit_contain(im, box_w, box_h):
@@ -516,60 +501,13 @@ def share_card_credit(file_record, artist):
 
 
 def build_artwork_card(image_path, title, credit_label, credit_name):
+    """Use the artwork itself as the preview; platform metadata supplies text.
+
+    A shared bottom fade gives the image a consistent, unobtrusive treatment
+    without framing it in a second composition or repeating its title/credits.
+    """
     art = Image.open(image_path).convert('RGB')
-    img = build_artwork_backdrop(art)
-    draw = ImageDraw.Draw(img)
-
-    # Sharp artwork thumbnail, cropped to a square and masked into a squircle,
-    # set on the left over its own blurred backdrop.
-    sq_size = 420
-    sq_x, sq_y = 70, (CARD_H - sq_size) // 2
-    thumb = cover_crop(art, sq_size, sq_size)
-    mask = squircle_mask(sq_size)
-    shadow = Image.new('RGBA', (CARD_W, CARD_H), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle(
-        [sq_x - 6, sq_y + 14, sq_x + sq_size + 6, sq_y + sq_size + 26],
-        radius=int(sq_size * 0.24), fill=(60, 44, 36, 95))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(22))
-    img.paste(Image.new('RGB', img.size, (40, 28, 22)), (0, 0), shadow.split()[3])
-    img.paste(thumb, (sq_x, sq_y), mask)
-    draw = ImageDraw.Draw(img)
-    draw.rounded_rectangle([sq_x, sq_y, sq_x + sq_size, sq_y + sq_size],
-                            radius=int(sq_size * 0.24), outline=RED, width=3)
-
-    # Text panel on the right, over the lightened/scrimmed backdrop.
-    panel_x = 560
-    panel_w = CARD_W - 60 - panel_x
-    kicker = 'GU ZHEN REN ENCYCLOPAEDIA'
-    kf = F.sans_semibold(17)
-    draw_mixed_line(draw, (panel_x, 96), kicker, kf, kf, RED_DIM, letter_spacing=2)
-
-    title_latin = F.sans_bold(44)
-    title_cjk = F.cjk_bold(40)
-    lines = wrap_mixed(draw, title, title_latin, title_cjk, panel_w, 4)
-    ty = 140
-    for line in lines:
-        draw_mixed_line(draw, (panel_x, ty), line, title_latin, title_cjk, INK)
-        ty += 54
-
-    # Keep a verified creator credit distinct from the source folder or
-    # posting account. The label is explicit so a collection name cannot be
-    # mistaken for the person who made the image.
-    label_f = F.sans_semibold(15)
-    draw_mixed_line(draw, (panel_x, ty + 22), credit_label, label_f, label_f, RED_DIM, letter_spacing=2)
-
-    credit_latin = F.sans_bold(28)
-    credit_cjk = F.cjk_bold(26)
-    credit_lines = wrap_mixed(draw, credit_name, credit_latin, credit_cjk, panel_w, 1)
-    draw_mixed_line(draw, (panel_x, ty + 50), credit_lines[0] if credit_lines else credit_name, credit_latin, credit_cjk, RED)
-
-    draw.line([(panel_x, CARD_H - 96), (panel_x + 64, CARD_H - 96)], fill=RED_DIM, width=2)
-    domain = 'reverendinsanity.com.ng'
-    df = F.sans_semibold(16)
-    draw.text((panel_x, CARD_H - 78), domain, font=df, fill=SUBTLE)
-
-    paste_seal(img, panel_x + panel_w - 46, CARD_H - 84, 72)
-    return img.convert('RGB')
+    return bottom_fade(cover_crop(art, CARD_W, CARD_H)).convert('RGB')
 
 
 def main():
@@ -577,19 +515,13 @@ def main():
     ap.add_argument('--catalogue', default=os.path.join(ROOT, 'research/art/catalogue.json'))
     ap.add_argument('--out', help='Directory to write one JPEG per published, non-mature artwork')
     ap.add_argument('--default-out', help='Path to write the single site-wide default card')
-    ap.add_argument('--ring', action='store_true', help='Include the decorative ring of text behind the default card\'s seal')
-    ap.add_argument('--theme', choices=['light', 'dark'], default='light', help='Palette for the default card')
-    ap.add_argument('--split', action='store_true', help='Render a diagonal light/dark blend of the default card instead of a single theme')
     ap.add_argument('--ids', help='Comma-separated artwork ids to limit to (testing)')
     ap.add_argument('--limit', type=int, help='Only process the first N files (testing)')
     ap.add_argument('--quality', type=int, default=82)
     args = ap.parse_args()
 
     if args.default_out:
-        if args.split:
-            card = build_default_card_split(with_ring=args.ring)
-        else:
-            card = build_default_card(with_ring=args.ring, theme=args.theme)
+        card = build_default_card()
         os.makedirs(os.path.dirname(args.default_out) or '.', exist_ok=True)
         card.save(args.default_out, quality=args.quality, optimize=True)
         print('Wrote', args.default_out)
