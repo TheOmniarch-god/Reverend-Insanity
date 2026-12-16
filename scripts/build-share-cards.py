@@ -11,10 +11,13 @@ Two things can be produced:
 2. One image-led preview per published, non-mature artwork (``--out``), using
    the artwork itself with the same simple bottom fade. Platform metadata carries
    the title and description, so neither is duplicated inside the image.
-   These are build output: regenerated on every export, written into ``dist/``
-   and never committed to the private repository.
+3. One image-led preview per editorial article (``--articles-manifest`` and
+   ``--articles-out``), using its cover art at the cover's original aspect ratio,
+   a very subtle fade, and the small contained seal tile. Titles and deks remain
+   in platform metadata. These cards are generated into ``dist/`` on each export.
 
-Mature-gated artwork intentionally gets no custom card here: the site's own
+Artwork and article previews are build output, never committed to the private
+repository. Mature-gated artwork intentionally gets no custom card here: the site's own
 mature gate keeps those thumbnails blurred until a visitor opts in per visit,
 and a statically cached, always-visible share-card image would defeat that
 on every platform that unfurls links. Pages for mature files keep the
@@ -530,10 +533,32 @@ def build_artwork_card(image_path, title, credit_label, credit_name):
     return bottom_fade(fit_max_dimension(art)).convert('RGB')
 
 
+def build_article_card(image_path):
+    """Make an image-led card for an editorial article's cover.
+
+    Keep the cover's real aspect ratio, add only a very soft fade, and place
+    the small red seal tile inside the square-safe area used by social feeds.
+    The title and dek stay in the platform's own preview text, not duplicated
+    over the artwork.
+    """
+    art = fit_max_dimension(Image.open(image_path).convert('RGB'))
+    w, h = art.size
+    safe = min(w, h)
+    tile_size = max(48, round(safe * 0.09))
+    margin = max(16, round(safe * 0.035))
+    x0, y0 = (w - safe) // 2, (h - safe) // 2
+    tile = Image.open(os.path.join(ROOT, 'assets', 'inline', 'gu-seal-guide-cover.png')).convert('RGBA')
+    tile = tile.resize((tile_size, tile_size), Image.Resampling.LANCZOS)
+    art.paste(tile, (x0 + safe - tile_size - margin, y0 + safe - tile_size - margin), tile)
+    return bottom_fade(art, max_alpha=16).convert('RGB')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--catalogue', default=os.path.join(ROOT, 'research/art/catalogue.json'))
     ap.add_argument('--out', help='Directory to write one JPEG per published, non-mature artwork')
+    ap.add_argument('--articles-manifest', help='JSON list of editorial article covers to render')
+    ap.add_argument('--articles-out', help='Directory for image-led editorial article share cards')
     ap.add_argument('--default-out', help='Path to write the single site-wide default card')
     ap.add_argument('--ids', help='Comma-separated artwork ids to limit to (testing)')
     ap.add_argument('--limit', type=int, help='Only process the first N files (testing)')
@@ -587,6 +612,32 @@ def main():
                 print(f'...{written} cards written')
         print(f'Wrote {written} artwork share cards to {args.out} '
               f'({skipped_mature} mature skipped, {skipped_missing} missing source skipped)')
+
+    if args.articles_manifest:
+        with open(args.articles_manifest, encoding='utf-8') as fh:
+            articles = json.load(fh)
+        if not args.articles_out:
+            ap.error('--articles-out is required with --articles-manifest')
+        os.makedirs(args.articles_out, exist_ok=True)
+        written = 0
+        for article in articles:
+            slug = str(article.get('slug') or '')
+            image_rel = str(article.get('image') or '')
+            if not re.fullmatch(r'[a-z0-9-]+', slug) or not image_rel.startswith('/assets/'):
+                print('SKIPPED invalid article card record', repr(article), file=sys.stderr)
+                continue
+            image_path = os.path.join(ROOT, image_rel.lstrip('/'))
+            if not os.path.isfile(image_path):
+                print('SKIPPED missing article cover', slug, image_path, file=sys.stderr)
+                continue
+            try:
+                card = build_article_card(image_path)
+                card.save(os.path.join(args.articles_out, 'article-' + slug + '.jpg'), quality=args.quality, optimize=True)
+            except Exception as e:
+                print('FAILED article card', slug, e, file=sys.stderr)
+                raise
+            written += 1
+        print(f'Wrote {written} editorial article share cards to {args.articles_out}')
 
 
 if __name__ == '__main__':

@@ -160,7 +160,7 @@ function metaShell(slug, override, ogImage) {
     .replace(/(<meta property="og:url" content=")[^"]*(")/i, (m, p, s) => p + url + s)
     .replace(/<\/head>/i, '<link rel="canonical" href="' + url + '"></head>');
   shell = routeContent(shell, a, override, slug);
-  // Artwork pages get their own image-led share image (built by
+  // Artwork pages and editorial post pages get image-led share cards (built by
   // scripts/build-share-cards.py) instead of the generic site image. Mature
   // artwork never gets one: see that script for why.
   if (ogImage) {
@@ -205,6 +205,22 @@ if (useShareCache && cacheHelpers.validCache(root, shareCache, cacheCatalogue)) 
     fs.cpSync(shareCardDir, shareCache, {recursive: true});
   }
 }
+const newsShareManifest = (context.window.OMNIARCH_NEWS || [])
+  .filter(article => article.cover && article.cover.startsWith('/assets/'))
+  .map(article => ({slug: article.slug, image: article.cover}));
+if (newsShareManifest.length) {
+  const manifestPath = path.join(out, '.news-share-manifest.json');
+  fs.writeFileSync(manifestPath, JSON.stringify(newsShareManifest));
+  try {
+    execFileSync('python3', [
+      path.join(root, 'scripts', 'build-share-cards.py'),
+      '--articles-manifest', manifestPath,
+      '--articles-out', shareCardDir
+    ], {stdio: 'inherit'});
+  } finally {
+    fs.rmSync(manifestPath, {force: true});
+  }
+}
 const galleryFileById = {};
 for (const file of context.window.GZR_GALLERY.files) galleryFileById[file.id] = file;
 const artworkShareInfo = new Map();
@@ -224,6 +240,22 @@ function artworkOgImage(slug) {
     });
   }
   return artworkShareInfo.get(id);
+}
+const newsShareInfo = new Map();
+function newsOgImage(slug) {
+  const article = (context.window.OMNIARCH_NEWS || []).find(item => item.slug === slug);
+  if (!article || !article.cover || !article.cover.startsWith('/assets/')) return null;
+  const cardPath = path.join(shareCardDir, 'article-' + slug + '.jpg');
+  if (!fs.existsSync(cardPath)) return null;
+  if (!newsShareInfo.has(slug)) {
+    const size = jpegDimensions(cardPath);
+    newsShareInfo.set(slug, {
+      url: SITE + '/assets/share/article-' + slug + '.jpg?v=' + fileVersion(cardPath),
+      width: size.width,
+      height: size.height
+    });
+  }
+  return newsShareInfo.get(slug);
 }
 // Counts for the pages that explain why a collection is not on the site yet.
 const queue = JSON.parse(fs.readFileSync(path.join(root,
@@ -395,7 +427,7 @@ for (const slug of Object.keys(articles)) {
   const diskSlug = decodeURIComponent(slug);
   if (!/^[\p{L}\p{N}-]+$/u.test(diskSlug)) throw new Error(`Unsafe route: ${slug}`);
   const target = path.join(out, 'wiki', diskSlug, 'index.html');
-  const ogImage = artworkOgImage(slug);
+  const ogImage = artworkOgImage(slug) || newsOgImage(slug);
   if (!fs.existsSync(target)) {
     fs.mkdirSync(path.dirname(target), {recursive: true});
     fs.writeFileSync(target, metaShell(slug, undefined, ogImage));
