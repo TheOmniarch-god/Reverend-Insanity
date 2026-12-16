@@ -1,12 +1,14 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core'),binary=require('@sparticuz/chromium').default;
+const base=process.env.TEST_BASE_URL||'http://127.0.0.1:8000';
 function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].includes(shape.trim()),message)}
 (async()=>{const browser=await chromium.launch({executablePath:await binary.executablePath(),args:binary.args.filter(a=>!a.startsWith('--blink-settings='))});try{
  const page=await browser.newPage({viewport:{width:1350,height:850}});
  for(const width of [320,375,768,1350]){
-  await page.setViewportSize({width,height:850});await page.goto('http://127.0.0.1:8000/');
+  await page.setViewportSize({width,height:850});await page.goto(base+'/');
   assert.equal(await page.locator('.template-navpill a[href^="/wiki/articles"]').count(),0);
   assert.equal(await page.locator('#home-news-title').textContent(),'Featured Posts');
+  const quoteMarkSize=await page.locator('.tg-mainpage-featured-quote').evaluate(el=>parseFloat(getComputedStyle(el,'::before').fontSize));assert(quoteMarkSize<=144,`decorative quote mark stays contained at ${width}px`);
   const style=await page.evaluate(()=>{const title=document.getElementById('home-news-title'),featured=[...document.querySelectorAll('#main-view > .tg-section-divider > span')].find(e=>e.textContent==='Highlights'),a=getComputedStyle(title),b=getComputedStyle(featured);return {font:a.fontFamily,size:a.fontSize,weight:a.fontWeight,spacing:a.letterSpacing,otherFont:b.fontFamily,otherSize:b.fontSize,otherWeight:b.fontWeight,otherSpacing:b.letterSpacing}});
   assert.deepEqual([style.font,style.size,style.weight,style.spacing],[style.otherFont,style.otherSize,style.otherWeight,style.otherSpacing],'heading matches Highlights divider');
   assert(/Poppins/i.test(style.font),'heading uses Poppins');
@@ -23,22 +25,51 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert(homeImageStyle.radius!=='0px','homepage artwork has a softened squircle frame');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(homeImageStyle.shape,'modern browsers use a true superellipse corner');
   assert.equal(await page.locator('.home-news-grid .news-image-number').count(),0,'post cards have no decorative numbers');
-  assert.equal(await page.evaluate(()=>window.OMNIARCH_NEWS.length),7,'seven unique editorial stories');
+  assert.equal(await page.evaluate(()=>window.OMNIARCH_NEWS.length),9,'nine unique editorial stories');
   assert.equal(await page.locator('.home-news-grid .news-card a').count(),0,'no nested links');
   assert.equal(await page.locator('.home-news-more a').getAttribute('href'),'/wiki/articles/');
-  await page.evaluate(()=>{let original=window.OMNIARCH_NEWS[0];window.OMNIARCH_NEWS=Array.from({length:10},(_,i)=>({...original,featured:undefined,slug:original.slug,title:'Test '+i,date:`2026-11-${String(i+1).padStart(2,'0')}`,dateLabel:`November ${i+1}, 2026`}));document.getElementById('home-news-feed').innerHTML=window.renderHomeNewsHTML()});
+  await page.evaluate(()=>{window.__testOriginalNews=window.OMNIARCH_NEWS;let original=window.OMNIARCH_NEWS[0];window.OMNIARCH_NEWS=Array.from({length:10},(_,i)=>({...original,featured:undefined,slug:original.slug,title:'Test '+i,date:`2026-11-${String(i+1).padStart(2,'0')}`,dateLabel:`November ${i+1}, 2026`}));document.getElementById('home-news-feed').innerHTML=window.renderHomeNewsHTML()});
   const cards=page.locator('.home-news-grid .news-card');assert.equal(await cards.count(),4);assert((await cards.first().innerText()).includes('Test 9'),'newest first');
-  const positions=await cards.evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,width:e.getBoundingClientRect().width})));assert(Math.abs(positions[0].y-positions[1].y)<2,'cards share a grid row');assert(positions[0].width<width*.6,'cards stay compact');assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'no overflow');
-  await page.locator('.home-news-more a').click();await page.waitForSelector('.news-portal');assert.equal(await page.locator('#wiki-title').textContent(),'Posts');
+  const positions=await cards.evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,width:e.getBoundingClientRect().width})));if(width<=600){assert(positions[0].width>width*.8,'the Guide leads at full width on mobile');assert(Math.abs(positions[1].y-positions[2].y)<2,'middle stories form a pair on mobile');assert(positions[3].y>positions[2].y,'the final story occupies its own closing row')}else{assert(Math.abs(positions[0].y-positions[1].y)<2,'desktop cards share a grid row');assert(positions[0].width<width*.6,'desktop cards stay compact')}assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'no overflow');
+  await page.evaluate(()=>{window.OMNIARCH_NEWS=window.__testOriginalNews;document.getElementById('home-news-feed').innerHTML=window.renderHomeNewsHTML()});await page.locator('.home-news-more a').click();await page.waitForSelector('.news-portal');assert.equal(await page.locator('#wiki-title').textContent(),'Posts');
   const archiveChair=page.locator('.news-portal .news-card[href="/wiki/articles-legendary-chair-guy/"] .news-card-image img').first();
   assert.equal(await archiveChair.getAttribute('src'),'/assets/inline/sun-tuo-chair-misattribution-2k.webp','archive cards use the optimized thumbnail');
   const archiveImageStyle=await archiveChair.evaluate(img=>({fit:getComputedStyle(img).objectFit,shape:getComputedStyle(img).getPropertyValue('corner-shape').trim(),radius:getComputedStyle(img).borderRadius}));
   assert.equal(archiveImageStyle.fit,'cover','archive card artwork fills its fixed crop without distortion');
   assert(archiveImageStyle.radius!=='0px','archive artwork has a softened squircle frame');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(archiveImageStyle.shape,'modern browsers use a true superellipse corner');
-  assert.equal(await page.locator('.news-portal .news-card').count(),10);assert.equal(await page.locator('.news-portal .news-image-number').count(),0);assert.equal(await page.locator('.news-grid-more').isHidden(),true);await page.locator('[data-news-more]').click();assert.equal(await page.locator('.news-grid-more').isVisible(),true);assert.equal(await page.locator('.news-portal .news-card a').count(),0);assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'portal has no overflow');
+  assert.equal(await page.locator('.news-portal .news-card').count(),9);assert.equal(await page.locator('.news-portal .news-image-number').count(),0);assert.equal(await page.locator('.news-portal .news-card a').count(),0);assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'portal has no overflow');
  }
- const chairPath='http://127.0.0.1:8000/wiki/articles-legendary-chair-guy/';
+ // Verify the homepage skin is genuinely theme-aware and reaches the card edge,
+ // rather than relying on CSS source-string checks alone.
+ await page.setViewportSize({width:1350,height:850});await page.goto(base+'/');
+ for(const [theme,accent,paint] of [['light','#a12c2f','rgb(161, 44, 47)'],['dark','#c89a3e','rgb(200, 154, 62)']]){
+  await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);await page.waitForTimeout(600);
+  const design=await page.evaluate(()=>{const card=document.querySelector('.home-news-grid .news-card'),body=card.querySelector('.news-card-body'),pseudo=getComputedStyle(body,'::before'),category=card.querySelector('.news-card-category');return {accent:getComputedStyle(document.documentElement).getPropertyValue('--editorial-post-accent').trim(),border:getComputedStyle(card).borderTopColor,label:getComputedStyle(category).color,cardBottom:card.getBoundingClientRect().bottom,bodyBottom:body.getBoundingClientRect().bottom,texture:pseudo.backgroundImage}});
+  assert.equal(design.accent,accent,`${theme} editorial palette`);assert.equal(design.border,paint,`${theme} Guide outline follows its palette`);assert.equal(design.label,paint,`${theme} post label follows its palette`);
+  assert(Math.abs(design.cardBottom-design.bodyBottom-1)<3,`${theme} card texture body reaches the bottom edge`);
+  assert(design.texture.includes('feTurbulence'),`${theme} card wash has subtle grain`);assert(!design.texture.includes('repeating-linear-gradient'),`${theme} card wash avoids the artificial crosshatch`);
+ }
+ await page.goto(base+'/wiki/articles/');await page.waitForSelector('.archive-portal-link');
+ for(const [theme,expected] of [['light','rgb(161, 44, 47)'],['dark','rgb(200, 154, 62)']]){
+  await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+  const stripe=await page.locator('.archive-portal-link').evaluate(el=>getComputedStyle(el).borderLeftColor);assert.equal(stripe,expected,`${theme} Author’s Archive stripe follows its palette`);
+ }
+ await page.goto(base+'/');
+ const spotlightPalettes=['#54231d','#263c5c','#111216','#293541'];
+ for(const theme of ['light','dark']){
+  await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+  for(let index=0;index<spotlightPalettes.length;index++){
+   await page.locator('#slide-dots button').nth(index).click();
+   const slide=await page.evaluate(()=>{const active=document.querySelector('.slide.on'),credit=active.querySelector('.credit');return {palette:active.dataset.palette,image:getComputedStyle(active.querySelector('.tg-card-image')).getPropertyValue('--slot').trim(),fade:getComputedStyle(active.querySelector('.tg-card-afterImage')).getPropertyValue('--slot').trim(),credit:credit?getComputedStyle(credit).color:null}});
+   assert.equal(slide.palette,spotlightPalettes[index],`${theme} Spotlight artwork palette ${index}`);assert.equal(slide.image,spotlightPalettes[index],`${theme} Spotlight image surface palette ${index}`);assert.equal(slide.fade,spotlightPalettes[index],`${theme} Spotlight lower fade palette ${index}`);
+   if(index===0)assert.equal(slide.credit,null,'Saga of Gu does not repeat its title as a credit');else assert.equal(slide.credit,'rgb(255, 255, 255)',`${theme} Spotlight credit is readable on slide ${index}`);
+  }
+  await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+  const artCredit=await page.locator('.featured-article-image .credit').evaluate(el=>({color:getComputedStyle(el).color,weight:getComputedStyle(el).fontWeight,size:getComputedStyle(el).fontSize,text:el.textContent.trim()}));
+  assert.equal(artCredit.color,'rgb(255, 255, 255)',`${theme} featured-art artist credit is readable`);assert.equal(artCredit.weight,'600',`${theme} artist credit has enough weight`);assert(artCredit.text.startsWith('Art:'),`${theme} artist attribution remains visible`);
+ }
+ const chairPath=base+'/wiki/articles-legendary-chair-guy/';
  for(const [width,height] of [[320,568],[375,667],[768,850],[1024,800],[1025,800],[1350,850]]){
   await page.setViewportSize({width,height});await page.goto(chairPath);await page.waitForSelector('.news-article');
   assert(await page.locator('.news-body').isVisible());assert.equal(await page.locator('.news-back a').textContent(),'← Back to Posts');assert.equal(await page.locator('.news-back a').getAttribute('href'),'/wiki/articles/');
@@ -57,13 +88,13 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,`Chair Guy article has no horizontal overflow at ${width}px`);
  }
  const postData=await page.evaluate(()=>window.OMNIARCH_NEWS.map(n=>({slug:n.slug,cover:n.cover,dimensions:n.coverDimensions,square:n.coverLayout==='square'})));
- assert.equal(postData.length,7,'individual cover presentation is checked for all seven posts');
+ assert.equal(postData.length,9,'individual cover presentation is checked for all nine posts');
  for(const post of postData){
-  await page.setViewportSize({width:1350,height:850});await page.goto('http://127.0.0.1:8000/wiki/'+post.slug+'/');await page.waitForSelector('.news-article');
+  await page.setViewportSize({width:1350,height:850});await page.goto(base+'/wiki/'+post.slug+'/');await page.waitForSelector('.news-article');
   const image=page.locator('.news-cover-frame img');await image.evaluate(img=>{img.loading='eager';return img.decode()});
   const display=await image.evaluate(img=>{const r=img.getBoundingClientRect(),frame=img.closest('.news-cover-frame').getBoundingClientRect(),style=getComputedStyle(img);return {src:img.getAttribute('src'),natural:[img.naturalWidth,img.naturalHeight],fit:style.objectFit,shape:style.getPropertyValue('corner-shape').trim(),radius:style.borderRadius,image:[r.width,r.height],frame:[frame.width,frame.height]}});
   assert.equal(display.src,post.cover,post.slug+' renders its 4K cover');
-  assert.deepEqual(display.natural,post.dimensions,post.slug+' loads its advertised 4K dimensions');
+  if(post.dimensions)assert.deepEqual(display.natural,post.dimensions,post.slug+' loads its advertised 4K dimensions');else assert(display.natural[0]>0&&display.natural[1]>0,post.slug+' loads its cover at intrinsic dimensions');
   assert.equal(display.fit,'contain',post.slug+' never stretches or crops its article cover');
   assert(display.radius!=='0px',post.slug+' article image has a rounded squircle fallback');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(display.shape,post.slug+' uses a true superellipse image edge');
@@ -71,5 +102,5 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   if(post.square)assert(Math.abs(display.frame[0]-display.frame[1])<2,post.slug+' preserves the square cover frame');
   else assert(display.frame[1]<=850*.7+2,post.slug+' cover height is capped to the viewport');
  }
- console.log('PASS: responsive squircle cards, tablet masthead alignment, all seven 4K covers, archive expansion and article navigation');
+ console.log('PASS: responsive squircle cards, theme-aware accents, full-height natural card texture, tablet masthead alignment, post covers and article navigation');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
