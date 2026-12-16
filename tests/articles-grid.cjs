@@ -8,6 +8,7 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   await page.setViewportSize({width,height:850});await page.goto(base+'/');
   assert.equal(await page.locator('.template-navpill a[href^="/wiki/articles"]').count(),0);
   assert.equal(await page.locator('#home-news-title').textContent(),'Featured Posts');
+  const quoteMarkSize=await page.locator('.tg-mainpage-featured-quote').evaluate(el=>parseFloat(getComputedStyle(el,'::before').fontSize));assert(quoteMarkSize<=144,`decorative quote mark stays contained at ${width}px`);
   const style=await page.evaluate(()=>{const title=document.getElementById('home-news-title'),featured=[...document.querySelectorAll('#main-view > .tg-section-divider > span')].find(e=>e.textContent==='Highlights'),a=getComputedStyle(title),b=getComputedStyle(featured);return {font:a.fontFamily,size:a.fontSize,weight:a.fontWeight,spacing:a.letterSpacing,otherFont:b.fontFamily,otherSize:b.fontSize,otherWeight:b.fontWeight,otherSpacing:b.letterSpacing}});
   assert.deepEqual([style.font,style.size,style.weight,style.spacing],[style.otherFont,style.otherSize,style.otherWeight,style.otherSpacing],'heading matches Highlights divider');
   assert(/Poppins/i.test(style.font),'heading uses Poppins');

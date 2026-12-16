@@ -3,6 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8'),app=fs.readFileSync('js/app.js','utf8'),news=fs.readFileSync('js/news-data.js','utf8'),ui=fs.readFileSync('js/ui.js','utf8'),css=fs.readFileSync('css/main.css','utf8'),readerCss=fs.readFileSync('reader/reader.css','utf8');
 assert(app.includes("items.slice(0,4).map(newsCardHTML)"),'homepage keeps four current posts, no invented fifth story');
 assert.match(app,/renderNewsPortal\(\)[\s\S]*?archive-portal-link/,'Posts portal begins with the Author’s Archive link');
+assert.match(css,/tg-mainpage-featured-quote::before\{[^}]*font-size:clamp\(80px,11vw,144px\)/,'the homepage quote watermark stays proportional instead of dominating the card');
 assert(news.includes("cover: '/assets/inline/gu-seal-icon.png'"),'the guide uses its Gu seal artwork');
 assert.match(css,/news-card-image img\[src\*="gu-seal-icon"\]\{object-fit:contain/,'guide seal is contained rather than zoom-cropped');
 assert.match(css,/news-card-image:has\(img\[src\*="gu-seal-icon"\]\)\{background:#8e2622\}/,'guide background exactly matches the seal’s deep red');
