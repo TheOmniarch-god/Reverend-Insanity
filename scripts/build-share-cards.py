@@ -4,18 +4,18 @@
 Two things can be produced:
 
 1. The single, site-wide default card (``--default-out``), used on the home
-   page and every wiki/lore page that is not a specific artwork. This is a
-   small, hand-approved brand asset meant to be committed to the repository,
-   not regenerated on every export.
+   page and pages without their own representative image. This is a small,
+   hand-approved brand asset meant to be committed to the repository, not
+   regenerated on every export.
 
 2. One image-led preview per published, non-mature artwork (``--out``), using
    the artwork itself with the same simple bottom fade. Platform metadata carries
    the title and description, so neither is duplicated inside the image.
-3. One rendered preview per editorial article (``--articles-manifest`` and
-   ``--articles-out``), with uncropped cover art, the article category, headline,
-   short summary, author and site credit. The text is kept in the centered,
-   square-safe area for Reddit-style thumbnail crops, while Open Graph metadata
-   supplies the platform's own title/description/source row.
+3. One square rendered preview per story page with representative art
+   (``--page-manifest`` and ``--page-out``), with uncropped art, page category,
+   headline, short summary and site credit. The square format gives link unfurls
+   more image area while Open Graph metadata supplies the platform's own
+   title/description/source row.
 
 Artwork and article previews are build output, never committed to the private
 repository. Mature-gated artwork intentionally gets no custom card here: the site's own
@@ -25,8 +25,8 @@ on every platform that unfurls links. Pages for mature files keep the
 generic site default image instead; see export-pages.cjs.
 
 The static default card follows the site's red-theme appearance. Artwork cards
-stay image-only; editorial cards carry a small set of story details inside the
-image because Reddit may crop away a platform's separate description.
+stay image-only; editorial and wiki page cards carry a small set of story details
+inside the image because Reddit may crop away a platform's separate description.
 
 Requires Pillow (`pip install Pillow`). No other dependencies.
 """
@@ -534,8 +534,8 @@ def build_artwork_card(image_path, title, credit_label, credit_name):
     return bottom_fade(fit_max_dimension(art)).convert('RGB')
 
 
-def build_article_card(image_path, title, summary, category, author='The Omniarch'):
-    """Render a Reddit-friendly editorial preview from the article itself.
+def build_page_card(image_path, title, summary, category, byline='BY THE OMNIARCH'):
+    """Render a Reddit-friendly preview from an editorial or wiki page.
 
     The platform's own UI supplies its source row and link actions; this
     image supplies the story art, headline, short dek and site identity.
@@ -544,61 +544,67 @@ def build_article_card(image_path, title, summary, category, author='The Omniarc
     square-safe area so Reddit's feed thumbnail crop still carries the story.
     """
     art = fit_max_dimension(Image.open(image_path).convert('RGB'))
-    card = Image.new('RGB', (CARD_W, CARD_H), CREAM)
+    card_h = 1200
+    art_h = 760
+    card = Image.new('RGB', (CARD_W, card_h), CREAM)
 
-    # Image-led upper panel. A softened, lightened extension fills the wide
-    # canvas; the actual cover is fitted whole on top at its native ratio.
-    art_backdrop = cover_crop(art, CARD_W, 424).filter(ImageFilter.GaussianBlur(22))
-    art_backdrop = Image.blend(art_backdrop, Image.new('RGB', art_backdrop.size, CREAM), 0.43)
+    # Native square cards give link unfurls a substantial image area, closer to
+    # the large Reddit preview treatment. Keep source art whole; a softened
+    # extension fills any side gaps without shrinking the focal image.
+    art_backdrop = cover_crop(art, CARD_W, art_h).filter(ImageFilter.GaussianBlur(26))
+    art_backdrop = Image.blend(art_backdrop, Image.new('RGB', art_backdrop.size, CREAM), 0.35)
     card.paste(art_backdrop, (0, 0))
-    featured = fit_contain(art, 1160, 395)
-    card.paste(featured, ((CARD_W - featured.width) // 2, (395 - featured.height) // 2))
+    featured = fit_contain(art, 1150, 710)
+    card.paste(featured, ((CARD_W - featured.width) // 2, (art_h - featured.height) // 2))
 
     # Ease the art into the paper panel without an abrupt seam.
-    for y in range(44):
-        alpha = round(255 * (y / 43) ** 1.7)
-        strip = card.crop((0, 380 + y, CARD_W, 381 + y))
+    fade_h = 64
+    for y in range(fade_h):
+        alpha = round(255 * (y / (fade_h - 1)) ** 1.7)
+        strip = card.crop((0, art_h - fade_h + y, CARD_W, art_h - fade_h + y + 1))
         card.paste(Image.blend(strip, Image.new('RGB', strip.size, CREAM), alpha / 255),
-                   (0, 380 + y))
+                   (0, art_h - fade_h + y))
 
     draw = ImageDraw.Draw(card)
     safe_center = CARD_W / 2
     kicker = (category or 'ARTICLE').upper()
-    kicker_font = F.sans_bold(14)
-    draw_mixed_line_centered(draw, safe_center, 409, kicker, kicker_font, F.cjk_bold(14), RED_LINK, letter_spacing=1.1)
+    kicker_font = F.sans_bold(20)
+    kicker_y = 785
+    draw_mixed_line_centered(draw, safe_center, kicker_y, kicker, kicker_font,
+                             F.cjk_bold(20), RED_LINK, letter_spacing=1.4)
 
     clean_title = re.sub(r'\s+', ' ', str(title or 'Untitled article')).strip()
-    title_font_size = 39
+    title_font_size = 58
     title_font = F.sans_semibold(title_font_size)
-    title_lines = wrap_mixed(draw, clean_title, title_font, F.cjk_bold(title_font_size), 570, 2)
-    title_top = 432
-    line_height = 44
+    title_lines = wrap_mixed(draw, clean_title, title_font, F.cjk_bold(title_font_size), 960, 2)
+    title_top = 830
+    line_height = 68
     for index, line in enumerate(title_lines):
         draw_mixed_line_centered(draw, safe_center, title_top + index * line_height, line,
                                  title_font, F.cjk_bold(title_font_size), INK)
 
-    summary_font_size = 15
+    summary_font_size = 25
     summary_font = F.sans_semibold(summary_font_size)
     summary_lines = wrap_mixed(draw, re.sub(r'\s+', ' ', str(summary or '')).strip(),
-                               summary_font, F.cjk_regular(summary_font_size), 570, 2)
-    summary_top = title_top + len(title_lines) * line_height + 2
+                               summary_font, F.cjk_regular(summary_font_size), 960, 3)
+    summary_top = title_top + len(title_lines) * line_height + 12
     for index, line in enumerate(summary_lines):
-        draw_mixed_line_centered(draw, safe_center, summary_top + index * 20, line,
+        draw_mixed_line_centered(draw, safe_center, summary_top + index * 32, line,
                                  summary_font, F.cjk_regular(summary_font_size), SUBTLE)
 
-    # Small contained seal and source line, positioned inside Reddit's
-    # center-cropped square and safely below the descriptive copy.
-    tile_size = 30
+    # A compact site seal and readable source line anchor the card, while the
+    # platform renders its own title, description and link controls alongside.
+    tile_size = 38
     tile = Image.open(os.path.join(ROOT, 'assets', 'inline', 'gu-seal-guide-cover.png')).convert('RGBA')
     tile = tile.resize((tile_size, tile_size), Image.Resampling.LANCZOS)
-    footer_text = 'BY ' + re.sub(r'\s+', ' ', str(author or 'The Omniarch')).strip().upper() + '  ·  REVERENDINSANITY.COM.NG'
-    footer_font = F.sans_bold(13)
+    footer_text = re.sub(r'\s+', ' ', str(byline or 'GU ZHEN REN ENCYCLOPAEDIA')).strip().upper() + '  ·  REVERENDINSANITY.COM.NG'
+    footer_font = F.sans_bold(16)
     footer_width = draw.textlength(footer_text, font=footer_font)
-    group_width = tile_size + 10 + footer_width
+    group_width = tile_size + 14 + footer_width
     group_x = round(safe_center - group_width / 2)
-    footer_y = 588
+    footer_y = 1138
     card.paste(tile, (group_x, footer_y), tile)
-    draw.text((group_x + tile_size + 10, footer_y + 7), footer_text,
+    draw.text((group_x + tile_size + 14, footer_y + 10), footer_text,
               font=footer_font, fill=RED)
     return card
 
@@ -607,8 +613,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--catalogue', default=os.path.join(ROOT, 'research/art/catalogue.json'))
     ap.add_argument('--out', help='Directory to write one JPEG per published, non-mature artwork')
-    ap.add_argument('--articles-manifest', help='JSON list of editorial article covers to render')
-    ap.add_argument('--articles-out', help='Directory for image-led editorial article share cards')
+    ap.add_argument('--page-manifest', help='JSON list of story-page images and metadata to render')
+    ap.add_argument('--page-out', help='Directory for rendered story-page share cards')
     ap.add_argument('--default-out', help='Path to write the single site-wide default card')
     ap.add_argument('--ids', help='Comma-separated artwork ids to limit to (testing)')
     ap.add_argument('--limit', type=int, help='Only process the first N files (testing)')
@@ -663,37 +669,39 @@ def main():
         print(f'Wrote {written} artwork share cards to {args.out} '
               f'({skipped_mature} mature skipped, {skipped_missing} missing source skipped)')
 
-    if args.articles_manifest:
-        with open(args.articles_manifest, encoding='utf-8') as fh:
-            articles = json.load(fh)
-        if not args.articles_out:
-            ap.error('--articles-out is required with --articles-manifest')
-        os.makedirs(args.articles_out, exist_ok=True)
+    if args.page_manifest:
+        with open(args.page_manifest, encoding='utf-8') as fh:
+            pages = json.load(fh)
+        if not args.page_out:
+            ap.error('--page-out is required with --page-manifest')
+        os.makedirs(args.page_out, exist_ok=True)
         written = 0
-        for article in articles:
-            slug = str(article.get('slug') or '')
-            image_rel = str(article.get('image') or '')
-            if not re.fullmatch(r'[a-z0-9-]+', slug) or not image_rel.startswith('/assets/'):
-                print('SKIPPED invalid article card record', repr(article), file=sys.stderr)
+        for page in pages:
+            slug = str(page.get('slug') or '')
+            kind = str(page.get('kind') or '')
+            image_rel = str(page.get('image') or '')
+            if (not re.fullmatch(r'[a-z0-9-]+', slug) or kind not in {'article', 'wiki'}
+                    or not image_rel.startswith('/assets/')):
+                print('SKIPPED invalid page card record', repr(page), file=sys.stderr)
                 continue
             image_path = os.path.join(ROOT, image_rel.lstrip('/'))
             if not os.path.isfile(image_path):
-                print('SKIPPED missing article cover', slug, image_path, file=sys.stderr)
+                print('SKIPPED missing page cover', slug, image_path, file=sys.stderr)
                 continue
             try:
-                card = build_article_card(
+                card = build_page_card(
                     image_path,
-                    article.get('title'),
-                    article.get('summary'),
-                    article.get('category'),
-                    article.get('author') or 'The Omniarch'
+                    page.get('title'),
+                    page.get('summary'),
+                    page.get('category'),
+                    page.get('byline') or 'GU ZHEN REN ENCYCLOPAEDIA'
                 )
-                card.save(os.path.join(args.articles_out, 'article-' + slug + '.jpg'), quality=args.quality, optimize=True)
+                card.save(os.path.join(args.page_out, kind + '-' + slug + '.jpg'), quality=args.quality, optimize=True)
             except Exception as e:
-                print('FAILED article card', slug, e, file=sys.stderr)
+                print('FAILED page card', slug, e, file=sys.stderr)
                 raise
             written += 1
-        print(f'Wrote {written} editorial article share cards to {args.articles_out}')
+        print(f'Wrote {written} story-page share cards to {args.page_out}')
 
 
 if __name__ == '__main__':

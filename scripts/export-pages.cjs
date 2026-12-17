@@ -212,22 +212,40 @@ const cleanCardText = value => String(value || '').replace(/<[^>]*>/g, ' ')
 const newsShareManifest = (context.window.OMNIARCH_NEWS || [])
   .filter(article => article.cover && article.cover.startsWith('/assets/'))
   .map(article => ({
+    kind: 'article',
     slug: article.slug,
-    image: article.shareImage || (article.cover.endsWith('/gu-seal-guide-cover.png')
-      ? '/assets/og-image.jpg' : article.cover),
+    image: article.shareImage || (article.slug === 'articles-using-the-encyclopaedia'
+      ? '/assets/inline/site-guide-homepage.webp' : article.cover),
     title: cleanCardText(article.title),
     summary: cleanCardText(article.dek || article.excerpt),
     category: cleanCardText(article.category || (article.tags || [])[0] || 'Article'),
-    author: cleanCardText(article.author || 'The Omniarch')
+    byline: cleanCardText('BY ' + (article.author || 'The Omniarch'))
   }));
-if (newsShareManifest.length) {
-  const manifestPath = path.join(out, '.news-share-manifest.json');
-  fs.writeFileSync(manifestPath, JSON.stringify(newsShareManifest));
+// Encyclopedia entries with their own relevant artwork also need purpose-made
+// previews. This includes location pages such as Qing Mao Mountain, rather than
+// falling back to the site's generic brand card just because they are not news.
+const wikiShareManifest = Object.entries(articles)
+  .filter(([slug, article]) => !privateUtility(slug) && !article.news
+    && !['Category', 'Chapter'].includes(article.k)
+    && article.img && article.img.startsWith('/assets/'))
+  .map(([slug, article]) => ({
+    kind: 'wiki',
+    slug,
+    image: article.img,
+    title: cleanCardText(article.t || slug),
+    summary: cleanCardText((article.b || [])[0] || article.d || article.t || slug),
+    category: cleanCardText(article.k || 'Encyclopedia'),
+    byline: 'GU ZHEN REN ENCYCLOPAEDIA'
+  }));
+const pageShareManifest = newsShareManifest.concat(wikiShareManifest);
+if (pageShareManifest.length) {
+  const manifestPath = path.join(out, '.page-share-manifest.json');
+  fs.writeFileSync(manifestPath, JSON.stringify(pageShareManifest));
   try {
     execFileSync('python3', [
       path.join(root, 'scripts', 'build-share-cards.py'),
-      '--articles-manifest', manifestPath,
-      '--articles-out', shareCardDir
+      '--page-manifest', manifestPath,
+      '--page-out', shareCardDir
     ], {stdio: 'inherit'});
   } finally {
     fs.rmSync(manifestPath, {force: true});
@@ -269,6 +287,23 @@ function newsOgImage(slug) {
     });
   }
   return newsShareInfo.get(slug);
+}
+const wikiShareInfo = new Map();
+function wikiOgImage(slug) {
+  const article = articles[slug];
+  if (!article || !article.img || !article.img.startsWith('/assets/')) return null;
+  const cardPath = path.join(shareCardDir, 'wiki-' + slug + '.jpg');
+  if (!fs.existsSync(cardPath)) return null;
+  if (!wikiShareInfo.has(slug)) {
+    const size = jpegDimensions(cardPath);
+    wikiShareInfo.set(slug, {
+      url: SITE + '/assets/share/wiki-' + slug + '.jpg?v=' + fileVersion(cardPath),
+      width: size.width,
+      height: size.height,
+      alt: (article.t || slug) + ': encyclopedia artwork, page title, summary and site credit.'
+    });
+  }
+  return wikiShareInfo.get(slug);
 }
 // Counts for the pages that explain why a collection is not on the site yet.
 const queue = JSON.parse(fs.readFileSync(path.join(root,
@@ -440,7 +475,7 @@ for (const slug of Object.keys(articles)) {
   const diskSlug = decodeURIComponent(slug);
   if (!/^[\p{L}\p{N}-]+$/u.test(diskSlug)) throw new Error(`Unsafe route: ${slug}`);
   const target = path.join(out, 'wiki', diskSlug, 'index.html');
-  const ogImage = artworkOgImage(slug) || newsOgImage(slug);
+  const ogImage = artworkOgImage(slug) || newsOgImage(slug) || wikiOgImage(slug);
   if (!fs.existsSync(target)) {
     fs.mkdirSync(path.dirname(target), {recursive: true});
     fs.writeFileSync(target, metaShell(slug, undefined, ogImage));
