@@ -11,10 +11,11 @@ Two things can be produced:
 2. One image-led preview per published, non-mature artwork (``--out``), using
    the artwork itself with the same simple bottom fade. Platform metadata carries
    the title and description, so neither is duplicated inside the image.
-3. One image-led preview per editorial article (``--articles-manifest`` and
-   ``--articles-out``), using its cover art at the cover's original aspect ratio,
-   a very subtle fade, and the small contained seal tile. Titles and deks remain
-   in platform metadata. These cards are generated into ``dist/`` on each export.
+3. One rendered preview per editorial article (``--articles-manifest`` and
+   ``--articles-out``), with uncropped cover art, the article category, headline,
+   short summary, author and site credit. The text is kept in the centered,
+   square-safe area for Reddit-style thumbnail crops, while Open Graph metadata
+   supplies the platform's own title/description/source row.
 
 Artwork and article previews are build output, never committed to the private
 repository. Mature-gated artwork intentionally gets no custom card here: the site's own
@@ -23,9 +24,9 @@ and a statically cached, always-visible share-card image would defeat that
 on every platform that unfurls links. Pages for mature files keep the
 generic site default image instead; see export-pages.cjs.
 
-The static default card follows the site's red-theme appearance. Cards are
-image-led and avoid text overlays because social platforms already display
-page titles and descriptions alongside previews.
+The static default card follows the site's red-theme appearance. Artwork cards
+stay image-only; editorial cards carry a small set of story details inside the
+image because Reddit may crop away a platform's separate description.
 
 Requires Pillow (`pip install Pillow`). No other dependencies.
 """
@@ -533,24 +534,73 @@ def build_artwork_card(image_path, title, credit_label, credit_name):
     return bottom_fade(fit_max_dimension(art)).convert('RGB')
 
 
-def build_article_card(image_path):
-    """Make an image-led card for an editorial article's cover.
+def build_article_card(image_path, title, summary, category, author='The Omniarch'):
+    """Render a Reddit-friendly editorial preview from the article itself.
 
-    Keep the cover's real aspect ratio, add only a very soft fade, and place
-    the small red seal tile inside the square-safe area used by social feeds.
-    The title and dek stay in the platform's own preview text, not duplicated
-    over the artwork.
+    The platform's own UI supplies its source row and link actions; this
+    image supplies the story art, headline, short dek and site identity.
+    Keep the crisp cover uncropped, while a blurred, softly faded extension
+    fills the wide canvas. The headline and label sit in the centered
+    square-safe area so Reddit's feed thumbnail crop still carries the story.
     """
     art = fit_max_dimension(Image.open(image_path).convert('RGB'))
-    w, h = art.size
-    safe = min(w, h)
-    tile_size = max(48, round(safe * 0.09))
-    margin = max(16, round(safe * 0.035))
-    x0, y0 = (w - safe) // 2, (h - safe) // 2
+    card = Image.new('RGB', (CARD_W, CARD_H), CREAM)
+
+    # Image-led upper panel. A softened, lightened extension fills the wide
+    # canvas; the actual cover is fitted whole on top at its native ratio.
+    art_backdrop = cover_crop(art, CARD_W, 424).filter(ImageFilter.GaussianBlur(22))
+    art_backdrop = Image.blend(art_backdrop, Image.new('RGB', art_backdrop.size, CREAM), 0.43)
+    card.paste(art_backdrop, (0, 0))
+    featured = fit_contain(art, 1160, 395)
+    card.paste(featured, ((CARD_W - featured.width) // 2, (395 - featured.height) // 2))
+
+    # Ease the art into the paper panel without an abrupt seam.
+    for y in range(44):
+        alpha = round(255 * (y / 43) ** 1.7)
+        strip = card.crop((0, 380 + y, CARD_W, 381 + y))
+        card.paste(Image.blend(strip, Image.new('RGB', strip.size, CREAM), alpha / 255),
+                   (0, 380 + y))
+
+    draw = ImageDraw.Draw(card)
+    safe_center = CARD_W / 2
+    kicker = (category or 'ARTICLE').upper()
+    kicker_font = F.sans_bold(14)
+    draw_mixed_line_centered(draw, safe_center, 409, kicker, kicker_font, F.cjk_bold(14), RED_LINK, letter_spacing=1.1)
+
+    clean_title = re.sub(r'\s+', ' ', str(title or 'Untitled article')).strip()
+    title_font_size = 39
+    title_font = F.sans_semibold(title_font_size)
+    title_lines = wrap_mixed(draw, clean_title, title_font, F.cjk_bold(title_font_size), 570, 2)
+    title_top = 432
+    line_height = 44
+    for index, line in enumerate(title_lines):
+        draw_mixed_line_centered(draw, safe_center, title_top + index * line_height, line,
+                                 title_font, F.cjk_bold(title_font_size), INK)
+
+    summary_font_size = 15
+    summary_font = F.sans_semibold(summary_font_size)
+    summary_lines = wrap_mixed(draw, re.sub(r'\s+', ' ', str(summary or '')).strip(),
+                               summary_font, F.cjk_regular(summary_font_size), 570, 2)
+    summary_top = title_top + len(title_lines) * line_height + 2
+    for index, line in enumerate(summary_lines):
+        draw_mixed_line_centered(draw, safe_center, summary_top + index * 20, line,
+                                 summary_font, F.cjk_regular(summary_font_size), SUBTLE)
+
+    # Small contained seal and source line, positioned inside Reddit's
+    # center-cropped square and safely below the descriptive copy.
+    tile_size = 30
     tile = Image.open(os.path.join(ROOT, 'assets', 'inline', 'gu-seal-guide-cover.png')).convert('RGBA')
     tile = tile.resize((tile_size, tile_size), Image.Resampling.LANCZOS)
-    art.paste(tile, (x0 + safe - tile_size - margin, y0 + safe - tile_size - margin), tile)
-    return bottom_fade(art, max_alpha=16).convert('RGB')
+    footer_text = 'BY ' + re.sub(r'\s+', ' ', str(author or 'The Omniarch')).strip().upper() + '  ·  REVERENDINSANITY.COM.NG'
+    footer_font = F.sans_bold(13)
+    footer_width = draw.textlength(footer_text, font=footer_font)
+    group_width = tile_size + 10 + footer_width
+    group_x = round(safe_center - group_width / 2)
+    footer_y = 588
+    card.paste(tile, (group_x, footer_y), tile)
+    draw.text((group_x + tile_size + 10, footer_y + 7), footer_text,
+              font=footer_font, fill=RED)
+    return card
 
 
 def main():
@@ -631,7 +681,13 @@ def main():
                 print('SKIPPED missing article cover', slug, image_path, file=sys.stderr)
                 continue
             try:
-                card = build_article_card(image_path)
+                card = build_article_card(
+                    image_path,
+                    article.get('title'),
+                    article.get('summary'),
+                    article.get('category'),
+                    article.get('author') or 'The Omniarch'
+                )
                 card.save(os.path.join(args.articles_out, 'article-' + slug + '.jpg'), quality=args.quality, optimize=True)
             except Exception as e:
                 print('FAILED article card', slug, e, file=sys.stderr)

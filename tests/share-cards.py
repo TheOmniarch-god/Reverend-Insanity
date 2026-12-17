@@ -62,18 +62,19 @@ portrait_path = ROOT / 'assets' / '.share-card-test-portrait.png'
 try:
     Image.new('RGB', (300, 400), (120, 150, 180)).save(portrait_path)
     portrait = share_cards.build_artwork_card(str(portrait_path), 'Unused', 'Unused', 'Unused')
-    article = share_cards.build_article_card(str(portrait_path))
+    article = share_cards.build_article_card(
+        str(portrait_path), 'A sample editorial headline',
+        'A short summary that tells readers what this article is about.',
+        'Fan Culture', 'The Omniarch')
 finally:
     portrait_path.unlink(missing_ok=True)
 assert portrait.size == (300, 400), portrait.size
-assert article.size == (300, 400), article.size
-# The article's source image remains the card; a small seal tile sits wholly
-# within the square-safe area, with the fade remaining restrained.
-seal_x, seal_y = 300 - 27 - 16, 50 + 300 - 27 - 16
-seal_pixel = article.getpixel((seal_x + 13, seal_y + 4))
-assert seal_pixel[0] > seal_pixel[1] * 1.4 and seal_pixel[0] > seal_pixel[2] * 1.4, seal_pixel
-article_top, article_bottom = article.getpixel((150, 20)), article.getpixel((150, 399))
-assert 3 <= article_top[0] - article_bottom[0] <= 28, (article_top, article_bottom)
+assert article.size == (1200, 630), article.size
+# The story title/summary are rendered into a Reddit-safe centered square,
+# with a small contained seal tile on the source line.
+seal_pixels = [article.getpixel((x, y)) for x in range(285, 915) for y in range(588, 618)]
+assert any(pixel[0] > pixel[1] * 1.4 and pixel[0] > pixel[2] * 1.4 for pixel in seal_pixels), 'contained red seal tile is visible'
+assert article.getpixel((600, 620)) != (0, 0, 0), 'card footer stays inside the canvas'
 
 html = (ROOT / 'index.html').read_text(encoding='utf-8')
 assert 'content="https://reverendinsanity.com.ng/assets/og-image.jpg"' in html
