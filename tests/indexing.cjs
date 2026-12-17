@@ -19,6 +19,12 @@ assert(liquor.querySelector('meta[property="og:image"]').content.includes('/asse
 const letter=doc('wiki/atoz/I/index.html');assert.equal(letter.querySelector('#wiki-title').textContent,'Articles beginning with I');assert(letter.querySelector('#wiki-article .index-list a'));assert(!letter.querySelector('#wiki-article a[href^="/wiki/account"]'));
 const hope=doc('wiki/hope-gu/index.html');assert(hope.querySelector('#wiki-article').textContent.includes('Ren Zu'));
 const news=doc('wiki/articles-apology-eight-honours/index.html');assert(news.querySelector('#wiki-article').textContent.includes('Hu Jintao'));
+const chairPost=doc('wiki/articles-legendary-chair-guy/index.html');
+assert(chairPost.querySelector('meta[property="og:image"]').content.includes('/assets/share/article-articles-legendary-chair-guy.jpg?v='));
+assert.equal(chairPost.querySelector('meta[property="og:image:width"]').content,'962');
+assert.equal(chairPost.querySelector('meta[property="og:image:height"]').content,'1600');
+assert.equal(chairPost.querySelector('meta[name="twitter:card"]').content,'summary_large_image');
+assert(fs.existsSync('dist/assets/share/article-articles-legendary-chair-guy.jpg'));
 const gallery=doc('wiki/gallery-file-hope-gu/index.html');assert(gallery.querySelector('meta[property="og:image"]').content.includes('/assets/share/'));
 assert(gallery.querySelector('meta[property="og:image"]').content.includes('?v='));
 assert.equal(gallery.querySelector('meta[property="og:image:width"]').content,'1600');

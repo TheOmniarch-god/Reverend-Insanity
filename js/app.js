@@ -471,17 +471,36 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var n=a.news; if(!n) return '';
     var dims=n.coverDimensions||[], imageSize=dims.length===2?' width="'+esc(dims[0])+'" height="'+esc(dims[1])+'"':'';
     var coverClass=n.coverLayout==='square'?' news-cover--square':'';
+    var plainBody=(n.body||[]).join(' ').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ');
+    var readMinutes=Math.max(1,Math.ceil(plainBody.trim().split(/\s+/).filter(Boolean).length/220));
+    var sectionCount=(n.body||[]).filter(function(part){return /<h[23](?:\s|>)/i.test(part);}).length;
+    var related=(n.related||[]).filter(function(slug){return A[slug];}).slice(0,3);
     return '<article class="news-article">'
-      +'<header class="news-article-head">'+newsTagChips(n.tags)
-      +(n.dek?'<p class="news-dek">'+esc(n.dek)+'</p>':'')+newsMetaHTML(n)+(n.spoiler?'<p class="news-spoiler">'+esc(n.spoiler)+'</p>':'')+'</header>'
+      +'<div class="news-reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>'
+      +'<header class="news-article-head"><div class="news-article-context"><a href="/wiki/articles/">Posts</a><span aria-hidden="true">/</span><span>'+esc(newsCategory(n))+'</span></div>'+newsTagChips(n.tags)
+      +(n.dek?'<p class="news-dek">'+esc(n.dek)+'</p>':'')+newsMetaHTML(n)
+      +'<div class="news-reading-stats"><span>'+readMinutes+' min read</span>'+(sectionCount?'<span>'+sectionCount+' sections</span>':'')+'<a href="#article-body">Start reading <span aria-hidden="true">↓</span></a></div>'
+      +(n.spoiler?'<p class="news-spoiler">'+esc(n.spoiler)+'</p>':'')+'</header>'
       +(n.cover?'<figure class="news-cover'+coverClass+'"><div class="news-cover-frame"><img src="'+esc(n.cover)+'"'+imageSize+' alt="'+esc(n.coverCaption||n.coverCredit||n.title)+'" loading="lazy" decoding="async"></div>'
         +(n.coverCaption?'<figcaption>'+esc(n.coverCaption)+'</figcaption>':'')
         +(n.coverCredit?'<small class="news-cover-credit">'+esc(n.coverCredit)+'</small>':'')+'</figure>':'')
-      +'<div class="news-body">'+(n.body||[]).join('')+'</div>'
+      +(n.excerpt?'<aside class="news-article-brief"><span>The short version</span><p>'+esc(n.excerpt)+'</p></aside>':'')
+      +'<div class="news-body" id="article-body">'+(n.body||[]).join('')+'</div>'
       +((n.sources&&n.sources.length)?'<section class="news-sources"><h2>Sources &amp; further reading</h2><ul>'+n.sources.map(function(s){return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+' ↗</a></li>';}).join('')+'</ul></section>':'')
-      +'<p class="news-back"><a href="/wiki/articles/">← Back to Posts</a></p>'
+      +(related.length?'<section class="news-related"><div><span>Keep exploring</span><h2>Follow the thread</h2></div><div class="news-related-links">'+related.map(function(slug){return '<a href="/wiki/'+esc(slug)+'/">'+esc(A[slug].t)+' <span aria-hidden="true">↗</span></a>';}).join('')+'</div></section>':'')
+      +'<div class="news-ending"><a class="news-back" href="/wiki/articles/">← All posts</a><a class="news-discuss" href="/wiki/discussion-center/?topic='+encodeURIComponent(n.title)+'">Discuss this article <span aria-hidden="true">→</span></a></div>'
       +'</article>';
   }
+  function updateNewsReadingProgress(){
+    var bar=document.querySelector('.news-reading-progress');if(!bar)return;
+    var article=bar.closest('.news-article'),rect=article.getBoundingClientRect();
+    var distance=Math.max(1,article.offsetHeight-window.innerHeight*.72);
+    var progress=Math.max(0,Math.min(100,Math.round((-rect.top)/distance*100)));
+    bar.setAttribute('aria-valuenow',String(progress));
+    bar.firstElementChild.style.width=progress+'%';
+  }
+  window.addEventListener('scroll',updateNewsReadingProgress,{passive:true});
+  window.addEventListener('resize',updateNewsReadingProgress);
   function authorArchiveHTML(writingId){
     var entries=[
   {
@@ -812,7 +831,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var intro=scope.querySelector('.news-article-head, .lead');
     if(intro){intro.id='article-overview';items.push({id:intro.id,label:'Overview',level:2});used[intro.id]=true;}
     Array.prototype.forEach.call(scope.querySelectorAll('h2,h3'),function(heading){
-      if(heading.closest('.live-community,.community-comments,.profile-panel,.news-back'))return;
+      if(heading.closest('.live-community,.community-comments,.profile-panel,.news-back,.news-sources,.news-related,.news-ending'))return;
       var label=heading.textContent.replace(/^[⌃⌄\s]+/,'').trim();if(!label)return;
       var base=heading.id||'section-'+label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(base==='section-')base='section';
       var id=base,i=2;while(used[id] || (document.getElementById(id) && document.getElementById(id)!==heading))id=base+'-'+i++;
@@ -1169,6 +1188,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
         wikiView.classList.toggle('is-news', !!routeArticle.news);
         wikiView.classList.toggle('is-information', (slug==='about' || slug==='privacy' || slug==='terms-of-service') && routeMode!=='talk');
         window.scrollTo(0,0);
+        updateNewsReadingProgress();
         if(location.hash.indexOf('#find=')===0){var needle='';try{needle=decodeURIComponent(location.hash.slice(6)).toLocaleLowerCase()}catch(e){}if(needle){var match=Array.prototype.find.call(articleEl.querySelectorAll('p,li,blockquote,dd,td'),function(el){return el.textContent.toLocaleLowerCase().indexOf(needle)!==-1});if(match){match.classList.add('search-passage');setTimeout(function(){if(match.isConnected)match.scrollIntoView({block:'center'});},0);}}}
         if(slug==='articles-using-the-encyclopaedia' && /^#help-(start|explore|quotes-gallery|community|tag-pages|contribute)$/.test(location.hash)){var helpTarget=document.getElementById(location.hash.slice(1));if(helpTarget)setTimeout(function(){if(helpTarget.isConnected)helpTarget.scrollIntoView({block:'start'});},0);}
         if(slug==='authors-archive' && /^#chapter-\d+$/.test(location.hash)){
