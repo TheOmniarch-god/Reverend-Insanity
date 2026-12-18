@@ -10,7 +10,7 @@ const authorsArchive=doc('wiki/authors-archive/index.html');
 assert(authorsArchive.querySelector('title').textContent.includes('Gu Zhen Ren Encyclopaedia'));
 assert(authorsArchive.querySelector('meta[property="og:title"]').content.includes('Gu Zhen Ren Encyclopaedia'));
 assert.match(authorsArchive.querySelector('meta[name="description"]').content,/source-aware archive/i);
-assert(authorsArchive.querySelector('#home-template').content.querySelector('#home-news-feed[data-nosnippet]'));
+assert(authorsArchive.querySelector('#home-template').content.querySelector('#main-view[data-nosnippet]'));
 assert(authorsArchive.querySelector('.footer-intro[data-nosnippet]'));
 assert(doc('chooser.html').querySelector('title').textContent.includes('Encyclopaedia'));
 const liquor=doc('wiki/liquor-worm/index.html');
@@ -55,6 +55,9 @@ assert(guidePost.querySelector('meta[property="og:description"]').content.includ
 assert(guidePost.querySelector('meta[name="twitter:image"]').content.includes('/assets/share/article-articles-using-the-encyclopaedia.jpg?v='));
 const gallery=doc('wiki/gallery-file-hope-gu/index.html');assert(gallery.querySelector('meta[property="og:image"]').content.includes('/assets/share/'));
 assert(gallery.querySelector('meta[property="og:image"]').content.includes('?v='));
+const noisyHashTitle=doc('wiki/gallery-file-art-1fb7ce3b2dc99e0d/index.html');
+assert(!/#{2,}/.test(noisyHashTitle.querySelector('title').textContent));
+assert(!/#{2,}/.test(noisyHashTitle.querySelector('meta[name="description"]').content));
 assert.equal(gallery.querySelector('meta[property="og:image:width"]').content,'1600');
 assert.equal(gallery.querySelector('meta[property="og:image:height"]').content,'900');
 assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>https://reverendinsanity.com.ng/wiki/liquor-worm/</loc>'));
