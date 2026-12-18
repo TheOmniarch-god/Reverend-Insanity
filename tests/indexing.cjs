@@ -55,6 +55,15 @@ assert(guidePost.querySelector('meta[property="og:description"]').content.includ
 assert(guidePost.querySelector('meta[name="twitter:image"]').content.includes('/assets/share/article-articles-using-the-encyclopaedia.jpg?v='));
 const gallery=doc('wiki/gallery-file-hope-gu/index.html');assert(gallery.querySelector('meta[property="og:image"]').content.includes('/assets/share/'));
 assert(gallery.querySelector('meta[property="og:image"]').content.includes('?v='));
+const nearDuplicate=doc('wiki/gallery-file-art-618b21bc5527a893/index.html');
+const duplicateCanonical='https://reverendinsanity.com.ng/wiki/gallery-file-art-e75556185314bd32/';
+assert.equal(nearDuplicate.querySelector('link[rel="canonical"]').href,duplicateCanonical);
+assert.equal(nearDuplicate.querySelector('meta[property="og:url"]').content,duplicateCanonical);
+const aliasDuplicate=doc('wiki/images-file-art-618b21bc5527a893/index.html');
+assert(aliasDuplicate.querySelector('meta[http-equiv="refresh"]').content.includes('/wiki/gallery-file-art-e75556185314bd32/'));
+const sitemapText=fs.readFileSync('dist/sitemap.xml','utf8');
+assert(sitemapText.includes('<loc>'+duplicateCanonical+'</loc>'));
+assert(!sitemapText.includes('<loc>https://reverendinsanity.com.ng/wiki/gallery-file-art-618b21bc5527a893/</loc>'));
 const noisyHashTitle=doc('wiki/gallery-file-art-1fb7ce3b2dc99e0d/index.html');
 assert(!/#{2,}/.test(noisyHashTitle.querySelector('title').textContent));
 assert(!/#{2,}/.test(noisyHashTitle.querySelector('meta[name="description"]').content));
