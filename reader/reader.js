@@ -50,6 +50,16 @@
   if(isPreface){$('chapter-number').hidden=true;$('chapter-label').textContent='AUTHOR’S PREFACE';$('bar-chapter').textContent='AUTHOR’S PREFACE';$('chapter-count').textContent='BEFORE CHAPTER 01';document.title='Author’s Preface: '+chapter.title+' · Reader';}
   else{$('chapter-number').textContent=pad(chapter.number);$('hero-chapter').textContent=words[index]||pad(chapter.number);$('bar-chapter').textContent='CHAPTER '+pad(chapter.number);$('chapter-count').textContent=pad(chapter.number)+' / '+pad(chapters.length);document.title='Chapter '+chapter.number+': '+chapter.title+' · Reader';}
   $('chapter-title').textContent=chapter.title;
+  $('reader-share').addEventListener('click',function(){
+    var status=$('reader-share-status'),canonical=document.querySelector('link[rel="canonical"]');
+    var url=canonical&&canonical.href?canonical.href:location.href;
+    var payload={title:document.title,text:(document.querySelector('meta[name="description"]')||{}).content||'Read Gu Zhen Ren in The Omniarch Reader.',url:url};
+    function copied(){status.textContent='Link copied.';}
+    function manual(){status.textContent='Copy the link from the dialog.';window.prompt('Copy this link:',url);}
+    function fallback(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(copied,manual);else manual();}
+    if(navigator.share)navigator.share(payload).then(function(){status.textContent='Link shared.';}).catch(function(error){if(error&&error.name==='AbortError')return;fallback();});
+    else fallback();
+  });
   var prose=$('chapter-prose');
   prose.replaceChildren(); // Replace the crawlable static text rather than duplicating it.
   chapter.paragraphs.forEach(function(p,i){var el=document.createElement('p');el.id='passage-'+(i+1);if(p.scene)el.classList.add('scene-break');if(p.poem)el.classList.add('prose-poem');el.innerHTML=p.html;prose.appendChild(el);});

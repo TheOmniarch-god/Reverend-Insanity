@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate Open Graph / social share cards for the site.
 
-Two things can be produced:
+Three kinds of share image can be produced:
 
 1. The single, site-wide default card (``--default-out``), used on the home
    page and pages without their own representative image. This is a small,
@@ -17,12 +17,12 @@ Two things can be produced:
    more image area while Open Graph metadata supplies the platform's own
    title/description/source row.
 
-Artwork and article previews are build output, never committed to the private
-repository. Mature-gated artwork intentionally gets no custom card here: the site's own
-mature gate keeps those thumbnails blurred until a visitor opts in per visit,
-and a statically cached, always-visible share-card image would defeat that
-on every platform that unfurls links. Pages for mature files keep the
-generic site default image instead; see export-pages.cjs.
+Artwork, article, encyclopedia and Reader preview cards are build output,
+not committed to the private repository. Mature-gated artwork intentionally gets
+no custom card here: the site's own mature gate keeps those thumbnails blurred
+until a visitor opts in per visit, and a statically cached, always-visible
+share-card image would defeat that on every platform that unfurls links. Pages
+for mature files keep the generic site default image instead; see export-pages.cjs.
 
 The static default card follows the site's red-theme appearance. Artwork cards
 stay image-only; editorial and wiki page cards carry a small set of story details
@@ -680,7 +680,7 @@ def main():
             slug = str(page.get('slug') or '')
             kind = str(page.get('kind') or '')
             image_rel = str(page.get('image') or '')
-            if (not re.fullmatch(r'[a-z0-9-]+', slug) or kind not in {'article', 'wiki'}
+            if (not re.fullmatch(r'[a-z0-9-]+', slug) or kind not in {'article', 'wiki', 'reader'}
                     or not image_rel.startswith('/assets/')):
                 print('SKIPPED invalid page card record', repr(page), file=sys.stderr)
                 continue

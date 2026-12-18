@@ -133,18 +133,20 @@ downloads are not exported.
 `scripts/build-share-cards.py` (Pillow) renders the Open Graph / `twitter:image`
 preview shown when a link to the site is shared:
 
-- The site-wide default (`assets/og-image.jpg`) is a 1200×630 image-led card for
-  the home page and non-artwork pages. It uses the site artwork, a subtle lower
-  fade and the Gu seal contained in its red tile. Regenerate and review it with:
+- The site-wide default (`assets/og-image.jpg`) remains the home-page and safe
+  fallback image. Regenerate and review it with:
   `python3 scripts/build-share-cards.py --default-out assets/og-image.jpg`.
-- Each published, non-mature artwork gets a preview of the artwork itself,
-  uncropped and kept at its original aspect ratio (scaled down only when its
-  longest edge exceeds 1600 pixels). A nearly imperceptible lower fade is shared
-  across these previews; page titles and descriptions remain in metadata. The
-  exporter records each generated JPEG's actual dimensions and appends a
-  content-hash query to its image URL so updated previews use a fresh URL.
-  Mature-gated artwork is skipped and keeps the generic default image instead:
-  a statically cached preview would bypass the site's mature gate.
+- Each published, non-mature artwork keeps its current artwork-only preview,
+  uncropped at its original aspect ratio (scaled down only when its longest edge
+  exceeds 1600 pixels). Mature-gated artwork keeps the safe fallback so a static
+  preview cannot bypass the site's mature gate.
+- Editorial posts, public encyclopedia pages and the Reader landing, preface and
+  clean chapter routes each get a square composed share image. It uses the
+  page's own art where available, otherwise a curated section image, plus the
+  page title, a short extract/summary, section label and site credit. Each route
+  also exports its own Open Graph and Twitter title, description, canonical URL,
+  image dimensions and alt text. The Reader's Share control uses the device's
+  native share sheet where available, with a copy-link fallback.
 
 Font files used only by this tool (never shipped to browsers) live under
 `scripts/assets/fonts/`: Cormorant Garamond, Poppins and Noto Sans SC, all

@@ -119,3 +119,8 @@ html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-c
 .reader-postscript summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.2rem;color:var(--accent);font:600 .8rem/1.5 Poppins,sans-serif}.reader-postscript summary::-webkit-details-marker{display:none}.reader-postscript summary::after{content:'+';font-size:1.2rem}.reader-postscript details[open] summary::after{content:'−'}.reader-postscript summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.postscript-content{padding:.2rem 1.2rem 1.3rem}
 
 .chapter-prose p.linked-passage{scroll-margin-block:30vh;background:color-mix(in srgb,var(--accent) 13%,transparent);outline:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:6px;padding:.15rem .3rem;margin-inline:-.3rem}
+
+.reader-share{display:inline-flex;align-items:center;gap:.45rem;min-height:36px;padding:.55rem .75rem;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:var(--paper);font:600 .7rem/1 Poppins,sans-serif;cursor:pointer}
+.reader-share svg{width:15px;height:15px;flex:none}.reader-share:hover{filter:brightness(1.08)}.reader-share:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
+.reader-share-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html[data-reader-theme="night"] .reader-share{color:#17120b}
