@@ -37,7 +37,7 @@ for record, artist, expected in cases:
     assert actual == expected, (record, artist, actual, expected)
 
 # Generic and artwork previews share the restrained, image-led treatment.
-from PIL import Image
+from PIL import Image, ImageDraw
 
 default = share_cards.build_default_card()
 assert default.size == (1200, 630)
@@ -75,6 +75,19 @@ assert article.size == (1200, 1200), article.size
 seal_pixels = [article.getpixel((x, y)) for x in range(285, 915) for y in range(1138, 1176)]
 assert any(pixel[0] > pixel[1] * 1.4 and pixel[0] > pixel[2] * 1.4 for pixel in seal_pixels), 'contained red seal tile is visible'
 assert article.getpixel((600, 620)) != (0, 0, 0), 'card footer stays inside the canvas'
+
+# Transparent Gu insignia assets must be composited onto the page-card paper,
+# not flattened to black around the glyph.
+logo_path = ROOT / 'assets' / '.share-card-test-transparent-logo.png'
+try:
+    logo = Image.new('RGBA', (120, 120), (0, 0, 0, 0))
+    ImageDraw.Draw(logo).ellipse((10, 10, 110, 110), fill=(142, 38, 34, 255))
+    logo.save(logo_path)
+    logo_card = share_cards.build_page_card(
+        str(logo_path), 'Reader', 'A reading space.', 'THE READER')
+finally:
+    logo_path.unlink(missing_ok=True)
+assert min(logo_card.getpixel((246, 26))) > 220, 'transparent corners composite to paper, not black'
 
 html = (ROOT / 'index.html').read_text(encoding='utf-8')
 assert 'content="https://reverendinsanity.com.ng/assets/og-image.jpg"' in html
