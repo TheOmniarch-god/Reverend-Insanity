@@ -16,6 +16,14 @@ function open(query, saved){
 const library=open('');
 assert.equal(library.document.getElementById('reader-library').hidden,false,'reader root opens the volume library');
 assert.equal(library.document.getElementById('reader-comments').dataset.wikiSlug,'');
+assert(library.document.querySelector('#reader-share[aria-label="Share this Reader page"]'),'reader library has an accessible share control');
+let readerSharePayload=null;
+Object.defineProperty(library.navigator,'share',{value:payload=>{readerSharePayload=payload;return Promise.resolve();}});
+library.document.getElementById('reader-share').click();
+assert.equal(readerSharePayload.url,'https://reverendinsanity.com.ng/reader/','reader share sends the canonical library URL');
+assert.equal(readerSharePayload.title,'Reader · Gu Zhen Ren Encyclopaedia');
+assert(open('chapter-12/').document.querySelector('#reader-share'),'chapter pages keep the share control');
+assert(open('preface/').document.querySelector('#reader-share'),'preface keeps the share control');
 assert.equal(open('chapter-12/').document.getElementById('reader-comments').dataset.wikiSlug,'chapter-12');
 assert.equal(open('preface/').document.getElementById('reader-comments').dataset.wikiSlug,'authors-preface');
 assert(library.document.querySelector('.book-cover img[src="/assets/inline/ri-cover.jpg"]'),'reader presents book cover');

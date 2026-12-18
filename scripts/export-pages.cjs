@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Export only public website assets. No network access required. The one
 // external dependency is Pillow, used by scripts/build-share-cards.py to
-// render per-artwork Open Graph share cards; see that script and DEPLOY.md.
+// render artwork, encyclopedia, editorial and Reader share cards; see DEPLOY.md.
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -26,6 +26,8 @@ for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
 vm.runInContext(fs.readFileSync(path.join(root, 'js/gallery-data.js'), 'utf8'), context, {timeout: 1000});
 vm.runInContext(fs.readFileSync(path.join(root, 'js/news-data.js'), 'utf8'), context, {timeout: 1000});
 vm.runInContext(fs.readFileSync(path.join(root, 'js/donghua-data.js'), 'utf8'), context, {timeout: 1000});
+vm.runInContext(fs.readFileSync(path.join(root, 'reader/chapters.js'), 'utf8'), context, {timeout: 1000});
+vm.runInContext(fs.readFileSync(path.join(root, 'reader/preface.js'), 'utf8'), context, {timeout: 1000});
 // Reuse the exact browser renderers for public information and directory pages.
 // Stop before DOM-dependent route mounting; failures are fatal rather than
 // silently publishing abbreviated or stale search content.
@@ -160,10 +162,11 @@ function metaShell(slug, override, ogImage) {
     .replace(/(<meta property="og:description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
     .replace(/(<meta property="og:url" content=")[^"]*(")/i, (m, p, s) => p + url + s)
     .replace(/<\/head>/i, '<link rel="canonical" href="' + url + '"></head>');
+  shell = shell.replace(/<\/head>/i, '<meta name="twitter:title" content="' + shareTitle + '"><meta name="twitter:description" content="' + desc + '"></head>');
   shell = routeContent(shell, a, override, slug);
-  // Artwork pages and editorial post pages get image-led share cards (built by
-  // scripts/build-share-cards.py) instead of the generic site image. Mature
-  // artwork never gets one: see that script for why.
+  // Artwork pages retain their existing image previews. Editorial posts and
+  // every public encyclopedia route receive their own composed page card;
+  // mature artwork remains on its existing safe fallback.
   if (ogImage) {
     shell = shell
       .replace(/(<meta property="og:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage.url + s)
@@ -221,23 +224,99 @@ const newsShareManifest = (context.window.OMNIARCH_NEWS || [])
     category: cleanCardText(article.category || (article.tags || [])[0] || 'Article'),
     byline: cleanCardText('BY ' + (article.author || 'The Omniarch'))
   }));
-// Encyclopedia entries with their own relevant artwork also need purpose-made
-// previews. This includes location pages such as Qing Mao Mountain, rather than
-// falling back to the site's generic brand card just because they are not news.
+// Every public encyclopedia route gets its own composed card. Prefer the
+// page's actual artwork; when none exists, use a curated section image, then
+// put that page's own title and summary into the design rather than sharing the
+// same generic site card for unrelated entries.
+const wikiFallbackByKind = {
+  Work: '/assets/inline/ri-cover.jpg',
+  Volume: '/assets/inline/tile-volume-1.webp',
+  Author: '/assets/inline/gu-zhen-ren-portrait-4k.webp',
+  'Front matter': '/assets/inline/tile-authors-preface.webp',
+  Information: '/assets/inline/site-guide-homepage.webp'
+};
+const wikiFallbackByIndex = {
+  'art-library': '/assets/inline/tile-gu.webp',
+  'author-archive': '/assets/inline/tile-authors-preface.webp',
+  'author-writing': '/assets/inline/tile-authors-preface.webp',
+  'community-profile': '/assets/inline/tile-community.webp',
+  'discussion-center': '/assets/inline/tile-community.webp',
+  'donghua-videos': '/assets/inline/tile-adaptations.webp',
+  'news-portal': '/assets/inline/omniarch-article.webp',
+  'quote-volume': '/assets/inline/art-ren-zu.webp',
+  'site-menu': '/assets/inline/site-guide-homepage.webp'
+};
+function wikiCardImage(slug, article) {
+  const localImage = image => image && image.startsWith('/assets/')
+    && fs.existsSync(path.join(root, image.slice(1))) ? image : null;
+  const existing = localImage(article.img);
+  if (existing) return existing;
+  const byKind = localImage(wikiFallbackByKind[article.k]);
+  if (byKind) return byKind;
+  const indexed = localImage(wikiFallbackByIndex[article.index]);
+  if (indexed) return indexed;
+  const topic = (slug + ' ' + (article.t || '') + ' ' + (article.k || '')).toLowerCase();
+  const rules = [
+    [/author|preface/, '/assets/inline/tile-authors-preface.webp'],
+    [/character|fang-yuan|fang-zheng|person/, '/assets/inline/tile-characters.webp'],
+    [/location|village|mountain|region|place/, '/assets/inline/qing-mao-mountain.webp'],
+    [/ren-zu|myth|legend|poem|quote/, '/assets/inline/art-ren-zu.webp'],
+    [/clan|faction|sect|righteous-path|demonic-path/, '/assets/inline/tile-clans.webp'],
+    [/chapter|volume|preface|story/, '/assets/inline/tile-volume-1.webp'],
+    [/cultivation|aperture|primeval|aptitude/, '/assets/inline/tile-cultivation.webp'],
+    [/\bgu\b|worm|refinement/, '/assets/inline/tile-gu.webp'],
+    [/community|discussion|reddit|video|adaptation/, '/assets/inline/tile-community.webp'],
+    [/glossary|concept|creature|beast|plant|wine|material|treasure|property|category|index/, '/assets/inline/tile-glossary.webp']
+  ];
+  for (const [pattern, image] of rules) {
+    if (pattern.test(topic) && localImage(image)) return image;
+  }
+  return '/assets/og-image.jpg';
+}
 const wikiShareManifest = Object.entries(articles)
-  .filter(([slug, article]) => !privateUtility(slug) && !article.news
-    && !['Category', 'Chapter'].includes(article.k)
-    && article.img && article.img.startsWith('/assets/'))
+  .filter(([slug, article]) => !privateUtility(slug) && !/^gallery(?:-|$)/.test(slug)
+    && !article.news && article.k !== 'Post' && article.index !== 'art-library')
   .map(([slug, article]) => ({
     kind: 'wiki',
     slug,
-    image: article.img,
+    image: wikiCardImage(slug, article),
     title: cleanCardText(article.t || slug),
     summary: cleanCardText((article.b || [])[0] || article.d || article.t || slug),
-    category: cleanCardText(article.k || 'Encyclopedia'),
+    category: cleanCardText(article.k || article.index || 'Encyclopedia'),
     byline: 'GU ZHEN REN ENCYCLOPAEDIA'
   }));
-const pageShareManifest = newsShareManifest.concat(wikiShareManifest);
+function readerExcerpt(entry) {
+  return cleanCardText((entry.paragraphs || []).slice(0, 2).map(p => p.html).join(' '));
+}
+const readerData = context.window.READER_DATA;
+const readerPreface = context.window.READER_PREFACE;
+if (!readerData || !Array.isArray(readerData.chapters) || !readerPreface) {
+  throw new Error('Reader data did not load; share cards cannot be complete.');
+}
+const readerShareManifest = [
+  {
+    kind: 'reader', slug: 'index', image: '/assets/inline/ri-cover.jpg',
+    title: 'Read Gu Zhen Ren',
+    summary: 'Enter the Reader for the author’s preface and the available chapters of Reverend Insanity, translated by The Omniarch.',
+    category: 'THE READER', byline: 'THE OMNIARCH TRANSLATION'
+  },
+  {
+    kind: 'reader', slug: 'preface', image: '/assets/inline/tile-authors-preface.webp',
+    title: 'Author’s Preface: ' + cleanCardText(readerPreface.title),
+    summary: readerExcerpt(readerPreface),
+    category: 'BEFORE CHAPTER 01', byline: 'GU ZHEN REN · TRANSLATED BY THE OMNIARCH'
+  },
+  ...readerData.chapters.map(chapter => ({
+    kind: 'reader',
+    slug: 'chapter-' + chapter.number,
+    image: '/assets/inline/tile-volume-1.webp',
+    title: 'Chapter ' + chapter.number + ': ' + cleanCardText(chapter.title),
+    summary: readerExcerpt(chapter),
+    category: 'CHAPTER ' + String(chapter.number).padStart(2, '0') + ' · VOLUME ONE',
+    byline: 'GU ZHEN REN · TRANSLATED BY THE OMNIARCH'
+  }))
+];
+const pageShareManifest = newsShareManifest.concat(wikiShareManifest, readerShareManifest);
 if (pageShareManifest.length) {
   const manifestPath = path.join(out, '.page-share-manifest.json');
   fs.writeFileSync(manifestPath, JSON.stringify(pageShareManifest));
@@ -289,9 +368,10 @@ function newsOgImage(slug) {
   return newsShareInfo.get(slug);
 }
 const wikiShareInfo = new Map();
+const wikiShareSlugs = new Set(wikiShareManifest.map(page => page.slug));
 function wikiOgImage(slug) {
   const article = articles[slug];
-  if (!article || !article.img || !article.img.startsWith('/assets/')) return null;
+  if (!article || !wikiShareSlugs.has(slug)) return null;
   const cardPath = path.join(shareCardDir, 'wiki-' + slug + '.jpg');
   if (!fs.existsSync(cardPath)) return null;
   if (!wikiShareInfo.has(slug)) {
@@ -300,10 +380,28 @@ function wikiOgImage(slug) {
       url: SITE + '/assets/share/wiki-' + slug + '.jpg?v=' + fileVersion(cardPath),
       width: size.width,
       height: size.height,
-      alt: (article.t || slug) + ': encyclopedia artwork, page title, summary and site credit.'
+      alt: (article.t || slug) + ': encyclopedia page card with its section, summary and site credit.'
     });
   }
   return wikiShareInfo.get(slug);
+}
+const readerShareInfo = new Map();
+const readerShareBySlug = new Map(readerShareManifest.map(page => [page.slug, page]));
+function readerOgImage(slug) {
+  const page = readerShareBySlug.get(slug);
+  if (!page) return null;
+  const cardPath = path.join(shareCardDir, 'reader-' + slug + '.jpg');
+  if (!fs.existsSync(cardPath)) return null;
+  if (!readerShareInfo.has(slug)) {
+    const size = jpegDimensions(cardPath);
+    readerShareInfo.set(slug, {
+      url: SITE + '/assets/share/reader-' + slug + '.jpg?v=' + fileVersion(cardPath),
+      width: size.width,
+      height: size.height,
+      alt: page.title + ': Reader card with chapter details and translation credit.'
+    });
+  }
+  return readerShareInfo.get(slug);
 }
 // Counts for the pages that explain why a collection is not on the site yet.
 const queue = JSON.parse(fs.readFileSync(path.join(root,
@@ -429,10 +527,36 @@ fs.writeFileSync(readerIndex, versionedShell(fs.readFileSync(readerIndex, 'utf8'
   (_, rel) => '/' + rel + '?v=' + contentVersion(rel)));
 // Static hosts need a real document for every shareable, clean reader URL.
 // Keep the query-string entry point working for existing links.
-vm.runInContext(fs.readFileSync(path.join(root, 'reader/chapters.js'), 'utf8'), context, {timeout: 1000});
-vm.runInContext(fs.readFileSync(path.join(root, 'reader/preface.js'), 'utf8'), context, {timeout: 1000});
 const readerLinks = context.window.READER_DATA.chapters.map(c => '<a class="library-chapter" href="/reader/chapter-' + c.number + '/"><span>' + String(c.number).padStart(2, '0') + '</span><strong>' + esc(c.title) + '</strong><span aria-hidden="true">↗</span></a>').join('');
-const readerBase = fs.readFileSync(readerIndex, 'utf8').replace('<div class="library-chapter-list" id="library-chapter-list"></div>', '<div class="library-chapter-list" id="library-chapter-list">' + readerLinks + '</div>');
+function readerMetaShell(shell, title, url, description, ogImage, type) {
+  if (!ogImage) throw new Error('Missing generated Reader share image for ' + url);
+  const replacements = [
+    [/<title>[\s\S]*?<\/title>/i, '<title>' + esc(title) + '</title>'],
+    [/(<link rel="canonical" href=")[^"]*(")/i, (m, a, b) => a + esc(url) + b],
+    [/(<meta name="description" content=")[^"]*(")/i, (m, a, b) => a + esc(description) + b],
+    [/(<meta property="og:type" content=")[^"]*(")/i, (m, a, b) => a + (type || 'article') + b],
+    [/(<meta property="og:title" content=")[^"]*(")/i, (m, a, b) => a + esc(title) + b],
+    [/(<meta property="og:description" content=")[^"]*(")/i, (m, a, b) => a + esc(description) + b],
+    [/(<meta property="og:url" content=")[^"]*(")/i, (m, a, b) => a + esc(url) + b],
+    [/(<meta property="og:image" content=")[^"]*(")/i, (m, a, b) => a + esc(ogImage.url) + b],
+    [/(<meta property="og:image:width" content=")[^"]*(")/i, (m, a, b) => a + ogImage.width + b],
+    [/(<meta property="og:image:height" content=")[^"]*(")/i, (m, a, b) => a + ogImage.height + b],
+    [/(<meta property="og:image:alt" content=")[^"]*(")/i, (m, a, b) => a + esc(ogImage.alt) + b],
+    [/(<meta name="twitter:card" content=")[^"]*(")/i, (m, a, b) => a + 'summary_large_image' + b],
+    [/(<meta name="twitter:title" content=")[^"]*(")/i, (m, a, b) => a + esc(title) + b],
+    [/(<meta name="twitter:description" content=")[^"]*(")/i, (m, a, b) => a + esc(description) + b],
+    [/(<meta name="twitter:image" content=")[^"]*(")/i, (m, a, b) => a + esc(ogImage.url) + b]
+  ];
+  for (const [pattern, replacement] of replacements) {
+    if (!pattern.test(shell)) throw new Error('Reader metadata shell missing ' + pattern);
+    shell = shell.replace(pattern, replacement);
+  }
+  return shell;
+}
+let readerBase = fs.readFileSync(readerIndex, 'utf8').replace('<div class="library-chapter-list" id="library-chapter-list"></div>', '<div class="library-chapter-list" id="library-chapter-list">' + readerLinks + '</div>');
+const readerIndexPage = readerShareBySlug.get('index');
+readerBase = readerMetaShell(readerBase, 'Reader · Gu Zhen Ren Encyclopaedia', SITE + '/reader/',
+  searchDescription(readerIndexPage.summary), readerOgImage('index'), 'website');
 fs.writeFileSync(readerIndex, readerBase);
 function readerTextShell(entry, title, url, description, preface) {
   const chapters = context.window.READER_DATA.chapters;
@@ -440,10 +564,7 @@ function readerTextShell(entry, title, url, description, preface) {
   const previous = preface ? '/reader/' : index === 0 ? '/reader/preface/' : '/reader/chapter-' + chapters[index - 1].number + '/';
   const next = preface ? '/reader/chapter-' + chapters[0].number + '/' : chapters[index + 1] ? '/reader/chapter-' + chapters[index + 1].number + '/' : '/reader/';
   const paragraphs = entry.paragraphs.map((p, i) => '<p id="passage-' + (i+1) + '"' + (p.scene || p.poem ? ' class="' + [p.scene ? 'scene-break' : '', p.poem ? 'prose-poem' : ''].filter(Boolean).join(' ') + '"' : '') + '>' + p.html + '</p>').join('');
-  return readerBase
-    .replace('<title>Reader · Gu Zhen Ren Encyclopaedia</title>', '<title>' + esc(title) + '</title>')
-    .replace('href="https://reverendinsanity.com.ng/reader/"', 'href="' + esc(url) + '"')
-    .replace(/(<meta name="description" content=")[^"]*(")/, (m,a,b) => a + esc(description) + b)
+  let shell = readerBase
     .replace('<div class="library" id="reader-library">', '<div class="library" id="reader-library" hidden>')
     .replace('<div class="reader-layout" id="chapter-layout" hidden>', '<div class="reader-layout" id="chapter-layout">')
     .replace('<h1 id="chapter-title">Though the Flesh Perish, the Demonic Heart Knows No Regret</h1>', '<h1 id="chapter-title">' + esc(entry.title) + '</h1>')
@@ -456,6 +577,10 @@ function readerTextShell(entry, title, url, description, preface) {
     .replace('id="wiki-guide" href="/wiki/chapter-1/"', 'id="wiki-guide" href="/wiki/' + (preface ? 'authors-preface' : 'chapter-' + entry.number) + '/"')
     .replaceAll('https://ri.theomniarch.com.ng/chapter-1"', 'https://ri.theomniarch.com.ng/' + (preface ? 'preface' : 'chapter-' + entry.number) + '"')
     .replace('<article id="chapter-prose" class="chapter-prose" aria-live="polite"></article>', '<article id="chapter-prose" class="chapter-prose" aria-live="polite">' + paragraphs + '</article>');
+  const readerSlug = preface ? 'preface' : 'chapter-' + entry.number;
+  const readerRecord = readerShareBySlug.get(readerSlug);
+  const shareDescription = searchDescription(readerRecord.summary || description);
+  return readerMetaShell(shell, title, url, shareDescription, readerOgImage(readerSlug), 'article');
 }
 for (const chapter of context.window.READER_DATA.chapters) {
   if (!Number.isSafeInteger(chapter.number) || chapter.number < 1) throw new Error('Invalid reader chapter number');

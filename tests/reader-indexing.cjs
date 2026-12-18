@@ -8,6 +8,16 @@ for(const route of routes){
   const dom=new JSDOM(html,{url:'https://reverendinsanity.com.ng/'+route,runScripts:'outside-only'}),w=dom.window,doc=w.document;
   assert(!doc.querySelector('meta[name="robots"][content*="noindex"]'),route);
   assert.equal(doc.querySelector('link[rel="canonical"]').href,'https://reverendinsanity.com.ng/'+route);
+  const readerSlug=route==='reader/'?'index':route==='reader/preface/'?'preface':route.match(/chapter-\d+/)[0];
+  const image=doc.querySelector('meta[property="og:image"]');
+  assert(image.content.includes('/assets/share/reader-'+readerSlug+'.jpg?v='),route+' has its own share image');
+  assert.equal(doc.querySelector('meta[name="twitter:image"]').content,image.content,route+' keeps OG and Twitter images in sync');
+  assert.equal(doc.querySelector('meta[name="twitter:card"]').content,'summary_large_image');
+  assert.equal(doc.querySelector('meta[property="og:image:width"]').content,'1200');
+  assert.equal(doc.querySelector('meta[property="og:image:height"]').content,'1200');
+  assert.equal(doc.querySelector('meta[property="og:url"]').content,'https://reverendinsanity.com.ng/'+route);
+  assert(fs.existsSync('dist/assets/share/reader-'+readerSlug+'.jpg'));
+  assert(doc.querySelector('#reader-share'),route+' has an in-reader share control');
   if(route==='reader/')assert.equal(doc.querySelectorAll('#library-chapter-list a').length,13);
   else {assert(doc.querySelectorAll('#chapter-prose p').length>10,route);assert(!doc.querySelector('#chapter-layout').hidden,route);}
   const before=[...doc.querySelectorAll('#chapter-prose p')].map(p=>[p.id,p.textContent,p.className]);

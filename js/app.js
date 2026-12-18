@@ -1063,12 +1063,19 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('resize',requestInformationNavigation,{passive:true});
   window.addEventListener('route',requestInformationNavigation);
 
-  // Report success only after the clipboard operation succeeds; offer a manual fallback.
+  // Prefer the device's native share sheet; keep copy-link and manual fallback
+  // for browsers without it, and do nothing if the visitor dismisses sharing.
   function shareLink(url,label,status){
-    var text=label && label.textContent;
-    function success(){if(status) status.textContent='Link copied.';if(label){label.textContent='Copied';setTimeout(function(){label.textContent=text;},1800);}}
-    function fallback(){if(status)status.textContent='Copy the link from the dialog.';window.prompt('Copy this link:',url);}
-    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(success,fallback);else fallback();
+    var original=label && label.textContent;
+    function done(message,labelText){if(status)status.textContent=message;if(label){label.textContent=labelText;setTimeout(function(){label.textContent=original;},1800);}}
+    function fallback(){
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){done('Link copied.','Copied');},manual);
+      else manual();
+    }
+    function manual(){if(status)status.textContent='Copy the link from the dialog.';window.prompt('Copy this link:',url);}
+    if(navigator.share){
+      navigator.share({title:document.title,url:url}).then(function(){done('Link shared.','Shared');}).catch(function(error){if(error&&error.name==='AbortError')return;fallback();});
+    }else fallback();
   }
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-share-page],[data-share-url]');if(!b)return;
@@ -1152,6 +1159,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var m=document.querySelector('meta[name="description"]'); if(m&&d) m.setAttribute('content',d);
     var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',t);
     var ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc&&d)ogDesc.setAttribute('content',d);
+    var twitterTitle=document.querySelector('meta[name="twitter:title"]');if(twitterTitle)twitterTitle.setAttribute('content',t);
+    var twitterDesc=document.querySelector('meta[name="twitter:description"]');if(twitterDesc&&d)twitterDesc.setAttribute('content',d);
     var ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.setAttribute('content','https://reverendinsanity.com.ng/wiki/'+slug+'/');
     var c=document.querySelector('link[rel="canonical"]');
     if(!c){ c=document.createElement('link'); c.setAttribute('rel','canonical'); document.head.appendChild(c); }
