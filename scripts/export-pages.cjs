@@ -157,12 +157,19 @@ function searchDescription(value) {
   return text.slice(0, cut > 0 ? cut : 152).trimEnd() + '…';
 }
 function privateUtility(slug) { return slug === 'signup' || slug === 'account' || /^account-(notifications|sandbox|watchlist|contributions|edit)$/.test(slug); }
+// These two catalogue records are different source files of the same picture.
+// Keep both in the visible archive, but let Google consolidate their duplicate
+// page content onto the page it already selected as canonical.
+const canonicalPageAliases = new Map([
+  ['gallery-file-art-618b21bc5527a893', 'gallery-file-art-e75556185314bd32']
+]);
+function canonicalPageSlug(slug) { return canonicalPageAliases.get(slug) || slug; }
 function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
   const title = esc(cleanMetaText(override ? override.t + ' | ' + BASE_TITLE : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug) + (a.index === 'art-library' && !slug.startsWith('gallery-file-') ? ' · Gallery' : '')) + ' | ' + BASE_TITLE));
   const shareTitle = a.news ? esc(cleanMetaText(a.news.title)) : title;
   const desc = esc(searchDescription((override && override.d) || (a.news && (a.news.dek || a.news.excerpt)) || (a.index === 'author-writing' ? a.t + ': an author writing attributed to Gu Zhen Ren, with Chinese text and English translation.' : privateUtility(slug) ? a.t + ' on the Gu Zhen Ren Encyclopaedia.' : (a.b && a.b[0])) || (a.t || slug)));
-  const url = SITE + '/wiki/' + (override ? override.slug : slug) + '/';
+  const url = SITE + '/wiki/' + canonicalPageSlug(override ? override.slug : slug) + '/';
   let shell = versionDefaultOgImage(versionedShell(html))
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
     .replace(/(<meta name="description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
@@ -647,7 +654,7 @@ for (const slug of Object.keys(articles)) {
     fs.writeFileSync(file, text);
     pendingPages.push(slug);
   }
-  written.add(slug);
+  if (canonicalPageSlug(slug) === slug) written.add(slug);
 }
 // The former help page is a compatibility redirect, not a second indexed guide.
 {
@@ -668,7 +675,7 @@ let aliases = 0;
 for (const slug of Object.keys(articles)) {
   if (slug !== 'gallery' && !slug.startsWith('gallery-')) continue;
   const oldSlug = slug.replace(/^gallery/, 'images');
-  const target = '/wiki/' + slug + '/';
+  const target = '/wiki/' + canonicalPageSlug(slug) + '/';
   const alias = path.join(out, 'wiki', decodeURIComponent(oldSlug), 'index.html');
   fs.mkdirSync(path.dirname(alias), {recursive: true});
   fs.writeFileSync(alias, '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
