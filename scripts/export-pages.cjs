@@ -295,7 +295,7 @@ if (!readerData || !Array.isArray(readerData.chapters) || !readerPreface) {
 }
 const readerShareManifest = [
   {
-    kind: 'reader', slug: 'index', image: '/assets/inline/ri-cover.jpg',
+    kind: 'reader', slug: 'index', image: '/assets/inline/gu-seal-icon.png',
     title: 'Read Gu Zhen Ren',
     summary: 'Enter the Reader for the author’s preface and the available chapters of Reverend Insanity, translated by The Omniarch.',
     category: 'THE READER', byline: 'THE OMNIARCH TRANSLATION'
@@ -403,7 +403,9 @@ function readerOgImage(slug) {
       url: SITE + '/assets/share/reader-' + slug + '.jpg?v=' + fileVersion(cardPath),
       width: size.width,
       height: size.height,
-      alt: page.title + ': Reader card with chapter details and translation credit.'
+      alt: slug === 'index'
+        ? 'Gu insignia on the Reader share card.'
+        : page.title + ': Reader card with chapter details and translation credit.'
     });
   }
   return readerShareInfo.get(slug);

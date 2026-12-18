@@ -543,7 +543,14 @@ def build_page_card(image_path, title, summary, category, byline='BY THE OMNIARC
     fills the wide canvas. The headline and label sit in the centered
     square-safe area so Reddit's feed thumbnail crop still carries the story.
     """
-    art = fit_max_dimension(Image.open(image_path).convert('RGB'))
+    source = Image.open(image_path)
+    if source.mode in ('RGBA', 'LA') or 'transparency' in source.info:
+        rgba = source.convert('RGBA')
+        background = Image.new('RGBA', rgba.size, CREAM + (255,))
+        background.alpha_composite(rgba)
+        art = fit_max_dimension(background.convert('RGB'))
+    else:
+        art = fit_max_dimension(source.convert('RGB'))
     card_h = 1200
     art_h = 760
     card = Image.new('RGB', (CARD_W, card_h), CREAM)

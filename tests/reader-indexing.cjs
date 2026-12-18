@@ -16,6 +16,7 @@ for(const route of routes){
   assert.equal(doc.querySelector('meta[property="og:image:width"]').content,'1200');
   assert.equal(doc.querySelector('meta[property="og:image:height"]').content,'1200');
   assert.equal(doc.querySelector('meta[property="og:url"]').content,'https://reverendinsanity.com.ng/'+route);
+  if(route==='reader/')assert.match(doc.querySelector('meta[property="og:image:alt"]').content,/Gu insignia/);
   assert(fs.existsSync('dist/assets/share/reader-'+readerSlug+'.jpg'));
   assert(doc.querySelector('#reader-share'),route+' has an in-reader share control');
   if(route==='reader/')assert.equal(doc.querySelectorAll('#library-chapter-list a').length,13);
