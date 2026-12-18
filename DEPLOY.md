@@ -145,8 +145,10 @@ preview shown when a link to the site is shared:
   page's own art where available, otherwise a curated section image, plus the
   page title, a short extract/summary, section label and site credit. Each route
   also exports its own Open Graph and Twitter title, description, canonical URL,
-  image dimensions and alt text. The Reader's Share control uses the device's
-  native share sheet where available, with a copy-link fallback.
+  image dimensions and alt text. Chapter numbers are omitted from Reader card
+  artwork while remaining in each page's route metadata. The Reader's Share
+  control uses the device's native share sheet where available, with a copy-link
+  fallback.
 
 Font files used only by this tool (never shipped to browsers) live under
 `scripts/assets/fonts/`: Cormorant Garamond, Poppins and Noto Sans SC, all

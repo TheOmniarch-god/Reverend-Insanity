@@ -304,18 +304,23 @@ const readerShareManifest = [
     kind: 'reader', slug: 'preface', image: '/assets/inline/tile-authors-preface.webp',
     title: 'Author’s Preface: ' + cleanCardText(readerPreface.title),
     summary: readerExcerpt(readerPreface),
-    category: 'BEFORE CHAPTER 01', byline: 'GU ZHEN REN · TRANSLATED BY THE OMNIARCH'
+    category: 'THE PREFACE', byline: 'GU ZHEN REN · TRANSLATED BY THE OMNIARCH'
   },
   ...readerData.chapters.map(chapter => ({
     kind: 'reader',
     slug: 'chapter-' + chapter.number,
     image: '/assets/inline/tile-volume-1.webp',
-    title: 'Chapter ' + chapter.number + ': ' + cleanCardText(chapter.title),
+    title: cleanCardText(chapter.title),
     summary: readerExcerpt(chapter),
-    category: 'CHAPTER ' + String(chapter.number).padStart(2, '0') + ' · VOLUME ONE',
+    category: 'THE READER · VOLUME ONE',
     byline: 'GU ZHEN REN · TRANSLATED BY THE OMNIARCH'
   }))
 ];
+for (const page of readerShareManifest.filter(entry => /^chapter-/.test(entry.slug))) {
+  if (/\bchapter\s*\d+\b/i.test(page.title + ' ' + page.category)) {
+    throw new Error('Reader share card typography must omit chapter numbers: ' + page.slug);
+  }
+}
 const pageShareManifest = newsShareManifest.concat(wikiShareManifest, readerShareManifest);
 if (pageShareManifest.length) {
   const manifestPath = path.join(out, '.page-share-manifest.json');
