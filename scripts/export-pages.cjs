@@ -123,7 +123,7 @@ function staticArticle(a, override, slug) {
   return paragraphs + sections + (links ? '<h2>Related pages</h2><ul>' + links + '</ul>' : '');
 }
 function routeContent(shell, a, override, slug) {
-  const start = '<div class="page" id="main-view">';
+  const start = '<div class="page" id="main-view" data-nosnippet>';
   const end = '<!-- ================================================= ARTICLE VIEW ================================================= -->';
   if (!shell.includes(start) || !shell.includes(end)) throw new Error('Home shell boundaries changed');
   // Templates are inert to crawlers and no-JS visitors; restore the real home
@@ -140,8 +140,16 @@ function routeContent(shell, a, override, slug) {
 // generated pages shipped the hub's title and no canonical at all, so search
 // engines saw thousands of identical documents and shared pages unfurled with
 // the wrong name. The client router still overwrites these on navigation.
+function cleanMetaText(value) {
+  return String(value || '').replace(/<[^>]*>/g, ' ')
+    .replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, '$2')
+    .replace(/\[\[([a-z0-9-]+)\]\]/g, '$1')
+    .replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#39;/gi, "'")
+    .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&nbsp;/gi, ' ')
+    .replace(/#{2,}/g, ' ').replace(/\s+/g, ' ').trim();
+}
 function searchDescription(value) {
-  const text = plainText(value).replace(/\s+/g, ' ').trim();
+  const text = cleanMetaText(value);
   if (text.length <= 155) return text;
   const sentence = text.lastIndexOf('. ', 155);
   if (sentence >= 70) return text.slice(0, sentence + 1);
@@ -151,8 +159,8 @@ function searchDescription(value) {
 function privateUtility(slug) { return slug === 'signup' || slug === 'account' || /^account-(notifications|sandbox|watchlist|contributions|edit)$/.test(slug); }
 function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
-  const title = esc(override ? override.t + ' | ' + BASE_TITLE : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug) + (a.index === 'art-library' && !slug.startsWith('gallery-file-') ? ' · Gallery' : '')) + ' | ' + BASE_TITLE);
-  const shareTitle = a.news ? esc(a.news.title) : title;
+  const title = esc(cleanMetaText(override ? override.t + ' | ' + BASE_TITLE : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug) + (a.index === 'art-library' && !slug.startsWith('gallery-file-') ? ' · Gallery' : '')) + ' | ' + BASE_TITLE));
+  const shareTitle = a.news ? esc(cleanMetaText(a.news.title)) : title;
   const desc = esc(searchDescription((override && override.d) || (a.news && (a.news.dek || a.news.excerpt)) || (a.index === 'author-writing' ? a.t + ': an author writing attributed to Gu Zhen Ren, with Chinese text and English translation.' : privateUtility(slug) ? a.t + ' on the Gu Zhen Ren Encyclopaedia.' : (a.b && a.b[0])) || (a.t || slug)));
   const url = SITE + '/wiki/' + (override ? override.slug : slug) + '/';
   let shell = versionDefaultOgImage(versionedShell(html))
