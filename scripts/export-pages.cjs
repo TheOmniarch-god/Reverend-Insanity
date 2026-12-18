@@ -150,12 +150,13 @@ function privateUtility(slug) { return slug === 'signup' || slug === 'account' |
 function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
   const title = esc(override ? override.t + ' | ' + BASE_TITLE : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug) + (a.index === 'art-library' && !slug.startsWith('gallery-file-') ? ' · Gallery' : '')) + ' | ' + BASE_TITLE);
-  const desc = esc(searchDescription((override && override.d) || (a.index === 'author-writing' ? a.t + ': an author writing attributed to Gu Zhen Ren, with Chinese text and English translation.' : privateUtility(slug) ? a.t + ' on the Gu Zhen Ren Encyclopaedia.' : (a.b && a.b[0])) || (a.t || slug)));
+  const shareTitle = a.news ? esc(a.news.title) : title;
+  const desc = esc(searchDescription((override && override.d) || (a.news && (a.news.dek || a.news.excerpt)) || (a.index === 'author-writing' ? a.t + ': an author writing attributed to Gu Zhen Ren, with Chinese text and English translation.' : privateUtility(slug) ? a.t + ' on the Gu Zhen Ren Encyclopaedia.' : (a.b && a.b[0])) || (a.t || slug)));
   const url = SITE + '/wiki/' + (override ? override.slug : slug) + '/';
   let shell = versionDefaultOgImage(versionedShell(html))
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
     .replace(/(<meta name="description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
-    .replace(/(<meta property="og:title" content=")[^"]*(")/i, (m, p, s) => p + title + s)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/i, (m, p, s) => p + shareTitle + s)
     .replace(/(<meta property="og:description" content=")[^"]*(")/i, (m, p, s) => p + desc + s)
     .replace(/(<meta property="og:url" content=")[^"]*(")/i, (m, p, s) => p + url + s)
     .replace(/<\/head>/i, '<link rel="canonical" href="' + url + '"></head>');
@@ -169,7 +170,8 @@ function metaShell(slug, override, ogImage) {
       .replace(/(<meta name="twitter:image" content=")[^"]*(")/i, (m, p, s) => p + ogImage.url + s)
       .replace(/(<meta property="og:image:width" content=")[^"]*(")/i, (m, p, s) => p + ogImage.width + s)
       .replace(/(<meta property="og:image:height" content=")[^"]*(")/i, (m, p, s) => p + ogImage.height + s)
-      .replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">');
+      .replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
+      .replace(/<\/head>/i, '<meta property="og:image:alt" content="' + esc(ogImage.alt || ((a.t || slug) + ' share image')) + '"></head>');
   }
   return shell;
 }
@@ -205,17 +207,45 @@ if (useShareCache && cacheHelpers.validCache(root, shareCache, cacheCatalogue)) 
     fs.cpSync(shareCardDir, shareCache, {recursive: true});
   }
 }
+const cleanCardText = value => String(value || '').replace(/<[^>]*>/g, ' ')
+  .replace(/&(?:amp|quot|#39|lt|gt);/gi, ' ').replace(/\s+/g, ' ').trim();
 const newsShareManifest = (context.window.OMNIARCH_NEWS || [])
   .filter(article => article.cover && article.cover.startsWith('/assets/'))
-  .map(article => ({slug: article.slug, image: article.cover}));
-if (newsShareManifest.length) {
-  const manifestPath = path.join(out, '.news-share-manifest.json');
-  fs.writeFileSync(manifestPath, JSON.stringify(newsShareManifest));
+  .map(article => ({
+    kind: 'article',
+    slug: article.slug,
+    image: article.shareImage || (article.slug === 'articles-using-the-encyclopaedia'
+      ? '/assets/inline/site-guide-homepage.webp' : article.cover),
+    title: cleanCardText(article.title),
+    summary: cleanCardText(article.dek || article.excerpt),
+    category: cleanCardText(article.category || (article.tags || [])[0] || 'Article'),
+    byline: cleanCardText('BY ' + (article.author || 'The Omniarch'))
+  }));
+// Encyclopedia entries with their own relevant artwork also need purpose-made
+// previews. This includes location pages such as Qing Mao Mountain, rather than
+// falling back to the site's generic brand card just because they are not news.
+const wikiShareManifest = Object.entries(articles)
+  .filter(([slug, article]) => !privateUtility(slug) && !article.news
+    && !['Category', 'Chapter'].includes(article.k)
+    && article.img && article.img.startsWith('/assets/'))
+  .map(([slug, article]) => ({
+    kind: 'wiki',
+    slug,
+    image: article.img,
+    title: cleanCardText(article.t || slug),
+    summary: cleanCardText((article.b || [])[0] || article.d || article.t || slug),
+    category: cleanCardText(article.k || 'Encyclopedia'),
+    byline: 'GU ZHEN REN ENCYCLOPAEDIA'
+  }));
+const pageShareManifest = newsShareManifest.concat(wikiShareManifest);
+if (pageShareManifest.length) {
+  const manifestPath = path.join(out, '.page-share-manifest.json');
+  fs.writeFileSync(manifestPath, JSON.stringify(pageShareManifest));
   try {
     execFileSync('python3', [
       path.join(root, 'scripts', 'build-share-cards.py'),
-      '--articles-manifest', manifestPath,
-      '--articles-out', shareCardDir
+      '--page-manifest', manifestPath,
+      '--page-out', shareCardDir
     ], {stdio: 'inherit'});
   } finally {
     fs.rmSync(manifestPath, {force: true});
@@ -252,10 +282,28 @@ function newsOgImage(slug) {
     newsShareInfo.set(slug, {
       url: SITE + '/assets/share/article-' + slug + '.jpg?v=' + fileVersion(cardPath),
       width: size.width,
-      height: size.height
+      height: size.height,
+      alt: article.title + ': article artwork, headline, summary and site credit.'
     });
   }
   return newsShareInfo.get(slug);
+}
+const wikiShareInfo = new Map();
+function wikiOgImage(slug) {
+  const article = articles[slug];
+  if (!article || !article.img || !article.img.startsWith('/assets/')) return null;
+  const cardPath = path.join(shareCardDir, 'wiki-' + slug + '.jpg');
+  if (!fs.existsSync(cardPath)) return null;
+  if (!wikiShareInfo.has(slug)) {
+    const size = jpegDimensions(cardPath);
+    wikiShareInfo.set(slug, {
+      url: SITE + '/assets/share/wiki-' + slug + '.jpg?v=' + fileVersion(cardPath),
+      width: size.width,
+      height: size.height,
+      alt: (article.t || slug) + ': encyclopedia artwork, page title, summary and site credit.'
+    });
+  }
+  return wikiShareInfo.get(slug);
 }
 // Counts for the pages that explain why a collection is not on the site yet.
 const queue = JSON.parse(fs.readFileSync(path.join(root,
@@ -427,7 +475,7 @@ for (const slug of Object.keys(articles)) {
   const diskSlug = decodeURIComponent(slug);
   if (!/^[\p{L}\p{N}-]+$/u.test(diskSlug)) throw new Error(`Unsafe route: ${slug}`);
   const target = path.join(out, 'wiki', diskSlug, 'index.html');
-  const ogImage = artworkOgImage(slug) || newsOgImage(slug);
+  const ogImage = artworkOgImage(slug) || newsOgImage(slug) || wikiOgImage(slug);
   if (!fs.existsSync(target)) {
     fs.mkdirSync(path.dirname(target), {recursive: true});
     fs.writeFileSync(target, metaShell(slug, undefined, ogImage));
