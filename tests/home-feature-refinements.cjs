@@ -4,7 +4,9 @@ const html=fs.readFileSync('index.html','utf8'),app=fs.readFileSync('js/app.js',
 assert(app.includes("items.slice(0,4).map(newsCardHTML)"),'homepage keeps four current posts, no invented fifth story');
 assert.match(app,/renderNewsPortal\(\)[\s\S]*?archive-portal-link/,'Posts portal begins with the Author’s Archive link');
 assert.match(css,/tg-mainpage-featured-quote::before\{[^}]*font-size:clamp\(80px,11vw,144px\)/,'the homepage quote watermark stays proportional instead of dominating the card');
-assert(news.includes("cover: '/assets/inline/gu-seal-icon.png'"),'the guide uses its Gu seal artwork');
+assert(news.includes("cover: '/assets/inline/gu-seal-guide-cover.png'"),'the guide article uses its reduced Gu seal artwork');
+assert(fs.existsSync('assets/inline/gu-seal-guide-cover.png'),'the reduced Gu seal cover asset is present');
+assert(news.includes("coverThumb: '/assets/inline/gu-seal-icon.png'"),'the homepage card keeps its original Gu seal thumbnail');
 assert.match(css,/news-card-image img\[src\*="gu-seal-icon"\]\{object-fit:contain/,'guide seal is contained rather than zoom-cropped');
 assert.match(css,/news-card-image:has\(img\[src\*="gu-seal-icon"\]\)\{background:#8e2622\}/,'guide background exactly matches the seal’s deep red');
 assert.match(css,/news-card-image:has\(img\[src\*="gu-seal-icon"\]\)::after\{display:none\}/,'the generic photo fade cannot tint the seal background');
