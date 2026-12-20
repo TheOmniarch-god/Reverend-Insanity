@@ -69,6 +69,105 @@
  * ====================================================================== */
 window.OMNIARCH_NEWS = [
   {
+    slug: 'articles-ren-zu-last-two-children',
+    featured: 0,
+    category: 'Author Updates',
+    title: 'Ren Zu’s Last Two Children: What Gu Zhen Ren Clarified in 2020',
+    spoiler: 'Contains later-story worldbuilding about Ren Zu’s children and the Ten Extreme Physiques.',
+    author: 'The Omniarch',
+    dek: 'A reader asked which physique was the “last” of the Ten Extremes. Gu Zhen Ren replied that the question could mean Ren Zu’s ninth or tenth child, then listed all ten.',
+    date: '2026-11-15',
+    dateLabel: 'November 15, 2026',
+    tags: ['Ren Zu', 'Worldbuilding', 'Author Q&A'],
+    excerpt: 'The 2020 answer names all ten children and clarifies the ninth and tenth. WebNovel’s English forms for the first eight are listed in a brief note.',
+    body: [
+      '<p>Which one is the “last” of the Ten Extreme Physiques? A reader put that question to Gu Zhen Ren in a March 10, 2020 Q&amp;A connected to <em>Infinite Bloodcore</em>. His reply suggests the wording was ambiguous: he was not sure which one the reader meant by “the last.” He then listed all ten of Ren Zu’s children, giving each one’s name and gender.</p>',
+      '<p>That makes the reply a handy reference for the full list, especially the ninth and tenth names. It is not a chapter-by-chapter explanation of how each child relates to the Ten Extreme Physiques, nor does it explain their abilities. The careful claim is simply that, in a Q&amp;A asked about the Ten Extremes, the author answered by identifying the ten children.</p>',
+      '<h3>The ten children in the author’s list</h3>',
+      '<div class="table-wrap"><table class="wiki-table"><thead><tr><th scope="col">No.</th><th scope="col">Name</th><th scope="col">Gender</th><th scope="col">Chinese</th></tr></thead><tbody><tr><td>1</td><td>Tài Rì Yáng Mǎng</td><td>Male</td><td>太日阳莽</td></tr><tr><td>2</td><td>Gǔ Yuè Yīn Huāng</td><td>Female</td><td>古月阴荒</td></tr><tr><td>3</td><td>Běi Míng Bīng Pò</td><td>Male</td><td>北冥冰魄</td></tr><tr><td>4</td><td>Sēn Hǎi Lún Huí</td><td>Female</td><td>森海轮回</td></tr><tr><td>5</td><td>Yán Huáng Léi Zé</td><td>Male</td><td>炎煌雷泽</td></tr><tr><td>6</td><td>Wàn Jīn Miào Huá</td><td>Female</td><td>万金妙华</td></tr><tr><td>7</td><td>Dà Lì Zhēn Wǔ</td><td>Male</td><td>大力真武</td></tr><tr><td>8</td><td>Xiāo Yáo Zhì Xīn</td><td>Female</td><td>逍遥智心</td></tr><tr><td>9</td><td>Hòu Tǔ Yuán Yāng</td><td>Male</td><td>厚土元央</td></tr><tr><td>10</td><td>Yǔ Zhòu Dà Yǎn</td><td>Female</td><td>宇宙大衍</td></tr></tbody></table></div>',
+      '<p class="editorial-note"><strong>English forms used in the WebNovel translation:</strong> Verdant Great Sun, Desolate Ancient Moon, Northern Dark Ice Soul, Boundless Forest Samsara, Blazing Glory Lightning Brilliance, Myriad Gold Wondrous Essence, Great Strength True Martial, and Carefree Wisdom Heart. The WebNovel passages checked do not establish English names for the ninth and tenth children, so those remain in Chinese and romanized form here.</p>',
+      '<h3>What the answer settles, and what it does not</h3>',
+      '<p>If “the last one” meant the final two entries, the list identifies them as <strong>Hòu Tǔ Yuán Yāng</strong> (ninth, male) and <strong>Yǔ Zhòu Dà Yǎn</strong> (tenth, female). But the answer does not explain their stories, powers, or chronology. It also does not resolve every possible use of “last”: the author broadened the response to the complete list rather than asking which numbering convention the reader had in mind.</p>',
+      '<p>The Tieba thread labels its material as compiled from group-chat records. It is the direct source for the transcript posted there, but not itself an author-authored post. The <a href="/wiki/articles-march-2020-qa-full-transcript/">full transcript article</a> translates the complete Q&amp;A visible in that thread and marks the source limits.</p>',
+      '<p>For story context, compare the novel’s <a href="/wiki/ren-zu/">Ren Zu</a> and <a href="/wiki/the-legends-of-ren-zu/">Legends of Ren Zu</a> pages.</p>'
+    ],
+    sources: [
+      {label: 'Baidu Tieba: “关于蛊真人与《无限血核》的相关访谈（2020.03.10）” (thread labels the Q&A “compiled from group-chat records”)', url: 'https://tieba.baidu.com/p/6542350142'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 135: Northern Dark Ice Soul, Ten Extreme Talents', url: 'https://www.webnovel.com/book/reverend-insanity_7996858406002505/northern-dark-ice-soul-ten-extreme-talents_25307340840419546'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 1158: City Well', url: 'https://m.webnovel.com/book/reverend-insanity_7996858406002505/city-well_39589931118558911'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 925: Blazing Glory Lightning Brilliance', url: 'https://m.webnovel.com/book/reverend-insanity_7996858406002505/blazing-glory-lightning-brilliance_36657140080889496'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 1473: Myriad Gold Wondrous Essence Physique', url: 'https://m.webnovel.com/book/reverend-insanity_7996858406002505/myriad-gold-wondrous-essence-physique_43335667660415219'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 622: Grasping the Biggest Flaw', url: 'https://www.webnovel.com/book/reverend-insanity_7996858406002505/grasping-the-biggest-flaw!_32368015836240026'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 969: Losses and Deaths are Natural', url: 'https://m.webnovel.com/book/reverend-insanity_7996858406002505/losses-and-deaths-are-natural_37414487770328142'}
+    ],
+    related: ['ren-zu', 'the-legends-of-ren-zu', 'articles-march-2020-qa-full-transcript']
+  },
+  {
+    slug: 'articles-march-2020-qa-full-transcript',
+    featured: 0,
+    category: 'Author Updates',
+    title: 'March 10, 2020 Tieba Q&A: Gu Zhen Ren on Reverend Insanity and Infinite Bloodcore',
+    spoiler: 'Contains later-story worldbuilding about Ren Zu’s children and the Ten Extreme Physiques.',
+    author: 'The Omniarch',
+    dek: 'An English translation of the full Q&A in Baidu Tieba thread 6542350142, including the question about The Legends of Ren Zu and the list of Ren Zu’s ten children.',
+    date: '2026-11-15',
+    dateLabel: 'November 15, 2026',
+    tags: ['Author Q&A', 'Translation', 'Infinite Bloodcore'],
+    excerpt: 'The Tieba thread covers Reverend Insanity’s future, Infinite Bloodcore, The Legends of Ren Zu, and the Ten Extreme Physiques. This translation follows the Chinese thread, not a shortened selection.',
+    body: [
+      '<p>This is an English translation of the Q&amp;A in the Baidu Tieba thread titled “关于蛊真人与《无限血核》的相关访谈（2020.03.10）”. The thread’s own header says the material was compiled from group-chat records. It is therefore the direct source for this posted transcript, but not an author-authored post or a verified recording of the original chat.</p>',
+      '<p>The original Tieba page did not load during our research pass. We consulted the indexed text for that exact thread and translate the Q&amp;A content shown there. The source link below goes to the Tieba thread itself. WebNovel chapter translations are cited separately for the established English forms of the first eight names in the Ten Extreme list.</p>',
+      '<h3>Q&amp;A</h3>',
+      '<section class="qa-transcript"><h4>1. Can <em>Reverend Insanity</em> be completed?</h4><p><strong>Question:</strong> Can RI be finished?</p><p><strong>Answer:</strong> From what I understand from the Qidian editor, there is still hope that RI can be unbanned. The current environment is simply very serious. I mentioned related matters in the preface to my new book, <em>Infinite Bloodcore</em>. I especially hope RI can be unbanned.</p><p>But I should remind everyone that while I am writing <em>Infinite Bloodcore</em>, I cannot update two novels at the same time. If RI is unbanned while I am writing the new book, I will have to wait until that book is finished before resuming RI.</p>',
+      '<h4>2. When will the new book’s heroine be killed off?</h4><p><strong>Question:</strong> When will the new book’s heroine be sacrificed?</p><p><strong>Answer:</strong> I really cannot spoil anything about the new book’s heroine.</p>',
+      '<h4>3. When will Black Heaven be rebuilt?</h4><p><strong>Question:</strong> When will Black Heaven be rebuilt?</p><p><strong>Answer:</strong> The Black Heaven group is currently trying to get unblocked. Rebuilding it is one possible option.</p>',
+      '<h4>4. How long will the new book run?</h4><p><strong>Question:</strong> Can you say how long you plan to write the new book?</p><p><strong>Answer:</strong> Most likely about two and a half years. That estimate is fairly certain, at most three years. My ability at mathematics is pretty good! I am not joking. Most likely it will take two and a half to three years, as stipulated by the contract.</p>',
+      '<h4>5. Will <em>Infinite Bloodcore</em> have a character-submission thread?</h4><p><strong>Question:</strong> Will the new book have a thread for reader-submitted characters?</p><p><strong>Answer:</strong> I am not sure. It is possible, but much less likely than it was for RI. The outline and main characters are already mostly established. I am quite confident the new book’s structure will be better than RI’s.</p>',
+      '<h4>6. If RI cannot be unbanned, will you finish it?</h4><p><strong>Question:</strong> Suppose RI cannot be unbanned. Would you still finish it?</p><p><strong>Answer:</strong> If there is truly no other way, of course I will.</p>',
+      '<h4>7. Will <em>Infinite Bloodcore</em> have a book within a book like <em>The Legends of Ren Zu</em>?</h4><p><strong>Question:</strong> Will the new book use a book-within-a-book format like The Legends of Ren Zu?</p><p><strong>Answer:</strong> Am I crazy? Do I want to get myself killed? At most, there may be some standalone fables or little mythological stories.</p>',
+      '<h4>8. Does RI have a stock of unpublished chapters?</h4><p><strong>Question:</strong> Does RI have any chapters in reserve?</p><p><strong>Answer:</strong> There is a tiny bit. Very little.</p>',
+      '<h4>9. Will the new book’s protagonist turn dark?</h4><p><strong>Question:</strong> Will the protagonist of Infinite Bloodcore turn dark? Is the book more of a hot-blooded story? What does the name Zhen Jin mean?</p><p><strong>Answer:</strong> I cannot spoil that here. The new book is slightly cold-blooded. Its outline and structure are very strong, and do surpass RI’s. I spent more than two months designing the outline.</p>',
+      '<h4>10. Will you write Venerable biographies or an RI prequel?</h4><p><strong>Question:</strong> Do you plan to write biographies of the Venerables or a prequel to RI?</p><p><strong>Answer:</strong> Those are actually easier to write. But I want even more to finish the main story. My current plan is to finish RI first, then consider those projects.</p>',
+      '<h4>11. Is <em>Infinite Bloodcore</em> the hot-blooded part of a trilogy?</h4><p><strong>Question:</strong> Is Bloodcore the hot-blooded part of the trilogy? What do you mean by slightly cold-blooded?</p><p><strong>Answer:</strong> It is not the hot-blooded part. Slightly cold-blooded means it leans toward cold-blooded, but is not as completely and thoroughly cold-blooded as Fang Yuan.</p>',
+      '<h4>12. Could RI be published in print?</h4><p><strong>Question:</strong> Could RI eventually have a physical edition? Many readers want to collect it.</p><p><strong>Answer:</strong> To be honest, achieving that would be very difficult. Anyone who has worked with a publisher would know that many laws and regulations are involved. One small mistake and you could be taken in for questioning, or even sent to prison.</p>',
+      '<h4>13. What does “Infinite” mean in the title?</h4><p><strong>Question:</strong> Can you explain what “infinite” means in Infinite Bloodcore? When the title was announced, many people guessed it was an infinite-flow story.</p><p><strong>Answer:</strong> “Infinite” is an adjective. It absolutely does not mean an infinite-flow story. I cannot reveal the actual meaning yet. I believe readers will understand it when the book is finished, or perhaps halfway through.</p><p>The book has a theme. Unlike most webnovels, all of its plot events revolve around that theme. The further the story progresses, the more prominent the theme will become. At the ending it will reach its greatest elevation. This will be a novel with a lot of life in it.</p>',
+      '<h4>14. Is the ending of RI outlined?</h4><p><strong>Question:</strong> Have you already planned the detailed outline for RI’s ending, or is it still in an unknown quantum state?</p><p><strong>Answer:</strong> I designed the ending long ago. It will be very meaningful.</p>',
+      '<h4>15. Will the novels share a universe?</h4><p><strong>Question:</strong> Do you plan to link your works together like the Marvel universe, with each work as a separate world?</p><p><strong>Answer:</strong> It is quite possible that Infinite Bloodcore will connect with other works.</p>',
+      '<h4>16. Will all the characters meet in one world?</h4><p><strong>Question:</strong> Will you write a book where all the characters meet in one world and time?</p><p><strong>Answer:</strong> That is quite likely for Infinite Bloodcore!</p>',
+      '<h4>17. Will Bai Ning Bing become male again?</h4><p><strong>Question:</strong> Will Bai Ning Bing successfully return to being male?</p><p><strong>Answer:</strong> I cannot spoil that. Please do not make things too difficult for me.</p>',
+      '<h4>18. Will you livestream on Bilibili?</h4><p><strong>Question:</strong> Many authors now have Bilibili accounts and livestream. Are you thinking of doing that?</p><p><strong>Answer:</strong> I only learned about this recently, after launching the new book. I have no plans to livestream at present, but I cannot rule it out in the future. Mainly, my appearance is not great right now. I am bald.</p>',
+      '<h4>19. A request for a selfie</h4><p><strong>Question:</strong> I want a selfie of you!</p><p><strong>Answer:</strong> After RI was banned, I was very upset for several months. I really had moments when I wanted to die. So I put much more preparation into Infinite Bloodcore than I did into RI. Back then I wrote RI with a burst of drive, throwing myself into it without hesitation.</p>',
+      '<h4>20. How often will the new book update?</h4><p><strong>Question:</strong> What update schedule should readers expect?</p><p><strong>Answer:</strong> One chapter a day for now, around noon.</p>',
+      '<h4>21. Will there be extra chapters for patrons?</h4><p><strong>Question:</strong> Could there be extra updates for alliance-leader-level support?</p><p><strong>Answer:</strong> There will very likely be an extra-update activity, but it should be after the book goes VIP. During the new-book period, I will probably keep this update pace until it goes VIP. Infinite Bloodcore is a slow-burn story, so readers should be patient. A lot of foreshadowing has been laid early.</p>',
+      '<h4>22. Why write <em>Infinite Bloodcore</em>?</h4><p><strong>Question:</strong> Can you talk about why you wanted to write Infinite Bloodcore?</p><p><strong>Answer:</strong> I had many thoughts. During the period when RI was banned, I thought about writing a powerful book and returning with my head held high. That idea almost harmed me.</p><p>After some time, I gradually adjusted my thinking. I began to understand that external motivation becoming stronger than internal motivation is very dangerous. I am not thinking about becoming successful. I just want to write a good book and complete a work of creation. With that mindset, I gradually made it to where I am now and brought this new book to everyone.</p><p>Infinite Bloodcore is fundamentally different from all my previous books. I am using lighter worldbuilding and pursuing literary value over commercial value.</p>',
+      '<h4>23. How is your health?</h4><p><strong>Question:</strong> How is your health?</p><p><strong>Answer:</strong> Pretty good. I exercise every day. I have a treadmill and run for about forty minutes every other day. When I do not run, I do planks and things like that.</p>',
+      '<h4>24. Will there be more Q&amp;As?</h4><p><strong>Question:</strong> Could there be more Q&amp;A sessions in the future?</p><p><strong>Answer:</strong> I would like to talk with everyone, but time passes very quickly each time. It takes at least half an hour.</p>',
+      '<h4>25. Is Zhen Jin really the protagonist?</h4><p><strong>Question:</strong> Is Zhen Jin really the main character?</p><p><strong>Answer:</strong> That is a sharp question. I cannot answer it.</p>',
+      '<h4>26. A correction about Zi Di’s character profile</h4><p><strong>Question:</strong> Zi Di is fifteen, 170 cm tall and weighs 80 kg. Are you serious? Wouldn’t that make her very heavy? How could she run?</p><p><strong>Answer:</strong> I will go and change it in a moment. I had already found this mistake. Thanks for pointing it out.</p>',
+      '<h4>27. When will there be two updates a day?</h4><p><strong>Question:</strong> When will the book update twice a day?</p><p><strong>Answer:</strong> When it goes VIP.</p>',
+      '<h4>28. Where should readers direct their support?</h4><p><strong>Question:</strong> I thought readers should put their support toward the male lead?</p><p><strong>Answer:</strong> Understood. Please be patient for a little while.</p>',
+      '<h4>29. When will Zhen Jin recover all his memories?</h4><p><strong>Question:</strong> When will Zhen Jin’s memories fully return?</p><p><strong>Answer:</strong> That is another pretty sharp question...</p>',
+      '<h4>30. Is Zi Di the heroine?</h4><p><strong>Question:</strong> Is Zi Di really the female lead? Why does her character profile say she is a supporting character?</p><p><strong>Answer:</strong> Stop asking! Damn it, this is irritating. Ask about something else, like the weather. Why are you all so clever?</p>',
+      '<h4>31. Is Zhen Jin not the protagonist?</h4><p><strong>Question:</strong> That sounds unfriendly to the alliance leader. Does it imply Zhen Jin definitely is not the protagonist?</p><p><strong>Answer:</strong> I absolutely did not imply that. These questions are very hard to answer. If I answer, it is a spoiler. If I do not, you think I am hinting at something. Keep reading and you will understand why I am in a difficult position today.</p><p>The outline and structure of this book are even more complete than RI’s. Readers will understand after reading it, and it is suitable for rereading. Once the first volume is finished, many people will read it a second time. I am worried someone will not be able to resist spoiling it, which is why I emphasized three times in the preface: no spoilers!</p>',
+      '<h4>32. Where did the cover come from?</h4><p><strong>Question:</strong> Where did you find the cover image?</p><p><strong>Answer:</strong> I hired someone to design an original cover. I want to emphasize that the cover contains a bit of a spoiler. All right, I have told you enough. I cannot say any more.</p>',
+      '<h4>33. What is the last of the Ten Extreme Physiques?</h4><p><strong>Question:</strong> What is the last Ten Extreme Physique in RI?</p><p><strong>Answer:</strong> The Ten Extreme Physiques? This is the last question. I will show you the information on the Ten Extreme Physiques. I am not sure which one you mean by “the last.”</p>',
+      '<div class="table-wrap"><table class="wiki-table"><thead><tr><th scope="col">No.</th><th scope="col">Name</th><th scope="col">Gender</th><th scope="col">Chinese</th></tr></thead><tbody><tr><td>1</td><td>Tài Rì Yáng Mǎng</td><td>Male</td><td>太日阳莽</td></tr><tr><td>2</td><td>Gǔ Yuè Yīn Huāng</td><td>Female</td><td>古月阴荒</td></tr><tr><td>3</td><td>Běi Míng Bīng Pò</td><td>Male</td><td>北冥冰魄</td></tr><tr><td>4</td><td>Sēn Hǎi Lún Huí</td><td>Female</td><td>森海轮回</td></tr><tr><td>5</td><td>Yán Huáng Léi Zé</td><td>Male</td><td>炎煌雷泽</td></tr><tr><td>6</td><td>Wàn Jīn Miào Huá</td><td>Female</td><td>万金妙华</td></tr><tr><td>7</td><td>Dà Lì Zhēn Wǔ</td><td>Male</td><td>大力真武</td></tr><tr><td>8</td><td>Xiāo Yáo Zhì Xīn</td><td>Female</td><td>逍遥智心</td></tr><tr><td>9</td><td>Hòu Tǔ Yuán Yāng</td><td>Male</td><td>厚土元央</td></tr><tr><td>10</td><td>Yǔ Zhòu Dà Yǎn</td><td>Female</td><td>宇宙大衍</td></tr></tbody></table></div>',
+      '<p class="editorial-note"><strong>English renderings in the WebNovel translation:</strong> Verdant Great Sun, Desolate Ancient Moon, Northern Dark Ice Soul, Boundless Forest Samsara, Blazing Glory Lightning Brilliance, Myriad Gold Wondrous Essence, Great Strength True Martial, and Carefree Wisdom Heart. These forms are used in the WebNovel text for the first eight children. We did not find established WebNovel English names for the ninth and tenth in the passages checked, so their Chinese names and romanizations are shown without inventing literal translations.</p></section>',
+      '<h3>Source note</h3>',
+      '<p>The linked Tieba thread is the source for this Q&amp;A. Its header describes the content as compiled from group-chat records, so these answers should be read as an attributed transcript posted by the thread creator, not as a direct author post. The live Tieba page returned an error during research; the text was checked against the indexed rendering of this exact thread. The original post also refers to an attached image of RI’s outline statistics, which is not reproduced here.</p>'
+    ],
+    sources: [
+      {label: 'Baidu Tieba: “关于蛊真人与《无限血核》的相关访谈（2020.03.10）” (direct thread; its header says “compiled from group-chat records”)', url: 'https://tieba.baidu.com/p/6542350142'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 135: Northern Dark Ice Soul, Ten Extreme Talents', url: 'https://www.webnovel.com/book/reverend-insanity_7996858406002505/northern-dark-ice-soul-ten-extreme-talents_25307340840419546'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 1158: City Well', url: 'https://m.webnovel.com/book/reverend-insanity_7996858406002505/city-well_39589931118558911'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 925: Blazing Glory Lightning Brilliance', url: 'https://m.webnovel.com/book/reverend-insanity_7996858406002505/blazing-glory-lightning-brilliance_36657140080889496'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 1473: Myriad Gold Wondrous Essence Physique', url: 'https://m.webnovel.com/book/reverend-insanity_7996858406002505/myriad-gold-wondrous-essence-physique_43335667660415219'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 622: Grasping the Biggest Flaw', url: 'https://www.webnovel.com/book/reverend-insanity_7996858406002505/grasping-the-biggest-flaw!_32368015836240026'},
+      {label: 'WebNovel, Reverend Insanity, Chapter 969: Losses and Deaths are Natural', url: 'https://m.webnovel.com/book/reverend-insanity_7996858406002505/losses-and-deaths-are-natural_37414487770328142'}
+    ],
+    related: ['articles-ren-zu-last-two-children', 'ren-zu', 'the-legends-of-ren-zu']
+  },
+  {
     slug: 'articles-using-the-encyclopaedia',
     featured: 0,
     category: 'Site Guide',
@@ -78,7 +177,8 @@ window.OMNIARCH_NEWS = [
     date: '2026-11-15',
     dateLabel: 'November 15, 2026',
     tags: ['Start here', 'Site guide', 'Help'],
-    cover: '/assets/inline/gu-seal-icon.png',
+    cover: '/assets/inline/gu-seal-guide-cover.png',
+    coverThumb: '/assets/inline/gu-seal-icon.png',
     coverCaption: 'The Gu seal is a guide back to the encyclopaedia’s home.',
     excerpt: 'New here? Learn where to read, search, explore the gallery, adjust the site and take part in the community.',
     body: [
@@ -526,8 +626,7 @@ window.OMNIARCH_NEWS = [
       "gu-zhen-ren",
       "reverend-insanity"
     ]
-  }
-
+  },
   /* Add future articles above this line, following the template at the top of this file. */
 ];
 
