@@ -3812,6 +3812,20 @@ html body{background-image:linear-gradient(rgba(249,244,238,.94),rgba(249,244,23
 html[data-theme="dark"] body{background-image:linear-gradient(rgba(10,10,14,.94),rgba(10,10,14,.94)),url('/assets/bg-dark-pure.webp')}
 html .tg-footer,html[data-theme="dark"] .tg-footer{background:transparent!important}
 
+/* Mobile dark-theme author portrait: tint it to the bottom rail and dissolve its
+   complete perimeter so it reads as part of the container, not a pasted tile. */
+@media (max-width:720px){
+  html[data-theme="dark"] .rail::after{
+    background:url('/assets/rail-face.webp') 50% 18%/cover no-repeat;
+    background-color:var(--tg-color-surface-1);
+    background-blend-mode:multiply;
+    filter:grayscale(1) contrast(.9);
+    opacity:.72;
+    -webkit-mask-image:radial-gradient(ellipse 78% 82% at 38% 48%,#000 20%,rgba(0,0,0,.72) 53%,transparent 100%);
+    mask-image:radial-gradient(ellipse 78% 82% at 38% 48%,#000 20%,rgba(0,0,0,.72) 53%,transparent 100%);
+  }
+}
+
 /* The author's archive is distinct from editorial posts and preserves source notes. */
 .archive-portal-link{display:flex;flex-direction:column;gap:.35rem;padding:1.3rem 1.5rem;margin:0 0 1.5rem;border:1px solid var(--tg-border-color-base);border-radius:10px;color:var(--tg-color-base);text-decoration:none;background:var(--tg-color-surface-1)}
 .archive-portal-link strong{font:600 1.6rem/1.2 var(--editorial-display);color:var(--tg-color-emphasized)}.archive-portal-link span{font-size:.8rem;color:var(--tg-color-subtle)}.archive-portal-link:hover,.archive-portal-link:focus-visible{border-color:var(--tg-color-link)}
