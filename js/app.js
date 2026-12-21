@@ -648,7 +648,11 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function renderHomeNewsHTML(){
     var items=newsList();
     if(!items.length) return '<p class="stub-note">No posts yet. Check back soon.</p>';
-    return '<div class="news-grid home-news-grid">'+items.slice(0,4).map(newsCardHTML).join('')+'</div>';
+    var guide=items.find(function(n){return n.slug==='articles-using-the-encyclopaedia';});
+    var recent=items.filter(function(n){return n.slug!=='articles-using-the-encyclopaedia';})
+      .sort(function(a,b){return (b.date||'').localeCompare(a.date||'');}).slice(0,3);
+    if(guide) recent.push(guide); else recent=items.slice(0,4);
+    return '<div class="news-grid home-news-grid">'+recent.map(newsCardHTML).join('')+'</div>';
   }
   window.renderHomeNewsHTML = renderHomeNewsHTML;
 

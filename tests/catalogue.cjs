@@ -74,7 +74,7 @@ for(const a of data.artists){assert(ctx.window.OMNIARCH_ARTICLES[ctx.window.GZR_
 // Each canonical Gallery route has a lightweight, directly loadable legacy
 // Images redirect, including categories, artists, artwork, subjects and volumes.
 for(const slug of ['gallery',...Object.keys(ctx.window.OMNIARCH_ARTICLES)]){
- const target='/wiki/'+slug+'/';
+ const target=slug==='gallery-file-art-618b21bc5527a893'?'/wiki/gallery-file-art-e75556185314bd32/':'/wiki/'+slug+'/';
  const old=slug.replace(/^gallery/,'images');
  assert(fs.existsSync('dist/wiki/'+decodeURIComponent(slug)+'/index.html'),target+' exists');
  const alias=fs.readFileSync('dist/wiki/'+decodeURIComponent(old)+'/index.html','utf8');

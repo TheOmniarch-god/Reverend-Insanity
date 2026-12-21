@@ -16,21 +16,24 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert.equal(await page.locator('.home-news-heading .home-eyebrow').count(),0,'no unnecessary desk label');
   const placement=await page.evaluate(()=>{const grid=document.querySelector('.home-news-grid').getBoundingClientRect(),link=document.querySelector('.home-news-more a').getBoundingClientRect(),section=document.querySelector('.home-news').getBoundingClientRect();return {below:link.top>=grid.bottom,right:Math.abs(link.right-section.right)<2}});
   assert(placement.below && placement.right,`See more sits below and right at ${width}px`);
-  assert.equal(await page.locator('.home-news-grid .news-card').count(),4,'four published post cards on homepage');
-  const homeChair=page.locator('.home-news-grid .news-card[href="/wiki/articles-legendary-chair-guy/"] .news-card-image img');
-  assert.equal(await homeChair.getAttribute('src'),'/assets/inline/sun-tuo-chair-misattribution-2k.webp','homepage cards use the optimized thumbnail');
-  const homeImageStyle=await homeChair.evaluate(img=>{const r=img.parentElement.getBoundingClientRect(),style=getComputedStyle(img);return {fit:style.objectFit,ratio:r.width/r.height,shape:style.getPropertyValue('corner-shape'),radius:style.borderRadius}});
-  assert.equal(homeImageStyle.fit,'cover','homepage card artwork fills its fixed crop without distortion');
-  assert(Math.abs(homeImageStyle.ratio-16/9)<.02,'homepage card artwork uses a consistent landscape crop');
+  assert.equal(await page.locator('.home-news-grid .news-card').count(),4,'three current posts plus the permanent Guide are featured on the homepage');
+  const homeCards=page.locator('.home-news-grid .news-card');
+  const guideCard=page.locator('.home-news-grid .news-card[href="/wiki/articles-using-the-encyclopaedia/"]');
+  assert.equal(await guideCard.count(),1,'the Guide remains in the featured cards');
+  assert.equal(await homeCards.last().getAttribute('href'),'/wiki/articles-using-the-encyclopaedia/','the Guide follows the three newest posts');
+  assert.notEqual(await homeCards.first().getAttribute('href'),'/wiki/articles-using-the-encyclopaedia/','new posts appear above the Guide');
+  assert.equal(await guideCard.locator('.news-card-image img').getAttribute('src'),'/assets/inline/gu-seal-icon.png','the permanent Guide card keeps its optimized seal thumbnail');
+  const homeImageStyle=await guideCard.locator('.news-card-image img').evaluate(img=>{const r=img.parentElement.getBoundingClientRect(),style=getComputedStyle(img);return {fit:style.objectFit,ratio:r.width/r.height,shape:style.getPropertyValue('corner-shape'),radius:style.borderRadius}});
+  assert.equal(homeImageStyle.fit,'contain','the featured Guide seal is contained rather than cropped');
   assert(homeImageStyle.radius!=='0px','homepage artwork has a softened squircle frame');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(homeImageStyle.shape,'modern browsers use a true superellipse corner');
   assert.equal(await page.locator('.home-news-grid .news-image-number').count(),0,'post cards have no decorative numbers');
-  assert.equal(await page.evaluate(()=>window.OMNIARCH_NEWS.length),9,'nine unique editorial stories');
+  assert.equal(await page.evaluate(()=>window.OMNIARCH_NEWS.length),12,'all twelve editorial stories remain in the data');
   assert.equal(await page.locator('.home-news-grid .news-card a').count(),0,'no nested links');
   assert.equal(await page.locator('.home-news-more a').getAttribute('href'),'/wiki/articles/');
   await page.evaluate(()=>{window.__testOriginalNews=window.OMNIARCH_NEWS;let original=window.OMNIARCH_NEWS[0];window.OMNIARCH_NEWS=Array.from({length:10},(_,i)=>({...original,featured:undefined,slug:original.slug,title:'Test '+i,date:`2026-11-${String(i+1).padStart(2,'0')}`,dateLabel:`November ${i+1}, 2026`}));document.getElementById('home-news-feed').innerHTML=window.renderHomeNewsHTML()});
   const cards=page.locator('.home-news-grid .news-card');assert.equal(await cards.count(),4);assert((await cards.first().innerText()).includes('Test 9'),'newest first');
-  const positions=await cards.evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,width:e.getBoundingClientRect().width})));if(width<=600){assert(positions[0].width>width*.8,'the Guide leads at full width on mobile');assert(Math.abs(positions[1].y-positions[2].y)<2,'middle stories form a pair on mobile');assert(positions[3].y>positions[2].y,'the final story occupies its own closing row')}else{assert(Math.abs(positions[0].y-positions[1].y)<2,'desktop cards share a grid row');assert(positions[0].width<width*.6,'desktop cards stay compact')}assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'no overflow');
+  const positions=await cards.evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,width:e.getBoundingClientRect().width})));if(width<=600){assert(Math.abs(positions[0].y-positions[1].y)<2,'the first two posts form a pair on mobile');assert(positions[2].y>positions[1].y,'the third post follows the first pair');assert(positions[3].y>positions[2].y,'the last post follows the current stories')}else{assert(Math.abs(positions[0].y-positions[1].y)<2,'desktop cards share a grid row');assert(positions[0].width<width*.6,'desktop cards stay compact')}assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'no overflow');
   await page.evaluate(()=>{window.OMNIARCH_NEWS=window.__testOriginalNews;document.getElementById('home-news-feed').innerHTML=window.renderHomeNewsHTML()});await page.locator('.home-news-more a').click();await page.waitForSelector('.news-portal');assert.equal(await page.locator('#wiki-title').textContent(),'Posts');
   const archiveChair=page.locator('.news-portal .news-card[href="/wiki/articles-legendary-chair-guy/"] .news-card-image img').first();
   assert.equal(await archiveChair.getAttribute('src'),'/assets/inline/sun-tuo-chair-misattribution-2k.webp','archive cards use the optimized thumbnail');
@@ -38,14 +41,14 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert.equal(archiveImageStyle.fit,'cover','archive card artwork fills its fixed crop without distortion');
   assert(archiveImageStyle.radius!=='0px','archive artwork has a softened squircle frame');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(archiveImageStyle.shape,'modern browsers use a true superellipse corner');
-  assert.equal(await page.locator('.news-portal .news-card').count(),9);assert.equal(await page.locator('.news-portal .news-image-number').count(),0);assert.equal(await page.locator('.news-portal .news-card a').count(),0);assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'portal has no overflow');
+  assert.equal(await page.locator('.news-portal .news-card').count(),12);assert.equal(await page.locator('.news-portal .news-image-number').count(),0);assert.equal(await page.locator('.news-portal .news-card a').count(),0);assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'portal has no overflow');
  }
  // Verify the homepage skin is genuinely theme-aware and reaches the card edge,
  // rather than relying on CSS source-string checks alone.
  await page.setViewportSize({width:1350,height:850});await page.goto(base+'/');
  for(const [theme,accent,paint] of [['light','#a12c2f','rgb(161, 44, 47)'],['dark','#c89a3e','rgb(200, 154, 62)']]){
   await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);await page.waitForTimeout(600);
-  const design=await page.evaluate(()=>{const card=document.querySelector('.home-news-grid .news-card'),body=card.querySelector('.news-card-body'),pseudo=getComputedStyle(body,'::before'),category=card.querySelector('.news-card-category');return {accent:getComputedStyle(document.documentElement).getPropertyValue('--editorial-post-accent').trim(),border:getComputedStyle(card).borderTopColor,label:getComputedStyle(category).color,cardBottom:card.getBoundingClientRect().bottom,bodyBottom:body.getBoundingClientRect().bottom,texture:pseudo.backgroundImage}});
+  const design=await page.evaluate(()=>{const card=document.querySelector('.home-news-grid .news-card[href="/wiki/articles-using-the-encyclopaedia/"]'),body=card.querySelector('.news-card-body'),pseudo=getComputedStyle(body,'::before'),category=card.querySelector('.news-card-category');return {accent:getComputedStyle(document.documentElement).getPropertyValue('--editorial-post-accent').trim(),border:getComputedStyle(card).borderTopColor,label:getComputedStyle(category).color,cardBottom:card.getBoundingClientRect().bottom,bodyBottom:body.getBoundingClientRect().bottom,texture:pseudo.backgroundImage}});
   assert.equal(design.accent,accent,`${theme} editorial palette`);assert.equal(design.border,paint,`${theme} Guide outline follows its palette`);assert.equal(design.label,paint,`${theme} post label follows its palette`);
   assert(Math.abs(design.cardBottom-design.bodyBottom-1)<3,`${theme} card texture body reaches the bottom edge`);
   assert(design.texture.includes('feTurbulence'),`${theme} card wash has subtle grain`);assert(!design.texture.includes('repeating-linear-gradient'),`${theme} card wash avoids the artificial crosshatch`);

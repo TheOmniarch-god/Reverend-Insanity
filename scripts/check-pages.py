@@ -66,8 +66,15 @@ for page in root.rglob('*.html'):
         canonicals[canon.group(1)] = canonicals.get(canon.group(1), 0) + 1
         titles.setdefault(title, set()).add(str(page))
     meta_counts[title] = meta_counts.get(title, 0) + 1
+# One artwork file is an intentional duplicate source record. Its generated
+# page stays viewable, but points at the dominant image page as canonical and
+# is omitted from the sitemap (covered by tests/indexing.cjs).
+expected_canonical_duplicates = {
+    'https://reverendinsanity.com.ng/wiki/gallery-file-art-e75556185314bd32/': 2,
+}
 dupes = {url: n for url, n in canonicals.items() if n > 1}
-assert not dupes, f'two pages claim the same address: {list(dupes)[:3]}'
+unexpected_dupes = {url: n for url, n in dupes.items() if expected_canonical_duplicates.get(url) != n}
+assert not unexpected_dupes, f'unexpected duplicate canonical addresses: {list(unexpected_dupes)[:3]}'
 bare = 'Gu Zhen Ren Encyclopaedia | Reverend Insanity'
 assert bare not in titles, 'a wiki page still shows the site title instead of its own'
 # Two pages may legitimately carry the same title when they describe the same

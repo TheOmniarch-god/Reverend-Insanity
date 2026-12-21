@@ -1,9 +1,9 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c={window:{OMNIARCH_ARTICLES:{}}};vm.runInNewContext(fs.readFileSync('js/news-data.js','utf8'),c);
 const all=c.window.OMNIARCH_NEWS;
-assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-apology-eight-honours','articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-mythbusting-gu-zhen-ren-rumors','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book','articles-using-the-encyclopaedia']);
-assert.equal(all.length,9,'all nine published posts are present');
-for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);if(n.slug!=='articles-using-the-encyclopaedia')assert(n.sources.length,n.slug+' has sources');assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');}
+assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-apology-eight-honours','articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-march-2020-followup-qa-infinite-bloodcore','articles-march-2020-qa-full-transcript','articles-mythbusting-gu-zhen-ren-rumors','articles-ren-zu-last-two-children','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book','articles-using-the-encyclopaedia']);
+assert.equal(all.length,12,'all twelve published posts are present');
+for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);if(n.slug!=='articles-using-the-encyclopaedia')assert(n.sources.length,n.slug+' has sources');if(n.cover)assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');}
 
 // Read the dimensions from the actual WebP container instead of trusting only
 // metadata, so a mislabeled 2K export cannot pass the 4K asset regression.
@@ -28,7 +28,7 @@ function webpDimensions(file){
  throw new Error(file+' has no supported WebP image chunk');
 }
 for(const n of all){
- if(n.slug==='articles-using-the-encyclopaedia')continue;
+ if(n.slug==='articles-using-the-encyclopaedia'||!n.cover)continue;
  assert(n.cover.endsWith('-4k.webp'),n.slug+' uses its 4K WebP cover');
  assert(fs.statSync('.'+n.cover).size<5*1024*1024,n.slug+' 4K cover remains reasonably sized');
  assert(Array.isArray(n.coverDimensions)&&n.coverDimensions.length===2,n.slug+' declares 4K dimensions');
@@ -45,11 +45,12 @@ assert.equal(chair.coverLayout,'square','the tall Chair Guy cover gets a screen-
 assert.deepEqual(Array.from(chair.coverDimensions),[2310,3840],'the Chair Guy artwork keeps its portrait ratio');
 assert(!c.window.OMNIARCH_ARTICLES['articles-fang-yuan-second-life'],'removed articles are not registered as routes');
 
-// Homepage/portal ordering: "The Legendary Chair Guy" and the hiatus article
-// are pinned to the front (featured:1/2) regardless of date, per explicit request.
+// Portal ordering keeps recent additions ahead of the permanent Guide; the
+// homepage separately features its three newest posts followed by the Guide.
 const bySlug=Object.fromEntries(all.map(n=>[n.slug,n]));
 assert.equal(bySlug['articles-legendary-chair-guy'].featured,1,'chair-guy article is pinned first');
-assert.equal(bySlug['articles-the-hiatus-letter'].featured,2,'hiatus article is pinned second');
+assert.equal(bySlug['articles-the-hiatus-letter'].featured,2,'hiatus article is pinned third');
+assert.equal(bySlug['articles-using-the-encyclopaedia'].featured,3,'the Guide remains a permanent featured post after the newer posts');
 assert.equal(bySlug['articles-the-hiatus-letter'].title,"The Hiatus: Gu Zhen Ren's Depression",'hiatus article uses the approved headline');
 function newsList(items){
   return items.slice().sort((x,y)=>{
@@ -59,9 +60,12 @@ function newsList(items){
   });
 }
 const ordered=newsList(all);
-assert.equal(ordered[0].slug,'articles-using-the-encyclopaedia','site guide sorts first');
-assert.equal(ordered[1].slug,'articles-legendary-chair-guy','chair-guy follows the site guide');
-assert.equal(ordered[2].slug,'articles-the-hiatus-letter','hiatus-letter follows the chair story');
+assert.equal(ordered[0].slug,'articles-march-2020-followup-qa-infinite-bloodcore','new interview is featured ahead of the Guide');
+assert.equal(ordered[1].slug,'articles-ren-zu-last-two-children','recent Ren Zu Q&A is featured ahead of the Guide');
+assert.equal(ordered[2].slug,'articles-march-2020-qa-full-transcript','recent full transcript is featured ahead of the Guide');
+assert.equal(ordered[3].slug,'articles-legendary-chair-guy','chair-guy remains pinned ahead of the Guide');
+assert.equal(ordered[4].slug,'articles-the-hiatus-letter','hiatus-letter remains pinned ahead of the Guide');
+assert.equal(ordered[5].slug,'articles-using-the-encyclopaedia','site Guide remains featured after current posts');
 
 // Every article must resolve to a portal section (explicit category, or a tags[0]/"More" fallback).
 for(const n of all){
