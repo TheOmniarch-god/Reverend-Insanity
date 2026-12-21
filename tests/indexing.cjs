@@ -38,6 +38,12 @@ assert(qingMao.querySelector('meta[property="og:image:alt"]').content.includes('
 assert(qingMao.querySelector('meta[name="twitter:image"]').content.includes('/assets/share/wiki-qing-mao-mountain.jpg?v='));
 assert(fs.existsSync('dist/assets/share/wiki-qing-mao-mountain.jpg'));
 const news=doc('wiki/articles-apology-eight-honours/index.html');assert(news.querySelector('#wiki-article').textContent.includes('Hu Jintao'));
+const followup=doc('wiki/articles-march-2020-followup-qa-infinite-bloodcore/index.html');
+assert.equal(followup.querySelector('link[rel="canonical"]').href,'https://reverendinsanity.com.ng/wiki/articles-march-2020-followup-qa-infinite-bloodcore/');
+assert(followup.querySelector('#wiki-article').textContent.includes('translated from the indexed Chinese text'));
+assert(followup.querySelector('#wiki-article').textContent.includes('Question: Could you reveal the general worldview of Infinite Bloodcore?'));
+assert.equal(followup.querySelectorAll('.qa-transcript p strong').length,80,'translation contains 40 question-and-answer pairs');
+assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>https://reverendinsanity.com.ng/wiki/articles-march-2020-followup-qa-infinite-bloodcore/</loc>'));
 const chairPost=doc('wiki/articles-legendary-chair-guy/index.html');
 assert(chairPost.querySelector('meta[property="og:image"]').content.includes('/assets/share/article-articles-legendary-chair-guy.jpg?v='));
 assert.equal(chairPost.querySelector('meta[property="og:image:width"]').content,'1200');

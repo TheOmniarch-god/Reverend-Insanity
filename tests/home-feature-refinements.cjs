@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8'),app=fs.readFileSync('js/app.js','utf8'),news=fs.readFileSync('js/news-data.js','utf8'),ui=fs.readFileSync('js/ui.js','utf8'),css=fs.readFileSync('css/main.css','utf8'),readerCss=fs.readFileSync('reader/reader.css','utf8');
-assert(app.includes("items.slice(0,4).map(newsCardHTML)"),'homepage keeps four current posts, no invented fifth story');
+assert.match(app,/\.slice\(0,3\);[\s\S]*if\(guide\) recent\.push\(guide\)/,'homepage features three newest posts followed by its permanent Guide');
 assert.match(app,/renderNewsPortal\(\)[\s\S]*?archive-portal-link/,'Posts portal begins with the Author’s Archive link');
 assert.match(css,/tg-mainpage-featured-quote::before\{[^}]*font-size:clamp\(80px,11vw,144px\)/,'the homepage quote watermark stays proportional instead of dominating the card');
 assert(news.includes("cover: '/assets/inline/gu-seal-guide-cover.png'"),'the guide article uses its reduced Gu seal artwork');
@@ -12,7 +12,7 @@ assert.match(css,/news-card-image:has\(img\[src\*="gu-seal-icon"\]\)\{background
 assert.match(css,/news-card-image:has\(img\[src\*="gu-seal-icon"\]\)::after\{display:none\}/,'the generic photo fade cannot tint the seal background');
 assert.match(css,/html\[data-theme=\"dark\"\] \.home-news-grid \.news-card-category[\s\S]*?color:var\(--editorial-post-accent\)!important/,'dark-mode post labels use the active editorial theme accent');
 assert.match(css,/html\[data-theme=\"dark\"\] \.news-portal>\.archive-portal-link\{border-color:[^}]+border-left-color:var\(--editorial-post-accent\)/,'dark-mode Archive callout keeps its active theme outline');
-assert.match(css,/news-card:first-child\{border:2px solid var\(--tg-color-link\)/,'featured guide outline follows the theme accent');
+assert.match(css,/news-card\[href="\/wiki\/articles-using-the-encyclopaedia\/"\]\{border:2px solid var\(--tg-color-link\)/,'Guide outline follows the theme accent independently of post order');
 assert.match(css,/:root\{--editorial-post-accent:#a12c2f\}\s*html\[data-theme=\"dark\"\]\{--editorial-post-accent:#c89a3e\}/,'light editorial accents stay red while dark mode uses its native muted gold');
 assert.match(css,/\.home-news,\.home-news-grid,\.news-portal,\.author-archive\{--tg-color-link:var\(--editorial-post-accent\);--tg-color-progressive:var\(--editorial-post-accent\)\}/,'scoped editorial surfaces follow the active theme palette');
 assert.match(css,/news-card-body\{position:relative;isolation:isolate;overflow:hidden;flex:1 0 auto\}/,'featured-card skin has a body stretched down to the card bottom');
@@ -20,8 +20,8 @@ assert.match(css,/news-card-body::before\{content:"";position:absolute;z-index:0
 assert.match(css,/feTurbulence/,'the card skin uses subtle organic grain');
 assert.doesNotMatch(css,/home-news-grid \.news-card-body::before[^}]*repeating-linear-gradient/,'featured-card skins avoid conspicuous crosshatch');
 assert.match(css,/news-card-body>\*\{position:relative;z-index:1\}/,'post text stays above its interior skin');
-assert.match(css,/news-card:first-child \.news-card-body::before\{width:62%/,'the Guide receives a more pronounced matching skin');
-assert.match(css,/news-card:last-child:not\(:first-child\)\{grid-column:1\/-1;display:grid/,'odd mobile card count fills the final row');
+assert.match(css,/news-card\[href="\/wiki\/articles-using-the-encyclopaedia\/"\] \.news-card-body::before\{width:62%/,'the Guide receives a more pronounced matching skin regardless of card position');
+assert.match(css,/news-card:last-child:not\(\[href="\/wiki\/articles-using-the-encyclopaedia\/"\]\)\{grid-column:1\/-1;display:grid/,'the final non-Guide card layout never steals the Guide spotlight');
 for(const color of ['#793b4d','#2e507f'])assert(ui.includes(color),'rotating feature has an art-matched '+color+' palette');
 for(const color of ['#54231d','#263c5c','#111216','#293541'])assert(html.includes('data-palette="'+color+'"'),'Spotlight lower fades follow their artwork palettes');
 assert(!html.includes('<div class="credit">Saga of Gu</div>'),'Saga of Gu does not repeat its title as a low-contrast credit');

@@ -57,6 +57,8 @@
  *                 // then unpinned articles follow sorted newest-first.
  *
  * Leave `featured` out entirely for normal date-ordered articles.
+ * The encyclopaedia Guide stays pinned in the Posts archive. On the home
+ * page, the three newest posts lead and the Guide is always appended fourth.
  *
  * CATEGORY ORDER
  * ---------------
@@ -68,6 +70,74 @@
  * to NEWS_CATEGORY_ORDER in js/app.js.
  * ====================================================================== */
 window.OMNIARCH_NEWS = [
+  {
+    slug: 'articles-march-2020-followup-qa-infinite-bloodcore',
+    featured: 0,
+    category: 'Author Updates',
+    title: 'March 21, 2020 Interview: Gu Zhen Ren on Infinite Bloodcore and Reverend Insanity',
+    author: 'The Omniarch',
+    dek: 'An English translation of the questions and answers in the indexed Chinese text of the March 21, 2020 follow-up interview.',
+    date: '2026-11-15',
+    dateLabel: 'November 15, 2026',
+    tags: ['Author Q&A', 'Infinite Bloodcore', 'Reverend Insanity'],
+    excerpt: 'English translation of the questions and answers in the indexed Chinese text. The Tieba poster says the interview was compiled from group-chat records.',
+    body: [
+      '<p class="editorial-note"><strong>Translation note:</strong> The questions and answers below are translated from the indexed Chinese text, preserving their order and wording as closely as possible. Tieba’s post says the interview was compiled from group-chat records. The live Tieba page could not be directly verified, so this translation cannot independently authenticate the wording or attribution.</p>',
+      '<h3>English translation of the questions and answers</h3>',
+      '<section class="qa-transcript">',
+      '<h4>About <em>Infinite Bloodcore</em></h4>',
+      "<p><strong>Question:</strong> Could you reveal the general worldview of <em>Infinite Bloodcore</em>?<br><strong>Gu Zhen Ren:</strong> It is a typical Western-fantasy worldview. There are dragons, elves, and beastfolk. Oh, right, the beastfolk may not be the green-skinned kind; there are catfolk, leopardfolk, tigerfolk, elephantfolk, and so on. It is not like the orc setting in <em>World of Warcraft</em>. That is roughly it. As for why this setting was chosen, you will understand when you see the second and third major volumes.</p>",
+      "<p><strong>Question:</strong> Will there be otherworldly demons, transmigrators, and the like in the new book?<br><strong>Gu Zhen Ren:</strong> The new book will very likely have crossovers with other works, so there is more than one world. Of course there will be transmigration: from one world to another. But nobody will transmigrate from Earth. Earth does not fit with the other worlds in the overall worldview.</p>",
+      "<p><strong>Question:</strong> What is the relationship between the timelines of <em>Infinite Bloodcore</em> and <em>Reverend Insanity</em>? Are they concurrent or one before or after the other?<br><strong>Gu Zhen Ren:</strong> <em>Infinite Bloodcore</em> and <em>Reverend Insanity</em> are unrelated.</p>",
+      "<p><strong>Question:</strong> Can the combat-power ceiling in the new book’s world be invincible under heaven, like a Rank Nine Venerable, or will it still be constrained by numbers?<br><strong>Gu Zhen Ren:</strong> Invincible under heaven? Yes, there is.</p>",
+      "<p><strong>Question:</strong> Will the new otherworldly demon, Peng Da, be the next protagonist?<br><strong>Gu Zhen Ren:</strong> No.</p>",
+      "<p><strong>Question:</strong> Will there be a signing event? I really want to go; that was my youth.<br><strong>Gu Zhen Ren:</strong> A signing event for <em>Reverend Insanity</em>? Hahaha. First wait for this book to be unbanned. I hope the online-fiction environment gets better.</p>",
+      "<p><strong>Question:</strong> What are the new book’s power ranks, specifically? What comes after Bronze, Black Iron, Silver, and Gold?<br><strong>Gu Zhen Ren:</strong> After that, the ranks follow the standard classic Western-fantasy setting: Sanctuary, Legend, and so on.</p>",
+      "<p><strong>Question:</strong> “Stay true to your original aspiration.” Gu Zhen Ren, will you stay true to yours?<br><strong>Gu Zhen Ren:</strong> Of course I have not forgotten. The main purpose of writing is for interest; making money is secondary.</p>",
+      "<p><strong>Question:</strong> Is the protagonist named Zhijin because you like eating enoki mushrooms?<br><strong>Gu Zhen Ren:</strong> The name Zhijin has a deeper meaning. You will understand when you read further. I know many people are dissatisfied with this name; after reading further, you will be satisfied with it.</p>",
+      "<p><strong>Question:</strong> Does Zhijin’s urge to drink blood originate from the “Bloodcore”?<br><strong>Gu Zhen Ren:</strong> I have thought about this question again and again… At present, there is nothing I can say in answer. Sorry! This question does not count, because answering it would affect the reading experience.</p>",
+      "<p><strong>Question:</strong> Why did you choose this kind of Western-style writing for the new book? Was it to try another style, or for some other reason? Was it a decision you thought about for a long time?<br><strong>Gu Zhen Ren:</strong> My main purpose in writing is my interest and hobby; making money is secondary. So, with any subject matter or genre, I naturally want to try it. In the future I will try more subjects, styles, and genres.</p>",
+      "<p><strong>Question:</strong> Do you plan to release a physical edition of <em>Infinite Bloodcore</em>? Some readers really want to collect it.<br><strong>Gu Zhen Ren:</strong> A simplified-Chinese publication of <em>Reverend Insanity</em> is very difficult, to be honest. First, it has to be unbanned, and then completed online. Next, it has to pass publication review before it can be published. Generally speaking, publication review is quite strict. Let us take it one step at a time.<br><br>As for the new book <em>Infinite Bloodcore</em>, I think it will also have strong collectible value once it is complete. This new book has a much better chance of passing review than <em>Reverend Insanity</em>. I will try to get it published in simplified Chinese then.</p>",
+      "<p><strong>Question:</strong> Will <em>The Legends of Ren Zu</em> continue to be updated?<br><strong>Gu Zhen Ren:</strong> The completion of <em>The Legends of Ren Zu</em> needs to correspond with the completion of <em>Reverend Insanity</em>. What is wonderful about <em>The Legends of Ren Zu</em> is not only that its own content contains philosophical elements. It also supplements and explains the writing of <em>Reverend Insanity</em> and elevates its themes.<br><br>So the completion of <em>The Legends of Ren Zu</em> is actually the same as the completion of <em>Reverend Insanity</em>. If <em>Reverend Insanity</em> is complete, <em>The Legends of Ren Zu</em> will definitely be complete. If <em>The Legends of Ren Zu</em> is complete, that means <em>Reverend Insanity</em> is also close to completion.</p>",
+      "<p><strong>Question:</strong> How have you been doing with Hearthstone lately?<br><strong>Gu Zhen Ren:</strong> Not well with Hearthstone; I only picked it up again recently. Hearthstone Battlegrounds is pretty fun, hahaha.</p>",
+      "<p><strong>Question:</strong> In the later part of this book, will the protagonist be beaten down by a group of people or cheat-like characters, like Fang Yuan?<br><strong>Gu Zhen Ren:</strong> It feels like you have developed a psychological shadow from reading it, huh?</p>",
+      "<p><strong>Question:</strong> When will <em>Bloodcore</em> start heating up?<br><strong>Gu Zhen Ren:</strong> Next week’s plot will be closer to the reading habits of online fiction, and the experience will be a bit better. The part of the new book that least fits online-fiction reading habits is actually right at the very beginning, but that part is necessary because the outline requires it. The theme also needs that part.<br><br>Writing this part is actually rather risky. Just read it slowly; it will be fine.</p>",
+      "<p><strong>Question:</strong> Can you tell us what the core of this <em>Bloodcore</em> book is?<br><strong>Gu Zhen Ren:</strong> The theme is rather profound. Everyone can make guesses. Usually, when the novel is complete, I will reveal it.</p>",
+      "<p><strong>Question:</strong> The name <em>Infinite Bloodcore</em> feels kind of lame.<br><strong>Gu Zhen Ren:</strong> It is all right; this title suits the book. “Infinite” does not necessarily mean an infinite-flow genre. Do not limit it.</p>",
+      "<p><strong>Question:</strong> Are you still writing <em>One Piece: Mother Nest Fruit</em>?<br><strong>Gu Zhen Ren:</strong> You are an old reader! I am not writing <em>One Piece</em> anymore. The fanfiction I wrote back then was purely web fiction; its spiritual core was very low, and my writing level was very low too. I did consider writing a story about ninjas. A long time ago, when I was writing the <em>One Piece</em> fanfiction, I said I would write a <em>Naruto</em> fanfiction. In the end, I still have not written it.</p>",
+      '<h4>Other reader questions</h4>',
+      "<p><strong>Question:</strong> What does your hair look like now?<br><strong>Gu Zhen Ren:</strong> It has grown out quite a bit; I have not shaved it recently.</p>",
+      "<p><strong>Question:</strong> Gu Zhen Ren, I have a hair-growth product I can recommend. Do you want the link?<br><strong>Gu Zhen Ren:</strong> I am not bald. Thank you for your concern!!!! (laughing-crying)</p>",
+      "<p><strong>Question:</strong> By the way, that Gu Alliance fanfiction was written by Langya. Gu Zhen Ren, read it and give us your opinion.<br><strong>Gu Zhen Ren:</strong> Hahaha, that is really talented.</p>",
+      "<p><strong>Question:</strong> When can updates resume?<br><strong>Gu Zhen Ren:</strong> I am waiting too. I hope the online-fiction environment gets better.</p>",
+      "<p><strong>Question:</strong> Does “Beast Knight” mean that Zhijin can absorb the powers of all kinds of magical beasts and grow stronger?<br><strong>Gu Zhen Ren:</strong> I cannot spoil that. I can only say that I am very satisfied with this volume’s title. After the first major volume is finished and you have read it, when you look at this title again, you will also feel quite satisfied. This title has at least two layers of meaning. It is an excellent title.</p>",
+      "<p><strong>Question:</strong> Will all ten Venerables appear in the later part of <em>Reverend Insanity</em>?<br><strong>Gu Zhen Ren:</strong> They will.</p>",
+      "<p><strong>Question:</strong> Gu Zhen Ren, how have you been resting lately?<br><strong>Gu Zhen Ren:</strong> It is all right. It is just that imported cases from overseas are a nationwide problem. After all, it is a small city, and the volume of people passing through is not high.</p>",
+      "<p><strong>Question:</strong> Gu Zhen Ren, Western fantasy really is not a genre I like. I can only wait for <em>Reverend Insanity</em> to resume, or support you with the next book.<br><strong>Gu Zhen Ren:</strong> That is all right. Reading should not be forced; do not make yourself uncomfortable. However, there are many good works in Western fantasy. You can read the classics; it would be a pity not to.</p>",
+      "<p><strong>Question:</strong> Does that wolf still have a role?<br><strong>Gu Zhen Ren:</strong> Hmm… which book’s wolf?</p>",
+      "<p><strong>Question:</strong> By the way, are there still Alliance Leader tokens?<br><strong>Gu Zhen Ren:</strong> Because <em>Reverend Insanity</em> was banned, the Alliance Leader records cannot be looked up, so issuing the Alliance Leader tokens has had to be paused. <em>Infinite Bloodcore</em> will have Alliance Leader tokens, but they will have a different style.<br><br>It is said that collecting all the Alliance Leader tokens can summon a dragon… (snickering)<br><br>Starting with <em>Reverend Insanity</em>, every book will have Alliance Leader tokens.</p>",
+      "<p><strong>Question:</strong> I suggest making the new book’s Alliance Leader tokens Western-style, maybe a scroll or something.<br><strong>Gu Zhen Ren:</strong> That could be considered. Good idea!</p>",
+      "<p><strong>Question:</strong> Make one a drop of blood, like the Bloodcore.<br><strong>Gu Zhen Ren:</strong> It could also be a red crystal pendant like a Bloodcore.</p>",
+      '<h4>Further questions and closing exchanges</h4>',
+      "<p><strong>Question:</strong> Who are all the chief and deputy envoys of Shadow Sect?<br><strong>Gu Zhen Ren:</strong> Hard to answer. I need to check the outline. I remember there are chief and deputy envoys in all Five Regions; there are quite a lot.</p>",
+      "<p><strong>Question:</strong> Gu Zhen Ren, is the character on the cover of the new book Zhijin?<br><strong>Gu Zhen Ren:</strong> He is the protagonist.</p>",
+      "<p><strong>Question:</strong> Oh, right, will the stories of “Ironblood” and “Hotblood” after <em>Reverend Insanity</em> take place next door to the Gu world?<br><strong>Gu Zhen Ren:</strong> “Ironblood” will be urban or historical, and “Hotblood” will be xuanhuan or Western fantasy. I already have fairly mature ideas, but the themes cannot yet be explored deeply; they are still developing.</p>",
+      "<p><strong>Question:</strong> Gu Zhen Ren, how many protagonists does the new book have? (Serious question.)<br><strong>Gu Zhen Ren:</strong> One. There are many important supporting characters.</p>",
+      "<p><strong>Question:</strong> Does the new book have no heroine?<br><strong>Gu Zhen Ren:</strong> It depends on what standard you have for a heroine. If the standard is low, quite a few fit. If the standard is high, then there is none.</p>",
+      "<p><strong>Question:</strong> May I ask, will the protagonist remain a virgin the whole time?<br><strong>Gu Zhen Ren:</strong> This is not important. Is this question important?</p>",
+      "<p><strong>Question:</strong> Is the new book’s structure similar to <em>Fullmetal Alchemist</em>, with the number of characters reduced, each character portrayed three-dimensionally, and the overall story structure made more integrated?<br><strong>Gu Zhen Ren:</strong> This question is quite high-quality. Most of the characters are carefully crafted. They are all meant to express and deepen the theme.<br><br>Character names usually contain the characters’ fates.</p>",
+      "<p><strong>Question:</strong> Which are the multiple compound killer moves Fang Yuan has kept hidden?<br><strong>Gu Zhen Ren:</strong> Related.</p>",
+      "<p><strong>Question:</strong> Is Legend the ceiling of combat power?<br><strong>Gu Zhen Ren:</strong> No. All right, good night, everyone. Thank you for supporting the new book. 886 (goodbye).</p>",
+      '</section>',
+      '<p class="editorial-note">Translator’s note: “Xuanhuan” is retained as a genre term. “Alliance Leader token” renders 盟主令; the original thread does not provide an official English term.</p>'
+    ],
+    sources: [
+      {label: 'Baidu Tieba: “续·关于蛊真人与《无限血核》的第二次访谈（2020.03.21）” (the post says the material is compiled from group-chat records)', url: 'https://tieba.baidu.com/p/6567423665'},
+      {label: 'Baidu Tieba mobile indexed rendering of thread 6567423665; same thread, not an independent witness', url: 'https://waptieba.baidu.com/p/6567423665?lp=5028&mo_device=1&is_jingpost=1'},
+      {label: 'Related: March 10, 2020 Q&A full transcript', url: '/wiki/articles-march-2020-qa-full-transcript/'}
+    ],
+    related: ['articles-march-2020-qa-full-transcript', 'articles-ren-zu-last-two-children', 'articles-infinite-bloodcore-profile']
+  },
   {
     slug: 'articles-ren-zu-last-two-children',
     featured: 0,
@@ -169,7 +239,7 @@ window.OMNIARCH_NEWS = [
   },
   {
     slug: 'articles-using-the-encyclopaedia',
-    featured: 0,
+    featured: 3,
     category: 'Site Guide',
     title: 'A guide to the Gu Zhen Ren Encyclopaedia',
     author: 'The Omniarch',
