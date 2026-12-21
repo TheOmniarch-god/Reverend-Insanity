@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict');
+const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('playwright-core'),binary=require('@sparticuz/chromium').default;
 const base=process.env.TEST_BASE_URL||'http://127.0.0.1:8000';
 function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].includes(shape.trim()),message)}
@@ -20,8 +20,11 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   const homeCards=page.locator('.home-news-grid .news-card');
   const guideCard=page.locator('.home-news-grid .news-card[href="/wiki/articles-using-the-encyclopaedia/"]');
   assert.equal(await guideCard.count(),1,'the Guide remains in the featured cards');
-  assert.equal(await homeCards.last().getAttribute('href'),'/wiki/articles-using-the-encyclopaedia/','the Guide follows the three newest posts');
-  assert.notEqual(await homeCards.first().getAttribute('href'),'/wiki/articles-using-the-encyclopaedia/','new posts appear above the Guide');
+  assert.equal(await homeCards.first().getAttribute('href'),'/wiki/articles-using-the-encyclopaedia/','the permanent Guide leads the desktop featured posts');
+  assert.notEqual(await homeCards.nth(1).getAttribute('href'),'/wiki/articles-using-the-encyclopaedia/','the newest post is also featured immediately after the Guide');
+  const featuredPositions=await homeCards.evaluateAll(es=>es.map(e=>({href:e.getAttribute('href'),y:e.getBoundingClientRect().y,width:e.getBoundingClientRect().width})));
+  const guidePosition=featuredPositions.find(p=>p.href==='/wiki/articles-using-the-encyclopaedia/'),otherPositions=featuredPositions.filter(p=>p.href!=='/wiki/articles-using-the-encyclopaedia/');
+  if(width<=600)assert(guidePosition.width>width*.8&&guidePosition.y>Math.max(...otherPositions.map(p=>p.y)),'mobile moves the wide Guide to the last row');else assert(guidePosition.y<=Math.min(...otherPositions.map(p=>p.y)),'desktop keeps the Guide first');
   assert.equal(await guideCard.locator('.news-card-image img').getAttribute('src'),'/assets/inline/gu-seal-icon.png','the permanent Guide card keeps its optimized seal thumbnail');
   const homeImageStyle=await guideCard.locator('.news-card-image img').evaluate(img=>{const r=img.parentElement.getBoundingClientRect(),style=getComputedStyle(img);return {fit:style.objectFit,ratio:r.width/r.height,shape:style.getPropertyValue('corner-shape'),radius:style.borderRadius}});
   assert.equal(homeImageStyle.fit,'contain','the featured Guide seal is contained rather than cropped');
@@ -41,6 +44,8 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert.equal(archiveImageStyle.fit,'cover','archive card artwork fills its fixed crop without distortion');
   assert(archiveImageStyle.radius!=='0px','archive artwork has a softened squircle frame');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(archiveImageStyle.shape,'modern browsers use a true superellipse corner');
+  for(const slug of ['articles-ren-zu-last-two-children','articles-march-2020-qa-full-transcript'])assert(!(await page.locator('.news-portal .news-card[href="/wiki/'+slug+'/"]').getAttribute('class')).includes('news-card--text-only'),slug+' avoids text-only treatment because its source had an image');
+  assert.match(fs.readFileSync('js/app.js','utf8'),/!cover&&n\.sourceHasImages===false/,'the container is restricted to confirmed source posts without images');
   assert.equal(await page.locator('.news-portal .news-card').count(),12);assert.equal(await page.locator('.news-portal .news-image-number').count(),0);assert.equal(await page.locator('.news-portal .news-card a').count(),0);assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'portal has no overflow');
  }
  // Verify the homepage skin is genuinely theme-aware and reaches the card edge,

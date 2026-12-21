@@ -3655,6 +3655,8 @@ html[data-theme="dark"] .wiki-view .lead a,html[data-theme="dark"] .wiki-view .s
    than this borderless treatment - only the Articles index below uses it.) */
 .home-news-grid,.news-portal .news-grid{gap:1.5rem 1.2rem}
 .news-portal .news-card{border-top:1px solid var(--tg-border-color-base);padding-top:.7rem}
+.news-portal .news-card--text-only{border:1px solid var(--tg-border-color-base);border-radius:12px;background:var(--tg-color-surface-1);padding:.45rem .65rem .75rem}
+.news-portal .news-card--text-only .news-card-body{padding:.55rem .15rem .1rem}
 .home-news-grid .news-card-image,.news-portal .news-card-image{position:relative;aspect-ratio:16/9;background:var(--tg-color-surface-3)}
 .news-portal .news-card-image{border-radius:3px}
 .news-card-image::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(8,10,13,.65));pointer-events:none}
@@ -3929,7 +3931,7 @@ html[data-theme="dark"] .tabs-wrap .tab-scrollbar::-moz-range-track{background:c
 @media(max-width:1024px), (hover:none) and (pointer:coarse){.rail{position:fixed;top:auto;bottom:0;left:0;right:0;transform:translateZ(0);backface-visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.home-news-grid .news-card{transition:none}.home-news-grid .news-card:hover{transform:none}}
 
-@media(max-width:600px){.home-news-grid .news-card[href="/wiki/articles-using-the-encyclopaedia/"]{grid-column:1 / -1}.home-news-grid .news-card[href="/wiki/articles-using-the-encyclopaedia/"] .news-card-image{aspect-ratio:21/9}.home-news-grid .news-card[href="/wiki/articles-using-the-encyclopaedia/"] p{display:block}}
+@media(max-width:600px){.home-news-grid .news-card[href="/wiki/articles-using-the-encyclopaedia/"]{grid-column:1 / -1;order:1}.home-news-grid .news-card[href="/wiki/articles-using-the-encyclopaedia/"] .news-card-image{aspect-ratio:21/9}.home-news-grid .news-card[href="/wiki/articles-using-the-encyclopaedia/"] p{display:block}}
 
 /* The guide seal is a contained mark on the same progressive-red tile, not a cropped full-bleed photo. */
 .home-news-grid .news-card-image:has(img[src*="gu-seal-icon"]){background:var(--tg-color-progressive)}
@@ -3947,7 +3949,7 @@ html[data-theme="dark"] .tabs-wrap .tab-scrollbar::-moz-range-track{background:c
 .news-portal>.archive-portal-link span{font-size:.78rem;letter-spacing:.02em;color:var(--tg-color-subtle)}
 .news-portal>.archive-portal-link::after{content:"✦";position:absolute;z-index:-1;right:1.3rem;top:50%;transform:translateY(-50%);font-size:4rem;color:color-mix(in srgb,var(--tg-color-link) 12%,transparent)}
 .news-portal>.archive-portal-link:hover{border-color:var(--tg-color-link);transform:translateY(-2px)}
-/* Three current posts lead the mobile grid; the always-featured Guide closes it on a full-width row. */
+/* Desktop leads with the permanent Guide; on mobile the three newest posts lead and the Guide moves to a full-width last row. */
 @media(max-width:600px){.home-news-grid .news-card:last-child:not([href="/wiki/articles-using-the-encyclopaedia/"]){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.home-news-grid .news-card:last-child:not([href="/wiki/articles-using-the-encyclopaedia/"]) .news-card-image{margin:.45rem;aspect-ratio:1.35}.home-news-grid .news-card:last-child:not([href="/wiki/articles-using-the-encyclopaedia/"]) .news-card-body{padding:.75rem}.home-news-grid .news-card:last-child:not([href="/wiki/articles-using-the-encyclopaedia/"]) p{display:-webkit-box;-webkit-line-clamp:3}}
 /* Each changing feature and Spotlight slide tints its fade from its own art palette. */
 .featured-article-image .tg-card-afterImage .grad{background:linear-gradient(to top,var(--slot,#40503c) 8%,color-mix(in srgb,var(--slot,#40503c) 70%,transparent) 55%,transparent 100%)}
