@@ -3,7 +3,7 @@ const c={window:{OMNIARCH_ARTICLES:{}}};vm.runInNewContext(fs.readFileSync('js/n
 const all=c.window.OMNIARCH_NEWS;
 assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-apology-eight-honours','articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-march-2020-followup-qa-infinite-bloodcore','articles-march-2020-qa-full-transcript','articles-mythbusting-gu-zhen-ren-rumors','articles-ren-zu-last-two-children','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book','articles-using-the-encyclopaedia']);
 assert.equal(all.length,12,'all twelve published posts are present');
-for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);if(n.slug!=='articles-using-the-encyclopaedia')assert(n.sources.length,n.slug+' has sources');if(n.cover)assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');}
+for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);if(n.slug!=='articles-using-the-encyclopaedia')assert(n.sources.length,n.slug+' has sources');if(n.cover)assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');if(n.coverThumb)assert(fs.existsSync('.'+n.coverThumb),n.slug+' card image exists');}
 
 // Read the dimensions from the actual WebP container instead of trusting only
 // metadata, so a mislabeled 2K export cannot pass the 4K asset regression.
@@ -45,12 +45,8 @@ assert.equal(chair.coverLayout,'square','the tall Chair Guy cover gets a screen-
 assert.deepEqual(Array.from(chair.coverDimensions),[2310,3840],'the Chair Guy artwork keeps its portrait ratio');
 assert(!c.window.OMNIARCH_ARTICLES['articles-fang-yuan-second-life'],'removed articles are not registered as routes');
 
-// Portal ordering keeps recent additions ahead of the permanent Guide; the
-// homepage separately features its three newest posts followed by the Guide.
+// The homepage separately leads with the Guide and keeps its newest posts visible.
 const bySlug=Object.fromEntries(all.map(n=>[n.slug,n]));
-assert.equal(bySlug['articles-legendary-chair-guy'].featured,1,'chair-guy article is pinned first');
-assert.equal(bySlug['articles-the-hiatus-letter'].featured,2,'hiatus article is pinned third');
-assert.equal(bySlug['articles-using-the-encyclopaedia'].featured,3,'the Guide remains a permanent featured post after the newer posts');
 assert.equal(bySlug['articles-the-hiatus-letter'].title,"The Hiatus: Gu Zhen Ren's Depression",'hiatus article uses the approved headline');
 function newsList(items){
   return items.slice().sort((x,y)=>{
@@ -60,12 +56,18 @@ function newsList(items){
   });
 }
 const ordered=newsList(all);
-assert.equal(ordered[0].slug,'articles-march-2020-followup-qa-infinite-bloodcore','new interview is featured ahead of the Guide');
-assert.equal(ordered[1].slug,'articles-ren-zu-last-two-children','recent Ren Zu Q&A is featured ahead of the Guide');
-assert.equal(ordered[2].slug,'articles-march-2020-qa-full-transcript','recent full transcript is featured ahead of the Guide');
-assert.equal(ordered[3].slug,'articles-legendary-chair-guy','chair-guy remains pinned ahead of the Guide');
-assert.equal(ordered[4].slug,'articles-the-hiatus-letter','hiatus-letter remains pinned ahead of the Guide');
-assert.equal(ordered[5].slug,'articles-using-the-encyclopaedia','site Guide remains featured after current posts');
+assert.equal(ordered[0].slug,'articles-the-ten-year-author-qa','newest post leads the Posts archive');
+assert.equal(ordered[1].slug,'articles-the-vote-that-wasnt-about-the-book','newer posts precede older evergreen articles');
+assert.equal(ordered[2].slug,'articles-infinite-bloodcore-profile','newer posts stay above the older archive entries');
+assert.equal(ordered.findIndex(n=>n.slug==='articles-using-the-encyclopaedia')>2,true,'the Guide remains available in the archive without displacing newer posts');
+assert.match(ordered[0].title,/December 15, 2022/,'the Ten-Year Q&A title includes its source date');
+assert.equal(ordered.some(n=>n.featured!=null),false,'archive sorting is not overridden by legacy pinned posts');
+assert.equal(all.find(n=>n.slug==='articles-march-2020-qa-full-transcript').sourceHasImages,true,'the March 10 source post is known to carry an image');
+assert.equal(all.find(n=>n.slug==='articles-ren-zu-last-two-children').sourceHasImages,true,'the Ren Zu answer comes from the same image-bearing source post');
+const tenYear=all.find(n=>n.slug==='articles-the-ten-year-author-qa'),tenYearHTML=tenYear.body.join('');
+assert.equal((tenYearHTML.match(/<h4>Question \d+<\/h4>/g)||[]).length,67,'the anniversary article uses the supplied 67-question transcript');
+assert.match(tenYearHTML,/Dardex as translator, Deus as editor, and Chibi as proofreader/,'the source translation credits are retained');
+assert.match(tenYearHTML,/Questions and answers/,'the anniversary page is presented as a Q&A, not an interpretive essay');
 
 // Every article must resolve to a portal section (explicit category, or a tags[0]/"More" fallback).
 for(const n of all){

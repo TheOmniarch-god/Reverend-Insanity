@@ -462,7 +462,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     // cards into portal sections, see newsCategory()/renderNewsPortal().
     var cover=n.coverThumb||n.cover,dims=n.coverDimensions||[];
     var imageSize=dims.length===2?' width="'+esc(dims[0])+'" height="'+esc(dims[1])+'"':'';
-    return '<a class="news-card" href="/wiki/'+esc(n.slug)+'/">'
+    return '<a class="news-card'+(!cover&&n.sourceHasImages===false?' news-card--text-only':'')+'" href="/wiki/'+esc(n.slug)+'/">'
       +(cover?'<span class="news-card-image"><img src="'+esc(cover)+'"'+imageSize+' alt="" loading="lazy" decoding="async"></span>':'')
       +'<div class="news-card-body">'+(n.tags&&n.tags.length?'<span class="news-card-category">'+esc(n.tags[0])+'</span>':'')+'<h3>'+esc(n.title)+'</h3><p>'+esc(n.excerpt||n.dek||'')+'</p>'
       +'<span class="news-card-meta">'+(n.author?esc(n.author)+' · ':'')+'<time datetime="'+esc(n.date||'')+'">'+esc(n.dateLabel||n.date||'')+'</time></span>'+(n.spoiler?'<span class="news-card-spoiler">'+esc(n.spoiler)+'</span>':'')+'</div></a>';
@@ -651,7 +651,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var guide=items.find(function(n){return n.slug==='articles-using-the-encyclopaedia';});
     var recent=items.filter(function(n){return n.slug!=='articles-using-the-encyclopaedia';})
       .sort(function(a,b){return (b.date||'').localeCompare(a.date||'');}).slice(0,3);
-    if(guide) recent.push(guide); else recent=items.slice(0,4);
+    if(guide) recent.unshift(guide); else recent=items.slice(0,4);
     return '<div class="news-grid home-news-grid">'+recent.map(newsCardHTML).join('')+'</div>';
   }
   window.renderHomeNewsHTML = renderHomeNewsHTML;
