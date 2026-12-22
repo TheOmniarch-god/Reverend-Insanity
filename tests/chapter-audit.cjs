@@ -14,6 +14,7 @@ for(const [id,a] of Object.entries(A)){if(!a.sections)continue;assert(a.sections
 assert(A['spring-autumn-cicada'].sections[0].paragraphs.join(' ').includes('speculates'));
 assert.equal(A['granny-shen'].t,'Matron Shen');
 assert.deepEqual(Array.from(A['fang-yuan'].sections,section=>section.title),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 13','Appearance'],'Fang Yuan is organized as a character entry followed by a bounded recap');
+assert.deepEqual(Array.from(A['fang-zheng'].sections,section=>section.title),['Relationships and development','Aptitude and cultivation'],'Fang Zheng gets only the topics supported by his entry, not Fang Yuan’s outline');
 assert(!A['fang-yuan'].ib.some(row=>row[0]==='Rank'),'omit a rank not established in the reviewed chapters');
 assert(w.document.querySelector('.lead').textContent.includes('aims to reach Third Revolution'),'lead foregrounds identity and goal, not a scene-by-scene recap');
 assert(w.document.querySelector('#section-history-through-chapter-13').parentElement.querySelector('.chapter-reference[href="/reader/chapter-1/"]'));
