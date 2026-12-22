@@ -15,8 +15,8 @@ name: Refresh donghua & community videos
 # key from https://console.cloud.google.com/. Until that secret exists, or if
 # it is ever revoked or the daily quota is hit, scripts/update-donghua-data.cjs
 # fails without making changes, so js/donghua-data.js's last good data keeps
-# the carousel working. A changed refresh calls the publisher explicitly:
-# pushes made by GITHUB_TOKEN do not trigger push workflows.
+# the carousel working. A changed refresh is published by the public-runner
+# fallback after it detects the updated trusted private main revision.
 on:
   schedule:
     - cron: '0 6 * * *'
@@ -32,8 +32,6 @@ concurrency:
 jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
-    outputs:
-      changed: ${{ steps.commit.outputs.changed }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,24 +46,13 @@ jobs:
         run: node scripts/update-donghua-data.cjs
 
       - name: Commit if the data changed
-        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add js/donghua-data.js
           if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes to commit."
           else
             git commit -m "Refresh donghua & community video carousel"
             git push origin HEAD:main
-            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-
-  publish:
-    needs: refresh
-    if: needs.refresh.outputs.changed == 'true'
-    uses: ./.github/workflows/publish-pages.yml
-    with:
-      source_ref: main
-    secrets: inherit

@@ -1,5 +1,21 @@
 # GitHub Pages publishing
 
+## Operational default: public-runner fallback only
+
+The owner's live-site publishing preference is to use only the public-runner
+fallback workflow, **Publish website backup**, in
+`TheOmniarch-god/TheOmniarch-god.github.io`. Do not trigger the private-repository
+**Publish public website** workflow for live releases. This preference is also
+recorded in the root `AGENTS.md` for future coding sessions.
+
+The fallback builds only the trusted private repository's `main` branch. Merge
+the intended changes into private `main` first, then manually dispatch the
+public **Publish website backup** workflow from its trusted `main` branch. Wait
+for the checked export push and the separate Pages deployment to complete, then
+verify the live site. The retired private publisher is not part of this release
+path. This is the selected operational route, not a guarantee that GitHub billing,
+Actions, token, or Pages restrictions will be bypassed.
+
 The private repository is the source of truth. The public repository
 `TheOmniarch-god/TheOmniarch-god.github.io` should contain **only the contents of
 `dist/`**, never this entire private repository.
@@ -74,54 +90,45 @@ DNS and Vercel account access are separate from GitHub access. This preparation
 does not change either. If cutover fails, restore the previous DNS records while
 Vercel is still available.
 
-## Automated cross-repository publishing
+## Public-runner fallback publishing
 
-`.github/workflows/publish-pages.yml` runs automatically on every push to `main`.
-A manual Run workflow option remains available as a backup. Feature-branch pushes
-and pull requests do not publish; merging into `main` does.
-It exports and checks the website before checking out the destination, then
-syncs only `dist/` into the public repository. It uses a normal commit/push (no
-force push). Every publishing run exports `reverendinsanity.com.ng` automatically
-and checks the CNAME before syncing. There is no domain checkbox to remember.
-Publishing remains manual; this workflow does not change DNS or Pages settings.
+The private-repository publisher has been retired as a live-site route. The
+active **Publish website backup** workflow runs in the public Pages repository
+and builds only the trusted private repository's `main` branch. It can run from
+a five-minute schedule or be manually dispatched from the public repository's
+`main`; it never accepts pull-request code or an arbitrary source branch.
 
-One-time owner setup:
+For a release, merge the reviewed source changes to private `main`. The scheduled
+public workflow detects that revision and builds it; an authorized owner may
+also manually dispatch **Publish website backup** from the public repository's
+`main` for an immediate retry. The workflow validates the export, pushes only
+approved public files to public `main`, and preserves public-only files and
+workflow configuration. Verify the workflow run, the separate GitHub Pages
+build, and the live site. A successful workflow run alone is not proof that the
+site has finished deploying.
 
-1. Initialize the public repository with a README on `main` if it is empty.
-2. Create a fine-grained personal access token owned by `TheOmniarch-god`, limited
-   to `TheOmniarch-god.github.io`, with **Contents: Read and write**. No Actions,
-   Workflows, or administration permissions are needed. Choose an expiry and
-   rotate it before it expires. Never send the token in chat or commit it.
-3. In the **private** repository, Settings → Environments → New environment:
-   `public-website`. Add environment secret `PAGES_PUBLISH_TOKEN` with that token.
-   Consider required reviewers if supported by your GitHub plan.
-4. Review and merge the prepared source branch into the private default branch.
-   A workflow_dispatch workflow must exist on the default branch before its
-   Run workflow button becomes available.
-5. Merge approved changes into `main`. Publishing starts automatically, validates
-   the export, then pushes it to the public repository. The production custom
-   domain is always included. Review the resulting Actions and Pages deployments.
-   For a manual retry, use Actions → Publish public website → Run workflow → main.
-6. Keep public repo Pages configured from `main` / root, with custom domain
-   `reverendinsanity.com.ng` and Enforce HTTPS enabled. For future updates,
-   merge changes into `main`; no workflow button or domain input is required.
+The public workflow requires separately scoped public-repository Actions
+secrets: `PRIVATE_SOURCE_READ_TOKEN` (private source, Contents read-only) and
+`PUBLIC_PAGES_WRITE_TOKEN` (public Pages repository, Contents read/write). Keep
+tokens in GitHub Secrets only; never send or commit them. The fallback is the
+only live-site publishing route by owner preference. It does not change DNS or
+Pages settings, and it is not a guarantee against GitHub billing, Actions,
+token, or Pages restrictions.
 
-The PAT is used only by GitHub Actions, not by the Arena session. Its push can
-trigger the destination's branch-based Pages build. The ordinary private-repo
-GITHUB_TOKEN cannot publish to this separate public repository.
+The donghua refresh workflow only updates source data on private `main`; the
+public fallback picks up that revision on its next scheduled check. Do not run
+multiple publishers for the same revision.
 
-The temporary gallery preview workflow has been retired. Each publish removes
-only the old `previews/gallery/` directory and preserves unrelated preview folders.
-The gallery is served at `/wiki/gallery/`; legacy `/wiki/images/` routes redirect to their corresponding Gallery routes. Automatic publishing
-still requires the existing environment secret and any configured environment
-approvals; it does not bypass GitHub protection rules.
+The temporary gallery preview workflow has been retired. The gallery is served
+at `/wiki/gallery/`; legacy `/wiki/images/` routes redirect to their
+corresponding Gallery routes.
 
 ## Artwork catalogue
 
 The Images catalogue follows `research/art/source/user-structure.md` and the
 owner's subsequent refinements. Edit reviewed records in
 `research/art/catalogue.json`; the normal exporter rebuilds `js/gallery-data.js`
-automatically. The publishing workflow validates catalogue links/assets before
+automatically. The public-runner fallback validates catalogue links/assets before
 syncing. Gallery routes receive real HTML shells for direct loading on Pages.
 Only optimized images under `assets/collection/` and generated public metadata
 are published. Private source-verification indexes stored alongside image
@@ -160,45 +167,17 @@ cache a link's preview image once on their own servers; they have no way to
 detect a viewer's device theme, so a single design is used for every card
 rather than separate light/dark variants.
 
-## Manual staging if private GitHub Actions cannot run
+## Retired manual staging route
 
-The Pages source is a **separate public repository**. Its previous branch-based
-Pages deployments have succeeded independently of the private publishing job,
-although GitHub billing or service restrictions can still prevent a future Pages
-build. This fallback does not alter billing, credentials, DNS or Pages settings.
-It requires an authorised person with both repositories locally checked out.
+Directly copying a staged export into the public repository is no longer the
+selected publishing path. Do not use `scripts/stage-pages-manually.py` for live
+releases; use the public-runner fallback above.
 
-1. In a trusted local checkout of this source, install Node.js 22, Python 3,
-   Pillow (`python3 -m pip install Pillow==13.0.0`) and community dependencies
-   (`npm ci --prefix community --no-audit --no-fund`). Check out the desired
-   source revision. Do not put credentials in the repository or in chat.
-2. Separately obtain a **clean** local checkout of the public repository,
-   `TheOmniarch-god/TheOmniarch-god.github.io`, already on `main` and up to date.
-3. From this source checkout, run:
+## Public-runner workflow details
 
-   ```sh
-   python3 scripts/stage-pages-manually.py /path/to/public-pages-checkout
-   ```
-
-   The script checks the destination, rebuilds the allowlisted public export with
-   its custom domain, runs the normal checks, and copies it into the public
-   checkout. It does **not** commit, push, switch branches or remove existing
-   files. It refuses a dirty checkout and symlinks. Existing destination-only
-   files, including previews, are deliberately retained, so removals must be
-   reviewed and handled separately; this is not an exact `rsync --delete` mirror.
-4. Review `git status` and `git diff` in the public checkout, especially CNAME,
-   then an authorised owner can commit and publish those reviewed changes through
-   their usual GitHub process. Verify the separate Pages build and the live site.
-   A successful staging operation alone does **not** mean the site is live.
-
-This is an operational fallback, not a guarantee that GitHub will accept or
-complete a Pages deployment while the account has a billing or service issue.
-
-### Manual public-runner fallback
-
-`scripts/public-backup-publisher.yml` is a template for the **public** Pages
-repository's `.github/workflows/` directory, not an active source-repo workflow.
-It is manual-only and needs two separately scoped public-repository Actions secrets:
+`scripts/public-backup-publisher.yml` is the source-controlled workflow for the
+active **public** Pages repository workflow. The public workflow has a five-minute
+scheduled check and manual dispatch; it needs two separately scoped Actions secrets:
 `PRIVATE_SOURCE_READ_TOKEN` (private source, Contents read-only) and
 `PUBLIC_PAGES_WRITE_TOKEN` (public Pages repository, Contents read/write). Never
 put either token in chat, logs, source code, or artifacts. Review who can edit
@@ -207,12 +186,11 @@ Only the source's trusted `main` is built; no pull-request code or arbitrary ref
 The checked export is copied without deletions; public-only files, previews, and
 `.github` are preserved. This is not an exact mirror; review obsolete public
 files separately. The push is non-force and fails if public `main` moved.
-The regular publisher likewise preserves `.github`, so backup workflows survive
-when private Actions resume. Do not run both publishers simultaneously. Confirm
-the separate Pages deployment and live site after a backup run. GitHub may still
+The workflow preserves `.github` so its own configuration survives publication.
+Confirm the separate Pages deployment and live site after a backup run. GitHub may still
 block the public job or token-backed push; a successful dry run does not prove a
 publish succeeded. Rotate tokens and revoke them when no longer needed.
 
 The manual backup workflow template optionally caches only generated **public** artwork share cards. Its exact key includes the artwork assets, catalogue, fonts, builder and pinned Pillow version; a missing or incomplete cache triggers a full rebuild. It does not cache private source. The first run after installing the updated public workflow fills the cache; later unchanged-artwork runs can reuse it. The public workflow must be dispatched from its trusted `main` branch. Normal validation and Pages deployment still run, and cache storage/eviction follows GitHub's applicable limits.
 
-The backup workflow template supports both manual dispatch and a five-minute scheduled check. A scheduled run compares an irreversible fingerprint of private main with a public marker from the last successful backup; only changed or unverified revisions trigger a full build. Manual dispatch always rebuilds. GitHub may delay scheduled jobs, and Actions/Pages availability and applicable usage limits still apply. The publisher serializes its own runs; the separate private publisher does not share that lock, so avoid running both publishers at once. Public-branch changes during a build cause a safe push failure rather than an overwrite.
+The backup workflow template supports both manual dispatch and a five-minute scheduled check. A scheduled run compares an irreversible fingerprint of private main with a public marker from the last successful backup; only changed or unverified revisions trigger a full build. Manual dispatch always rebuilds. GitHub may delay scheduled jobs, and Actions/Pages availability and applicable usage limits still apply. The publisher serializes its own runs. Public-branch changes during a build cause a safe push failure rather than an overwrite.
