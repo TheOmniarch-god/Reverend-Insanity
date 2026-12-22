@@ -235,12 +235,13 @@ if (useShareCache && cacheHelpers.validCache(root, shareCache, cacheCatalogue)) 
 const cleanCardText = value => String(value || '').replace(/<[^>]*>/g, ' ')
   .replace(/&(?:amp|quot|#39|lt|gt);/gi, ' ').replace(/\s+/g, ' ').trim();
 const newsShareManifest = (context.window.OMNIARCH_NEWS || [])
-  .filter(article => article.cover && article.cover.startsWith('/assets/'))
+  .filter(article => (article.cover || article.coverThumb)
+    && (article.cover || article.coverThumb).startsWith('/assets/'))
   .map(article => ({
     kind: 'article',
     slug: article.slug,
     image: article.shareImage || (article.slug === 'articles-using-the-encyclopaedia'
-      ? '/assets/inline/site-guide-homepage.webp' : article.cover),
+      ? '/assets/inline/site-guide-homepage.webp' : (article.cover || article.coverThumb)),
     title: cleanCardText(article.title),
     summary: cleanCardText(article.dek || article.excerpt),
     category: cleanCardText(article.category || (article.tags || [])[0] || 'Article'),
@@ -317,13 +318,13 @@ if (!readerData || !Array.isArray(readerData.chapters) || !readerPreface) {
 }
 const readerShareManifest = [
   {
-    kind: 'reader', slug: 'index', image: '/assets/inline/gu-seal-icon.png',
+    kind: 'reader', slug: 'index', image: '/assets/inline/ri-cover.jpg',
     title: 'Read Gu Zhen Ren',
     summary: 'Enter the Reader for the author’s preface and the available chapters of Reverend Insanity, translated by The Omniarch.',
     category: 'THE READER', byline: 'THE OMNIARCH TRANSLATION'
   },
   {
-    kind: 'reader', slug: 'preface', image: '/assets/inline/tile-authors-preface.webp',
+    kind: 'reader', slug: 'preface', image: '/assets/inline/ri-cover.jpg',
     title: 'Author’s Preface: ' + cleanCardText(readerPreface.title),
     summary: readerExcerpt(readerPreface),
     category: 'THE PREFACE', byline: 'GU ZHEN REN · TRANSLATED BY THE OMNIARCH'
@@ -331,7 +332,7 @@ const readerShareManifest = [
   ...readerData.chapters.map(chapter => ({
     kind: 'reader',
     slug: 'chapter-' + chapter.number,
-    image: '/assets/inline/tile-volume-1.webp',
+    image: '/assets/inline/ri-cover.jpg',
     title: cleanCardText(chapter.title),
     summary: readerExcerpt(chapter),
     category: 'THE READER · VOLUME ONE',
@@ -380,7 +381,8 @@ function artworkOgImage(slug) {
 const newsShareInfo = new Map();
 function newsOgImage(slug) {
   const article = (context.window.OMNIARCH_NEWS || []).find(item => item.slug === slug);
-  if (!article || !article.cover || !article.cover.startsWith('/assets/')) return null;
+  const cover = article && (article.cover || article.coverThumb);
+  if (!article || !cover || !cover.startsWith('/assets/')) return null;
   const cardPath = path.join(shareCardDir, 'article-' + slug + '.jpg');
   if (!fs.existsSync(cardPath)) return null;
   if (!newsShareInfo.has(slug)) {
@@ -426,8 +428,8 @@ function readerOgImage(slug) {
       width: size.width,
       height: size.height,
       alt: slug === 'index'
-        ? 'Gu insignia on the Reader share card.'
-        : page.title + ': Reader card with chapter details and translation credit.'
+        ? 'Reverend Insanity cover artwork on the Reader share card.'
+        : page.title + ': Reverend Insanity cover artwork with Reader details and translation credit.'
     });
   }
   return readerShareInfo.get(slug);
