@@ -38,6 +38,21 @@ assert(qingMao.querySelector('meta[property="og:image:alt"]').content.includes('
 assert(qingMao.querySelector('meta[name="twitter:image"]').content.includes('/assets/share/wiki-qing-mao-mountain.jpg?v='));
 assert(fs.existsSync('dist/assets/share/wiki-qing-mao-mountain.jpg'));
 const news=doc('wiki/articles-apology-eight-honours/index.html');assert(news.querySelector('#wiki-article').textContent.includes('Hu Jintao'));
+const postsPortal=doc('wiki/articles/index.html');
+for(const slug of ['articles-march-2020-followup-qa-infinite-bloodcore','articles-ren-zu-last-two-children','articles-march-2020-qa-full-transcript']){
+  const card=postsPortal.querySelector('.news-card[href="/wiki/'+slug+'/"]');
+  assert(card&&card.classList.contains('news-card--text-only'),'a post without a cover keeps its own card container: '+slug);
+  assert(card.querySelector('.news-card-image--placeholder'),'a post without a cover gets a consistent visual frame: '+slug);
+}
+const revolutionPost=doc('wiki/articles-why-revolution/index.html');
+assert.equal(revolutionPost.querySelector('link[rel="canonical"]').href,'https://reverendinsanity.com.ng/wiki/articles-why-revolution/');
+assert.equal(revolutionPost.querySelector('meta[property="og:title"]').content,'Why “Revolution”? The Translation of 转 in Reverend Insanity');
+assert(revolutionPost.querySelector('#wiki-article').textContent.includes('zhuǎn (third tone)'));
+assert(revolutionPost.querySelector('#wiki-article').textContent.includes('strongest when it remains a comparison'));
+assert.equal(revolutionPost.querySelectorAll('.news-sources a').length,9);
+assert(revolutionPost.querySelector('#wiki-article').textContent.includes('it does not make a Gu Master’s level the same thing as an alchemical operation'));
+assert(revolutionPost.querySelector('#wiki-article').textContent.includes('not a table of nine successive operations in one recipe'));
+assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/articles-why-revolution/'));
 const followup=doc('wiki/articles-march-2020-followup-qa-infinite-bloodcore/index.html');
 assert.equal(followup.querySelector('link[rel="canonical"]').href,'https://reverendinsanity.com.ng/wiki/articles-march-2020-followup-qa-infinite-bloodcore/');
 assert(followup.querySelector('#wiki-article').textContent.includes('translated from the indexed Chinese text'));

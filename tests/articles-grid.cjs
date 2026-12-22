@@ -31,7 +31,7 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert(homeImageStyle.radius!=='0px','homepage artwork has a softened squircle frame');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(homeImageStyle.shape,'modern browsers use a true superellipse corner');
   assert.equal(await page.locator('.home-news-grid .news-image-number').count(),0,'post cards have no decorative numbers');
-  assert.equal(await page.evaluate(()=>window.OMNIARCH_NEWS.length),12,'all twelve editorial stories remain in the data');
+  assert.equal(await page.evaluate(()=>window.OMNIARCH_NEWS.length),13,'all thirteen editorial stories remain in the data');
   assert.equal(await page.locator('.home-news-grid .news-card a').count(),0,'no nested links');
   assert.equal(await page.locator('.home-news-more a').getAttribute('href'),'/wiki/articles/');
   await page.evaluate(()=>{window.__testOriginalNews=window.OMNIARCH_NEWS;let original=window.OMNIARCH_NEWS[0];window.OMNIARCH_NEWS=Array.from({length:10},(_,i)=>({...original,featured:undefined,slug:original.slug,title:'Test '+i,date:`2026-11-${String(i+1).padStart(2,'0')}`,dateLabel:`November ${i+1}, 2026`}));document.getElementById('home-news-feed').innerHTML=window.renderHomeNewsHTML()});
@@ -44,9 +44,9 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert.equal(archiveImageStyle.fit,'cover','archive card artwork fills its fixed crop without distortion');
   assert(archiveImageStyle.radius!=='0px','archive artwork has a softened squircle frame');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(archiveImageStyle.shape,'modern browsers use a true superellipse corner');
-  for(const slug of ['articles-ren-zu-last-two-children','articles-march-2020-qa-full-transcript'])assert(!(await page.locator('.news-portal .news-card[href="/wiki/'+slug+'/"]').getAttribute('class')).includes('news-card--text-only'),slug+' avoids text-only treatment because its source had an image');
-  assert.match(fs.readFileSync('js/app.js','utf8'),/!cover&&n\.sourceHasImages===false/,'the container is restricted to confirmed source posts without images');
-  assert.equal(await page.locator('.news-portal .news-card').count(),12);assert.equal(await page.locator('.news-portal .news-image-number').count(),0);assert.equal(await page.locator('.news-portal .news-card a').count(),0);assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'portal has no overflow');
+  for(const slug of ['articles-ren-zu-last-two-children','articles-march-2020-qa-full-transcript']){const card=page.locator('.news-portal .news-card[href="/wiki/'+slug+'/"]');assert((await card.getAttribute('class')).includes('news-card--text-only'),slug+' gets a contained card when it has no assigned cover');assert.equal(await card.locator('.news-card-image--placeholder').count(),1,slug+' gets an editorial cover container');}
+  assert.match(fs.readFileSync('js/app.js','utf8'),/!cover\?' news-card--text-only'/,'every post without a cover gets a contained-card treatment');
+  assert.equal(await page.locator('.news-portal .news-card').count(),13);assert.equal(await page.locator('.news-portal .news-image-number').count(),0);assert.equal(await page.locator('.news-portal .news-card a').count(),0);assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'portal has no overflow');
  }
  // Verify the homepage skin is genuinely theme-aware and reaches the card edge,
  // rather than relying on CSS source-string checks alone.

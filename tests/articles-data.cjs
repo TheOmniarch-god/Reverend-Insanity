@@ -1,8 +1,40 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c={window:{OMNIARCH_ARTICLES:{}}};vm.runInNewContext(fs.readFileSync('js/news-data.js','utf8'),c);
 const all=c.window.OMNIARCH_NEWS;
-assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-apology-eight-honours','articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-march-2020-followup-qa-infinite-bloodcore','articles-march-2020-qa-full-transcript','articles-mythbusting-gu-zhen-ren-rumors','articles-ren-zu-last-two-children','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book','articles-using-the-encyclopaedia']);
-assert.equal(all.length,12,'all twelve published posts are present');
+assert.deepEqual(Array.from(all,n=>n.slug).sort(),['articles-apology-eight-honours','articles-infinite-bloodcore-profile','articles-legendary-chair-guy','articles-march-2020-followup-qa-infinite-bloodcore','articles-march-2020-qa-full-transcript','articles-mythbusting-gu-zhen-ren-rumors','articles-ren-zu-last-two-children','articles-the-hiatus-letter','articles-the-perfect-revision-satire','articles-the-ten-year-author-qa','articles-the-vote-that-wasnt-about-the-book','articles-using-the-encyclopaedia','articles-why-revolution']);
+assert.equal(all.length,13,'all thirteen published posts are present');
+const revolutionArticle=all.find(n=>n.slug==='articles-why-revolution');
+assert.equal(revolutionArticle.category,'Translation Notes');
+assert.equal(revolutionArticle.title,'Why “Revolution”? The Translation of 转 in Reverend Insanity');
+assert.match(revolutionArticle.spoiler,/Chapter 7’s opening explanation of the nine Revolutions/,'the spoiler warning clarifies that “opening explanation” means Chapter 7’s introduction to the Revolution levels');
+assert(!revolutionArticle.body.join('').includes('Spoiler scope:'),'the spoiler warning is not buried at the end of the article body');
+assert(revolutionArticle.body.join('').includes('zhuǎn</em> (third tone)'));
+assert(revolutionArticle.body.join('').includes('strongest when it remains a comparison'));
+assert(revolutionArticle.body.join('').includes('About page ↗'));
+assert(!revolutionArticle.body.join('').includes('仙'),'this essay stays focused on Zhuǎn rather than framing another term as a correction');
+assert(revolutionArticle.sources.some(s=>s.url.includes('gj.zdic.net/zibu/497/12518.html')),'the article cites the primary Baopuzi text');
+assert(revolutionArticle.body.join('').includes('九丹, the “Nine Elixirs,”'));
+assert(revolutionArticle.body.join('').includes('神符 (<em>shenfu</em>); 神丹 (<em>shendan</em>)'),'the Nine Elixirs are named accurately without duplicating Shen Dan');
+assert(revolutionArticle.body.join('').includes('obtaining one is enough'));
+assert(revolutionArticle.body.join('').includes('not a table of nine successive operations in one recipe'));
+assert(revolutionArticle.body.join('').includes('九轉之丹 (a nine-turn elixir)'));
+assert(revolutionArticle.body.join('').includes('sealed in an earthen vessel'));
+assert(revolutionArticle.body.join('').includes('文 (gentle) and then 武 (stronger)'));
+assert(revolutionArticle.body.join('').includes('cinnabar, when fired, becomes mercury'));
+assert(revolutionArticle.body.join('').includes('three years for the one-turn elixir, then two years, one year'));
+assert(revolutionArticle.body.join('').includes('it does not make a Gu Master’s level the same thing as an alchemical operation'));
+assert(revolutionArticle.body.join('').includes('nine major levels of Gu Master cultivation'));
+assert(revolutionArticle.sources.some(s=>s.url.includes('fabriziopregadio.com/files/PREGADIO_Chinese_Alchemy.pdf')));
+const chairArticle=all.find(n=>n.slug==='articles-legendary-chair-guy');
+assert(chairArticle.body.join('').includes('did Fang Yuan ever have one “real face” apart from the Sovereign Immortal Fetus body?'));
+assert(chairArticle.body.join('').includes('not proof that every earlier appearance was unreal'));
+assert(!chairArticle.body.join('').includes('Fang Yuan, as a character, has no fixed sense of self'));
+assert(revolutionArticle.body.join('').includes('return to their essence'));
+assert(revolutionArticle.body.join('').includes('interprets 九丹 as elixirs refined through nine cyclical transformations'));
+assert(revolutionArticle.body.join('').includes('https://ri.theomniarch.com.ng/about'));
+assert(revolutionArticle.sources.some(s=>s.url.includes('goldenelixir.com/publications/eot_jindan.html')),'the alchemy interpretation cites Pregadio');
+assert(revolutionArticle.sources.some(s=>s.url.includes('mdpi.com/2077-1444/13/9/867')),'the article cites scholarship on nine tripods and alchemy');
+assert(fs.readFileSync('sitemap.xml','utf8').includes('/wiki/articles-why-revolution/'),'the new post is listed in the source sitemap');
 for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);if(n.slug!=='articles-using-the-encyclopaedia')assert(n.sources.length,n.slug+' has sources');if(n.cover)assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');if(n.coverThumb)assert(fs.existsSync('.'+n.coverThumb),n.slug+' card image exists');}
 
 // Read the dimensions from the actual WebP container instead of trusting only
@@ -40,6 +72,9 @@ for(const n of all){
  assert(fs.statSync('.'+n.coverThumb).size<2*1024*1024,n.slug+' card thumbnail remains under 2 MB');
 }
 const chair=all.find(n=>n.slug==='articles-legendary-chair-guy');
+assert(chair.body[0].includes('At this point, this is an image of Fang Yuan'),'the chair-portrait essay first recognizes its adopted Fang Yuan identity');
+assert(chair.body[0].includes('The painting itself, however, depicts Sun Tuo'),'the opening immediately distinguishes the original subject');
+assert(chair.dek.includes('unofficial face in the fandom'));
 assert.equal(chair.tags[0],'Fang Yuan Stolen Arts');assert(chair.body.join('').includes('Fang Yuan Stolen Arts'));assert(!chair.body.join('').includes('Stolen Clone Arts'));
 assert.equal(chair.coverLayout,'square','the tall Chair Guy cover gets a screen-fitting frame');
 assert.deepEqual(Array.from(chair.coverDimensions),[2310,3840],'the Chair Guy artwork keeps its portrait ratio');
