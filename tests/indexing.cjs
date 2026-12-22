@@ -4,6 +4,9 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require
 function doc(path){return new JSDOM(fs.readFileSync('dist/'+path,'utf8')).window.document;}
 const home=doc('index.html');
 assert.equal(home.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');
+const work=doc('wiki/reverend-insanity/index.html');
+assert(work.querySelector('#wiki-article').textContent.includes('Man is the spirit of all things; Gu are the true essence of heaven and earth.'),'work article matches the Reader translation of the opening creed');
+assert(!work.querySelector('#wiki-article').textContent.includes('Humans are the spirit of all living things'),'work article does not substitute a different wording');
 assert(!home.querySelector('meta[name=description]').content.includes('Omniarch Translation'));
 assert(home.querySelector('link[rel=icon][sizes="96x96"]'));
 const authorsArchive=doc('wiki/authors-archive/index.html');
