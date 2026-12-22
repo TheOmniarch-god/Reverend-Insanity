@@ -114,7 +114,14 @@ function staticArticle(a, override, slug) {
     const members = a.members && a.members.length ? '<h2>' + (sequence ? 'Chapters in reading order' : 'Pages in this category') + '</h2>' + (sequence ? renderers.chapterSequence(a.members) + renderers.letterList(a.members.filter(k => !/^chapter-\d+$/.test(k))) : renderers.letterList(a.members)) : '';
     return prose + subcategories + members;
   }
-  if (a.news && Array.isArray(a.news.body)) return a.news.body.join('');
+  if (a.news && Array.isArray(a.news.body)) {
+    const body = a.news.body.join('');
+    const sources = Array.isArray(a.news.sources) && a.news.sources.length
+      ? '<section class="news-sources"><h2>Sources &amp; further reading</h2><ul>' + a.news.sources.map(source =>
+        '<li><a href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(source.label) + ' ↗</a></li>'
+      ).join('') + '</ul></section>' : '';
+    return body + sources;
+  }
   const paragraphs = (a.b || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('');
   const sections = (a.sections || []).map(section => '<section><h2>' + esc(section.title) + '</h2>' +
     (section.paragraphs || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('') + '</section>').join('');

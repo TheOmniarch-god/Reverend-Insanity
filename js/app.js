@@ -455,15 +455,18 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function newsByline(n){ return !n.author ? '' : n.author==='The Omniarch' ? '<a class="news-byline" href="/wiki/community-omniarch/">By '+esc(n.author)+'</a>' : '<span class="news-byline">'+esc(n.author)+'</span>'; }
   function newsMetaHTML(n){ return '<div class="news-meta">'+newsByline(n)+(n.author?'<span class="news-meta-sep">·</span>':'')+'<time datetime="'+esc(n.date||'')+'">'+esc(n.dateLabel||n.date||'')+'</time></div>'; }
   function newsCategory(n){ return n.category || (n.tags&&n.tags.length?n.tags[0]:'') || 'More'; }
-  var NEWS_CATEGORY_ORDER = ['Site Guide','Author Updates','Mythbusting','Fan Culture','Satire'];
+  var NEWS_CATEGORY_ORDER = ['Site Guide','Author Updates','Mythbusting','Fan Culture','Satire','Translation Notes'];
   function newsCardHTML(n){
     // One accessible link per story, with no nested byline link. The small
     // chip stays flavorful (tags[0]); `category` is only used to group
     // cards into portal sections, see newsCategory()/renderNewsPortal().
     var cover=n.coverThumb||n.cover,dims=n.coverDimensions||[];
     var imageSize=dims.length===2?' width="'+esc(dims[0])+'" height="'+esc(dims[1])+'"':'';
-    return '<a class="news-card'+(!cover&&n.sourceHasImages===false?' news-card--text-only':'')+'" href="/wiki/'+esc(n.slug)+'/">'
-      +(cover?'<span class="news-card-image"><img src="'+esc(cover)+'"'+imageSize+' alt="" loading="lazy" decoding="async"></span>':'')
+    var image=cover
+      ? '<span class="news-card-image"><img src="'+esc(cover)+'"'+imageSize+' alt="" loading="lazy" decoding="async"></span>'
+      : '<span class="news-card-image news-card-image--placeholder" aria-hidden="true"><span class="news-card-placeholder-label">'+esc(n.category||(n.tags&&n.tags[0])||'The Omniarch')+'</span></span>';
+    return '<a class="news-card'+(!cover?' news-card--text-only':'')+'" href="/wiki/'+esc(n.slug)+'/">'
+      +image
       +'<div class="news-card-body">'+(n.tags&&n.tags.length?'<span class="news-card-category">'+esc(n.tags[0])+'</span>':'')+'<h3>'+esc(n.title)+'</h3><p>'+esc(n.excerpt||n.dek||'')+'</p>'
       +'<span class="news-card-meta">'+(n.author?esc(n.author)+' · ':'')+'<time datetime="'+esc(n.date||'')+'">'+esc(n.dateLabel||n.date||'')+'</time></span>'+(n.spoiler?'<span class="news-card-spoiler">'+esc(n.spoiler)+'</span>':'')+'</div></a>';
   }
