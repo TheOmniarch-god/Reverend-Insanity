@@ -81,6 +81,7 @@ window.OMNIARCH_NEWS = [
     date: '2026-11-15',
     dateLabel: 'November 15, 2026',
     tags: ['Translation', 'Chinese Terms', 'Cultivation'],
+    coverThumb: '/assets/collection/art-5de97a8ef1419a48-thumb.webp',
     excerpt: 'Chapter 7 sets out nine major cultivation levels, each with four minor stages. The English names run from First Revolution to Ninth Revolution; the word 转 also carries a history of turning and transformation.',
     body: [
       '<p class="editorial-note">This essay expands on the translation site’s <a href="https://ri.theomniarch.com.ng/about">“Why Revolution, Not Rank: On 转 Zhuǎn”</a>, adding the novel’s cultivation structure and historical context for the English rendering.</p>',
@@ -125,6 +126,7 @@ window.OMNIARCH_NEWS = [
     date: '2026-11-15',
     dateLabel: 'November 15, 2026',
     tags: ['Author Q&A', 'Infinite Bloodcore', 'Reverend Insanity'],
+    coverThumb: '/assets/inline/infinite-bloodcore-cover-2k.webp',
     excerpt: 'English translation of the questions and answers in the indexed Chinese text. The Tieba poster says the interview was compiled from group-chat records.',
     body: [
       '<p class="editorial-note"><strong>Translation note:</strong> The questions and answers below are translated from the indexed Chinese text, preserving their order and wording as closely as possible. Tieba’s post says the interview was compiled from group-chat records. The live Tieba page could not be directly verified, so this translation cannot independently authenticate the wording or attribution.</p>',
@@ -194,6 +196,7 @@ window.OMNIARCH_NEWS = [
     date: '2026-11-15',
     dateLabel: 'November 15, 2026',
     tags: ['Ren Zu', 'Worldbuilding', 'Author Q&A'],
+    coverThumb: '/assets/collection/art-a76bd16a840e212d-thumb.webp',
     excerpt: 'The 2020 answer names all ten children and clarifies the ninth and tenth. WebNovel’s English forms for the first eight are listed in a brief note.',
     body: [
       '<p>Which one is the “last” of the Ten Extreme Physiques? A reader put that question to Gu Zhen Ren in a March 10, 2020 Q&amp;A connected to <em>Infinite Bloodcore</em>. His reply suggests the wording was ambiguous: he was not sure which one the reader meant by “the last.” He then listed all ten of Ren Zu’s children, giving each one’s name and gender.</p>',
@@ -228,6 +231,7 @@ window.OMNIARCH_NEWS = [
     date: '2026-11-15',
     dateLabel: 'November 15, 2026',
     tags: ['Author Q&A', 'Translation', 'Infinite Bloodcore'],
+    coverThumb: '/assets/collection/art-638eac995b2f00ce-thumb.webp',
     excerpt: 'The Tieba thread covers Reverend Insanity’s future, Infinite Bloodcore, The Legends of Ren Zu, and the Ten Extreme Physiques. This translation follows the Chinese thread, not a shortened selection.',
     body: [
       '<p>This is an English translation of the Q&amp;A in the Baidu Tieba thread titled “关于蛊真人与《无限血核》的相关访谈（2020.03.10）”. The thread’s own header says the material was compiled from group-chat records. It is therefore the direct source for this posted transcript, but not an author-authored post or a verified recording of the original chat.</p>',
