@@ -45,6 +45,9 @@ for(const [slug,src] of Object.entries(editorialThumbnails)){
   assert(card&&!card.classList.contains('news-card--text-only'),'post card has approved artwork: '+slug);
   assert.equal(card.querySelector('.news-card-image img').getAttribute('src'),src,'post card uses its selected, topic-matched artwork: '+slug);
   assert(!card.querySelector('.news-card-image--placeholder'),'post card does not fall back to a blank placeholder: '+slug);
+  const article=doc('wiki/'+slug+'/index.html');
+  assert(article.querySelector('meta[property="og:image"]').content.includes('/assets/share/article-'+slug+'.jpg?v='),'thumbnail artwork produces its own article share card: '+slug);
+  assert(fs.existsSync('dist/assets/share/article-'+slug+'.jpg'),'thumbnail-backed share card is exported: '+slug);
 }
 const revolutionPost=doc('wiki/articles-why-revolution/index.html');
 assert.equal(revolutionPost.querySelector('link[rel="canonical"]').href,'https://reverendinsanity.com.ng/wiki/articles-why-revolution/');
@@ -61,6 +64,18 @@ assert(followup.querySelector('#wiki-article').textContent.includes('translated 
 assert(followup.querySelector('#wiki-article').textContent.includes('Question: Could you reveal the general worldview of Infinite Bloodcore?'));
 assert.equal(followup.querySelectorAll('.qa-transcript p strong').length,80,'translation contains 40 question-and-answer pairs');
 assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>https://reverendinsanity.com.ng/wiki/articles-march-2020-followup-qa-infinite-bloodcore/</loc>'));
+const fullQa=doc('wiki/articles-march-2020-qa-full-transcript/index.html');
+assert(fullQa.querySelector('meta[property="og:image"]').content.includes('/assets/share/article-articles-march-2020-qa-full-transcript.jpg?v='),'full Q&A has its own generated article share card');
+assert.equal(fullQa.querySelector('meta[property="og:image:alt"]').content,'March 10, 2020 Tieba Q&A: Gu Zhen Ren on Reverend Insanity and Infinite Bloodcore: article artwork, headline, summary and site credit.');
+assert(fs.existsSync('dist/assets/share/article-articles-march-2020-qa-full-transcript.jpg'),'full Q&A custom card was exported from its selected Ren Zu art');
+for(const [route,slug] of [['reader/','index'],['reader/preface/','preface'],['reader/chapter-1/','chapter-1']]){
+  const readerPage=doc(route+'index.html');
+  assert(readerPage.querySelector('meta[property="og:image"]').content.includes('/assets/share/reader-'+slug+'.jpg?v='),'Reader route has its own share card: '+slug);
+  assert.equal(readerPage.querySelector('meta[property="og:image:width"]').content,'1200');
+  assert.equal(readerPage.querySelector('meta[property="og:image:height"]').content,'1200');
+  assert(fs.existsSync('dist/assets/share/reader-'+slug+'.jpg'),'Reader share card generated: '+slug);
+}
+assert.equal(doc('reader/index.html').querySelector('meta[property="og:image:alt"]').content,'Reverend Insanity cover artwork on the Reader share card.');
 const chairPost=doc('wiki/articles-legendary-chair-guy/index.html');
 assert(chairPost.querySelector('meta[property="og:image"]').content.includes('/assets/share/article-articles-legendary-chair-guy.jpg?v='));
 assert.equal(chairPost.querySelector('meta[property="og:image:width"]').content,'1200');
