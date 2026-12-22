@@ -39,10 +39,12 @@ assert(qingMao.querySelector('meta[name="twitter:image"]').content.includes('/as
 assert(fs.existsSync('dist/assets/share/wiki-qing-mao-mountain.jpg'));
 const news=doc('wiki/articles-apology-eight-honours/index.html');assert(news.querySelector('#wiki-article').textContent.includes('Hu Jintao'));
 const postsPortal=doc('wiki/articles/index.html');
-for(const slug of ['articles-march-2020-followup-qa-infinite-bloodcore','articles-ren-zu-last-two-children','articles-march-2020-qa-full-transcript']){
+const editorialThumbnails={'articles-why-revolution':'/assets/collection/art-5de97a8ef1419a48-thumb.webp','articles-march-2020-followup-qa-infinite-bloodcore':'/assets/inline/infinite-bloodcore-cover-2k.webp','articles-ren-zu-last-two-children':'/assets/collection/art-a76bd16a840e212d-thumb.webp','articles-march-2020-qa-full-transcript':'/assets/collection/art-638eac995b2f00ce-thumb.webp'};
+for(const [slug,src] of Object.entries(editorialThumbnails)){
   const card=postsPortal.querySelector('.news-card[href="/wiki/'+slug+'/"]');
-  assert(card&&card.classList.contains('news-card--text-only'),'a post without a cover keeps its own card container: '+slug);
-  assert(card.querySelector('.news-card-image--placeholder'),'a post without a cover gets a consistent visual frame: '+slug);
+  assert(card&&!card.classList.contains('news-card--text-only'),'post card has approved artwork: '+slug);
+  assert.equal(card.querySelector('.news-card-image img').getAttribute('src'),src,'post card uses its selected, topic-matched artwork: '+slug);
+  assert(!card.querySelector('.news-card-image--placeholder'),'post card does not fall back to a blank placeholder: '+slug);
 }
 const revolutionPost=doc('wiki/articles-why-revolution/index.html');
 assert.equal(revolutionPost.querySelector('link[rel="canonical"]').href,'https://reverendinsanity.com.ng/wiki/articles-why-revolution/');
