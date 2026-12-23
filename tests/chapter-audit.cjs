@@ -13,8 +13,11 @@ for(const id of fresh){assert(A[id],id);assert(A[id].cat.length,id+' category');
 for(const [id,a] of Object.entries(A)){if(!a.sections)continue;assert(a.sections.every(s=>s.title&&s.paragraphs.every(p=>/Ch\. \d+/.test(p))),id+' section citations');}
 assert(A['spring-autumn-cicada'].sections[0].paragraphs.join(' ').includes('speculates'));
 assert.equal(A['granny-shen'].t,'Matron Shen');
-assert(w.document.querySelector('.wiki-article-section h2').textContent==='Before rebirth');
-assert(w.document.querySelector('.wiki-article-section .chapter-reference[href="/reader/chapter-1/"]'));
+assert.deepEqual(Array.from(A['fang-yuan'].sections,section=>section.title),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 13','Appearance'],'Fang Yuan is organized as a character entry followed by a bounded recap');
+assert.deepEqual(Array.from(A['fang-zheng'].sections,section=>section.title),['Relationships and development','Aptitude and cultivation'],'Fang Zheng gets only the topics supported by his entry, not Fang Yuan’s outline');
+assert(!A['fang-yuan'].ib.some(row=>row[0]==='Rank'),'omit a rank not established in the reviewed chapters');
+assert(w.document.querySelector('.lead').textContent.includes('aims to reach Third Revolution'),'lead foregrounds identity and goal, not a scene-by-scene recap');
+assert(w.document.querySelector('#section-history-through-chapter-13').parentElement.querySelector('.chapter-reference[href="/reader/chapter-1/"]'));
 for(const [slug,label] of [['liquor-worm','Liquor Worm'],['flower-wine-monk','Flower-Wine Monk'],['qing-mao-mountain','Qing Mao Mountain'],['gu-yue-village','Gu Yue Village'],['fang-lineage-inheritance','the property left by his parents']]){
  const a=w.document.querySelector('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"] , .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]');
  assert(a,slug+' inline link');assert.equal(a.textContent,label);assert.equal(w.document.querySelectorAll('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"], .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]').length,1);
@@ -44,10 +47,12 @@ assert(!JSON.stringify(A['gu-yue-aunt']).includes('the brothers’ parents'));
 
 
 assert(!w.document.querySelector('.wiki-article-section').textContent.includes('[['),'no markup leaked');
-assert(w.document.querySelector('.wiki-article-section').textContent.includes('Qing Mao Mountain'));
-assert(w.document.querySelector('#section-family-and-the-ceremony').parentElement.textContent.includes('demonstrating Grade A aptitude'));
+assert(w.document.querySelector('#section-cultivation-and-gu').parentElement.textContent.includes('Qing Mao Mountain'));
+assert(w.document.querySelector('#section-cultivation-and-gu').parentElement.textContent.includes('forty-four percent'));
+assert(w.document.querySelector('#section-relationships').parentElement.textContent.includes('pulls Fang Zheng from the river'));
 
-assert(w.document.querySelector('#wiki-side a[href="#section-before-rebirth"]'),'section appears in the actual contents');
+assert(w.document.querySelector('#wiki-side a[href="#section-personality"]'),'character-focused sections appear in the actual contents');
+assert(w.document.querySelector('#wiki-side a[href="#section-history-through-chapter-13"]'),'the recap remains a distinct, bounded section in the contents');
 w.history.replaceState(null,'','/wiki/gu-master/');w.dispatchEvent(new w.Event('route'));
 const masterLead=w.document.querySelector('.lead').textContent;
 assert(masterLead.includes('Fang Yuan’s primeval sea has not yet opened'),'identify the subject in Gu Master');

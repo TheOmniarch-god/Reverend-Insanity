@@ -14,14 +14,15 @@ Modelled on Tolkien Gateway's character, place, object and concept articles, ada
 - Revisit articles when the translation of an already-published chapter is corrected. Correct or remove claims that no longer match the current source; do not preserve a known error merely because it was once cited. Record genuinely different in-story statements with their contexts and citations, and distinguish recollection or inference from confirmed fact.
 - Compare the latest source revision against the last reviewed revision so both new chapters and edits to old chapters trigger a review. Do not describe this as automatic until a working, tested update process exists; editorial verification is required.
 
-## 3. Article structure (per Tolkien Gateway)
-1. **Lead** (one to three sentences): the bold name, what the subject is, and where it first appears. Example: "**Fang Yuan** is a student of Huaxia on Earth who is reborn into the Gu world (Ch. 1)."
-2. **Infobox** (the key-value box): Name in the translation, Other names (only those in the text), Kind or Role, Clan, Location, Affiliation, Aptitude, Gu, Family, First chapter, Appearance (only if stated).
-3. **Sections, in story order**: "Background", "History" (one subsection per arc or chapter group), "Abilities or Gu" for techniques and items, "Relationships", "Appearances" (list of chapters where the subject is named).
-4. **Citations**: every claim ends with its chapter in brackets, for example "(Ch. 5)". For a character's own memory or recollection, say so: "(Ch. 7, Fang Yuan's memory)".
-5. **Notes**: anything that is uncertain in the translation, or that conflicts between chapters, goes here, not into the body.
-6. **See also**: related entries only.
-7. **Category**: every entry carries at least one category, so the category pages stay complete.
+## 3. Article structure (reference first, subject-specific)
+1. **Lead** (one to three sentences): identify the subject, say what makes the entry relevant, and give its source scope or first appearance where useful. A character lead should answer “who is this?” rather than begin with a chapter-by-chapter recap.
+2. **Infobox** (optional key-value box): include only concise, useful facts actually established in the translation, such as name, role, clan, location, aptitude, Gu, family or first appearance. Choose fields that fit the subject; omit unknown details instead of adding empty or “not stated” rows.
+3. **Sections**: organize around the questions readers have about this subject, not a universal template or a mandatory story order. A character entry might use personality, cultivation and Gu, knowledge or memory, relationships and appearance; use only the topics supported by its sources. A location, object, concept or event needs its own natural structure. Use chronology where it explains a history or event, not as the default shape for every encyclopedia entry.
+4. **History and recap**: keep a recap distinct from the identity/reference material. Include a concise, chapter-bounded history only when it helps; link to chapter guides for fuller event-by-event coverage and avoid repeating the infobox or topical sections.
+5. **Citations**: every claim ends with its chapter in brackets, for example “(Ch. 5)”. For a character's own memory or recollection, say so: “(Ch. 7, Fang Yuan's memory)”.
+6. **Notes**: anything uncertain in the translation, or conflicting between chapters, goes here rather than being presented as fact.
+7. **See also**: related entries only.
+8. **Category**: every entry carries at least one category, so the category pages stay complete.
 
 ## 4. Naming and typography
 - The novel and author read "Gu Zhen Ren". Chinese 蛊真人 stays as the Chinese form only.
