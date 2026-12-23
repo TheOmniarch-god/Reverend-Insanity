@@ -76,7 +76,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Fang Zheng walks forty-three steps, which the Academy Elder reads as Grade A. (Ch. 6)
 - The clan elders quarrel over who will take Fang Zheng in. Gu Yue Chi Lian says the Fang lineage split from his Chi lineage. Gu Yue Mo Chen objects. The clan leader, Gu Yue Bo, says he will groom the child himself. (Ch. 6)
 
-## Chapter 7: Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Treasure Behind (fully read)
+## Chapter 7: Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Relics Behind (fully read)
 - The Academy Elder is named Gu Yue Shi. (Ch. 7)
 - Gu Masters have nine revolutions. Each has four minor stages: initial, middle, upper, peak. (Ch. 7)
 - Primeval sea share by grade: Grade D 20 to 39 percent of the aperture, Grade C 40 to 59 percent, Grade B 60 to 79 percent, Grade A 80 to 99 percent. (Ch. 7)
@@ -85,7 +85,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - The class has fifty-seven youths. (Ch. 7)
 - Two Fifth Revolution experts in clan history: the first generation clan leader, who founded Gu Yue Village, and the fourth generation clan leader. (Ch. 7)
 - The Flower-Wine Monk, a Fifth Revolution Gu Master known as a predator, attacked Qing Mao Mountain several hundred years ago. The fourth generation clan leader beat him, intended to spare him, and was then gravely wounded by a sneak attack. He killed the Flower-Wine Monk and died of his wounds. (Ch. 7)
-- Fang Yuan's memory: about two months later, a clan Gu Master drunk over a broken heart finds a Liquor Worm, follows it into a cave, and finds the Flower-Wine Monk's skeleton and treasure. (Ch. 7, Fang Yuan's memory)
+- Fang Yuan's memory: about two months later, a clan Gu Master drunk over a broken heart finds a Liquor Worm, follows it into a cave, and finds the Flower-Wine Monk's skeleton and relics. (Ch. 7, Fang Yuan's memory)
 - The assessment: refine a vital Gu. The first to finish gets twenty primeval stones. (Ch. 7)
 - Spear bamboo grows only on Qing Mao Mountain. (Ch. 7)
 
@@ -139,7 +139,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 
 
 ## Chapter 12: The Fragrance of Green Bamboo Wine, a Gu Master Flaunts His Power (initial notes; coverage audit pending)
-- Fang Yuan worries that, despite more than a week trying to draw out the Liquor Worm, he has not found the Flower-Wine Monk’s treasure (Ch. 12).
+- Fang Yuan worries that, despite more than a week trying to draw out the Liquor Worm, he has not found the Flower-Wine Monk’s relics (Ch. 12).
 - Six hunters drink at the inn. One addresses another as Younger Brother Zhang; Elder Brother Feng is praised for bringing down a black wild boar alone (Ch. 12).
 - The inn serves Green Bamboo Wine in a jar half the size of an ordinary wine jar, priced at two primeval stones. The waiter says only this inn in the mountain village serves it; the opened jar has a clear, mellow fragrance (Ch. 12).
 - The chapter describes two primeval stones as the living cost of an ordinary household for two months; a black wild boar can be worth half a primeval stone. Hunting can be dangerous (Ch. 12).

@@ -60,7 +60,7 @@ function jpegDimensions(file) {
   }
   throw new Error(`Could not read JPEG dimensions from ${file}`);
 }
-const defaultOgImagePath = '/assets/og-image.jpg';
+const defaultOgImagePath = '/assets/og-image-grand-design.jpg';
 const defaultOgImageUrl = SITE + defaultOgImagePath + '?v=' + fileVersion(path.join(root, defaultOgImagePath));
 function versionDefaultOgImage(shell) {
   return shell.replaceAll(SITE + defaultOgImagePath, defaultOgImageUrl);
@@ -294,7 +294,7 @@ function wikiCardImage(slug, article) {
   for (const [pattern, image] of rules) {
     if (pattern.test(topic) && localImage(image)) return image;
   }
-  return '/assets/og-image.jpg';
+  return '/assets/og-image-grand-design.jpg';
 }
 const wikiShareManifest = Object.entries(articles)
   .filter(([slug, article]) => !privateUtility(slug) && !/^gallery(?:-|$)/.test(slug)
@@ -320,7 +320,7 @@ const readerShareManifest = [
   {
     kind: 'reader', slug: 'index', image: '/assets/inline/ri-cover.jpg',
     title: 'Read Gu Zhen Ren',
-    summary: 'Enter the Reader for the author’s preface and the available chapters of Reverend Insanity, translated by The Omniarch.',
+    summary: 'Enter the Reader for the author’s preface and the available chapters of Gu Zhen Ren, translated by The Omniarch.',
     category: 'THE READER', byline: 'THE OMNIARCH TRANSLATION'
   },
   {
@@ -428,8 +428,8 @@ function readerOgImage(slug) {
       width: size.width,
       height: size.height,
       alt: slug === 'index'
-        ? 'Reverend Insanity cover artwork on the Reader share card.'
-        : page.title + ': Reverend Insanity cover artwork with Reader details and translation credit.'
+        ? 'Gu Zhen Ren cover artwork on the Reader share card.'
+        : page.title + ': Gu Zhen Ren cover artwork with Reader details and translation credit.'
     });
   }
   return readerShareInfo.get(slug);
@@ -617,12 +617,12 @@ for (const chapter of context.window.READER_DATA.chapters) {
   if (!Number.isSafeInteger(chapter.number) || chapter.number < 1) throw new Error('Invalid reader chapter number');
   const target = path.join(out, 'reader', `chapter-${chapter.number}`, 'index.html');
   fs.mkdirSync(path.dirname(target), {recursive: true});
-  const chapterShell = readerTextShell(chapter, 'Chapter ' + chapter.number + ': ' + chapter.title + ' · Reader', SITE + '/reader/chapter-' + chapter.number + '/', 'Read chapter ' + chapter.number + ' of Gu Zhen Ren (Reverend Insanity), written by Gu Zhen Ren and translated by The Omniarch.', false);
+  const chapterShell = readerTextShell(chapter, 'Chapter ' + chapter.number + ': ' + chapter.title + ' · Reader', SITE + '/reader/chapter-' + chapter.number + '/', 'Read chapter ' + chapter.number + ' of Gu Zhen Ren, written by Gu Zhen Ren and translated by The Omniarch.', false);
   fs.writeFileSync(target, chapterShell);
 }
 const prefaceDir = path.join(out, 'reader', 'preface');
 fs.mkdirSync(prefaceDir, {recursive:true});
-const prefaceShell=readerTextShell(context.window.READER_PREFACE, 'Author’s Preface: ' + context.window.READER_PREFACE.title + ' · Reader', SITE + '/reader/preface/', 'Read Gu Zhen Ren’s preface to Reverend Insanity, translated by The Omniarch.', true);
+const prefaceShell=readerTextShell(context.window.READER_PREFACE, 'Author’s Preface: ' + context.window.READER_PREFACE.title + ' · Reader', SITE + '/reader/preface/', 'Read Gu Zhen Ren’s author’s preface, translated by The Omniarch.', true);
 fs.writeFileSync(path.join(prefaceDir,'index.html'),prefaceShell);
 let generated = 0;
 const written = new Set();

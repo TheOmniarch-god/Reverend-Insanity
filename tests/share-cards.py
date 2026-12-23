@@ -90,7 +90,7 @@ finally:
 assert min(logo_card.getpixel((246, 26))) > 220, 'transparent corners composite to paper, not black'
 
 html = (ROOT / 'index.html').read_text(encoding='utf-8')
-assert 'content="https://reverendinsanity.com.ng/assets/og-image.jpg"' in html
+assert 'content="https://reverendinsanity.com.ng/assets/og-image-grand-design.jpg"' in html
 assert '<meta property="og:image:width" content="1200">' in html
 assert '<meta property="og:image:height" content="630">' in html
 assert '<meta name="twitter:card" content="summary_large_image">' in html

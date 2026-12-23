@@ -27,8 +27,11 @@ assert(open('preface/').document.querySelector('#reader-share'),'preface keeps t
 assert.equal(open('chapter-12/').document.getElementById('reader-comments').dataset.wikiSlug,'chapter-12');
 assert.equal(open('preface/').document.getElementById('reader-comments').dataset.wikiSlug,'authors-preface');
 assert(library.document.querySelector('.book-cover img[src="/assets/inline/ri-cover.jpg"]'),'reader presents book cover');
-assert.equal(library.document.getElementById('book-title').textContent.replace(/\s+/g,' ').trim(), 'Gu Zhen Ren.');
-assert(library.document.querySelector('.opening-chinese').textContent.includes('REVEREND INSANITY'));
+assert.equal(library.document.getElementById('book-title').textContent.replace(/\s+/g,' ').trim(), 'Gu Zhen Ren');
+assert.equal(library.document.querySelector('.opening-chinese').textContent.trim(),'蛊真人','the Reader presents Gu Zhen Ren as its title');
+assert(!library.document.querySelector('.opening-edition'),'the book entrance avoids an oversized author-byline frame');
+assert(!library.document.querySelector('.cover-overline, .cover-caption'),'the cover has no redundant decorative labels');
+assert(library.document.querySelector('.book-name-note').textContent.includes('Reverend Insanity'),'the alternate English rendering appears only as a descriptive title note');
 assert(!library.document.querySelector('.book-introduction').textContent.includes('/ 01'), 'intro labels are not numbered as volumes');
 assert.equal(library.document.querySelector('.book-introduction h2').textContent,'Synopsis');
 const synopsis=library.document.querySelector('.book-synopsis');
@@ -64,7 +67,7 @@ explicitLight.window.localStorage.setItem('omniarch-prefs',JSON.stringify({color
 explicitLight.window.localStorage.setItem('gzr-reading-room-settings',JSON.stringify({theme:'paper',themeExplicit:true}));
 explicitLight.window.eval(data);explicitLight.window.eval(prefaceData);explicitLight.window.eval(script);
 assert.equal(explicitLight.window.document.documentElement.dataset.readerTheme,'paper','an explicit reader theme choice overrides site dark mode');
-assert(library.document.querySelector('.book-introduction').textContent.includes('Translated by The Omniarch'),'translation credit is present');
+assert(library.document.querySelector('.book-introduction').textContent.includes('English translation by The Omniarch'),'translation credit is present');
 assert.equal(library.document.getElementById('chapter-layout').hidden,true,'chapter prose is not shown in the library');
 assert.equal(library.document.querySelectorAll('.library-chapter').length,13,'library lists all published chapters');
 assert.equal(library.document.querySelector('.library-chapter').getAttribute('href'),'/reader/chapter-1/');
@@ -89,6 +92,9 @@ const preface=open('preface/');
 assert.equal(preface.document.getElementById('reader-library').hidden,true);
 assert.equal(preface.document.getElementById('chapter-layout').hidden,false);
 assert.equal(preface.document.getElementById('bar-chapter').textContent,'AUTHOR’S PREFACE');
+assert.equal(preface.document.querySelector('.hero-overline').textContent,'GU ZHEN REN','the preface hero identifies the work without a volume splash label');
+assert(preface.document.body.classList.contains('is-preface'),'the preface uses its own visual identity');
+assert.match(fs.readFileSync('reader/reader.css','utf8'),/body\.is-preface \.reader-hero-art,body\.is-preface \.reader-hero::after/,'the preface hero is editorial rather than the chapter artwork splash');
 assert.equal(preface.document.querySelectorAll('#chapter-prose p').length,52);
 assert(preface.document.querySelector('#chapter-prose').textContent.startsWith('In the past few months'));
 assert.equal(preface.document.getElementById('next-chapter').getAttribute('href'),'/reader/chapter-1/');
@@ -114,7 +120,7 @@ for (let n=1;n<=13;n++){
   assert.equal(chapter.document.getElementById('chapter-title').textContent,chapter.READER_DATA.chapters[n-1].title);
 }
 
-assert.deepEqual(Array.from(w.READER_DATA.chapters,c=>c.paragraphs.length),[53,36,28,30,31,51,56,46,76,31,42,75,79]);
+assert.deepEqual(Array.from(w.READER_DATA.chapters,c=>c.paragraphs.length),[53,36,28,30,31,51,56,46,76,30,40,54,42]);
 assert.equal(w.document.querySelectorAll('#chapter-prose p').length,53);
 assert(w.document.querySelector('#chapter-prose').textContent.startsWith('“Fang Yuan!'));
 assert(w.document.querySelector('#chapter-prose em'),'emphasis from the published text is preserved');

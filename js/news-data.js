@@ -8,7 +8,7 @@
  * layout.
  *
  * TO ADD A NEW ARTICLE: copy the template object below, fill it in, and
- * push it into OMNIARCH_NEWS (anywhere in the array — ordering here does
+ * push it into OMNIARCH_NEWS (anywhere in the array; ordering here does
  * not matter, display order is computed from `date`). No other file needs
  * to change: the route, the homepage card and the /wiki/articles/ listing
  * are all generated automatically from this array.
@@ -71,6 +71,57 @@
  * to NEWS_CATEGORY_ORDER in js/app.js.
  * ====================================================================== */
 window.OMNIARCH_NEWS = [
+  {
+    slug: 'articles-gu-zhen-ren-name',
+    category: 'Translation Notes',
+    title: 'Gu Zhen Ren: A Name with More Than One Shadow',
+    spoiler: 'Spoilers: The author’s preface and the premise of the novel; no later plot details.',
+    author: 'The Omniarch',
+    dek: 'The author’s preface traces the name from his imagined villain to his novel; the characters, title, and story give Gu Zhen Ren several connected meanings.',
+    date: '2026-11-15',
+    dateLabel: 'November 15, 2026',
+    tags: ['Chinese Terms', 'Translation', 'Author’s Preface'],
+    cover: '/assets/inline/gu-name-4k.webp',
+    coverThumb: '/assets/inline/gu-name-2k.webp',
+    coverDimensions: [3840, 3840],
+    sourceHasImages: false,
+    coverLayout: 'square',
+    coverCredit: 'The Omniarch · Gu seal artwork',
+    coverCaption: 'A seal for 蠱, the character at the heart of the novel’s title.',
+    excerpt: 'Gu Zhen Ren is the author’s chosen name and the novel’s title. “True Person of Gu” is a pragmatic and clear rendering of its literal meaning. The essay also discusses Fang Yuan’s stage song in Chapter 656 and the novel’s statement that Gu are the true essence of heaven and earth.',
+    body: [
+      '<p class="editorial-note">This essay follows Gu Zhen Ren through the author’s preface, the novel’s own wording, and historical sources on 蠱 and 真人.</p>',
+      '<h3>The author’s own account</h3>',
+      '<p>In the author’s preface, Gu Zhen Ren describes his frustration with familiar heroes and villains, then imagines the uncompromising villain he wanted to write. Asking what such a figure should be called, he writes, “why not call him Gu Zhen Ren?” The name first became his online ID; when he began the novel, he gave it the same title to realize his old creative dream. His account directly connects the author’s name, the imagined villain, and the book.</p>',
+      '<h3>“True Person of Gu”: a pragmatic and clear rendering</h3>',
+      '<p>The Chinese title is 蛊真人. 真人 (<em>zhēnrén</em>) means “True Person” or “Perfected Person,” so “True Person of Gu” is a pragmatic and clear rendering of the name. It conveys the literal meaning of the characters directly. Gu Zhen Ren remains the author’s proper name and the novel’s title.</p>',
+      '<p>In Daoist writing, 真人 refers to an ideal person associated with authenticity and realization. Britannica traces the term through Zhuangzi and later Daoist usage. That history gives the words literary resonance, while the novel also places them in its own voice and setting.</p>',
+      '<h3>Fang Yuan’s song on stage</h3>',
+      '<p>In Chapter 656, Fang Yuan performs a song on stage. Its preceding lines describe him struggling through the mortal world, entering and withdrawing from it, and living according to his own heart. He then sings: “I have a true nature. I am a true person!” The Chinese is 我有真性情。我是真人！ The line belongs to Fang Yuan’s song in this scene, where it expresses the life he chooses. The chapter is “He Is Gu Yue Fang Yuan” (第六百五十六节：他是古月方源).</p>',
+      '<h3>Gu, the true essence of heaven and earth</h3>',
+      '<p>The novel’s synopsis describes its world with the line: “Man is the spirit of all things; Gu are the true essence of heaven and earth.” Chapter 10 repeats the creed and describes Gu as living beings with wills of their own. Gu are thus not only cultivation creatures within the story: they are named as the essence of its world. Alongside 真人, this gives the title’s two elements a place in the novel’s own language.</p>',
+      '<h3>Historical meanings of 蠱</h3>',
+      '<p>The character 蠱 (simplified 蛊, <em>gǔ</em>) has a long and varied history. The familiar image of creatures in a vessel appears in the character and in historical accounts, but does not exhaust its meanings. Andrew Schonebaum’s <em>Observing the Unseen</em> traces 蠱 across medical writing, stories, and practical texts, where it refers to illness, poison or another harmful agent, sorcery, and bewilderment. These uses overlap, but are not interchangeable; historical texts also apply the term to pests that damage grain.</p>',
+      '<p>Some poison accounts describe creatures confined together until one remains, with the surviving creature or its substance used to harm someone. Historical sources also preserve recipes, accusations, and medical explanations, much of this material circulated through anecdotes and rumor. These records show what writers described and believed; they do not establish that supernatural poison worked as described.</p>',
+      '<h3>Illness, bewilderment, and disorder in the Zuo Zhuan</h3>',
+      '<p>Under Duke Zhao’s first year, the <em>Zuo Zhuan</em> recounts physician He of Qin discussing the sick Jin ruler with Zhao Meng. He says the illness is neither caused by ghosts nor by food, and links it instead to excess and confused judgment. Asked what 蠱 means, He answers, “what arises from excessive indulgence and bewildered disorder.” He connects the written character with a vessel and creatures, notes that flying pests in grain are also called 蠱, and cites the Gu hexagram in the <em>Book of Changes</em>. The passage brings together a diagnosis, moral disorder, the character’s written form, agricultural pests, and a classical image.</p>',
+      '<p>The physician’s explanation belongs to its own medical and moral framework: the ruler’s excess clouds judgment and threatens political responsibility. The Gu hexagram’s image is wind beneath a mountain; its commentary associates 蠱 with disorder and the work of setting things right. That association is broader than either insect poison or madness, and helps show how the character gathered distinct historical meanings.</p>',
+      '<h3>Where “Reverend Insanity” fits</h3>',
+      '<p>“Reverend Insanity” is a widely used English title for the novel. The author’s name and the novel’s Chinese title are Gu Zhen Ren (蛊真人).</p>',
+      '<h3>Conclusion: the title is Gu Zhen Ren</h3>',
+      '<p>Gu Zhen Ren is the author’s proper name and the novel’s title. “True Person of Gu” conveys the literal meaning of 蛊真人 directly. The preface traces the name from the villain the author dreamed of writing, to the name he chose for himself, to the novel. The book bears its author’s name. In honor of that choice, this Reader gives it its proper title: Gu Zhen Ren.</p>',
+      '<h3>Sources and further reading</h3>',
+      '<ul><li><a href="https://ri.theomniarch.com.ng/preface" target="_blank" rel="noopener noreferrer">Gu Zhen Ren, “Author’s Preface” ↗</a>: the author’s account of the name, the imagined villain, and the novel.</li><li>Chapter 656, “He Is Gu Yue Fang Yuan” (第六百五十六节：他是古月方源): Fang Yuan’s song and the lines 我有真性情 / 我是真人.</li><li><a href="https://www.britannica.com/topic/zhenren" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica, “Zhenren” ↗</a>: an overview of 真人 in Daoist thought.</li><li><a href="https://uw.manifoldapp.org/read/observing-the-unseen/section/307c130f-accb-4274-8ca0-6af65d8a3f7e" target="_blank" rel="noopener noreferrer">Andrew Schonebaum, <em>Observing the Unseen</em>, chapter 5, “Unseen Practices” ↗</a>: historical discussions of Gu across medicine, sorcery, and vernacular texts.</li><li><a href="https://m.gushiwen.cn/guwen/bookv_dbcfa4b56ac6.aspx" target="_blank" rel="noopener noreferrer"><em>Zuo Zhuan</em>, Duke Zhao, year 1 (昭公元年) ↗</a>: the physician He and Zhao Meng passage.</li><li><a href="https://ctext.org/book-of-changes/gu1" target="_blank" rel="noopener noreferrer">Chinese Text Project, <em>Book of Changes</em>, “Gu” hexagram ↗</a>: text and commentary for the Gu hexagram.</li></ul>'
+    ],
+    sources: [
+      {label: 'Author’s Preface (translation source)', url: 'https://ri.theomniarch.com.ng/preface'},
+      {label: 'Andrew Schonebaum, Observing the Unseen, chapter 5', url: 'https://uw.manifoldapp.org/read/observing-the-unseen/section/307c130f-accb-4274-8ca0-6af65d8a3f7e'},
+      {label: 'Encyclopaedia Britannica, “Zhenren”', url: 'https://www.britannica.com/topic/zhenren'},
+      {label: 'Zuo Zhuan, Duke Zhao, year 1', url: 'https://m.gushiwen.cn/guwen/bookv_dbcfa4b56ac6.aspx'},
+      {label: 'Chinese Text Project, Book of Changes, Gu hexagram', url: 'https://ctext.org/book-of-changes/gu1'}
+    ],
+    related: ['authors-preface', 'fang-yuan']
+  },
   {
     slug: 'articles-why-revolution',
     category: 'Translation Notes',

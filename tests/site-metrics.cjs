@@ -26,22 +26,22 @@ vm.runInContext(app.slice(statsStart,statsEnd),context,{filename:'js/app.js#metr
 const routePages=Object.values(window.OMNIARCH_ARTICLES),kindCounts=routePages.reduce((counts,page)=>{
   counts[page.k]=(counts[page.k]||0)+1;return counts;
 },{});
-assert.equal(kindCounts.Chapter,12,'published Chapter guides are a distinct runtime type');
-assert.equal(kindCounts.Portal,1,'the Featured quotes page is a Portal, not an Article');
-assert.equal(window.OMNIARCH_ARTICLES.quotes.k,'Portal');
-assert.equal(kindCounts.Post,7,'published Posts are registered separately from encyclopedia articles');
-assert.equal(routePages.filter(page=>!['Index','Category','Post','Portal'].includes(page.k)).length,58);
-assert.equal(routePages.filter(page=>page.k==='Chapter').length,12,'Chapters are included as an article subset');
-assert.equal(elements.get('stat-pages').textContent,'58','Articles excludes indexes, categories, Posts and the quotes Portal; includes Chapter guides');
-assert.equal(elements.get('stat-posts').textContent,'7','Posts comes from the published Posts data array');
-assert.equal(elements.get('stat-imgs').textContent,'4,620','Images comes from the loaded gallery file inventory');
-assert.equal(elements.get('stat-ch').textContent,'12','Chapters comes from the typeset chapter ledger');
-assert.equal(Object.keys(window.OMNIARCH_ARTICLES).length,5439,'the route total is not mislabeled as Articles');
-assert.equal(window.OMNIARCH_NEWS.length,7);
-assert.equal(window.GZR_GALLERY.files.length,4620);
-assert.equal(window.OMNIARCH_STATE.chapters.length,12);
+assert.equal(kindCounts.Chapter,13,'published Chapter guides are a distinct runtime type');
+assert.equal(kindCounts.Portal||0,0,'the quotes Index is not counted as an Article');
+assert.equal(window.OMNIARCH_ARTICLES.quotes.k,'Index');
+assert.equal(kindCounts.Post,14,'published Posts are registered separately from encyclopedia articles');
+assert.equal(routePages.filter(page=>!['Index','Category','Post','Portal'].includes(page.k)).length,87);
+assert.equal(routePages.filter(page=>page.k==='Chapter').length,13,'Chapters are included as an article subset');
+assert.equal(elements.get('stat-pages').textContent,'87','Articles excludes indexes, categories, Posts and the quotes Index; includes Chapter guides');
+assert.equal(elements.get('stat-posts').textContent,'14','Posts comes from the published Posts data array');
+assert.equal(elements.get('stat-imgs').textContent,'4,659','Images comes from the loaded gallery file inventory');
+assert.equal(elements.get('stat-ch').textContent,'13','Chapters comes from the typeset chapter ledger');
+assert.equal(Object.keys(window.OMNIARCH_ARTICLES).length,5556,'the route total is not mislabeled as Articles');
+assert.equal(window.OMNIARCH_NEWS.length,14);
+assert.equal(window.GZR_GALLERY.files.length,4659);
+assert.equal(window.OMNIARCH_STATE.chapters.length,13);
 for(const [id,label] of [['stat-pages','Articles'],['stat-posts','Posts'],['stat-imgs','Images'],['stat-ch','Chapters']]){
   assert(html.includes('<b id="'+id+'">–</b><small class="stat-l">'+label+'</small>'),label+' is visible beside its counter');
 }
-assert(html.includes('including typeset chapter guides')&&html.includes('Featured quotes portal and Posts are excluded'),'the Articles label explains Chapter and Portal treatment');
-console.log('PASS: 58 Articles, 7 Posts, 4,620 Images and 12 typeset Chapters are counted from published data; Chapter guides are an Article subset and the quotes Portal is excluded');
+assert(html.includes('including typeset chapter guides')&&html.includes('Quotes and Posts are excluded'),'the Articles label explains Chapter and Portal treatment');
+console.log('PASS: 87 Articles, 14 Posts, 4,659 Images and 13 typeset Chapters are counted from published data; Chapter guides are an Article subset and the quotes Index and Posts are excluded');

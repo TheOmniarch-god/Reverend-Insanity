@@ -124,3 +124,24 @@ html[data-reader-theme="night"] #reader-comments .live-community-signin a.live-c
 .reader-share svg{width:15px;height:15px;flex:none}.reader-share:hover{filter:brightness(1.08)}.reader-share:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
 .reader-share-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 html[data-reader-theme="night"] .reader-share{color:#17120b}
+
+
+/* Author’s preface: a quiet editorial opening, intentionally unlike a chapter splash. */
+body.is-preface .reader-hero{min-height:300px;place-items:end center;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px 8px 2px 2px;box-shadow:0 12px 36px #211c2010}
+body.is-preface .reader-hero-art,body.is-preface .reader-hero::after,body.is-preface .hero-credit{display:none}
+body.is-preface .reader-hero-inner{width:min(100%,900px);max-width:900px;padding:clamp(2rem,6vw,4.5rem) clamp(1.2rem,6vw,5rem) 2.2rem}
+body.is-preface .hero-overline{justify-content:flex-start;color:var(--accent);font-size:.62rem;letter-spacing:.16em}
+body.is-preface .chapter-number{display:none}
+body.is-preface .chapter-label{margin-top:1.6rem;color:var(--muted);font-size:.6rem;letter-spacing:.16em}
+body.is-preface .reader-hero h1{max-width:720px;margin:.55rem 0 0;font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.02;letter-spacing:-.025em}
+body.is-preface .hero-rule{justify-content:flex-start;margin-top:1.35rem;color:var(--accent)}
+body.is-preface .hero-rule::before{content:"";width:48px;height:1px;background:var(--accent)}
+body.is-preface .hero-rule span{font-size:1rem}
+body.is-preface .reading-meta{margin-top:1.25rem}
+body.is-preface .chapter-prose{margin-top:2.5rem}
+body.is-preface .chapter-prose p:first-child:not(.scene-break)::first-letter{color:var(--accent)}
+@media(max-width:600px){body.is-preface .reader-hero{min-height:250px}body.is-preface .reader-hero-inner{padding:2rem 1.2rem 1.7rem}body.is-preface .chapter-label{margin-top:1.2rem}body.is-preface .reader-hero h1{font-size:2.55rem}}
+.book-name-note{margin-top:1.5rem!important;padding:1rem 1.2rem;border-left:2px solid var(--accent);border-radius:0 5px 5px 0;background:var(--soft);color:var(--muted)!important;font-size:.82rem!important;line-height:1.7!important}
+.book-name-note strong{color:var(--ink)}
+.book-opening h1{max-width:none;font-size:clamp(4rem,7vw,6.5rem);line-height:.95;letter-spacing:-.035em}
+@media(max-width:750px){.book-opening h1{font-size:clamp(3.2rem,9vw,4.4rem)}}
