@@ -26,6 +26,7 @@
   var isPreface=/^\/reader\/preface\/?$/.test(location.pathname);
   var isLibrary=!isPreface && !pathMatch && raw===null;
   document.body.classList.toggle('is-library',isLibrary);
+  document.body.classList.toggle('is-preface',isPreface);
   $('reader-library').hidden=!isLibrary; $('chapter-layout').hidden=isLibrary;
   var number=/^\d+$/.test(raw||'')?Number(raw):1;
   var preface=window.READER_PREFACE;
@@ -47,7 +48,7 @@
   function makePrefaceLink(){var a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('span');a.className='chapter-link';a.href='/reader/preface/';if(isPreface)a.setAttribute('aria-current','page');b.textContent='✦';t.textContent='Author’s Preface';a.append(b,t);return a;}
   $('chapter-rail').appendChild(makePrefaceLink());$('mobile-chapters').appendChild(makePrefaceLink());
   chapters.forEach(function(c){$('chapter-rail').appendChild(makeLink(c));$('mobile-chapters').appendChild(makeLink(c));});
-  if(isPreface){$('chapter-number').hidden=true;$('chapter-label').textContent='AUTHOR’S PREFACE';$('bar-chapter').textContent='AUTHOR’S PREFACE';$('chapter-count').textContent='BEFORE CHAPTER 01';document.title='Author’s Preface: '+chapter.title+' · Reader';}
+  if(isPreface){$('chapter-number').hidden=true;document.querySelector('.hero-overline').textContent='GU ZHEN REN';$('chapter-label').textContent='AUTHOR’S PREFACE';$('bar-chapter').textContent='AUTHOR’S PREFACE';$('chapter-count').textContent='BEFORE CHAPTER 01';document.title='Author’s Preface: '+chapter.title+' · Reader';}
   else{$('chapter-number').textContent=pad(chapter.number);$('hero-chapter').textContent=words[index]||pad(chapter.number);$('bar-chapter').textContent='CHAPTER '+pad(chapter.number);$('chapter-count').textContent=pad(chapter.number)+' / '+pad(chapters.length);document.title='Chapter '+chapter.number+': '+chapter.title+' · Reader';}
   $('chapter-title').textContent=chapter.title;
   $('reader-share').addEventListener('click',function(){

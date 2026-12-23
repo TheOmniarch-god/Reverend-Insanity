@@ -140,9 +140,9 @@ downloads are not exported.
 `scripts/build-share-cards.py` (Pillow) renders the Open Graph / `twitter:image`
 preview shown when a link to the site is shared:
 
-- The site-wide default (`assets/og-image.jpg`) remains the home-page and safe
-  fallback image. Regenerate and review it with:
-  `python3 scripts/build-share-cards.py --default-out assets/og-image.jpg`.
+- The site-wide default (`assets/og-image-grand-design.jpg`) is the home-page
+  and safe fallback image. Regenerate and review it with:
+  `.venv/bin/python scripts/build-og-image.py`.
 - Each published, non-mature artwork keeps its current artwork-only preview,
   uncropped at its original aspect ratio (scaled down only when its longest edge
   exceeds 1600 pixels). Mature-gated artwork keeps the safe fallback so a static

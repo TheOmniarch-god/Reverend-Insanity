@@ -7,7 +7,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright-core')
   await page.evaluate(()=>localStorage.removeItem('gzr-reading-room-settings'));
   await page.goto('http://127.0.0.1:8000/reader/');
   assert(await page.locator('#settings-toggle').isVisible(),'settings visible in library');
-  assert.equal(await page.locator('.book-synopsis > p').count(),7);
+  assert.equal(await page.locator('.book-synopsis > p').count(),8,'the title note is part of the synopsis');
   assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'no horizontal overflow at '+width);
   const openingColor=()=>page.locator('.book-opening').evaluate(el=>({background:getComputedStyle(el).backgroundColor, color:getComputedStyle(el).color}));
   const paper=await openingColor();
@@ -23,6 +23,13 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright-core')
   await page.locator('#settings-close').click();await page.goto('http://127.0.0.1:8000/reader/chapter-1/');
   assert.equal(await page.locator('html').getAttribute('data-reader-theme'),'night','theme persists into chapter');
   assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'chapter overflow at '+width);
+  await page.goto('http://127.0.0.1:8000/reader/preface/');
+  assert(await page.locator('body.is-preface').count(),'preface gets its distinct page treatment');
+  assert.equal(await page.locator('#chapter-title').textContent(),'Either Towards Success or Towards Destruction');
+  assert.equal(await page.locator('.reader-hero-art').evaluate(el=>getComputedStyle(el).display),'none','preface avoids the chapter artwork splash');
+  assert.equal(await page.locator('.hero-credit').evaluate(el=>getComputedStyle(el).display),'none','preface omits the uncredited art caption');
+  assert.notEqual(await page.locator('.reader-hero').evaluate(el=>getComputedStyle(el).borderTopStyle),'none','preface hero uses the quiet editorial card treatment');
+  assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'preface overflow at '+width);
  }
  console.log('PASS: reader synopsis, visible settings, theme persistence and responsive layouts');
  }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

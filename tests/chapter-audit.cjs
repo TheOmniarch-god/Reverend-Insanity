@@ -5,6 +5,8 @@ w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventList
 for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
 for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
 const A=w.OMNIARCH_ARTICLES;
+assert.equal(A['fang-yuan'].t,'Gu Yue Fang Yuan');assert.equal(A['fang-zheng'].t,'Gu Yue Fang Zheng');
+assert.equal(w.document.querySelector('#wiki-title').textContent,'Gu Yue Fang Yuan');
 assert(w.document.querySelector('.lead').textContent.includes('protagonist of Gu Zhen Ren'),'rendered Fang Yuan introduction identifies the protagonist');
 assert(!w.document.querySelector('.lead').textContent.includes('popularly known as Reverend Insanity'),'Fang Yuan lead does not include the novel title note');
 assert(A['reverend-insanity'].b[0].includes('popularly known as Reverend Insanity'),'novel introduction names its popular title');

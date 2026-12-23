@@ -31,7 +31,7 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert(homeImageStyle.radius!=='0px','homepage artwork has a softened squircle frame');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(homeImageStyle.shape,'modern browsers use a true superellipse corner');
   assert.equal(await page.locator('.home-news-grid .news-image-number').count(),0,'post cards have no decorative numbers');
-  assert.equal(await page.evaluate(()=>window.OMNIARCH_NEWS.length),13,'all thirteen editorial stories remain in the data');
+  assert.equal(await page.evaluate(()=>window.OMNIARCH_NEWS.length),14,'all fourteen editorial stories remain in the data');
   assert.equal(await page.locator('.home-news-grid .news-card a').count(),0,'no nested links');
   assert.equal(await page.locator('.home-news-more a').getAttribute('href'),'/wiki/articles/');
   await page.evaluate(()=>{window.__testOriginalNews=window.OMNIARCH_NEWS;let original=window.OMNIARCH_NEWS[0];window.OMNIARCH_NEWS=Array.from({length:10},(_,i)=>({...original,featured:undefined,slug:original.slug,title:'Test '+i,date:`2026-11-${String(i+1).padStart(2,'0')}`,dateLabel:`November ${i+1}, 2026`}));document.getElementById('home-news-feed').innerHTML=window.renderHomeNewsHTML()});
@@ -44,9 +44,9 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert.equal(archiveImageStyle.fit,'cover','archive card artwork fills its fixed crop without distortion');
   assert(archiveImageStyle.radius!=='0px','archive artwork has a softened squircle frame');
   if(await page.evaluate(()=>CSS.supports('corner-shape','squircle')))assertSquircle(archiveImageStyle.shape,'modern browsers use a true superellipse corner');
-  const editorialThumbnails={'articles-why-revolution':'/assets/collection/art-5de97a8ef1419a48-thumb.webp','articles-march-2020-followup-qa-infinite-bloodcore':'/assets/inline/infinite-bloodcore-cover-2k.webp','articles-ren-zu-last-two-children':'/assets/collection/art-a76bd16a840e212d-thumb.webp','articles-march-2020-qa-full-transcript':'/assets/collection/art-638eac995b2f00ce-thumb.webp'};for(const [slug,src] of Object.entries(editorialThumbnails)){const card=page.locator('.news-portal .news-card[href="/wiki/'+slug+'/"]');assert(!((await card.getAttribute('class')).includes('news-card--text-only')),slug+' uses a selected image rather than a text-only card');assert.equal(await card.locator('.news-card-image img').getAttribute('src'),src,slug+' uses its subject-matched image');assert.equal(await card.locator('.news-card-image--placeholder').count(),0,slug+' no longer uses the placeholder frame');}
+  const editorialThumbnails={'articles-gu-zhen-ren-name':'/assets/inline/gu-name-2k.webp','articles-why-revolution':'/assets/collection/art-5de97a8ef1419a48-thumb.webp','articles-march-2020-followup-qa-infinite-bloodcore':'/assets/inline/infinite-bloodcore-cover-2k.webp','articles-ren-zu-last-two-children':'/assets/collection/art-a76bd16a840e212d-thumb.webp','articles-march-2020-qa-full-transcript':'/assets/collection/art-638eac995b2f00ce-thumb.webp'};for(const [slug,src] of Object.entries(editorialThumbnails)){const card=page.locator('.news-portal .news-card[href="/wiki/'+slug+'/"]');assert(!((await card.getAttribute('class')).includes('news-card--text-only')),slug+' uses a selected image rather than a text-only card');assert.equal(await card.locator('.news-card-image img').getAttribute('src'),src,slug+' uses its subject-matched image');assert.equal(await card.locator('.news-card-image--placeholder').count(),0,slug+' no longer uses the placeholder frame');}
   assert.match(fs.readFileSync('js/app.js','utf8'),/!cover\?' news-card--text-only'/,'every post without a cover gets a contained-card treatment');
-  assert.equal(await page.locator('.news-portal .news-card').count(),13);assert.equal(await page.locator('.news-portal .news-image-number').count(),0);assert.equal(await page.locator('.news-portal .news-card a').count(),0);assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'portal has no overflow');
+  assert.equal(await page.locator('.news-portal .news-card').count(),14);assert.equal(await page.locator('.news-portal .news-image-number').count(),0);assert.equal(await page.locator('.news-portal .news-card a').count(),0);assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'portal has no overflow');
  }
  // Verify the homepage skin is genuinely theme-aware and reaches the card edge,
  // rather than relying on CSS source-string checks alone.
@@ -80,7 +80,7 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
  const chairPath=base+'/wiki/articles-legendary-chair-guy/';
  for(const [width,height] of [[320,568],[375,667],[768,850],[1024,800],[1025,800],[1350,850]]){
   await page.setViewportSize({width,height});await page.goto(chairPath);await page.waitForSelector('.news-article');
-  assert(await page.locator('.news-body').isVisible());assert.equal(await page.locator('.news-back a').textContent(),'← Back to Posts');assert.equal(await page.locator('.news-back a').getAttribute('href'),'/wiki/articles/');
+  assert(await page.locator('.news-body').isVisible());assert.equal(await page.locator('.news-back').textContent(),'← All posts');assert.equal(await page.locator('.news-back').getAttribute('href'),'/wiki/articles/');
   const mastheadLeft=await page.evaluate(()=>{const h=document.querySelector('.site-header');h.classList.remove('is-at-top','is-scrolling-away');return h.getBoundingClientRect().left});
   if(width<=1024)assert(Math.abs(mastheadLeft)<1,`tablet masthead spans the rail gutter at ${width}px`);
   else assert(Math.abs(mastheadLeft-56)<1,`desktop masthead leaves room for the side rail at ${width}px`);
@@ -95,8 +95,8 @@ function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].inc
   assert(layout.frame[1]<=layout.maxHeight+2,`Chair Guy frame stays below 70vh at ${width}px`);
   assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,`Chair Guy article has no horizontal overflow at ${width}px`);
  }
- const postData=await page.evaluate(()=>window.OMNIARCH_NEWS.map(n=>({slug:n.slug,cover:n.cover,dimensions:n.coverDimensions,square:n.coverLayout==='square'})));
- assert.equal(postData.length,9,'individual cover presentation is checked for all nine posts');
+ const postData=await page.evaluate(()=>window.OMNIARCH_NEWS.filter(n=>n.cover).map(n=>({slug:n.slug,cover:n.cover,dimensions:n.coverDimensions,square:n.coverLayout==='square'})));
+ assert.equal(postData.length,10,'individual cover presentation is checked for all ten cover-bearing posts');
  for(const post of postData){
   await page.setViewportSize({width:1350,height:850});await page.goto(base+'/wiki/'+post.slug+'/');await page.waitForSelector('.news-article');
   const image=page.locator('.news-cover-frame img');await image.evaluate(img=>{img.loading='eager';return img.decode()});

@@ -48,7 +48,7 @@ assert(qingMao.querySelector('meta[name="twitter:image"]').content.includes('/as
 assert(fs.existsSync('dist/assets/share/wiki-qing-mao-mountain.jpg'));
 const news=doc('wiki/articles-apology-eight-honours/index.html');assert(news.querySelector('#wiki-article').textContent.includes('Hu Jintao'));
 const postsPortal=doc('wiki/articles/index.html');
-const editorialThumbnails={'articles-why-revolution':'/assets/collection/art-5de97a8ef1419a48-thumb.webp','articles-march-2020-followup-qa-infinite-bloodcore':'/assets/inline/infinite-bloodcore-cover-2k.webp','articles-ren-zu-last-two-children':'/assets/collection/art-a76bd16a840e212d-thumb.webp','articles-march-2020-qa-full-transcript':'/assets/collection/art-638eac995b2f00ce-thumb.webp'};
+const editorialThumbnails={'articles-gu-zhen-ren-name':'/assets/inline/gu-name-2k.webp','articles-why-revolution':'/assets/collection/art-5de97a8ef1419a48-thumb.webp','articles-march-2020-followup-qa-infinite-bloodcore':'/assets/inline/infinite-bloodcore-cover-2k.webp','articles-ren-zu-last-two-children':'/assets/collection/art-a76bd16a840e212d-thumb.webp','articles-march-2020-qa-full-transcript':'/assets/collection/art-638eac995b2f00ce-thumb.webp'};
 for(const [slug,src] of Object.entries(editorialThumbnails)){
   const card=postsPortal.querySelector('.news-card[href="/wiki/'+slug+'/"]');
   assert(card&&!card.classList.contains('news-card--text-only'),'post card has approved artwork: '+slug);
@@ -58,6 +58,15 @@ for(const [slug,src] of Object.entries(editorialThumbnails)){
   assert(article.querySelector('meta[property="og:image"]').content.includes('/assets/share/article-'+slug+'.jpg?v='),'thumbnail artwork produces its own article share card: '+slug);
   assert(fs.existsSync('dist/assets/share/article-'+slug+'.jpg'),'thumbnail-backed share card is exported: '+slug);
 }
+const nameEssay=doc('wiki/articles-gu-zhen-ren-name/index.html');
+assert.equal(nameEssay.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/wiki/articles-gu-zhen-ren-name/');
+assert.equal(nameEssay.querySelector('meta[property=\"og:title\"]').content,'Gu Zhen Ren: A Name with More Than One Shadow');
+assert(nameEssay.querySelector('#wiki-article').textContent.includes('not evidence that the novelist borrowed'));
+assert(nameEssay.querySelector('#wiki-article').textContent.includes('Andrew Schonebaum'));
+assert(nameEssay.querySelector('#wiki-article').textContent.includes('medical and moral framework'));
+assert(nameEssay.querySelector('meta[property=\"og:image\"]').content.includes('/assets/share/article-articles-gu-zhen-ren-name.jpg?v='));
+assert(fs.existsSync('dist/assets/share/article-articles-gu-zhen-ren-name.jpg'));
+assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/articles-gu-zhen-ren-name/'));
 const revolutionPost=doc('wiki/articles-why-revolution/index.html');
 assert.equal(revolutionPost.querySelector('link[rel="canonical"]').href,'https://reverendinsanity.com.ng/wiki/articles-why-revolution/');
 assert.equal(revolutionPost.querySelector('meta[property="og:title"]').content,'Why “Revolution”? The Translation of 转 in Reverend Insanity');
@@ -84,7 +93,7 @@ for(const [route,slug] of [['reader/','index'],['reader/preface/','preface'],['r
   assert.equal(readerPage.querySelector('meta[property="og:image:height"]').content,'1200');
   assert(fs.existsSync('dist/assets/share/reader-'+slug+'.jpg'),'Reader share card generated: '+slug);
 }
-assert.equal(doc('reader/index.html').querySelector('meta[property="og:image:alt"]').content,'Reverend Insanity cover artwork on the Reader share card.');
+assert.equal(doc('reader/index.html').querySelector('meta[property="og:image:alt"]').content,'Gu Zhen Ren cover artwork on the Reader share card.');
 const chairPost=doc('wiki/articles-legendary-chair-guy/index.html');
 assert(chairPost.querySelector('meta[property="og:image"]').content.includes('/assets/share/article-articles-legendary-chair-guy.jpg?v='));
 assert.equal(chairPost.querySelector('meta[property="og:image:width"]').content,'1200');
