@@ -26,4 +26,7 @@ assert(!css.includes('background-size:100% 100%'),'the ornaments are no longer s
 assert.match(css,/\.rail-christmas-title\{[\s\S]*writing-mode:vertical-rl/,'the greeting reads vertically with the desktop rail');
 assert.match(css,/writing-mode:horizontal-tb/,'the greeting reads horizontally with the compact toolbar');
 assert.match(css,/@media\(max-width:360px\)\{\s*\.rail-christmas-title\{[^}]*flex-direction:column/,'the narrowest phone layout stacks both words without clipping');
+assert.match(css,/linear-gradient\(rgba\(46,5,12,\.22\),rgba\(46,5,12,\.36\)\)/,'the light artwork is subtly dimmed to protect control contrast');
+assert.match(css,/linear-gradient\(rgba\(13,9,18,\.28\),rgba\(13,9,18,\.40\)\)/,'the dark artwork has a separate slightly deeper contrast wash');
+assert.match(css,/\.rail\.christmas-rail>#rail-search[^\{]*\{color:#fff1d0\}/,'toolbar icons stay high contrast above the artwork');
 console.log('PASS: Christmas art fills the toolbar/rail with responsive text; the drawer and logo are untouched');
