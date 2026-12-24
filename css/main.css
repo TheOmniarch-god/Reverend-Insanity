@@ -3818,21 +3818,23 @@ html body{background-image:linear-gradient(rgba(249,244,238,.94),rgba(249,244,23
 html[data-theme="dark"] body{background-image:linear-gradient(rgba(10,10,14,.94),rgba(10,10,14,.94)),url('/assets/bg-dark-pure.webp')}
 html .tg-footer,html[data-theme="dark"] .tg-footer{background:transparent!important}
 
-/* Mobile dark-theme author portrait: tint it to the bottom rail and dissolve its
-   complete perimeter so it reads as part of the container, not a pasted tile. */
+/* Keep the bottom-rail portrait treatment identical to the desktop side rail:
+   same image crop, opacity, and edge fades, just aligned to the moved toolbar. */
 @media (max-width:1024px), (hover:none) and (pointer:coarse){
   html[data-theme="dark"] .rail::after{
     background:url('/assets/rail-face.webp') 0% 18%/130% auto no-repeat;
-    background-color:var(--tg-color-surface-1);
-    background-blend-mode:multiply;
-    filter:grayscale(1) contrast(.9);
+    background-color:transparent;
+    background-blend-mode:normal;
+    filter:none;
     opacity:.24;
-    -webkit-mask-image:radial-gradient(ellipse 100% 90% at 0% 50%,#000 14%,rgba(0,0,0,.72) 64%,transparent 100%);
-    mask-image:radial-gradient(ellipse 100% 90% at 0% 50%,#000 14%,rgba(0,0,0,.72) 64%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to right,#000 20%,transparent 100%),linear-gradient(to bottom,#000 35%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,#000 20%,transparent 100%),linear-gradient(to bottom,#000 35%,transparent 100%);
+    mask-composite:intersect;
   }
   html:not([data-theme="dark"]) .rail::after{
-    -webkit-mask-image:radial-gradient(ellipse 100% 90% at 0% 50%,#000 14%,rgba(0,0,0,.72) 64%,transparent 100%);
-    mask-image:radial-gradient(ellipse 100% 90% at 0% 50%,#000 14%,rgba(0,0,0,.72) 64%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 35%,transparent 100%);
   }
 }
 
