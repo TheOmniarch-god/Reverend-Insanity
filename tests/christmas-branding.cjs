@@ -31,7 +31,8 @@ assert.match(css,/html\[data-theme="dark"\] \.rail\.christmas-rail\{\s*backgroun
 assert(css.includes('@media (min-width:1025px) and (hover:hover){'),'desktop styling is reserved for a side rail');
 assert(css.includes('@media (max-width:1024px), (hover:none) and (pointer:coarse){'),'author portrait styling follows the bottom-toolbar breakpoint');
 assert(css.includes("url('/assets/rail-face.webp') 0% 18%/130% auto no-repeat"),'mobile/tablet author image uses the same crop as desktop');
-assert(css.includes('html:not([data-theme="dark"]) .rail::after{\n    -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 100%)'),'light mobile portrait keeps the desktop fade');
+assert(css.includes('linear-gradient(to right,#000 20%,transparent 100%),linear-gradient(to bottom,#000 35%,transparent 100%)'),'light and dark portraits use transparent right/bottom fades that reveal the toolbar art');
+assert(!css.includes('var(--tg-color-surface-1) 100%),url(\'/assets/rail-face.webp\')'),'the portrait fade does not paint a white surface over the holiday artwork');
 assert(css.includes('mask-composite:intersect;'),'dark mobile portrait combines the same edge fades as desktop');
 assert.match(css,/@media \(max-width:1024px\), \(hover:none\) and \(pointer:coarse\)\{\s*html:not\(\[data-theme="dark"\]\) \.rail-portrait\{display:none\}\s*html:not\(\[data-theme="dark"\]\) \.rail::after\{[^}]*opacity:\.24/,'light bottom-rail portrait gets a slight visibility lift against the horizontal art');
 assert.match(css,/@media \(max-width:1024px\), \(hover:none\) and \(pointer:coarse\)\{\s*html\[data-theme="dark"\] \.rail::after\{[^}]*opacity:\.32/,'dark bottom-rail portrait gets a slight visibility lift against the horizontal art');
