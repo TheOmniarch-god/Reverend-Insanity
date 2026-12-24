@@ -27,4 +27,9 @@ assert.match(css,/@media\(max-width:360px\)\{\s*\.rail-christmas-title\{[^}]*fle
 assert.match(css,/\.rail-christmas-art\{[^}]*opacity:\.28/,'the light ornament layer is gently dimmed independently of the controls');
 assert.match(css,/html\[data-theme="dark"\] \.rail-christmas-art\{\s*opacity:\.24/,'the dark ornament layer is gently dimmed independently of controls');
 assert.match(css,/\.rail\.christmas-rail>#rail-search[^\{]*\{color:#fff1d0\}/,'toolbar icons remain high contrast');
-console.log('PASS: toolbar Christmas art is subtly translucent, responsive, and separate from controls');
+assert.match(css,/html\[data-theme="dark"\] \.rail\.christmas-rail\{\s*background-color:#101a21/,'dark mode uses its own blue-green base instead of the light-mode burgundy');
+assert(css.includes('@media (min-width:1025px) and (hover:hover){'),'desktop styling is reserved for a side rail');
+assert(css.includes('@media (max-width:1024px), (hover:none) and (pointer:coarse){'),'author portrait styling follows the bottom-toolbar breakpoint');
+assert(css.includes("url('/assets/rail-face.webp') 0% 18%/130% auto no-repeat"),'mobile/tablet author image uses the same crop as desktop');
+assert(css.includes('radial-gradient(ellipse 100% 90% at 0% 50%'),'the mobile author portrait fades around its full perimeter');
+console.log('PASS: dark palette and author portrait adapt to the actual responsive rail orientation');
