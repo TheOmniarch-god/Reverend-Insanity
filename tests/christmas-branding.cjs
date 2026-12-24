@@ -33,6 +33,6 @@ assert(css.includes('@media (max-width:1024px), (hover:none) and (pointer:coarse
 assert(css.includes("url('/assets/rail-face.webp') 0% 18%/130% auto no-repeat"),'mobile/tablet author image uses the same crop as desktop');
 assert(css.includes('html:not([data-theme="dark"]) .rail::after{\n    -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 100%)'),'light mobile portrait keeps the desktop fade');
 assert(css.includes('mask-composite:intersect;'),'dark mobile portrait combines the same edge fades as desktop');
-assert.match(css,/@media \(max-width:1024px\), \(hover:none\) and \(pointer:coarse\)\{\s*html:not\(\[data-theme="dark"\]\) \.rail-portrait\{display:none\}\s*html:not\(\[data-theme="dark"\]\) \.rail::after\{[^}]*opacity:\.18/,'light mobile portrait uses the same subdued opacity as desktop');
-assert.match(css,/@media \(max-width:1024px\), \(hover:none\) and \(pointer:coarse\)\{\s*html\[data-theme="dark"\] \.rail::after\{[^}]*opacity:\.24/,'dark mobile portrait uses the same subdued opacity as desktop');
+assert.match(css,/@media \(max-width:1024px\), \(hover:none\) and \(pointer:coarse\)\{\s*html:not\(\[data-theme="dark"\]\) \.rail-portrait\{display:none\}\s*html:not\(\[data-theme="dark"\]\) \.rail::after\{[^}]*opacity:\.24/,'light bottom-rail portrait gets a slight visibility lift against the horizontal art');
+assert.match(css,/@media \(max-width:1024px\), \(hover:none\) and \(pointer:coarse\)\{\s*html\[data-theme="dark"\] \.rail::after\{[^}]*opacity:\.32/,'dark bottom-rail portrait gets a slight visibility lift against the horizontal art');
 console.log('PASS: dark palette and author portrait adapt to the actual responsive rail orientation');
