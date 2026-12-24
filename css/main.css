@@ -4029,12 +4029,14 @@ html[data-theme="dark"] .news-portal>.archive-portal-link{border-color:color-mix
 /* Responsive Christmas dressing for the toolbar/rail shown beside the menu. */
 .rail.christmas-rail{
   background-color:#410a12!important;
-  background-image:linear-gradient(rgba(46,5,12,.22),rgba(46,5,12,.36)),url('/assets/christmas-toolbar-vertical.jpg')!important;
-  background-position:center top;
-  background-size:100% auto;
-  background-repeat:repeat-y;
+  background-image:none!important;
   border-color:rgba(227,187,113,.55)!important;
   box-shadow:inset 0 0 0 1px rgba(241,208,148,.14);
+}
+.rail-christmas-art{
+  position:absolute;inset:0;z-index:0;display:block;opacity:.62;pointer-events:none;
+  background-image:linear-gradient(rgba(46,5,12,.22),rgba(46,5,12,.36)),url('/assets/christmas-toolbar-vertical.jpg');
+  background-position:center top;background-size:100% auto;background-repeat:repeat-y;
 }
 .rail.christmas-rail>button{position:relative;z-index:2}
 .rail.christmas-rail>#rail-search,.rail.christmas-rail>#rail-menu,.rail.christmas-rail>#rail-gear,.rail.christmas-rail>#rail-profile{color:#fff1d0}
@@ -4061,20 +4063,25 @@ html[data-theme="dark"] .news-portal>.archive-portal-link{border-color:color-mix
 .rail-christmas-title{gap:.45em}
 html[data-theme="dark"] .rail.christmas-rail{
   background-color:#171018!important;
-  background-image:linear-gradient(rgba(13,9,18,.28),rgba(13,9,18,.40)),url('/assets/christmas-toolbar-vertical-dark.jpg')!important;
   border-color:rgba(224,194,139,.42)!important;
   box-shadow:inset 0 0 0 1px rgba(246,224,180,.12);
 }
+html[data-theme="dark"] .rail-christmas-art{
+  opacity:.56;
+  background-image:linear-gradient(rgba(13,9,18,.28),rgba(13,9,18,.40)),url('/assets/christmas-toolbar-vertical-dark.jpg');
+}
 @media(max-width:1024px), (hover:none) and (pointer:coarse){
-  .rail.christmas-rail{
-    background-image:linear-gradient(rgba(46,5,12,.18),rgba(46,5,12,.28)),url('/assets/christmas-toolbar-horizontal.jpg')!important;
-    background-size:cover;background-repeat:no-repeat;
-    border-top-color:rgba(227,187,113,.55)!important;
+  .rail.christmas-rail{border-top-color:rgba(227,187,113,.55)!important}
+  .rail-christmas-art{
+    background-image:linear-gradient(rgba(46,5,12,.18),rgba(46,5,12,.28)),url('/assets/christmas-toolbar-horizontal.jpg');
+    background-position:center;background-size:cover;background-repeat:no-repeat;
   }
   html[data-theme="dark"] .rail.christmas-rail{
     background-color:#171018!important;
-    background-image:linear-gradient(rgba(13,9,18,.24),rgba(13,9,18,.36)),url('/assets/christmas-toolbar-horizontal-dark.jpg')!important;
     border-top-color:rgba(224,194,139,.42)!important;
+  }
+  html[data-theme="dark"] .rail-christmas-art{
+    background-image:linear-gradient(rgba(13,9,18,.24),rgba(13,9,18,.36)),url('/assets/christmas-toolbar-horizontal-dark.jpg');
   }
   .rail-christmas-title{
     top:50%;bottom:auto;left:clamp(148px,25vw,160px);right:clamp(72px,18vw,118px);
