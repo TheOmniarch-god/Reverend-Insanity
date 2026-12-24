@@ -18,11 +18,12 @@ assert(fs.existsSync('assets/christmas-toolbar-horizontal-dark.jpg'),'dark horiz
 assert(fs.existsSync('assets/christmas-toolbar-vertical-dark.jpg'),'dark vertical artwork exists');
 assert.match(css,/\.rail\.christmas-rail\{[\s\S]*christmas-toolbar-vertical\.jpg/,'the tall device rail uses matching vertical ornament art');
 assert.match(css,/html\[data-theme="dark"\] \.rail\.christmas-rail\{[\s\S]*christmas-toolbar-vertical-dark\.jpg/,'desktop dark mode has its own vertical variant');
-assert.match(css,/@media\(max-width:720px\)\{\s*\.rail\.christmas-rail\{[\s\S]*christmas-toolbar-horizontal\.jpg/,'the horizontal device toolbar uses matching wide ornament art');
-assert.match(css,/html\[data-theme="dark"\] \.rail\.christmas-rail\{[\s\S]*christmas-toolbar-horizontal-dark\.jpg/,'mobile dark mode has its own horizontal variant');
-assert.match(css,/background-size:auto 100%/,'desktop background preserves the artwork proportions');
+assert.match(css,/@media\(max-width:1024px\), \(hover:none\) and \(pointer:coarse\)\{\s*\.rail\.christmas-rail\{[\s\S]*christmas-toolbar-horizontal\.jpg/,'all compact/touch toolbar layouts use matching wide ornament art');
+assert.match(css,/html\[data-theme="dark"\] \.rail\.christmas-rail\{[\s\S]*christmas-toolbar-horizontal-dark\.jpg/,'compact dark mode has its own horizontal variant');
+assert.match(css,/background-size:100% auto;\s*background-repeat:repeat-y/,'the desktop rail preserves the art ratio and tiles its full length');
 assert.match(css,/background-size:cover/,'horizontal background preserves the artwork proportions');
 assert(!css.includes('background-size:100% 100%'),'the ornaments are no longer stretched to fit');
 assert.match(css,/\.rail-christmas-title\{[\s\S]*writing-mode:vertical-rl/,'the greeting reads vertically with the desktop rail');
 assert.match(css,/writing-mode:horizontal-tb/,'the greeting reads horizontally with the compact toolbar');
+assert.match(css,/@media\(max-width:360px\)\{\s*\.rail-christmas-title\{[^}]*flex-direction:column/,'the narrowest phone layout stacks both words without clipping');
 console.log('PASS: Christmas art fills the toolbar/rail with responsive text; the drawer and logo are untouched');

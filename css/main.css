@@ -4030,9 +4030,9 @@ html[data-theme="dark"] .news-portal>.archive-portal-link{border-color:color-mix
 .rail.christmas-rail{
   background-color:#410a12!important;
   background-image:linear-gradient(rgba(46,5,12,.16),rgba(46,5,12,.28)),url('/assets/christmas-toolbar-vertical.jpg')!important;
-  background-position:center;
-  background-size:auto 100%;
-  background-repeat:no-repeat;
+  background-position:center top;
+  background-size:100% auto;
+  background-repeat:repeat-y;
   border-color:rgba(227,187,113,.55)!important;
   box-shadow:inset 0 0 0 1px rgba(241,208,148,.14);
 }
@@ -4058,17 +4058,17 @@ html[data-theme="dark"] .news-portal>.archive-portal-link{border-color:color-mix
   text-shadow:0 1px 5px #28040a,0 0 9px rgba(245,210,137,.3);
   pointer-events:none;
 }
-.rail-christmas-title span+span{margin-top:.45em}
+.rail-christmas-title{gap:.45em}
 html[data-theme="dark"] .rail.christmas-rail{
   background-color:#171018!important;
   background-image:linear-gradient(rgba(13,9,18,.2),rgba(13,9,18,.32)),url('/assets/christmas-toolbar-vertical-dark.jpg')!important;
   border-color:rgba(224,194,139,.42)!important;
   box-shadow:inset 0 0 0 1px rgba(246,224,180,.12);
 }
-@media(max-width:720px){
+@media(max-width:1024px), (hover:none) and (pointer:coarse){
   .rail.christmas-rail{
     background-image:linear-gradient(rgba(46,5,12,.12),rgba(46,5,12,.20)),url('/assets/christmas-toolbar-horizontal.jpg')!important;
-    background-size:cover;
+    background-size:cover;background-repeat:no-repeat;
     border-top-color:rgba(227,187,113,.55)!important;
   }
   html[data-theme="dark"] .rail.christmas-rail{
@@ -4077,10 +4077,12 @@ html[data-theme="dark"] .rail.christmas-rail{
     border-top-color:rgba(224,194,139,.42)!important;
   }
   .rail-christmas-title{
-    top:50%;bottom:auto;left:clamp(120px,25vw,160px);right:clamp(86px,18vw,118px);
+    top:50%;bottom:auto;left:clamp(148px,25vw,160px);right:clamp(72px,18vw,118px);
     height:100%;flex-direction:row;gap:.38em;writing-mode:horizontal-tb;
     transform:translateY(-50%);font-size:clamp(.68rem,3.1vw,1rem);letter-spacing:.025em;
   }
-  .rail-christmas-title span+span{margin-top:0}
+}
+@media(max-width:360px){
+  .rail-christmas-title{left:148px;right:72px;flex-direction:column;gap:0;font-size:.58rem;line-height:.9;letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){.rail-christmas-title{transition:none}}
