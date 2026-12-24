@@ -1063,7 +1063,7 @@ html:not([data-theme="dark"]) .rail-portrait{display:block;width:38px;height:38p
 /* Mobile light theme: author photo is a square at the far left of the bottom bar, fading right-to-left into the bar colour. The round portrait is hidden here. */
 @media (max-width:1024px), (hover:none) and (pointer:coarse){
   html:not([data-theme="dark"]) .rail-portrait{display:none}
-  html:not([data-theme="dark"]) .rail::after{display:block;top:0;left:0;right:auto;bottom:auto;width:56px;height:54px;transform:none;border-radius:0;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none;background:linear-gradient(to right,transparent 0%,transparent 30%,var(--tg-color-surface-1) 100%),url('/assets/rail-face.webp') 0% 18%/130% auto no-repeat}
+  html:not([data-theme="dark"]) .rail::after{display:block;top:0;left:0;right:auto;bottom:auto;width:56px;height:54px;transform:none;border-radius:0;opacity:.18;filter:none;-webkit-mask-image:none;mask-image:none;background:linear-gradient(to right,transparent 0%,transparent 30%,var(--tg-color-surface-1) 100%),url('/assets/rail-face.webp') 0% 18%/130% auto no-repeat}
 }
 
 /* Mobile Spotlight: the logo tile moves to the top-right corner so it never covers the card's title */
@@ -3826,7 +3826,7 @@ html .tg-footer,html[data-theme="dark"] .tg-footer{background:transparent!import
     background-color:var(--tg-color-surface-1);
     background-blend-mode:multiply;
     filter:grayscale(1) contrast(.9);
-    opacity:.72;
+    opacity:.24;
     -webkit-mask-image:radial-gradient(ellipse 100% 90% at 0% 50%,#000 14%,rgba(0,0,0,.72) 64%,transparent 100%);
     mask-image:radial-gradient(ellipse 100% 90% at 0% 50%,#000 14%,rgba(0,0,0,.72) 64%,transparent 100%);
   }
