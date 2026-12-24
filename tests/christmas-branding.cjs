@@ -24,7 +24,7 @@ assert(!css.includes('background-size:100% 100%'),'the ornaments are not stretch
 assert.match(css,/\.rail-christmas-title\{[\s\S]*writing-mode:vertical-rl/,'the desktop greeting is vertical');
 assert.match(css,/writing-mode:horizontal-tb/,'the compact greeting is horizontal');
 assert.match(css,/@media\(max-width:360px\)\{\s*\.rail-christmas-title\{[^}]*flex-direction:column/,'narrow phones stack the greeting');
-assert.match(css,/\.rail-christmas-art\{[^}]*opacity:\.62/,'the light ornament layer is gently dimmed independently of the controls');
-assert.match(css,/html\[data-theme="dark"\] \.rail-christmas-art\{\s*opacity:\.56/,'the dark ornament layer is gently dimmed independently of controls');
+assert.match(css,/\.rail-christmas-art\{[^}]*opacity:\.28/,'the light ornament layer is gently dimmed independently of the controls');
+assert.match(css,/html\[data-theme="dark"\] \.rail-christmas-art\{\s*opacity:\.24/,'the dark ornament layer is gently dimmed independently of controls');
 assert.match(css,/\.rail\.christmas-rail>#rail-search[^\{]*\{color:#fff1d0\}/,'toolbar icons remain high contrast');
 console.log('PASS: toolbar Christmas art is subtly translucent, responsive, and separate from controls');

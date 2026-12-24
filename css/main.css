@@ -4034,7 +4034,7 @@ html[data-theme="dark"] .news-portal>.archive-portal-link{border-color:color-mix
   box-shadow:inset 0 0 0 1px rgba(241,208,148,.14);
 }
 .rail-christmas-art{
-  position:absolute;inset:0;z-index:0;display:block;opacity:.62;pointer-events:none;
+  position:absolute;inset:0;z-index:0;display:block;opacity:.28;pointer-events:none;
   background-image:linear-gradient(rgba(46,5,12,.22),rgba(46,5,12,.36)),url('/assets/christmas-toolbar-vertical.jpg');
   background-position:center top;background-size:100% auto;background-repeat:repeat-y;
 }
@@ -4067,7 +4067,7 @@ html[data-theme="dark"] .rail.christmas-rail{
   box-shadow:inset 0 0 0 1px rgba(246,224,180,.12);
 }
 html[data-theme="dark"] .rail-christmas-art{
-  opacity:.56;
+  opacity:.24;
   background-image:linear-gradient(rgba(13,9,18,.28),rgba(13,9,18,.40)),url('/assets/christmas-toolbar-vertical-dark.jpg');
 }
 @media(max-width:1024px), (hover:none) and (pointer:coarse){
