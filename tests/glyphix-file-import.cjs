@@ -21,6 +21,8 @@ for(const item of manifest){
   assert.deepEqual(record.subjects,item.subjects,`reviewed subjects for ${item.filename}`);
   assert(record.creatorCreditBasis.includes('verified creator attribution'));
   assert(record.creatorCreditBasis.includes('No license'));
+  const artist=catalogue.artists.find(a=>a.id===record.artist);
+  assert(artist.name.includes(item.account),`Gallery artist/account label preserves ${item.account}`);
   assert(fs.existsSync(`.${record.image}`),`full-size derivative exists for ${item.filename}`);
   assert(fs.existsSync(`.${record.thumbnail}`),`thumbnail exists for ${item.filename}`);
   const published=publicData.files.find(f=>f.id===record.id);
@@ -34,6 +36,18 @@ for(const id of newestSix){
   const record=catalogue.files.find(f=>f.id===id);
   assert.deepEqual(record.categories,['characters'],`${record.title} is filed under Characters`);
   assert.deepEqual(record.subjects,['Fang Yuan'],`${record.title} is indexed under Fang Yuan`);
+}
+const suppliedArtists={
+  'art-a05c507d3841d92a':'artist-130',
+  'art-ba2ba0c70bc784b8':'artist-131',
+  'art-541dd93d51847b99':'artist-131',
+  'art-f9b7c721be0dbbe5':'artist-123',
+  'art-879821eed6707b95':'artist-020'
+};
+for(const [id,artistId] of Object.entries(suppliedArtists)){
+  const record=catalogue.files.find(f=>f.id===id);
+  assert.equal(record.artist,artistId,`${record.title} reuses the matching supplied-inventory artist`);
+  assert(catalogue.artists.some(a=>a.id===artistId),'artist profile exists');
 }
 assert.equal(catalogue.files.filter(f=>f.originalFilename==='test.jpg').length,0);
 console.log('PASS: 13 Glyphix imports, source provenance, conservative identities, optimized assets, and Recent uploads');
