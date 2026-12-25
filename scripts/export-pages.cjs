@@ -34,7 +34,7 @@ vm.runInContext(fs.readFileSync(path.join(root, 'reader/preface.js'), 'utf8'), c
 const marker = '  function render(slug){';
 if (!app.includes(marker)) throw new Error('Static rendering boundary changed; review exporter.');
 vm.runInContext(fs.readFileSync(path.join(root, 'js/gallery.js'), 'utf8'), context, {timeout: 5000});
-vm.runInContext(app.split(marker)[0] + '\nwindow.EXPORT_RENDERERS = {informationHTML, portalHTML, encyclopediaIndex, chaptersHTML, letterList, chapterSequence, renderCommunityPortal, adaptationsPortal, quotesPortal, authorArchiveHTML, renderCommunityProfile, renderNewsPortal, renderDonghuaVideosPortal, discussionCenterHTML};\n})();', context, {timeout: 5000});
+vm.runInContext(app.split(marker)[0] + '\nwindow.EXPORT_RENDERERS = {informationHTML, portalHTML, encyclopediaIndex, chaptersHTML, letterList, chapterSequence, renderCommunityPortal, adaptationsPortal, quotesPortal, authorArchiveHTML, renderCommunityProfile, renderNewsPortal, renderDonghuaVideosPortal, discussionCenterHTML, prefaceEditorialHTML};\n})();', context, {timeout: 5000});
 const renderers = context.window.EXPORT_RENDERERS;
 const articles = context.window.OMNIARCH_ARTICLES;
 if (!articles || !Object.keys(articles).length) throw new Error('No article routes found');
@@ -75,6 +75,7 @@ function plainText(text) {
 }
 function staticArticle(a, override, slug) {
   if (override) return '<p>' + esc(override.d || '') + '</p>' + (override.content || '');
+  if (slug === 'authors-preface') return renderers.prefaceEditorialHTML();
   if (['about', 'privacy', 'terms-of-service'].includes(slug)) return renderers.informationHTML(slug);
   if (slug.startsWith('gallery-file-')) return context.window.renderImagesGallery(slug);
   if (slug.startsWith('gallery-subject-')) {
@@ -137,7 +138,7 @@ function routeContent(shell, a, override, slug) {
   // view synchronously before the app initializes so client navigation works.
   shell = shell.replace(start, '<template id="home-template">' + start)
     .replace(end, '</template><script>(function(){var t=document.getElementById("home-template");t.before(t.content);t.remove();})();</script>\n' + end)
-    .replace('<div class="wiki-view" id="wiki-view" hidden>', '<div class="wiki-view" id="wiki-view">')
+    .replace('<div class="wiki-view" id="wiki-view" hidden>', '<div class="wiki-view' + (slug === 'authors-preface' ? ' is-preface' : '') + '" id="wiki-view">')
     .replace('<h1 id="wiki-title">Article</h1>', '<h1 id="wiki-title">' + esc(override ? override.t : slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : a.t) + '</h1>')
     .replace('<article class="wiki-article" id="wiki-article"></article>', '<article class="wiki-article" id="wiki-article">' + staticArticle(a, override, slug) + '</article>');
   return shell;

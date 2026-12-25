@@ -26,9 +26,10 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright-core')
   await page.goto('http://127.0.0.1:8000/reader/preface/');
   assert(await page.locator('body.is-preface').count(),'preface gets its distinct page treatment');
   assert.equal(await page.locator('#chapter-title').textContent(),'Either Towards Success or Towards Destruction');
-  assert.equal(await page.locator('.reader-hero-art').evaluate(el=>getComputedStyle(el).display),'none','preface avoids the chapter artwork splash');
+  assert.equal(await page.locator('.reader-hero-art').evaluate(el=>getComputedStyle(el).display),'block','preface gets its own immersive page-turn artwork');
+  assert((await page.locator('.reader-hero-art').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('tile-authors-preface.webp'),'preface hero uses the front-matter artwork');
   assert.equal(await page.locator('.hero-credit').evaluate(el=>getComputedStyle(el).display),'none','preface omits the uncredited art caption');
-  assert.notEqual(await page.locator('.reader-hero').evaluate(el=>getComputedStyle(el).borderTopStyle),'none','preface hero uses the quiet editorial card treatment');
+  assert(await page.locator('.reader-hero').evaluate(el=>parseFloat(getComputedStyle(el).minHeight)>=400),'preface hero has chapter-scale presence');
   assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1,'preface overflow at '+width);
  }
  console.log('PASS: reader synopsis, visible settings, theme persistence and responsive layouts');

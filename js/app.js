@@ -833,6 +833,19 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return '<aside class="infobox"><div class="ib-name">'+esc(a===A['reverend-insanity']?displayTitle('reverend-insanity',a.t):a.t)+'</div><div class="ib-kind">'+esc(a.k||'')+'</div>'+img
       +(rows ? '<div class="ib-gen">General Information</div><table class="ib-table">'+rows+'</table>' : '')+'</aside>';
   }
+  function prefaceEditorialHTML(){
+    return '<div class="preface-page">'
+      +'<section class="preface-intro" aria-labelledby="preface-intro-title"><div class="preface-intro-copy"><span class="preface-kicker">A NOTE BEFORE CHAPTER ONE</span><h2 id="preface-intro-title">The dream before the story.</h2><p>He opens with months of physical and mental strain, a long pause after his previous book, and the need to recover the reason he began. Then he returns to the frustration that gave rise to his imagined villain—and to the dream that became this novel.</p><div class="preface-facts"><span><small>AUTHOR</small><strong>Gu Zhen Ren</strong></span><span><small>POSITION</small><strong>Before Chapter One</strong></span><span><small>FORM</small><strong>Origin · promise · warning</strong></span></div><div class="preface-actions"><a class="preface-action-primary" href="/reader/preface/">Read the complete preface <span aria-hidden="true">↗</span></a><a class="preface-action-secondary" href="/reader/chapter-1/">Begin Chapter One <span aria-hidden="true">→</span></a></div></div><figure class="preface-intro-art"><img src="/assets/inline/tile-authors-preface.webp" alt="Illustration of a seated young man in traditional clothing"><figcaption>The page before the first page.</figcaption></figure></section>'
+      +'<nav class="preface-map" aria-label="In this preface"><a href="#preface-wish"><span>01</span><strong>The wish</strong><small>A villain worth writing</small></a><a href="#preface-name"><span>02</span><strong>The name</strong><small>A dream takes its title</small></a><a href="#preface-warning"><span>03</span><strong>The warning</strong><small>A declaration to the reader</small></a></nav>'
+      +'<div class="preface-sections">'
+      +'<section class="preface-turn" id="preface-wish"><div class="preface-turn-index">01 <span>THE WISH</span></div><div class="preface-turn-copy"><h2>A villain without the usual escape hatch.</h2><p>After years of reading stories where villains folded at the decisive moment, the author wanted to write someone who would not retreat into sentiment or convenient mercy: a figure who could stand alone, act decisively and accept the world’s hatred. As the 2012 prophecy drew near, he decided to begin a new book and return to that original dream.</p><blockquote><p>“So I began to think that I wanted to see a truly great villain.”</p><cite>Gu Zhen Ren · Author’s Preface</cite></blockquote></div></section>'
+      +'<section class="preface-turn" id="preface-name"><div class="preface-turn-index">02 <span>THE NAME</span></div><div class="preface-turn-copy"><h2>A name born before the novel.</h2><p>The imagined villain needed a name. Gu Zhen Ren recalls rejecting grander, more familiar titles before settling on the one that became his Qidian ID. Years later, he gave the novel that same name—not as self-celebration, but to return to the dream that first moved him.</p><blockquote><p>“After thinking it over, I thought, why not call him Gu Zhen Ren?”</p><cite>A name first chosen for the imagined villain</cite></blockquote></div></section>'
+      +'<section class="preface-turn" id="preface-warning"><div class="preface-turn-index">03 <span>THE WARNING</span></div><div class="preface-turn-copy"><h2>Not a hero’s promise. A declaration.</h2><p>The preface is plain about the story’s values and its violence. Its protagonist is a villain who pursues his aims without restraint; readers who find that unpleasant are invited to leave the book. Those who stay are welcomed without apology.</p><blockquote class="preface-final-quote"><p>“If he was not walking towards success, then he was walking towards destruction.”</p><p>“The above is the preface to this book, and also a declaration.”</p><cite>Gu Zhen Ren · Author’s Preface</cite></blockquote></div></section>'
+      +'</div>'
+      +'<aside class="preface-caution"><span class="preface-caution-mark" aria-hidden="true">!</span><div><small>READER’S NOTE</small><p>The author explicitly warns that the novel’s values are warped and that it contains unrestrained violence. This page is an introduction, not a substitute for the full preface.</p></div><a href="/reader/preface/">Read the source text ↗</a></aside>'
+      +'<section class="preface-next" aria-labelledby="preface-next-title"><div><span class="preface-kicker">THE STORY BEGINS</span><h2 id="preface-next-title">From declaration to first chapter.</h2><p>Continue in reading order, or explore the volume guide alongside the translation.</p></div><div class="preface-next-links"><a href="/reader/preface/">Read the preface <span>↗</span></a><a href="/reader/chapter-1/">Chapter One <span>↗</span></a><a href="/wiki/volume-1/">Volume One guide <span>↗</span></a></div></section>'
+      +'<h2 class="sec" id="sec-see"><span class="caret">⌃</span>Continue exploring</h2><div class="sec-body"><ul class="index-list"><li><a href="/wiki/gu-zhen-ren/">Gu Zhen Ren</a></li><li><a href="/wiki/volume-1/">Volume 1: Demonic Nature Never Changes</a></li><li><a href="/wiki/fang-yuan/">Fang Yuan</a></li></ul></div></div>';
+  }
   // Build contents from what was actually rendered, rather than guessing which
   // headings exist. IDs are local to the page and stable across rerenders.
   function sideHTML(a,slug){
@@ -969,6 +982,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     curSlug = slug;
     wikiView.classList.toggle('is-author-archive',slug==='authors-archive'||a.index==='author-writing');
     var talk = routeMode==='talk';
+    wikiView.classList.toggle('is-preface',slug==='authors-preface'&&!talk);
     titleEl.textContent = (talk?'Talk: ':'')+displayTitle(slug,a.t);
     var headerTitle=document.getElementById('site-header-title'); if(headerTitle) headerTitle.textContent=titleEl.textContent;
     subEl.innerHTML = talk ? 'Discussion page of '+esc(a.t) : (a.k && a.k!=='Index' ? '<span class="wiki-kind">'+esc(a.k)+' · </span>' : '')+'<span class="wiki-source">From the Gu Zhen Ren Encyclopaedia</span>';
@@ -982,8 +996,8 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       articleEl.innerHTML=informationHTML(slug);sideEl.innerHTML='';retrievedEl.innerHTML='';updateInformationNavigation();return true;
     }
     if(talk){ html = talkHTML(a,slug); }
+    else if(slug==='authors-preface'){ html = prefaceEditorialHTML(); }
     else{
-      if(slug==='authors-preface') html += '<p class="read-cta"><a href="/reader/preface/">Read the complete Author’s Preface →</a></p>';
       if(/^chapter-\d+$/.test(slug)) html += '<p class="read-cta"><a href="/reader/chapter-'+slug.slice(8)+'/">Read '+esc(a.t.split(":")[0])+' in the reader →</a></p>';
 
       var isNews = !!a.news;

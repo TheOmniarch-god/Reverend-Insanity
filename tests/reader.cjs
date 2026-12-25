@@ -140,6 +140,8 @@ assert.equal(last.document.documentElement.dataset.readerTheme,'night');
 assert.equal(last.document.getElementById('next-chapter').getAttribute('aria-disabled'),'true');
 assert.equal(last.document.getElementById('previous-chapter').getAttribute('href'),'/reader/chapter-13/');
 assert.equal(last.document.getElementById('source-chapter').getAttribute('href'),'https://ri.theomniarch.com.ng/chapter-14');
+assert.equal(last.document.getElementById('reader-comments').dataset.wikiSlug,'chapter-14','Chapter 14 mounts its own discussion instead of inheriting another chapter’s thread');
+assert.equal(last.document.querySelector('.rail-label span').textContent,'01–14','the chapter rail range includes the latest published chapter');
 assert.equal(open('?chapter=5').document.getElementById('chapter-number').textContent,'05','old query links remain valid');
 assert.equal(open('?chapter=999').document.getElementById('chapter-number').textContent,'01');
 console.log('PASS: fourteen sourced chapters, navigation, reader settings and fallback');

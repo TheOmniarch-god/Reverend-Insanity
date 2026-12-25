@@ -141,6 +141,23 @@ body.is-preface .reading-meta{margin-top:1.25rem}
 body.is-preface .chapter-prose{margin-top:2.5rem}
 body.is-preface .chapter-prose p:first-child:not(.scene-break)::first-letter{color:var(--accent)}
 @media(max-width:600px){body.is-preface .reader-hero{min-height:250px}body.is-preface .reader-hero-inner{padding:2rem 1.2rem 1.7rem}body.is-preface .chapter-label{margin-top:1.2rem}body.is-preface .reader-hero h1{font-size:2.55rem}}
+
+/* The preface is the threshold of the book: give it the same immersive care as a chapter opener. */
+body.is-preface .reader-hero{min-height:clamp(430px,66svh,680px);display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;padding:clamp(1.2rem,4vw,3.5rem);background:#211816;border:0;border-radius:10px;box-shadow:0 26px 70px rgba(37,22,18,.18)}
+body.is-preface .reader-hero-art{display:block;inset:0;background:url('/assets/inline/tile-authors-preface.webp') 63% 49%/cover no-repeat;filter:none;transform:scale(1.015)}
+body.is-preface .reader-hero::after{display:block;background:linear-gradient(90deg,rgba(20,15,14,.96) 0%,rgba(22,16,14,.84) 36%,rgba(22,16,14,.35) 68%,rgba(22,16,14,.08) 100%),linear-gradient(0deg,rgba(15,11,10,.72),transparent 62%)}
+body.is-preface .reader-hero-inner{position:relative;width:min(100%,1100px);max-width:1100px;margin:0 auto 0 0;padding:clamp(1.4rem,4.7vw,4rem) clamp(.4rem,2vw,1.5rem)}
+body.is-preface .hero-overline{justify-content:flex-start;color:#e5c27f;font-size:.64rem;letter-spacing:.21em}
+body.is-preface .chapter-label{margin-top:2rem;color:#e9c78d;font-size:.65rem;letter-spacing:.2em}
+body.is-preface .reader-hero h1{max-width:13ch;margin:.75rem 0 0;color:#fff8ed;font-size:clamp(3.3rem,7vw,6.4rem);line-height:.9;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 2px 26px rgba(0,0,0,.38)}
+body.is-preface .hero-rule{display:none}
+body.is-preface .hero-credit{display:none}
+body.is-preface .reading-meta{max-width:var(--reader-width);padding:.85rem 0;border-bottom:1px solid var(--line);font-size:.58rem}
+body.is-preface .chapter-prose{margin-top:2.6rem}
+body.is-preface .chapter-prose p:first-child:not(.scene-break)::first-letter{color:var(--accent)}
+html[data-reader-theme="night"] body.is-preface .reader-hero::after{background:linear-gradient(90deg,rgba(13,12,13,.96) 0%,rgba(15,13,13,.84) 36%,rgba(15,13,13,.35) 68%,rgba(15,13,13,.08) 100%),linear-gradient(0deg,rgba(10,9,10,.76),transparent 62%)}
+@media(max-width:750px){body.is-preface .reader-hero{min-height:540px;padding:1rem;border-radius:7px}body.is-preface .reader-hero-art{background-position:64% 45%}body.is-preface .reader-hero::after{background:linear-gradient(0deg,rgba(17,13,12,.96) 0%,rgba(17,13,12,.82) 38%,rgba(17,13,12,.12) 100%)}body.is-preface .reader-hero-inner{padding:2rem .5rem 1.2rem}body.is-preface .chapter-label{margin-top:1.4rem}body.is-preface .reader-hero h1{max-width:11ch;font-size:clamp(3rem,11vw,4.3rem)}body.is-preface .reading-meta{flex-wrap:wrap;gap:.55rem;margin-top:1.25rem}}
+@media(prefers-reduced-motion:reduce){body.is-preface .reader-hero-art{transform:none}}
 .book-name-note{margin-top:1.5rem!important;padding:1rem 1.2rem;border-left:2px solid var(--accent);border-radius:0 5px 5px 0;background:var(--soft);color:var(--muted)!important;font-size:.82rem!important;line-height:1.7!important}
 .book-name-note strong{color:var(--ink)}
 .book-opening h1{max-width:none;font-size:clamp(4rem,7vw,6.5rem);line-height:.95;letter-spacing:-.035em}

@@ -43,6 +43,7 @@
   var progressId=isPreface?'preface':chapter.number;
   var index=chapters.indexOf(chapter),words=['ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE'];
   function pad(n){return String(n).padStart(2,'0');}
+  var railRange=$('.rail-label span');if(railRange)railRange.textContent='01–'+pad(chapters.length);
   function chapterUrl(n){return '/reader/chapter-'+n+'/';}
   function makeLink(c){var a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('span');a.className='chapter-link';a.href=chapterUrl(c.number);if(c.number===chapter.number)a.setAttribute('aria-current','page');b.textContent=pad(c.number);t.textContent=c.title;a.append(b,t);return a;}
   function makePrefaceLink(){var a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('span');a.className='chapter-link';a.href='/reader/preface/';if(isPreface)a.setAttribute('aria-current','page');b.textContent='✦';t.textContent='Author’s Preface';a.append(b,t);return a;}

@@ -2,6 +2,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {buildIndex, resolvePage, pages} = require('../scripts/community-page-identities.cjs');
+assert(pages.some(page=>page.id==='wiki-chapter-14'&&page.canonicalPath==='/wiki/chapter-14/'),'Chapter 14 has a registered discussion identity');
+const commentBundle=fs.readFileSync('js/community-comments.js','utf8');
+assert(commentBundle.includes('wiki-chapter-14')&&commentBundle.includes('/wiki/chapter-14/'),'production comments bundle includes Chapter 14');
+assert.match(fs.readFileSync('community/migrations/034_register_chapter_14.sql','utf8'),/wiki-chapter-14.*\/wiki\/chapter-14\//s,'Chapter 14 has an idempotent backend registration migration');
 for (const page of pages) {
   const {id, canonicalPath} = page;
   assert.deepEqual(resolvePage(canonicalPath), {id, canonicalPath});
