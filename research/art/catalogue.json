@@ -3354,112 +3354,72 @@
     },
     {
       "id": "artist-283",
-      "name": "Unknown artist (Rednote account 寻隅)",
-      "folderName": "Glyphix upload: 寻隅 (creator unverified)",
+      "name": "寻隅 (Rednote account)",
+      "folderName": "Glyphix source account: 寻隅",
       "bucket": "0",
       "tier": "Low",
       "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “寻隅”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
-      "ai": false
-    },
-    {
-      "id": "artist-284",
-      "name": "Unknown artist (Rednote account 独狼)",
-      "folderName": "Glyphix upload: 独狼 (creator unverified)",
-      "bucket": "0",
-      "tier": "Low",
-      "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “独狼”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
-      "ai": false
-    },
-    {
-      "id": "artist-285",
-      "name": "Unknown artist (Rednote account 罔因滞病)",
-      "folderName": "Glyphix upload: 罔因滞病 (creator unverified)",
-      "bucket": "0",
-      "tier": "Low",
-      "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “罔因滞病”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "evidence": "The Glyphix source filename contains the Rednote account string “寻隅”. The account is shown as source provenance; the original artist and permission to reuse are not verified.",
       "ai": false
     },
     {
       "id": "artist-286",
-      "name": "Unknown artist (Rednote account 眾苦)",
-      "folderName": "Glyphix upload: 眾苦 (creator unverified)",
+      "name": "眾苦 (Rednote account)",
+      "folderName": "Glyphix source account: 眾苦",
       "bucket": "0",
       "tier": "Low",
       "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “眾苦”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "evidence": "The Glyphix source filename contains the Rednote account string “眾苦”. The account is shown as source provenance; the original artist and permission to reuse are not verified.",
       "ai": false
     },
     {
       "id": "artist-287",
-      "name": "Unknown artist (Rednote account 沐芸)",
-      "folderName": "Glyphix upload: 沐芸 (creator unverified)",
+      "name": "沐芸 (Rednote account)",
+      "folderName": "Glyphix source account: 沐芸",
       "bucket": "0",
       "tier": "Low",
       "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “沐芸”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "evidence": "The Glyphix source filename contains the Rednote account string “沐芸”. The account is shown as source provenance; the original artist and permission to reuse are not verified.",
       "ai": false
     },
     {
       "id": "artist-288",
-      "name": "Unknown artist (Rednote account 天使用户0529)",
-      "folderName": "Glyphix upload: 天使用户0529 (creator unverified)",
+      "name": "天使用户0529 (Rednote account)",
+      "folderName": "Glyphix source account: 天使用户0529",
       "bucket": "0",
       "tier": "Low",
       "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “天使用户0529”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "evidence": "The Glyphix source filename contains the Rednote account string “天使用户0529”. The account is shown as source provenance; the original artist and permission to reuse are not verified.",
       "ai": false
     },
     {
       "id": "artist-289",
-      "name": "Unknown artist (Rednote account 二维苹果)",
-      "folderName": "Glyphix upload: 二维苹果 (creator unverified)",
+      "name": "二维苹果 (Rednote account)",
+      "folderName": "Glyphix source account: 二维苹果",
       "bucket": "0",
       "tier": "Low",
       "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “二维苹果”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
-      "ai": false
-    },
-    {
-      "id": "artist-290",
-      "name": "Unknown artist (Rednote account 少爷佳)",
-      "folderName": "Glyphix upload: 少爷佳 (creator unverified)",
-      "bucket": "0",
-      "tier": "Low",
-      "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “少爷佳”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "evidence": "The Glyphix source filename contains the Rednote account string “二维苹果”. The account is shown as source provenance; the original artist and permission to reuse are not verified.",
       "ai": false
     },
     {
       "id": "artist-291",
-      "name": "Unknown artist (Rednote account 剑下皆无咎)",
-      "folderName": "Glyphix upload: 剑下皆无咎 (creator unverified)",
+      "name": "剑下皆无咎 (Rednote account)",
+      "folderName": "Glyphix source account: 剑下皆无咎",
       "bucket": "0",
       "tier": "Low",
       "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “剑下皆无咎”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
-      "ai": false
-    },
-    {
-      "id": "artist-292",
-      "name": "Unknown artist (Rednote account 暴宇)",
-      "folderName": "Glyphix upload: 暴宇 (creator unverified)",
-      "bucket": "0",
-      "tier": "Low",
-      "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “暴宇”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "evidence": "The Glyphix source filename contains the Rednote account string “剑下皆无咎”. The account is shown as source provenance; the original artist and permission to reuse are not verified.",
       "ai": false
     },
     {
       "id": "artist-293",
-      "name": "Unknown artist (Rednote account 张牧野)",
-      "folderName": "Glyphix upload: 张牧野 (creator unverified)",
+      "name": "张牧野 (Rednote account)",
+      "folderName": "Glyphix source account: 张牧野",
       "bucket": "0",
       "tier": "Low",
       "folderId": null,
-      "evidence": "The Glyphix source filename contains the Rednote account string “张牧野”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "evidence": "The Glyphix source filename contains the Rednote account string “张牧野”. The account is shown as source provenance; the original artist and permission to reuse are not verified.",
       "ai": false
     }
   ],
@@ -149536,7 +149496,7 @@
       "id": "art-a05c507d3841d92a",
       "title": "Lone Wolf",
       "originalFilename": "_1_独狼_from rednote web.jpg",
-      "artist": "artist-284",
+      "artist": "artist-130",
       "categories": [
         "others"
       ],
@@ -149565,7 +149525,7 @@
       "id": "art-ba2ba0c70bc784b8",
       "title": "Crimson Portrait",
       "originalFilename": "_1_罔因滞病_from rednote web.jpg",
-      "artist": "artist-285",
+      "artist": "artist-131",
       "categories": [
         "others"
       ],
@@ -149745,7 +149705,7 @@
       "id": "art-f9b7c721be0dbbe5",
       "title": "Layout Study",
       "originalFilename": "搞个排版_1_少爷佳_from rednote web.jpg",
-      "artist": "artist-290",
+      "artist": "artist-123",
       "categories": [
         "characters"
       ],
@@ -149807,7 +149767,7 @@
       "id": "art-879821eed6707b95",
       "title": "Cooking in Progress",
       "originalFilename": "烹饪中_1_暴宇_from rednote web.jpg",
-      "artist": "artist-292",
+      "artist": "artist-020",
       "categories": [
         "characters"
       ],
@@ -149869,7 +149829,7 @@
       "id": "art-541dd93d51847b99",
       "title": "Rot",
       "originalFilename": "腐烂_1_罔因滞病_from rednote web.jpg",
-      "artist": "artist-285",
+      "artist": "artist-131",
       "categories": [
         "characters"
       ],
