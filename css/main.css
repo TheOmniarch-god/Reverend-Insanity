@@ -4107,3 +4107,34 @@ html[data-theme="dark"] .rail-christmas-title{
   .rail-christmas-title{left:148px;right:72px;flex-direction:column;gap:0;font-size:.58rem;line-height:.9;letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){.rail-christmas-title{transition:none}}
+
+/* Holiday landing wordmark: keep the original glyph shapes, fill them with evergreen garland, and add a red bow. */
+.tg-mainpage-header .wordmark-img.logo-light,
+.tg-mainpage-header .wordmark-img.logo-dark{display:none!important}
+.tg-mainpage-header .wordmark-img.wordmark-winter{display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.48))}
+html[data-theme="dark"] .tg-mainpage-header .wordmark-img.wordmark-winter{filter:brightness(1.14) drop-shadow(0 2px 5px rgba(0,0,0,.62))}
+
+/* Sparse, slow snowfall only in dark mode; the layer never intercepts input. */
+.winter-snow{display:none;position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none;contain:strict;opacity:.34}
+html[data-theme="dark"] .winter-snow{display:block}
+.winter-snow span{position:absolute;top:-6vh;left:var(--flake-x);width:var(--flake-size);height:var(--flake-size);border-radius:50%;background:#edf7ff;box-shadow:0 0 4px rgba(235,247,255,.52);opacity:var(--flake-opacity);animation:gentle-snowfall var(--flake-time) linear var(--flake-delay) infinite;will-change:transform}
+.winter-snow span:nth-child(1){--flake-x:3%;--flake-size:2px;--flake-opacity:.55;--flake-time:47s;--flake-delay:-8s;--drift:18px}
+.winter-snow span:nth-child(2){--flake-x:9%;--flake-size:1.5px;--flake-opacity:.42;--flake-time:39s;--flake-delay:-24s;--drift:-16px}
+.winter-snow span:nth-child(3){--flake-x:15%;--flake-size:2.5px;--flake-opacity:.46;--flake-time:52s;--flake-delay:-35s;--drift:22px}
+.winter-snow span:nth-child(4){--flake-x:21%;--flake-size:1.5px;--flake-opacity:.38;--flake-time:43s;--flake-delay:-13s;--drift:-12px}
+.winter-snow span:nth-child(5){--flake-x:27%;--flake-size:2px;--flake-opacity:.5;--flake-time:55s;--flake-delay:-41s;--drift:14px}
+.winter-snow span:nth-child(6){--flake-x:33%;--flake-size:1.5px;--flake-opacity:.36;--flake-time:41s;--flake-delay:-19s;--drift:-20px}
+.winter-snow span:nth-child(7){--flake-x:39%;--flake-size:2.5px;--flake-opacity:.46;--flake-time:50s;--flake-delay:-29s;--drift:12px}
+.winter-snow span:nth-child(8){--flake-x:45%;--flake-size:1.5px;--flake-opacity:.4;--flake-time:44s;--flake-delay:-6s;--drift:-18px}
+.winter-snow span:nth-child(9){--flake-x:51%;--flake-size:2px;--flake-opacity:.54;--flake-time:53s;--flake-delay:-37s;--drift:20px}
+.winter-snow span:nth-child(10){--flake-x:57%;--flake-size:1.5px;--flake-opacity:.36;--flake-time:40s;--flake-delay:-16s;--drift:-14px}
+.winter-snow span:nth-child(11){--flake-x:63%;--flake-size:2.5px;--flake-opacity:.45;--flake-time:49s;--flake-delay:-27s;--drift:16px}
+.winter-snow span:nth-child(12){--flake-x:69%;--flake-size:1.5px;--flake-opacity:.4;--flake-time:45s;--flake-delay:-34s;--drift:-22px}
+.winter-snow span:nth-child(13){--flake-x:75%;--flake-size:2px;--flake-opacity:.53;--flake-time:56s;--flake-delay:-11s;--drift:12px}
+.winter-snow span:nth-child(14){--flake-x:81%;--flake-size:1.5px;--flake-opacity:.37;--flake-time:42s;--flake-delay:-31s;--drift:-16px}
+.winter-snow span:nth-child(15){--flake-x:87%;--flake-size:2.5px;--flake-opacity:.45;--flake-time:51s;--flake-delay:-21s;--drift:18px}
+.winter-snow span:nth-child(16){--flake-x:93%;--flake-size:1.5px;--flake-opacity:.4;--flake-time:46s;--flake-delay:-39s;--drift:-12px}
+.winter-snow span:nth-child(17){--flake-x:97%;--flake-size:2px;--flake-opacity:.47;--flake-time:54s;--flake-delay:-17s;--drift:15px}
+.winter-snow span:nth-child(18){--flake-x:48%;--flake-size:1.5px;--flake-opacity:.38;--flake-time:43s;--flake-delay:-44s;--drift:-10px}
+@keyframes gentle-snowfall{from{transform:translate3d(0,-6vh,0)}to{transform:translate3d(var(--drift),106vh,0)}}
+@media(prefers-reduced-motion:reduce){.winter-snow{display:none!important}}
