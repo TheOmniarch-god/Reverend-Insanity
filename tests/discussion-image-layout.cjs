@@ -6,5 +6,5 @@ assert.match(rule,/\.live-forum-feed-images img\{[^}]*width:100%/);
 assert.match(rule,/aspect-ratio:16\/9/);
 assert.match(rule,/object-fit:cover/);
 assert.match(css,/\.live-forum-post \.live-forum-images img\{[^}]*object-fit:contain/,'full post retains the original image');
-assert(fs.readFileSync('index.html','utf8').includes('community-comments.css?v=discussion-images-359'));
+assert.match(fs.readFileSync('index.html','utf8'),/href="\/css\/community-comments\.css\?v=[^"]+"/,'the current community comments stylesheet is cache-versioned');
 console.log('PASS: full-width fixed-ratio feed images and uncropped post images');

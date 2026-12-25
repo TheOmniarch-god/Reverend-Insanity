@@ -1,0 +1,16 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const html=fs.readFileSync('index.html','utf8');
+assert(!/rel="preload"[^>]*gallery-data\.js/.test(html),'large artwork catalogue is not preloaded');
+assert(!/<script\b[^>]*src="[^"]*gallery-data\.js/.test(html),'default HTML does not request the artwork catalogue');
+const dom=new JSDOM(html,{url:'https://example.test/wiki/gallery/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
+w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};w.Element.prototype.scrollTo=()=>{};
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
+const canonical=w.document.createElement('link');canonical.rel='canonical';canonical.href='https://example.test/wiki/gallery/';w.document.head.appendChild(canonical);
+w.document.querySelector('#wiki-article').innerHTML='<p>Pre-rendered gallery directory</p>';
+let requested=0;const append=w.document.head.appendChild.bind(w.document.head);
+w.document.head.appendChild=function(node){if(node.src&&node.src.includes('/js/gallery-data.js')){requested++;setTimeout(()=>{w.eval(fs.readFileSync('js/gallery-data.js','utf8'));node.onload();},0);return node;}return append(node);};
+for(const file of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-loader.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(file,'utf8'));
+assert.equal(requested,1,'visiting Gallery starts one on-demand request');
+assert(w.document.querySelector('#wiki-article').textContent.includes('Pre-rendered gallery directory'),'static first content remains visible while data is loading');
+assert.notEqual(w.document.querySelector('#stat-imgs').textContent,'0','home statistics do not claim there are no images before lazy data arrives');
+setTimeout(()=>{try{assert(w.GZR_GALLERY.files.length>0);assert(w.document.querySelector('#wiki-article .collection-library'),'gallery mounts after its data arrives');assert.equal(w.document.querySelector('#stat-imgs').textContent,w.GZR_GALLERY.files.length.toLocaleString('en-US'),'image count updates once the requested catalogue arrives');assert.equal(requested,1,'the request is shared and not duplicated');console.log('PASS: artwork catalogue is absent from initial requests and loads only for Gallery');dom.window.close();}catch(error){console.error(error);process.exitCode=1;}},100);

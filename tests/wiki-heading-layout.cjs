@@ -3,7 +3,7 @@
 // On a minimal Linux host, Chromium may need the libraries in al2023.tar.br.
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright-core');
-const chromiumBinary = require('@sparticuz/chromium').default;
+const chromiumBinary = require('./chromium-binary.cjs');
 (async () => {
   const browser = await chromium.launch({executablePath: await chromiumBinary.executablePath(), args: chromiumBinary.args.filter(arg=>!arg.startsWith('--blink-settings=')), headless: true});
   try {

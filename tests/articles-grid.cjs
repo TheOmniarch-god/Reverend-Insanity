@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {chromium}=require('playwright-core'),binary=require('@sparticuz/chromium').default;
+const {chromium}=require('playwright-core'),binary=require('./chromium-binary.cjs');
 const base=process.env.TEST_BASE_URL||'http://127.0.0.1:8000';
 function assertSquircle(shape,message){assert(['squircle','superellipse(2)'].includes(shape.trim()),message)}
 (async()=>{const browser=await chromium.launch({executablePath:await binary.executablePath(),args:binary.args.filter(a=>!a.startsWith('--blink-settings='))});try{

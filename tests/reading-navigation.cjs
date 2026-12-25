@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict');const {chromium}=require('playwright-core');const binary=require('@sparticuz/chromium').default;
+const assert=require('node:assert/strict');const {chromium}=require('playwright-core');const binary=require('./chromium-binary.cjs');
 (async()=>{const browser=await chromium.launch({executablePath:await binary.executablePath(),args:binary.args.filter(a=>!a.startsWith('--blink-settings='))});try{const page=await browser.newPage({viewport:{width:1350,height:850}});
 await page.goto('http://127.0.0.1:8000/wiki/about/');await page.waitForSelector('.info-page');
 for(const id of ['our-project','the-work','explore-encyclopedia','editorial','design','community','rights','get-in-touch']){await page.locator('#'+id).scrollIntoViewIfNeeded();await page.evaluate(id=>window.scrollTo(0,document.getElementById(id).getBoundingClientRect().top+window.scrollY-120),id);await page.waitForTimeout(100);assert.equal(await page.locator('.info-toc [aria-current]').getAttribute('href'),'#'+id,id);}

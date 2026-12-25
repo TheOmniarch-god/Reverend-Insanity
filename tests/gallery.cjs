@@ -21,7 +21,7 @@ assert.equal(w.document.querySelector('#wiki-view .portal-tabs .on').textContent
 assert.equal(w.document.getElementById('wiki-article').firstElementChild.className,'tabs-wrap','rail sits above the gallery');
 assert(w.document.querySelector('#wiki-view .collection-library'),'images route boots the gallery');
 assert(w.document.querySelector('#wiki-view .collection-feature'),'gallery shows featured artists');
-assert.equal(w.document.querySelector('link[rel="canonical"]').getAttribute('href'),'https://www.reverendinsanity.com.ng/wiki/gallery');
+assert.equal(w.document.querySelector('link[rel="canonical"]').getAttribute('href'),'https://reverendinsanity.com.ng/wiki/gallery/');
 for(const [oldPath,newPath,selector] of [
   ['/wiki/images/?from=bookmark#sample','/wiki/gallery/?from=bookmark#sample','.collection-feature'],
   ['/wiki/images-characters/?from=bookmark#sample','/wiki/gallery-characters/?from=bookmark#sample','.collection-subcategory-columns'],
@@ -31,7 +31,7 @@ for(const [oldPath,newPath,selector] of [
   w.history.replaceState(null,'',oldPath);w.dispatchEvent(new w.Event('route'));
   assert.equal(w.location.pathname+w.location.search+w.location.hash,newPath,'legacy URL is normalized without losing query or fragment');
   assert(w.document.querySelector('#wiki-view '+selector),'legacy URL renders its corresponding Gallery page');
-  assert.equal(w.document.querySelector('link[rel="canonical"]').getAttribute('href'),'https://www.reverendinsanity.com.ng'+newPath.split('?')[0].replace(/\/$/,''));
+  assert.equal(w.document.querySelector('link[rel="canonical"]').getAttribute('href'),'https://reverendinsanity.com.ng'+newPath.split('?')[0]);
 }
 // All artists have distinct name-based routes, including non-Latin names.
 assert.equal(new Set(Object.values(w.GZR_ARTIST_LEGACY_ROUTES)).size,w.GZR_GALLERY.artists.length);
@@ -351,7 +351,7 @@ for(const [slug,label] of [['community-infinite-aperture','Discord channel'],['c
  assert.equal(new Set(links.map(a=>a.href)).size,links.length,'no duplicate profile links: '+slug);
 }
 w2.history.pushState({},'', '/wiki/community-webnovel/');w2.dispatchEvent(new w2.Event('route'));
-assert(cw.querySelector('a[href="https://www.webnovel.com/comic/reverend-insanity_16914029906866101"] img[src*="bookcover/16914029906866101"]'),'webnovel comic links with its own cover');
+assert(cw.querySelector('a[href="https://www.webnovel.com/comic/reverend-insanity_16914029906866101"] img[src="/assets/inline/ranhui-webnovel-cover.webp"]'),'Webnovel comic links with its own Ranhui Culture cover');
 w2.history.pushState({},'', '/wiki/community-omniarch/');w2.dispatchEvent(new w2.Event('route'));assert(cw.querySelector('a[href="https://theomniarch.com.ng/"]'),'personal archive prominently linked');
 w2.history.pushState({},'', '/wiki/community-reddit/');w2.dispatchEvent(new w2.Event('route'));
 assert(cw.querySelector('a[href="https://www.reddit.com/r/NeverEndInsanity/"]'),'alternate subreddit');

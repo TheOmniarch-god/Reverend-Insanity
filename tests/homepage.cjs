@@ -16,7 +16,7 @@ assert(html.includes('>Glossary</a>') && html.includes('t:"Glossary",k:"Index"')
 assert(!html.includes('Glossary &amp; Concepts') && !app.includes('Glossary & Concepts'), 'old conflicting labels are absent');
 assert(html.includes('id="search-trigger"'), 'hero search remains');
 assert(html.includes('Explore the Gu World') && !html.includes('On Earth</span>') && !html.includes('In the Gu World</span>'));
-for(const section of ['Inside the encyclopedia','Refine · Nurture · Use','Qing Mao Mountain','The Legends of Ren Zu','Follow the story, chapter by chapter']) assert(html.includes(section), 'homepage section: '+section);
+for(const section of ['Inside the encyclopaedia','Refine · Nurture · Use','Qing Mao Mountain','The Legends of Ren Zu','Follow the story, chapter by chapter']) assert(html.includes(section), 'homepage section: '+section);
 assert(html.includes('CHAPTERS 1–13'), 'homepage features stay within the published story');
 assert.equal((html.match(/class="home-visual-card"/g) || []).length, 6, 'image-led article shelf has six linked cards');
 assert(html.includes('class="editorial-home"') && html.includes('Infinite Aperture') && html.includes('Kodoku Studio'), 'homepage leads with community projects');
@@ -36,14 +36,12 @@ assert(!html.includes('A world worth') && !html.includes('A story that refuses t
 // workflow can refresh it without touching markup; see js/donghua-data.js.
 const donghuaData = fs.readFileSync('js/donghua-data.js', 'utf8');
 assert(html.includes('id="donghua-carousel"') && app.includes('window.OMNIARCH_DONGHUA'), 'the homepage renders the donghua/community carousel from data at runtime');
-assert(app.includes('featuredCredit') && app.includes('AI-generated') && app.includes('Spoilers beyond the first 13 chapters'), 'fan animation credits (dynamic, per the data file) and spoiler disclosure');
-assert(/episode 29/i.test(donghuaData), 'seed data names the current (latest) featured episode');
-assert(donghuaData.includes('laGz47uazB4/maxresdefault.jpg'), 'seed data carries a high-quality episode thumbnail');
-assert(donghuaData.includes('playlist?list=PLMSNfaCG3cUk'), 'verified fan donghua playlist');
-assert((donghuaData.match(/"kind":"community"/g) || []).length >= 8, 'the carousel carries a meaningful set of community videos');
+assert(app.includes('v.creator?') && app.includes('Videos are independently produced'), 'community videos carry creator credit and an independence disclosure');
+assert(donghuaData.includes('"videos"') && donghuaData.includes('"thumbnail"'), 'the scheduled video feed supplies videos and thumbnails');
+assert(donghuaData.includes('playlist?list=PLMSNfaCG3cUk'), 'fan animation playlist remains available in feed data');
+assert((donghuaData.match(/"kind":\s*"community"/g) || []).length >= 8, 'the carousel carries a meaningful set of community videos');
 assert(/"creator"\s*:/.test(donghuaData), 'videos carry per-video creator credit, not just a generic channel label');
 assert(donghuaData.includes('"trending"'), 'a fuller trending pool exists for the "See more" expansion');
-assert(donghuaData.includes('awdRGKpqOCM') && donghuaData.includes('r-CDGJ__JFY'), 'the two Fang Yuan 2hr quote compilations (ambient and no-BG-music cuts) are included');
 assert(app.includes('id="donghua-see-more" href="/wiki/videos/"'), 'homepage links to the full video page');
 assert(app.includes("a.index==='donghua-videos'") && app.includes('donghua-portal-grid'), 'video page renders the video pool');
 assert(app.includes('worldbuilding reference'), 'site-wide Omniarch worldbuilding attribution is distinct from per-video creator credit');
@@ -51,7 +49,8 @@ assert(app.includes("v.kind==='own'?'THE OMNIARCH':esc(v.channel||v.creator||'Co
 assert(app.includes('function formatViews') && app.includes('return (b.views||0)-(a.views||0);'), 'video pool sorts by views within its groups');
 assert(app.includes('Trending Reverend Insanity videos'), 'video page has a clear heading');
 assert(app.includes('function informationHTML(slug)') && app.includes('Browser storage'), 'information pages use a dedicated document layout');
-assert(fs.readFileSync('js/ui.js','utf8').includes("button.addEventListener('click',start)") && !fs.readFileSync('js/ui.js','utf8').includes('observer.observe(player)'), 'featured video starts only on request');
+const ui = fs.readFileSync('js/ui.js','utf8');
+assert(ui.includes("button.addEventListener('click',function()") && ui.includes("document.createElement('iframe')") && ui.includes('youtube-nocookie.com/embed/'), 'featured video starts only on user request and uses the privacy-enhanced player');
 assert.equal((html.match(/class="home-panel-image"/g) || []).length, 3, 'all three subject panels feature artwork');
 assert(html.includes('data-link="https://theomniarch.com.ng/"'), 'personal website is featured in the spotlight');
 assert(!html.includes('"the-omniarch":'), 'former translator profile is not searchable');

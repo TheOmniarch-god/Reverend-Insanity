@@ -13,7 +13,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  assert(!card.hidden);assert.match(card.textContent,/Fang Yuan/);assert(card.querySelector('img'));assert(link.getAttribute('aria-describedby').includes('page-preview'));
  d.dispatchEvent(new w.KeyboardEvent('keydown',{bubbles:true,key:'Escape'}));assert(card.hidden);assert(!link.hasAttribute('aria-describedby'));
  link.focus();await wait(200);assert(!card.hidden,'keyboard focus shows preview');link.blur();await wait(220);assert(card.hidden);
- const chapter=d.querySelector('a[href="/wiki/chapter-13"]');chapter.dispatchEvent(new w.MouseEvent('pointerover',{bubbles:true}));await wait(450);assert(!card.hidden);assert.match(card.textContent,/Bamboo Grove/);assert(!card.querySelector('img'),'articles without an image still show text');
+ const chapter=d.querySelector('a[href="/wiki/chapter-14"]');assert(chapter,'the homepage surfaces the latest published chapter');chapter.dispatchEvent(new w.MouseEvent('pointerover',{bubbles:true}));await wait(450);assert(!card.hidden);assert.match(card.textContent,/Mountain Crevice/);assert(!card.querySelector('img'),'articles without an image still show text');
  w.dispatchEvent(new w.Event('route'));assert(card.hidden,'navigation closes preview');
  assert(fs.readFileSync('scripts/export-pages.cjs','utf8').includes("path.join(out, 'mainpage', 'index.html')"));
  dom.window.close();console.log('PASS: homepage alias, hover and keyboard previews, image fallback, Escape and navigation');
