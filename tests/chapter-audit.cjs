@@ -10,16 +10,19 @@ assert.equal(w.document.querySelector('#wiki-title').textContent,'Gu Yue Fang Yu
 assert(w.document.querySelector('.lead').textContent.includes('protagonist of Gu Zhen Ren'),'rendered Fang Yuan introduction identifies the protagonist');
 assert(!w.document.querySelector('.lead').textContent.includes('popularly known as Reverend Insanity'),'Fang Yuan lead does not include the novel title note');
 assert(A['reverend-insanity'].b[0].includes('popularly known as Reverend Insanity'),'novel introduction names its popular title');
-const fresh=['gu-yue-aunt','brother-feng','younger-brother-zhang','xiong-village','bai-village','gu-yue-academy','gu-chamber','gu-yue-clan-leaders-pavilion','spirit-spring','moon-orchid','spear-bamboo','black-wild-boar','fang-lineage-inheritance','gu-refinement','first-gu-yue-clan-leader','fourth-gu-yue-clan-leader','ten-great-mystical-gu'];
+const fresh=['gu-yue-aunt','brother-feng','younger-brother-zhang','xiong-village','bai-village','gu-yue-academy','gu-chamber','gu-yue-clan-leaders-pavilion','spirit-spring','moon-orchid','spear-bamboo','wine-sack-flower-gu','rice-bag-grass-gu','mountain-waterfall','black-wild-boar','fang-lineage-inheritance','gu-refinement','first-gu-yue-clan-leader','fourth-gu-yue-clan-leader','ten-great-mystical-gu'];
 for(const id of fresh){assert(A[id],id);assert(A[id].cat.length,id+' category');assert(A[id].b.every(p=>/Ch\. \d+/.test(p)),id+' citations');assert(A[id].see.every(k=>A[k]),id+' cross-links');}
 for(const [id,a] of Object.entries(A)){if(!a.sections)continue;assert(a.sections.every(s=>s.title&&s.paragraphs.every(p=>/Ch\. \d+/.test(p))),id+' section citations');}
 assert(A['spring-autumn-cicada'].sections[0].paragraphs.join(' ').includes('speculates'));
 assert.equal(A['granny-shen'].t,'Matron Shen');
-assert.deepEqual(Array.from(A['fang-yuan'].sections,section=>section.title),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 13','Appearance'],'Fang Yuan is organized as a character entry followed by a bounded recap');
+assert.deepEqual(Array.from(A['fang-yuan'].sections,section=>section.title),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 14','Appearance'],'Fang Yuan is organized as a character entry followed by a bounded recap');
 assert.deepEqual(Array.from(A['fang-zheng'].sections,section=>section.title),['Relationships and development','Aptitude and cultivation'],'Fang Zheng gets only the topics supported by his entry, not Fang Yuan’s outline');
 assert(!A['fang-yuan'].ib.some(row=>row[0]==='Rank'),'omit a rank not established in the reviewed chapters');
 assert(w.document.querySelector('.lead').textContent.includes('aims to reach Third Revolution'),'lead foregrounds identity and goal, not a scene-by-scene recap');
-assert(w.document.querySelector('#section-history-through-chapter-13').parentElement.querySelector('.chapter-reference[href="/reader/chapter-1/"]'));
+assert(w.document.querySelector('#section-history-through-chapter-14').parentElement.querySelector('.chapter-reference[href="/reader/chapter-1/"]'));
+assert.equal(A['chapter-14'].t,'Chapter 14: A Mystery Lies within the Mountain Crevice');
+assert(A['chapter-14'].b[0].includes('hidden chamber'),'Chapter 14 has its spoiler-free brief');
+assert.equal(w.OMNIARCH_STATE.atBench,14);
 for(const [slug,label] of [['liquor-worm','Liquor Worm'],['flower-wine-monk','Flower-Wine Monk'],['qing-mao-mountain','Qing Mao Mountain'],['gu-yue-village','Gu Yue Village'],['fang-lineage-inheritance','the property left by his parents']]){
  const a=w.document.querySelector('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"] , .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]');
  assert(a,slug+' inline link');assert.equal(a.textContent,label);assert.equal(w.document.querySelectorAll('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"], .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]').length,1);
@@ -54,7 +57,7 @@ assert(w.document.querySelector('#section-cultivation-and-gu').parentElement.tex
 assert(w.document.querySelector('#section-relationships').parentElement.textContent.includes('pulls Fang Zheng from the river'));
 
 assert(w.document.querySelector('#wiki-side a[href="#section-personality"]'),'character-focused sections appear in the actual contents');
-assert(w.document.querySelector('#wiki-side a[href="#section-history-through-chapter-13"]'),'the recap remains a distinct, bounded section in the contents');
+assert(w.document.querySelector('#wiki-side a[href="#section-history-through-chapter-14"]'),'the recap remains a distinct, bounded section in the contents');
 w.history.replaceState(null,'','/wiki/gu-master/');w.dispatchEvent(new w.Event('route'));
 const masterLead=w.document.querySelector('.lead').textContent;
 assert(masterLead.includes('Fang Yuan’s primeval sea has not yet opened'),'identify the subject in Gu Master');
@@ -73,4 +76,7 @@ assert(w.document.querySelector('#sec-subcategories'),'subcategories displayed')
 assert(w.document.querySelector('a[href="/wiki/category-gu-masters"]'),'Gu Masters nested visibly');
 w.history.replaceState(null,'','/wiki/characters/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('a[href="/wiki/brother-feng"]'),'characters portal lists minor characters');assert(w.document.querySelector('a[href="/wiki/category-gu-masters"]'),'characters portal links Gu Masters');
 w.history.replaceState(null,'','/wiki/shen-cui/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('.infobox .ib-cap a[href="/wiki/gallery-file-art-61977d691e839e4f/"]'),'Shen Cui gallery attribution');
+w.history.replaceState(null,'','/wiki/chapter-14/');w.dispatchEvent(new w.Event('route'));
+assert.equal(w.document.querySelector('#wiki-title').textContent,'Chapter 14: A Mystery Lies within the Mountain Crevice');
+assert(w.document.querySelector('#chapter-summary').textContent.includes('unidentified voice'),'the chapter guide leaves the speaker unidentified');
 dom.window.close();console.log('PASS: chapter audit articles, citations, contents, character index and gallery credit');

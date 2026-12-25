@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {chromium}=require('playwright-core');
-const binary=require('@sparticuz/chromium').default;
+const binary=require('./chromium-binary.cjs');
 (async()=>{const browser=await chromium.launch({executablePath:await binary.executablePath(),args:binary.args.filter(a=>!a.startsWith('--blink-settings='))});try{
  const page=await browser.newPage(),base=process.env.BASE_URL||'http://127.0.0.1:8000';
  const img=fs.readFileSync('assets/inline/ri-cover.jpg');

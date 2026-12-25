@@ -31,7 +31,7 @@ DARK_SURFACE = re.compile(r'search-box|search-suggest|art-viewer|tg-omniarch|^:r
 # thumbnails (white text on a fixed dark-maroon plate for legibility over any
 # image). These are independent of the site's red/gold theme switch by
 # design, in both directions, so the red-in-dark check below skips them.
-BRAND_OR_OVERLAY = re.compile(r'aria-label\^=|editorial-image-label|saga-of-gu')
+BRAND_OR_OVERLAY = re.compile(r'aria-label\^=|editorial-image-label|saga-of-gu|donghua-card-tag|gu-seal-icon')
 
 
 def is_gold(value):
@@ -98,7 +98,8 @@ for selector, prop, value in rules(CSS):
     if 'html:not([data-theme="dark"])' in selector:
         light_overrides.append((clean_selector(selector), prop))
     if is_gold(value) and applies_in_light(selector) \
-            and not DARK_SURFACE.search(clean_selector(selector)):
+            and not DARK_SURFACE.search(clean_selector(selector)) \
+            and not BRAND_OR_OVERLAY.search(clean_selector(selector)):
         base_gold.append((clean_selector(selector), prop, is_gold(value)))
 
 # A base rule's gold is gone if a later light-only rule sets the same property on

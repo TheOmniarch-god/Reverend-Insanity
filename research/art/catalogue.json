@@ -3351,6 +3351,116 @@
       "folderId": null,
       "evidence": "Rednote (Xiaohongshu) post account ryoma, published 2026-12-02. The account is recorded for provenance; the artist behind it is not verified.",
       "ai": false
+    },
+    {
+      "id": "artist-283",
+      "name": "Unknown artist (Rednote account 寻隅)",
+      "folderName": "Glyphix upload: 寻隅 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “寻隅”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-284",
+      "name": "Unknown artist (Rednote account 独狼)",
+      "folderName": "Glyphix upload: 独狼 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “独狼”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-285",
+      "name": "Unknown artist (Rednote account 罔因滞病)",
+      "folderName": "Glyphix upload: 罔因滞病 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “罔因滞病”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-286",
+      "name": "Unknown artist (Rednote account 眾苦)",
+      "folderName": "Glyphix upload: 眾苦 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “眾苦”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-287",
+      "name": "Unknown artist (Rednote account 沐芸)",
+      "folderName": "Glyphix upload: 沐芸 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “沐芸”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-288",
+      "name": "Unknown artist (Rednote account 天使用户0529)",
+      "folderName": "Glyphix upload: 天使用户0529 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “天使用户0529”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-289",
+      "name": "Unknown artist (Rednote account 二维苹果)",
+      "folderName": "Glyphix upload: 二维苹果 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “二维苹果”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-290",
+      "name": "Unknown artist (Rednote account 少爷佳)",
+      "folderName": "Glyphix upload: 少爷佳 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “少爷佳”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-291",
+      "name": "Unknown artist (Rednote account 剑下皆无咎)",
+      "folderName": "Glyphix upload: 剑下皆无咎 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “剑下皆无咎”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-292",
+      "name": "Unknown artist (Rednote account 暴宇)",
+      "folderName": "Glyphix upload: 暴宇 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “暴宇”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
+    },
+    {
+      "id": "artist-293",
+      "name": "Unknown artist (Rednote account 张牧野)",
+      "folderName": "Glyphix upload: 张牧野 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The Glyphix source filename contains the Rednote account string “张牧野”. Recorded as provenance only; the original artist and permission to reuse are not verified.",
+      "ai": false
     }
   ],
   "files": [
@@ -8374,7 +8484,7 @@
     },
     {
       "id": "art-9b8a58c3280daf5e",
-      "title": "Bo Qing Sword Strike The Five Regions",
+      "title": "Bo Qing’s Sword Strike Across the Five Regions",
       "originalFilename": "Bo Qing Sword Strike The Five Regions.jpeg",
       "artist": "artist-112",
       "categories": [
@@ -9532,7 +9642,7 @@
     },
     {
       "id": "art-3622cc612913c783",
-      "title": "Fang Yuan rank 6 - Eighty-Eight True Yang Building",
+      "title": "Fang Yuan at Rank 6 — Eighty-Eight True Yang Building",
       "originalFilename": "Fang Yuan rank 6 - Eighty-Eight True Yang Building.PNG",
       "artist": "artist-112",
       "categories": [
@@ -9565,7 +9675,7 @@
     },
     {
       "id": "art-6b2fe53eee6029fb",
-      "title": "Fang Yuan Refine Fixed Immortal Travel Gu",
+      "title": "Fang Yuan Refines the Fixed Immortal Travel Gu",
       "originalFilename": "Fang Yuan Refine Fixed Immortal Travel Gu.jpeg",
       "artist": "artist-112",
       "categories": [
@@ -9975,7 +10085,7 @@
     },
     {
       "id": "art-2c94ffb413972a93",
-      "title": "Hei Lou Lan Male Version",
+      "title": "Hei Lou Lan in Male Form",
       "originalFilename": "Hei Lou Lan Male Version.jpeg",
       "artist": "artist-112",
       "categories": [
@@ -10190,7 +10300,7 @@
     },
     {
       "id": "art-801191007df7d1b4",
-      "title": "Qin Bai He and You Chan vs Fang Yuan Sword Dragon - Death of Beauties",
+      "title": "Qin Bai He and You Chan vs. Fang Yuan’s Sword Dragon: Death of the Beauties",
       "originalFilename": "Qin Bai He and You Chan vs Fang Yuan Sword Dragon - Death of Beauties.jpeg",
       "artist": "artist-112",
       "categories": [
@@ -10531,7 +10641,7 @@
     },
     {
       "id": "art-743ab1f0380f5d74",
-      "title": "Tai Bai Yun Sheng to Rank 6",
+      "title": "Tai Bai Yun Sheng Advances to Rank 6",
       "originalFilename": "Tai Bai Yun Sheng to Rank 6.jpeg",
       "artist": "artist-112",
       "categories": [
@@ -11120,7 +11230,7 @@
     },
     {
       "id": "art-90ca9e31fead5cfd",
-      "title": "Blazing Heaven Demoness [human]",
+      "title": "Blazing Heaven Demoness in Human Form",
       "originalFilename": "Blazing Heaven Demoness [human].jfif",
       "artist": "artist-112",
       "categories": [
@@ -16912,7 +17022,7 @@
     },
     {
       "id": "art-e18dd516c9573d0d",
-      "title": "Fang Yuan Refine Fixed Immortal Travel Gu",
+      "title": "Fang Yuan Refines the Fixed Immortal Travel Gu",
       "originalFilename": "Fang Yuan Refine Fixed Immortal Travel Gu.jpg",
       "artist": "artist-103",
       "categories": [
@@ -17195,7 +17305,7 @@
     },
     {
       "id": "art-1f605b8e7c9bd392",
-      "title": "Bai Ning Bing Dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing Dragonman.png",
       "artist": "artist-104",
       "categories": [
@@ -17227,7 +17337,7 @@
     },
     {
       "id": "art-dc408db420182ca2",
-      "title": "Bai Ning Bing Male",
+      "title": "Bai Ning Bing in Male Form",
       "originalFilename": "Bai Ning Bing Male.png",
       "artist": "artist-104",
       "categories": [
@@ -30855,7 +30965,7 @@
     },
     {
       "id": "art-e6f85ca8512f98d8",
-      "title": "Feng Jin Huang seeing Fang Yuan's dragon",
+      "title": "Feng Jin Huang Sees Fang Yuan’s Dragon",
       "originalFilename": "Feng Jin Huang seeing Fang Yuan's dragon.webp",
       "artist": "artist-139",
       "categories": [
@@ -30948,7 +31058,7 @@
     },
     {
       "id": "art-5a1466e903ae105c",
-      "title": "Mao Li Qiu if it was a human",
+      "title": "Mao Li Qiu as a Human",
       "originalFilename": "Mao Li Qiu if it was a human.webp",
       "artist": "artist-139",
       "categories": [
@@ -31196,7 +31306,7 @@
     },
     {
       "id": "art-25c5ab07c83feb9f",
-      "title": "Spectral Soul woman",
+      "title": "Spectral Soul in Female Form",
       "originalFilename": "Spectral Soul woman.webp",
       "artist": "artist-139",
       "categories": [
@@ -31258,7 +31368,7 @@
     },
     {
       "id": "art-1048b6a78fc0ee52",
-      "title": "Fang Zheng's Hairy Man woman who raped him",
+      "title": "Female Hairyman Who Raped Fang Zheng",
       "originalFilename": "Fang Zheng's Hairy Man woman who raped him.webp",
       "artist": "artist-139",
       "categories": [
@@ -31320,7 +31430,7 @@
     },
     {
       "id": "art-f37acb55174159a9",
-      "title": "Bai Ning Bing Male",
+      "title": "Bai Ning Bing in Male Form",
       "originalFilename": "Bai Ning Bing Male.webp",
       "artist": "artist-139",
       "categories": [
@@ -31723,7 +31833,7 @@
     },
     {
       "id": "art-be1f45b53d606487",
-      "title": "Qin Bai Sheng Five Finger Fist Heart Sword",
+      "title": "Qin Bai Sheng’s Five Finger Fist Heart Sword",
       "originalFilename": "Qin Bai Sheng Five Finger Fist Heart Sword.webp",
       "artist": "artist-139",
       "categories": [
@@ -38285,7 +38395,7 @@
     },
     {
       "id": "art-fd5e90d4573bed46",
-      "title": "Bai Ning Bing dragonman 2",
+      "title": "Bai Ning Bing in Dragonman Form, version 2",
       "originalFilename": "Bai Ning Bing dragonman 2.png",
       "artist": "artist-099",
       "categories": [
@@ -38315,7 +38425,7 @@
     },
     {
       "id": "art-a649b903cfef7176",
-      "title": "Bai Ning Bing dragonman 3",
+      "title": "Bai Ning Bing in Dragonman Form, version 3",
       "originalFilename": "Bai Ning Bing dragonman 3.png",
       "artist": "artist-099",
       "categories": [
@@ -38345,7 +38455,7 @@
     },
     {
       "id": "art-fe8bc9262fc1663b",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.png",
       "artist": "artist-099",
       "categories": [
@@ -38375,7 +38485,7 @@
     },
     {
       "id": "art-41d5c83080143a9b",
-      "title": "Bai Ning Bing male",
+      "title": "Bai Ning Bing in Male Form",
       "originalFilename": "Bai Ning Bing male.png",
       "artist": "artist-099",
       "categories": [
@@ -39067,7 +39177,7 @@
     },
     {
       "id": "art-1f9a8b1d662c028c",
-      "title": "Desolate Ancien Moon and Rockmen 2",
+      "title": "Desolate Ancient Moon and Rockmen, version 2",
       "originalFilename": "Desolate Ancien Moon and Rockmen 2.png",
       "artist": "artist-099",
       "categories": [
@@ -39097,7 +39207,7 @@
     },
     {
       "id": "art-960a1700d02b9a16",
-      "title": "Desolate Ancien Moon and Rockmen",
+      "title": "Desolate Ancient Moon and Rockmen",
       "originalFilename": "Desolate Ancien Moon and Rockmen.jpg",
       "artist": "artist-099",
       "categories": [
@@ -39547,7 +39657,7 @@
     },
     {
       "id": "art-9c9b7bf23a9566e6",
-      "title": "Fang Yuan Refine Travel Gu",
+      "title": "Fang Yuan Refines the Travel Gu",
       "originalFilename": "Fang Yuan Refine Travel Gu.png",
       "artist": "artist-099",
       "categories": [
@@ -47703,7 +47813,7 @@
     },
     {
       "id": "art-516439824686c315",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.jpg",
       "artist": "artist-115",
       "categories": [
@@ -48260,7 +48370,7 @@
     },
     {
       "id": "art-ce33f28198a85d39",
-      "title": "Fang Yuan Refine Fixed Immortal Travel Gu, part 1",
+      "title": "Fang Yuan Refines the Fixed Immortal Travel Gu, part 1",
       "originalFilename": "Fang Yuan Refine Fixed Immortal Travel Gu (p1).jpg",
       "artist": "artist-115",
       "categories": [
@@ -48293,7 +48403,7 @@
     },
     {
       "id": "art-719e811c70608165",
-      "title": "Fang Yuan Refine Fixed Immortal Travel Gu, part 2",
+      "title": "Fang Yuan Refines the Fixed Immortal Travel Gu, part 2",
       "originalFilename": "Fang Yuan Refine Fixed Immortal Travel Gu (p2).jpg",
       "artist": "artist-115",
       "categories": [
@@ -53008,7 +53118,7 @@
     },
     {
       "id": "art-7b9a3b8b379cbaf1",
-      "title": "Bai Ning Bing dragonmen",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonmen.jpg",
       "artist": "artist-118",
       "categories": [
@@ -53493,7 +53603,7 @@
     },
     {
       "id": "art-457e1b2ae22dffb7",
-      "title": "Fang Yuan Refine Travel Gu",
+      "title": "Fang Yuan Refines the Travel Gu",
       "originalFilename": "Fang Yuan Refine Travel Gu.jpg",
       "artist": "artist-118",
       "categories": [
@@ -54124,7 +54234,7 @@
     },
     {
       "id": "art-51718bec81837bb7",
-      "title": "Bai Ning Bing Male and Female",
+      "title": "Bai Ning Bing in Male and Female Forms",
       "originalFilename": "Bai Ning Bing Male and Female.png",
       "artist": "artist-117",
       "categories": [
@@ -54671,7 +54781,7 @@
     },
     {
       "id": "art-22b19b17cf099baa",
-      "title": "Fang Yuan Version Madara",
+      "title": "Fang Yuan as Madara",
       "originalFilename": "Fang Yuan Version Madara.jpg",
       "artist": "artist-117",
       "categories": [
@@ -58520,7 +58630,7 @@
     },
     {
       "id": "art-c3192c53b8f27506",
-      "title": "Fang Yuan A rank advancement, part 1",
+      "title": "Fang Yuan’s A-Rank Advancement, part 1",
       "originalFilename": "Fang Yuan A rank advancement (p1).jpg",
       "artist": "artist-098",
       "categories": [
@@ -58552,7 +58662,7 @@
     },
     {
       "id": "art-c8d39fed5666b35f",
-      "title": "Fang Yuan A rank advancement, part 2",
+      "title": "Fang Yuan’s A-Rank Advancement, part 2",
       "originalFilename": "Fang Yuan A rank advancement (p2).jpg",
       "artist": "artist-098",
       "categories": [
@@ -58584,7 +58694,7 @@
     },
     {
       "id": "art-73d88c3c55c01450",
-      "title": "Fang Yuan A rank advancement, part 3",
+      "title": "Fang Yuan’s A-Rank Advancement, part 3",
       "originalFilename": "Fang Yuan A rank advancement (p3).jpg",
       "artist": "artist-098",
       "categories": [
@@ -58616,7 +58726,7 @@
     },
     {
       "id": "art-0a4cc8eeb1f2ad19",
-      "title": "Fang Yuan A rank advancement, part 4",
+      "title": "Fang Yuan’s A-Rank Advancement, part 4",
       "originalFilename": "Fang Yuan A rank advancement (p4).jpg",
       "artist": "artist-098",
       "categories": [
@@ -58648,7 +58758,7 @@
     },
     {
       "id": "art-9b201f0861e1cb2d",
-      "title": "Fang Yuan A rank advancement, part 5",
+      "title": "Fang Yuan’s A-Rank Advancement, part 5",
       "originalFilename": "Fang Yuan A rank advancement (p5).jpg",
       "artist": "artist-098",
       "categories": [
@@ -58680,7 +58790,7 @@
     },
     {
       "id": "art-1dca77553ac870bc",
-      "title": "Fang Yuan A rank advancement, part 6",
+      "title": "Fang Yuan’s A-Rank Advancement, part 6",
       "originalFilename": "Fang Yuan A rank advancement (p6).jpg",
       "artist": "artist-098",
       "categories": [
@@ -58712,7 +58822,7 @@
     },
     {
       "id": "art-6b521ea3140ed9c4",
-      "title": "Fang Yuan A rank advancement, part 7",
+      "title": "Fang Yuan’s A-Rank Advancement, part 7",
       "originalFilename": "Fang Yuan A rank advancement (p7).jpg",
       "artist": "artist-098",
       "categories": [
@@ -58744,7 +58854,7 @@
     },
     {
       "id": "art-41af467d9a9ec680",
-      "title": "Fang Yuan A rank advancement, part 8",
+      "title": "Fang Yuan’s A-Rank Advancement, part 8",
       "originalFilename": "Fang Yuan A rank advancement (p8).jpg",
       "artist": "artist-098",
       "categories": [
@@ -58776,7 +58886,7 @@
     },
     {
       "id": "art-179864e2f652007c",
-      "title": "Fang Yuan A rank advancement, part 9",
+      "title": "Fang Yuan’s A-Rank Advancement, part 9",
       "originalFilename": "Fang Yuan A rank advancement (p9).jpg",
       "artist": "artist-098",
       "categories": [
@@ -63081,7 +63191,7 @@
     },
     {
       "id": "art-5367315677fc1a16",
-      "title": "Bai Ning Bing Male",
+      "title": "Bai Ning Bing in Male Form",
       "originalFilename": "Bai Ning Bing Male.webp",
       "artist": "artist-106",
       "categories": [
@@ -66271,7 +66381,7 @@
     },
     {
       "id": "art-d5f7ed5cfadeb506",
-      "title": "Bai Ning Bing Male",
+      "title": "Bai Ning Bing in Male Form",
       "originalFilename": "Bai Ning Bing Male.jpg",
       "artist": "artist-110",
       "categories": [
@@ -67848,7 +67958,7 @@
     },
     {
       "id": "art-a1a2a390b64f26ab",
-      "title": "Fang Yuan - Refine Gu! Refine Human! Refine Heaven!!",
+      "title": "Fang Yuan: Refine Gu! Refine Human! Refine Heaven!",
       "originalFilename": "Fang Yuan - Refine Gu! Refine Human! Refine Heaven!!.webp",
       "artist": "artist-111",
       "categories": [
@@ -69987,7 +70097,7 @@
     },
     {
       "id": "art-4dc74410c4e6737d",
-      "title": "4. Today my sword aims beyond the clouds, Refine Gu! Refine Human! Refine Heave…",
+      "title": "Today My Sword Aims Beyond the Clouds: Refine Gu, Refine Human, Refine Heaven!",
       "originalFilename": "4. Today my sword aims beyond the clouds, Refine Gu! Refine Human! Refine Heaven!! 2.webp",
       "artist": "artist-111",
       "categories": [
@@ -70017,7 +70127,7 @@
     },
     {
       "id": "art-cc07e7675eb7e3f2",
-      "title": "Today my sword aims beyond the clouds, Refine Gu! Refine Human! Refine Heaven!!",
+      "title": "Today My Sword Aims Beyond the Clouds: Refine Gu, Refine Human, Refine Heaven!",
       "originalFilename": "Today my sword aims beyond the clouds, Refine Gu! Refine Human! Refine Heaven!!.webp",
       "artist": "artist-111",
       "categories": [
@@ -70077,7 +70187,7 @@
     },
     {
       "id": "art-52621322428729f1",
-      "title": "Bai Ning Bing dragonman, part 1",
+      "title": "Bai Ning Bing in Dragonman Form, part 1",
       "originalFilename": "Bai Ning Bing dragonman (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -70107,7 +70217,7 @@
     },
     {
       "id": "art-ef8ad2110fcb5e21",
-      "title": "Bai Ning Bing dragonman, part 2",
+      "title": "Bai Ning Bing in Dragonman Form, part 2",
       "originalFilename": "Bai Ning Bing dragonman (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -70137,7 +70247,7 @@
     },
     {
       "id": "art-cc529c8c95b644b7",
-      "title": "Beastman (female), part 1",
+      "title": "Female Beastman, part 1",
       "originalFilename": "Beastman (female) (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -70171,7 +70281,7 @@
     },
     {
       "id": "art-0a37346e6300b14c",
-      "title": "Beastman (female), part 2",
+      "title": "Female Beastman, part 2",
       "originalFilename": "Beastman (female) (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -70205,7 +70315,7 @@
     },
     {
       "id": "art-376ed1764dbe25c8",
-      "title": "Beastman (female), part 3",
+      "title": "Female Beastman, part 3",
       "originalFilename": "Beastman (female) (p3).webp",
       "artist": "artist-114",
       "categories": [
@@ -70235,7 +70345,7 @@
     },
     {
       "id": "art-e7a3cbe255acb90f",
-      "title": "Blazing Glory Lightning Brilliance [female], part 1",
+      "title": "Blazing Glory Lightning Brilliance in Female Form, part 1",
       "originalFilename": "Blazing Glory Lightning Brilliance [female] (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -70265,7 +70375,7 @@
     },
     {
       "id": "art-702de5943e0276e7",
-      "title": "Blazing Glory Lightning Brilliance [female], part 2",
+      "title": "Blazing Glory Lightning Brilliance in Female Form, part 2",
       "originalFilename": "Blazing Glory Lightning Brilliance [female] (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -70568,7 +70678,7 @@
     },
     {
       "id": "art-594bf0749201908e",
-      "title": "Duke Long(female), part 1",
+      "title": "Duke Long in Female Form, part 1",
       "originalFilename": "Duke Long(female) (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -70602,7 +70712,7 @@
     },
     {
       "id": "art-41f7d7c8b2bcfa0c",
-      "title": "Duke Long(female), part 2",
+      "title": "Duke Long in Female Form, part 2",
       "originalFilename": "Duke Long(female) (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -70666,7 +70776,7 @@
     },
     {
       "id": "art-eabc7eb09fd804a9",
-      "title": "Eggman (female), part 1",
+      "title": "Female Eggman, part 1",
       "originalFilename": "Eggman (female) (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -70696,7 +70806,7 @@
     },
     {
       "id": "art-9a769c89764f37e7",
-      "title": "Eggman (female), part 2",
+      "title": "Female Eggman, part 2",
       "originalFilename": "Eggman (female) (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -70726,7 +70836,7 @@
     },
     {
       "id": "art-a5b0d95875a772f1",
-      "title": "Eggman (female), part 3",
+      "title": "Female Eggman, part 3",
       "originalFilename": "Eggman (female) (p3).webp",
       "artist": "artist-114",
       "categories": [
@@ -70760,7 +70870,7 @@
     },
     {
       "id": "art-0521f10ea046aec9",
-      "title": "Fang Yuan Refine Fixed Immortal",
+      "title": "Fang Yuan Refines a Fixed Immortal Gu",
       "originalFilename": "Fang Yuan Refine Fixed Immortal.jpg",
       "artist": "artist-114",
       "categories": [
@@ -70791,7 +70901,7 @@
     },
     {
       "id": "art-094617bbf8616c34",
-      "title": "Featherman (female), part 1",
+      "title": "Female Featherman, part 1",
       "originalFilename": "Featherman (female) (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -70825,7 +70935,7 @@
     },
     {
       "id": "art-58489c6cddc6f951",
-      "title": "Featherman (female), part 2",
+      "title": "Female Featherman, part 2",
       "originalFilename": "Featherman (female) (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -71013,7 +71123,7 @@
     },
     {
       "id": "art-ed0a366e47a45cb9",
-      "title": "Hairyman (female) the one who raped Fang Zheng all night every day, part 1",
+      "title": "Female Hairyman Who Raped Fang Zheng, part 1",
       "originalFilename": "Hairyman (female) the one who raped Fang Zheng all night every day (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -71044,7 +71154,7 @@
     },
     {
       "id": "art-a2d273b55ff53d65",
-      "title": "Hairyman (female) the one who raped Fang Zheng all night every day, part 2",
+      "title": "Female Hairyman Who Raped Fang Zheng, part 2",
       "originalFilename": "Hairyman (female) the one who raped Fang Zheng all night every day (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -71136,7 +71246,7 @@
     },
     {
       "id": "art-d566835ad695d654",
-      "title": "Merman (female), part 1",
+      "title": "Female Merman, part 1",
       "originalFilename": "Merman (female) (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -71170,7 +71280,7 @@
     },
     {
       "id": "art-699f8452ddd0486c",
-      "title": "Merman (female), part 2",
+      "title": "Female Merman, part 2",
       "originalFilename": "Merman (female) (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -71200,7 +71310,7 @@
     },
     {
       "id": "art-495d1e071a15fef9",
-      "title": "Miniman (female), part 1",
+      "title": "Female Miniman, part 1",
       "originalFilename": "Miniman (female) (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -71234,7 +71344,7 @@
     },
     {
       "id": "art-116f110090cd7ef1",
-      "title": "Miniman (female), part 2",
+      "title": "Female Miniman, part 2",
       "originalFilename": "Miniman (female) (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -71264,7 +71374,7 @@
     },
     {
       "id": "art-00f7ddc37214ad29",
-      "title": "Miniman (female), part 3",
+      "title": "Female Miniman, part 3",
       "originalFilename": "Miniman (female) (p3).webp",
       "artist": "artist-114",
       "categories": [
@@ -71354,7 +71464,7 @@
     },
     {
       "id": "art-393e7ca8ad25ae35",
-      "title": "Mushroomman (female), part 1",
+      "title": "Female Mushroomman, part 1",
       "originalFilename": "Mushroomman (female) (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -71388,7 +71498,7 @@
     },
     {
       "id": "art-e405d318614efc7b",
-      "title": "Mushroomman (female), part 2",
+      "title": "Female Mushroomman, part 2",
       "originalFilename": "Mushroomman (female) (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -71422,7 +71532,7 @@
     },
     {
       "id": "art-fa654dd5aac3d8e9",
-      "title": "Mushroomman (female), part 3",
+      "title": "Female Mushroomman, part 3",
       "originalFilename": "Mushroomman (female) (p3).webp",
       "artist": "artist-114",
       "categories": [
@@ -71456,7 +71566,7 @@
     },
     {
       "id": "art-f08cbdaf1eab928d",
-      "title": "Mushroomman (female), part 4",
+      "title": "Female Mushroomman, part 4",
       "originalFilename": "Mushroomman (female) (p4).webp",
       "artist": "artist-114",
       "categories": [
@@ -71704,7 +71814,7 @@
     },
     {
       "id": "art-2719875ba8b6ed31",
-      "title": "Snowman (female), part 2",
+      "title": "Female Snowman, part 2",
       "originalFilename": "Snowman  (female) (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -71738,7 +71848,7 @@
     },
     {
       "id": "art-19ee33ba3ba145af",
-      "title": "Snowman (female), part 1",
+      "title": "Female Snowman, part 1",
       "originalFilename": "Snowman (female) (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -72058,7 +72168,7 @@
     },
     {
       "id": "art-bb6209ed9e41dcce",
-      "title": "Feng Jin Huang seeing Fang Yuan's dragon, part 1",
+      "title": "Feng Jin Huang Sees Fang Yuan’s Dragon, part 1",
       "originalFilename": "Feng Jin Huang seeing Fang Yuan's dragon (p1).webp",
       "artist": "artist-114",
       "categories": [
@@ -72089,7 +72199,7 @@
     },
     {
       "id": "art-d13912108b8e7350",
-      "title": "Feng Jin Huang seeing Fang Yuan's dragon, part 2",
+      "title": "Feng Jin Huang Sees Fang Yuan’s Dragon, part 2",
       "originalFilename": "Feng Jin Huang seeing Fang Yuan's dragon (p2).webp",
       "artist": "artist-114",
       "categories": [
@@ -75456,7 +75566,7 @@
     },
     {
       "id": "art-d38f42c9ee877123",
-      "title": "Great Love and Bai Ning Bing dragonman, part 1",
+      "title": "Great Love and Bai Ning Bing in Dragonman Form, part 1",
       "originalFilename": "Great Love and Bai Ning Bing dragonman (p1).jpg",
       "artist": "artist-121",
       "categories": [
@@ -75487,7 +75597,7 @@
     },
     {
       "id": "art-31993a087b446137",
-      "title": "Great Love and Bai Ning Bing dragonman, part 2",
+      "title": "Great Love and Bai Ning Bing in Dragonman Form, part 2",
       "originalFilename": "Great Love and Bai Ning Bing dragonman (p2).jpg",
       "artist": "artist-121",
       "categories": [
@@ -76250,7 +76360,7 @@
     },
     {
       "id": "art-d3112cb82286400c",
-      "title": "Great Love and Bai Ning Bing dragonman",
+      "title": "Great Love and Bai Ning Bing in Dragonman Form",
       "originalFilename": "Great Love and Bai Ning Bing dragonman.jpg",
       "artist": "artist-121",
       "categories": [
@@ -81572,7 +81682,7 @@
     },
     {
       "id": "art-760206bea20eb469",
-      "title": "Fang Yuan Refine Fixed Immortal Travel Gu",
+      "title": "Fang Yuan Refines the Fixed Immortal Travel Gu",
       "originalFilename": "Fang Yuan Refine Fixed Immortal Travel Gu.jpeg",
       "artist": "artist-143",
       "categories": [
@@ -81886,7 +81996,7 @@
     },
     {
       "id": "art-046bc9ce35bbc9fd",
-      "title": "Bai Ning Bing Dragonmen",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing Dragonmen.jpg",
       "artist": "artist-141",
       "categories": [
@@ -83729,7 +83839,7 @@
     },
     {
       "id": "art-da07a87a319f0054",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.jpg",
       "artist": "artist-147",
       "categories": [
@@ -84191,7 +84301,7 @@
     },
     {
       "id": "art-45c8396c7d77f395",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.png",
       "artist": "artist-148",
       "categories": [
@@ -84282,7 +84392,7 @@
     },
     {
       "id": "art-4d2fe373750545a7",
-      "title": "Fang Yuan 88 True Yang Building - Ascension to Rank 6",
+      "title": "Fang Yuan’s Ascension to Rank 6 at Eighty-Eight True Yang Building",
       "originalFilename": "Fang Yuan 88 True Yang Building - Ascension to Rank 6.png",
       "artist": "artist-148",
       "categories": [
@@ -86684,7 +86794,7 @@
     },
     {
       "id": "art-98b82dc99ecd1fdc",
-      "title": "Tai Bai Sheng ascending to rank 6",
+      "title": "Tai Bai Sheng Ascends to Rank 6",
       "originalFilename": "Tai Bai Sheng ascending to rank 6.jpeg",
       "artist": "artist-152",
       "categories": [
@@ -89281,7 +89391,7 @@
     },
     {
       "id": "art-f7330e1bb794e9db",
-      "title": "Fang Yuan Refine Fixed Immortal Travel Gu",
+      "title": "Fang Yuan Refines the Fixed Immortal Travel Gu",
       "originalFilename": "Fang Yuan Refine Fixed Immortal Travel Gu.jpg",
       "artist": "artist-163",
       "categories": [
@@ -89707,7 +89817,7 @@
     },
     {
       "id": "art-5d00bfbd2f56aef1",
-      "title": "Bai Ning Bing dragonman, part 1",
+      "title": "Bai Ning Bing in Dragonman Form, part 1",
       "originalFilename": "Bai Ning Bing dragonman (p1).jfif",
       "artist": "artist-164",
       "categories": [
@@ -89737,7 +89847,7 @@
     },
     {
       "id": "art-18c25ced939bd322",
-      "title": "Bai Ning Bing dragonman, part 2",
+      "title": "Bai Ning Bing in Dragonman Form, part 2",
       "originalFilename": "Bai Ning Bing dragonman (p2).jfif",
       "artist": "artist-164",
       "categories": [
@@ -89767,7 +89877,7 @@
     },
     {
       "id": "art-c2f1b65899f8f84f",
-      "title": "Bai Ning Bing dragonman, part 3",
+      "title": "Bai Ning Bing in Dragonman Form, part 3",
       "originalFilename": "Bai Ning Bing dragonman (p3).jfif",
       "artist": "artist-164",
       "categories": [
@@ -91007,7 +91117,7 @@
     },
     {
       "id": "art-3274de730d40b1c4",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.png",
       "artist": "artist-167",
       "categories": [
@@ -91400,7 +91510,7 @@
     },
     {
       "id": "art-ff244d21cf6c77ea",
-      "title": "Bai Ning Bing dragonman v1",
+      "title": "Bai Ning Bing in Dragonman Form, version 1",
       "originalFilename": "Bai Ning Bing dragonman v1.webp",
       "artist": "artist-168",
       "categories": [
@@ -91430,7 +91540,7 @@
     },
     {
       "id": "art-1d578ca4641768d9",
-      "title": "Bai Ning Bing dragonman v2",
+      "title": "Bai Ning Bing in Dragonman Form, version 2",
       "originalFilename": "Bai Ning Bing dragonman v2.webp",
       "artist": "artist-168",
       "categories": [
@@ -91831,7 +91941,7 @@
     },
     {
       "id": "art-20f47c16d468e5ab",
-      "title": "Bai Ning Bing dragonman 2",
+      "title": "Bai Ning Bing in Dragonman Form, version 2",
       "originalFilename": "Bai Ning Bing dragonman 2.png",
       "artist": "artist-169",
       "categories": [
@@ -91861,7 +91971,7 @@
     },
     {
       "id": "art-2fd41573b4784163",
-      "title": "Bai Ning Bing dragonman 3",
+      "title": "Bai Ning Bing in Dragonman Form, version 3",
       "originalFilename": "Bai Ning Bing dragonman 3.png",
       "artist": "artist-169",
       "categories": [
@@ -92112,7 +92222,7 @@
     },
     {
       "id": "art-1fa0768c6f360f4f",
-      "title": "Feng Jin Huang seeing Fang Yuan's dragon",
+      "title": "Feng Jin Huang Sees Fang Yuan’s Dragon",
       "originalFilename": "Feng Jin Huang seeing Fang Yuan's dragon.webp",
       "artist": "artist-168",
       "categories": [
@@ -92265,7 +92375,7 @@
     },
     {
       "id": "art-e1f0e1894fc37dd6",
-      "title": "Bai Ning Bing dragonman 4",
+      "title": "Bai Ning Bing in Dragonman Form, version 4",
       "originalFilename": "Bai Ning Bing dragonman 4.png",
       "artist": "artist-169",
       "categories": [
@@ -92295,7 +92405,7 @@
     },
     {
       "id": "art-eaec7a78ff1b7641",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.jpg",
       "artist": "artist-169",
       "categories": [
@@ -92536,7 +92646,7 @@
     },
     {
       "id": "art-553194e278248a87",
-      "title": "Male Bai Ning Bing & Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Male and Dragonman Forms",
       "originalFilename": "Male Bai Ning Bing & Bai Ning Bing dragonman.jpg",
       "artist": "artist-169",
       "categories": [
@@ -92626,7 +92736,7 @@
     },
     {
       "id": "art-c9b34ce91ce028b9",
-      "title": "Male Bai Ning Bing with Blue Bird Ice Coffin Gu & Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing: Male Form with Blue Bird Ice Coffin Gu, and Dragonman Form",
       "originalFilename": "Male Bai Ning Bing with Blue Bird Ice Coffin Gu & Bai Ning Bing dragonman.jpg",
       "artist": "artist-169",
       "categories": [
@@ -94938,7 +95048,7 @@
     },
     {
       "id": "art-2ff5addebc6c8cba",
-      "title": "Genderbend Ying Wu Xie",
+      "title": "Gender-bent Ying Wu Xie",
       "originalFilename": "Genderbend Ying Wu Xie.webp",
       "artist": "artist-135",
       "categories": [
@@ -95034,7 +95144,7 @@
     },
     {
       "id": "art-4ef4fe28e31e77c2",
-      "title": "Genderbend Fang Yuan 2",
+      "title": "Gender-bent Fang Yuan, version 2",
       "originalFilename": "Genderbend Fang Yuan 2.webp",
       "artist": "artist-135",
       "categories": [
@@ -95066,7 +95176,7 @@
     },
     {
       "id": "art-243030e5b0b0edf8",
-      "title": "Genderbend Wu Shuai",
+      "title": "Gender-bent Wu Shuai",
       "originalFilename": "Genderbend Wu Shuai.webp",
       "artist": "artist-135",
       "categories": [
@@ -95130,7 +95240,7 @@
     },
     {
       "id": "art-f0c19e8cbc9270de",
-      "title": "Genderbend Duke Long, part 1",
+      "title": "Gender-bent Duke Long, part 1",
       "originalFilename": "Genderbend Duke Long (p1).webp",
       "artist": "artist-135",
       "categories": [
@@ -95162,7 +95272,7 @@
     },
     {
       "id": "art-30ac9b49eda2803b",
-      "title": "Genderbend Qin Bai Sheng",
+      "title": "Gender-bent Qin Bai Sheng",
       "originalFilename": "Genderbend Qin Bai Sheng.webp",
       "artist": "artist-135",
       "categories": [
@@ -95227,7 +95337,7 @@
     },
     {
       "id": "art-b8c19b048012faa3",
-      "title": "Genderbend Thieving Heaven",
+      "title": "Gender-bent Thieving Heaven",
       "originalFilename": "Genderbend Thieving Heaven.webp",
       "artist": "artist-135",
       "categories": [
@@ -95259,7 +95369,7 @@
     },
     {
       "id": "art-04334b7616ac6a0c",
-      "title": "Genderbend Spectral Soul, part 2",
+      "title": "Gender-bent Spectral Soul, part 2",
       "originalFilename": "Genderbend Spectral Soul (p2).webp",
       "artist": "artist-135",
       "categories": [
@@ -95291,7 +95401,7 @@
     },
     {
       "id": "art-b9c1288faf930d8d",
-      "title": "Genderbend Spectral Soul, part 1",
+      "title": "Gender-bent Spectral Soul, part 1",
       "originalFilename": "Genderbend Spectral Soul (p1).webp",
       "artist": "artist-135",
       "categories": [
@@ -95323,7 +95433,7 @@
     },
     {
       "id": "art-e406ddcf47ec176b",
-      "title": "Genderbend Fang Zheng",
+      "title": "Gender-bent Fang Zheng",
       "originalFilename": "Genderbend Fang Zheng.webp",
       "artist": "artist-135",
       "categories": [
@@ -95387,7 +95497,7 @@
     },
     {
       "id": "art-c3542a3eae715f97",
-      "title": "Genderbend Limitless",
+      "title": "Gender-bent Limitless",
       "originalFilename": "Genderbend Limitless.webp",
       "artist": "artist-135",
       "categories": [
@@ -95419,7 +95529,7 @@
     },
     {
       "id": "art-3da666ba7a1b2b59",
-      "title": "Genderbend Red Lotus",
+      "title": "Gender-bent Red Lotus",
       "originalFilename": "Genderbend Red Lotus.webp",
       "artist": "artist-135",
       "categories": [
@@ -95451,7 +95561,7 @@
     },
     {
       "id": "art-530e1c9b1fc32a4c",
-      "title": "Genderbend Fang Yuan",
+      "title": "Gender-bent Fang Yuan",
       "originalFilename": "Genderbend Fang Yuan.webp",
       "artist": "artist-135",
       "categories": [
@@ -97157,7 +97267,7 @@
     },
     {
       "id": "art-0b4b84d77b83b668",
-      "title": "Office man Fang Yuan",
+      "title": "Fang Yuan as an Office Worker",
       "originalFilename": "Office man Fang Yuan.jpg",
       "artist": "artist-223",
       "categories": [
@@ -97350,7 +97460,7 @@
     },
     {
       "id": "art-361f67b62085d033",
-      "title": "Genderbend Thieving Heaven 2",
+      "title": "Gender-bent Thieving Heaven, version 2",
       "originalFilename": "Genderbend Thieving Heaven 2.webp",
       "artist": "artist-135",
       "categories": [
@@ -97382,7 +97492,7 @@
     },
     {
       "id": "art-0141faa18e001299",
-      "title": "Genderbend Limitless 2",
+      "title": "Gender-bent Limitless, version 2",
       "originalFilename": "Genderbend Limitless 2.webp",
       "artist": "artist-135",
       "categories": [
@@ -97481,7 +97591,7 @@
     },
     {
       "id": "art-dcad4c110bf7ed81",
-      "title": "Dragonman Bai Ning Bing 3",
+      "title": "Bai Ning Bing in Dragonman Form, version 3",
       "originalFilename": "Dragonman Bai Ning Bing 3.webp",
       "artist": "artist-135",
       "categories": [
@@ -97513,7 +97623,7 @@
     },
     {
       "id": "art-4e302f566e385eb7",
-      "title": "Genderbend Giant Sun",
+      "title": "Gender-bent Giant Sun",
       "originalFilename": "Genderbend Giant Sun.webp",
       "artist": "artist-135",
       "categories": [
@@ -97737,7 +97847,7 @@
     },
     {
       "id": "art-bea1c766bf592ced",
-      "title": "Genderbend Lady White Rabbit",
+      "title": "Gender-bent Lady White Rabbit",
       "originalFilename": "Genderbend Lady White Rabbit.webp",
       "artist": "artist-135",
       "categories": [
@@ -97769,7 +97879,7 @@
     },
     {
       "id": "art-c9a788e98b080f17",
-      "title": "Genderbend Duke Long, part 2",
+      "title": "Gender-bent Duke Long, part 2",
       "originalFilename": "Genderbend Duke Long (p2).webp",
       "artist": "artist-135",
       "categories": [
@@ -97801,7 +97911,7 @@
     },
     {
       "id": "art-30d5c55547277741",
-      "title": "Genderbend Feng Jiu Ge",
+      "title": "Gender-bent Feng Jiu Ge",
       "originalFilename": "Genderbend Feng Jiu Ge.webp",
       "artist": "artist-135",
       "categories": [
@@ -97833,7 +97943,7 @@
     },
     {
       "id": "art-07056ac693b6f292",
-      "title": "Genderbend Reckless Savage, part 2",
+      "title": "Gender-bent Reckless Savage, part 2",
       "originalFilename": "Genderbend Reckless Savage (p2).webp",
       "artist": "artist-135",
       "categories": [
@@ -97865,7 +97975,7 @@
     },
     {
       "id": "art-d0f27e7ea97d102d",
-      "title": "Dragonman Bai Ning Bing 2",
+      "title": "Bai Ning Bing in Dragonman Form, version 2",
       "originalFilename": "Dragonman Bai Ning Bing 2.webp",
       "artist": "artist-135",
       "categories": [
@@ -98057,7 +98167,7 @@
     },
     {
       "id": "art-7d0bcec6cf4e6fc8",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.jpg",
       "artist": "artist-134",
       "categories": [
@@ -98283,7 +98393,7 @@
     },
     {
       "id": "art-4072cf19810f0faa",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.webp",
       "artist": "artist-133",
       "categories": [
@@ -98700,7 +98810,7 @@
     },
     {
       "id": "art-651d9c32f5219ab8",
-      "title": "Office man Thieving Heaven",
+      "title": "Thieving Heaven as an Office Worker",
       "originalFilename": "Office man Thieving Heaven.jpg",
       "artist": "artist-223",
       "categories": [
@@ -98764,7 +98874,7 @@
     },
     {
       "id": "art-4e548d99f882a3d6",
-      "title": "Dragonman Bai Ning Bing",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Dragonman Bai Ning Bing.webp",
       "artist": "artist-135",
       "categories": [
@@ -99829,7 +99939,7 @@
     },
     {
       "id": "art-99876f5280e905ce",
-      "title": "Office man Bai Ning Bing",
+      "title": "Bai Ning Bing as an Office Worker",
       "originalFilename": "Office man Bai Ning Bing.jpg",
       "artist": "artist-223",
       "categories": [
@@ -99861,7 +99971,7 @@
     },
     {
       "id": "art-416eb7d4e32dc042",
-      "title": "Office man Spectral Soul",
+      "title": "Spectral Soul as an Office Worker",
       "originalFilename": "Office man Spectral Soul.jpg",
       "artist": "artist-223",
       "categories": [
@@ -99990,7 +100100,7 @@
     },
     {
       "id": "art-2d7c91522868e9c8",
-      "title": "Genderbend Reckless Savage, part 1",
+      "title": "Gender-bent Reckless Savage, part 1",
       "originalFilename": "Genderbend Reckless Savage (p1).webp",
       "artist": "artist-135",
       "categories": [
@@ -100022,7 +100132,7 @@
     },
     {
       "id": "art-1b744e2116288a4a",
-      "title": "Genderbend Meng Qiu Zhen",
+      "title": "Gender-bent Meng Qiu Zhen",
       "originalFilename": "Genderbend Meng Qiu Zhen.jpg",
       "artist": "artist-135",
       "categories": [
@@ -100348,7 +100458,7 @@
     },
     {
       "id": "art-160586b37f356d94",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.png",
       "artist": "artist-036",
       "categories": [
@@ -101090,7 +101200,7 @@
     },
     {
       "id": "art-5179218c6c0dde98",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.webp",
       "artist": "artist-221",
       "categories": [
@@ -101384,7 +101494,7 @@
     },
     {
       "id": "art-3e4ef65cf24a47bf",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.png",
       "artist": "artist-058",
       "categories": [
@@ -101802,7 +101912,7 @@
     },
     {
       "id": "art-b0680e8b3d191801",
-      "title": "Genderbend Li Huowang and Fang Yuan",
+      "title": "Gender-bent Li Huowang and Fang Yuan",
       "originalFilename": "Genderbend Li Huowang and Fang Yuan.webp",
       "artist": "artist-135",
       "categories": [
@@ -106235,7 +106345,7 @@
     },
     {
       "id": "art-facd3019307a9026",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.jfif",
       "artist": "artist-138",
       "categories": [
@@ -110748,7 +110858,7 @@
     },
     {
       "id": "art-5382f7c10f317826",
-      "title": "Bai Ning Bing male",
+      "title": "Bai Ning Bing in Male Form",
       "originalFilename": "Bai Ning Bing male.jfif",
       "artist": "artist-138",
       "categories": [
@@ -112051,7 +112161,7 @@
     },
     {
       "id": "art-b2805e23f7a5aee5",
-      "title": "Genderbend Duke Long",
+      "title": "Gender-bent Duke Long",
       "originalFilename": "Genderbend Duke Long.jfif",
       "artist": "artist-138",
       "categories": [
@@ -118723,7 +118833,7 @@
     },
     {
       "id": "art-5c592db76edf4cc9",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.webp",
       "artist": "artist-128",
       "categories": [
@@ -119011,7 +119121,7 @@
     },
     {
       "id": "art-b55f39bb939b9503",
-      "title": "Bai Ning Bing dragonmen, part 2",
+      "title": "Bai Ning Bing in Dragonman Form, part 2",
       "originalFilename": "Bai Ning Bing dragonmen (p2).png",
       "artist": "artist-128",
       "categories": [
@@ -119043,7 +119153,7 @@
     },
     {
       "id": "art-21125ad2b8cbb004",
-      "title": "Bai Ning Bing dragonmen, part 1",
+      "title": "Bai Ning Bing in Dragonman Form, part 1",
       "originalFilename": "Bai Ning Bing dragonmen (p1).png",
       "artist": "artist-128",
       "categories": [
@@ -127143,7 +127253,7 @@
     },
     {
       "id": "art-6b3e8ae3e08cb257",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.jpg",
       "artist": "artist-179",
       "categories": [
@@ -129169,7 +129279,7 @@
     },
     {
       "id": "art-2fe7128708c5c66f",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.jpg",
       "artist": "artist-196",
       "categories": [
@@ -129684,7 +129794,7 @@
     },
     {
       "id": "art-3a3c4eb9cfa02d02",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.webp",
       "artist": "artist-192",
       "categories": [
@@ -131978,7 +132088,7 @@
     },
     {
       "id": "art-49ee80100f8a682f",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.jfif",
       "artist": "artist-218",
       "categories": [
@@ -134014,7 +134124,7 @@
     },
     {
       "id": "art-368e79a320bb4901",
-      "title": "Genderbend Limitless",
+      "title": "Gender-bent Limitless",
       "originalFilename": "Genderbend Limitless.jfif",
       "artist": "artist-189",
       "categories": [
@@ -136307,7 +136417,7 @@
     },
     {
       "id": "art-c4f4227d20546106",
-      "title": "Bai Ning Bing dragonman",
+      "title": "Bai Ning Bing in Dragonman Form",
       "originalFilename": "Bai Ning Bing dragonman.jpg",
       "artist": "artist-181",
       "categories": [
@@ -136569,7 +136679,7 @@
     },
     {
       "id": "art-ed681b41eede4091",
-      "title": "Fang Yuan genderbend",
+      "title": "Gender-bent Fang Yuan",
       "originalFilename": "Fang Yuan genderbend.jpg",
       "artist": "artist-214",
       "categories": [
@@ -138922,7 +139032,7 @@
     },
     {
       "id": "art-2a589884ac1d712c",
-      "title": "Fang Yuan genderbend",
+      "title": "Gender-bent Fang Yuan",
       "originalFilename": "Fang Yuan genderbend.jpg",
       "artist": "artist-198",
       "categories": [
@@ -149075,6 +149185,704 @@
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) image supplied by the owner from the creator post; not verified against the original post",
       "classificationEvidence": "Skiddy X post, Day 17 (Reverend Insanity, Zhan Bu Du), full-resolution download (4096x2048). Title is the creator's caption text in the image. Not in the gallery (signature check: no match)."
+    },
+    {
+      "id": "art-2947c7af679b2f6e",
+      "title": "Fang Yuan — A Demon’s Heart Remains Unrepentant Even in Death",
+      "originalFilename": "day-20.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2132128022367281163/photo/1",
+      "image": "/assets/collection/art-2947c7af679b2f6e.webp",
+      "thumbnail": "/assets/collection/art-2947c7af679b2f6e-thumb.webp",
+      "dimensions": [
+        1199,
+        467
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
+      "classificationEvidence": "The supplied Drive gallery labels this Fang Yuan fanart; the artwork caption supplies the quote. Filed under Fang Yuan and story scenes."
+    },
+    {
+      "id": "art-91394cf55a791811",
+      "title": "Reckless Savage",
+      "originalFilename": "day-21.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Reckless Savage"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2132533995997159857/photo/1",
+      "image": "/assets/collection/art-91394cf55a791811.webp",
+      "thumbnail": "/assets/collection/art-91394cf55a791811-thumb.webp",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
+      "classificationEvidence": "The source identifies this as the Day 21 Reckless character portrait; the character is Reckless Savage."
+    },
+    {
+      "id": "art-9a58d8b1a6e81fac",
+      "title": "Nirvana Fire Blazing Heaven Demoness",
+      "originalFilename": "day-23.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Blazing Heaven Demoness"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2133138355932352866/photo/1",
+      "image": "/assets/collection/art-9a58d8b1a6e81fac.webp",
+      "thumbnail": "/assets/collection/art-9a58d8b1a6e81fac-thumb.webp",
+      "dimensions": [
+        1200,
+        540
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
+      "classificationEvidence": "The supplied Drive gallery names Nirvana Fire Blazing Heaven Demoness and labels the work Reverend Insanity."
+    },
+    {
+      "id": "art-6433666e8d2ee81e",
+      "title": "Red Lotus and Liu Shu Xian",
+      "originalFilename": "day-24.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Red Lotus",
+        "Liu Shu Xian"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2133632759633772829/photo/1",
+      "image": "/assets/collection/art-6433666e8d2ee81e.webp",
+      "thumbnail": "/assets/collection/art-6433666e8d2ee81e-thumb.webp",
+      "dimensions": [
+        1200,
+        560
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
+      "classificationEvidence": "The image caption names Red Lotus and Liu Shu Xian; both characters are indexed in the character category."
+    },
+    {
+      "id": "art-c49dc68a2def4543",
+      "title": "Footless Bird",
+      "originalFilename": "day-25.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "beasts"
+      ],
+      "subjects": [
+        "Footless Bird"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2133991108195897373/photo/2",
+      "image": "/assets/collection/art-c49dc68a2def4543.webp",
+      "thumbnail": "/assets/collection/art-c49dc68a2def4543-thumb.webp",
+      "dimensions": [
+        900,
+        1200
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
+      "classificationEvidence": "The source title and artwork caption identify the Footless Bird; filed under beasts and its subject folder."
+    },
+    {
+      "id": "art-a04bdd3d8892afe0",
+      "title": "Female Featherman",
+      "originalFilename": "day-26.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Featherman"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2134342316681003141/photo/1",
+      "image": "/assets/collection/art-a04bdd3d8892afe0.webp",
+      "thumbnail": "/assets/collection/art-a04bdd3d8892afe0-thumb.webp",
+      "dimensions": [
+        1200,
+        548
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
+      "classificationEvidence": "The supplied image is a female winged Featherman; no individual name is supplied, so it is filed under the Featherman character subject without inventing a personal name."
+    },
+    {
+      "id": "art-a20db35c318f9ed9",
+      "title": "Star Constellation Immortal Venerable",
+      "originalFilename": "day-27.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Star Constellation"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2134703970476335581/photo/1",
+      "image": "/assets/collection/art-a20db35c318f9ed9.webp",
+      "thumbnail": "/assets/collection/art-a20db35c318f9ed9-thumb.webp",
+      "dimensions": [
+        900,
+        1200
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
+      "classificationEvidence": "The artwork labels the character Star Immortal; this is Star Constellation Immortal Venerable, indexed under Star Constellation."
+    },
+    {
+      "id": "art-77c938e62c77ab76",
+      "title": "Duke Long",
+      "originalFilename": "day-29.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Duke Long"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2135429581347893556/photo/1",
+      "image": "/assets/collection/art-77c938e62c77ab76.webp",
+      "thumbnail": "/assets/collection/art-77c938e62c77ab76-thumb.webp",
+      "dimensions": [
+        1200,
+        592
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
+      "classificationEvidence": "The artwork caption names Duke Long and Reverend Insanity; filed in the Duke Long character folder."
+    },
+    {
+      "id": "art-a356d722a282b801",
+      "title": "Fang Yuan and Bai Ning Bing — I Like the Footless Bird",
+      "originalFilename": "day-25-photo-1.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters",
+        "scenes",
+        "beasts"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing",
+        "Footless Bird"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2133991108195897373/photo/1",
+      "image": "/assets/collection/art-a356d722a282b801.webp",
+      "thumbnail": "/assets/collection/art-a356d722a282b801-thumb.webp",
+      "dimensions": [
+        4096,
+        2019
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Google Drive archive identifies Skiddy (@artSkiddy69) and maps this image to its X photo URL; the post was not independently fetched.",
+      "classificationEvidence": "The photo caption quotes Fang Yuan’s line about the Footless Bird; the visual and quote identify Fang Yuan, Bai Ning Bing, and the Footless Bird."
+    },
+    {
+      "id": "art-115f90aec782ff3a",
+      "title": "Fang Yuan and Fang Zheng",
+      "originalFilename": "day-30-composite-photos-1-4.jpg",
+      "artist": "artist-149",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Fang Zheng"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/artSkiddy69/status/2135804763795226800",
+      "image": "/assets/collection/art-115f90aec782ff3a.webp",
+      "thumbnail": "/assets/collection/art-115f90aec782ff3a-thumb.webp",
+      "dimensions": [
+        2400,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
+      "classificationEvidence": "The supplied Drive source labels this Day 30 Fang Yuan. Photos 1–4 form one combined artwork and are published as a single 2×2 composite in source order. Photo 4 identifies Fang Yuan with Fang Zheng; no Bai Ning Bing attribution is used."
+    },
+    {
+      "id": "art-bb2115c69bceeaa6",
+      "title": "Santa Hat Portrait",
+      "originalFilename": "_1_寻隅_from rednote web.jpg",
+      "artist": "artist-283",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/_1_%E5%AF%BB%E9%9A%85_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-bb2115c69bceeaa6.webp",
+      "thumbnail": "/assets/collection/art-bb2115c69bceeaa6-thumb.webp",
+      "dimensions": [
+        1080,
+        1344
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “寻隅”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "Source filename has no descriptive title beyond an image index; a neutral visual title is used. The character is not identified."
+    },
+    {
+      "id": "art-a05c507d3841d92a",
+      "title": "Lone Wolf",
+      "originalFilename": "_1_独狼_from rednote web.jpg",
+      "artist": "artist-284",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/_1_%E7%8B%AC%E7%8B%BC_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-a05c507d3841d92a.webp",
+      "thumbnail": "/assets/collection/art-a05c507d3841d92a-thumb.webp",
+      "dimensions": [
+        1080,
+        1554
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “独狼”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "Title translated from the source filename. The portrait alone does not establish a character identity."
+    },
+    {
+      "id": "art-ba2ba0c70bc784b8",
+      "title": "Crimson Portrait",
+      "originalFilename": "_1_罔因滞病_from rednote web.jpg",
+      "artist": "artist-285",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/_1_%E7%BD%94%E5%9B%A0%E6%BB%9E%E7%97%85_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-ba2ba0c70bc784b8.webp",
+      "thumbnail": "/assets/collection/art-ba2ba0c70bc784b8-thumb.webp",
+      "dimensions": [
+        1080,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “罔因滞病”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "The file is one of two uploads carrying this account string; a neutral visual title is used because no character is identified."
+    },
+    {
+      "id": "art-09082f3a4f3ab7b9",
+      "title": "Mo Wu Tian",
+      "originalFilename": "『 魔無天 』_1_眾苦_from rednote web.jpg",
+      "artist": "artist-286",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Mo Wu Tian"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E3%80%8E%20%E9%AD%94%E7%84%A1%E5%A4%A9%20%E3%80%8F_1_%E7%9C%BE%E8%8B%A6_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-09082f3a4f3ab7b9.webp",
+      "thumbnail": "/assets/collection/art-09082f3a4f3ab7b9-thumb.webp",
+      "dimensions": [
+        1080,
+        1530
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “眾苦”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "The Chinese filename names Mo Wu Tian; the portrait is consistent with the named character."
+    },
+    {
+      "id": "art-d84bb4182d6bd547",
+      "title": "Gu Yue Fang Yuan (Gender-Swapped AU)",
+      "originalFilename": "【性转预警】古月方源我的天仙攻😭_1_沐芸_from rednote web.jpg",
+      "artist": "artist-287",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E3%80%90%E6%80%A7%E8%BD%AC%E9%A2%84%E8%AD%A6%E3%80%91%E5%8F%A4%E6%9C%88%E6%96%B9%E6%BA%90%E6%88%91%E7%9A%84%E5%A4%A9%E4%BB%99%E6%94%BB%F0%9F%98%AD_1_%E6%B2%90%E8%8A%B8_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-d84bb4182d6bd547.webp",
+      "thumbnail": "/assets/collection/art-d84bb4182d6bd547-thumb.webp",
+      "dimensions": [
+        1080,
+        1548
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “沐芸”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "The Chinese filename explicitly names Gu Yue Fang Yuan and labels a gender-swapped AU; the visible portrait matches that AU description."
+    },
+    {
+      "id": "art-efadf8e45ee8e807",
+      "title": "All Forms Return to Me (Christmas)",
+      "originalFilename": "万相归我🎄🎄🎄圣诞特别版_1_ryoma_from rednote web.jpg",
+      "artist": "artist-278",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E4%B8%87%E7%9B%B8%E5%BD%92%E6%88%91%F0%9F%8E%84%F0%9F%8E%84%F0%9F%8E%84%E5%9C%A3%E8%AF%9E%E7%89%B9%E5%88%AB%E7%89%88_1_ryoma_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-efadf8e45ee8e807.webp",
+      "thumbnail": "/assets/collection/art-efadf8e45ee8e807-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “ryoma”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "Title translated from the Chinese filename. The holiday portrait does not provide enough evidence to assign a character."
+    },
+    {
+      "id": "art-2c8f412d1221dcee",
+      "title": "Bringing a Younger Brother Christmas Gifts",
+      "originalFilename": "带着弟弟送来圣诞礼物_1_天使用户0529_from rednote web.jpg",
+      "artist": "artist-288",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E5%B8%A6%E7%9D%80%E5%BC%9F%E5%BC%9F%E9%80%81%E6%9D%A5%E5%9C%A3%E8%AF%9E%E7%A4%BC%E7%89%A9_1_%E5%A4%A9%E4%BD%BF%E7%94%A8%E6%88%B70529_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-2c8f412d1221dcee.webp",
+      "thumbnail": "/assets/collection/art-2c8f412d1221dcee-thumb.webp",
+      "dimensions": [
+        1080,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “天使用户0529”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "Title translated from the Chinese filename. No characters are named in the source title, so identities are left unassigned."
+    },
+    {
+      "id": "art-3acf7d67d02383b8",
+      "title": "I Am at the Peak of Rank Three — Who Dares Kill Me?",
+      "originalFilename": "我乃三转巅峰 何人敢杀我？_1_二维苹果_from rednote web.jpg",
+      "artist": "artist-289",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E6%88%91%E4%B9%83%E4%B8%89%E8%BD%AC%E5%B7%85%E5%B3%B0%20%E4%BD%95%E4%BA%BA%E6%95%A2%E6%9D%80%E6%88%91%EF%BC%9F_1_%E4%BA%8C%E7%BB%B4%E8%8B%B9%E6%9E%9C_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-3acf7d67d02383b8.webp",
+      "thumbnail": "/assets/collection/art-3acf7d67d02383b8-thumb.webp",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “二维苹果”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "Title translated from the Chinese filename. The quote does not uniquely establish a character, so no subject is assigned."
+    },
+    {
+      "id": "art-f9b7c721be0dbbe5",
+      "title": "Layout Study",
+      "originalFilename": "搞个排版_1_少爷佳_from rednote web.jpg",
+      "artist": "artist-290",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E6%90%9E%E4%B8%AA%E6%8E%92%E7%89%88_1_%E5%B0%91%E7%88%B7%E4%BD%B3_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-f9b7c721be0dbbe5.webp",
+      "thumbnail": "/assets/collection/art-f9b7c721be0dbbe5-thumb.webp",
+      "dimensions": [
+        1080,
+        2162
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “少爷佳”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "Title translated from the Chinese filename. No character identity is assigned."
+    },
+    {
+      "id": "art-2bc06fa11c508596",
+      "title": "Floating and Sinking",
+      "originalFilename": "浮沉_1_剑下皆无咎_from rednote web.jpg",
+      "artist": "artist-291",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E6%B5%AE%E6%B2%89_1_%E5%89%91%E4%B8%8B%E7%9A%86%E6%97%A0%E5%92%8E_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-2bc06fa11c508596.webp",
+      "thumbnail": "/assets/collection/art-2bc06fa11c508596-thumb.webp",
+      "dimensions": [
+        1080,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “剑下皆无咎”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "Title translated from the Chinese filename. No character identity is assigned."
+    },
+    {
+      "id": "art-879821eed6707b95",
+      "title": "Cooking in Progress",
+      "originalFilename": "烹饪中_1_暴宇_from rednote web.jpg",
+      "artist": "artist-292",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E7%83%B9%E9%A5%AA%E4%B8%AD_1_%E6%9A%B4%E5%AE%87_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-879821eed6707b95.webp",
+      "thumbnail": "/assets/collection/art-879821eed6707b95-thumb.webp",
+      "dimensions": [
+        1080,
+        1156
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “暴宇”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "Title translated from the Chinese filename. No character identity is assigned."
+    },
+    {
+      "id": "art-f3bee2fc69d09a3e",
+      "title": "Modern AU Portrait",
+      "originalFilename": "现pa_1_张牧野_from rednote web.jpg",
+      "artist": "artist-293",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E7%8E%B0pa_1_%E5%BC%A0%E7%89%A7%E9%87%8E_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-f3bee2fc69d09a3e.webp",
+      "thumbnail": "/assets/collection/art-f3bee2fc69d09a3e-thumb.webp",
+      "dimensions": [
+        1331,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “张牧野”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "“現pa” in the source filename denotes a modern AU. No character identity is assigned."
+    },
+    {
+      "id": "art-541dd93d51847b99",
+      "title": "Rot",
+      "originalFilename": "腐烂_1_罔因滞病_from rednote web.jpg",
+      "artist": "artist-285",
+      "categories": [
+        "others"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://github.com/TheOmniarch-god/Glyphix/blob/main/file/%E8%85%90%E7%83%82_1_%E7%BD%94%E5%9B%A0%E6%BB%9E%E7%97%85_from%20rednote%20web.jpg",
+      "image": "/assets/collection/art-541dd93d51847b99.webp",
+      "thumbnail": "/assets/collection/art-541dd93d51847b99-thumb.webp",
+      "dimensions": [
+        1080,
+        1597
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The Glyphix filename identifies Rednote account “罔因滞病”; this is recorded as source provenance only, not as verified creator attribution. No license was listed in the Glyphix repository.",
+      "classificationEvidence": "Title translated from the Chinese filename. No character identity is assigned."
     }
   ],
   "categories": [

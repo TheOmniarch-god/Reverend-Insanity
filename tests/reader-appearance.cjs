@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),{chromium}=require('playwright-core'),binary=require('@sparticuz/chromium').default;
+const assert=require('node:assert/strict'),{chromium}=require('playwright-core'),binary=require('./chromium-binary.cjs');
 (async()=>{const browser=await chromium.launch({executablePath:await binary.executablePath(),args:binary.args.filter(a=>!a.startsWith('--blink-settings='))});try{
  const page=await browser.newPage({viewport:{width:320,height:850}});
  for(const width of [320,375,768,1350]){

@@ -36,4 +36,3 @@ assert(!css.includes('var(--tg-color-surface-1) 100%),url(\'/assets/rail-face.we
 assert(css.includes('mask-composite:intersect;'),'dark mobile portrait combines the same edge fades as desktop');
 assert.match(css,/@media \(max-width:1024px\), \(hover:none\) and \(pointer:coarse\)\{\s*html:not\(\[data-theme="dark"\]\) \.rail-portrait\{display:none\}\s*html:not\(\[data-theme="dark"\]\) \.rail::after\{[^}]*opacity:\.24/,'light bottom-rail portrait gets a slight visibility lift against the horizontal art');
 assert.match(css,/@media \(max-width:1024px\), \(hover:none\) and \(pointer:coarse\)\{\s*html\[data-theme="dark"\] \.rail::after\{[^}]*opacity:\.32/,'dark bottom-rail portrait gets a slight visibility lift against the horizontal art');
-console.log('PASS: dark palette and author portrait adapt to the actual responsive rail orientation');

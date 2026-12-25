@@ -9,12 +9,13 @@ fallback workflow, **Publish website backup**, in
 recorded in the root `AGENTS.md` for future coding sessions.
 
 The fallback builds only the trusted private repository's `main` branch. Merge
-the intended changes into private `main` first, then manually dispatch the
-public **Publish website backup** workflow from its trusted `main` branch. Wait
-for the checked export push and the separate Pages deployment to complete, then
+the intended changes into private `main` first, then dispatch the public
+**Publish website backup** workflow from its trusted `main` branch at
+<https://github.com/TheOmniarch-god/TheOmniarch-god.github.io/actions/workflows/public-backup-publisher.yml>.
+Use this filename-based Actions URL (not the numeric workflow API ID). Wait for
+the checked export push and the separate Pages deployment to complete, then
 verify the live site. The retired private publisher is not part of this release
-path. This is the selected operational route, not a guarantee that GitHub billing,
-Actions, token, or Pages restrictions will be bypassed.
+path. See [`MEMORY.md`](MEMORY.md) for the persistent owner-confirmed sequence.
 
 The private repository is the source of truth. The public repository
 `TheOmniarch-god/TheOmniarch-god.github.io` should contain **only the contents of

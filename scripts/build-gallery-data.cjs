@@ -1,6 +1,7 @@
 // Generate public catalogue data from reviewed editorial records.
 const fs=require('node:fs');
 const path=require('node:path');
+const crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const data=JSON.parse(fs.readFileSync(path.join(root,'research/art/catalogue.json'),'utf8'));
 
@@ -55,5 +56,26 @@ for(const field of privateFields){
 }
 const register=fs.readFileSync(path.join(root,'research/art/register-pages.js'),'utf8');
 fs.writeFileSync(path.join(root,'js/gallery-data.js'),'/* Artist inventory and imported collection. */\nwindow.GZR_GALLERY = '+publicJson+';\n'+register);
+// Bust browser caches whenever the generated catalogue changes. Keeping the
+// content hash in every static gallery-data URL prevents preview and deployed
+// pages from silently using an older, previously cached catalogue.
+const dataPath=path.join(root,'js/gallery-data.js');
+const version=crypto.createHash('sha256').update(fs.readFileSync(dataPath)).digest('hex').slice(0,16);
+function updateGalleryDataUrls(dir){
+  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+    const full=path.join(dir,entry.name);
+    if(entry.isDirectory())updateGalleryDataUrls(full);
+    else if(entry.isFile()&&entry.name==='index.html'){
+      const html=fs.readFileSync(full,'utf8');
+      const updated=html.replace(/\/js\/gallery-data\.js\?v=[^\"'\\s]+/g,`/js/gallery-data.js?v=${version}`);
+      if(updated!==html)fs.writeFileSync(full,updated);
+    }
+  }
+}
+updateGalleryDataUrls(path.join(root,'wiki'));
+const loaderPath=path.join(root,'js/gallery-loader.js');
+const loader=fs.readFileSync(loaderPath,'utf8');
+const updatedLoader=loader.replace(/\/js\/gallery-data\.js\?v=[^\"'\\s]+/g,`/js/gallery-data.js?v=${version}`);
+if(updatedLoader!==loader)fs.writeFileSync(loaderPath,updatedLoader);
 const matureCount=data.files.filter(f=>f.mature).length;
 console.log(`Built catalogue: ${data.artists.length} artist entries, ${data.files.length} imported files (${matureCount} labelled mature)`);

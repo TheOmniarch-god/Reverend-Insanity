@@ -1,7 +1,7 @@
 // Optional browser regression: npm install --no-save --no-package-lock playwright-core @sparticuz/chromium
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
-const binary=require('@sparticuz/chromium').default;
+const binary=require('./chromium-binary.cjs');
 (async()=>{
  const browser=await chromium.launch({executablePath:await binary.executablePath(),args:binary.args.filter(a=>!a.startsWith('--blink-settings='))});
  try{

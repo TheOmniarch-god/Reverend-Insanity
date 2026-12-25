@@ -1,6 +1,6 @@
-# Translation audit: chapters 1–12
+# Translation audit: chapters 1–14 (chapters 1–12 review plus Chapters 13–14 update)
 
-Source: `TheOmniarch-god/ri-public-site` at `fc6ade542a00a4c89616dbbd40e1ac4386a55662`, as mirrored in `reader/chapters.js`. All source paragraphs were read in order. Chapter 1 paragraphs 9–10 were rechecked after the soft wording change at source revision `446a8e01cee1d6b4327a453b10f593e2c4d2a2bf`; the reader and quotation note were updated, and no other chapter or article quotation was affected. Numbers below refer to the reader snapshot's paragraph order, not to a claim that every sentence warrants a standalone article. Facts from memories, inference and stories are attributed accordingly. Later translation revisions require re-review.
+The detailed review for Chapters 1–12 was made against `TheOmniarch-god/ri-public-site` at `fc6ade542a00a4c89616dbbd40e1ac4386a55662`; Chapter 1 paragraphs 9–10 were rechecked after the soft wording change at `446a8e01cee1d6b4327a453b10f593e2c4d2a2bf`. The reader snapshot now includes Chapters 1–14 from source revision `cc3e4071a503217143c1d96d0c387650b703b072`; Chapters 13–14 are covered in the supplement below. Numbers in the original table refer to its reviewed snapshot, not to a claim that every sentence warrants a standalone article. Facts from memories, inference and stories are attributed accordingly. Later translation revisions require re-review.
 
 | Chapter | Reviewed material and main affected subjects |
 | --- | --- |
@@ -25,4 +25,13 @@ Source: `TheOmniarch-god/ri-public-site` at `fc6ade542a00a4c89616dbbd40e1ac4386a
 - A source statement or character's recollection can change as the translation develops. The current daily change detector signals review; it does not autonomously edit articles.
 - Chapter 12 leaves several people unnamed. Do not infer their identities or relations beyond what is stated.
 
-The audit covers the current twelve chapters and the listed subject articles. It is not a claim of knowledge from later chapters, permission to reuse comic panels, or a guarantee that no editorial improvement is possible.
+The original detailed audit covers Chapters 1–12 and the listed subject articles. Chapters 13–14 were read against the current published source and their new facts are recorded in the supplement below. It is not a claim of knowledge from later chapters, permission to reuse comic panels, or a guarantee that no editorial improvement is possible.
+
+## Chapter 13–14 source supplement
+
+Current source: `TheOmniarch-god/ri-public-site` at `cc3e4071a503217143c1d96d0c387650b703b072`; the local reader snapshot records this revision. Chapter 13 was re-imported from its current source along with Chapter 14.
+
+| Chapter | Reviewed material and main affected subjects |
+| --- | --- |
+| 13 (42 prose paragraphs in the reader snapshot) | Fang Yuan’s doubts about the remembered relic discovery; his two remaining primeval stones; final Green Bamboo Wine gamble; the Liquor Worm’s appearance on spear bamboo. The worm is spotted but not yet caught. |
+| 14 (40 prose paragraphs in the reader snapshot) | Liquor Worm behaviour and capture; Dragon Pill Crickets during the chase; the rear Qing Mao Mountain waterfall and concealed boulder crevice; Wine Sack Flower Gu and Rice Bag Grass Gu; the chamber, skeleton Fang Yuan identifies as the Flower-Wine Monk, and an unidentified speaker’s threat. The remains’ identity is Fang Yuan’s identification; no relics or speaker identity are revealed in this chapter. |
