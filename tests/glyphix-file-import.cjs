@@ -29,5 +29,11 @@ for(const item of manifest){
   ids.push(record.id);
 }
 assert.deepEqual(publicData.files.slice(-13).map(f=>f.id),ids,'all thirteen Glyphix artworks are at the Recent uploads end in source order');
+const newestSix=['art-541dd93d51847b99','art-f3bee2fc69d09a3e','art-879821eed6707b95','art-2bc06fa11c508596','art-f9b7c721be0dbbe5','art-3acf7d67d02383b8'];
+for(const id of newestSix){
+  const record=catalogue.files.find(f=>f.id===id);
+  assert.deepEqual(record.categories,['characters'],`${record.title} is filed under Characters`);
+  assert.deepEqual(record.subjects,['Fang Yuan'],`${record.title} is indexed under Fang Yuan`);
+}
 assert.equal(catalogue.files.filter(f=>f.originalFilename==='test.jpg').length,0);
 console.log('PASS: 13 Glyphix imports, source provenance, conservative identities, optimized assets, and Recent uploads');
