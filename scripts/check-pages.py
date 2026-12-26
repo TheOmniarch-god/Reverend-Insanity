@@ -28,6 +28,21 @@ for n in range(1, 12):
 for route in ['chapter-1', 'category-men', 'atoz/A']:
     assert (root / 'wiki' / route / 'index.html').is_file(), route
 
+# Character pages must be directly usable from the exported HTML, before
+# JavaScript enhancement: the missing-asset/client-error fallback is still a
+# real article, not a title plus two unstructured paragraphs.
+character_portal = (root / 'wiki' / 'characters' / 'index.html').read_text()
+portal_article = re.search(r'<article class="wiki-article"[^>]*>(.*?)</article>', character_portal, re.S)
+assert portal_article, 'character portal article body is missing'
+assert 'open-tile' not in portal_article.group(1) and 'open-slot' not in portal_article.group(1), 'character portal contains empty placeholders'
+assert not re.search(r'<a\b[^>]*href="#"', portal_article.group(1)), 'character portal has hash-only dead links'
+for slug in ['brother-feng', 'younger-brother-zhang', 'fang-yuan']:
+    page = (root / 'wiki' / slug / 'index.html').read_text()
+    assert 'class="wiki-view is-article"' in page, f'{slug} has no article layout before hydration'
+    assert '<aside class="infobox"' in page, f'{slug} has no static facts box'
+    assert '<div class="lead">' in page, f'{slug} has no article lead'
+    assert 'static-related' in page, f'{slug} has no related-page navigation'
+
 # A cached script or stylesheet is invisible in review: the deploy succeeds, the
 # bytes on the origin are correct, and a returning visitor keeps running last
 # week's file. Every js/css the shell loads must therefore carry a ?v= tag that

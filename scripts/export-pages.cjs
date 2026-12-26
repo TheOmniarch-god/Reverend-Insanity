@@ -123,12 +123,29 @@ function staticArticle(a, override, slug) {
       ).join('') + '</ul></section>' : '';
     return body + sources;
   }
-  const paragraphs = (a.b || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('');
-  const sections = (a.sections || []).map(section => '<section><h2>' + esc(section.title) + '</h2>' +
-    (section.paragraphs || []).map(p => '<p>' + esc(plainText(p)) + '</p>').join('') + '</section>').join('');
-  const links = (a.see || []).filter(slug => articles[slug]).map(slug =>
-    '<li><a href="/wiki/' + esc(slug) + '/">' + esc(slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (articles[slug].t || slug)) + '</a></li>').join('');
-  return paragraphs + sections + (links ? '<h2>Related pages</h2><ul>' + links + '</ul>' : '');
+  const chapterRefs = text => esc(plainText(text || '')).replace(/\bCh\.\s*(\d+)\b/g, (match, number) =>
+    articles['chapter-' + number] ? '<a class="chapter-reference" href="/wiki/chapter-' + number + '/">Ch. ' + number + '</a>' : match
+  ).replace(/\bChapter\s+(\d+)\b/g, (match, number) =>
+    articles['chapter-' + number] ? '<a class="chapter-reference" href="/wiki/chapter-' + number + '/">Chapter ' + number + '</a>' : match
+  );
+  const image = a.img ? '<div class="ib-img"><img src="' + esc(a.img) + '" alt="' + esc(a.imageAlt || a.t) + '">' +
+    '<div class="ib-cap">' + (a.artRoute
+      ? '<a href="/wiki/gallery-file-' + esc(a.artRoute) + '/">Fan artwork · ' + esc(a.art || 'Gallery') + ' ↗</a>'
+      : esc(a.imageCaption || ('Art: ' + (a.art || 'community artist') + ', ' + a.t + '.'))) + '</div></div>' : '';
+  const rows = (a.ib || []).map(row => '<tr><th scope="row">' + esc(row[0]) + '</th><td>' + chapterRefs(row[1]) + '</td></tr>').join('');
+  const infobox = '<aside class="infobox" aria-label="' + esc(a.t) + ' facts"><div class="ib-name">' + esc(a.t) +
+    '</div><div class="ib-kind">' + esc(a.k || '') + '</div>' + image + (rows
+      ? '<div class="ib-gen">General information</div><table class="ib-table"><tbody>' + rows + '</tbody></table>' : '') + '</aside>';
+  const paragraphs = (a.b || []).map(p => '<p>' + chapterRefs(p) + '</p>').join('');
+  const sections = (a.sections || []).map(section => '<section class="wiki-article-section"><h2>' + esc(section.title) + '</h2>' +
+    (section.paragraphs || []).map(p => '<p>' + chapterRefs(p) + '</p>').join('') + '</section>').join('');
+  const links = (a.see || []).filter(relatedSlug => articles[relatedSlug]).map(relatedSlug =>
+    '<li><a href="/wiki/' + esc(relatedSlug) + '/">' + esc(relatedSlug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (articles[relatedSlug].t || relatedSlug)) + '</a></li>').join('');
+  const related = links ? '<section class="static-related"><h2>See also</h2><ul class="index-list">' + links + '</ul></section>' : '';
+  const chapterMatch = /^chapter-(\d+)$/.exec(slug);
+  const readerAction = chapterMatch && context.window.READER_DATA.chapters.some(chapter => chapter.number === Number(chapterMatch[1]))
+    ? '<p class="read-cta"><a href="/reader/chapter-' + chapterMatch[1] + '/">Read Chapter ' + chapterMatch[1] + ' in the Reader →</a></p>' : '';
+  return infobox + readerAction + '<div class="lead">' + paragraphs + '</div>' + sections + related;
 }
 function routeContent(shell, a, override, slug) {
   const start = '<div class="page" id="main-view" data-nosnippet>';
@@ -137,8 +154,18 @@ function routeContent(shell, a, override, slug) {
   // Templates are inert to crawlers and no-JS visitors; restore the real home
   // view synchronously before the app initializes so client navigation works.
   shell = shell.replace(start, '<template id="home-template">' + start)
-    .replace(end, '</template><script>(function(){var t=document.getElementById("home-template");t.before(t.content);t.remove();})();</script>\n' + end)
-    .replace('<div class="wiki-view" id="wiki-view" hidden>', '<div class="wiki-view' + (slug === 'authors-preface' ? ' is-preface' : '') + '" id="wiki-view">')
+    .replace(end, '</template><script>(function(){var t=document.getElementById("home-template");t.before(t.content);t.remove();})();</script>\n' + end);
+  const wikiClasses = ['wiki-view'];
+  if (slug === 'authors-preface') wikiClasses.push('is-preface');
+  if (a.k === 'Index') wikiClasses.push('is-index');
+  if (a.k === 'Index' || a.k === 'Category') wikiClasses.push('wide');
+  if (a.k !== 'Index' && a.k !== 'Category') wikiClasses.push('is-article');
+  if (a.news) wikiClasses.push('is-news');
+  if (a.index === 'news-portal') wikiClasses.push('is-news-portal');
+  if (slug === 'authors-archive' || a.index === 'author-writing') wikiClasses.push('is-author-archive');
+  if (slug === 'quotes' || a.index === 'quote-volume') wikiClasses.push('is-quote-house');
+  if (['about', 'privacy', 'terms-of-service'].includes(slug)) wikiClasses.push('is-information');
+  shell = shell.replace('<div class="wiki-view" id="wiki-view" hidden>', '<div class="' + wikiClasses.join(' ') + '" id="wiki-view">')
     .replace('<h1 id="wiki-title">Article</h1>', '<h1 id="wiki-title">' + esc(override ? override.t : slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : a.t) + '</h1>')
     .replace('<article class="wiki-article" id="wiki-article"></article>', '<article class="wiki-article" id="wiki-article">' + staticArticle(a, override, slug) + '</article>');
   return shell;
