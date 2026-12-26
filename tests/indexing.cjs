@@ -10,11 +10,11 @@ assert(!work.querySelector('#wiki-article').textContent.includes('Humans are the
 assert(!home.querySelector('meta[name=description]').content.includes('Omniarch Translation'));
 assert(home.querySelector('link[rel=icon][sizes="96x96"]'));
 const fangYuan=doc('wiki/fang-yuan/index.html');
-assert(fangYuan.querySelector('#wiki-article > p').textContent.includes('aims to reach Third Revolution'),'static character lead identifies Fang Yuan and his goal');
-assert.deepEqual(Array.from(fangYuan.querySelectorAll('#wiki-article > section > h2'),heading=>heading.textContent),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 14','Appearance'],'static page keeps the subject-led arrangement and bounded recap');
+assert(fangYuan.querySelector('#wiki-article .lead p').textContent.includes('aims to reach Third Revolution'),'static character lead identifies Fang Yuan and his goal');
+assert.deepEqual(Array.from(fangYuan.querySelectorAll('#wiki-article > section > h2'),heading=>heading.textContent),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 14','Appearance','See also'],'static page keeps the subject-led arrangement and bounded recap');
 assert(fangYuan.querySelector('#wiki-article section h2')?.parentElement.textContent.includes('cold manner'));
 const fangZheng=doc('wiki/fang-zheng/index.html');
-assert.deepEqual(Array.from(fangZheng.querySelectorAll('#wiki-article > section > h2'),heading=>heading.textContent),['Relationships and development','Aptitude and cultivation'],'another character entry uses its own compact topic arrangement');
+assert.deepEqual(Array.from(fangZheng.querySelectorAll('#wiki-article > section > h2'),heading=>heading.textContent),['Relationships and development','Aptitude and cultivation','See also'],'another character entry uses its own compact topic arrangement');
 const authorsArchive=doc('wiki/authors-archive/index.html');
 assert(authorsArchive.querySelector('title').textContent.includes('Gu Zhen Ren Encyclopaedia'));
 assert(authorsArchive.querySelector('meta[property="og:title"]').content.includes('Gu Zhen Ren Encyclopaedia'));
