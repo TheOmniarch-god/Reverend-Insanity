@@ -59,7 +59,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     11:'Fang Yuan recognises Shen Cui’s visit as a trap and confronts her before leaving the household. At the inn he weighs the cost of refining Gu against his dwindling stones and decides to continue searching for the Liquor Worm and the Flower-Wine Monk’s inheritance (Ch. 11).',
     12:'At the inn, a Gu Master named Jiang Ya humiliates a group of hunters over an expensive jar of Green Bamboo Wine. Fang Yuan orders the same wine despite Jiang Ya’s warning, revealing his own status before leaving with the jar (Ch. 12).',
     13:'Fang Yuan reconsiders the clan account of the Flower-Wine Monk and the remembered discovery of the Monk’s relics, but has too few reliable clues to settle his doubts. He pours out his jar of Green Bamboo Wine in a bamboo grove to attract the Liquor Worm. With only two primeval stones left, he decides he cannot afford another gamble. As he is about to leave, the moon emerges from behind clouds and he sees the Liquor Worm clinging to a bamboo stalk (Ch. 13).',
-    14:'Fang Yuan lures the wary Liquor Worm with Green Bamboo Wine, waits until it is drunk, and follows it through the bamboo grove and a concealed crevice behind a waterfall. In a dry chamber inside the boulder, he finds dead Wine Sack Flower Gu and Rice Bag Grass Gu vines, captures the sleeping worm and uncovers a skeleton he identifies as the Flower-Wine Monk. Before he can remove the remaining vines, an unidentified voice behind him orders him not to move (Ch. 14).'
+    14:'Fang Yuan lures the wary Liquor Worm with Green Bamboo Wine, waits until it is drunk, and follows it through the bamboo grove and a concealed crevice behind a waterfall. In a dry chamber inside the boulder, he finds dead Wine-sack Flower Gu and Rice-bag Grass Gu vines, captures the sleeping worm and uncovers a skeleton he identifies as the Flower-Wine Monk. Before he can remove the remaining vines, an unidentified voice behind him orders him not to move (Ch. 14).'
   };
 
   /* ---- generate chapter articles + chapter index from the ledger ---- */
@@ -1315,21 +1315,33 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     return parts.join(' ').replace(/\s+/g,' ').trim();
   }
   function searchWords(value){return String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/['’]s\b/g,'').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');}
+  // Preparing normalized article text for every keystroke repeatedly walks all
+  // public entries and can make search feel unresponsive on mobile. Build this
+  // immutable index once; artwork/media results remain separately lazy-loaded.
+  var preparedSearchIndex=null;
+  function prepareSearchIndex(){
+    if(preparedSearchIndex)return preparedSearchIndex;
+    preparedSearchIndex=[];
+    Object.keys(A).forEach(function(k){
+      if(!A[k]||k.indexOf('atoz')===0)return;
+      var record=A[k],title=searchWords(record.t||''),kind=searchWords(record.k||''),slug=searchWords(k),aliasList=record.aliases||[],aliases=aliasList.map(searchWords),aliasText=aliases.join(' '),body=searchWords(bodyText(k));
+      preparedSearchIndex.push({key:k,title:title,kind:kind,slug:slug,aliases:aliases,aliasText:aliasText,body:body,titleWords:title.split(' '),combined:title+' '+slug+' '+aliasText+' '+kind+' '+body});
+    });
+    return preparedSearchIndex;
+  }
   function findHits(q){
     var query=searchWords(q),terms=query.split(' ').filter(Boolean);if(!terms.length)return [];
     var hits=[];
-    Object.keys(A).forEach(function(k){
-      if(!A[k]||k.indexOf('atoz')===0)return;
-      var title=searchWords(A[k].t||''),kind=searchWords(A[k].k||''),slug=searchWords(k),aliasList=A[k].aliases||[],aliases=searchWords(aliasList.join(' ')),aliasExact=aliasList.some(function(alias){return searchWords(alias)===query;}),body=searchWords(bodyText(k));
-      var titleWords=title.split(' '), combined=title+' '+slug+' '+aliases+' '+kind+' '+body;
-      if(!terms.every(function(term){return combined.indexOf(term)!==-1;}))return;
-      var score=title===query?1000:aliasExact?1100:kind===query?900:title.indexOf(query)===0?800:title.indexOf(query)>=0?650:0;
-      if(!score&&terms.every(function(term){return titleWords.some(function(word){return word.indexOf(term)===0;});}))score=550;
-      if(!score&&aliases.indexOf(query)>=0)score=500;
-      if(!score&&slug.indexOf(query)>=0)score=450;
-      if(!score&&kind===query)score=350;
-      if(!score)score=body.indexOf(query)>=0?200:100;
-      hits.push({key:k,score:score});
+    prepareSearchIndex().forEach(function(entry){
+      if(!terms.every(function(term){return entry.combined.indexOf(term)!==-1;}))return;
+      var aliasExact=entry.aliases.some(function(alias){return alias===query;});
+      var score=entry.title===query?1000:aliasExact?1100:entry.kind===query?900:entry.title.indexOf(query)===0?800:entry.title.indexOf(query)>=0?650:0;
+      if(!score&&terms.every(function(term){return entry.titleWords.some(function(word){return word.indexOf(term)===0;});}))score=550;
+      if(!score&&entry.aliasText.indexOf(query)>=0)score=500;
+      if(!score&&entry.slug.indexOf(query)>=0)score=450;
+      if(!score&&entry.kind===query)score=350;
+      if(!score)score=entry.body.indexOf(query)>=0?200:100;
+      hits.push({key:entry.key,score:score});
     });
     hits.sort(function(a,b){return b.score-a.score||(A[a.key].t||'').localeCompare(A[b.key].t||'');});
     return hits.map(function(hit){return hit.key;});
