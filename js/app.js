@@ -820,10 +820,11 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var gk=Object.keys(groups);
     var boxes=catBoxes(slug);
     var have={}; keys.forEach(function(k){ if(A[k]) have[A[k].t.charAt(0).toUpperCase()]=true; });
-    var az='<div class="tg-section-divider"><span>'+esc(a.t)+' A-Z</span></div><div class="az-bar"><span class="az-label">Browse</span>'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(c){
-      return '<a href="#" data-sec="az-'+c+'"'+(have[c]?'':' class="az-off"')+'>'+c+'</a>';
-    }).join('')+'</div>';
-    var all='<div class="tg-section-divider"><span>All pages</span></div>'+letterList(keys,'az-',true);
+    var letters=Object.keys(have).sort();
+    var az=letters.length?'<div class="tg-section-divider"><span>'+esc(a.t)+' A-Z</span></div><div class="az-bar"><span class="az-label">Browse</span>'+letters.map(function(c){
+      return '<a href="#az-'+c+'" data-sec="az-'+c+'">'+c+'</a>';
+    }).join('')+'</div>':'';
+    var all='<div class="tg-section-divider"><span>All pages</span></div>'+letterList(keys,'az-',false);
     return tabs+az+grid+boxes+all;
   }
 

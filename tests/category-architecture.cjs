@@ -21,4 +21,28 @@ assert(!doc.querySelector('.index-subject[href="/wiki/category-living-world/"]')
 assert(doc.querySelector('#category-map a[href="/wiki/category-gu-masters"]'));assert(doc.querySelector('#category-map a[href="/wiki/category-hidden-inheritances"]'));
 const objectTile=doc.querySelector('.index-subject[href="/wiki/category-objects/"]');assert(objectTile.querySelector('img').getAttribute('src').includes('art-61c6e65731c760b6'));assert(objectTile.textContent.includes('mc人祖'));
 assert(doc.querySelector('a[href="/wiki/the-legends-of-ren-zu"]'));
-dom.window.close();console.log('PASS: taxonomy graph, sourced memberships, live map and main-category tiles');
+// Exercise the actual portal renderer, not a copied/generated HTML snapshot.
+w.history.pushState({},'', '/wiki/characters/');w.dispatchEvent(new w.Event('route'));
+const characterPortal=doc.querySelector('#wiki-article');assert(characterPortal,'character portal rendered');
+assert.equal(characterPortal.querySelectorAll('.open-tile,.open-slot').length,0,'no empty character placeholders');
+assert.equal(characterPortal.querySelectorAll('a[href="#"]').length,0,'no dead hash-only links');
+const portalRoutes=new Set();
+for(const link of characterPortal.querySelectorAll('a[href^="/wiki/"]')){
+ const slug=link.getAttribute('href').replace(/^\/wiki\//,'').replace(/\/$/,'');assert(A[slug],'character portal route exists: '+slug);portalRoutes.add(slug);
+}
+for(const [slug,article] of Object.entries(A))if(article.k==='Character')assert(portalRoutes.has(slug),'character article is reachable from the directory: '+slug);
+for(const link of characterPortal.querySelectorAll('.az-bar a')){
+ const target=link.getAttribute('href');assert(/^#az-[A-Z]$/.test(target),'A–Z control has a real section target');assert(characterPortal.querySelector(target),'A–Z section exists: '+target);
+}
+const renderedLetters=[...characterPortal.querySelectorAll('.az-bar a')].map(link=>link.textContent);
+const listedLetters=[...characterPortal.querySelectorAll('.cat-letter')].map(section=>section.querySelector('h5').textContent);
+assert.deepEqual(renderedLetters,listedLetters,'A–Z controls match non-empty directory sections exactly');
+for(const [slug,article] of Object.entries(A).filter(([,item])=>item.k==='Character')){
+ w.history.pushState({},'', '/wiki/characters/');w.dispatchEvent(new w.Event('route'));
+ const link=doc.querySelector('#wiki-article a[href="/wiki/'+slug+'"]');assert(link,'character link exists: '+slug);
+ link.dispatchEvent(new w.MouseEvent('click',{bubbles:true,button:0}));
+ assert.equal(w.location.pathname,'/wiki/'+slug,'character link opens its clean route: '+slug);
+ assert.equal(doc.querySelector('#wiki-title').textContent,article.t,'character route renders the correct article: '+slug);
+ assert(doc.querySelector('#wiki-article .infobox'),'character route renders article details: '+slug);
+}
+dom.window.close();console.log('PASS: taxonomy graph, sourced memberships, live map, portal coverage and navigable A–Z directory');
