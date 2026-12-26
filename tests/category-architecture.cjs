@@ -4,7 +4,9 @@ const html=fs.readFileSync('index.html','utf8');
 const dom=new JSDOM(html,{url:'https://example.test/wiki/contents/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
 w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};
 for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
-for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
+// Match production's lazy-gallery state: presentation scripts load, but the
+// large gallery catalogue must not be a prerequisite for opening an article.
+for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/news-data.js','js/gallery.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
 const A=w.OMNIARCH_ARTICLES,doc=w.document;
 const edges=[['characters','gu-masters'],['cultivation','cultivation-anatomy'],['cultivation','cultivation-practices'],['locations','settlements'],['organizations','clans'],['objects','treasures'],['inheritances','hidden-inheritances'],['living-world','plants'],['living-world','creatures'],['myth','mythic-figures']];
 for(const [parent,child] of edges){assert(A['category-'+parent].subcategories.includes('category-'+child),parent+' → '+child);assert(A['category-'+child].cat.some(c=>'category-'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')==='category-'+parent));}
@@ -45,4 +47,10 @@ for(const [slug,article] of Object.entries(A).filter(([,item])=>item.k==='Charac
  assert.equal(doc.querySelector('#wiki-title').textContent,article.t,'character route renders the correct article: '+slug);
  assert(doc.querySelector('#wiki-article .infobox'),'character route renders article details: '+slug);
 }
+w.history.pushState({},'', '/wiki/gu/');w.dispatchEvent(new w.Event('route'));
+const hopeLink=doc.querySelector('#wiki-article a[href="/wiki/hope-gu"]');assert(hopeLink,'Hope Gu link exists in Gu directory');
+hopeLink.dispatchEvent(new w.MouseEvent('click',{bubbles:true,button:0}));
+assert.equal(w.location.pathname,'/wiki/hope-gu','Gu article link navigates without preloading gallery data');
+assert.equal(doc.querySelector('#wiki-title').textContent,A['hope-gu'].t,'Gu article opens without a refresh');
+assert(doc.querySelector('#wiki-article .infobox'),'Gu article body is replaced after client navigation');
 dom.window.close();console.log('PASS: taxonomy graph, sourced memberships, live map, portal coverage and navigable A–Z directory');

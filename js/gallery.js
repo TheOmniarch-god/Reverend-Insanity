@@ -401,6 +401,10 @@
     // D.files.filter() would silently fall back to catalogue order instead.
     var files=ids.map(function(id){return byId[id];}).filter(function(f){return f&&(!el.dataset.category||f.categories.includes(el.dataset.category))&&artworkSearch(f).toLowerCase().includes((q||'').toLowerCase());});var counter=mountedCount&&mountedCount.isConnected?mountedCount:(mountedBody||document).querySelector('#collection-result-count');if(counter)counter.textContent=files.length+' imported image files';el.innerHTML=files.length?cards(files):(q||el.dataset.category?'<div class="collection-empty"><h4>No artwork matches these filters</h4><p>Try another category or search term.</p></div>':'<div class="collection-empty"><h4>No imported artwork here yet</h4><p>The category is part of the agreed structure. Source review and importing are still in progress; this does not mean the source folder has no artwork.</p>'+link('gallery','Back to Gallery')+'</div>');}
   window.renderArticleArtLinks=function(article){
+    // The catalogue is deliberately lazy-loaded. Article routing must remain
+    // usable before a visitor opens a gallery page, so omit this optional
+    // cross-link until the catalogue has initialized.
+    if(!D || !Array.isArray(D.files))return '';
     var files=visible(D.files).filter(function(f){return f.subjects.some(function(s){return s.toLowerCase()===article.t.toLowerCase();});});
     if(!files.length)return '';
     return '<section class="collection-article-link"><h3>Images</h3><p>'+link('gallery-subject-'+slug(article.t),'Browse '+files.length+' imported image files of '+article.t)+' <small>Artwork may reveal later-story events. Gallery coverage is separate from translation progress.</small></p></section>';
