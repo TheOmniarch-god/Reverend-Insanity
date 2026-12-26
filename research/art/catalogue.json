@@ -145702,7 +145702,10 @@
       "contentWarnings": [],
       "method": "not assessed",
       "related": [],
-      "classificationEvidence": "Rednote (Xiaohongshu) post \"五域两天，唯朕独尊\" by 问天道源, published 2026-10-04; downloaded via XHS-Downloader from a share link the user provided. A second image in this post was an exact repost of existing artist-\"十八子\" art and was dropped."
+      "classificationEvidence": "Rednote (Xiaohongshu) post \"五域两天，唯朕独尊\" by 问天道源, published 2026-10-04; downloaded via XHS-Downloader from a share link the user provided. A second image in this post was an exact repost of existing artist-\"十八子\" art and was dropped.",
+      "aliasSourceIds": [
+        "https://x.com/aljabali388/status/2136563491456598460/photo/17"
+      ]
     },
     {
       "id": "art-f5200ec25f6f95de",
@@ -155026,6 +155029,618 @@
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
       "classificationEvidence": "Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+    },
+    {
+      "id": "art-8743499ba5469914",
+      "title": "Reverend Insanity fan art · image 1",
+      "originalFilename": "image_01.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/1",
+      "image": "/assets/collection/art-8743499ba5469914.webp",
+      "thumbnail": "/assets/collection/art-8743499ba5469914-thumb.webp",
+      "dimensions": [
+        1800,
+        1187
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-4709b6f25244a555",
+      "title": "Reverend Insanity fan art · image 2",
+      "originalFilename": "image_02.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/2",
+      "image": "/assets/collection/art-4709b6f25244a555.webp",
+      "thumbnail": "/assets/collection/art-4709b6f25244a555-thumb.webp",
+      "dimensions": [
+        4096,
+        2128
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-0d53b29e2c717cad",
+      "title": "Reverend Insanity fan art · image 3",
+      "originalFilename": "image_03.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/3",
+      "image": "/assets/collection/art-0d53b29e2c717cad.webp",
+      "thumbnail": "/assets/collection/art-0d53b29e2c717cad-thumb.webp",
+      "dimensions": [
+        3764,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-ba66747b3f843151",
+      "title": "Reverend Insanity fan art · image 4",
+      "originalFilename": "image_04.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/4",
+      "image": "/assets/collection/art-ba66747b3f843151.webp",
+      "thumbnail": "/assets/collection/art-ba66747b3f843151-thumb.webp",
+      "dimensions": [
+        3992,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-fddafb3fb2d79610",
+      "title": "Reverend Insanity fan art · image 5",
+      "originalFilename": "image_05.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/5",
+      "image": "/assets/collection/art-fddafb3fb2d79610.webp",
+      "thumbnail": "/assets/collection/art-fddafb3fb2d79610-thumb.webp",
+      "dimensions": [
+        3976,
+        2160
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-13096886b2dc0d26",
+      "title": "Reverend Insanity fan art · image 6",
+      "originalFilename": "image_06.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/6",
+      "image": "/assets/collection/art-13096886b2dc0d26.webp",
+      "thumbnail": "/assets/collection/art-13096886b2dc0d26-thumb.webp",
+      "dimensions": [
+        4096,
+        1970
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-854256025510a02b",
+      "title": "Reverend Insanity fan art · image 7",
+      "originalFilename": "image_07.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/7",
+      "image": "/assets/collection/art-854256025510a02b.webp",
+      "thumbnail": "/assets/collection/art-854256025510a02b-thumb.webp",
+      "dimensions": [
+        3964,
+        2038
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-bcd384e3608ea09a",
+      "title": "Reverend Insanity fan art · image 8",
+      "originalFilename": "image_08.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/8",
+      "image": "/assets/collection/art-bcd384e3608ea09a.webp",
+      "thumbnail": "/assets/collection/art-bcd384e3608ea09a-thumb.webp",
+      "dimensions": [
+        1266,
+        2233
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-490cf96ff4bf1e21",
+      "title": "Reverend Insanity fan art · image 9",
+      "originalFilename": "image_09.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/9",
+      "image": "/assets/collection/art-490cf96ff4bf1e21.webp",
+      "thumbnail": "/assets/collection/art-490cf96ff4bf1e21-thumb.webp",
+      "dimensions": [
+        3360,
+        2000
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-d9c677b20549d85b",
+      "title": "Reverend Insanity fan art · image 10",
+      "originalFilename": "image_10.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/10",
+      "image": "/assets/collection/art-d9c677b20549d85b.webp",
+      "thumbnail": "/assets/collection/art-d9c677b20549d85b-thumb.webp",
+      "dimensions": [
+        2160,
+        2880
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-f9d3350e27a600aa",
+      "title": "Reverend Insanity fan art · image 11",
+      "originalFilename": "image_11.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/11",
+      "image": "/assets/collection/art-f9d3350e27a600aa.webp",
+      "thumbnail": "/assets/collection/art-f9d3350e27a600aa-thumb.webp",
+      "dimensions": [
+        3245,
+        1396
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-36a7791a27587b5e",
+      "title": "Reverend Insanity fan art · image 12",
+      "originalFilename": "image_12.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/12",
+      "image": "/assets/collection/art-36a7791a27587b5e.webp",
+      "thumbnail": "/assets/collection/art-36a7791a27587b5e-thumb.webp",
+      "dimensions": [
+        1264,
+        2276
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-97276ea706f231cf",
+      "title": "Reverend Insanity fan art · image 13",
+      "originalFilename": "image_13.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/13",
+      "image": "/assets/collection/art-97276ea706f231cf.webp",
+      "thumbnail": "/assets/collection/art-97276ea706f231cf-thumb.webp",
+      "dimensions": [
+        1680,
+        2304
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-3db4671f26c5ead8",
+      "title": "Reverend Insanity fan art · image 14",
+      "originalFilename": "image_14.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/14",
+      "image": "/assets/collection/art-3db4671f26c5ead8.webp",
+      "thumbnail": "/assets/collection/art-3db4671f26c5ead8-thumb.webp",
+      "dimensions": [
+        1224,
+        1854
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-4fc06e5b7152e071",
+      "title": "Reverend Insanity fan art · image 15",
+      "originalFilename": "image_15.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/15",
+      "image": "/assets/collection/art-4fc06e5b7152e071.webp",
+      "thumbnail": "/assets/collection/art-4fc06e5b7152e071-thumb.webp",
+      "dimensions": [
+        2945,
+        2194
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-5a1577bf24d136c5",
+      "title": "Reverend Insanity fan art · image 16",
+      "originalFilename": "image_16.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/16",
+      "image": "/assets/collection/art-5a1577bf24d136c5.webp",
+      "thumbnail": "/assets/collection/art-5a1577bf24d136c5-thumb.webp",
+      "dimensions": [
+        1224,
+        1636
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-c5f1bfa4ca583a7a",
+      "title": "Reverend Insanity fan art · image 18",
+      "originalFilename": "image_18.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/18",
+      "image": "/assets/collection/art-c5f1bfa4ca583a7a.webp",
+      "thumbnail": "/assets/collection/art-c5f1bfa4ca583a7a-thumb.webp",
+      "dimensions": [
+        1040,
+        532
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-d23248271f2f41dd",
+      "title": "Reverend Insanity fan art · image 19",
+      "originalFilename": "image_19.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2136563491456598460/photo/19",
+      "image": "/assets/collection/art-d23248271f2f41dd.webp",
+      "thumbnail": "/assets/collection/art-d23248271f2f41dd-thumb.webp",
+      "dimensions": [
+        1640,
+        2360
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+    },
+    {
+      "id": "art-361a4066721cf5e8",
+      "title": "The First Fate War · image 1",
+      "originalFilename": "image_01.jpg",
+      "artist": "artist-101",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2134232010612781237/photo/1",
+      "image": "/assets/collection/art-361a4066721cf5e8.webp",
+      "thumbnail": "/assets/collection/art-361a4066721cf5e8-thumb.webp",
+      "dimensions": [
+        4096,
+        2103
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X source-post caption says “new art from osot”; this is recorded as a post-caption credit, not an independently verified legal identity.",
+      "classificationEvidence": "The supplied source post labels the work The First Fate War. Only Fan takes is assigned; no depicted individual is inferred from the image."
+    },
+    {
+      "id": "art-6063d4353a491d09",
+      "title": "The First Fate War · image 2",
+      "originalFilename": "image_02.jpg",
+      "artist": "artist-101",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2134232010612781237/photo/2",
+      "image": "/assets/collection/art-6063d4353a491d09.webp",
+      "thumbnail": "/assets/collection/art-6063d4353a491d09-thumb.webp",
+      "dimensions": [
+        4096,
+        2053
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X source-post caption says “new art from osot”; this is recorded as a post-caption credit, not an independently verified legal identity.",
+      "classificationEvidence": "The supplied source post labels the work The First Fate War. Only Fan takes is assigned; no depicted individual is inferred from the image."
+    },
+    {
+      "id": "art-f8d9f1f627c3c945",
+      "title": "Bai Ning Bing · image 1",
+      "originalFilename": "image_01.jpg",
+      "artist": "artist-294",
+      "categories": [
+        "characters",
+        "fan-takes"
+      ],
+      "subjects": [
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "https://x.com/aljabali388/status/2134059048987197649/photo/1",
+      "image": "/assets/collection/art-f8d9f1f627c3c945.webp",
+      "thumbnail": "/assets/collection/art-f8d9f1f627c3c945-thumb.webp",
+      "dimensions": [
+        3962,
+        1586
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "The supplied X post does not name the artwork creator. @aljabali388 is the poster/source account only and is not asserted as creator.",
+      "classificationEvidence": "The source post is explicitly titled Bai Ning Bing; the character subject and Characters category come from that label. The archive identifies the work as Reverend Insanity fan art."
     }
   ],
   "categories": [

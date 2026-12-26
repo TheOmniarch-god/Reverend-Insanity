@@ -17,7 +17,8 @@ assert.deepEqual(counts, {
 });
 
 const catalogue = JSON.parse(fs.readFileSync('research/art/catalogue.json', 'utf8'));
-const newRecords = catalogue.files.filter(file => file.artist === 'artist-294');
+const originalSourceIds = new Set(manifest.filter(x => x.status === 'published-new').map(x => x.sourceId));
+const newRecords = catalogue.files.filter(file => originalSourceIds.has(file.sourceId));
 assert.equal(newRecords.length, 173);
 assert(catalogue.artists.some(a => a.id === 'artist-294' && /Unknown artist.*aljabali388/.test(a.name)),
   'poster account is shown only as uncredited-source provenance');
@@ -30,7 +31,7 @@ vm.runInNewContext(fs.readFileSync('dist/js/gallery-data.js', 'utf8'), sandbox);
 const publicRecords = sandbox.window.GZR_GALLERY.files;
 const publicArtist = sandbox.window.GZR_GALLERY.artists.find(a => a.id === 'artist-294');
 assert(publicArtist);
-const publicIds = new Set(publicRecords.filter(file => file.artist === 'artist-294').map(file => file.id));
+const publicIds = new Set(publicRecords.filter(file => originalSourceIds.has(file.sourceId)).map(file => file.id));
 assert.equal(publicIds.size, 173);
 
 const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
