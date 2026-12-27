@@ -1,12 +1,12 @@
 {
   "summary": {
     "scope": "Record/asset consistency only. Not an authorship, subject-correctness, rights or placement audit.",
-    "artists": 286,
-    "records": 4876,
+    "artists": 287,
+    "records": 4900,
     "gated": 25,
     "excludedSourcesRefused": 2,
-    "referencedDerivatives": 9752,
-    "derivativesOnDisk": 9752,
+    "referencedDerivatives": 9800,
+    "derivativesOnDisk": 9800,
     "orphanDerivatives": 0,
     "recordsPerArtist": {
       "artist-099": 415,
@@ -61,6 +61,7 @@
       "artist-151": 25,
       "artist-227": 25,
       "artist-168": 24,
+      "artist-295": 24,
       "artist-163": 23,
       "artist-181": 23,
       "artist-224": 22,
@@ -293,7 +294,7 @@
     "recordsPerCategory": {
       "characters": 3816,
       "scenes": 773,
-      "fan-takes": 329,
+      "fan-takes": 353,
       "gu": 261,
       "others": 181,
       "locations": 132,
