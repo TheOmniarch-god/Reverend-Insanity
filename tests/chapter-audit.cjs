@@ -10,20 +10,31 @@ assert.equal(w.document.querySelector('#wiki-title').textContent,'Gu Yue Fang Yu
 assert(w.document.querySelector('.lead').textContent.includes('protagonist of Gu Zhen Ren'),'rendered Fang Yuan introduction identifies the protagonist');
 assert(!w.document.querySelector('.lead').textContent.includes('popularly known as Reverend Insanity'),'Fang Yuan lead does not include the novel title note');
 assert(A['reverend-insanity'].b[0].includes('popularly known as Reverend Insanity'),'novel introduction names its popular title');
-const fresh=['gu-yue-aunt','brother-feng','younger-brother-zhang','xiong-village','bai-village','gu-yue-academy','gu-chamber','gu-yue-clan-leaders-pavilion','spirit-spring','moon-orchid','spear-bamboo','wine-sack-flower-gu','rice-bag-grass-gu','mountain-waterfall','black-wild-boar','fang-lineage-inheritance','gu-refinement','first-gu-yue-clan-leader','fourth-gu-yue-clan-leader','ten-great-mystical-gu'];
+const fresh=['moon-shadow-gu','gu-yue-aunt','brother-feng','younger-brother-zhang','xiong-village','bai-village','gu-yue-academy','gu-chamber','gu-yue-clan-leaders-pavilion','spirit-spring','moon-orchid','spear-bamboo','wine-sack-flower-gu','rice-bag-grass-gu','mountain-waterfall','black-wild-boar','fang-lineage-inheritance','gu-refinement','first-gu-yue-clan-leader','fourth-gu-yue-clan-leader','ten-great-mystical-gu'];
 for(const id of fresh){assert(A[id],id);assert(A[id].cat.length,id+' category');assert(A[id].b.every(p=>/Ch\. \d+/.test(p)),id+' citations');assert(A[id].see.every(k=>A[k]),id+' cross-links');}
 for(const [id,a] of Object.entries(A)){if(!a.sections)continue;assert(a.sections.every(s=>s.title&&s.paragraphs.every(p=>/Ch\. \d+/.test(p))),id+' section citations');}
 assert(A['spring-autumn-cicada'].sections[0].paragraphs.join(' ').includes('speculates'));
 assert.equal(A['granny-shen'].t,'Matron Shen');
-assert.deepEqual(Array.from(A['fang-yuan'].sections,section=>section.title),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 14','Appearance'],'Fang Yuan is organized as a character entry followed by a bounded recap');
+assert.deepEqual(Array.from(A['fang-yuan'].sections,section=>section.title),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 15','Appearance'],'Fang Yuan is organized as a character entry followed by a bounded recap');
 assert.deepEqual(Array.from(A['fang-zheng'].sections,section=>section.title),['Relationships and development','Aptitude and cultivation'],'Fang Zheng gets only the topics supported by his entry, not Fang Yuan’s outline');
 assert(!A['fang-yuan'].ib.some(row=>row[0]==='Rank'),'omit a rank not established in the reviewed chapters');
 assert(w.document.querySelector('.lead').textContent.includes('aims to reach Third Revolution'),'lead foregrounds identity and goal, not a scene-by-scene recap');
-assert(w.document.querySelector('#section-history-through-chapter-14').parentElement.querySelector('.chapter-reference[href="/reader/chapter-1/"]'));
+assert(w.document.querySelector('#section-history-through-chapter-15').parentElement.querySelector('.chapter-reference[href="/reader/chapter-1/"]'));
 assert.equal(A['chapter-14'].t,'Chapter 14: A Mystery Lies within the Mountain Crevice');
 assert(A['chapter-14'].b[0].includes('hidden chamber'),'Chapter 14 has its spoiler-free brief');
 assert.equal(w.OMNIARCH_STATE.atBench,15);
 assert.equal(A['chapter-15'].t,'Chapter 15: History Is Written by the Victors');
+assert(A['chapter-15'].b[0].includes('hidden chamber'),'Chapter 15 has its spoiler-free brief');
+assert.equal(A['fourth-gu-yue-clan-leader'].t,'Gu Yue Ying Xiong');
+assert(A['fourth-gu-yue-clan-leader'].aliases.includes('Fourth Gu Yue clan leader'));
+assert.equal(A['moon-shadow-gu'].k,'Gu');
+assert(A['moon-shadow-gu'].b[0].includes('restrain the primeval essence'));
+assert(A['category-gu'].members.includes('moon-shadow-gu'),'Moon Shadow Gu is filed in the existing Gu category');
+assert(A['flower-wine-monk'].b.some(p=>p.includes('contradicts that account')),'Flower-Wine Monk article preserves both historical accounts');
+assert(A['demonic-path'].see.includes('flower-wine-monk'),'Demonic Path article links its documented expert');
+assert(A['moon-orchid'].b.some(p=>p.includes('fifteen kilograms')),'moon orchid article records the historical tribute');
+assert(A['primeval-stones'].sections[0].paragraphs.some(p=>p.includes('3,000 primeval stones')),'primeval stones article records the historical tribute');
+assert(A['gu-yue-clan'].sections[0].paragraphs[1].includes('conflicts with the Chapter 7 account'),'clan history marks the conflicting accounts');
 for(const [slug,label] of [['liquor-worm','Liquor Worm'],['flower-wine-monk','Flower-Wine Monk'],['qing-mao-mountain','Qing Mao Mountain'],['gu-yue-village','Gu Yue Village'],['fang-lineage-inheritance','the property left by his parents']]){
  const a=w.document.querySelector('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"] , .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]');
  assert(a,slug+' inline link');assert.equal(a.textContent,label);assert.equal(w.document.querySelectorAll('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"], .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]').length,1);
@@ -58,7 +69,7 @@ assert(w.document.querySelector('#section-cultivation-and-gu').parentElement.tex
 assert(w.document.querySelector('#section-relationships').parentElement.textContent.includes('pulls Fang Zheng from the river'));
 
 assert(w.document.querySelector('#wiki-side a[href="#section-personality"]'),'character-focused sections appear in the actual contents');
-assert(w.document.querySelector('#wiki-side a[href="#section-history-through-chapter-14"]'),'the recap remains a distinct, bounded section in the contents');
+assert(w.document.querySelector('#wiki-side a[href="#section-history-through-chapter-15"]'),'the recap remains a distinct, bounded section in the contents');
 w.history.replaceState(null,'','/wiki/gu-master/');w.dispatchEvent(new w.Event('route'));
 const masterLead=w.document.querySelector('.lead').textContent;
 assert(masterLead.includes('Fang Yuan’s primeval sea has not yet opened'),'identify the subject in Gu Master');
@@ -79,5 +90,16 @@ w.history.replaceState(null,'','/wiki/characters/');w.dispatchEvent(new w.Event(
 w.history.replaceState(null,'','/wiki/shen-cui/');w.dispatchEvent(new w.Event('route'));assert(w.document.querySelector('.infobox .ib-cap a[href="/wiki/gallery-file-art-61977d691e839e4f/"]'),'Shen Cui gallery attribution');
 w.history.replaceState(null,'','/wiki/chapter-14/');w.dispatchEvent(new w.Event('route'));
 assert.equal(w.document.querySelector('#wiki-title').textContent,'Chapter 14: A Mystery Lies within the Mountain Crevice');
-assert(w.document.querySelector('#chapter-summary').textContent.includes('unidentified voice'),'the chapter guide leaves the speaker unidentified');
-dom.window.close();console.log('PASS: chapter audit articles, citations, contents, character index and gallery credit');
+assert(w.document.querySelector('#chapter-summary').textContent.includes('unidentified voice'),'Chapter 14 preserves what was known at its ending');
+w.history.replaceState(null,'','/wiki/chapter-15/');w.dispatchEvent(new w.Event('route'));
+assert.equal(w.document.querySelector('#wiki-title').textContent,'Chapter 15: History Is Written by the Victors');
+assert(w.document.querySelector('#chapter-summary').textContent.includes('Moon Shadow Gu'),'Chapter 15 guide includes the historical revelation');
+w.history.replaceState(null,'','/wiki/fourth-gu-yue-clan-leader/');w.dispatchEvent(new w.Event('route'));
+assert.equal(w.document.querySelector('#wiki-title').textContent,'Gu Yue Ying Xiong','the fourth leader now has his name');
+w.history.replaceState(null,'','/wiki/moon-shadow-gu/');w.dispatchEvent(new w.Event('route'));
+assert.equal(w.document.querySelector('#wiki-title').textContent,'Moon Shadow Gu');
+assert(w.document.querySelector('#wiki-retrieved a.pf-chip[href="/wiki/category-gu"]'),'Moon Shadow Gu appears under Gu');
+w.history.replaceState(null,'','/wiki/volume-1/');w.dispatchEvent(new w.Event('route'));
+assert(w.document.querySelector('.volume-guide .guide-status').textContent.includes('Chapters 1–15'),'Volume 1 coverage is synchronized with the Reader');
+assert(w.document.querySelector('.volume-guide').textContent.includes('A history in dispute'),'Volume 1 guide includes Chapter 15’s historical revelation');
+dom.window.close();console.log('PASS: chapter audit articles, citations, contents, character index and Chapter 15 history');

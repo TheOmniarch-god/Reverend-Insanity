@@ -156,3 +156,11 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Dead vines and withered stems are identified by Fang Yuan as Wine-sack Flower Gu and Rice-bag Grass Gu. They are natural plant-form First Revolution Gu that grow when infused with primeval essence; mature flowers secrete nectar wine, while fragrant cooked rice grows inside the grass bags (Ch. 14).
 - The Liquor Worm is asleep on a clump of dead roots. Fang Yuan puts it in his robe, parts the vines and finds a white skeleton, which he identifies as the Flower-Wine Monk’s remains (Ch. 14).
 - Before Fang Yuan can strip away the remaining vines, an unidentified voice behind him warns, “Move a muscle, and see what happens!” The chapter does not identify the speaker or reveal any relics in the chamber (Ch. 14).
+
+## Chapter 15: History Is Written by the Victors (fully read)
+- A scene plays across the hidden chamber’s stone wall. Fang Yuan recognizes Flower-Wine Monk; the kneeling Gu Master is the fourth Gu Yue clan leader, named Gu Yue Ying Xiong (Ch. 15).
+- The scene depicts Ying Xiong, a Fifth Revolution Gu Master, trying to poison Flower-Wine Monk during a visit to buy Moon Orchids. The Monk says he was not fooled by the poison wine and that his signature poison Gu will kill Ying Xiong in seven days without an antidote (Ch. 15).
+- Flower-Wine Monk offers to treat the poison during return visits in exchange for weekly deliveries of fifteen kilograms of moon orchid petals and 3,000 primeval stones (Ch. 15).
+- Ying Xiong secretly uses Moon Shadow Gu, a Fourth Revolution Gu adept at concealment that restrains primeval essence in a Gu Master’s primeval sea (Ch. 15).
+- Flower-Wine Monk kills Ying Xiong, then fights the clan elders. Some elders die and others are wounded; the Monk presses a hand to his abdomen and flees (Ch. 15).
+- This scene conflicts with the Academy Elder’s account in Chapter 7, which says Ying Xiong killed Flower-Wine Monk. Chapter 15 shows the Monk escaping this encounter but not what happens afterward; it does not reconcile the account with the skeleton Fang Yuan identifies as the Monk’s in Chapter 14 (Ch. 7, Ch. 14, Ch. 15).
