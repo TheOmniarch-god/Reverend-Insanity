@@ -22,7 +22,8 @@ assert(w.document.querySelector('.lead').textContent.includes('aims to reach Thi
 assert(w.document.querySelector('#section-history-through-chapter-14').parentElement.querySelector('.chapter-reference[href="/reader/chapter-1/"]'));
 assert.equal(A['chapter-14'].t,'Chapter 14: A Mystery Lies within the Mountain Crevice');
 assert(A['chapter-14'].b[0].includes('hidden chamber'),'Chapter 14 has its spoiler-free brief');
-assert.equal(w.OMNIARCH_STATE.atBench,14);
+assert.equal(w.OMNIARCH_STATE.atBench,15);
+assert.equal(A['chapter-15'].t,'Chapter 15: History Is Written by the Victors');
 for(const [slug,label] of [['liquor-worm','Liquor Worm'],['flower-wine-monk','Flower-Wine Monk'],['qing-mao-mountain','Qing Mao Mountain'],['gu-yue-village','Gu Yue Village'],['fang-lineage-inheritance','the property left by his parents']]){
  const a=w.document.querySelector('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"] , .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]');
  assert(a,slug+' inline link');assert.equal(a.textContent,label);assert.equal(w.document.querySelectorAll('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"], .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]').length,1);
