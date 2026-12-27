@@ -3431,6 +3431,16 @@
       "folderId": null,
       "evidence": "User-provided X archive and source-post captions. @aljabali388 is the posting/source account, not a verified artist credit; original creators are not named in the supplied posts.",
       "ai": false
+    },
+    {
+      "id": "artist-295",
+      "name": "Unknown artist (Google Drive — Volume 5 archive)",
+      "folderName": "Google Drive import: القس المجنون / Volume 5 (uncredited)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "User-provided Google Drive Volume 5 archive. The original creators are not credited in the supplied records; uploader or video-platform marks are not treated as creator credits.",
+      "ai": false
     }
   ],
   "files": [
@@ -155231,7 +155241,10 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied X post caption does not name the original artist. @aljabali388 is the poster/source account only and is not asserted as creator.",
-      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred."
+      "classificationEvidence": "The archive identifies the source post as Reverend Insanity art, but the caption does not name a depicted subject. Only Fan takes is assigned; no individual character or creator is inferred.",
+      "aliasSourceIds": [
+        "1PPqQCVFKvjpdlMjsSHY1rKKlJIy3u_uN"
+      ]
     },
     {
       "id": "art-bcd384e3608ea09a",
@@ -155641,6 +155654,708 @@
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied X post does not name the artwork creator. @aljabali388 is the poster/source account only and is not asserted as creator.",
       "classificationEvidence": "The source post is explicitly titled Bai Ning Bing; the character subject and Characters category come from that label. The archive identifies the work as Reverend Insanity fan art."
+    },
+    {
+      "id": "art-3fd4f320f3d52c51",
+      "title": "Purple-haired figure screaming amid energy",
+      "originalFilename": "10zpiANiVjc_9G0keAbBI0ScuIHLp_hqC.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "10zpiANiVjc_9G0keAbBI0ScuIHLp_hqC",
+      "image": "/assets/collection/art-3fd4f320f3d52c51.webp",
+      "thumbnail": "/assets/collection/art-3fd4f320f3d52c51-thumb.webp",
+      "dimensions": [
+        2160,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-a133aa8d5fc177f7",
+      "title": "Red Lotus holding Liu Shu Xian",
+      "originalFilename": "15Hdc4M0qr6xyngXc1HKfbN1LcWki39G6.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [
+        "Red Lotus",
+        "Liu Shu Xian"
+      ],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "15Hdc4M0qr6xyngXc1HKfbN1LcWki39G6",
+      "image": "/assets/collection/art-a133aa8d5fc177f7.webp",
+      "thumbnail": "/assets/collection/art-a133aa8d5fc177f7-thumb.webp",
+      "dimensions": [
+        1224,
+        702
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-321a35ddbfb52891",
+      "title": "Black-and-white action scene with a red streak",
+      "originalFilename": "16I6uDaQ5JwTw6dUKGOKEG9oyXsMyvlPV.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "16I6uDaQ5JwTw6dUKGOKEG9oyXsMyvlPV",
+      "image": "/assets/collection/art-321a35ddbfb52891.webp",
+      "thumbnail": "/assets/collection/art-321a35ddbfb52891-thumb.webp",
+      "dimensions": [
+        736,
+        546
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-e4834670ee30fac9",
+      "title": "Figure amid shattered ice and red energy",
+      "originalFilename": "17jSsjSOeMlqwV1MItRkIEbpd1FSi_c0C.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "17jSsjSOeMlqwV1MItRkIEbpd1FSi_c0C",
+      "image": "/assets/collection/art-e4834670ee30fac9.webp",
+      "thumbnail": "/assets/collection/art-e4834670ee30fac9-thumb.webp",
+      "dimensions": [
+        1224,
+        685
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-3f10806c4e528101",
+      "title": "Chained figure with a blood-red aura",
+      "originalFilename": "19QNWTkmOM0M81_-TLgquL5B1jbsRL4U8.png",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "19QNWTkmOM0M81_-TLgquL5B1jbsRL4U8",
+      "image": "/assets/collection/art-3f10806c4e528101.webp",
+      "thumbnail": "/assets/collection/art-3f10806c4e528101-thumb.webp",
+      "dimensions": [
+        2184,
+        1134
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-c2efd9036259c8c3",
+      "title": "A red-and-black energy slash across the battlefield",
+      "originalFilename": "1B4cnUDa3qy90mw_sJqv2xPjdzIjihydD.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1B4cnUDa3qy90mw_sJqv2xPjdzIjihydD",
+      "image": "/assets/collection/art-c2efd9036259c8c3.webp",
+      "thumbnail": "/assets/collection/art-c2efd9036259c8c3-thumb.webp",
+      "dimensions": [
+        2160,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-cea8ec52ff1c5c3c",
+      "title": "Fang Yuan and Duke Long — Fate War",
+      "originalFilename": "1GZP7Mfdq6poLx0H_C8VzHubPpmdmB-YM.png",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Duke Long"
+      ],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1GZP7Mfdq6poLx0H_C8VzHubPpmdmB-YM",
+      "image": "/assets/collection/art-cea8ec52ff1c5c3c.webp",
+      "thumbnail": "/assets/collection/art-cea8ec52ff1c5c3c-thumb.webp",
+      "dimensions": [
+        2176,
+        1224
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-d237806974bd34e9",
+      "title": "Dragon-like figure in a violet energy spiral",
+      "originalFilename": "1HhHrCBBisskHhXPjtZ1HOgDi7FFGqSP1.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1HhHrCBBisskHhXPjtZ1HOgDi7FFGqSP1",
+      "image": "/assets/collection/art-d237806974bd34e9.webp",
+      "thumbnail": "/assets/collection/art-d237806974bd34e9-thumb.webp",
+      "dimensions": [
+        1284,
+        720
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-b9ea1e648f9f1633",
+      "title": "White-haired figure above a blood-red formation",
+      "originalFilename": "1KVcE_wn5HmkPPELSwrkkAt8PHwoZL7PU.png",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1KVcE_wn5HmkPPELSwrkkAt8PHwoZL7PU",
+      "image": "/assets/collection/art-b9ea1e648f9f1633.webp",
+      "thumbnail": "/assets/collection/art-b9ea1e648f9f1633-thumb.webp",
+      "dimensions": [
+        2184,
+        1224
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-24b51af51153b1ef",
+      "title": "Purple-gold beast amid dark energy",
+      "originalFilename": "1P2HuvTqsKdmmRvX7fqILgUWxMu8KWzUX.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1P2HuvTqsKdmmRvX7fqILgUWxMu8KWzUX",
+      "image": "/assets/collection/art-24b51af51153b1ef.webp",
+      "thumbnail": "/assets/collection/art-24b51af51153b1ef-thumb.webp",
+      "dimensions": [
+        2160,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-82b824329e5ae5bf",
+      "title": "White-robed figure with a red forehead seal",
+      "originalFilename": "1Rc4Eno8U9iBIGLFFQvLtrkypu4N-8Uto.png",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1Rc4Eno8U9iBIGLFFQvLtrkypu4N-8Uto",
+      "image": "/assets/collection/art-82b824329e5ae5bf.webp",
+      "thumbnail": "/assets/collection/art-82b824329e5ae5bf-thumb.webp",
+      "dimensions": [
+        2184,
+        1134
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-baab36d6d9d9601d",
+      "title": "Giant beast amid a burning battlefield",
+      "originalFilename": "1Y--wDn_2fcT8WTtRW-i6uPXyl-UDj9Vk.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1Y--wDn_2fcT8WTtRW-i6uPXyl-UDj9Vk",
+      "image": "/assets/collection/art-baab36d6d9d9601d.webp",
+      "thumbnail": "/assets/collection/art-baab36d6d9d9601d-thumb.webp",
+      "dimensions": [
+        1224,
+        699
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-9b49f0f95b9edee3",
+      "title": "Purple-gold beast with outstretched arms",
+      "originalFilename": "1bk9e5FOrjDWmB5C6kA1_NThQE-05ZZ3q.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1bk9e5FOrjDWmB5C6kA1_NThQE-05ZZ3q",
+      "image": "/assets/collection/art-9b49f0f95b9edee3.webp",
+      "thumbnail": "/assets/collection/art-9b49f0f95b9edee3-thumb.webp",
+      "dimensions": [
+        2160,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-ae3d1fb67a61abb9",
+      "title": "Dark figure in a snowy battlefield",
+      "originalFilename": "1djis-prKvnvR0qapFimMXDgfaHYTZUnN.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1djis-prKvnvR0qapFimMXDgfaHYTZUnN",
+      "image": "/assets/collection/art-ae3d1fb67a61abb9.webp",
+      "thumbnail": "/assets/collection/art-ae3d1fb67a61abb9-thumb.webp",
+      "dimensions": [
+        3528,
+        2025
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-8c849745032ae4bc",
+      "title": "White-haired figure conjuring a red sigil",
+      "originalFilename": "1f7gELvK5-FX2zHuXx4sdiPK04GTnEQSf.png",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1f7gELvK5-FX2zHuXx4sdiPK04GTnEQSf",
+      "image": "/assets/collection/art-8c849745032ae4bc.webp",
+      "thumbnail": "/assets/collection/art-8c849745032ae4bc-thumb.webp",
+      "dimensions": [
+        2184,
+        1224
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-47f2d17a55bb6c72",
+      "title": "Seated figure in black-and-red robes",
+      "originalFilename": "1fCzSi9SR4zIWkrnADB1ZjCAplhpV9e-D.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1fCzSi9SR4zIWkrnADB1ZjCAplhpV9e-D",
+      "image": "/assets/collection/art-47f2d17a55bb6c72.webp",
+      "thumbnail": "/assets/collection/art-47f2d17a55bb6c72-thumb.webp",
+      "dimensions": [
+        2160,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-0d2a03079e345bb9",
+      "title": "Seated dark-robed figure",
+      "originalFilename": "1hU9i3fFbkuN0vb2ifyTaEpfZWpvfUeEi.png",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1hU9i3fFbkuN0vb2ifyTaEpfZWpvfUeEi",
+      "image": "/assets/collection/art-0d2a03079e345bb9.webp",
+      "thumbnail": "/assets/collection/art-0d2a03079e345bb9-thumb.webp",
+      "dimensions": [
+        1284,
+        1811
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-d88f5a5432419356",
+      "title": "Golden beast crossed by a magenta slash",
+      "originalFilename": "1hYTSaehrooUgovIDbS9M3-ZUuVGt9qlZ.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1hYTSaehrooUgovIDbS9M3-ZUuVGt9qlZ",
+      "image": "/assets/collection/art-d88f5a5432419356.webp",
+      "thumbnail": "/assets/collection/art-d88f5a5432419356-thumb.webp",
+      "dimensions": [
+        2160,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-3a34cf66ccf7c9c2",
+      "title": "Two figures in combat under a red aura",
+      "originalFilename": "1lTk3cyawYeIvWV_VUUvX7y5xbATuuYf6.webp",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1lTk3cyawYeIvWV_VUUvX7y5xbATuuYf6",
+      "image": "/assets/collection/art-3a34cf66ccf7c9c2.webp",
+      "thumbnail": "/assets/collection/art-3a34cf66ccf7c9c2-thumb.webp",
+      "dimensions": [
+        2508,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-ea1ce3f0de8b07ee",
+      "title": "Lightning-struck field of shattered stone",
+      "originalFilename": "1mPx1Q3wjUE13lVosR69lOw-Hu75pyAGI.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1mPx1Q3wjUE13lVosR69lOw-Hu75pyAGI",
+      "image": "/assets/collection/art-ea1ce3f0de8b07ee.webp",
+      "thumbnail": "/assets/collection/art-ea1ce3f0de8b07ee-thumb.webp",
+      "dimensions": [
+        1284,
+        720
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-7a77c11de1867ccd",
+      "title": "A cultivator above a red formation",
+      "originalFilename": "1oO0i2aOe0dluEQgWNDzuykb8E813da1b.png",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1oO0i2aOe0dluEQgWNDzuykb8E813da1b",
+      "image": "/assets/collection/art-7a77c11de1867ccd.webp",
+      "thumbnail": "/assets/collection/art-7a77c11de1867ccd-thumb.webp",
+      "dimensions": [
+        2184,
+        1134
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-796276186886d1b9",
+      "title": "Red-cloaked figure amid golden energy",
+      "originalFilename": "1q-Ka5PW2TKpkWe7EArDCIRwnYZ5pwK3v.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1q-Ka5PW2TKpkWe7EArDCIRwnYZ5pwK3v",
+      "image": "/assets/collection/art-796276186886d1b9.webp",
+      "thumbnail": "/assets/collection/art-796276186886d1b9-thumb.webp",
+      "dimensions": [
+        2160,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-3ac2e028f877a96c",
+      "title": "Purple figure against a burning battlefield",
+      "originalFilename": "1tD75f4VTPaSbW9QqWnuQOyHSZEUajPsi.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1tD75f4VTPaSbW9QqWnuQOyHSZEUajPsi",
+      "image": "/assets/collection/art-3ac2e028f877a96c.webp",
+      "thumbnail": "/assets/collection/art-3ac2e028f877a96c-thumb.webp",
+      "dimensions": [
+        1224,
+        609
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+    },
+    {
+      "id": "art-8c8b82bd3f06da57",
+      "title": "Purple beast in a streak of energy",
+      "originalFilename": "1ymo_VRZUJQW5p4BDZ-1EUBjPu_K-K2hX.jpg",
+      "artist": "artist-295",
+      "categories": [
+        "fan-takes"
+      ],
+      "subjects": [],
+      "format": "illustration",
+      "volume": "volume-5",
+      "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
+      "chapterLabel": null,
+      "sourceId": "1ymo_VRZUJQW5p4BDZ-1EUBjPu_K-K2hX",
+      "image": "/assets/collection/art-8c8b82bd3f06da57.webp",
+      "thumbnail": "/assets/collection/art-8c8b82bd3f06da57-thumb.webp",
+      "dimensions": [
+        1284,
+        720
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
+      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
     }
   ],
   "categories": [
