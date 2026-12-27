@@ -35,3 +35,13 @@ Current source: `TheOmniarch-god/ri-public-site` at `cc3e4071a503217143c1d96d0c3
 | --- | --- |
 | 13 (42 prose paragraphs in the reader snapshot) | Fang Yuan’s doubts about the remembered relic discovery; his two remaining primeval stones; final Green Bamboo Wine gamble; the Liquor Worm’s appearance on spear bamboo. The worm is spotted but not yet caught. |
 | 14 (40 prose paragraphs in the reader snapshot) | Liquor Worm behaviour and capture; Dragon Pill Crickets during the chase; the rear Qing Mao Mountain waterfall and concealed boulder crevice; Wine-sack Flower Gu and Rice-bag Grass Gu; the chamber, skeleton Fang Yuan identifies as the Flower-Wine Monk, and an unidentified speaker’s threat. The remains’ identity is Fang Yuan’s identification; no relics or speaker identity are revealed in this chapter. |
+
+## Follow-up audit: Chapters 13–15
+
+The earlier table and supplement were cross-checked against the current Reader and the article citations before expanding Chapter 15 coverage. This is an editorial follow-up, not a replacement for their historical source snapshots.
+
+- Chapter 13’s source says Fang Yuan has only two primeval stones after buying wine for his final search attempt; he cannot afford another gamble and still needs stones for his Moonlight Gu. This detail was missing from the Primeval stones article and is now recorded there and in Fang Yuan’s bounded history. The chapter notes now include Chapter 13 as a separate reviewed entry.
+- Chapter 14’s hidden chamber is about eighty square metres, with damp mossy walls, dry air and a dim red glow whose source Fang Yuan cannot identify. The existing waterfall/location page now records these details alongside the approach and Chapter 15 wall scene; a separate cave page was not needed to preserve them.
+- Chapter 15 introduces Gu Yue Ying Xiong by name, Moon Shadow Gu, and a scene that conflicts with the Chapter 7 account of the Flower-Wine Monk’s encounter. Related character, Gu, resource, plant, clan, elder, location and timeline entries preserve the attributed disagreement and do not infer what happened after the Monk fled.
+
+Current Chapter 15 source revision: `86b91772238d8188dbca1fa03618fd6b112a194d`.

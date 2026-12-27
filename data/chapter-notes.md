@@ -138,7 +138,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - An ordinary family of three spends no more than one primeval stone a month. (Ch. 11)
 
 
-## Chapter 12: The Fragrance of Green Bamboo Wine, a Gu Master Flaunts His Power (initial notes; coverage audit pending)
+## Chapter 12: The Fragrance of Green Bamboo Wine, a Gu Master Flaunts His Power (fully read; coverage reviewed in data/chapter-audit-1-12.md)
 - Fang Yuan worries that, despite more than a week trying to draw out the Liquor Worm, he has not found the Flower-Wine Monk’s relics (Ch. 12).
 - Six hunters drink at the inn. One addresses another as Younger Brother Zhang; Elder Brother Feng is praised for bringing down a black wild boar alone (Ch. 12).
 - The inn serves Green Bamboo Wine in a jar half the size of an ordinary wine jar, priced at two primeval stones. The waiter says only this inn in the mountain village serves it; the opened jar has a clear, mellow fragrance (Ch. 12).
@@ -146,6 +146,12 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - The village has three wine shops selling mostly ordinary rice and cloudy wine; Fang Yuan bought wine for seven consecutive days in an effort to draw out the Liquor Worm (Ch. 12).
 - Jiang Ya, a tall, thin, pale young Gu Master in dark-blue martial clothes, provokes the hunters and smashes their wine. A bronze plate bearing “One” marks him as a First Revolution Gu Master. Fang Yuan estimates his stage and aptitude from his appearance and primeval essence, and considers it likely he is a logistics Gu Master; these are assessments, not independently established facts (Ch. 12).
 - Jiang Ya’s unnamed female companion intervenes. He warns the hunters against drinking Green Bamboo Wine; Fang Yuan orders a jar, and Jiang Ya changes his manner after sensing Fang Yuan’s primeval essence. Fang Yuan leaves with the wine (Ch. 12).
+
+## Chapter 13: Bamboo Grove Beneath the Moon, a Pearl of Snow (fully read)
+- Fang Yuan questions the Academy Elder’s account of the Flower-Wine Monk and the future relic-discovery he remembers; he cannot reconcile the available clues (Ch. 13).
+- After buying a jar of Green Bamboo Wine for his final attempt, Fang Yuan has only two primeval stones left. He says he cannot afford another gamble and still needs stones to refine his Moonlight Gu (Ch. 13).
+- Fang Yuan pours the wine in a bamboo grove to draw out the Liquor Worm. When he is ready to leave without finding it, moonlight reveals the worm clinging to a spear-bamboo stalk (Ch. 13).
+- The worm is spotted, not caught, in this chapter. (Ch. 13)
 
 ## Chapter 14: A Mystery Lies within the Mountain Crevice (fully read)
 - The Liquor Worm is about the size of a silkworm larva, pearly white and plump. It feeds on wine, flies curled into a ball, and is fast in flight. It is a First Revolution Gu but is more valuable than some Second Revolution Gu; Fang Yuan considers it better than Moonlight Gu as his vital Gu (Ch. 14).

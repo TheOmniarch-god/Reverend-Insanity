@@ -34,6 +34,8 @@ assert(A['flower-wine-monk'].b.some(p=>p.includes('contradicts that account')),'
 assert(A['demonic-path'].see.includes('flower-wine-monk'),'Demonic Path article links its documented expert');
 assert(A['moon-orchid'].b.some(p=>p.includes('fifteen kilograms')),'moon orchid article records the historical tribute');
 assert(A['primeval-stones'].sections[0].paragraphs.some(p=>p.includes('3,000 primeval stones')),'primeval stones article records the historical tribute');
+assert(A['primeval-stones'].sections[0].paragraphs.some(p=>p.includes('only two stones left')),'primeval stones article records Fang Yuan’s Chapter 13 shortage');
+assert(A['mountain-waterfall'].b[0].includes('eighty square metres')&&A['mountain-waterfall'].b[0].includes('red glow'),'waterfall location article records the hidden chamber’s scale and unknown light');
 assert(A['gu-yue-clan'].sections[0].paragraphs[1].includes('conflicts with the Chapter 7 account'),'clan history marks the conflicting accounts');
 for(const [slug,label] of [['liquor-worm','Liquor Worm'],['flower-wine-monk','Flower-Wine Monk'],['qing-mao-mountain','Qing Mao Mountain'],['gu-yue-village','Gu Yue Village'],['fang-lineage-inheritance','the property left by his parents']]){
  const a=w.document.querySelector('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"] , .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]');
