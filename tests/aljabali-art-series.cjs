@@ -23,7 +23,10 @@ assert.equal(newRecords.length, 173);
 assert(catalogue.artists.some(a => a.id === 'artist-294' && /Unknown artist.*aljabali388/.test(a.name)),
   'poster account is shown only as uncredited-source provenance');
 assert(newRecords.every(file => file.categories.includes('fan-takes')));
-assert(newRecords.every(file => file.subjects.length === 0), 'do not guess character identities from day-only captions');
+assert(newRecords.every(file => file.subjects.length > 0), 'the revised artwork labels identify the characters or named subjects');
+assert(newRecords.every(file => !/\bday\s*\d+\b|\bimage\s+\d+\b/i.test(file.title)), 'archive day/image numbers are not gallery titles');
+assert.equal(catalogue.files.find(file => file.id === 'art-56bc386381075ed8').subjects[0], 'Fang Yuan');
+assert.equal(catalogue.files.find(file => file.id === 'art-14c24d86d8a89ea4').title, 'Fang Yuan');
 assert(newRecords.every(file => /^https:\/\/x\.com\/aljabali388\/status\/\d+\/photo\/\d+$/.test(file.sourceId)));
 
 const sandbox = {window: {GZR_GALLERY: null, OMNIARCH_ARTICLES: {}}};
@@ -53,7 +56,8 @@ for (const record of newRecords) {
   assert(sitemap.includes(`<loc>${url}</loc>`), `${record.id} appears in sitemap`);
   const html = fs.readFileSync(path.join('dist/wiki', route, 'index.html'), 'utf8');
   assert(html.includes(`<link rel="canonical" href="${url}">`), `${record.id} has its self-canonical`);
-  assert(html.includes(record.title), `${record.id} has its source-based title`);
+  const htmlTitle = record.title.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  assert(html.includes(htmlTitle), `${record.id} has its source-based title`);
   assert(!/<meta\s+name=["']robots["'][^>]*noindex/i.test(html), `${record.id} must not be noindex`);
   assert(fs.existsSync(path.join('dist', record.image.slice(1))), `${record.id} full image is exported`);
   assert(fs.existsSync(path.join('dist', record.thumbnail.slice(1))), `${record.id} thumbnail is exported`);

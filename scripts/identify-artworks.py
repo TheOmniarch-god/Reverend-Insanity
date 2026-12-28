@@ -935,8 +935,6 @@ def main(apply=False):
             continue
 
         categories = derive_categories(base, subjects)
-        if f.get('method') == 'collection-labelled AI' and 'ai' not in categories:
-            categories = categories + ['ai']
         label_changes.append((fid, f['subjects'], f['categories'], subjects, categories,
                               'source filename names the depicted subjects'))
         subject_tally.update(subjects)
