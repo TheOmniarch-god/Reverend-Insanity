@@ -155657,13 +155657,15 @@
     },
     {
       "id": "art-3fd4f320f3d52c51",
-      "title": "Purple-haired figure screaming amid energy",
+      "title": "Duke Long, roaring in battle",
       "originalFilename": "10zpiANiVjc_9G0keAbBI0ScuIHLp_hqC.jpg",
       "artist": "artist-295",
       "categories": [
         "fan-takes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long"
+      ],
       "format": "illustration",
       "volume": "volume-5",
       "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
@@ -155682,7 +155684,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
-      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+      "classificationEvidence": "User identification: the screaming purple-haired figure is Duke Long. The title and subject use that identification; original creator remains uncredited."
     },
     {
       "id": "art-a133aa8d5fc177f7",
@@ -155866,13 +155868,16 @@
     },
     {
       "id": "art-d237806974bd34e9",
-      "title": "Dragon-like figure in a violet energy spiral",
+      "title": "Duke Long vs Purple Mountain True Monarch",
       "originalFilename": "1HhHrCBBisskHhXPjtZ1HOgDi7FFGqSP1.jpg",
       "artist": "artist-295",
       "categories": [
         "fan-takes"
       ],
-      "subjects": [],
+      "subjects": [
+        "Duke Long",
+        "Purple Mountain True Monarch"
+      ],
       "format": "illustration",
       "volume": "volume-5",
       "placementEvidence": "Google Drive source folder: 5-المجلد الخامس (Volume 5)",
@@ -155891,7 +155896,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
-      "classificationEvidence": "Title describes visible composition; individual subjects are left unassigned except where established by the source context. Source folder identifies this as Volume 5 material. Bilibili branding/subtitles were removed from the six reviewed video captures by inpainting and, where needed, trimming the bottom caption strip."
+      "classificationEvidence": "User identification: this is the special two-purple-figure scene of Duke Long vs Purple Mountain True Monarch. Original creator remains uncredited."
     },
     {
       "id": "art-b9ea1e648f9f1633",
