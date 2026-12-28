@@ -150,7 +150,10 @@ def build():
         # file has not changed keeps its signature and the rebuild stays cheap.
         if (known and known.get('v') == VERSION and known.get('image') == entry['image']
                 and known.get('mtime') == source.stat().st_mtime_ns):
-            records.append(known)
+            # Titles and artist labels are editorial metadata, not fingerprint
+            # inputs. Keep the expensive hashes, but refresh their display fields
+            # so a catalogue rename cannot leave reports showing stale labels.
+            records.append({**known, 'artist': entry['artist'], 'title': entry['title']})
             reused += 1
             continue
         try:
