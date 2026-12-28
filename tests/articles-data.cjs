@@ -127,7 +127,12 @@ assert.equal(ordered.findIndex(n=>n.slug==='articles-using-the-encyclopaedia')>2
 assert.match(ordered[0].title,/December 15, 2022/,'the Ten-Year Q&A title includes its source date');
 assert.equal(ordered.some(n=>n.featured!=null),false,'archive sorting is not overridden by legacy pinned posts');
 assert.equal(all.find(n=>n.slug==='articles-march-2020-qa-full-transcript').sourceHasImages,true,'the March 10 source post is known to carry an image');
-assert.equal(all.find(n=>n.slug==='articles-ren-zu-last-two-children').sourceHasImages,true,'the Ren Zu answer comes from the same image-bearing source post');
+const renZuChildren=all.find(n=>n.slug==='articles-ren-zu-last-two-children');
+assert.equal(renZuChildren.sourceHasImages,true,'the Ren Zu answer comes from the same image-bearing source post');
+assert(renZuChildren.dek.includes('planned English glosses for their first appearance'));
+const renZuBody=renZuChildren.body.join('');
+for(const gloss of ['Wild Yang of the Great Sun','Desolate Yin of the Ancient Moon','Ice Soul of the Northern Dark Sea','Samsara of the Boundless Forest','Thunder Marsh of Blazing Radiance','Wondrous Splendour of Myriad Gold','True Warrior of Great Strength','Carefree Heart of Wisdom','Primal Centre of the Deep Earth','Great Derivation of the Cosmos'])assert(renZuBody.includes(gloss),'planned Ren Zu first-appearance gloss: '+gloss);
+assert(renZuBody.includes('English glosses in this table are the forms we plan to use')&&renZuBody.includes('not a claim that these exact English forms appear in the WebNovel version'));
 const tenYear=all.find(n=>n.slug==='articles-the-ten-year-author-qa'),tenYearHTML=tenYear.body.join('');
 assert.equal((tenYearHTML.match(/<h4>Question \d+<\/h4>/g)||[]).length,67,'the anniversary article uses the supplied 67-question transcript');
 assert.match(tenYearHTML,/Dardex as translator, Deus as editor, and Chibi as proofreader/,'the source translation credits are retained');

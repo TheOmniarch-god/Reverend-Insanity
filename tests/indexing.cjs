@@ -67,6 +67,10 @@ assert(nameEssay.querySelector('#wiki-article').textContent.includes('medical an
 assert(nameEssay.querySelector('meta[property=\"og:image\"]').content.includes('/assets/share/article-articles-gu-zhen-ren-name.jpg?v='));
 assert(fs.existsSync('dist/assets/share/article-articles-gu-zhen-ren-name.jpg'));
 assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/articles-gu-zhen-ren-name/'));
+const renZuChildrenPost=doc('wiki/articles-ren-zu-last-two-children/index.html');
+const renZuChildrenText=renZuChildrenPost.querySelector('#wiki-article').textContent;
+for(const gloss of ['Wild Yang of the Great Sun','Desolate Yin of the Ancient Moon','Ice Soul of the Northern Dark Sea','Samsara of the Boundless Forest','Thunder Marsh of Blazing Radiance','Wondrous Splendour of Myriad Gold','True Warrior of Great Strength','Carefree Heart of Wisdom','Primal Centre of the Deep Earth','Great Derivation of the Cosmos'])assert(renZuChildrenText.includes(gloss),'rendered Ren Zu post shows planned first-appearance gloss '+gloss);
+assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/gallery-ai/'),'retired AI gallery category is absent from sitemap');
 const revolutionPost=doc('wiki/articles-why-revolution/index.html');
 assert.equal(revolutionPost.querySelector('link[rel="canonical"]').href,'https://reverendinsanity.com.ng/wiki/articles-why-revolution/');
 assert.equal(revolutionPost.querySelector('meta[property="og:title"]').content,'Why “Revolution”? The Translation of 转 in Reverend Insanity');
@@ -118,6 +122,29 @@ assert.equal(nearDuplicate.querySelector('meta[property="og:url"]').content,dupl
 const aliasDuplicate=doc('wiki/images-file-art-618b21bc5527a893/index.html');
 assert(aliasDuplicate.querySelector('meta[http-equiv="refresh"]').content.includes('/wiki/gallery-file-art-e75556185314bd32/'));
 const sitemapText=fs.readFileSync('dist/sitemap.xml','utf8');
+assert(sitemapText.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'),'sitemap declares the Google Images extension');
+const galleryContext={window:{OMNIARCH_ARTICLES:{}}};
+require('node:vm').runInNewContext(fs.readFileSync('js/gallery-data.js','utf8'),galleryContext);
+const expectedImageFiles=galleryContext.window.GZR_GALLERY.files.filter(file=>!file.mature&&file.method!=='collection-labelled AI'&&file.image&&file.id!=='art-618b21bc5527a893');
+const sitemapXml=new JSDOM(sitemapText,{contentType:'text/xml'}).window.document;
+assert.equal(sitemapXml.getElementsByTagName('parsererror').length,0,'image sitemap is valid XML');
+const sitemapNs='http://www.sitemaps.org/schemas/sitemap/0.9',imageNs='http://www.google.com/schemas/sitemap-image/1.1';
+const sitemapUrls=Array.from(sitemapXml.getElementsByTagNameNS(sitemapNs,'url'));
+const imageEntries=sitemapUrls.filter(url=>url.getElementsByTagNameNS(imageNs,'image').length);
+assert.equal(imageEntries.length,expectedImageFiles.length,'every safe canonical gallery image has one image-sitemap entry');
+const imageEntriesByPath=new Map(imageEntries.map(url=>[url.getElementsByTagNameNS(sitemapNs,'loc')[0].textContent,url]));
+for(const file of expectedImageFiles){
+  const pageUrl='https://reverendinsanity.com.ng/wiki/gallery-file-'+file.id+'/';
+  const entry=imageEntriesByPath.get(pageUrl);
+  assert(entry,'gallery page is listed with its image: '+file.id);
+  const image=entry.getElementsByTagNameNS(imageNs,'image')[0];
+  assert.equal(image.getElementsByTagNameNS(imageNs,'loc')[0].textContent,'https://reverendinsanity.com.ng'+file.image,file.id+' has a direct, crawlable image URL');
+  assert.equal(image.getElementsByTagNameNS(imageNs,'title')[0].textContent,file.title,file.id+' uses its character/scene title');
+}
+for(const file of galleryContext.window.GZR_GALLERY.files.filter(file=>file.mature||file.method==='collection-labelled AI')){
+  assert(!sitemapText.includes('<image:loc>https://reverendinsanity.com.ng'+file.image+'</image:loc>'),file.id+' is omitted from direct image discovery');
+}
+assert(fs.readFileSync('dist/robots.txt','utf8').includes('Sitemap: https://reverendinsanity.com.ng/sitemap.xml'));
 assert(sitemapText.includes('<loc>'+duplicateCanonical+'</loc>'));
 assert(!sitemapText.includes('<loc>https://reverendinsanity.com.ng/wiki/gallery-file-art-618b21bc5527a893/</loc>'));
 const noisyHashTitle=doc('wiki/gallery-file-art-1fb7ce3b2dc99e0d/index.html');

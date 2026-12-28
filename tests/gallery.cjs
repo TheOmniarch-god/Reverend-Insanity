@@ -63,7 +63,8 @@ assert(w.document.querySelector('.collection-heading a[href="/wiki/gallery-artis
 const treeGroups=w.document.querySelectorAll('.collection-tree-group');
 assert.equal(treeGroups.length,8);
 const treeHrefs=Array.from(w.document.querySelectorAll('.collection-tree-group a')).map(a=>a.getAttribute('href'));
-for(const slug of ['gallery-characters','gallery-gu','gallery-gu-houses','gallery-ranks','gallery-cultivation','gallery-objects','gallery-locations','gallery-factions','gallery-maps','gallery-legends','gallery-scenes','gallery-beasts','gallery-fan-takes','gallery-volumes','gallery-others','gallery-ai','gallery-recent','gallery-mature'])assert(treeHrefs.includes('/wiki/'+slug+'/'),'tree link for '+slug);
+for(const slug of ['gallery-characters','gallery-gu','gallery-gu-houses','gallery-ranks','gallery-cultivation','gallery-objects','gallery-locations','gallery-factions','gallery-maps','gallery-legends','gallery-scenes','gallery-beasts','gallery-fan-takes','gallery-volumes','gallery-others','gallery-recent','gallery-mature'])assert(treeHrefs.includes('/wiki/'+slug+'/'),'tree link for '+slug);
+assert(!treeHrefs.includes('/wiki/gallery-ai/')&&!w.GZR_GALLERY.categories.some(c=>c.id==='ai'),'AI artwork has no gallery section or category');
 assert.equal(treeGroups[0].querySelector('h4').textContent,'Browse by volume','volumes are the first category');
 assert.equal(treeGroups[0].querySelectorAll('a').length,1,'one link to the volume hub');
 assert.equal(treeGroups[0].querySelector('a').getAttribute('href'),'/wiki/gallery-volumes/');
@@ -108,7 +109,7 @@ render('gallery-artist-112');assert.equal(w.document.querySelectorAll('.collecti
 render('gallery-file-art-a23818c020be2214');assert.equal($('.collection-detail h3').textContent,'Main Casts');assert(/ensemble of Reverend Insanity characters/.test($('.collection-detail').textContent));assert(/View earlier Drive version/.test($('.collection-detail').textContent));
 render('gallery-file-qin-bai-sheng');assert($('.collection-original img'),'large-source image detail renders');
 render('gallery-file-reverse-flow-river-sequence-1');assert(!$('#collection-body').textContent.includes('Death'), 'spoiler-bearing source filename hidden in detail');assert(/original filename is kept in the private catalogue/.test($('#collection-body').textContent));
-render('gallery-ai');assert.equal(w.document.querySelectorAll('.collection-card').length,52);
+assert(!fs.readFileSync('js/gallery.js','utf8').includes('gallery-ai'),'the retired AI category is not implemented in gallery code');
 render('gallery-artist-139');assert.equal(w.document.querySelectorAll('.collection-card').length,51);
 render('gallery-artist-099');assert.equal(w.document.querySelectorAll('.collection-card').length,415);
 const wikipediaTitles=['Demonic Nature Never Changes','The Demonic Youth Leaves the Mountain','The Demon Plunges the World into Chaos','The Demon Lord Roams Unfettered','The Demon King Reigns Supreme','The Demon Venerable Lives Eternal'];

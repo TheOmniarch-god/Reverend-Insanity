@@ -81,12 +81,12 @@ PENDING_SUBJECT_REVIEW = {
 # building, so a gu-houses file may carry a location subject, and a legend can
 # name a real place. Treat a mismatch as advisory, never as a failure.
 SUBJECT_KIND_CATEGORIES = {
-    'characters': {'characters', 'scenes', 'fan-takes', 'others', 'ai'},
-    'gu': {'gu', 'scenes', 'objects', 'fan-takes', 'others', 'ai'},
-    'beasts': {'beasts', 'scenes', 'fan-takes', 'others', 'ai'},
-    'gu-houses': {'gu-houses', 'objects', 'locations', 'others', 'ai'},
-    'locations': {'locations', 'scenes', 'maps', 'gu-houses', 'objects', 'others', 'ai'},
-    'legends': {'legends', 'scenes', 'fan-takes', 'locations', 'others', 'ai'},
+    'characters': {'characters', 'scenes', 'fan-takes', 'others'},
+    'gu': {'gu', 'scenes', 'objects', 'fan-takes', 'others'},
+    'beasts': {'beasts', 'scenes', 'fan-takes', 'others'},
+    'gu-houses': {'gu-houses', 'objects', 'locations', 'others'},
+    'locations': {'locations', 'scenes', 'maps', 'gu-houses', 'objects', 'others'},
+    'legends': {'legends', 'scenes', 'fan-takes', 'locations', 'others'},
 }
 
 REQUIRED_FIELDS = ['id', 'title', 'artist', 'categories', 'subjects', 'sourceId',

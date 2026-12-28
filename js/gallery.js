@@ -120,7 +120,6 @@
         '<p>'+e(cardByline(f))+'</p><small>'+f.dimensions.join(' × ')+'</small>'+
         (f.creatorCredit?'<small>Credit on the artwork</small>':'')+
         (unverifiedArtist(artist(f.artist))?'<small class="collection-unverified-badge">Artist unconfirmed</small>':'')+
-        (f.method==='collection-labelled AI'?'<small>AI-labelled</small>':'')+
         (held?'<small>NSFW · mature content</small>':'')+
         (/^gallery-volume-[1-6]$/.test(current)?'<small>'+(f.volume===current.slice(8)?'Volume in collection filename':'Related subject · scene unverified')+'</small>':'')+
         '</div></a></article>';
@@ -315,7 +314,6 @@
       {title:'Adaptations & fan takes',id:'gallery-fan-takes',children:[{id:'gallery-fan-takes',title:'Fan reinterpretations',n:catN('fan-takes')}]},
       {title:'Other collections',children:[
         {id:'gallery-others',title:'Others',n:catN('others')},
-        {id:'gallery-ai',title:'AI-labelled artwork',n:catN('ai')},
         {id:'gallery-recent',title:'All imported artwork',n:visible(D.files).length},
         {id:'gallery-mature',title:'NSFW artwork',n:D.files.filter(mature).length}
       ]}
@@ -382,7 +380,7 @@
     }else if(D.eventCollections.some(function(c){return 'gallery-'+c.id===sl;})){
       var event=D.eventCollections.find(function(c){return 'gallery-'+c.id===sl;});files=files.filter(function(f){return event.files.includes(f.id);});intro='<p>'+e(event.description)+'</p>';
     }else if(sl.startsWith('gallery-subject-')){files=files.filter(function(f){return f.subjects.some(function(s){return 'gallery-subject-'+slug(s)===sl;});});
-    }else if(sl==='gallery-recent'){files=D.files.slice();}else{var cat=D.categories.find(function(c){return 'gallery-'+c.id===sl;});if(cat){files=files.filter(function(f){return f.categories.includes(cat.id);});intro='<p>'+e(cat.description)+'.</p>'+(cat.id==='ai'?'<p class="collection-note">“AI” is a label supplied by the collection folder, not an independent judgement of the image. These files also appear under their depicted subjects.</p>':'')+(files.length===0?emptyBackground(cat.id):'');}}
+    }else if(sl==='gallery-recent'){files=D.files.slice();}else{var cat=D.categories.find(function(c){return 'gallery-'+c.id===sl;});if(cat){files=files.filter(function(f){return f.categories.includes(cat.id);});intro='<p>'+e(cat.description)+'.</p>'+(files.length===0?emptyBackground(cat.id):'');}}
     var isArtist=sl.startsWith('gallery-artist-');
     // Every file listing on the site -- Recent uploads, artist pages,
     // category, subject, volume and event-collection views alike -- reads

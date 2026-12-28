@@ -766,14 +766,33 @@ const priority = slug => slug === 'reverend-insanity' ? '1.0'
   : /^(chapter|volume)-/.test(slug) ? '0.7'
   : /^gallery/.test(slug) ? '0.5' : '0.8';
 const readerUrls = ['/reader/', '/reader/preface/', ...context.window.READER_DATA.chapters.map(chapter => '/reader/chapter-' + chapter.number + '/')];
+const publicImagePages = new Map();
+for (const file of context.window.GZR_GALLERY.files) {
+  const slug = 'gallery-file-' + file.id;
+  // Mature and collection-AI-labelled artwork stays out of Google Images,
+  // and alternate source records that canonicalize to the same artwork must
+  // not create duplicate entries.
+  if (!file.mature && file.method !== 'collection-labelled AI' && file.image && written.has(slug) && canonicalPageSlug(slug) === slug &&
+      fs.existsSync(path.join(out, file.image.replace(/^\//, '')))) {
+    publicImagePages.set(slug, file);
+  }
+}
+const imageXml = file => {
+  const caption = [file.title, ...(file.subjects || [])].filter(Boolean).join(' · ');
+  return '<image:image><image:loc>' + SITE + esc(file.image) + '</image:loc>' +
+    '<image:title>' + esc(file.title) + '</image:title>' +
+    (caption ? '<image:caption>' + esc(caption) + '</image:caption>' : '') +
+    '</image:image>';
+};
 const urls = [...written].sort().map(slug =>
   '  <url><loc>' + SITE + '/wiki/' + slug + '/</loc>' +
-  '<priority>' + priority(slug) + '</priority></url>').join('\n');
+  '<priority>' + priority(slug) + '</priority>' +
+  (publicImagePages.has(slug) ? imageXml(publicImagePages.get(slug)) : '') + '</url>').join('\n');
 fs.writeFileSync(path.join(out, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
   '  <url><loc>' + SITE + '/</loc><priority>1.0</priority></url>\n' +
   urls + '\n' + readerUrls.map(route => '  <url><loc>' + SITE + route + '</loc></url>').join('\n') + '\n</urlset>\n');
 console.log(`Exported ${Object.keys(articles).length} article routes (${generated} shells) and ${aliases} legacy Gallery redirects to dist/`);
-console.log(`Each route carries its own title, description and canonical; sitemap lists ${written.size + readerUrls.length + 1} URLs.`);
+console.log(`Each route carries its own title, description and canonical; sitemap lists ${written.size + readerUrls.length + 1} URLs and ${publicImagePages.size} safe image entries.`);
 console.log(`${pendingPages.length} artist pages state that their collection is still queued, not empty.`);
