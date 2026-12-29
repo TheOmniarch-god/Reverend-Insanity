@@ -1176,18 +1176,21 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
     var top=e.target.closest('[data-top]');if(top){e.preventDefault();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
   });
 
-  var BASE_TITLE='Gu Zhen Ren Encyclopaedia | Reverend Insanity';
+  var BASE_TITLE='Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia';
+  var PAGE_TITLE_SUFFIX=' | Reverend Insanity Wiki';
   function setPageMeta(slug){
     var letter=/^atoz\/([A-Z])$/.exec(slug);
     var a=A[slug] || (letter ? {t:'Articles beginning with '+letter[1], b:['Browse Gu Zhen Ren Encyclopaedia articles beginning with '+letter[1]+', covering Reverend Insanity and its community.']} : null); if(!a) return;
-    var t=displayTitle(slug,a.t||slug)+(a.index==='art-library' && slug.indexOf('gallery-file-')!==0?' · Gallery':'')+' | Gu Zhen Ren Encyclopaedia | Reverend Insanity';
+    var pageName=displayTitle(slug,a.t||slug)+(a.index==='art-library' && slug.indexOf('gallery-file-')!==0?' · Gallery':'');
+    var t=pageName+PAGE_TITLE_SUFFIX;
     document.title=t;
+    var shareTitle=a.news&&a.news.title?a.news.title:t;
     var metaText=a.index==='author-writing'?a.t+': an author writing attributed to Gu Zhen Ren, with Chinese text and English translation.':((a.b&&a.b[0])||a.t||'');
     var d=metaText?String(metaText).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g,'$1').replace(/\s+/g,' ').trim():'';if(d.length>155){var end=d.lastIndexOf('. ',155),cut=d.lastIndexOf(' ',152);d=end>=70?d.slice(0,end+1):d.slice(0,cut>0?cut:152).trimEnd()+'…';}
     var m=document.querySelector('meta[name="description"]'); if(m&&d) m.setAttribute('content',d);
-    var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',t);
+    var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',shareTitle);
     var ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc&&d)ogDesc.setAttribute('content',d);
-    var twitterTitle=document.querySelector('meta[name="twitter:title"]');if(twitterTitle)twitterTitle.setAttribute('content',t);
+    var twitterTitle=document.querySelector('meta[name="twitter:title"]');if(twitterTitle)twitterTitle.setAttribute('content',shareTitle);
     var twitterDesc=document.querySelector('meta[name="twitter:description"]');if(twitterDesc&&d)twitterDesc.setAttribute('content',d);
     var ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.setAttribute('content','https://reverendinsanity.com.ng/wiki/'+slug+'/');
     var c=document.querySelector('link[rel="canonical"]');

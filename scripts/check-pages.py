@@ -76,6 +76,11 @@ for page in root.rglob('*.html'):
     canon = CANON.search(text)
     assert title, f'page has no title: {page}'
     title = title.group(1)
+    if page == root / 'index.html':
+        assert title == 'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia', f'unexpected homepage title: {title}'
+    is_wiki_route = (root / 'wiki') in page.parents
+    if is_wiki_route and not is_redirect:
+        assert title.endswith(' | Reverend Insanity Wiki'), f'wiki page has outdated SEO title: {page} ({title})'
     if not is_redirect:
         assert canon, f'page has no canonical: {page}'
         canonicals[canon.group(1)] = canonicals.get(canon.group(1), 0) + 1
@@ -90,7 +95,7 @@ expected_canonical_duplicates = {
 dupes = {url: n for url, n in canonicals.items() if n > 1}
 unexpected_dupes = {url: n for url, n in dupes.items() if expected_canonical_duplicates.get(url) != n}
 assert not unexpected_dupes, f'unexpected duplicate canonical addresses: {list(unexpected_dupes)[:3]}'
-bare = 'Gu Zhen Ren Encyclopaedia | Reverend Insanity'
+bare = 'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia'
 assert bare not in titles, 'a wiki page still shows the site title instead of its own'
 # Two pages may legitimately carry the same title when they describe the same
 # subject: the prose article and the artwork gallery for it, or the two names
