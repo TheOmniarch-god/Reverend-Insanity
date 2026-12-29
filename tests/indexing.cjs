@@ -3,6 +3,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
 function doc(path){return new JSDOM(fs.readFileSync('dist/'+path,'utf8')).window.document;}
 const home=doc('index.html');
+assert.equal(home.querySelector('title').textContent,'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia');
 assert.equal(home.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');
 const work=doc('wiki/reverend-insanity/index.html');
 assert(work.querySelector('#wiki-article').textContent.includes('Man is the spirit of all things; Gu are the true essence of heaven and earth.'),'work article matches the Reader translation of the opening creed');
@@ -10,19 +11,21 @@ assert(!work.querySelector('#wiki-article').textContent.includes('Humans are the
 assert(!home.querySelector('meta[name=description]').content.includes('Omniarch Translation'));
 assert(home.querySelector('link[rel=icon][sizes="96x96"]'));
 const fangYuan=doc('wiki/fang-yuan/index.html');
+assert.equal(fangYuan.querySelector('title').textContent,'Gu Yue Fang Yuan | Reverend Insanity Wiki');
 assert(fangYuan.querySelector('#wiki-article .lead p').textContent.includes('aims to reach Third Revolution'),'static character lead identifies Fang Yuan and his goal');
 assert.deepEqual(Array.from(fangYuan.querySelectorAll('#wiki-article > section > h2'),heading=>heading.textContent),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 15','Appearance','See also'],'static page keeps the subject-led arrangement and bounded recap');
 assert(fangYuan.querySelector('#wiki-article section h2')?.parentElement.textContent.includes('cold manner'));
 const fangZheng=doc('wiki/fang-zheng/index.html');
 assert.deepEqual(Array.from(fangZheng.querySelectorAll('#wiki-article > section > h2'),heading=>heading.textContent),['Relationships and development','Aptitude and cultivation','See also'],'another character entry uses its own compact topic arrangement');
 const authorsArchive=doc('wiki/authors-archive/index.html');
-assert(authorsArchive.querySelector('title').textContent.includes('Gu Zhen Ren Encyclopaedia'));
-assert(authorsArchive.querySelector('meta[property="og:title"]').content.includes('Gu Zhen Ren Encyclopaedia'));
+assert(authorsArchive.querySelector('title').textContent.endsWith('| Reverend Insanity Wiki'));
+assert(authorsArchive.querySelector('meta[property="og:title"]').content.endsWith('| Reverend Insanity Wiki'));
 assert.match(authorsArchive.querySelector('meta[name="description"]').content,/source-aware archive/i);
 assert(authorsArchive.querySelector('#home-template').content.querySelector('#main-view[data-nosnippet]'));
 assert(authorsArchive.querySelector('.footer-intro[data-nosnippet]'));
 assert(doc('chooser.html').querySelector('title').textContent.includes('Encyclopaedia'));
 const liquor=doc('wiki/liquor-worm/index.html');
+assert.equal(liquor.querySelector('title').textContent,'Liquor Worm | Reverend Insanity Wiki');
 assert.equal(liquor.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/wiki/liquor-worm/');
 assert(liquor.querySelector('#home-template'));
 assert(!liquor.querySelector('#main-view')); // home exists only inside inert template
@@ -170,11 +173,12 @@ const w=dom.window;w.matchMedia=()=>({matches:false,addListener(){},removeListen
 let sharedPage=null;Object.defineProperty(w.navigator,'share',{value:payload=>{sharedPage=payload;return Promise.resolve();}});
 for(const m of raw.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) if(!/src=/.test(m[1])&&!/application\/ld\+json/.test(m[1])&&/\S/.test(m[2]))w.eval(m[2]);
 for(const f of ['js/pending-queue.js','js/gallery-identity.js','js/gallery-data.js','js/gallery.js','js/news-data.js','js/app.js'])w.eval(fs.readFileSync(f,'utf8'));
+assert.equal(w.document.title,'Liquor Worm | Reverend Insanity Wiki','client navigation uses the same SEO title format');
 const pageShare=w.document.querySelector('#page-tools a[data-act="share"]');
 pageShare.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true}));
 assert.equal(sharedPage.url,'https://example.test/wiki/liquor-worm/','wiki Share uses native sharing with the active page URL');
 assert.equal(sharedPage.title,w.document.title);
 assert(w.document.querySelector('#main-view').hidden);assert(w.document.querySelector('#wiki-article').textContent.includes('Flower-Wine Monk'));
 w.history.pushState({},'','/mainpage/');w.dispatchEvent(new w.Event('route'));assert(!w.document.querySelector('#main-view').hidden);
-assert.equal(w.document.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');assert.equal(w.document.querySelector('meta[property="og:title"]').content,'Gu Zhen Ren Encyclopaedia | Reverend Insanity');assert(w.document.querySelector('meta[name=description]').content.includes('Reverend Insanity wiki'));dom.window.close();
+assert.equal(w.document.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');assert.equal(w.document.title,'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia');assert.equal(w.document.querySelector('meta[property="og:title"]').content,'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia');assert(w.document.querySelector('meta[name=description]').content.includes('Reverend Insanity wiki'));dom.window.close();
 console.log('PASS: crawlable route content, correct home metadata, Gu icon, artwork cards and interactive navigation');

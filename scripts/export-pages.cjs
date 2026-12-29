@@ -39,7 +39,7 @@ const renderers = context.window.EXPORT_RENDERERS;
 const articles = context.window.OMNIARCH_ARTICLES;
 if (!articles || !Object.keys(articles).length) throw new Error('No article routes found');
 const SITE = 'https://reverendinsanity.com.ng';
-const BASE_TITLE = 'Gu Zhen Ren Encyclopaedia | Reverend Insanity';
+const PAGE_TITLE_SUFFIX = ' | Reverend Insanity Wiki';
 const fileVersion = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12);
 function jpegDimensions(file) {
   const data = fs.readFileSync(file);
@@ -201,7 +201,8 @@ const canonicalPageAliases = new Map([
 function canonicalPageSlug(slug) { return canonicalPageAliases.get(slug) || slug; }
 function metaShell(slug, override, ogImage) {
   const a = articles[slug] || {};
-  const title = esc(cleanMetaText(override ? override.t + ' | ' + BASE_TITLE : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug) + (a.index === 'art-library' && !slug.startsWith('gallery-file-') ? ' · Gallery' : '')) + ' | ' + BASE_TITLE));
+  const pageName = override ? override.t : (slug === 'reverend-insanity' ? '《Gu Zhen Ren》' : (a.t || slug) + (a.index === 'art-library' && !slug.startsWith('gallery-file-') ? ' · Gallery' : ''));
+  const title = esc(cleanMetaText(pageName + PAGE_TITLE_SUFFIX));
   const shareTitle = a.news ? esc(cleanMetaText(a.news.title)) : title;
   const desc = esc(searchDescription((override && override.d) || (a.news && (a.news.dek || a.news.excerpt)) || (a.index === 'author-writing' ? a.t + ': an author writing attributed to Gu Zhen Ren, with Chinese text and English translation.' : privateUtility(slug) ? a.t + ' on the Gu Zhen Ren Encyclopaedia.' : (a.b && a.b[0])) || (a.t || slug)));
   const url = SITE + '/wiki/' + canonicalPageSlug(override ? override.slug : slug) + '/';
