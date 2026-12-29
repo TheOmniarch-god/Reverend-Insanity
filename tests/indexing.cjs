@@ -4,6 +4,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require
 function doc(path){return new JSDOM(fs.readFileSync('dist/'+path,'utf8')).window.document;}
 const home=doc('index.html');
 assert.equal(home.querySelector('title').textContent,'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia');
+assert.equal(home.querySelector('meta[name="description"]').content,'Reverend Insanity Wiki covering characters, Gu, cultivation, story guides, chapters and worldbuilding. Independent fan project by The Omniarch.');
+assert.equal(home.querySelector('meta[property="og:description"]').content,home.querySelector('meta[name="description"]').content);
 assert.equal(home.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');
 const work=doc('wiki/reverend-insanity/index.html');
 assert(work.querySelector('#wiki-article').textContent.includes('Man is the spirit of all things; Gu are the true essence of heaven and earth.'),'work article matches the Reader translation of the opening creed');
@@ -180,5 +182,5 @@ assert.equal(sharedPage.url,'https://example.test/wiki/liquor-worm/','wiki Share
 assert.equal(sharedPage.title,w.document.title);
 assert(w.document.querySelector('#main-view').hidden);assert(w.document.querySelector('#wiki-article').textContent.includes('Flower-Wine Monk'));
 w.history.pushState({},'','/mainpage/');w.dispatchEvent(new w.Event('route'));assert(!w.document.querySelector('#main-view').hidden);
-assert.equal(w.document.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');assert.equal(w.document.title,'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia');assert.equal(w.document.querySelector('meta[property="og:title"]').content,'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia');assert(w.document.querySelector('meta[name=description]').content.includes('Reverend Insanity wiki'));dom.window.close();
+assert.equal(w.document.querySelector('link[rel=canonical]').href,'https://reverendinsanity.com.ng/');assert.equal(w.document.title,'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia');assert.equal(w.document.querySelector('meta[property="og:title"]').content,'Reverend Insanity Wiki | Gu Zhen Ren Encyclopaedia');assert.equal(w.document.querySelector('meta[name=description]').content,'Reverend Insanity Wiki covering characters, Gu, cultivation, story guides, chapters and worldbuilding. Independent fan project by The Omniarch.');dom.window.close();
 console.log('PASS: crawlable route content, correct home metadata, Gu icon, artwork cards and interactive navigation');
