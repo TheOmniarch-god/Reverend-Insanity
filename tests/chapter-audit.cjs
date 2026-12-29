@@ -15,6 +15,13 @@ for(const id of fresh){assert(A[id],id);assert(A[id].cat.length,id+' category');
 for(const [id,a] of Object.entries(A)){if(!a.sections)continue;assert(a.sections.every(s=>s.title&&s.paragraphs.every(p=>/Ch\. \d+/.test(p))),id+' section citations');}
 assert(A['spring-autumn-cicada'].sections[0].paragraphs.join(' ').includes('speculates'));
 assert.equal(A['granny-shen'].t,'Matron Shen');
+assert.equal(A['qing-mao-mountain'].t,'Green Thatch Mountain');
+assert(A['qing-mao-mountain'].aliases.includes('Qing Mao Mountain'),'the former English rendering remains a searchable cross-reference');
+assert(!JSON.stringify(A['qing-mao-mountain']).includes('青茅山'),'no unverified Chinese spelling or Pinyin is introduced');
+assert.equal(A['flower-wine-monk-treasure'].t,'Flower-Wine Monk’s inheritance');
+assert(A['flower-wine-monk'].sections[0].paragraphs.join(' ').includes('trove'),'the recap uses the current trove terminology');
+assert.equal(A['chapter-7'].t,'Chapter 7: Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Trove Behind');
+assert(!JSON.stringify([A['flower-wine-monk-treasure'],A['flower-wine-monk'],A['liquor-worm'],A['hidden-inheritances']]).toLowerCase().includes('relics'),'encyclopedia prose uses the live translation terms, not the old relics wording');
 assert.deepEqual(Array.from(A['fang-yuan'].sections,section=>section.title),['Personality','Cultivation and Gu','Knowledge and memory','Relationships','History through Chapter 15','Appearance'],'Fang Yuan is organized as a character entry followed by a bounded recap');
 assert.deepEqual(Array.from(A['fang-zheng'].sections,section=>section.title),['Relationships and development','Aptitude and cultivation'],'Fang Zheng gets only the topics supported by his entry, not Fang Yuan’s outline');
 assert(!A['fang-yuan'].ib.some(row=>row[0]==='Rank'),'omit a rank not established in the reviewed chapters');
@@ -37,7 +44,7 @@ assert(A['primeval-stones'].sections[0].paragraphs.some(p=>p.includes('3,000 pri
 assert(A['primeval-stones'].sections[0].paragraphs.some(p=>p.includes('only two stones left')),'primeval stones article records Fang Yuan’s Chapter 13 shortage');
 assert(A['mountain-waterfall'].b[0].includes('eighty square metres')&&A['mountain-waterfall'].b[0].includes('red glow'),'waterfall location article records the hidden chamber’s scale and unknown light');
 assert(A['gu-yue-clan'].sections[0].paragraphs[1].includes('conflicts with the Chapter 7 account'),'clan history marks the conflicting accounts');
-for(const [slug,label] of [['liquor-worm','Liquor Worm'],['flower-wine-monk','Flower-Wine Monk'],['qing-mao-mountain','Qing Mao Mountain'],['gu-yue-village','Gu Yue Village'],['fang-lineage-inheritance','the property left by his parents']]){
+for(const [slug,label] of [['liquor-worm','Liquor Worm'],['flower-wine-monk','Flower-Wine Monk'],['qing-mao-mountain','Green Thatch Mountain'],['gu-yue-village','Gu Yue Village'],['fang-lineage-inheritance','the property left by his parents']]){
  const a=w.document.querySelector('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"] , .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]');
  assert(a,slug+' inline link');assert.equal(a.textContent,label);assert.equal(w.document.querySelectorAll('.lead a.wiki-prose-link[href="/wiki/'+slug+'/"], .wiki-article-section a.wiki-prose-link[href="/wiki/'+slug+'/"]').length,1);
 }
@@ -66,7 +73,7 @@ assert(!JSON.stringify(A['gu-yue-aunt']).includes('the brothers’ parents'));
 
 
 assert(!w.document.querySelector('.wiki-article-section').textContent.includes('[['),'no markup leaked');
-assert(w.document.querySelector('#section-cultivation-and-gu').parentElement.textContent.includes('Qing Mao Mountain'));
+assert(w.document.querySelector('#section-cultivation-and-gu').parentElement.textContent.includes('Green Thatch Mountain'));
 assert(w.document.querySelector('#section-cultivation-and-gu').parentElement.textContent.includes('forty-four percent'));
 assert(w.document.querySelector('#section-relationships').parentElement.textContent.includes('pulls Fang Zheng from the river'));
 
