@@ -34,6 +34,7 @@ assert(!library.document.querySelector('.cover-overline, .cover-caption'),'the c
 assert(library.document.querySelector('.book-name-note').textContent.includes('Reverend Insanity'),'the alternate English rendering appears only as a descriptive title note');
 assert(!library.document.querySelector('.book-introduction').textContent.includes('/ 01'), 'intro labels are not numbered as volumes');
 assert.equal(library.document.querySelector('.book-introduction h2').textContent,'Synopsis');
+assert(library.document.querySelector('.volume-feature-copy').textContent.includes('On Green Thatch Mountain'),'the Reader intro follows the updated live translation');
 const synopsis=library.document.querySelector('.book-synopsis');
 assert.deepEqual(Array.from(synopsis.children).slice(0,7).map(p=>p.textContent),[
   'Man is the spirit of all things; Gu are the true essence of heaven and earth.',
@@ -69,7 +70,7 @@ explicitLight.window.eval(data);explicitLight.window.eval(prefaceData);explicitL
 assert.equal(explicitLight.window.document.documentElement.dataset.readerTheme,'paper','an explicit reader theme choice overrides site dark mode');
 assert(library.document.querySelector('.book-introduction').textContent.includes('English translation by The Omniarch'),'translation credit is present');
 assert.equal(library.document.getElementById('chapter-layout').hidden,true,'chapter prose is not shown in the library');
-assert.equal(library.document.querySelectorAll('.library-chapter').length,15,'library lists all published chapters');
+assert.equal(library.document.querySelectorAll('.library-chapter').length,16,'library lists all imported chapters');
 assert.equal(library.document.querySelector('.library-chapter').getAttribute('href'),'/reader/chapter-1/');
 library.document.getElementById('show-guide').click();
 assert.equal(library.document.getElementById('library-guide').hidden,false);
@@ -110,9 +111,13 @@ const exact=open('chapter-1/#passage-9');
 assert.equal(exact.document.querySelector('#chapter-prose p#passage-9').classList.contains('linked-passage'),true,'direct passage links highlight the exact paragraph');
 assert.equal(exact.document.querySelector('#chapter-prose p#passage-1').id,'passage-1');
 const w=open('?chapter=1');
-assert.equal(w.READER_DATA.chapters.length,15);
+assert.equal(w.READER_DATA.chapters.length,16);
+assert.equal(w.READER_DATA.chapters[15].sourceRevision,'c28d51409005a400969b5d9de23e6cc5d95ce3d4','Chapter 16 records the live public source revision');
+assert.equal(w.READER_DATA.chapters[15].sourceBlob,'75d7f2c0ebda24cc710107e96c88fcd1e6207fee','Chapter 16 records the exact source file blob');
+assert.match(w.READER_DATA.chapters[0].paragraphs[21].html,/Green Thatch Mountain/,'Chapter 1 reflects the source title update');
+assert.equal(w.READER_DATA.chapters[6].title,'Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Trove Behind','Chapter 7 follows the revised source title');
 assert.equal(w.document.querySelector('.hero-caption'),null,'chapter headings do not add an invented tagline');
-for (let n=1;n<=15;n++){
+for (let n=1;n<=16;n++){
   const chapter=open('chapter-'+n+'/');
   assert.equal(chapter.document.getElementById('chapter-layout').hidden,false);
   assert.equal(chapter.document.getElementById('wiki-guide').getAttribute('href'),'/wiki/chapter-'+n+'/');
@@ -120,13 +125,13 @@ for (let n=1;n<=15;n++){
   assert.equal(chapter.document.getElementById('chapter-title').textContent,chapter.READER_DATA.chapters[n-1].title);
 }
 
-assert.deepEqual(Array.from(w.READER_DATA.chapters,c=>c.paragraphs.length),[53,36,28,30,31,51,56,46,76,30,40,54,42,40,41]);
+assert.deepEqual(Array.from(w.READER_DATA.chapters,c=>c.paragraphs.length),[53,36,28,30,31,51,56,46,76,30,40,54,42,40,41,32]);
 assert.equal(w.document.querySelectorAll('#chapter-prose p').length,53);
 assert(w.document.querySelector('#chapter-prose').textContent.startsWith('“Fang Yuan!'));
 assert(w.document.querySelector('#chapter-prose em'),'emphasis from the published text is preserved');
 assert.equal(w.document.getElementById('next-chapter').getAttribute('href'),'/reader/chapter-2/');
 assert.equal(w.document.getElementById('previous-chapter').getAttribute('href'),'/reader/preface/');
-assert.equal(w.document.querySelectorAll('#chapter-rail .chapter-link').length,16);
+assert.equal(w.document.querySelectorAll('#chapter-rail .chapter-link').length,17,'chapter rail includes the preface and all 16 chapters');
 w.document.getElementById('settings-toggle').click();
 assert.equal(w.document.getElementById('reader-settings').hidden,false);
 w.document.querySelector('[data-theme="night"]').click();
@@ -135,16 +140,20 @@ assert.equal(JSON.parse(w.localStorage.getItem('gzr-reading-room-settings')).the
 w.document.querySelector('[data-font="sans"]').click();assert.equal(w.document.documentElement.dataset.readerFont,'sans');
 w.document.getElementById('settings-reset').click();assert.equal(w.document.documentElement.dataset.readerTheme,'paper');
 w.document.getElementById('settings-close').click();assert(w.document.getElementById('reader-settings').hidden);
-const last=open('?chapter=15',{theme:'night',themeExplicit:true,font:'serif',size:24,width:60,leading:2});
+const chapter15=open('chapter-15/');
+assert.equal(chapter15.document.getElementById('next-chapter').getAttribute('href'),'/reader/chapter-16/','Chapter 15 now links forward to the newly imported chapter');
+const last=open('?chapter=16',{theme:'night',themeExplicit:true,font:'serif',size:24,width:60,leading:2});
 assert.equal(last.document.documentElement.dataset.readerTheme,'night');
+assert.equal(last.document.getElementById('chapter-title').textContent,'Pocketing It All');
+assert(last.document.querySelector('#chapter-prose').textContent.startsWith('“Move a muscle, and see what happens!”'));
 assert.equal(last.document.getElementById('next-chapter').getAttribute('aria-disabled'),'true');
-assert.equal(last.document.getElementById('previous-chapter').getAttribute('href'),'/reader/chapter-14/');
-assert.equal(last.document.getElementById('source-chapter').getAttribute('href'),'https://ri.theomniarch.com.ng/chapter-15');
-assert.equal(last.document.getElementById('reader-comments').dataset.wikiSlug,'chapter-15','Chapter 15 mounts its own discussion instead of inheriting another chapter’s thread');
-assert.equal(last.document.querySelector('.rail-label span').textContent,'01–15','the chapter rail range includes the latest published chapter');
+assert.equal(last.document.getElementById('previous-chapter').getAttribute('href'),'/reader/chapter-15/');
+assert.equal(last.document.getElementById('source-chapter').getAttribute('href'),'https://ri.theomniarch.com.ng/chapter-16');
+assert.equal(last.document.getElementById('reader-comments').dataset.wikiSlug,'chapter-16','Chapter 16 mounts its own discussion thread');
+assert.equal(last.document.querySelector('.rail-label span').textContent,'01–16','the chapter rail range includes Chapter 16');
 assert.equal(open('?chapter=5').document.getElementById('chapter-number').textContent,'05','old query links remain valid');
 assert.equal(open('?chapter=999').document.getElementById('chapter-number').textContent,'01');
-console.log('PASS: fifteen sourced chapters, navigation, reader settings and fallback');
+console.log('PASS: sixteen sourced chapters, navigation, reader settings and fallback');
 
 for(const n of [1,2,6,10]){const d=open('chapter-'+n+'/').document;assert.equal(d.getElementById('author-postscript').hidden,false);assert.equal(d.querySelector('#author-postscript a').getAttribute('href'),'/wiki/authors-archive/#chapter-'+n);assert(d.querySelector('#author-postscript').textContent.includes('Gu Zhen Ren'));const details=d.querySelector('#author-postscript details');assert(details&&!details.open);assert.match(details.querySelector('summary').textContent,/Show author’s postscript/);details.open=true;assert(details.open);}
 assert(open('chapter-2/').document.getElementById('author-postscript').textContent.includes('subscription verification'));
