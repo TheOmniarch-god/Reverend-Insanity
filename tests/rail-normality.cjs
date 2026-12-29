@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const html=fs.readFileSync('index.html','utf8');
+const css=fs.readFileSync('css/main.css','utf8');
+const rail=html.match(/<div class="rail">[\s\S]*?<button id="rail-profile"[^>]*>[\s\S]*?<\/button>\s*<\/div>/);
+assert(rail,'the toolbar is back to the standard rail markup');
+assert.match(rail[0],/id="rail-search"/,'search remains in the rail');
+assert.match(rail[0],/id="rail-menu"[^>]*aria-controls="drawer"/,'the menu button still opens the drawer');
+assert.match(rail[0],/id="rail-gear"/,'appearance settings remain in the rail');
+assert.match(rail[0],/id="rail-profile"/,'account controls remain in the rail');
+assert(!rail[0].includes('Merry Christmas'),'no seasonal greeting remains');
+assert(!html.includes('christmas-'),'no seasonal rail classes remain in the page');
+assert(!css.includes('christmas-'),'no seasonal rail styling remains in the stylesheet');
+assert.match(css,/\.rail\{position:fixed;top:0;left:0;bottom:0;width:56px/,'normal rail layout rules are intact');
+assert(html.includes('/css/main.css?v=rail-normal-24'),'the stylesheet URL is versioned to clear cached seasonal styling');
+console.log('PASS: the toolbar has its normal rail design and behavior');
