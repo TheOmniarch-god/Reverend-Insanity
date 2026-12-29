@@ -1252,7 +1252,7 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
       }
     }
     document.title=BASE_TITLE;
-    var homeMeta={'meta[name="description"]':'A Reverend Insanity wiki exploring Gu Zhen Ren’s novel: characters, Gu, cultivation, story guides and community. An encyclopaedia by The Omniarch.','meta[property="og:title"]':BASE_TITLE,'meta[property="og:description"]':'Explore Gu Zhen Ren’s Reverend Insanity: characters, Gu, cultivation, story guides and community in an encyclopaedia by The Omniarch.','meta[property="og:url"]':'https://reverendinsanity.com.ng/'};
+    var homeMeta={'meta[name="description"]':'Reverend Insanity Wiki covering characters, Gu, cultivation, story guides, chapters and worldbuilding. Independent fan project by The Omniarch.','meta[property="og:title"]':BASE_TITLE,'meta[property="og:description"]':'Reverend Insanity Wiki covering characters, Gu, cultivation, story guides, chapters and worldbuilding. Independent fan project by The Omniarch.','meta[property="og:url"]':'https://reverendinsanity.com.ng/'};
     Object.keys(homeMeta).forEach(function(selector){var meta=document.querySelector(selector);if(meta)meta.setAttribute('content',homeMeta[selector]);});
     var homeCanonical=document.querySelector('link[rel="canonical"]');if(homeCanonical)homeCanonical.setAttribute('href','https://reverendinsanity.com.ng/');
     document.getElementById('profile-panel').hidden=true; wikiView.classList.remove('is-account');

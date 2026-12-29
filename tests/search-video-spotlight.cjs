@@ -9,7 +9,7 @@ const feature=w.document.querySelector('.editorial-watch');
 assert(feature.textContent.includes('Zhongyu Editor Interview'));assert(feature.textContent.includes('FEATURED INTERVIEW'));assert(!feature.textContent.includes('LATEST EPISODE'));assert.equal(feature.querySelector('button').dataset.videoId,'kP0ifD2aARI');
 assert(w.document.querySelector('.donghua-track .donghua-card'),'other videos remain in the carousel');
 const allVideos=[...w.OMNIARCH_DONGHUA.videos,...w.OMNIARCH_DONGHUA.trending];const railLinks=[...w.document.querySelectorAll('.donghua-track .donghua-card')].map(a=>a.href);for(const v of allVideos) assert(railLinks.includes(v.url),'video section item appears in rolling shelf: '+v.id);assert.equal(railLinks.length,new Set(railLinks).size,'shelf has no duplicate cards');
-assert(w.document.querySelector('meta[name="description"]').content.includes('Reverend Insanity wiki'));
+assert(w.document.querySelector('meta[name="description"]').content.includes('Reverend Insanity Wiki covering characters, Gu, cultivation'));
 assert(w.document.querySelector('meta[property="og:image"]').content.endsWith('/assets/og-image-grand-design.jpg'));
 w.OMNIARCH_DONGHUA.trending.push({id:'abcdefghijk',title:'See more only',kind:'community'});
 let rotate;const interval=w.setInterval;w.setInterval=(fn,ms)=>{if(ms===30000)rotate=fn;return 1;};
