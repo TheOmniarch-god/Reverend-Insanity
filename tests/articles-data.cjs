@@ -129,10 +129,14 @@ assert.equal(ordered.some(n=>n.featured!=null),false,'archive sorting is not ove
 assert.equal(all.find(n=>n.slug==='articles-march-2020-qa-full-transcript').sourceHasImages,true,'the March 10 source post is known to carry an image');
 const renZuChildren=all.find(n=>n.slug==='articles-ren-zu-last-two-children');
 assert.equal(renZuChildren.sourceHasImages,true,'the Ren Zu answer comes from the same image-bearing source post');
-assert(renZuChildren.dek.includes('planned English glosses for their first appearance'));
+assert(renZuChildren.dek.includes('English translations we will use when the names first appear'));
 const renZuBody=renZuChildren.body.join('');
-for(const gloss of ['Wild Yang of the Great Sun','Desolate Yin of the Ancient Moon','Ice Soul of the Northern Dark Sea','Samsara of the Boundless Forest','Thunder Marsh of Blazing Radiance','Wondrous Splendour of Myriad Gold','True Warrior of Great Strength','Carefree Heart of Wisdom','Primal Centre of the Deep Earth','Great Derivation of the Cosmos'])assert(renZuBody.includes(gloss),'planned Ren Zu first-appearance gloss: '+gloss);
-assert(renZuBody.includes('English glosses in this table are the forms we plan to use')&&renZuBody.includes('not a claim that these exact English forms appear in the WebNovel version'));
+for(const translation of ['Reckless Yang of the Great Sun','Desolate Yin of the Ancient Moon','Ice Soul of the Northern Dark Sea','Samsara of the Boundless Forest','Thunder Marsh of Blazing Radiance','Wondrous Splendour of Myriad Gold','True Warrior of Great Strength','Carefree Heart of Wisdom','Primordial Centre of the Deep Earth','Great Derivation of the Universe'])assert(renZuBody.includes(translation),'Ren Zu first-appearance English translation: '+translation);
+assert(renZuBody.includes('English Translations')&&renZuBody.includes('Omniarch translation')&&renZuBody.includes('first mention')&&renZuBody.includes('Later references will use the pinyin name.'));
+assert(!renZuBody.includes('WebNovel'));assert(!renZuChildren.sources.some(source=>source.label.includes('WebNovel')));
+const renZuTranscript=all.find(n=>n.slug==='articles-march-2020-qa-full-transcript');
+assert(!renZuTranscript.body.join('').includes('WebNovel'),'full Q&A does not include the removed WebNovel English-version comparison');
+assert(!renZuTranscript.sources.some(source=>source.label.includes('WebNovel')),'full Q&A sources omit WebNovel English-version citations');
 const tenYear=all.find(n=>n.slug==='articles-the-ten-year-author-qa'),tenYearHTML=tenYear.body.join('');
 assert.equal((tenYearHTML.match(/<h4>Question \d+<\/h4>/g)||[]).length,67,'the anniversary article uses the supplied 67-question transcript');
 assert.match(tenYearHTML,/Dardex as translator, Deus as editor, and Chibi as proofreader/,'the source translation credits are retained');

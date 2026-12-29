@@ -69,7 +69,10 @@ assert(fs.existsSync('dist/assets/share/article-articles-gu-zhen-ren-name.jpg'))
 assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/articles-gu-zhen-ren-name/'));
 const renZuChildrenPost=doc('wiki/articles-ren-zu-last-two-children/index.html');
 const renZuChildrenText=renZuChildrenPost.querySelector('#wiki-article').textContent;
-for(const gloss of ['Wild Yang of the Great Sun','Desolate Yin of the Ancient Moon','Ice Soul of the Northern Dark Sea','Samsara of the Boundless Forest','Thunder Marsh of Blazing Radiance','Wondrous Splendour of Myriad Gold','True Warrior of Great Strength','Carefree Heart of Wisdom','Primal Centre of the Deep Earth','Great Derivation of the Cosmos'])assert(renZuChildrenText.includes(gloss),'rendered Ren Zu post shows planned first-appearance gloss '+gloss);
+for(const translation of ['Reckless Yang of the Great Sun','Desolate Yin of the Ancient Moon','Ice Soul of the Northern Dark Sea','Samsara of the Boundless Forest','Thunder Marsh of Blazing Radiance','Wondrous Splendour of Myriad Gold','True Warrior of Great Strength','Carefree Heart of Wisdom','Primordial Centre of the Deep Earth','Great Derivation of the Universe'])assert(renZuChildrenText.includes(translation),'rendered Ren Zu post shows English translation '+translation);
+assert(renZuChildrenText.includes('English Translations'),'rendered Ren Zu post labels the entries as English translations');
+assert(renZuChildrenText.includes('Omniarch translation')&&renZuChildrenText.includes('Later references will use the pinyin name.'),'rendered Ren Zu post explains first-mention translations and later pinyin use');
+assert(!renZuChildrenText.includes('WebNovel'),'rendered Ren Zu post omits the WebNovel comparison');
 assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/gallery-ai/'),'retired AI gallery category is absent from sitemap');
 const revolutionPost=doc('wiki/articles-why-revolution/index.html');
 assert.equal(revolutionPost.querySelector('link[rel="canonical"]').href,'https://reverendinsanity.com.ng/wiki/articles-why-revolution/');
@@ -88,6 +91,7 @@ assert.equal(followup.querySelectorAll('.qa-transcript p strong').length,80,'tra
 assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>https://reverendinsanity.com.ng/wiki/articles-march-2020-followup-qa-infinite-bloodcore/</loc>'));
 const fullQa=doc('wiki/articles-march-2020-qa-full-transcript/index.html');
 assert(fullQa.querySelector('meta[property="og:image"]').content.includes('/assets/share/article-articles-march-2020-qa-full-transcript.jpg?v='),'full Q&A has its own generated article share card');
+assert(!fullQa.querySelector('#wiki-article').textContent.includes('WebNovel'),'rendered full Q&A omits the removed WebNovel English-version comparison');
 assert.equal(fullQa.querySelector('meta[property="og:image:alt"]').content,'March 10, 2020 Tieba Q&A: Gu Zhen Ren on Reverend Insanity and Infinite Bloodcore: article artwork, headline, summary and site credit.');
 assert(fs.existsSync('dist/assets/share/article-articles-march-2020-qa-full-transcript.jpg'),'full Q&A custom card was exported from its selected Ren Zu art');
 for(const [route,slug] of [['reader/','index'],['reader/preface/','preface'],['reader/chapter-1/','chapter-1']]){
