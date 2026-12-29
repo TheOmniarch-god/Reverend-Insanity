@@ -8,7 +8,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Fang Yuan recites a poem: "Green mountains, the setting sun; autumn moon, spring breeze" and "in the morning one’s hair is like black silk; by dusk, it turns to snow". (Ch. 1)
 - Memories: a student of Huaxia on Earth, carried into this world; 300 years of wandering and struggle, then 200 years of dominion; more than five centuries in total. (Ch. 1)
 - He detonates himself at the end of the siege. (Ch. 1)
-- Rebirth: Gu Yue Village, Qing Mao Mountain, "five hundred years ago"; the Spring Autumn Cicada reverses time and ranks seventh among the Ten Great Mystical Gu. (Ch. 1)
+- Rebirth: Gu Yue Village, Green Thatch Mountain, "five hundred years ago"; the Spring Autumn Cicada reverses time and ranks seventh among the Ten Great Mystical Gu. (Ch. 1)
 - Gu Yue Village, Aperture Opening Ceremony held the next day; Clan Leader is middle-aged with frost at the temples. (Ch. 1)
 - Bai Ning Bing of the Bai clan is named as a prodigy; he has reached Third Revolution Gu Master in two years. (Ch. 1)
 - Elders expect Gu Yue Fang Yuan to test Grade A; the clan leader says both parents are dead and he and his brother are the only surviving orphans of the Fang lineage. (Ch. 1)
@@ -21,7 +21,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - The Cicada did not appear to travel back with him; Fang Yuan speculates that it may be usable only once. (Ch. 2)
 - He keeps the memories of five hundred years, including hidden treasures, historical events, figures, and battle experience. (Ch. 2)
 - He is not yet a Gu Master: his primeval sea has not opened. His first goal is Third Revolution Gu Master. (Ch. 2)
-- Qing Mao Mountain and Gu Yue Village are described as a cage. (Ch. 2)
+- Green Thatch Mountain and Gu Yue Village are described as a cage. (Ch. 2)
 - Fang Zheng is his younger twin brother. Fang Zheng is thin, slightly shorter, looks at his toes, and resembles Fang Yuan. (Ch. 2, Ch. 3)
 - Parents died on a clan mission when the brothers were three. The uncle and aunt took the parents' inheritance and treated the boys harshly. (Ch. 2)
 - Fang Yuan's public "genius" image came from poems drawn from Earth's Tang and Song verse. (Ch. 2)
@@ -47,7 +47,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - The Clan Leader's Pavilion is five storeys high, at the centre of the village, and holds the ancestral spirit tablets. (Ch. 4)
 - The Academy Elder, white-haired and bearded, runs the ceremony. (Ch. 4)
 - Cavern under the pavilion: stalactites in seven colours, a spirit spring that yields primeval stones, an underground river about ten metres wide that glows faintly blue, and a field of cultivated moon orchids. (Ch. 4)
-- The Gu Yue Clan migrated from the Central Continent to the Southern Border several hundred years ago and settled on Qing Mao Mountain. (Ch. 4)
+- The Gu Yue Clan migrated from the Central Continent to the Southern Border several hundred years ago and settled on Green Thatch Mountain. (Ch. 4)
 - The test: the youth walks across the river into the flower field. The number of steps taken measures aptitude. (Ch. 4)
 - Gu Yue Chen Bo: three steps, no aptitude. Gu Yue Zao Xie: four steps, no aptitude. (Ch. 4)
 - Gu Yue Mo Bei: thirty-six steps, Grade B, primeval sea 66 percent, described as a horse-faced youth in hemp clothing. (Ch. 4)
@@ -76,7 +76,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Fang Zheng walks forty-three steps, which the Academy Elder reads as Grade A. (Ch. 6)
 - The clan elders quarrel over who will take Fang Zheng in. Gu Yue Chi Lian says the Fang lineage split from his Chi lineage. Gu Yue Mo Chen objects. The clan leader, Gu Yue Bo, says he will groom the child himself. (Ch. 6)
 
-## Chapter 7: Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Relics Behind (fully read)
+## Chapter 7: Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Trove Behind (fully read)
 - The Academy Elder is named Gu Yue Shi. (Ch. 7)
 - Gu Masters have nine revolutions. Each has four minor stages: initial, middle, upper, peak. (Ch. 7)
 - Primeval sea share by grade: Grade D 20 to 39 percent of the aperture, Grade C 40 to 59 percent, Grade B 60 to 79 percent, Grade A 80 to 99 percent. (Ch. 7)
@@ -84,10 +84,10 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - The Gu Yue Clan has never had a Sixth Revolution Gu Master, but has had Fourth and Fifth Revolution Gu Masters. (Ch. 7)
 - The class has fifty-seven youths. (Ch. 7)
 - Two Fifth Revolution experts in clan history: the first generation clan leader, who founded Gu Yue Village, and the fourth generation clan leader. (Ch. 7)
-- The Flower-Wine Monk, a Fifth Revolution Gu Master known as a predator, attacked Qing Mao Mountain several hundred years ago. The fourth generation clan leader beat him, intended to spare him, and was then gravely wounded by a sneak attack. He killed the Flower-Wine Monk and died of his wounds. (Ch. 7)
-- Fang Yuan's memory: about two months later, a clan Gu Master drunk over a broken heart finds a Liquor Worm, follows it into a cave, and finds the Flower-Wine Monk's skeleton and relics. (Ch. 7, Fang Yuan's memory)
+- The Flower-Wine Monk, a Fifth Revolution Gu Master known as a predator, attacked Green Thatch Mountain several hundred years ago. The fourth generation clan leader beat him, intended to spare him, and was then gravely wounded by a sneak attack. He killed the Flower-Wine Monk and died of his wounds. (Ch. 7)
+- Fang Yuan's memory: about two months later, a clan Gu Master drunk over a broken heart finds a Liquor Worm, follows it into a cave, and finds the Flower-Wine Monk's remains and inheritance. (Ch. 7, Fang Yuan's memory)
 - The assessment: refine a vital Gu. The first to finish gets twenty primeval stones. (Ch. 7)
-- Spear bamboo grows only on Qing Mao Mountain. (Ch. 7)
+- Spear bamboo grows only on Green Thatch Mountain. (Ch. 7)
 
 ## Chapter 8: Things Remain, People Have Changed (first part read)
 - The Gu chamber is about sixty square metres, with recesses that hold First Revolution Gu worms in grey stone basins, jade plates, grass cages and earthenware braziers. (Ch. 8)
@@ -134,12 +134,12 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Fang Yuan has four primeval stones left after paying. He estimates that refining the Moonlight Gu will take five to eight stones. (Ch. 11)
 - Refining a Gu costs an average of about seven primeval stones for Fang Yuan. A Liquor Worm with his aptitude would cost at least ten-odd more. (Ch. 11)
 - A Gu with a strong will resists refinement. One that has given up is easy to refine. (Ch. 11)
-- The Flower-Wine Monk was a Fifth Revolution Gu Master and a famous demonic-path expert, so his inheritance may hold many primeval stones. (Ch. 11)
+- The Flower-Wine Monk was a Fifth Revolution Gu Master and a famous demonic-path expert, so his trove may hold many primeval stones. (Ch. 11)
 - An ordinary family of three spends no more than one primeval stone a month. (Ch. 11)
 
 
 ## Chapter 12: The Fragrance of Green Bamboo Wine, a Gu Master Flaunts His Power (fully read; coverage reviewed in data/chapter-audit-1-12.md)
-- Fang Yuan worries that, despite more than a week trying to draw out the Liquor Worm, he has not found the Flower-Wine Monk’s relics (Ch. 12).
+- Fang Yuan worries that, despite more than a week trying to draw out the Liquor Worm, he has not found the Flower-Wine Monk’s trove (Ch. 12).
 - Six hunters drink at the inn. One addresses another as Younger Brother Zhang; Elder Brother Feng is praised for bringing down a black wild boar alone (Ch. 12).
 - The inn serves Green Bamboo Wine in a jar half the size of an ordinary wine jar, priced at two primeval stones. The waiter says only this inn in the mountain village serves it; the opened jar has a clear, mellow fragrance (Ch. 12).
 - The chapter describes two primeval stones as the living cost of an ordinary household for two months; a black wild boar can be worth half a primeval stone. Hunting can be dangerous (Ch. 12).
@@ -148,7 +148,7 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Jiang Ya’s unnamed female companion intervenes. He warns the hunters against drinking Green Bamboo Wine; Fang Yuan orders a jar, and Jiang Ya changes his manner after sensing Fang Yuan’s primeval essence. Fang Yuan leaves with the wine (Ch. 12).
 
 ## Chapter 13: Bamboo Grove Beneath the Moon, a Pearl of Snow (fully read)
-- Fang Yuan questions the Academy Elder’s account of the Flower-Wine Monk and the future relic-discovery he remembers; he cannot reconcile the available clues (Ch. 13).
+- Fang Yuan questions the Academy Elder’s account of the Flower-Wine Monk and the inheritance discovery he remembers; he cannot reconcile the available clues (Ch. 13).
 - After buying a jar of Green Bamboo Wine for his final attempt, Fang Yuan has only two primeval stones left. He says he cannot afford another gamble and still needs stones to refine his Moonlight Gu (Ch. 13).
 - Fang Yuan pours the wine in a bamboo grove to draw out the Liquor Worm. When he is ready to leave without finding it, moonlight reveals the worm clinging to a spear-bamboo stalk (Ch. 13).
 - The worm is spotted, not caught, in this chapter. (Ch. 13)
@@ -156,12 +156,12 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 ## Chapter 14: A Mystery Lies within the Mountain Crevice (fully read)
 - The Liquor Worm is about the size of a silkworm larva, pearly white and plump. It feeds on wine, flies curled into a ball, and is fast in flight. It is a First Revolution Gu but is more valuable than some Second Revolution Gu; Fang Yuan considers it better than Moonlight Gu as his vital Gu (Ch. 14).
 - The worm is wary. Fang Yuan backs away roughly two hundred paces and lets it drink Green Bamboo Wine until it is drunk; its flight then slows to about half its usual speed. Fang Yuan follows rather than catching it immediately, hoping it will lead him to the Flower-Wine Monk’s remains (Ch. 14).
-- While chasing the worm, Fang Yuan runs through Dragon Pill Crickets and crosses a stream upstream toward a waterfall at the rear of Qing Mao Mountain. Bai Village stands beside the waterfall’s deep pool; a branch cascade hides a crevice worn into a boulder (Ch. 14).
+- While chasing the worm, Fang Yuan runs through Dragon Pill Crickets and crosses a stream upstream toward a waterfall at the rear of Green Thatch Mountain. Bai Village stands beside the waterfall’s deep pool; a branch cascade hides a crevice worn into a boulder (Ch. 14).
 - The waterfall flow conceals the opening. Recent rain has filled the normally dry shoal with a shallow stream. Fang Yuan charges into the water, then squeezes through the narrowing, moss-covered passage and a slit of red light into a concealed chamber inside the mountain (Ch. 14).
 - The chamber is about eighty square metres. It has damp, mossy walls but dry air and a dim red glow whose source Fang Yuan cannot identify (Ch. 14).
 - Dead vines and withered stems are identified by Fang Yuan as Wine-sack Flower Gu and Rice-bag Grass Gu. They are natural plant-form First Revolution Gu that grow when infused with primeval essence; mature flowers secrete nectar wine, while fragrant cooked rice grows inside the grass bags (Ch. 14).
 - The Liquor Worm is asleep on a clump of dead roots. Fang Yuan puts it in his robe, parts the vines and finds a white skeleton, which he identifies as the Flower-Wine Monk’s remains (Ch. 14).
-- Before Fang Yuan can strip away the remaining vines, an unidentified voice behind him warns, “Move a muscle, and see what happens!” The chapter does not identify the speaker or reveal any relics in the chamber (Ch. 14).
+- Before Fang Yuan can strip away the remaining vines, an unidentified voice behind him warns, “Move a muscle, and see what happens!” The chapter does not identify the speaker or confirm that the chamber contains the Monk’s inheritance (Ch. 14).
 
 ## Chapter 15: History Is Written by the Victors (fully read)
 - A scene plays across the hidden chamber’s stone wall. Fang Yuan recognizes Flower-Wine Monk; the kneeling Gu Master is the fourth Gu Yue clan leader, named Gu Yue Ying Xiong (Ch. 15).

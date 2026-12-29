@@ -16,7 +16,7 @@ assert(html.includes('>Glossary</a>') && html.includes('t:"Glossary",k:"Index"')
 assert(!html.includes('Glossary &amp; Concepts') && !app.includes('Glossary & Concepts'), 'old conflicting labels are absent');
 assert(html.includes('id="search-trigger"'), 'hero search remains');
 assert(html.includes('Explore the Gu World') && !html.includes('On Earth</span>') && !html.includes('In the Gu World</span>'));
-for(const section of ['Inside the encyclopaedia','Refine · Nurture · Use','Qing Mao Mountain','The Legends of Ren Zu','Follow the story, chapter by chapter']) assert(html.includes(section), 'homepage section: '+section);
+for(const section of ['Inside the encyclopaedia','Refine · Nurture · Use','Green Thatch Mountain','The Legends of Ren Zu','Follow the story, chapter by chapter']) assert(html.includes(section), 'homepage section: '+section);
 assert(html.includes('CHAPTERS 1–13'), 'homepage features stay within the published story');
 assert.equal((html.match(/class="home-visual-card"/g) || []).length, 6, 'image-led article shelf has six linked cards');
 assert(html.includes('class="editorial-home"') && html.includes('Infinite Aperture') && html.includes('Kodoku Studio'), 'homepage leads with community projects');

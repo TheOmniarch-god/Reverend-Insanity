@@ -48,7 +48,7 @@ const qingMao=doc('wiki/qing-mao-mountain/index.html');
 assert(qingMao.querySelector('meta[property="og:image"]').content.includes('/assets/share/wiki-qing-mao-mountain.jpg?v='));
 assert.equal(qingMao.querySelector('meta[property="og:image:width"]').content,'1200');
 assert.equal(qingMao.querySelector('meta[property="og:image:height"]').content,'1200');
-assert(qingMao.querySelector('meta[property="og:image:alt"]').content.includes('Qing Mao Mountain'));
+assert(qingMao.querySelector('meta[property="og:image:alt"]').content.includes('Green Thatch Mountain'));
 assert(qingMao.querySelector('meta[name="twitter:image"]').content.includes('/assets/share/wiki-qing-mao-mountain.jpg?v='));
 assert(fs.existsSync('dist/assets/share/wiki-qing-mao-mountain.jpg'));
 const news=doc('wiki/articles-apology-eight-honours/index.html');assert(news.querySelector('#wiki-article').textContent.includes('Hu Jintao'));
