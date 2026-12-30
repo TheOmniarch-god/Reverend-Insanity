@@ -64,6 +64,9 @@ assert(revolutionArticle.sources.some(s=>s.url.includes('mdpi.com/2077-1444/13/9
 const editorialThumbnails={'articles-why-revolution':'/assets/collection/art-5de97a8ef1419a48-thumb.webp','articles-march-2020-followup-qa-infinite-bloodcore':'/assets/inline/infinite-bloodcore-cover-2k.webp','articles-ren-zu-last-two-children':'/assets/collection/art-a76bd16a840e212d-thumb.webp','articles-march-2020-qa-full-transcript':'/assets/collection/art-638eac995b2f00ce-thumb.webp'};
 for(const [slug,coverThumb] of Object.entries(editorialThumbnails))assert.equal(all.find(n=>n.slug===slug).coverThumb,coverThumb,slug+' has its relevant, reviewed card art');
 assert(fs.readFileSync('sitemap.xml','utf8').includes('/wiki/articles-why-revolution/'),'the new post is listed in the source sitemap');
+assert(fs.readFileSync('sitemap.xml','utf8').includes('/wiki/audiovisual-recording-gu/'),'the new Chapter 16 Gu article is listed in the source sitemap');
+assert(fs.readFileSync('sitemap.xml','utf8').includes('/wiki/chapter-16/'),'the source sitemap includes the newly exported Chapter 16 guide');
+assert(fs.readFileSync('sitemap.xml','utf8').includes('/reader/chapter-16/'),'the source sitemap includes the Chapter 16 Reader route');
 for(const n of all){assert(c.window.OMNIARCH_ARTICLES[n.slug],n.slug);assert(n.title && n.excerpt && n.body.length>=3,n.slug);if(n.slug!=='articles-using-the-encyclopaedia')assert(n.sources.length,n.slug+' has sources');if(n.cover)assert(fs.existsSync('.'+n.cover),n.slug+' 4K cover exists');if(n.coverThumb)assert(fs.existsSync('.'+n.coverThumb),n.slug+' card image exists');}
 
 // Read the dimensions from the actual WebP container instead of trusting only
