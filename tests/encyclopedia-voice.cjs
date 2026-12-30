@@ -15,7 +15,18 @@ const text=key=>[...(a[key].b||[]),...(a[key].ib||[]).map(row=>row.join(' ')),..
 assert.doesNotMatch(text('qing-mao-mountain'),/cage/i);
 assert.match(text('qing-mao-mountain'),/home to Gu Yue Village and two other villages, Bai and Xiong/i);
 assert.match(text('bai-village'),/one of the two villages besides Gu Yue on Green Thatch Mountain/i);
-assert.match(text('xiong-village'),/one of the two villages besides Gu Yue on Green Thatch Mountain/i);
+assert.doesNotMatch(a['bai-village'].b[0],/elders discuss Bai Ning Bing/i);
+assert.match(a['bai-ning-bing'].b[0],/^Bai Ning Bing is a Gu Master of the Bai Clan/);
+assert.match(text('xiong-village'),/one of the two villages besides Gu Yue on (?:\[\[qing-mao-mountain\|)?Green Thatch Mountain/i);
+assert.match(a['xiong-village'].b[0],/^Xiong Village is one of the two villages besides Gu Yue on \[\[qing-mao-mountain\|Green Thatch Mountain\]\]/);
+assert.equal((a['xiong-village'].sections||[]).length,0,'Xiong Village article avoids a dialogue recap');
+for(const [key,lead] of Object.entries({
+  'flower-wine-monk':/^Flower-Wine Monk was a demonic-path Gu Master/,
+  'flower-wine-monk-treasure':/^Flower-Wine Monk’s inheritance is a trove/,
+  'ten-great-mystical-gu':/^The Ten Great Mystical Gu are a group of Gu/,
+  'righteous-path':/^The Righteous Path is represented by sects/,
+  'demonic-path':/^The Demonic Path is followed by Fang Yuan/
+})) assert.match(a[key].b[0],lead,`${key} opens with subject facts`);
 assert.match(text('gu-yue-village'),/one of three villages on Green Thatch Mountain/i);
 assert.match(text('fang-yuan'),/Fang Yuan calls Gu Yue Village.*“more like a cage” and says he will leave once he reaches Third Revolution/i);
 assert.doesNotMatch(text('fang-yuan'),/not an objective description|not a physical feature/i);
