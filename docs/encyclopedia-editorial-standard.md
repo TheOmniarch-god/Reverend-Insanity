@@ -15,7 +15,8 @@ Every paragraph in a subject entry should answer a question about the subject na
 
 ## Point of view and evidence
 
-- Separate what the narrative establishes from what a character thinks, remembers, infers, hopes, or hears from someone else. Attribute the latter explicitly.
+- Separate what the narrative establishes from what a character thinks, remembers, infers, hopes, or hears from someone else. Attribute the latter explicitly, once; don’t follow an attributed statement with a defensive explanation of what it is not.
+- Keep a caveat only when it changes how the reader should understand the claim (for example, a genuinely conflicting account or a still-unresolved fact). Avoid meta-disclaimers that merely restate an attribution or spell out an obvious distinction.
 - A simile, opinion, insult, prediction, or strategy is not a neutral fact about the object it describes. Keep its speaker and context; move it to a character entry when it tells us more about that character than the page’s subject.
 - Keep conflicting accounts distinct until a later chapter resolves them. When a later source changes what is known, update the status and cite the resolving chapter; do not preserve a “still unknown” caveat past its scope.
 - Cite each factual claim to the chapter that supports it. Citations should verify the claim, not just the surrounding scene.
