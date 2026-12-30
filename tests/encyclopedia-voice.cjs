@@ -13,6 +13,10 @@ for(const key of ['five-regions','locations','clans','characters','contents']){
 
 const text=key=>[...(a[key].b||[]),...(a[key].ib||[]).map(row=>row.join(' ')),...(a[key].sections||[]).flatMap(s=>s.paragraphs||[])].join(' ');
 assert.doesNotMatch(text('qing-mao-mountain'),/cage/i);
+assert.match(text('qing-mao-mountain'),/home to Gu Yue Village and two other villages, Bai and Xiong/i);
+assert.match(text('bai-village'),/one of the two villages besides Gu Yue on Green Thatch Mountain/i);
+assert.match(text('xiong-village'),/one of the two villages besides Gu Yue on Green Thatch Mountain/i);
+assert.match(text('gu-yue-village'),/one of three villages on Green Thatch Mountain/i);
 assert.match(text('fang-yuan'),/Fang Yuan calls Gu Yue Village.*“more like a cage” and says he will leave once he reaches Third Revolution/i);
 assert.doesNotMatch(text('fang-yuan'),/not an objective description|not a physical feature/i);
 assert.doesNotMatch(text('spear-bamboo'),/Liquor Worm|Dragon Pill Crickets|waterfall/i);
