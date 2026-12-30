@@ -150,6 +150,7 @@ for(const a of w.GZR_GALLERY.artists){render('gallery-'+a.id);assert($('#collect
 for(const f of w.GZR_GALLERY.files){
   render('gallery-file-'+f.id);
   if(/^https?:\/\//.test(f.sourceId)){assert($('.collection-original img'));assert($('.collection-detail a[href="'+f.sourceId+'"]'),'non-Drive source links straight to its origin');}
+  else if(/^user-submitted:rednote:/.test(f.sourceId)){assert($('.collection-original img'));assert($('.collection-detail').textContent.includes('The original post URL was not included with the supplied image.'));assert(!$('.collection-detail a[href*="drive.google.com/file/"]'),'do not invent a Drive URL for a user-submitted image');}
   else{assert($('.collection-original img'));assert($('.collection-detail a[href*="drive.google.com/file/"]'));}
 }
 render('gallery');

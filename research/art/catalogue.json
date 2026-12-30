@@ -3441,6 +3441,136 @@
       "folderId": null,
       "evidence": "User-provided Google Drive Volume 5 archive. The original creators are not credited in the supplied records; uploader or video-platform marks are not treated as creator credits.",
       "ai": false
+    },
+    {
+      "id": "artist-296",
+      "name": "Unknown artist (Rednote post by 五十三)",
+      "folderName": "Rednote user submission: 五十三 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 五十三 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-297",
+      "name": "Unknown artist (Rednote post by 佐助)",
+      "folderName": "Rednote user submission: 佐助 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 佐助 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-298",
+      "name": "Unknown artist (Rednote post by 糖炒提t)",
+      "folderName": "Rednote user submission: 糖炒提t (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 糖炒提t is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-299",
+      "name": "Unknown artist (Rednote post by Anxiety)",
+      "folderName": "Rednote user submission: Anxiety (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle Anxiety is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-300",
+      "name": "Unknown artist (Rednote post by 歌子古古)",
+      "folderName": "Rednote user submission: 歌子古古 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 歌子古古 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-301",
+      "name": "Unknown artist (Rednote post by 独狼)",
+      "folderName": "Rednote user submission: 独狼 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 独狼 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-302",
+      "name": "Unknown artist (Rednote post by 沐芸)",
+      "folderName": "Rednote user submission: 沐芸 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 沐芸 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-303",
+      "name": "Unknown artist (Rednote post by 利蒽)",
+      "folderName": "Rednote user submission: 利蒽 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 利蒽 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-304",
+      "name": "Unknown artist (Rednote post by 江南春水碧于天)",
+      "folderName": "Rednote user submission: 江南春水碧于天 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 江南春水碧于天 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-305",
+      "name": "Unknown artist (Rednote post by 尐白)",
+      "folderName": "Rednote user submission: 尐白 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 尐白 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-306",
+      "name": "Unknown artist (Rednote post by 心慈)",
+      "folderName": "Rednote user submission: 心慈 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 心慈 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-307",
+      "name": "Unknown artist (Rednote post by 二维苹果)",
+      "folderName": "Rednote user submission: 二维苹果 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 二维苹果 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
+    },
+    {
+      "id": "artist-308",
+      "name": "Unknown artist (Rednote post by 看着眼睛说又如何呢)",
+      "folderName": "Rednote user submission: 看着眼睛说又如何呢 (creator unverified)",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "The account handle 看着眼睛说又如何呢 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
+      "ai": false
     }
   ],
   "files": [
@@ -156786,6 +156916,640 @@
       "hideOriginalFilename": true,
       "creatorCreditBasis": "No reliable original-creator credit was supplied with the Drive file; platform/uploader marks are provenance, not creator attribution.",
       "classificationEvidence": "The purple-gold dragon form matches Duke Long’s transformation during the Fate War. Creator credit remains unverified; source-folder placement is Volume 5. Any Bilibili-mark cleanup is recorded separately in the import review log."
+    },
+    {
+      "id": "art-7a6ea783e3df0c98",
+      "title": "血翼魔教方源同人",
+      "originalFilename": "血翼魔教方源同人 _1_五十三_from rednote web.jpg",
+      "artist": "artist-296",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:90fbf0adfbac013b149661ba388868dd8cb634e512f889eed7bc4ab33d9dde27",
+      "image": "/assets/collection/art-7a6ea783e3df0c98.webp",
+      "thumbnail": "/assets/collection/art-7a6ea783e3df0c98-thumb.webp",
+      "dimensions": [
+        640,
+        848
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 五十三. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-2954c53fb1221932",
+      "title": "谎言太多",
+      "originalFilename": "谎言太多_1_佐助_from rednote web.jpg",
+      "artist": "artist-297",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:7e62814453e50540fa6aae76822f97ed0c91544d0bfa0681898eb9fc3a0713b3",
+      "image": "/assets/collection/art-2954c53fb1221932.webp",
+      "thumbnail": "/assets/collection/art-2954c53fb1221932-thumb.webp",
+      "dimensions": [
+        720,
+        938
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 佐助. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-9ffc4d2a8d2032d3",
+      "title": "『再 演』",
+      "originalFilename": "『再 演』 _1_糖炒提t_from rednote web.jpg",
+      "artist": "artist-298",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:f53b831c43ea06b8e996b18df17e1905e2099ae65d94f1456df76eee84f96d15",
+      "image": "/assets/collection/art-9ffc4d2a8d2032d3.webp",
+      "thumbnail": "/assets/collection/art-9ffc4d2a8d2032d3-thumb.webp",
+      "dimensions": [
+        640,
+        457
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 糖炒提t. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-855e3781c1529daa",
+      "title": "不过是色诱罢了 (image 1 of 2)",
+      "originalFilename": "不过是色诱罢了_1_Anxiety_from rednote web.jpg",
+      "artist": "artist-299",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:42008c4a2c83dafc27d801f89ac292287a235bf6ac4460b1a0a5060c415b2576",
+      "image": "/assets/collection/art-855e3781c1529daa.webp",
+      "thumbnail": "/assets/collection/art-855e3781c1529daa-thumb.webp",
+      "dimensions": [
+        1080,
+        1436
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-df06744d1c98f401"
+      ],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: Anxiety. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-df06744d1c98f401",
+      "title": "不过是色诱罢了 (image 2 of 2)",
+      "originalFilename": "不过是色诱罢了_2_Anxiety_from rednote web.jpg",
+      "artist": "artist-299",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:8a6ac4c62d98d650fffda0d727e71072db9082c9bfc03767fdf416d4a8b4b21e",
+      "image": "/assets/collection/art-df06744d1c98f401.webp",
+      "thumbnail": "/assets/collection/art-df06744d1c98f401-thumb.webp",
+      "dimensions": [
+        1080,
+        1399
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-855e3781c1529daa"
+      ],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: Anxiety. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-0e758624b2ceb7bc",
+      "title": "Untitled Fang Yuan portrait",
+      "originalFilename": "。_1_歌子古古_from rednote web.jpg",
+      "artist": "artist-300",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:44258211ea5bce13df85319ca0b2b876b66d8b6e2831887bd2dd4603bdd3e8de",
+      "image": "/assets/collection/art-0e758624b2ceb7bc.webp",
+      "thumbnail": "/assets/collection/art-0e758624b2ceb7bc-thumb.webp",
+      "dimensions": [
+        1080,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 歌子古古. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-f13473e52bf6d996",
+      "title": "魂兮归来",
+      "originalFilename": "魂兮归来_1_独狼_from rednote web.jpg",
+      "artist": "artist-301",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:fec531b43bff8a2846660e4740c7c89a94b7acb84c294243b6421bc4a0cc4f29",
+      "image": "/assets/collection/art-f13473e52bf6d996.webp",
+      "thumbnail": "/assets/collection/art-f13473e52bf6d996-thumb.webp",
+      "dimensions": [
+        1080,
+        1909
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 独狼. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-30c77b0cf0d8ae91",
+      "title": "方源啊，方源 (image 1 of 2)",
+      "originalFilename": "方源啊，方源_1_佐助_from rednote web.jpg",
+      "artist": "artist-297",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:3a7119dda8a7f425ff592d5f7b195827dee0728f8ca04cb0ad68ac4367fce93a",
+      "image": "/assets/collection/art-30c77b0cf0d8ae91.webp",
+      "thumbnail": "/assets/collection/art-30c77b0cf0d8ae91-thumb.webp",
+      "dimensions": [
+        720,
+        892
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-8fc9b9870228221d"
+      ],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 佐助. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-8fc9b9870228221d",
+      "title": "方源啊，方源 (image 2 of 2)",
+      "originalFilename": "方源啊，方源_2_佐助_from rednote web.jpg",
+      "artist": "artist-297",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:42b9382b985991828055bfe25629efd7146aa6201257b70e868ae25db6806618",
+      "image": "/assets/collection/art-8fc9b9870228221d.webp",
+      "thumbnail": "/assets/collection/art-8fc9b9870228221d-thumb.webp",
+      "dimensions": [
+        720,
+        868
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-30c77b0cf0d8ae91"
+      ],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 佐助. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-2e77a31f79f9035e",
+      "title": "【源红莲】宿命蛊毁灭结算动画",
+      "originalFilename": "【源红莲】宿命蛊毁灭结算动画_1_沐芸_from rednote web.jpg",
+      "artist": "artist-302",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:bdc5374ee7ad74b6b963f033a5691fd8be5ae7906d3038a8dad8f01ad8fddf32",
+      "image": "/assets/collection/art-2e77a31f79f9035e.webp",
+      "thumbnail": "/assets/collection/art-2e77a31f79f9035e-thumb.webp",
+      "dimensions": [
+        1080,
+        1437
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 沐芸. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-514080284b72e85d",
+      "title": "早岁已知世事艰 (part 1 of 5)",
+      "originalFilename": "早岁已知世事艰_1_利蒽_from rednote web.jpg",
+      "artist": "artist-303",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:c9a14ae2c80190740889b9c5d36853626378ffb656fb7c4ca78cdbcbbe042470",
+      "image": "/assets/collection/art-514080284b72e85d.webp",
+      "thumbnail": "/assets/collection/art-514080284b72e85d-thumb.webp",
+      "dimensions": [
+        1080,
+        1242
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-30a62ac9fd4f479c",
+        "art-73f49e96025905ab",
+        "art-09cd739b8b2722d9",
+        "art-652f4fe7ee3dbf34"
+      ],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 利蒽. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-30a62ac9fd4f479c",
+      "title": "早岁已知世事艰 (part 2 of 5)",
+      "originalFilename": "早岁已知世事艰_2_利蒽_from rednote web.jpg",
+      "artist": "artist-303",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:491964447310d04ba5a3cb5a8cfaa40b98e84fbc6a25a88c1d936e1dd586365c",
+      "image": "/assets/collection/art-30a62ac9fd4f479c.webp",
+      "thumbnail": "/assets/collection/art-30a62ac9fd4f479c-thumb.webp",
+      "dimensions": [
+        1334,
+        750
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-514080284b72e85d",
+        "art-73f49e96025905ab",
+        "art-09cd739b8b2722d9",
+        "art-652f4fe7ee3dbf34"
+      ],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 利蒽. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-73f49e96025905ab",
+      "title": "早岁已知世事艰 (part 3 of 5)",
+      "originalFilename": "早岁已知世事艰_3_利蒽_from rednote web.jpg",
+      "artist": "artist-303",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:7c5159b632b00f4ce224cebffa2583157ceda997f0b4a96752b86dd7bc3acfd7",
+      "image": "/assets/collection/art-73f49e96025905ab.webp",
+      "thumbnail": "/assets/collection/art-73f49e96025905ab-thumb.webp",
+      "dimensions": [
+        1334,
+        750
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-514080284b72e85d",
+        "art-30a62ac9fd4f479c",
+        "art-09cd739b8b2722d9",
+        "art-652f4fe7ee3dbf34"
+      ],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 利蒽. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-09cd739b8b2722d9",
+      "title": "早岁已知世事艰 (part 4 of 5)",
+      "originalFilename": "早岁已知世事艰_4_利蒽_from rednote web.jpg",
+      "artist": "artist-303",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:e92140a7da3d25de83664abec50b63372bedd6f50d3232d24447e3109fde0355",
+      "image": "/assets/collection/art-09cd739b8b2722d9.webp",
+      "thumbnail": "/assets/collection/art-09cd739b8b2722d9-thumb.webp",
+      "dimensions": [
+        1334,
+        750
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-514080284b72e85d",
+        "art-30a62ac9fd4f479c",
+        "art-73f49e96025905ab",
+        "art-652f4fe7ee3dbf34"
+      ],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 利蒽. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-652f4fe7ee3dbf34",
+      "title": "早岁已知世事艰 (part 5 of 5)",
+      "originalFilename": "早岁已知世事艰_5_利蒽_from rednote web.jpg",
+      "artist": "artist-303",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:17aa8a17e09c43aadfa9ac3ef52d3ba8de485e84274dd0cf41f4cbc81ed8e5d1",
+      "image": "/assets/collection/art-652f4fe7ee3dbf34.webp",
+      "thumbnail": "/assets/collection/art-652f4fe7ee3dbf34-thumb.webp",
+      "dimensions": [
+        1334,
+        750
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [
+        "art-514080284b72e85d",
+        "art-30a62ac9fd4f479c",
+        "art-73f49e96025905ab",
+        "art-09cd739b8b2722d9"
+      ],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 利蒽. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-e98d82dd7504ad7d",
+      "title": "江南春水碧于天",
+      "originalFilename": "_1_江南春水碧于天_from rednote web.jpg",
+      "artist": "artist-304",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:6dcbfd276b83e0367b9ef27189acb150264ccedc17814fc4f2b4efe9e70c96fd",
+      "image": "/assets/collection/art-e98d82dd7504ad7d.webp",
+      "thumbnail": "/assets/collection/art-e98d82dd7504ad7d-thumb.webp",
+      "dimensions": [
+        1080,
+        1080
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 江南春水碧于天. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-ed321c9561e70db8",
+      "title": "27步天注定✨",
+      "originalFilename": "27步天注定✨_1_尐白_from rednote web.jpg",
+      "artist": "artist-305",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:6dd53b968f6af79fc93021dfcd2b94b1dae308dcbcd2f6deb37750bd66f899ac",
+      "image": "/assets/collection/art-ed321c9561e70db8.webp",
+      "thumbnail": "/assets/collection/art-ed321c9561e70db8-thumb.webp",
+      "dimensions": [
+        960,
+        720
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 尐白. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-4fe6eaffb8b98cda",
+      "title": "心慈",
+      "originalFilename": "_1_心慈_from rednote web.jpg",
+      "artist": "artist-306",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:e499c1e48dcb4ceec113b1fb8c395f568c2ce817bb23bd14ad30c91bee2d1774",
+      "image": "/assets/collection/art-4fe6eaffb8b98cda.webp",
+      "thumbnail": "/assets/collection/art-4fe6eaffb8b98cda-thumb.webp",
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 心慈. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-d245b8739b31f372",
+      "title": "白凝冰·阴阳转生",
+      "originalFilename": "白凝冰·阴阳转生 _1_二维苹果_from rednote web.jpg",
+      "artist": "artist-307",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Bai Ning Bing"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:de674fda80b8bebcf76df969a67e9a518a4a6a77c613425b69635be796984a26",
+      "image": "/assets/collection/art-d245b8739b31f372.webp",
+      "thumbnail": "/assets/collection/art-d245b8739b31f372-thumb.webp",
+      "dimensions": [
+        640,
+        1138
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 二维苹果. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-863cd29f1974400e",
+      "title": "魂牵梦绕风云荡",
+      "originalFilename": "魂牵梦绕风云荡_1_看着眼睛说又如何呢_from rednote web.jpg",
+      "artist": "artist-308",
+      "categories": [
+        "characters"
+      ],
+      "subjects": [
+        "Fang Yuan"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:rednote:c64a3d52761cffd4d4d0a835505135e500a9a259b6de8f4d5d07b1196733dab2",
+      "image": "/assets/collection/art-863cd29f1974400e.webp",
+      "thumbnail": "/assets/collection/art-863cd29f1974400e-thumb.webp",
+      "dimensions": [
+        1080,
+        1799
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 看着眼睛说又如何呢. No original post URL, artist credit, or licence information was included.",
+      "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
     }
   ],
   "categories": [
