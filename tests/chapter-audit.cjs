@@ -10,6 +10,7 @@ assert.equal(w.document.querySelector('#wiki-title').textContent,'Gu Yue Fang Yu
 assert(w.document.querySelector('.lead').textContent.includes('protagonist of Gu Zhen Ren'),'rendered Fang Yuan introduction identifies the protagonist');
 assert(!w.document.querySelector('.lead').textContent.includes('popularly known as Reverend Insanity'),'Fang Yuan lead does not include the novel title note');
 assert(A['reverend-insanity'].b[0].includes('popularly known as Reverend Insanity'),'novel introduction names its popular title');
+assert(A['reverend-insanity'].aliases.includes('Reverend Insanity'),'the popular English title is an exact high-priority search alias');
 const fresh=['moon-shadow-gu','gu-yue-aunt','brother-feng','younger-brother-zhang','xiong-village','bai-village','gu-yue-academy','gu-chamber','gu-yue-clan-leaders-pavilion','spirit-spring','moon-orchid','spear-bamboo','wine-sack-flower-gu','rice-bag-grass-gu','mountain-waterfall','black-wild-boar','fang-lineage-inheritance','gu-refinement','first-gu-yue-clan-leader','fourth-gu-yue-clan-leader','ten-great-mystical-gu'];
 for(const id of fresh){assert(A[id],id);assert(A[id].cat.length,id+' category');assert(A[id].b.every(p=>/Ch\. \d+/.test(p)),id+' citations');assert(A[id].see.every(k=>A[k]),id+' cross-links');}
 for(const [id,a] of Object.entries(A)){if(!a.sections)continue;assert(a.sections.every(s=>s.title&&s.paragraphs.every(p=>/Ch\. \d+/.test(p))),id+' section citations');}
