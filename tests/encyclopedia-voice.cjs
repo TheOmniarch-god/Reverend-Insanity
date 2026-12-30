@@ -12,8 +12,9 @@ for(const key of ['five-regions','locations','clans','characters','contents']){
 }
 
 const text=key=>[...(a[key].b||[]),...(a[key].ib||[]).map(row=>row.join(' ')),...(a[key].sections||[]).flatMap(s=>s.paragraphs||[])].join(' ');
-assert.match(text('qing-mao-mountain'),/Fang Yuan likens his situation.*to a cage.*his perspective/i);
-assert.doesNotMatch(text('qing-mao-mountain'),/villages on the mountain are described as a cage/i);
+assert.doesNotMatch(text('qing-mao-mountain'),/cage/i);
+assert.match(text('fang-yuan'),/Fang Yuan calls Gu Yue Village.*“more like a cage” and says he will leave once he reaches Third Revolution/i);
+assert.doesNotMatch(text('fang-yuan'),/not an objective description|not a physical feature/i);
 assert.doesNotMatch(text('spear-bamboo'),/Liquor Worm|Dragon Pill Crickets|waterfall/i);
 assert.match(text('spear-bamboo'),/straight.*sharp points/i);
 assert.match(text('liquor-worm'),/pearly-white First Revolution Gu/i);
@@ -23,7 +24,7 @@ assert.match(text('mountain-waterfall'),/Fang Yuan cannot identify its source/i)
 assert.match(text('flower-wine-monk'),/In Chapter 16, Fang Yuan concludes/i);
 assert.doesNotMatch(text('flower-wine-monk'),/The chapters do not reconcile/i);
 assert.doesNotMatch(text('fang-yuan'),/History through Chapter|six-hour standoff/i);
-assert.match(text('fang-yuan'),/Fang Yuan likens his situation.*to a cage.*his perspective/i);
+assert.match(text('fang-yuan'),/Fang Yuan calls Gu Yue Village.*“more like a cage” and says he will leave once he reaches Third Revolution/i);
 assert.doesNotMatch(text('fang-yuan'),/History through Chapter|six-hour standoff|History in chronological order/i);
 assert.doesNotMatch(text('green-bamboo-wine'),/Jiang Ya smashes|hunters hesitate/i);
 assert.doesNotMatch(text('gu-yue-village-inn'),/Fang Yuan gives the innkeeper|Jiang Ya confronts/i);

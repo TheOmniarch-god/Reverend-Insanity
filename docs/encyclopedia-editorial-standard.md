@@ -40,6 +40,6 @@ Every paragraph in a subject entry should answer a question about the subject na
 
 ## Reviewed examples
 
-- Chapter 2 presents Gu Yue Village as a “cage” through Fang Yuan’s perspective and immediately qualifies the image. That belongs as attributed perspective (or not at all) on a mountain page, not as an objective description of the mountain.
+- Chapter 2 presents Gu Yue Village as “more like a cage” in Fang Yuan’s view and connects the image to his goal of leaving after reaching Third Revolution. If included, this belongs in Fang Yuan’s character entry as a brief, attributed goal—not as a mountain feature or a paragraph of editorial caveats.
 - A spear-bamboo article should define the plant and its habitat. Fang Yuan’s later pursuit through the grove, cricket swarm, and waterfall is a chapter event, not plant biology.
 - A waterfall entry may describe its pool, branch cascade, cleft, and chamber. The history shown inside that chamber belongs to the relevant character, clan, inheritance, and timeline entries.
