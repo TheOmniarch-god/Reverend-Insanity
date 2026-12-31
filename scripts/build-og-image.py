@@ -1,126 +1,96 @@
 #!/usr/bin/env python3
-"""Build the site's hand-designed, non-AI Open Graph cover in Pillow."""
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import math
-import random
+"""Build the site's light, textured Gu insignia Open Graph cover in Pillow."""
 from pathlib import Path
+import random
+
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "og-image-grand-design.jpg"
-S = 2
-W, H = 1200, 630
-w, h = W * S, H * S
+SEAL = ROOT / "assets" / "inline" / "gu-seal-icon.png"
+WORDMARK = ROOT / "assets" / "wordmark-light-4k.webp"
+SCALE = 2
+WIDTH, HEIGHT = 1200, 630
+SIZE = (WIDTH * SCALE, HEIGHT * SCALE)
 
-# A restrained charcoal-to-oxblood field, built as vector-like layers.
-im = Image.new("RGB", (w, h))
-pix = im.load()
-for y in range(h):
-    t = y / max(1, h - 1)
-    top = (21, 25, 27)
-    bottom = (37, 22, 24)
-    c = tuple(round(top[i] * (1 - t) + bottom[i] * t) for i in range(3))
-    for x in range(w):
-        # Subtle warmth grows toward the right, behind the celestial motif.
-        glow = max(0.0, 1 - math.sqrt(((x / w) - .80) ** 2 + ((y / h) - .38) ** 2) / .7)
-        pix[x, y] = (min(255, int(c[0] + 19 * glow)), min(255, int(c[1] + 3 * glow)), min(255, int(c[2] + 1 * glow)))
+# Warm, light-theme paper with restrained rose, jade and antique-gold colour.
+canvas = Image.new("RGBA", SIZE, (248, 245, 236, 255))
+washes = Image.new("RGBA", SIZE, (0, 0, 0, 0))
+wash_draw = ImageDraw.Draw(washes, "RGBA")
+wash_draw.ellipse((-220, -360, 720, 530), fill=(198, 216, 194, 78))
+wash_draw.ellipse((720, -260, 1510, 610), fill=(222, 170, 164, 82))
+wash_draw.ellipse((320, 340, 1160, 1040), fill=(226, 205, 150, 83))
+wash_draw.ellipse((-420, 460, 430, 1110), fill=(194, 186, 213, 43))
+washes = washes.filter(ImageFilter.GaussianBlur(170 * SCALE))
+canvas = Image.alpha_composite(canvas, washes)
 
-d = ImageDraw.Draw(im, "RGBA")
-def xy(points): return [(int(x*S), int(y*S)) for x, y in points]
-def line(points, fill, width=1): d.line(xy(points), fill=fill, width=max(1, int(width*S)), joint="curve")
-def polygon(points, fill): d.polygon(xy(points), fill=fill)
-def ellipse(box, fill=None, outline=None, width=1):
-    d.ellipse(tuple(int(v*S) for v in box), fill=fill, outline=outline, width=max(1, int(width*S)))
+# A soft central paper glow keeps the red marks legible without a hard card box.
+glow = Image.new("RGBA", SIZE, (0, 0, 0, 0))
+glow_draw = ImageDraw.Draw(glow, "RGBA")
+glow_draw.ellipse((175 * SCALE, 64 * SCALE, 1025 * SCALE, 566 * SCALE), fill=(255, 253, 247, 112))
+glow = glow.filter(ImageFilter.GaussianBlur(76 * SCALE))
+canvas = Image.alpha_composite(canvas, glow)
 
-# Fine architectural frame and registration marks.
-d.rounded_rectangle((26*S, 26*S, (W-26)*S, (H-26)*S), radius=13*S, outline=(201, 162, 104, 95), width=1*S)
-for x, y, sx, sy in [(48,48,1,1),(W-48,48,-1,1),(48,H-48,1,-1),(W-48,H-48,-1,-1)]:
-    line([(x,y),(x+18*sx,y)], (219,181,116,190), 1.4)
-    line([(x,y),(x,y+18*sy)], (219,181,116,190), 1.4)
+# Fine paper grain and a few understated fibers; deterministic for repeatable exports.
+rng = random.Random(20261115)
+texture = Image.new("RGBA", SIZE, (0, 0, 0, 0))
+texture_draw = ImageDraw.Draw(texture, "RGBA")
+for _ in range(17000):
+    x, y = rng.randrange(SIZE[0]), rng.randrange(SIZE[1])
+    alpha = rng.randrange(4, 13)
+    if rng.randrange(2):
+        color = (101, 79, 55, alpha)
+    else:
+        color = (255, 255, 249, alpha)
+    texture_draw.point((x, y), fill=color)
+for _ in range(470):
+    x, y = rng.randrange(SIZE[0]), rng.randrange(SIZE[1])
+    length = rng.randrange(5, 22) * SCALE
+    texture_draw.line((x, y, x + length, y + rng.randrange(-2, 3) * SCALE), fill=(130, 102, 70, 12), width=SCALE)
+canvas = Image.alpha_composite(canvas, texture)
 
-# Celestial disc, orbit rings and measured radial marks.
-cx, cy = 914, 252
-for r, alpha in [(218,16),(194,20),(168,25)]:
-    ellipse((cx-r,cy-r,cx+r,cy+r), fill=(139,35,38,alpha))
-ellipse((cx-144,cy-144,cx+144,cy+144), fill=(154,46,47,238))
-ellipse((cx-131,cy-131,cx+131,cy+131), outline=(220,167,110,155), width=1)
-ellipse((cx-112,cy-112,cx+112,cy+112), outline=(242,205,151,67), width=1)
-# Orbit arcs are drawn as lightly interrupted circles, a designed celestial instrument.
-for r, a0, a1, color, wt in [(239,202,337,(225,181,117,112),1.3),(263,18,146,(225,181,117,72),1),(207,18,165,(250,221,171,76),1)]:
-    d.arc(tuple(int(v*S) for v in (cx-r,cy-r,cx+r,cy+r)), start=a0, end=a1, fill=color, width=max(1,int(wt*S)))
-for deg in range(0, 360, 15):
-    angle = math.radians(deg)
-    r0, r1 = 249, 258 if deg % 45 == 0 else 253
-    line([(cx+r0*math.cos(angle),cy+r0*math.sin(angle)),(cx+r1*math.cos(angle),cy+r1*math.sin(angle))], (235,196,132,118), 1)
+draw = ImageDraw.Draw(canvas, "RGBA")
+# Quiet inset outline: enough structure for a social card, without competing with the marks.
+draw.rounded_rectangle(
+    (34 * SCALE, 34 * SCALE, (WIDTH - 34) * SCALE, (HEIGHT - 34) * SCALE),
+    radius=22 * SCALE,
+    outline=(137, 105, 75, 75),
+    width=1 * SCALE,
+)
 
-# Distant ridgelines, built as original geometric silhouettes.
-polygon([(545,405),(650,302),(700,344),(787,248),(837,316),(902,226),(977,328),(1050,266),(1168,385),(1200,397),(1200,630),(500,630)], (54,57,58,210))
-polygon([(522,459),(651,358),(711,399),(790,308),(858,390),(934,304),(1008,396),(1085,328),(1200,444),(1200,630),(490,630)], (38,42,43,245))
-polygon([(500,518),(632,425),(713,467),(818,365),(890,459),(976,383),(1060,476),(1132,418),(1200,476),(1200,630),(470,630)], (28,32,33,255))
-# Fine ridge accents in muted gold and pale stone.
-line([(545,405),(650,302),(700,344),(787,248),(837,316)], (204,170,116,115), 1.5)
-line([(837,316),(902,226),(977,328),(1050,266),(1168,385)], (204,170,116,88), 1.3)
-line([(522,459),(651,358),(711,399),(790,308),(858,390)], (230,220,197,75), 1)
-line([(858,390),(934,304),(1008,396),(1085,328),(1200,444)], (230,220,197,62), 1)
+# Large, correctly branded marks: the red seal and the existing red Gu Zhen Ren wordmark.
+seal = Image.open(SEAL).convert("RGBA")
+seal_size = 202 * SCALE
+seal = seal.resize((seal_size, seal_size), Image.Resampling.LANCZOS)
+wordmark = Image.open(WORDMARK).convert("RGBA")
+wordmark = wordmark.crop(wordmark.getchannel("A").getbbox())
+wordmark_width = 770 * SCALE
+wordmark_height = round(wordmark.height * wordmark_width / wordmark.width)
+wordmark = wordmark.resize((wordmark_width, wordmark_height), Image.Resampling.LANCZOS)
 
-# A small, hand-drawn Gu moth mark at the center of the celestial disc.
-# Its symmetry is deliberate graphic design, not a generated character image.
-body = (cx, 246)
-polygon([(cx-7,242),(cx-44,215),(cx-71,219),(cx-53,239),(cx-30,252),(cx-11,253)], (237,208,149,230))
-polygon([(cx+7,242),(cx+44,215),(cx+71,219),(cx+53,239),(cx+30,252),(cx+11,253)], (237,208,149,230))
-polygon([(cx-8,250),(cx-43,260),(cx-54,280),(cx-25,272),(cx-9,260)], (199,157,103,220))
-polygon([(cx+8,250),(cx+43,260),(cx+54,280),(cx+25,272),(cx+9,260)], (199,157,103,220))
-line([(cx,231),(cx,278)], (247,231,179,255), 3)
-ellipse((cx-4,227,cx+4,235), fill=(251,232,186,255))
-line([(cx-2,229),(cx-14,216)], (247,231,179,210), 1)
-line([(cx+2,229),(cx+14,216)], (247,231,179,210), 1)
-for side in (-1,1):
-    line([(cx+side*12,238),(cx+side*45,225),(cx+side*60,224)], (255,230,184,145), 1)
-    line([(cx+side*10,250),(cx+side*39,263),(cx+side*46,272)], (255,230,184,130), 1)
+gap = 46 * SCALE
+composition_width = seal.width + gap + wordmark.width
+left = (SIZE[0] - composition_width) // 2
+seal_top = (SIZE[1] - seal.height) // 2
+wordmark_left = left + seal.width + gap
+wordmark_top = (SIZE[1] - wordmark.height) // 2
 
-# Left-side typographic hierarchy; all text remains live-editable in source.
-serif = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
-serif_bold = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-sans = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-sans_bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-def font(path, size): return ImageFont.truetype(path, int(size*S))
-def text(pos, value, f, fill, spacing=0):
-    x, y = pos
-    if not spacing:
-        d.text((int(x*S),int(y*S)), value, font=f, fill=fill)
-        return
-    for ch in value:
-        d.text((int(x*S),int(y*S)), ch, font=f, fill=fill)
-        x += d.textlength(ch, font=f) / S + spacing
+# Tiny soft contact shadows lift the transparent artwork from the paper texture.
+shadow_layer = Image.new("RGBA", SIZE, (0, 0, 0, 0))
+shadow_alpha = seal.getchannel("A").point(lambda value: round(value * 0.14))
+shadow = Image.new("RGBA", seal.size, (82, 42, 34, 0))
+shadow.putalpha(shadow_alpha)
+shadow_layer.alpha_composite(shadow, (left + 2 * SCALE, seal_top + 5 * SCALE))
+word_shadow_alpha = wordmark.getchannel("A").point(lambda value: round(value * 0.12))
+word_shadow = Image.new("RGBA", wordmark.size, (82, 42, 34, 0))
+word_shadow.putalpha(word_shadow_alpha)
+shadow_layer.alpha_composite(word_shadow, (wordmark_left + SCALE, wordmark_top + 4 * SCALE))
+shadow_layer = shadow_layer.filter(ImageFilter.GaussianBlur(5 * SCALE))
+canvas = Image.alpha_composite(canvas, shadow_layer)
+canvas.alpha_composite(seal, (left, seal_top))
+canvas.alpha_composite(wordmark, (wordmark_left, wordmark_top))
 
-text((82,112), "THE GU WORLD", font(sans_bold,13), (225,184,119,255), spacing=3.0)
-line([(82,145),(128,145)], (155,52,48,255), 3)
-text((78,164), "GU ZHEN REN", font(serif_bold,58), (246,239,222,255))
-text((83,248), "ENCYCLOPAEDIA", font(sans_bold,17), (204,163,112,255), spacing=3.0)
-line([(82,291),(452,291)], (213,172,113,130), 1)
-text((82,319), "Characters · Gu · Cultivation", font(sans,17), (226,218,202,238))
-text((82,347), "A field guide to a world of" , font(sans,17), (226,218,202,238))
-text((82,375), "ambition, change and living Gu.", font(sans,17), (226,218,202,238))
-
-# Footer signature and seal block.
-line([(82,500),(1116,500)], (207,167,111,94), 1)
-d.rounded_rectangle((82*S,525*S,122*S,565*S), radius=5*S, fill=(139,35,38,255), outline=(222,181,118,235), width=1*S)
-# Original abstract seal mark: balanced bars and a central aperture.
-line([(91,536),(113,536)], (248,230,194,255), 2)
-line([(91,543),(113,543)], (248,230,194,255), 2)
-line([(91,550),(113,550)], (248,230,194,255), 2)
-line([(98,532),(98,559)], (248,230,194,220), 1)
-line([(106,532),(106,559)], (248,230,194,220), 1)
-text((139,535), "REVEREND INSANITY ENCYCLOPAEDIA", font(sans_bold,11), (230,211,176,255), spacing=1.55)
-text((139,555), "THEOMNIARCH.COM.NG", font(sans,9), (177,165,146,230), spacing=1.4)
-
-# Restrained grain for a printed, editorial finish.
-random.seed(1841)
-noise = Image.new("RGBA", (w,h), (0,0,0,0)); nd = ImageDraw.Draw(noise)
-for _ in range(14500):
-    x=random.randrange(w); y=random.randrange(h); alpha=random.randrange(3,12)
-    nd.point((x,y), fill=(245,223,184,alpha))
-im = Image.alpha_composite(im.convert("RGBA"), noise).convert("RGB")
-im = im.resize((W,H), Image.Resampling.LANCZOS)
-OUT.parent.mkdir(parents=True, exist_ok=True)
-im.save(OUT, "JPEG", quality=92, optimize=True, progressive=True)
-print(f"Wrote hand-designed social card: {OUT} ({W}x{H})")
+canvas.convert("RGB").resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS).save(
+    OUT, "JPEG", quality=94, optimize=True, progressive=True
+)
+print(f"Wrote light-theme Gu insignia share card: {OUT} ({WIDTH}x{HEIGHT})")
