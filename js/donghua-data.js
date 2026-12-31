@@ -3,47 +3,47 @@
  * Do not hand-edit this file; change the seed in version control or edit the
  * workflow/script instead, since the next scheduled run overwrites it. */
 window.OMNIARCH_DONGHUA = {
-  "updatedAt": "2026-12-11T22:50:17.495Z",
+  "updatedAt": "2026-12-31T13:51:57.643Z",
   "source": "youtube-api",
   "featured": {
-    "id": "EJzb9cxZIys",
-    "title": "Reverend Insanity Fan-made Donghua || Episode 37: Pushing for the Middle Stage",
+    "id": "57CpUnN0BVY",
+    "title": "Reverend Insanity Fan-made Donghua || Episode 45:  There's More to a Clan Than Rules",
     "channel": "The Omniarch ",
     "creator": "The Omniarch ",
     "creatorUrl": "https://www.youtube.com/channel/UCZx989N8DnL5zY9Pfp1KVZQ",
-    "url": "https://www.youtube.com/watch?v=EJzb9cxZIys",
+    "url": "https://www.youtube.com/watch?v=57CpUnN0BVY",
     "playlistUrl": "https://www.youtube.com/playlist?list=PLMSNfaCG3cUk",
-    "thumbnail": "https://i.ytimg.com/vi/EJzb9cxZIys/maxresdefault.jpg"
+    "thumbnail": "https://i.ytimg.com/vi/57CpUnN0BVY/maxresdefault.jpg"
   },
   "videos": [
     {
-      "id": "EJzb9cxZIys",
-      "title": "Reverend Insanity Fan-made Donghua || Episode 37: Pushing for the Middle Stage",
+      "id": "57CpUnN0BVY",
+      "title": "Reverend Insanity Fan-made Donghua || Episode 45:  There's More to a Clan Than Rules",
       "channel": "The Omniarch",
       "creator": "The Omniarch",
       "creatorUrl": "https://www.youtube.com/channel/UCZx989N8DnL5zY9Pfp1KVZQ",
-      "url": "https://www.youtube.com/watch?v=EJzb9cxZIys",
-      "thumbnail": "https://i.ytimg.com/vi/EJzb9cxZIys/maxresdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=57CpUnN0BVY",
+      "thumbnail": "https://i.ytimg.com/vi/57CpUnN0BVY/maxresdefault.jpg",
       "kind": "own"
     },
     {
-      "id": "MGEsQ6ylMV0",
-      "title": "Reverend Insanity Fan-made Donghua || Epsidode 36: Even Heaven Is on My Side!",
+      "id": "tiKxT2a2Uic",
+      "title": "Reverend Insanity Fan-made Donghua || Episode 44: A Gentleman's Lie",
       "channel": "The Omniarch",
       "creator": "The Omniarch",
       "creatorUrl": "https://www.youtube.com/channel/UCZx989N8DnL5zY9Pfp1KVZQ",
-      "url": "https://www.youtube.com/watch?v=MGEsQ6ylMV0",
-      "thumbnail": "https://i.ytimg.com/vi/MGEsQ6ylMV0/maxresdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=tiKxT2a2Uic",
+      "thumbnail": "https://i.ytimg.com/vi/tiKxT2a2Uic/maxresdefault.jpg",
       "kind": "own"
     },
     {
-      "id": "lBPTSKZ4ztM",
-      "title": "The 3 Layers of Immortality in Reverend Insanity",
+      "id": "-Xyi8ZKbuNw",
+      "title": "Gu Zhen Ren Encyclopaedia",
       "channel": "The Omniarch",
       "creator": "The Omniarch",
       "creatorUrl": "https://www.youtube.com/channel/UCZx989N8DnL5zY9Pfp1KVZQ",
-      "url": "https://www.youtube.com/watch?v=lBPTSKZ4ztM",
-      "thumbnail": "https://i.ytimg.com/vi/lBPTSKZ4ztM/maxresdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-Xyi8ZKbuNw",
+      "thumbnail": "https://i.ytimg.com/vi/-Xyi8ZKbuNw/hqdefault.jpg",
       "kind": "own"
     },
     {
@@ -55,7 +55,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=UAL3biqVm2s",
       "thumbnail": "https://i.ytimg.com/vi/UAL3biqVm2s/maxresdefault.jpg",
       "kind": "community",
-      "views": 529460
+      "views": 541997
     },
     {
       "id": "GIk9QqlOyhw",
@@ -66,18 +66,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=GIk9QqlOyhw",
       "thumbnail": "https://i.ytimg.com/vi/GIk9QqlOyhw/maxresdefault.jpg",
       "kind": "community",
-      "views": 489531
-    },
-    {
-      "id": "8tl-s54Yj44",
-      "title": "Fang Yuan vs Evil Characters #shorts",
-      "channel": "CapEditz219",
-      "creator": "CapEditz219",
-      "creatorUrl": "https://www.youtube.com/channel/UCGnzz0HFWCRXPX4Vh036uQw",
-      "url": "https://www.youtube.com/watch?v=8tl-s54Yj44",
-      "thumbnail": "https://i.ytimg.com/vi/8tl-s54Yj44/maxresdefault.jpg",
-      "kind": "community",
-      "views": 483902
+      "views": 498499
     },
     {
       "id": "-OUdHKt6bpM",
@@ -88,7 +77,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=-OUdHKt6bpM",
       "thumbnail": "https://i.ytimg.com/vi/-OUdHKt6bpM/maxresdefault.jpg",
       "kind": "community",
-      "views": 430837
+      "views": 446048
+    },
+    {
+      "id": "f2r9AWN50wM",
+      "title": "[Part 1-2]The Most Evil Protagonist In Fiction - Fang Yuan|Manhwa explain in Hindi",
+      "channel": "ANIME RITHOK ",
+      "creator": "ANIME RITHOK ",
+      "creatorUrl": "https://www.youtube.com/channel/UCCR0C_qbPqTMSqEZKTFhkmQ",
+      "url": "https://www.youtube.com/watch?v=f2r9AWN50wM",
+      "thumbnail": "https://i.ytimg.com/vi/f2r9AWN50wM/maxresdefault.jpg",
+      "kind": "community",
+      "views": 317784
     }
   ],
   "trending": [
@@ -101,7 +101,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=UAL3biqVm2s",
       "thumbnail": "https://i.ytimg.com/vi/UAL3biqVm2s/maxresdefault.jpg",
       "kind": "community",
-      "views": 529460
+      "views": 541997
     },
     {
       "id": "GIk9QqlOyhw",
@@ -112,18 +112,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=GIk9QqlOyhw",
       "thumbnail": "https://i.ytimg.com/vi/GIk9QqlOyhw/maxresdefault.jpg",
       "kind": "community",
-      "views": 489531
-    },
-    {
-      "id": "8tl-s54Yj44",
-      "title": "Fang Yuan vs Evil Characters #shorts",
-      "channel": "CapEditz219",
-      "creator": "CapEditz219",
-      "creatorUrl": "https://www.youtube.com/channel/UCGnzz0HFWCRXPX4Vh036uQw",
-      "url": "https://www.youtube.com/watch?v=8tl-s54Yj44",
-      "thumbnail": "https://i.ytimg.com/vi/8tl-s54Yj44/maxresdefault.jpg",
-      "kind": "community",
-      "views": 483902
+      "views": 498499
     },
     {
       "id": "-OUdHKt6bpM",
@@ -134,7 +123,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=-OUdHKt6bpM",
       "thumbnail": "https://i.ytimg.com/vi/-OUdHKt6bpM/maxresdefault.jpg",
       "kind": "community",
-      "views": 430837
+      "views": 446048
     },
     {
       "id": "f2r9AWN50wM",
@@ -145,18 +134,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=f2r9AWN50wM",
       "thumbnail": "https://i.ytimg.com/vi/f2r9AWN50wM/maxresdefault.jpg",
       "kind": "community",
-      "views": 310644
-    },
-    {
-      "id": "WwsUQcEouFE",
-      "title": "FANG YUAN - The Most F**KED UP Main Character😨| Why this Manhua Got CANCELLED! | BwH",
-      "channel": "BokuWaHarshit",
-      "creator": "BokuWaHarshit",
-      "creatorUrl": "https://www.youtube.com/channel/UCDGj-mRDx4jO4sB4208JvdA",
-      "url": "https://www.youtube.com/watch?v=WwsUQcEouFE",
-      "thumbnail": "https://i.ytimg.com/vi/WwsUQcEouFE/maxresdefault.jpg",
-      "kind": "community",
-      "views": 269673
+      "views": 317784
     },
     {
       "id": "dMTg-3mMdqw",
@@ -167,7 +145,29 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=dMTg-3mMdqw",
       "thumbnail": "https://i.ytimg.com/vi/dMTg-3mMdqw/maxresdefault.jpg",
       "kind": "community",
-      "views": 261705
+      "views": 276217
+    },
+    {
+      "id": "WwsUQcEouFE",
+      "title": "FANG YUAN - The Most F**KED UP Main Character😨| Why this Manhua Got CANCELLED! | BwH",
+      "channel": "BokuWaHarshit",
+      "creator": "BokuWaHarshit",
+      "creatorUrl": "https://www.youtube.com/channel/UCDGj-mRDx4jO4sB4208JvdA",
+      "url": "https://www.youtube.com/watch?v=WwsUQcEouFE",
+      "thumbnail": "https://i.ytimg.com/vi/WwsUQcEouFE/maxresdefault.jpg",
+      "kind": "community",
+      "views": 272535
+    },
+    {
+      "id": "DDHQqOgs7wE",
+      "title": "Fang Yuan Vs Subaru full Fight animated #webnovel #fangyuan #reverendinsanity #subaru #rezero",
+      "channel": "Peak Seeker",
+      "creator": "Peak Seeker",
+      "creatorUrl": "https://www.youtube.com/channel/UC-PV43Z_nPVUBMFEM_rhv-g",
+      "url": "https://www.youtube.com/watch?v=DDHQqOgs7wE",
+      "thumbnail": "https://i.ytimg.com/vi/DDHQqOgs7wE/maxresdefault.jpg",
+      "kind": "community",
+      "views": 251313
     },
     {
       "id": "KejJ4yjkUoE",
@@ -178,7 +178,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=KejJ4yjkUoE",
       "thumbnail": "https://i.ytimg.com/vi/KejJ4yjkUoE/maxresdefault.jpg",
       "kind": "community",
-      "views": 215628
+      "views": 241505
     },
     {
       "id": "YJH8AqiTrRc",
@@ -189,7 +189,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=YJH8AqiTrRc",
       "thumbnail": "https://i.ytimg.com/vi/YJH8AqiTrRc/maxresdefault.jpg",
       "kind": "community",
-      "views": 163743
+      "views": 169967
+    },
+    {
+      "id": "NpvuOgQTPFw",
+      "title": "Reverend Insanity VS Lord Of The Mysteries | #trending #manhwa #reverend_insanity #fangyuan #lotm",
+      "channel": "Ayato",
+      "creator": "Ayato",
+      "creatorUrl": "https://www.youtube.com/channel/UCU8hjccKnJii-GGIOOKmr5Q",
+      "url": "https://www.youtube.com/watch?v=NpvuOgQTPFw",
+      "thumbnail": "https://i.ytimg.com/vi/NpvuOgQTPFw/maxresdefault.jpg",
+      "kind": "community",
+      "views": 164399
     },
     {
       "id": "qN9L5mo95lU",
@@ -200,7 +211,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=qN9L5mo95lU",
       "thumbnail": "https://i.ytimg.com/vi/qN9L5mo95lU/maxresdefault.jpg",
       "kind": "community",
-      "views": 156478
+      "views": 158743
     },
     {
       "id": "WnkiRomfrxM",
@@ -211,7 +222,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=WnkiRomfrxM",
       "thumbnail": "https://i.ytimg.com/vi/WnkiRomfrxM/hqdefault.jpg",
       "kind": "community",
-      "views": 155653
+      "views": 155996
     },
     {
       "id": "7dKbkdnY61g",
@@ -222,7 +233,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=7dKbkdnY61g",
       "thumbnail": "https://i.ytimg.com/vi/7dKbkdnY61g/maxresdefault.jpg",
       "kind": "community",
-      "views": 153096
+      "views": 155306
     },
     {
       "id": "lJiINdGDYio",
@@ -233,7 +244,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=lJiINdGDYio",
       "thumbnail": "https://i.ytimg.com/vi/lJiINdGDYio/maxresdefault.jpg",
       "kind": "community",
-      "views": 143415
+      "views": 152574
     },
     {
       "id": "dsGgt6mDmUg",
@@ -242,9 +253,9 @@ window.OMNIARCH_DONGHUA = {
       "creator": "Haisi",
       "creatorUrl": "https://www.youtube.com/channel/UCZDdlzBwjBXnejY1_jbo9jw",
       "url": "https://www.youtube.com/watch?v=dsGgt6mDmUg",
-      "thumbnail": "https://i.ytimg.com/vi/dsGgt6mDmUg/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/dsGgt6mDmUg/maxresdefault.jpg",
       "kind": "community",
-      "views": 141007
+      "views": 142721
     },
     {
       "id": "bCMR2SfuUf0",
@@ -255,7 +266,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=bCMR2SfuUf0",
       "thumbnail": "https://i.ytimg.com/vi/bCMR2SfuUf0/maxresdefault.jpg",
       "kind": "community",
-      "views": 137204
+      "views": 139030
     },
     {
       "id": "HlfmETaGUWA",
@@ -266,7 +277,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=HlfmETaGUWA",
       "thumbnail": "https://i.ytimg.com/vi/HlfmETaGUWA/maxresdefault.jpg",
       "kind": "community",
-      "views": 130258
+      "views": 132880
     },
     {
       "id": "XmuwiuJpXDM",
@@ -277,18 +288,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=XmuwiuJpXDM",
       "thumbnail": "https://i.ytimg.com/vi/XmuwiuJpXDM/maxresdefault.jpg",
       "kind": "community",
-      "views": 119880
-    },
-    {
-      "id": "gqAgRqmC3fE",
-      "title": "REVEREND INSANITY IS A MASTERPIECE (and why you shouldn't read it)",
-      "channel": "Content Savant",
-      "creator": "Content Savant",
-      "creatorUrl": "https://www.youtube.com/channel/UCHFYJPHg6mO0uEMhIla8lFQ",
-      "url": "https://www.youtube.com/watch?v=gqAgRqmC3fE",
-      "thumbnail": "https://i.ytimg.com/vi/gqAgRqmC3fE/hqdefault.jpg",
-      "kind": "community",
-      "views": 119764
+      "views": 122830
     },
     {
       "id": "rYIOHdssdmU",
@@ -299,7 +299,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=rYIOHdssdmU",
       "thumbnail": "https://i.ytimg.com/vi/rYIOHdssdmU/maxresdefault.jpg",
       "kind": "community",
-      "views": 114528
+      "views": 122110
+    },
+    {
+      "id": "gqAgRqmC3fE",
+      "title": "REVEREND INSANITY IS A MASTERPIECE (and why you shouldn't read it)",
+      "channel": "Content Savant",
+      "creator": "Content Savant",
+      "creatorUrl": "https://www.youtube.com/channel/UCHFYJPHg6mO0uEMhIla8lFQ",
+      "url": "https://www.youtube.com/watch?v=gqAgRqmC3fE",
+      "thumbnail": "https://i.ytimg.com/vi/gqAgRqmC3fE/hqdefault.jpg",
+      "kind": "community",
+      "views": 121032
     },
     {
       "id": "tAC1hy1fREU",
@@ -310,18 +321,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=tAC1hy1fREU",
       "thumbnail": "https://i.ytimg.com/vi/tAC1hy1fREU/maxresdefault.jpg",
       "kind": "community",
-      "views": 113694
+      "views": 116720
     },
     {
       "id": "duC-qto7_7s",
       "title": "This is Fang Yuan Perseverance #fangyuan #edit",
-      "channel": "FANG YUAN",
-      "creator": "FANG YUAN",
+      "channel": "CrownlessMajesty",
+      "creator": "CrownlessMajesty",
       "creatorUrl": "https://www.youtube.com/channel/UCkP0RncH4vN-E3qPJpqbmOg",
       "url": "https://www.youtube.com/watch?v=duC-qto7_7s",
       "thumbnail": "https://i.ytimg.com/vi/duC-qto7_7s/maxresdefault.jpg",
       "kind": "community",
-      "views": 96653
+      "views": 103044
     },
     {
       "id": "S3qOEWeEYgM",
@@ -332,40 +343,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=S3qOEWeEYgM",
       "thumbnail": "https://i.ytimg.com/vi/S3qOEWeEYgM/maxresdefault.jpg",
       "kind": "community",
-      "views": 86497
-    },
-    {
-      "id": "aX1fIM19U9s",
-      "title": "Gu Daoist Master FULL Chapter 1-96(END) - Reverend Insanity - Manhwa Recap",
-      "channel": "Pikachu Recap",
-      "creator": "Pikachu Recap",
-      "creatorUrl": "https://www.youtube.com/channel/UCoHTYsTtGaoCc0tLw7Qt9pA",
-      "url": "https://www.youtube.com/watch?v=aX1fIM19U9s",
-      "thumbnail": "https://i.ytimg.com/vi/aX1fIM19U9s/maxresdefault.jpg",
-      "kind": "community",
-      "views": 76320
-    },
-    {
-      "id": "SPqlh2aXtYc",
-      "title": "JUSTICE — by Fang Yuan. [REVEREND INSANITY]",
-      "channel": "Blue D Mood",
-      "creator": "Blue D Mood",
-      "creatorUrl": "https://www.youtube.com/channel/UCGp18J9beREx0Ghp0VpYCgg",
-      "url": "https://www.youtube.com/watch?v=SPqlh2aXtYc",
-      "thumbnail": "https://i.ytimg.com/vi/SPqlh2aXtYc/maxresdefault.jpg",
-      "kind": "community",
-      "views": 69758
-    },
-    {
-      "id": "3L3zjzN1Yz8",
-      "title": "Minecraft Cổ Chân Nhân Có Gì Vui? | Minecraft Guzhenren",
-      "channel": "Cid màu mè",
-      "creator": "Cid màu mè",
-      "creatorUrl": "https://www.youtube.com/channel/UCJ6MIRQRKUeqktqJUMhBRzQ",
-      "url": "https://www.youtube.com/watch?v=3L3zjzN1Yz8",
-      "thumbnail": "https://i.ytimg.com/vi/3L3zjzN1Yz8/maxresdefault.jpg",
-      "kind": "community",
-      "views": 67241
+      "views": 87912
     },
     {
       "id": "RTbi7Id6Leo",
@@ -376,18 +354,29 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=RTbi7Id6Leo",
       "thumbnail": "https://i.ytimg.com/vi/RTbi7Id6Leo/maxresdefault.jpg",
       "kind": "community",
-      "views": 67021
+      "views": 72824
     },
     {
-      "id": "8vlwceCRrE4",
-      "title": "Reverend Insanity: The Cruelest Protagonist in all of Fiction",
-      "channel": "Schikan",
-      "creator": "Schikan",
-      "creatorUrl": "https://www.youtube.com/channel/UCkCxWJomGzGJn2MDbr-u4Ww",
-      "url": "https://www.youtube.com/watch?v=8vlwceCRrE4",
-      "thumbnail": "https://i.ytimg.com/vi/8vlwceCRrE4/maxresdefault.jpg",
+      "id": "SPqlh2aXtYc",
+      "title": "JUSTICE — by Fang Yuan. [REVEREND INSANITY]",
+      "channel": "Blue D Mood",
+      "creator": "Blue D Mood",
+      "creatorUrl": "https://www.youtube.com/channel/UCGp18J9beREx0Ghp0VpYCgg",
+      "url": "https://www.youtube.com/watch?v=SPqlh2aXtYc",
+      "thumbnail": "https://i.ytimg.com/vi/SPqlh2aXtYc/maxresdefault.jpg",
       "kind": "community",
-      "views": 65298
+      "views": 72597
+    },
+    {
+      "id": "3L3zjzN1Yz8",
+      "title": "Minecraft Cổ Chân Nhân Có Gì Vui? | Minecraft Guzhenren",
+      "channel": "Cid màu mè",
+      "creator": "Cid màu mè",
+      "creatorUrl": "https://www.youtube.com/channel/UCJ6MIRQRKUeqktqJUMhBRzQ",
+      "url": "https://www.youtube.com/watch?v=3L3zjzN1Yz8",
+      "thumbnail": "https://i.ytimg.com/vi/3L3zjzN1Yz8/maxresdefault.jpg",
+      "kind": "community",
+      "views": 67746
     },
     {
       "id": "VsUgteh5tsg",
@@ -398,18 +387,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=VsUgteh5tsg",
       "thumbnail": "https://i.ytimg.com/vi/VsUgteh5tsg/maxresdefault.jpg",
       "kind": "community",
-      "views": 59368
-    },
-    {
-      "id": "2Wzq94gXfwA",
-      "title": "(FANG YUAN) I AM A TRUE PERSON.[POEM]",
-      "channel": "Blue D Mood",
-      "creator": "Blue D Mood",
-      "creatorUrl": "https://www.youtube.com/channel/UCGp18J9beREx0Ghp0VpYCgg",
-      "url": "https://www.youtube.com/watch?v=2Wzq94gXfwA",
-      "thumbnail": "https://i.ytimg.com/vi/2Wzq94gXfwA/maxresdefault.jpg",
-      "kind": "community",
-      "views": 55932
+      "views": 60909
     },
     {
       "id": "aV8feCP578A",
@@ -420,7 +398,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=aV8feCP578A",
       "thumbnail": "https://i.ytimg.com/vi/aV8feCP578A/maxresdefault.jpg",
       "kind": "community",
-      "views": 45522
+      "views": 50015
+    },
+    {
+      "id": "k0l-cB1Llpg",
+      "title": "Fang Yuan x Love Story | Blue Dragon Whale Arc",
+      "channel": "Immortal",
+      "creator": "Immortal",
+      "creatorUrl": "https://www.youtube.com/channel/UCkt_B4-uHUpWAt0pEgkw8tg",
+      "url": "https://www.youtube.com/watch?v=k0l-cB1Llpg",
+      "thumbnail": "https://i.ytimg.com/vi/k0l-cB1Llpg/maxresdefault.jpg",
+      "kind": "community",
+      "views": 47843
     },
     {
       "id": "_agfaQ9EHSY",
@@ -431,29 +420,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=_agfaQ9EHSY",
       "thumbnail": "https://i.ytimg.com/vi/_agfaQ9EHSY/maxresdefault.jpg",
       "kind": "community",
-      "views": 42421
-    },
-    {
-      "id": "SOgMXqVE1HI",
-      "title": "Fang Yuan| monologue • ambition• Quote•  Meditation| Venerable FY ",
-      "channel": "xe-INSANTY ",
-      "creator": "xe-INSANTY ",
-      "creatorUrl": "https://www.youtube.com/channel/UC3qxAFh3iQ4jXBvbJOYLqrA",
-      "url": "https://www.youtube.com/watch?v=SOgMXqVE1HI",
-      "thumbnail": "https://i.ytimg.com/vi/SOgMXqVE1HI/hqdefault.jpg",
-      "kind": "community",
-      "views": 37116
-    },
-    {
-      "id": "SlfQo1FuCKQ",
-      "title": "(COMPLETE) Reverend Insanity -FULL Chapter- Manhwa Recap #@manhwa-mirar",
-      "channel": "Manhwa Mirar - Manhwa recap",
-      "creator": "Manhwa Mirar - Manhwa recap",
-      "creatorUrl": "https://www.youtube.com/channel/UCXd_y-F8qG2KYvJFzV6ewtg",
-      "url": "https://www.youtube.com/watch?v=SlfQo1FuCKQ",
-      "thumbnail": "https://i.ytimg.com/vi/SlfQo1FuCKQ/maxresdefault.jpg",
-      "kind": "community",
-      "views": 34144
+      "views": 43003
     },
     {
       "id": "QTdLexKMJS0",
@@ -464,7 +431,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=QTdLexKMJS0",
       "thumbnail": "https://i.ytimg.com/vi/QTdLexKMJS0/maxresdefault.jpg",
       "kind": "community",
-      "views": 25017
+      "views": 26329
     },
     {
       "id": "pTZlvihwcfM",
@@ -475,7 +442,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=pTZlvihwcfM",
       "thumbnail": "https://i.ytimg.com/vi/pTZlvihwcfM/maxresdefault.jpg",
       "kind": "community",
-      "views": 24816
+      "views": 25133
     },
     {
       "id": "YwmmExmYl3c",
@@ -486,7 +453,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=YwmmExmYl3c",
       "thumbnail": "https://i.ytimg.com/vi/YwmmExmYl3c/maxresdefault.jpg",
       "kind": "community",
-      "views": 23013
+      "views": 23309
+    },
+    {
+      "id": "GZbRgNyia8M",
+      "title": "Reverend Insanity Audiobook chapters 64-122",
+      "channel": "The Crazed Eccentric",
+      "creator": "The Crazed Eccentric",
+      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
+      "url": "https://www.youtube.com/watch?v=GZbRgNyia8M",
+      "thumbnail": "https://i.ytimg.com/vi/GZbRgNyia8M/maxresdefault.jpg",
+      "kind": "community",
+      "views": 23067
     },
     {
       "id": "G_9EOhwESiU",
@@ -497,7 +475,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=G_9EOhwESiU",
       "thumbnail": "https://i.ytimg.com/vi/G_9EOhwESiU/maxresdefault.jpg",
       "kind": "community",
-      "views": 21628
+      "views": 21658
     },
     {
       "id": "ypcZ77jqQwA",
@@ -508,29 +486,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=ypcZ77jqQwA",
       "thumbnail": "https://i.ytimg.com/vi/ypcZ77jqQwA/maxresdefault.jpg",
       "kind": "community",
-      "views": 18430
-    },
-    {
-      "id": "jP5eJ6tNp4A",
-      "title": "Reverend Insanity Audiobook chapters 176-227",
-      "channel": "The Crazed Eccentric",
-      "creator": "The Crazed Eccentric",
-      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
-      "url": "https://www.youtube.com/watch?v=jP5eJ6tNp4A",
-      "thumbnail": "https://i.ytimg.com/vi/jP5eJ6tNp4A/maxresdefault.jpg",
-      "kind": "community",
-      "views": 16823
-    },
-    {
-      "id": "nw_WvFUnu40",
-      "title": "Reverend Insanity Audiobook chapters 228-280",
-      "channel": "The Crazed Eccentric",
-      "creator": "The Crazed Eccentric",
-      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
-      "url": "https://www.youtube.com/watch?v=nw_WvFUnu40",
-      "thumbnail": "https://i.ytimg.com/vi/nw_WvFUnu40/maxresdefault.jpg",
-      "kind": "community",
-      "views": 15611
+      "views": 19996
     },
     {
       "id": "L_0DpOKtmMM",
@@ -541,51 +497,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=L_0DpOKtmMM",
       "thumbnail": "https://i.ytimg.com/vi/L_0DpOKtmMM/maxresdefault.jpg",
       "kind": "community",
-      "views": 15086
+      "views": 18925
     },
     {
-      "id": "Iur5mISvn_8",
-      "title": "Reverend Insanity Audiobook Chapters 439-500",
+      "id": "jP5eJ6tNp4A",
+      "title": "Reverend Insanity Audiobook chapters 176-227",
       "channel": "The Crazed Eccentric",
       "creator": "The Crazed Eccentric",
       "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
-      "url": "https://www.youtube.com/watch?v=Iur5mISvn_8",
-      "thumbnail": "https://i.ytimg.com/vi/Iur5mISvn_8/maxresdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jP5eJ6tNp4A",
+      "thumbnail": "https://i.ytimg.com/vi/jP5eJ6tNp4A/maxresdefault.jpg",
       "kind": "community",
-      "views": 14754
-    },
-    {
-      "id": "f-oaUUxKDAI",
-      "title": "I will support Gu Zhen Ren. You will see... | RIGOD and Reverend Insanity Books",
-      "channel": "RIgod",
-      "creator": "RIgod",
-      "creatorUrl": "https://www.youtube.com/channel/UCd046bLKQVBDgVcPUc9Fi6g",
-      "url": "https://www.youtube.com/watch?v=f-oaUUxKDAI",
-      "thumbnail": "https://i.ytimg.com/vi/f-oaUUxKDAI/maxresdefault.jpg",
-      "kind": "community",
-      "views": 14691
-    },
-    {
-      "id": "wdEZoXvChts",
-      "title": "Reverend Insanity Audiobook Chapters 501-554",
-      "channel": "The Crazed Eccentric",
-      "creator": "The Crazed Eccentric",
-      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
-      "url": "https://www.youtube.com/watch?v=wdEZoXvChts",
-      "thumbnail": "https://i.ytimg.com/vi/wdEZoXvChts/maxresdefault.jpg",
-      "kind": "community",
-      "views": 14498
-    },
-    {
-      "id": "jySrIPp2Ozc",
-      "title": "Reverend Insanity Audiobook chapters 658-712",
-      "channel": "The Crazed Eccentric",
-      "creator": "The Crazed Eccentric",
-      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
-      "url": "https://www.youtube.com/watch?v=jySrIPp2Ozc",
-      "thumbnail": "https://i.ytimg.com/vi/jySrIPp2Ozc/maxresdefault.jpg",
-      "kind": "community",
-      "views": 13729
+      "views": 18145
     },
     {
       "id": "1GBke7tDFcc",
@@ -596,7 +519,62 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=1GBke7tDFcc",
       "thumbnail": "https://i.ytimg.com/vi/1GBke7tDFcc/maxresdefault.jpg",
       "kind": "community",
-      "views": 13359
+      "views": 18139
+    },
+    {
+      "id": "nw_WvFUnu40",
+      "title": "Reverend Insanity Audiobook chapters 228-280",
+      "channel": "The Crazed Eccentric",
+      "creator": "The Crazed Eccentric",
+      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
+      "url": "https://www.youtube.com/watch?v=nw_WvFUnu40",
+      "thumbnail": "https://i.ytimg.com/vi/nw_WvFUnu40/maxresdefault.jpg",
+      "kind": "community",
+      "views": 16884
+    },
+    {
+      "id": "Iur5mISvn_8",
+      "title": "Reverend Insanity Audiobook Chapters 439-500",
+      "channel": "The Crazed Eccentric",
+      "creator": "The Crazed Eccentric",
+      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
+      "url": "https://www.youtube.com/watch?v=Iur5mISvn_8",
+      "thumbnail": "https://i.ytimg.com/vi/Iur5mISvn_8/maxresdefault.jpg",
+      "kind": "community",
+      "views": 15857
+    },
+    {
+      "id": "wdEZoXvChts",
+      "title": "Reverend Insanity Audiobook Chapters 501-554",
+      "channel": "The Crazed Eccentric",
+      "creator": "The Crazed Eccentric",
+      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
+      "url": "https://www.youtube.com/watch?v=wdEZoXvChts",
+      "thumbnail": "https://i.ytimg.com/vi/wdEZoXvChts/maxresdefault.jpg",
+      "kind": "community",
+      "views": 15370
+    },
+    {
+      "id": "f-oaUUxKDAI",
+      "title": "I will support Gu Zhen Ren. You will see... | RIGOD and Reverend Insanity Books",
+      "channel": "RIgod",
+      "creator": "RIgod",
+      "creatorUrl": "https://www.youtube.com/channel/UCd046bLKQVBDgVcPUc9Fi6g",
+      "url": "https://www.youtube.com/watch?v=f-oaUUxKDAI",
+      "thumbnail": "https://i.ytimg.com/vi/f-oaUUxKDAI/maxresdefault.jpg",
+      "kind": "community",
+      "views": 14891
+    },
+    {
+      "id": "jySrIPp2Ozc",
+      "title": "Reverend Insanity Audiobook chapters 658-712",
+      "channel": "The Crazed Eccentric",
+      "creator": "The Crazed Eccentric",
+      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
+      "url": "https://www.youtube.com/watch?v=jySrIPp2Ozc",
+      "thumbnail": "https://i.ytimg.com/vi/jySrIPp2Ozc/maxresdefault.jpg",
+      "kind": "community",
+      "views": 14585
     },
     {
       "id": "8T6RyfeZP1w",
@@ -607,7 +585,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=8T6RyfeZP1w",
       "thumbnail": "https://i.ytimg.com/vi/8T6RyfeZP1w/maxresdefault.jpg",
       "kind": "community",
-      "views": 13339
+      "views": 14574
     },
     {
       "id": "GfDPSxAtAJk",
@@ -618,40 +596,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=GfDPSxAtAJk",
       "thumbnail": "https://i.ytimg.com/vi/GfDPSxAtAJk/maxresdefault.jpg",
       "kind": "community",
-      "views": 13290
-    },
-    {
-      "id": "C_zBxMLBd80",
-      "title": "Reverend Insanity Audiobook chapters 555-605",
-      "channel": "The Crazed Eccentric",
-      "creator": "The Crazed Eccentric",
-      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
-      "url": "https://www.youtube.com/watch?v=C_zBxMLBd80",
-      "thumbnail": "https://i.ytimg.com/vi/C_zBxMLBd80/maxresdefault.jpg",
-      "kind": "community",
-      "views": 13085
-    },
-    {
-      "id": "gOrA7n9FEj4",
-      "title": "Reverend Insanity chapters 1969-2034",
-      "channel": "The Crazed Eccentric",
-      "creator": "The Crazed Eccentric",
-      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
-      "url": "https://www.youtube.com/watch?v=gOrA7n9FEj4",
-      "thumbnail": "https://i.ytimg.com/vi/gOrA7n9FEj4/maxresdefault.jpg",
-      "kind": "community",
-      "views": 13054
-    },
-    {
-      "id": "HaFBnwakHhc",
-      "title": "Reverend Insanity Audiobook chapters 713-765",
-      "channel": "The Crazed Eccentric",
-      "creator": "The Crazed Eccentric",
-      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
-      "url": "https://www.youtube.com/watch?v=HaFBnwakHhc",
-      "thumbnail": "https://i.ytimg.com/vi/HaFBnwakHhc/maxresdefault.jpg",
-      "kind": "community",
-      "views": 13004
+      "views": 14426
     },
     {
       "id": "0noFHWCer98",
@@ -662,7 +607,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=0noFHWCer98",
       "thumbnail": "https://i.ytimg.com/vi/0noFHWCer98/maxresdefault.jpg",
       "kind": "community",
-      "views": 12811
+      "views": 13970
     },
     {
       "id": "VfFDyzoocig",
@@ -673,7 +618,40 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=VfFDyzoocig",
       "thumbnail": "https://i.ytimg.com/vi/VfFDyzoocig/maxresdefault.jpg",
       "kind": "community",
-      "views": 12756
+      "views": 13926
+    },
+    {
+      "id": "HaFBnwakHhc",
+      "title": "Reverend Insanity Audiobook chapters 713-765",
+      "channel": "The Crazed Eccentric",
+      "creator": "The Crazed Eccentric",
+      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
+      "url": "https://www.youtube.com/watch?v=HaFBnwakHhc",
+      "thumbnail": "https://i.ytimg.com/vi/HaFBnwakHhc/maxresdefault.jpg",
+      "kind": "community",
+      "views": 13884
+    },
+    {
+      "id": "C_zBxMLBd80",
+      "title": "Reverend Insanity Audiobook chapters 555-605",
+      "channel": "The Crazed Eccentric",
+      "creator": "The Crazed Eccentric",
+      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
+      "url": "https://www.youtube.com/watch?v=C_zBxMLBd80",
+      "thumbnail": "https://i.ytimg.com/vi/C_zBxMLBd80/maxresdefault.jpg",
+      "kind": "community",
+      "views": 13852
+    },
+    {
+      "id": "gOrA7n9FEj4",
+      "title": "Reverend Insanity chapters 1969-2034",
+      "channel": "The Crazed Eccentric",
+      "creator": "The Crazed Eccentric",
+      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
+      "url": "https://www.youtube.com/watch?v=gOrA7n9FEj4",
+      "thumbnail": "https://i.ytimg.com/vi/gOrA7n9FEj4/maxresdefault.jpg",
+      "kind": "community",
+      "views": 13837
     },
     {
       "id": "cHKHNr1ywgw",
@@ -684,7 +662,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=cHKHNr1ywgw",
       "thumbnail": "https://i.ytimg.com/vi/cHKHNr1ywgw/maxresdefault.jpg",
       "kind": "community",
-      "views": 12717
+      "views": 13710
+    },
+    {
+      "id": "nIMCOvm80Cg",
+      "title": "Gu Zhen Ren… What Are You Doing With This Novel?",
+      "channel": "Peak Seeker",
+      "creator": "Peak Seeker",
+      "creatorUrl": "https://www.youtube.com/channel/UC-PV43Z_nPVUBMFEM_rhv-g",
+      "url": "https://www.youtube.com/watch?v=nIMCOvm80Cg",
+      "thumbnail": "https://i.ytimg.com/vi/nIMCOvm80Cg/maxresdefault.jpg",
+      "kind": "community",
+      "views": 13646
     },
     {
       "id": "Su1g5TaEQ-w",
@@ -695,7 +684,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=Su1g5TaEQ-w",
       "thumbnail": "https://i.ytimg.com/vi/Su1g5TaEQ-w/maxresdefault.jpg",
       "kind": "community",
-      "views": 12095
+      "views": 12835
     },
     {
       "id": "pWe8gkyUSvU",
@@ -706,40 +695,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=pWe8gkyUSvU",
       "thumbnail": "https://i.ytimg.com/vi/pWe8gkyUSvU/maxresdefault.jpg",
       "kind": "community",
-      "views": 12027
-    },
-    {
-      "id": "gY7_KywG8Gg",
-      "title": "Reverend Insanity • 01 • 020 Novel Audiobook [ ENGLISH ]",
-      "channel": "Blood Immortal Venerable",
-      "creator": "Blood Immortal Venerable",
-      "creatorUrl": "https://www.youtube.com/channel/UCxKKf7gNlLJoNgVSfSl7d_Q",
-      "url": "https://www.youtube.com/watch?v=gY7_KywG8Gg",
-      "thumbnail": "https://i.ytimg.com/vi/gY7_KywG8Gg/maxresdefault.jpg",
-      "kind": "community",
-      "views": 11433
-    },
-    {
-      "id": "q-3pndNdaFA",
-      "title": "Reverend Insanity Audiobook | Chapter 11 to 20 | (Master of Gu / Daoist Gu)",
-      "channel": "Audiobooks To Go",
-      "creator": "Audiobooks To Go",
-      "creatorUrl": "https://www.youtube.com/channel/UCqdJL-df89iOZeOQsTVyihA",
-      "url": "https://www.youtube.com/watch?v=q-3pndNdaFA",
-      "thumbnail": "https://i.ytimg.com/vi/q-3pndNdaFA/maxresdefault.jpg",
-      "kind": "community",
-      "views": 11429
-    },
-    {
-      "id": "80iAh3v312I",
-      "title": "Reverend Insanity Audiobook | Chapter 121 to 130 | (Master of Gu / Daoist Gu)",
-      "channel": "Audiobooks To Go",
-      "creator": "Audiobooks To Go",
-      "creatorUrl": "https://www.youtube.com/channel/UCqdJL-df89iOZeOQsTVyihA",
-      "url": "https://www.youtube.com/watch?v=80iAh3v312I",
-      "thumbnail": "https://i.ytimg.com/vi/80iAh3v312I/maxresdefault.jpg",
-      "kind": "community",
-      "views": 11355
+      "views": 12394
     },
     {
       "id": "W_qPm6L2LcU",
@@ -750,7 +706,51 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=W_qPm6L2LcU",
       "thumbnail": "https://i.ytimg.com/vi/W_qPm6L2LcU/maxresdefault.jpg",
       "kind": "community",
-      "views": 11184
+      "views": 11938
+    },
+    {
+      "id": "KO-B2EWi14w",
+      "title": "Reverend Insanity Audiobook Chapters 1080-1132",
+      "channel": "The Crazed Eccentric",
+      "creator": "The Crazed Eccentric",
+      "creatorUrl": "https://www.youtube.com/channel/UCWdtoK9zwYSznkZbcvCQCFA",
+      "url": "https://www.youtube.com/watch?v=KO-B2EWi14w",
+      "thumbnail": "https://i.ytimg.com/vi/KO-B2EWi14w/maxresdefault.jpg",
+      "kind": "community",
+      "views": 11683
+    },
+    {
+      "id": "q-3pndNdaFA",
+      "title": "Reverend Insanity Audiobook | Chapter 11 to 20 | (Master of Gu / Daoist Gu)",
+      "channel": "Audiobooks To Go",
+      "creator": "Audiobooks To Go",
+      "creatorUrl": "https://www.youtube.com/channel/UCqdJL-df89iOZeOQsTVyihA",
+      "url": "https://www.youtube.com/watch?v=q-3pndNdaFA",
+      "thumbnail": "https://i.ytimg.com/vi/q-3pndNdaFA/maxresdefault.jpg",
+      "kind": "community",
+      "views": 11581
+    },
+    {
+      "id": "gY7_KywG8Gg",
+      "title": "Reverend Insanity • 01 • 020 Novel Audiobook [ ENGLISH ]",
+      "channel": "Blood Immortal Venerable",
+      "creator": "Blood Immortal Venerable",
+      "creatorUrl": "https://www.youtube.com/channel/UCxKKf7gNlLJoNgVSfSl7d_Q",
+      "url": "https://www.youtube.com/watch?v=gY7_KywG8Gg",
+      "thumbnail": "https://i.ytimg.com/vi/gY7_KywG8Gg/maxresdefault.jpg",
+      "kind": "community",
+      "views": 11571
+    },
+    {
+      "id": "80iAh3v312I",
+      "title": "Reverend Insanity Audiobook | Chapter 121 to 130 | (Master of Gu / Daoist Gu)",
+      "channel": "Audiobooks To Go",
+      "creator": "Audiobooks To Go",
+      "creatorUrl": "https://www.youtube.com/channel/UCqdJL-df89iOZeOQsTVyihA",
+      "url": "https://www.youtube.com/watch?v=80iAh3v312I",
+      "thumbnail": "https://i.ytimg.com/vi/80iAh3v312I/maxresdefault.jpg",
+      "kind": "community",
+      "views": 11486
     }
   ]
 };
