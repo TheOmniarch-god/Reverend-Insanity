@@ -54,8 +54,8 @@ draw = ImageDraw.Draw(canvas, "RGBA")
 draw.rounded_rectangle(
     (34 * SCALE, 34 * SCALE, (WIDTH - 34) * SCALE, (HEIGHT - 34) * SCALE),
     radius=22 * SCALE,
-    outline=(137, 105, 75, 75),
-    width=1 * SCALE,
+    outline=(145, 36, 34, 225),
+    width=3 * SCALE,
 )
 
 # Large, correctly branded marks: the red seal and the existing red Gu Zhen Ren wordmark.
