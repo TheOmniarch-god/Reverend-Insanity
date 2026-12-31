@@ -95,15 +95,23 @@ def main():
     numbers = sorted(int(p.stem.split("-")[1]) for p in directory.glob("chapter-[0-9]*.html") if re.fullmatch(r"chapter-[0-9]+", p.stem))
     if not numbers or numbers != list(range(1, max(numbers) + 1)):
         raise SystemExit("Chapter files must form an uninterrupted sequence starting at 1")
+    import hashlib
     for n in numbers:
-        source = (directory / f'chapter-{n}.html').read_text(encoding='utf8')
+        source_path = directory / f'chapter-{n}.html'
+        source_bytes = source_path.read_bytes()
+        source = source_bytes.decode('utf8')
         parser = ProseParser()
         parser.feed(source)
         expected = len(re.findall(r'<p\b[^>]*\bid="p', source))
         if not parser.title or len(parser.rows) != expected:
             raise SystemExit(f'chapter {n}: found {len(parser.rows)} paragraphs, expected {expected}')
-        chapters.append({'number': n, 'title': parser.title.strip(), 'paragraphs': parser.rows})
-        print(f'chapter {n}: {len(parser.rows)} paragraphs')
+        # GitHub's contents API reports a Git blob SHA. Record it alongside the
+        # repository revision so a future source comparison can verify exactly
+        # which published HTML was imported.
+        blob = hashlib.sha1(b'blob ' + str(len(source_bytes)).encode('ascii') + b'\0' + source_bytes).hexdigest()
+        chapters.append({'number': n, 'title': parser.title.strip(), 'sourceRevision': revision,
+                         'sourceBlob': blob, 'paragraphs': parser.rows})
+        print(f'chapter {n}: {len(parser.rows)} paragraphs, source blob {blob}')
     payload = {'source': 'TheOmniarch-god/ri-public-site', 'revision': revision, 'chapters': chapters}
     (ROOT / 'reader/chapters.js').write_text('window.READER_DATA = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf8')
 

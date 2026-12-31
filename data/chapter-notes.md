@@ -170,3 +170,19 @@ Every line cites its chapter. Only facts stated in the translation are recorded 
 - Ying Xiong secretly uses Moon Shadow Gu, a Fourth Revolution Gu adept at concealment that restrains primeval essence in a Gu Master’s primeval sea (Ch. 15).
 - Flower-Wine Monk kills Ying Xiong, then fights the clan elders. Some elders die and others are wounded; the Monk presses a hand to his abdomen and flees (Ch. 15).
 - This scene conflicts with the Academy Elder’s account in Chapter 7, which says Ying Xiong killed Flower-Wine Monk. Chapter 15 shows the Monk escaping this encounter but not what happens afterward; it does not reconcile the account with the skeleton Fang Yuan identifies as the Monk’s in Chapter 14 (Ch. 7, Ch. 14, Ch. 15).
+
+## Chapter 16: Pocketing It All (fully read)
+- The wall scene continues: Flower-Wine Monk returns to the hidden cavern after killing Gu Yue Ying Xiong and fighting the elders. Moon Shadow Gu’s lingering effect restrains the Monk’s primeval essence; he dies in the cavern (Ch. 16).
+- Fang Yuan concludes that the Gu Yue Clan’s surviving elders concealed the defeat and altered the account to protect the clan’s standing. This is Fang Yuan’s explanation of the historical record (Ch. 16).
+- Fang Yuan finds fifteen primeval stones and has seventeen in total after adding his two remaining stones (Ch. 16).
+- The chamber contains dead plant Gu. Fang Yuan infers that they withered after losing their food source; he also identifies an Audiovisual Recording Gu in the wall and reasons that it was sustained by light and sound from the cavern (Ch. 16).
+- The recording reveals the historical scene and becomes the most valuable find in Fang Yuan’s view. He intends to take the recording and the other contents (Ch. 16).
+
+## Chapter 17: First Refinement of the Liquor Worm (fully read)
+- Fang Yuan calculates that the Liquor Worm would ordinarily take eleven to sixteen primeval stones to refine, while his seventeen stones should leave him with one to six (Ch. 17).
+- The Liquor Worm is slightly larger than a Moonlight Gu, soft and white like a silkworm, with a faint pearly sheen, tiny black eyes and a weight of about half an egg (Ch. 17).
+- The worm’s own wine fragrance enters Fang Yuan’s aperture and produces a thread of more concentrated primeval essence associated with the middle stage of First Revolution (Ch. 17).
+- After more than half a night of refinement, less than one percent of the worm’s body has changed. Fang Yuan attributes its resistance to a will left by Flower-Wine Monk (Ch. 17).
+- Fang Yuan suspects the Liquor Worm may once have been the Monk’s vital Gu and may have been Fifth Revolution before insufficient, irregular feeding lowered its rank. These are Fang Yuan’s deductions, not confirmed narration (Ch. 17).
+- Fang Yuan revises the estimated cost to at least thirty primeval stones, considers outside help but decides the worm must remain secret, and resolves to keep refining it. The worm is not yet fully refined into his vital Gu at the end of the chapter (Ch. 17).
+- Fang Yuan goes downstairs for breakfast after spending the night on the attempt. Fang Zheng arrives and asks why Fang Yuan stayed at the inn (Ch. 17).
