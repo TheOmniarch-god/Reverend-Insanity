@@ -63,3 +63,7 @@ Modelled on Tolkien Gateway's character, place, object and concept articles, ada
 
 ## 11. Category architecture
 The maintained category graph, current mapping, planned branches and evidence rules are in `data/category-architecture.md`. The index renders the active hierarchy from the same parent relationships used by category pages. A glossary is a cross-subject finding aid; it is not the category tree. Do not classify someone by clan, gender, occupation, or species without evidence, and do not treat an inheritance as necessarily a physical object.
+
+## 12. External editorial references
+- Baidu Baike’s entry guidance supports a clear definition of the subject, objective and concise third-person prose, relevant organization, and citations for key claims. Use these as editorial principles, not as a reason to copy Baike content: [Entry Creation](https://baike.baidu.com/en/item/Baidu%20Baike:%20Entry%20Creation/1502506) and [Learn to Edit Baike in 10 Minutes](https://baike.baidu.com/en/item/Baidu%20Baike:%20Learn%20to%20Edit%20Baike%20in%2010%20Minutes/1509884).
+- The Reverend Insanity Wiki can be consulted for topic coverage and navigation patterns, but it is a fan-edited secondary reference, not evidence for this site. Do not import uncited claims, later-volume material, or names and mechanics that are absent from the chapters reviewed here. Use the linked translation as the source of record; keep uncertain deductions attributed to the character who makes them. Example structure: [Liquor Worm](https://reverend-insanity.fandom.com/wiki/Liquor_Worm).
