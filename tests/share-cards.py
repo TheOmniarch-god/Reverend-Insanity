@@ -39,6 +39,15 @@ for record, artist, expected in cases:
 # Generic and artwork previews share the restrained, image-led treatment.
 from PIL import Image, ImageDraw
 
+site_card = Image.open(ROOT / 'assets' / 'og-image-grand-design.jpg').convert('RGB')
+assert site_card.size == (1200, 630)
+seal_pixel = site_card.getpixel((110, 230))
+assert seal_pixel[0] > seal_pixel[1] * 1.4 and seal_pixel[0] > seal_pixel[2] * 1.4, seal_pixel
+wordmark_pixel = site_card.getpixel((800, 320))
+assert wordmark_pixel[0] > wordmark_pixel[1] * 1.4 and wordmark_pixel[0] > wordmark_pixel[2] * 1.4, wordmark_pixel
+paper_pixel = site_card.getpixel((600, 50))
+assert min(paper_pixel) > 175, paper_pixel
+
 default = share_cards.build_default_card()
 assert default.size == (1200, 630)
 tile_x = (1200 - 118) // 2 - 145
