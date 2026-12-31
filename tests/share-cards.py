@@ -47,6 +47,8 @@ wordmark_pixel = site_card.getpixel((800, 320))
 assert wordmark_pixel[0] > wordmark_pixel[1] * 1.4 and wordmark_pixel[0] > wordmark_pixel[2] * 1.4, wordmark_pixel
 paper_pixel = site_card.getpixel((600, 50))
 assert min(paper_pixel) > 175, paper_pixel
+border_pixel = site_card.getpixel((35, 315))
+assert border_pixel[0] > border_pixel[1] * 1.4 and border_pixel[0] > border_pixel[2] * 1.2, border_pixel
 
 default = share_cards.build_default_card()
 assert default.size == (1200, 630)
