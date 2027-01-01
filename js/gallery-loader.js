@@ -7,7 +7,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var script = document.createElement('script');
-      script.src = '/js/gallery-data.js?v=13128eab868268d0';
+      script.src = '/js/gallery-data.js?v=601d5435d60506e1';
       script.async = true;
       script.onload = function () {
         if (window.GZR_GALLERY) {
