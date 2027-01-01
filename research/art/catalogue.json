@@ -84778,11 +84778,12 @@
     },
     {
       "id": "art-55317802923c4fd0",
-      "title": "Fang Yuan 2",
+      "title": "Fang Yuan with a Red Gu",
       "originalFilename": "Fang Yuan 2.png",
       "artist": "artist-149",
       "categories": [
-        "characters"
+        "characters",
+        "gu"
       ],
       "subjects": [
         "Fang Yuan"
@@ -84804,7 +84805,7 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "The source filename identifies Fang Yuan; visual review shows him holding a distinct red, insect-like Gu. The Gu is not identified, so the title describes its appearance rather than assigning a specific name."
     },
     {
       "id": "art-bb1c7b96f50c8589",
@@ -149549,14 +149550,18 @@
     },
     {
       "id": "art-a04bdd3d8892afe0",
-      "title": "Female Featherman",
+      "title": "Fang Yuan Refines Divine Travel Gu",
       "originalFilename": "day-26.jpg",
       "artist": "artist-149",
       "categories": [
-        "characters"
+        "characters",
+        "gu",
+        "cultivation",
+        "scenes"
       ],
       "subjects": [
-        "Featherman"
+        "Fang Yuan",
+        "Divine Travel Gu"
       ],
       "format": "illustration",
       "volume": null,
@@ -149576,7 +149581,7 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "The supplied image is a female winged Featherman; no individual name is supplied, so it is filed under the Featherman character subject without inventing a personal name."
+      "classificationEvidence": "User correction identifies the winged figure as Fang Yuan refining Divine Travel Gu; the artwork carries the phrase “Spreading My Wings and Flying Away.” Reclassified under Fang Yuan, the Gu, and the refinement scene. Creator credit remains based on the supplied Drive index and linked X post."
     },
     {
       "id": "art-a20db35c318f9ed9",
