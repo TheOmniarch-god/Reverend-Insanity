@@ -84778,12 +84778,11 @@
     },
     {
       "id": "art-55317802923c4fd0",
-      "title": "Fang Yuan with a Red Gu",
+      "title": "Fang Yuan 2",
       "originalFilename": "Fang Yuan 2.png",
       "artist": "artist-149",
       "categories": [
-        "characters",
-        "gu"
+        "characters"
       ],
       "subjects": [
         "Fang Yuan"
@@ -84805,7 +84804,7 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "The source filename identifies Fang Yuan; visual review shows him holding a distinct red, insect-like Gu. The Gu is not identified, so the title describes its appearance rather than assigning a specific name."
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
     },
     {
       "id": "art-bb1c7b96f50c8589",
