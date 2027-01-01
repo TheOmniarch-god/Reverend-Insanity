@@ -146,6 +146,14 @@ assert(/^Unknown artist \(Rednote post by 白凝冰\)$/.test(data.artists.find(a
 for(const [id,profile] of [['artist-270','5d08df45000000001100f261'],['artist-271','66fc0292000000000d0279a1'],['artist-272','672b563b000000001c019d76']]){
  const account=data.artists.find(a=>a.id===id);assert(account && account.socials.some(s=>s.name==='Rednote'&&s.url==='https://www.rednote.com/user/profile/'+profile));
 }
+const correctedBloodPath=data.files.find(f=>f.id==='art-8d0a2b34cd7d8a67');
+const publicBloodPath=ctx.window.GZR_GALLERY.files.find(f=>f.id==='art-8d0a2b34cd7d8a67');
+assert(correctedBloodPath && correctedBloodPath.title==='Fang Yuan — Blood Path');
+assert.deepEqual(correctedBloodPath.subjects,['Fang Yuan','Blood Path']);
+assert.deepEqual(correctedBloodPath.categories,['characters','cultivation','fan-takes']);
+assert.equal(publicBloodPath.subjects.join('|'),'Fang Yuan|Blood Path');
+assert.equal(publicBloodPath.categories.join('|'),'characters|cultivation|fan-takes');
+assert(correctedBloodPath.classificationEvidence.includes('Bai Ning Bing and Footless Bird are not depicted'));
 const featuredSamples=JSON.parse(fs.readFileSync('research/art/manifest/featured-artist-samples.json','utf8'));assert.equal(featuredSamples.length,2);for(const item of featuredSamples){const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist===item.artist && f.sourceId===item.id);assert.equal(f.originalFilename,item.filename);assert(!f.volume && f.classificationEvidence==='collection filename and image review');assert(/^[0-9a-f]{32}$/.test(item.md5));}
 const batch=fs.readFileSync('research/art/manifest/ruiguang-batch-2.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(batch.length,100);
