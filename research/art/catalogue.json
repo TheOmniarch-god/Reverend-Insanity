@@ -3319,7 +3319,7 @@
       "bucket": "0",
       "tier": "Low",
       "folderId": null,
-      "evidence": "Rednote (Xiaohongshu) post account 為何薄情待我, published 2026-11-26. Kept separate from the Drive-folder artist of the same name; a signature on the artwork is recorded as on-image evidence only, not as a credit.",
+      "evidence": "Rednote (Xiaohongshu) post account 為何薄情待我, published 2026-11-26. Kept separate from the Drive-folder artist of the same name; the visible 怜缚雪 signature is surfaced as a separate on-image credit, with identity not independently verified.",
       "ai": false
     },
     {
@@ -3878,7 +3878,9 @@
       "related": [],
       "creatorSource": "https://ullaseu.artstation.com/projects/zxQYv4",
       "creatorTitle": "Ren Zu in the ordinary abyss",
-      "creatorScene": "The artist relates this image to Ren Zu in the Ordinary Abyss and quotes Cognition Gu."
+      "creatorScene": "The artist relates this image to Ren Zu in the Ordinary Abyss and quotes Cognition Gu.",
+      "creatorCredit": "ullaseu",
+      "creatorCreditBasis": "Visible lower-left signature reads ullaseu. The source-folder attribution is spelled Ullasseu; both spellings are preserved as distinct evidence, without silently renaming the folder credit."
     },
     {
       "id": "snowy-encounter",
@@ -3913,7 +3915,9 @@
       "related": [],
       "creatorSource": "https://ullaseu.artstation.com/projects/x3mlZE",
       "creatorTitle": "Bai Ning Bing meeting Fang Yuan",
-      "creatorScene": "The artist identifies the encounter between Bai Ning Bing and Fang Yuan with chapter 133."
+      "creatorScene": "The artist identifies the encounter between Bai Ning Bing and Fang Yuan with chapter 133.",
+      "creatorCredit": "ullaseu",
+      "creatorCreditBasis": "Visible signature reads ullaseu. The source-folder attribution is spelled Ullasseu; both spellings are preserved as distinct evidence, without silently renaming the folder credit."
     },
     {
       "id": "winter-gathering",
@@ -3950,7 +3954,9 @@
       "related": [],
       "creatorSource": "https://ullaseu.artstation.com/projects/Nq2l2z",
       "creatorTitle": "Reverend Insanity New Year art",
-      "creatorScene": "The artist describes a New Year gathering in Dang Hun cave with Fang Yuan, Little Hu, Hei Lou Lan and Fairy Li Shan."
+      "creatorScene": "The artist describes a New Year gathering in Dang Hun cave with Fang Yuan, Little Hu, Hei Lou Lan and Fairy Li Shan.",
+      "creatorCredit": "ullaseu",
+      "creatorCreditBasis": "Visible signature reads ullaseu. The source-folder attribution is spelled Ullasseu; both spellings are preserved as distinct evidence, without silently renaming the folder credit."
     },
     {
       "id": "volume-one-duel",
@@ -4262,7 +4268,9 @@
         "fang-yuan-bai-ning-bing-3",
         "fang-yuan-bai-ning-bing-2"
       ],
-      "classificationEvidence": "collection filename or folder and thumbnail review"
+      "classificationEvidence": "collection filename or folder and thumbnail review",
+      "creatorCredit": "BUXIU",
+      "creatorCreditBasis": "Visible watermark in the image reads BUXIU. The collection folder/studio credit 轮回画室丶不修 remains separate; this records the exact on-image mark, not an independently verified alias."
     },
     {
       "id": "fang-yuan-little-beast-king",
@@ -88221,7 +88229,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "creatorCredit": "怜缚雪",
+      "creatorCreditBasis": "Visible signature on the artwork reads 怜缚雪; the matched Rednote post title also names this signature. Kept separate from uploader/folder attribution; the signature identity is not independently verified."
     },
     {
       "id": "art-e6a165a76e25dd31",
@@ -88251,7 +88261,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "creatorCredit": "怜缚雪",
+      "creatorCreditBasis": "Visible signature on the artwork reads 怜缚雪; the matched Rednote post title also names this signature. Kept separate from uploader/folder attribution; the signature identity is not independently verified."
     },
     {
       "id": "art-2b20bae274461036",
@@ -88281,7 +88293,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "creatorCredit": "怜缚雪",
+      "creatorCreditBasis": "Visible signature on the artwork reads 怜缚雪; the matched Rednote post title also names this signature. Kept separate from uploader/folder attribution; the signature identity is not independently verified."
     },
     {
       "id": "art-7a2567b7586f776f",
@@ -88311,7 +88325,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "creatorCredit": "怜缚雪",
+      "creatorCreditBasis": "Visible signature on the artwork reads 怜缚雪; the matched Rednote post title also names this signature. Kept separate from uploader/folder attribution; the signature identity is not independently verified."
     },
     {
       "id": "art-f52c1f005e60fc71",
@@ -89046,7 +89062,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "creatorCredit": "怜缚雪",
+      "creatorCreditBasis": "Visible signature on the artwork reads 怜缚雪; the matched Rednote post title also names this signature. Kept separate from uploader/folder attribution; the signature identity is not independently verified."
     },
     {
       "id": "art-7d04776491065bfd",
@@ -113431,7 +113449,8 @@
       "hideOriginalFilename": true,
       "md5": "25a463dd6dac66cf2cee780969c2040f",
       "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
-      "creatorCreditBasis": "source folder credit; not verified against creator posts"
+      "creatorCreditBasis": "Visible red seal on the image reads 长青. The collection-folder credit 长青无为 remains separate; this records the exact on-image mark, not an independently verified alias.",
+      "creatorCredit": "长青"
     },
     {
       "id": "art-7b989e6524aa6ea1",
@@ -147691,11 +147710,12 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "creatorCreditBasis": "source folder credit; not verified against creator posts",
+      "creatorCreditBasis": "Visible signature on the artwork reads 怜缚雪; the Rednote post title names it as a signature. The post account remains the source attribution; the signature identity is not independently verified.",
       "classificationEvidence": "Rednote post “逆流护身印 (Reverse Flow Protection Seal — Fang Yuan on Waves, signed 怜缚雪, 1785×2560)”. Visual duplicate screen found no matching gallery record. Subjects are taken from the post title, not from individual visual identification.",
       "aliasSourceIds": [
         "https://x.com/aljabali388/status/2126359224577871968/photo/2"
-      ]
+      ],
+      "creatorCredit": "怜缚雪"
     },
     {
       "id": "art-aaabbde6c967e2ee",
