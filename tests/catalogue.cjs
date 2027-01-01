@@ -121,6 +121,27 @@ assert.equal(baiNingBingFilters.length,2);assert(baiNingBingFilters[0].related.i
 assert.equal(data.files.find(f=>f.id==='art-1cdb5539ec3ae807').creatorCredit,'玖醨');
 assert.equal(ctx.window.GZR_GALLERY.files.find(f=>f.id==='art-1cdb5539ec3ae807').creatorCredit,'玖醨');
 assert(!('creatorCreditBasis' in ctx.window.GZR_GALLERY.files.find(f=>f.id==='art-1cdb5539ec3ae807')));
+const onImageCredits={
+ 'art-bcc5575c73bdafe9':'怜缚雪',
+ 'art-53d7b0cff2b8536b':'怜缚雪',
+ 'art-e6a165a76e25dd31':'怜缚雪',
+ 'art-2b20bae274461036':'怜缚雪',
+ 'art-7a2567b7586f776f':'怜缚雪',
+ 'art-6415352359db5150':'怜缚雪',
+ 'ordinary-abyss':'ullaseu',
+ 'snowy-encounter':'ullaseu',
+ 'winter-gathering':'ullaseu',
+ 'fang-yuan-bai-ning-bing-1':'BUXIU',
+ 'art-378754741ab6387d':'长青'
+};
+for(const [id,credit] of Object.entries(onImageCredits)){
+ const file=data.files.find(f=>f.id===id),publicFile=ctx.window.GZR_GALLERY.files.find(f=>f.id===id);
+ assert(file && file.creatorCredit===credit,'reviewed visible mark retained as a distinct on-image credit: '+id);
+ assert(file.creatorCreditBasis,'private evidence records why the visible mark was entered: '+id);
+ assert(publicFile && publicFile.creatorCredit===credit,'reviewed on-image credit is published: '+id);
+ assert(!('creatorCreditBasis' in publicFile),'private credit evidence is not published: '+id);
+}
+assert(data.artists.find(a=>a.id==='artist-282').evidence.includes('visible 怜缚雪 signature is surfaced as a separate on-image credit'));
 assert(/^Unknown artist \(Rednote post by 白凝冰\)$/.test(data.artists.find(a=>a.id==='artist-272').name));
 for(const [id,profile] of [['artist-270','5d08df45000000001100f261'],['artist-271','66fc0292000000000d0279a1'],['artist-272','672b563b000000001c019d76']]){
  const account=data.artists.find(a=>a.id===id);assert(account && account.socials.some(s=>s.name==='Rednote'&&s.url==='https://www.rednote.com/user/profile/'+profile));
