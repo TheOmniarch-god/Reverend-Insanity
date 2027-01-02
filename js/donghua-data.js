@@ -3,7 +3,7 @@
  * Do not hand-edit this file; change the seed in version control or edit the
  * workflow/script instead, since the next scheduled run overwrites it. */
 window.OMNIARCH_DONGHUA = {
-  "updatedAt": "2027-01-01T14:28:22.311Z",
+  "updatedAt": "2027-01-02T12:59:34.761Z",
   "source": "youtube-api",
   "featured": {
     "id": "57CpUnN0BVY",
@@ -16,6 +16,16 @@ window.OMNIARCH_DONGHUA = {
     "thumbnail": "https://i.ytimg.com/vi/57CpUnN0BVY/maxresdefault.jpg"
   },
   "videos": [
+    {
+      "id": "ONYvFw7ASC8",
+      "title": "Reverend Insanity is not a Dark Novel | Gu Zhen Ren ",
+      "channel": "The Omniarch",
+      "creator": "The Omniarch",
+      "creatorUrl": "https://www.youtube.com/channel/UCZx989N8DnL5zY9Pfp1KVZQ",
+      "url": "https://www.youtube.com/watch?v=ONYvFw7ASC8",
+      "thumbnail": "https://i.ytimg.com/vi/ONYvFw7ASC8/maxresdefault.jpg",
+      "kind": "own"
+    },
     {
       "id": "57CpUnN0BVY",
       "title": "Reverend Insanity Fan-made Donghua || Episode 45:  There's More to a Clan Than Rules",
@@ -37,16 +47,6 @@ window.OMNIARCH_DONGHUA = {
       "kind": "own"
     },
     {
-      "id": "-Xyi8ZKbuNw",
-      "title": "Gu Zhen Ren Encyclopaedia",
-      "channel": "The Omniarch",
-      "creator": "The Omniarch",
-      "creatorUrl": "https://www.youtube.com/channel/UCZx989N8DnL5zY9Pfp1KVZQ",
-      "url": "https://www.youtube.com/watch?v=-Xyi8ZKbuNw",
-      "thumbnail": "https://i.ytimg.com/vi/-Xyi8ZKbuNw/hqdefault.jpg",
-      "kind": "own"
-    },
-    {
       "id": "UAL3biqVm2s",
       "title": "The problem with the Reverend Insanity fandom… #anime #isekai #rezero #lotm #reverendinsanity #orv",
       "channel": "LN Historian",
@@ -55,7 +55,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=UAL3biqVm2s",
       "thumbnail": "https://i.ytimg.com/vi/UAL3biqVm2s/maxresdefault.jpg",
       "kind": "community",
-      "views": 542563
+      "views": 543092
     },
     {
       "id": "GIk9QqlOyhw",
@@ -66,7 +66,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=GIk9QqlOyhw",
       "thumbnail": "https://i.ytimg.com/vi/GIk9QqlOyhw/maxresdefault.jpg",
       "kind": "community",
-      "views": 498971
+      "views": 499374
     },
     {
       "id": "-OUdHKt6bpM",
@@ -77,7 +77,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=-OUdHKt6bpM",
       "thumbnail": "https://i.ytimg.com/vi/-OUdHKt6bpM/maxresdefault.jpg",
       "kind": "community",
-      "views": 447061
+      "views": 447949
     },
     {
       "id": "f2r9AWN50wM",
@@ -88,7 +88,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=f2r9AWN50wM",
       "thumbnail": "https://i.ytimg.com/vi/f2r9AWN50wM/maxresdefault.jpg",
       "kind": "community",
-      "views": 318220
+      "views": 318519
     }
   ],
   "trending": [
@@ -101,7 +101,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=UAL3biqVm2s",
       "thumbnail": "https://i.ytimg.com/vi/UAL3biqVm2s/maxresdefault.jpg",
       "kind": "community",
-      "views": 542563
+      "views": 543092
     },
     {
       "id": "GIk9QqlOyhw",
@@ -112,7 +112,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=GIk9QqlOyhw",
       "thumbnail": "https://i.ytimg.com/vi/GIk9QqlOyhw/maxresdefault.jpg",
       "kind": "community",
-      "views": 498971
+      "views": 499374
     },
     {
       "id": "-OUdHKt6bpM",
@@ -123,7 +123,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=-OUdHKt6bpM",
       "thumbnail": "https://i.ytimg.com/vi/-OUdHKt6bpM/maxresdefault.jpg",
       "kind": "community",
-      "views": 447061
+      "views": 447949
     },
     {
       "id": "f2r9AWN50wM",
@@ -134,7 +134,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=f2r9AWN50wM",
       "thumbnail": "https://i.ytimg.com/vi/f2r9AWN50wM/maxresdefault.jpg",
       "kind": "community",
-      "views": 318220
+      "views": 318519
     },
     {
       "id": "dMTg-3mMdqw",
@@ -145,7 +145,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=dMTg-3mMdqw",
       "thumbnail": "https://i.ytimg.com/vi/dMTg-3mMdqw/maxresdefault.jpg",
       "kind": "community",
-      "views": 277085
+      "views": 277710
     },
     {
       "id": "WwsUQcEouFE",
@@ -156,7 +156,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=WwsUQcEouFE",
       "thumbnail": "https://i.ytimg.com/vi/WwsUQcEouFE/maxresdefault.jpg",
       "kind": "community",
-      "views": 272683
+      "views": 272829
     },
     {
       "id": "DDHQqOgs7wE",
@@ -167,7 +167,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=DDHQqOgs7wE",
       "thumbnail": "https://i.ytimg.com/vi/DDHQqOgs7wE/maxresdefault.jpg",
       "kind": "community",
-      "views": 253532
+      "views": 255447
     },
     {
       "id": "KejJ4yjkUoE",
@@ -178,7 +178,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=KejJ4yjkUoE",
       "thumbnail": "https://i.ytimg.com/vi/KejJ4yjkUoE/maxresdefault.jpg",
       "kind": "community",
-      "views": 242501
+      "views": 243320
     },
     {
       "id": "YJH8AqiTrRc",
@@ -189,7 +189,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=YJH8AqiTrRc",
       "thumbnail": "https://i.ytimg.com/vi/YJH8AqiTrRc/maxresdefault.jpg",
       "kind": "community",
-      "views": 170262
+      "views": 170523
     },
     {
       "id": "NpvuOgQTPFw",
@@ -200,7 +200,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=NpvuOgQTPFw",
       "thumbnail": "https://i.ytimg.com/vi/NpvuOgQTPFw/maxresdefault.jpg",
       "kind": "community",
-      "views": 164730
+      "views": 165149
     },
     {
       "id": "qN9L5mo95lU",
@@ -211,7 +211,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=qN9L5mo95lU",
       "thumbnail": "https://i.ytimg.com/vi/qN9L5mo95lU/maxresdefault.jpg",
       "kind": "community",
-      "views": 158873
+      "views": 158989
     },
     {
       "id": "WnkiRomfrxM",
@@ -222,7 +222,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=WnkiRomfrxM",
       "thumbnail": "https://i.ytimg.com/vi/WnkiRomfrxM/hqdefault.jpg",
       "kind": "community",
-      "views": 156007
+      "views": 156017
     },
     {
       "id": "7dKbkdnY61g",
@@ -233,7 +233,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=7dKbkdnY61g",
       "thumbnail": "https://i.ytimg.com/vi/7dKbkdnY61g/maxresdefault.jpg",
       "kind": "community",
-      "views": 155430
+      "views": 155536
     },
     {
       "id": "lJiINdGDYio",
@@ -244,18 +244,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=lJiINdGDYio",
       "thumbnail": "https://i.ytimg.com/vi/lJiINdGDYio/maxresdefault.jpg",
       "kind": "community",
-      "views": 153119
-    },
-    {
-      "id": "dsGgt6mDmUg",
-      "title": "REVEREND INSANITY FANG YUAN",
-      "channel": "Haisi",
-      "creator": "Haisi",
-      "creatorUrl": "https://www.youtube.com/channel/UCZDdlzBwjBXnejY1_jbo9jw",
-      "url": "https://www.youtube.com/watch?v=dsGgt6mDmUg",
-      "thumbnail": "https://i.ytimg.com/vi/dsGgt6mDmUg/maxresdefault.jpg",
-      "kind": "community",
-      "views": 142801
+      "views": 153578
     },
     {
       "id": "bCMR2SfuUf0",
@@ -266,7 +255,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=bCMR2SfuUf0",
       "thumbnail": "https://i.ytimg.com/vi/bCMR2SfuUf0/maxresdefault.jpg",
       "kind": "community",
-      "views": 139132
+      "views": 139200
     },
     {
       "id": "HlfmETaGUWA",
@@ -277,7 +266,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=HlfmETaGUWA",
       "thumbnail": "https://i.ytimg.com/vi/HlfmETaGUWA/maxresdefault.jpg",
       "kind": "community",
-      "views": 132999
+      "views": 133160
     },
     {
       "id": "XmuwiuJpXDM",
@@ -288,7 +277,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=XmuwiuJpXDM",
       "thumbnail": "https://i.ytimg.com/vi/XmuwiuJpXDM/maxresdefault.jpg",
       "kind": "community",
-      "views": 122985
+      "views": 123108
     },
     {
       "id": "rYIOHdssdmU",
@@ -299,7 +288,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=rYIOHdssdmU",
       "thumbnail": "https://i.ytimg.com/vi/rYIOHdssdmU/maxresdefault.jpg",
       "kind": "community",
-      "views": 122515
+      "views": 122890
     },
     {
       "id": "gqAgRqmC3fE",
@@ -310,7 +299,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=gqAgRqmC3fE",
       "thumbnail": "https://i.ytimg.com/vi/gqAgRqmC3fE/hqdefault.jpg",
       "kind": "community",
-      "views": 121116
+      "views": 121166
     },
     {
       "id": "tAC1hy1fREU",
@@ -321,7 +310,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=tAC1hy1fREU",
       "thumbnail": "https://i.ytimg.com/vi/tAC1hy1fREU/maxresdefault.jpg",
       "kind": "community",
-      "views": 116862
+      "views": 116998
     },
     {
       "id": "duC-qto7_7s",
@@ -332,7 +321,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=duC-qto7_7s",
       "thumbnail": "https://i.ytimg.com/vi/duC-qto7_7s/maxresdefault.jpg",
       "kind": "community",
-      "views": 103426
+      "views": 103724
+    },
+    {
+      "id": "bsH8RZiOl1g",
+      "title": "🗣️📢 \"Fang Yuan, don't you get it? Eternal life does not exist.\"",
+      "channel": "RIgod",
+      "creator": "RIgod",
+      "creatorUrl": "https://www.youtube.com/channel/UCd046bLKQVBDgVcPUc9Fi6g",
+      "url": "https://www.youtube.com/watch?v=bsH8RZiOl1g",
+      "thumbnail": "https://i.ytimg.com/vi/bsH8RZiOl1g/maxresdefault.jpg",
+      "kind": "community",
+      "views": 95113
     },
     {
       "id": "S3qOEWeEYgM",
@@ -343,7 +343,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=S3qOEWeEYgM",
       "thumbnail": "https://i.ytimg.com/vi/S3qOEWeEYgM/maxresdefault.jpg",
       "kind": "community",
-      "views": 87982
+      "views": 88049
     },
     {
       "id": "RTbi7Id6Leo",
@@ -354,7 +354,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=RTbi7Id6Leo",
       "thumbnail": "https://i.ytimg.com/vi/RTbi7Id6Leo/maxresdefault.jpg",
       "kind": "community",
-      "views": 73122
+      "views": 73402
     },
     {
       "id": "3L3zjzN1Yz8",
@@ -365,7 +365,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=3L3zjzN1Yz8",
       "thumbnail": "https://i.ytimg.com/vi/3L3zjzN1Yz8/maxresdefault.jpg",
       "kind": "community",
-      "views": 67788
+      "views": 67809
     },
     {
       "id": "8vlwceCRrE4",
@@ -376,7 +376,18 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=8vlwceCRrE4",
       "thumbnail": "https://i.ytimg.com/vi/8vlwceCRrE4/maxresdefault.jpg",
       "kind": "community",
-      "views": 67572
+      "views": 67685
+    },
+    {
+      "id": "jnBnz6TadAg",
+      "title": "PEAK INSANITY [ FANG YUAN ]",
+      "channel": "Haisi",
+      "creator": "Haisi",
+      "creatorUrl": "https://www.youtube.com/channel/UCZDdlzBwjBXnejY1_jbo9jw",
+      "url": "https://www.youtube.com/watch?v=jnBnz6TadAg",
+      "thumbnail": "https://i.ytimg.com/vi/jnBnz6TadAg/maxresdefault.jpg",
+      "kind": "community",
+      "views": 66330
     },
     {
       "id": "VsUgteh5tsg",
@@ -387,18 +398,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=VsUgteh5tsg",
       "thumbnail": "https://i.ytimg.com/vi/VsUgteh5tsg/maxresdefault.jpg",
       "kind": "community",
-      "views": 60992
-    },
-    {
-      "id": "A_4DtmkpbGc",
-      "title": "Reverend Insanity Fan Animation (Fate War 2 End)",
-      "channel": "Awawa",
-      "creator": "Awawa",
-      "creatorUrl": "https://www.youtube.com/channel/UCJWQ6TeKkWVvBgzWssMmpaQ",
-      "url": "https://www.youtube.com/watch?v=A_4DtmkpbGc",
-      "thumbnail": "https://i.ytimg.com/vi/A_4DtmkpbGc/maxresdefault.jpg",
-      "kind": "community",
-      "views": 58910
+      "views": 61065
     },
     {
       "id": "aV8feCP578A",
@@ -409,7 +409,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=aV8feCP578A",
       "thumbnail": "https://i.ytimg.com/vi/aV8feCP578A/maxresdefault.jpg",
       "kind": "community",
-      "views": 50249
+      "views": 50554
     },
     {
       "id": "k0l-cB1Llpg",
@@ -420,7 +420,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=k0l-cB1Llpg",
       "thumbnail": "https://i.ytimg.com/vi/k0l-cB1Llpg/maxresdefault.jpg",
       "kind": "community",
-      "views": 47989
+      "views": 48164
     },
     {
       "id": "_agfaQ9EHSY",
@@ -431,40 +431,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=_agfaQ9EHSY",
       "thumbnail": "https://i.ytimg.com/vi/_agfaQ9EHSY/maxresdefault.jpg",
       "kind": "community",
-      "views": 43024
-    },
-    {
-      "id": "xlymkU3vQyo",
-      "title": "Episode 2 - The Last Jar | Reverend Insanity Anime",
-      "channel": "caimanstudio",
-      "creator": "caimanstudio",
-      "creatorUrl": "https://www.youtube.com/channel/UCio3AY4o7HqXhUBKwP5vR3A",
-      "url": "https://www.youtube.com/watch?v=xlymkU3vQyo",
-      "thumbnail": "https://i.ytimg.com/vi/xlymkU3vQyo/maxresdefault.jpg",
-      "kind": "community",
-      "views": 30819
-    },
-    {
-      "id": "QTdLexKMJS0",
-      "title": "The Legends Of Ren Zu | Gu Zhen Ren | Audiobook",
-      "channel": "RIgod",
-      "creator": "RIgod",
-      "creatorUrl": "https://www.youtube.com/channel/UCd046bLKQVBDgVcPUc9Fi6g",
-      "url": "https://www.youtube.com/watch?v=QTdLexKMJS0",
-      "thumbnail": "https://i.ytimg.com/vi/QTdLexKMJS0/maxresdefault.jpg",
-      "kind": "community",
-      "views": 26382
-    },
-    {
-      "id": "pTZlvihwcfM",
-      "title": "Minecraft Cổ Chân Nhân Phần 2 | Minecraft Guzhenren",
-      "channel": "Cid màu mè",
-      "creator": "Cid màu mè",
-      "creatorUrl": "https://www.youtube.com/channel/UCJ6MIRQRKUeqktqJUMhBRzQ",
-      "url": "https://www.youtube.com/watch?v=pTZlvihwcfM",
-      "thumbnail": "https://i.ytimg.com/vi/pTZlvihwcfM/maxresdefault.jpg",
-      "kind": "community",
-      "views": 25160
+      "views": 43091
     },
     {
       "id": "nIMCOvm80Cg",
@@ -475,7 +442,40 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=nIMCOvm80Cg",
       "thumbnail": "https://i.ytimg.com/vi/nIMCOvm80Cg/maxresdefault.jpg",
       "kind": "community",
-      "views": 24199
+      "views": 26663
+    },
+    {
+      "id": "QTdLexKMJS0",
+      "title": "The Legends Of Ren Zu | Gu Zhen Ren | Audiobook",
+      "channel": "RIgod",
+      "creator": "RIgod",
+      "creatorUrl": "https://www.youtube.com/channel/UCd046bLKQVBDgVcPUc9Fi6g",
+      "url": "https://www.youtube.com/watch?v=QTdLexKMJS0",
+      "thumbnail": "https://i.ytimg.com/vi/QTdLexKMJS0/maxresdefault.jpg",
+      "kind": "community",
+      "views": 26437
+    },
+    {
+      "id": "pTZlvihwcfM",
+      "title": "Minecraft Cổ Chân Nhân Phần 2 | Minecraft Guzhenren",
+      "channel": "Cid màu mè",
+      "creator": "Cid màu mè",
+      "creatorUrl": "https://www.youtube.com/channel/UCJ6MIRQRKUeqktqJUMhBRzQ",
+      "url": "https://www.youtube.com/watch?v=pTZlvihwcfM",
+      "thumbnail": "https://i.ytimg.com/vi/pTZlvihwcfM/maxresdefault.jpg",
+      "kind": "community",
+      "views": 25178
+    },
+    {
+      "id": "y_TAMrzhs0Y",
+      "title": "INSANE - Fang Yuan | Reverend Insanity | MF Noctis",
+      "channel": "MF Noctis",
+      "creator": "MF Noctis",
+      "creatorUrl": "https://www.youtube.com/channel/UCrpgbia9fotnA6NZeOAz8Ew",
+      "url": "https://www.youtube.com/watch?v=y_TAMrzhs0Y",
+      "thumbnail": "https://i.ytimg.com/vi/y_TAMrzhs0Y/maxresdefault.jpg",
+      "kind": "community",
+      "views": 24328
     },
     {
       "id": "YwmmExmYl3c",
@@ -486,7 +486,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=YwmmExmYl3c",
       "thumbnail": "https://i.ytimg.com/vi/YwmmExmYl3c/maxresdefault.jpg",
       "kind": "community",
-      "views": 23370
+      "views": 23469
     },
     {
       "id": "GZbRgNyia8M",
@@ -497,7 +497,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=GZbRgNyia8M",
       "thumbnail": "https://i.ytimg.com/vi/GZbRgNyia8M/maxresdefault.jpg",
       "kind": "community",
-      "views": 23139
+      "views": 23259
     },
     {
       "id": "G_9EOhwESiU",
@@ -508,7 +508,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=G_9EOhwESiU",
       "thumbnail": "https://i.ytimg.com/vi/G_9EOhwESiU/maxresdefault.jpg",
       "kind": "community",
-      "views": 21661
+      "views": 21662
     },
     {
       "id": "ypcZ77jqQwA",
@@ -519,7 +519,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=ypcZ77jqQwA",
       "thumbnail": "https://i.ytimg.com/vi/ypcZ77jqQwA/maxresdefault.jpg",
       "kind": "community",
-      "views": 20061
+      "views": 20140
     },
     {
       "id": "L_0DpOKtmMM",
@@ -530,7 +530,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=L_0DpOKtmMM",
       "thumbnail": "https://i.ytimg.com/vi/L_0DpOKtmMM/maxresdefault.jpg",
       "kind": "community",
-      "views": 19123
+      "views": 19327
     },
     {
       "id": "1GBke7tDFcc",
@@ -541,7 +541,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=1GBke7tDFcc",
       "thumbnail": "https://i.ytimg.com/vi/1GBke7tDFcc/maxresdefault.jpg",
       "kind": "community",
-      "views": 18442
+      "views": 18725
     },
     {
       "id": "jP5eJ6tNp4A",
@@ -552,7 +552,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=jP5eJ6tNp4A",
       "thumbnail": "https://i.ytimg.com/vi/jP5eJ6tNp4A/maxresdefault.jpg",
       "kind": "community",
-      "views": 18191
+      "views": 18240
     },
     {
       "id": "nw_WvFUnu40",
@@ -563,7 +563,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=nw_WvFUnu40",
       "thumbnail": "https://i.ytimg.com/vi/nw_WvFUnu40/maxresdefault.jpg",
       "kind": "community",
-      "views": 16932
+      "views": 16959
     },
     {
       "id": "Iur5mISvn_8",
@@ -574,7 +574,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=Iur5mISvn_8",
       "thumbnail": "https://i.ytimg.com/vi/Iur5mISvn_8/maxresdefault.jpg",
       "kind": "community",
-      "views": 15908
+      "views": 15965
     },
     {
       "id": "wdEZoXvChts",
@@ -585,7 +585,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=wdEZoXvChts",
       "thumbnail": "https://i.ytimg.com/vi/wdEZoXvChts/maxresdefault.jpg",
       "kind": "community",
-      "views": 15429
+      "views": 15498
     },
     {
       "id": "f-oaUUxKDAI",
@@ -596,7 +596,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=f-oaUUxKDAI",
       "thumbnail": "https://i.ytimg.com/vi/f-oaUUxKDAI/maxresdefault.jpg",
       "kind": "community",
-      "views": 14899
+      "views": 14909
     },
     {
       "id": "8T6RyfeZP1w",
@@ -607,7 +607,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=8T6RyfeZP1w",
       "thumbnail": "https://i.ytimg.com/vi/8T6RyfeZP1w/maxresdefault.jpg",
       "kind": "community",
-      "views": 14641
+      "views": 14686
     },
     {
       "id": "jySrIPp2Ozc",
@@ -618,7 +618,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=jySrIPp2Ozc",
       "thumbnail": "https://i.ytimg.com/vi/jySrIPp2Ozc/maxresdefault.jpg",
       "kind": "community",
-      "views": 14633
+      "views": 14670
     },
     {
       "id": "GfDPSxAtAJk",
@@ -629,7 +629,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=GfDPSxAtAJk",
       "thumbnail": "https://i.ytimg.com/vi/GfDPSxAtAJk/maxresdefault.jpg",
       "kind": "community",
-      "views": 14504
+      "views": 14579
     },
     {
       "id": "0noFHWCer98",
@@ -640,7 +640,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=0noFHWCer98",
       "thumbnail": "https://i.ytimg.com/vi/0noFHWCer98/maxresdefault.jpg",
       "kind": "community",
-      "views": 14028
+      "views": 14072
     },
     {
       "id": "VfFDyzoocig",
@@ -651,7 +651,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=VfFDyzoocig",
       "thumbnail": "https://i.ytimg.com/vi/VfFDyzoocig/maxresdefault.jpg",
       "kind": "community",
-      "views": 14012
+      "views": 14060
     },
     {
       "id": "HaFBnwakHhc",
@@ -662,7 +662,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=HaFBnwakHhc",
       "thumbnail": "https://i.ytimg.com/vi/HaFBnwakHhc/maxresdefault.jpg",
       "kind": "community",
-      "views": 13914
+      "views": 13938
     },
     {
       "id": "C_zBxMLBd80",
@@ -673,7 +673,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=C_zBxMLBd80",
       "thumbnail": "https://i.ytimg.com/vi/C_zBxMLBd80/maxresdefault.jpg",
       "kind": "community",
-      "views": 13885
+      "views": 13916
     },
     {
       "id": "cHKHNr1ywgw",
@@ -684,7 +684,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=cHKHNr1ywgw",
       "thumbnail": "https://i.ytimg.com/vi/cHKHNr1ywgw/maxresdefault.jpg",
       "kind": "community",
-      "views": 13757
+      "views": 13825
     },
     {
       "id": "Su1g5TaEQ-w",
@@ -695,7 +695,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=Su1g5TaEQ-w",
       "thumbnail": "https://i.ytimg.com/vi/Su1g5TaEQ-w/maxresdefault.jpg",
       "kind": "community",
-      "views": 12864
+      "views": 12893
     },
     {
       "id": "pWe8gkyUSvU",
@@ -706,7 +706,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=pWe8gkyUSvU",
       "thumbnail": "https://i.ytimg.com/vi/pWe8gkyUSvU/maxresdefault.jpg",
       "kind": "community",
-      "views": 12423
+      "views": 12442
     },
     {
       "id": "W_qPm6L2LcU",
@@ -717,7 +717,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=W_qPm6L2LcU",
       "thumbnail": "https://i.ytimg.com/vi/W_qPm6L2LcU/maxresdefault.jpg",
       "kind": "community",
-      "views": 11970
+      "views": 11990
     },
     {
       "id": "KO-B2EWi14w",
@@ -728,7 +728,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=KO-B2EWi14w",
       "thumbnail": "https://i.ytimg.com/vi/KO-B2EWi14w/maxresdefault.jpg",
       "kind": "community",
-      "views": 11730
+      "views": 11767
     },
     {
       "id": "q-3pndNdaFA",
@@ -739,7 +739,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=q-3pndNdaFA",
       "thumbnail": "https://i.ytimg.com/vi/q-3pndNdaFA/maxresdefault.jpg",
       "kind": "community",
-      "views": 11586
+      "views": 11594
     },
     {
       "id": "gY7_KywG8Gg",
@@ -750,7 +750,7 @@ window.OMNIARCH_DONGHUA = {
       "url": "https://www.youtube.com/watch?v=gY7_KywG8Gg",
       "thumbnail": "https://i.ytimg.com/vi/gY7_KywG8Gg/maxresdefault.jpg",
       "kind": "community",
-      "views": 11581
+      "views": 11592
     }
   ]
 };
