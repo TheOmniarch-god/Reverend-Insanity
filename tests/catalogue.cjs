@@ -154,6 +154,31 @@ assert.deepEqual(correctedBloodPath.categories,['characters','cultivation','fan-
 assert.equal(publicBloodPath.subjects.join('|'),'Fang Yuan|Blood Path');
 assert.equal(publicBloodPath.categories.join('|'),'characters|cultivation|fan-takes');
 assert(correctedBloodPath.classificationEvidence.includes('Bai Ning Bing and Footless Bird are not depicted'));
+const ownerCorrectedLabels={
+ 'art-9dba76f32fc3bccb':['Fang Yuan and Fang Zheng. Image 1',['Fang Yuan','Fang Zheng']],
+ 'art-4cc3571859589561':['Thieving Heaven. Ben Jie Sun',['Thieving Heaven']],
+ 'art-4bfd835673021226':['Thieving Heaven. Ben Jie Sun 2',['Thieving Heaven']],
+ 'art-0d1f2bc6ef1464ad':['Fang Yuan. Supreme Immortal Body',['Fang Yuan']],
+ 'art-b6cbf56324241443':['Bai Ning Bing Dragon Lady',['Bai Ning Bing']],
+ 'art-10f237847218494f':['Fang Zheng. Immortal Crane Sect',['Fang Zheng','Immortal Crane Sect']],
+ 'art-51f9228cde6e49f1':['Death of Duke Long',['Duke Long']],
+ 'art-df55459b2004901e':['Fang Yuan. 500 Years and Now',['Fang Yuan']],
+ 'art-6f7f16742928765b':['Fang Yuan. Spring Autumn Cicada. Blessed Land',['Fang Yuan','Spring Autumn Cicada','Blessed Land']],
+ 'art-d664eacc948cf70d':['Fang Yuan',['Fang Yuan']],
+ 'art-1de31b396eeb98f0':['Bo Qing and Mo Yao',['Bo Qing','Mo Yao']],
+ 'art-59aac938aa62c5d7':['Fang Yuan vs Bai Ning Bing',['Fang Yuan','Bai Ning Bing']],
+ 'art-79a87d30bbb24c8b':['Black and White Demon and Shang Xin Ci',['Black and White Demon','Shang Xin Ci']],
+ 'art-35af9c9b727c4872':['Shang Xin Ci',['Shang Xin Ci']],
+ 'art-5de1e1e1e40c224f':['The Demon Leaves The Mountain',[]],
+ 'art-cd969c33d9be63c4':['Black and White Demon',['Black and White Demon']]
+};
+for(const [id,[label,subjects]] of Object.entries(ownerCorrectedLabels)){
+ const file=data.files.find(f=>f.id===id),publicFile=ctx.window.GZR_GALLERY.files.find(f=>f.id===id);
+ assert(file && file.title===label && file.editorialTitle===label,'corrected title is stored and displayed: '+id);
+ assert.deepEqual(file.subjects,subjects,'corrected subjects match the owner review: '+id);
+ assert(publicFile && publicFile.editorialTitle===label,'corrected label is published: '+id);
+ assert.equal(publicFile.subjects.join('|'),subjects.join('|'),'stale subjects are removed from public data: '+id);
+}
 const featuredSamples=JSON.parse(fs.readFileSync('research/art/manifest/featured-artist-samples.json','utf8'));assert.equal(featuredSamples.length,2);for(const item of featuredSamples){const f=data.files.find(f=>f.id===item.artworkId);assert(f && f.artist===item.artist && f.sourceId===item.id);assert.equal(f.originalFilename,item.filename);assert(!f.volume && f.classificationEvidence==='collection filename and image review');assert(/^[0-9a-f]{32}$/.test(item.md5));}
 const batch=fs.readFileSync('research/art/manifest/ruiguang-batch-2.jsonl','utf8').trim().split('\n').map(JSON.parse);
 assert.equal(batch.length,100);

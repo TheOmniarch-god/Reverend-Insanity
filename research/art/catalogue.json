@@ -147849,14 +147849,15 @@
     },
     {
       "id": "art-59aac938aa62c5d7",
-      "title": "Gu Yue Qing Shu vs. Bai Ning Bing (Ch. 140)",
+      "title": "Fang Yuan vs Bai Ning Bing",
       "originalFilename": "11_2026-09-06_Gu_Yue_Qing_Shu_vs_Bai_Ning_Bing_Ch140.jpg",
       "artist": "artist-149",
       "categories": [
-        "characters"
+        "characters",
+        "scenes"
       ],
       "subjects": [
-        "Gu Yue Qing Shu",
+        "Fang Yuan",
         "Bai Ning Bing"
       ],
       "format": "illustration",
@@ -147877,7 +147878,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
-      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7684273149709520148_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Fang Yuan vs Bai Ning Bing”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Fang Yuan vs Bai Ning Bing"
     },
     {
       "id": "art-cd4a79226a05dc99",
@@ -148318,14 +148320,18 @@
     },
     {
       "id": "art-79a87d30bbb24c8b",
-      "title": "Round Gate on the Bamboo Path",
+      "title": "Black and White Demon and Shang Xin Ci",
       "originalFilename": "14eZ_aneZ3FPJztPx7nHzowERytlU_ZfZ.jpg",
       "artist": "artist-257",
       "categories": [
+        "characters",
         "scenes",
         "locations"
       ],
-      "subjects": [],
+      "subjects": [
+        "Black and White Demon",
+        "Shang Xin Ci"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -148343,8 +148349,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
-      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Black and White Demon and Shang Xin Ci”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05",
+      "editorialTitle": "Black and White Demon and Shang Xin Ci"
     },
     {
       "id": "art-0f5bb6d5d0d29f0f",
@@ -148442,10 +148449,11 @@
     },
     {
       "id": "art-5de1e1e1e40c224f",
-      "title": "Red-Robed Figure with Seal",
+      "title": "The Demon Leaves The Mountain",
       "originalFilename": "1DNBfvxIbQp5Xyhb8p61No-cWZMAHkHvJ.webp",
       "artist": "artist-257",
       "categories": [
+        "scenes",
         "characters"
       ],
       "subjects": [],
@@ -148466,18 +148474,21 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
-      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “The Demon Leaves The Mountain”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05",
+      "editorialTitle": "The Demon Leaves The Mountain"
     },
     {
       "id": "art-35af9c9b727c4872",
-      "title": "Teal-Eyed Figure in Ruins",
+      "title": "Shang Xin Ci",
       "originalFilename": "1GvuoK77Jlv7OzxuoSHv5GGLGBZZUE3J5.jpg",
       "artist": "artist-257",
       "categories": [
         "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Shang Xin Ci"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -148495,18 +148506,21 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
-      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Shang Xin Ci”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05",
+      "editorialTitle": "Shang Xin Ci"
     },
     {
       "id": "art-cd969c33d9be63c4",
-      "title": "White-Haired Figure and Black Robe",
+      "title": "Black and White Demon",
       "originalFilename": "1KBWpOnO0bvUuGOMuHtcVvyKGChJ9ROA-.webp",
       "artist": "artist-257",
       "categories": [
         "characters"
       ],
-      "subjects": [],
+      "subjects": [
+        "Black and White Demon"
+      ],
       "format": "illustration",
       "volume": null,
       "placementEvidence": "unassigned",
@@ -148524,8 +148538,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "Drive archive Volume 2 file (sourceId = Drive file ID). Dedup: no gallery match by artwork-signatures check, confirmed by visual review. Not visually attributed; categories and subjects read from the image and the archive filename. Working title: provisional, the archive filename has no name for this file.",
-      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05"
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Black and White Demon”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "creatorCreditBasis": "Unattributed: Volume 2 archive gives no creator; user decision 2026-12-05",
+      "editorialTitle": "Black and White Demon"
     },
     {
       "id": "art-f824be1a4e1b61ae",
@@ -150566,14 +150581,16 @@
     },
     {
       "id": "art-1de31b396eeb98f0",
-      "title": "Fixed Star Gu",
+      "title": "Bo Qing and Mo Yao",
       "originalFilename": "Day_06_post_2115839357286277628_02.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
         "fan-takes"
       ],
       "subjects": [
-        "Fixed Star Gu"
+        "Bo Qing",
+        "Mo Yao"
       ],
       "format": "illustration",
       "volume": null,
@@ -150593,18 +150610,20 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-4c5b536495f8e44e (Fixed Star Gu); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Bo Qing and Mo Yao”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Bo Qing and Mo Yao"
     },
     {
       "id": "art-d664eacc948cf70d",
-      "title": "Female Beastman",
+      "title": "Fang Yuan",
       "originalFilename": "Day_06_post_2115839357286277628_04.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
         "fan-takes"
       ],
       "subjects": [
-        "Beastman"
+        "Fang Yuan"
       ],
       "format": "illustration",
       "volume": null,
@@ -150624,18 +150643,24 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-376ed1764dbe25c8 (Female Beastman, part 3); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Fang Yuan”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Fang Yuan"
     },
     {
       "id": "art-6f7f16742928765b",
-      "title": "Fang Yuan",
+      "title": "Fang Yuan. Spring Autumn Cicada. Blessed Land",
       "originalFilename": "Day_07_post_2116163602302255241_01.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
+        "cultivation",
+        "locations",
         "fan-takes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Yuan",
+        "Spring Autumn Cicada",
+        "Blessed Land"
       ],
       "format": "illustration",
       "volume": null,
@@ -150655,7 +150680,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-90456ef3e632eac0 (Fang Yuan); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Fang Yuan. Spring Autumn Cicada. Blessed Land”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Fang Yuan. Spring Autumn Cicada. Blessed Land"
     },
     {
       "id": "art-7a063f5afcd5a601",
@@ -154852,14 +154878,17 @@
     },
     {
       "id": "art-10f237847218494f",
-      "title": "Fang Yuan as Great Love Immortal Venerable",
+      "title": "Fang Zheng. Immortal Crane Sect",
       "originalFilename": "Day_46_post_2131077143769575477_04.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
+        "factions",
         "fan-takes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Fang Zheng",
+        "Immortal Crane Sect"
       ],
       "format": "illustration",
       "volume": null,
@@ -154879,7 +154908,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-6a27140cb89b78c5 (Great Love 8); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Fang Zheng. Immortal Crane Sect”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Fang Zheng. Immortal Crane Sect"
     },
     {
       "id": "art-4bec6672245707cb",
@@ -154914,15 +154944,16 @@
     },
     {
       "id": "art-51f9228cde6e49f1",
-      "title": "Fang Yuan and Shang Xin Ci",
+      "title": "Death of Duke Long",
       "originalFilename": "Day_47_post_2131448612504625537_01.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
+        "scenes",
         "fan-takes"
       ],
       "subjects": [
-        "Fang Yuan",
-        "Shang Xin Ci"
+        "Duke Long"
       ],
       "format": "illustration",
       "volume": null,
@@ -154942,19 +154973,21 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-b65bd659f9986380 (Fang Yuan and Shang Xin Ci, part 2); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Death of Duke Long”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Death of Duke Long"
     },
     {
       "id": "art-df55459b2004901e",
-      "title": "Fate War, Venerable sequence",
+      "title": "Fang Yuan. 500 Years and Now",
       "originalFilename": "Day_47_post_2131448612504625537_02.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
+        "scenes",
         "fan-takes"
       ],
       "subjects": [
-        "Fang Yuan",
-        "Lu Wei Yin"
+        "Fang Yuan"
       ],
       "format": "illustration",
       "volume": null,
@@ -154974,18 +155007,20 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-1c13eb9c518480fe (Fate War, Venerable sequence, part 23); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Fang Yuan. 500 Years and Now”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Fang Yuan. 500 Years and Now"
     },
     {
       "id": "art-b6cbf56324241443",
-      "title": "Fang Yuan after five hundred years",
+      "title": "Bai Ning Bing Dragon Lady",
       "originalFilename": "Day_47_post_2131448612504625537_03.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
         "fan-takes"
       ],
       "subjects": [
-        "Fang Yuan"
+        "Bai Ning Bing"
       ],
       "format": "illustration",
       "volume": null,
@@ -155005,14 +155040,16 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-8fc0cb32f8c869ae (Fang Yuan 500 years 2); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Bai Ning Bing Dragon Lady”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Bai Ning Bing Dragon Lady"
     },
     {
       "id": "art-0d1f2bc6ef1464ad",
-      "title": "Zombie Fang Yuan",
+      "title": "Fang Yuan. Supreme Immortal Body",
       "originalFilename": "Day_48_post_2131813766924751121_01.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
         "fan-takes"
       ],
       "subjects": [
@@ -155036,18 +155073,20 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-ab6fe88eb8f3c598 (Zombie Fang Yuan); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Fang Yuan. Supreme Immortal Body”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Fang Yuan. Supreme Immortal Body"
     },
     {
       "id": "art-4bfd835673021226",
-      "title": "Spectral Soul",
+      "title": "Thieving Heaven. Ben Jie Sun 2",
       "originalFilename": "Day_48_post_2131813766924751121_03.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
         "fan-takes"
       ],
       "subjects": [
-        "Spectral Soul"
+        "Thieving Heaven"
       ],
       "format": "illustration",
       "volume": null,
@@ -155067,18 +155106,20 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-d3abc4b28111de54 (Spectral Soul 5); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Thieving Heaven. Ben Jie Sun 2”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Thieving Heaven. Ben Jie Sun 2"
     },
     {
       "id": "art-4cc3571859589561",
-      "title": "Mo Yao",
+      "title": "Thieving Heaven. Ben Jie Sun",
       "originalFilename": "Day_48_post_2131813766924751121_04.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
         "fan-takes"
       ],
       "subjects": [
-        "Mo Yao"
+        "Thieving Heaven"
       ],
       "format": "illustration",
       "volume": null,
@@ -155098,18 +155139,21 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-6ceedf701b66d21f (Mo Yao); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Thieving Heaven. Ben Jie Sun”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Thieving Heaven. Ben Jie Sun"
     },
     {
       "id": "art-9dba76f32fc3bccb",
-      "title": "Limitless, please turn around!",
+      "title": "Fang Yuan and Fang Zheng. Image 1",
       "originalFilename": "Day_48_post_2131813766924751121_05.jpg",
       "artist": "artist-294",
       "categories": [
+        "characters",
         "fan-takes"
       ],
       "subjects": [
-        "Limitless"
+        "Fang Yuan",
+        "Fang Zheng"
       ],
       "format": "illustration",
       "volume": null,
@@ -155129,7 +155173,8 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "X source post by @aljabali388; the supplied post caption does not name the original artist. The posting account is not asserted as creator.",
-      "classificationEvidence": "Daily-series day/photo numbering removed. Character/scene label reviewed against the image and nearest full-catalogue artwork art-94cef0b7c669db3d (Limitless, please turn around!, part 8); that match is a research lead, not a duplicate claim. Title is limited to the numbered series day and source photo position. The user-supplied archive labels the collection as Reverend Insanity art. Only the broad Fan takes category is assigned; no individual subject or creator is inferred from the post caption."
+      "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Fang Yuan and Fang Zheng. Image 1”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
+      "editorialTitle": "Fang Yuan and Fang Zheng. Image 1"
     },
     {
       "id": "art-8d0a2b34cd7d8a67",
