@@ -14,6 +14,7 @@ const privateFields=new Set([
   'aliasEvidence',
   'matureBasis',
   'creatorCreditBasis',
+  'sourceCreditBasis',
   // The original filename is private editorial evidence for every file, not
   // only the ones flagged as spoilers. It stays in the research catalogue.
   'originalFilename',

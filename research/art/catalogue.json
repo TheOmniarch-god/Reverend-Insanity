@@ -1866,7 +1866,7 @@
       "tier": "High",
       "folderId": "1KxV0zDQOUxG2Bdqj2gLuqF7XxwTDcE4K",
       "tierFolderId": "1kAqFxFkBotZHtqGnomwJakmdGp-qnlI1",
-      "evidence": "supplied inventory",
+      "evidence": "User-provided source instruction: all 40 artworks assigned to this Skiddy source record carry a separate source credit of Skiddy. This does not independently verify identity or imply every image bears a visible signature.",
       "ai": false
     },
     {
@@ -84812,7 +84812,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-bb1c7b96f50c8589",
@@ -84845,7 +84847,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-9e60846e1a8dd717",
@@ -84875,7 +84879,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-c2c07f7dd95f5528",
@@ -84906,7 +84912,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-bd0f4a4b0366b3ec",
@@ -84937,7 +84945,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-2341dd9491a077b0",
@@ -84967,7 +84977,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-a2c471ce4e5b5985",
@@ -84997,7 +85009,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-44c909237bae7473",
@@ -85029,7 +85043,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-13d4e230b8f8d071",
@@ -85061,7 +85077,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-366888471ebe3cef",
@@ -85451,7 +85469,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-d4b2aa8655eea68c",
@@ -85481,7 +85501,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-06e8582f7705c771",
@@ -85511,7 +85533,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-7e5621cc5902e18f",
@@ -85542,7 +85566,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-7da6fccbd0aa74c7",
@@ -85572,7 +85598,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-64b05e7acccb3e58",
@@ -85602,7 +85630,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-3d9e8b5f03f30431",
@@ -85632,7 +85662,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked"
+      "classificationEvidence": "source filename and folder label; reviewed where a creator post is linked",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-7224dfb3580d292b",
@@ -147879,7 +147911,9 @@
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
       "classificationEvidence": "Owner visual correction after direct image review; the requested visible label is “Fang Yuan vs Bai Ning Bing”. The prior conflicting character/scene labels were removed. No creator attribution is inferred from the source account or folder.",
-      "editorialTitle": "Fang Yuan vs Bai Ning Bing"
+      "editorialTitle": "Fang Yuan vs Bai Ning Bing",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-cd4a79226a05dc99",
@@ -147908,7 +147942,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
-      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7687966508982619412_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification."
+      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7687966508982619412_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-46db0bee44bb284e",
@@ -147940,7 +147976,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
-      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7712459826499947782_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label."
+      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7712459826499947782_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-aeeb41949659858e",
@@ -147971,7 +148009,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
-      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7712837479044353301_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label."
+      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7712837479044353301_2). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-8a97105214be7543",
@@ -148003,7 +148043,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
-      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7713217085232532757_3). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label."
+      "classificationEvidence": "Skiddy archive catalog.csv row (TikTok 7713217085232532757_3). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-6190ebdf48aa65a4",
@@ -148035,7 +148077,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
-      "classificationEvidence": "Skiddy archive catalog.csv row (X 2127068038675709969). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label."
+      "classificationEvidence": "Skiddy archive catalog.csv row (X 2127068038675709969). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-9c1ef178ae990f27",
@@ -148066,7 +148110,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
-      "classificationEvidence": "Skiddy archive catalog.csv row (X 2127362663466570157). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label."
+      "classificationEvidence": "Skiddy archive catalog.csv row (X 2127362663466570157). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-a6fdcd78c589307b",
@@ -148097,7 +148143,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
-      "classificationEvidence": "Skiddy archive catalog.csv row (X 2127672113301725202). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label."
+      "classificationEvidence": "Skiddy archive catalog.csv row (X 2127672113301725202). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-fe81d74cd67de1b6",
@@ -148128,7 +148176,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) Drive archive supplied by the owner; not verified against the original post",
-      "classificationEvidence": "Skiddy archive catalog.csv row (X 2128152793689305482). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label."
+      "classificationEvidence": "Skiddy archive catalog.csv row (X 2128152793689305482). Pixel check: no gallery match (32x32 greyscale difference 28 or more against all gallery thumbnails). Subjects are taken from the archive catalogue, not from individual visual identification. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-451f06831e0ccc0c",
@@ -148192,7 +148242,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "User-supplied artwork; title and Skiddy credit appear on the image; scene identified from text and visual review."
+      "classificationEvidence": "User-supplied artwork; title and Skiddy credit appear on the image; scene identified from text and visual review.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-eb6c200bb6b10d3c",
@@ -148225,7 +148277,9 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "classificationEvidence": "User-supplied artwork; title and Skiddy credit appear on the image; scene identified from text and visual review."
+      "classificationEvidence": "User-supplied artwork; title and Skiddy credit appear on the image; scene identified from text and visual review.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-c3d21e57546c7815",
@@ -148939,7 +148993,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "classificationEvidence": "Skiddy X post 2130702788690858331 (artSkiddy69, 2026-12-09), caption \"DAY16 Giant Sun\". Image supplied by the owner from that post. Not in the gallery (nearest 32x32 match difference 85). Category follows the other Giant Sun works. Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
-      "creatorCreditBasis": "Skiddy (@artSkiddy69) X post supplied by the owner; not verified against the original post"
+      "creatorCreditBasis": "Skiddy (@artSkiddy69) X post supplied by the owner; not verified against the original post",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-1957f1f7211d4124",
@@ -149392,7 +149448,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) image supplied by the owner from the creator post; not verified against the original post",
-      "classificationEvidence": "Skiddy X post, Day 18 (Reverend Insanity, Bai Ning Bing), full-resolution download (4096x1954). Title is the creator's caption text in the image. Not in the gallery (signature check: no match). Campaign-day numbering removed; character identified in the artwork and retained as the gallery label."
+      "classificationEvidence": "Skiddy X post, Day 18 (Reverend Insanity, Bai Ning Bing), full-resolution download (4096x1954). Title is the creator's caption text in the image. Not in the gallery (signature check: no match). Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-cc2701f6592e3bcb",
@@ -149423,7 +149481,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "Skiddy (@artSkiddy69) image supplied by the owner from the creator post; not verified against the original post",
-      "classificationEvidence": "Skiddy X post, Day 17 (Reverend Insanity, Zhan Bu Du), full-resolution download (4096x2048). Title is the creator's caption text in the image. Not in the gallery (signature check: no match). Campaign-day numbering removed; character identified in the artwork and retained as the gallery label."
+      "classificationEvidence": "Skiddy X post, Day 17 (Reverend Insanity, Zhan Bu Du), full-resolution download (4096x2048). Title is the creator's caption text in the image. Not in the gallery (signature check: no match). Campaign-day numbering removed; character identified in the artwork and retained as the gallery label.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-2947c7af679b2f6e",
@@ -149455,7 +149515,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "The supplied Drive gallery labels this Fang Yuan fanart; the artwork caption supplies the quote. Filed under Fang Yuan and story scenes."
+      "classificationEvidence": "The supplied Drive gallery labels this Fang Yuan fanart; the artwork caption supplies the quote. Filed under Fang Yuan and story scenes.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-91394cf55a791811",
@@ -149486,7 +149548,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "The source identifies this as the Day 21 Reckless character portrait; the character is Reckless Savage."
+      "classificationEvidence": "The source identifies this as the Day 21 Reckless character portrait; the character is Reckless Savage.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-9a58d8b1a6e81fac",
@@ -149517,7 +149581,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "The supplied Drive gallery names Nirvana Fire Blazing Heaven Demoness and labels the work Reverend Insanity."
+      "classificationEvidence": "The supplied Drive gallery names Nirvana Fire Blazing Heaven Demoness and labels the work Reverend Insanity.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-6433666e8d2ee81e",
@@ -149549,7 +149615,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "The image caption names Red Lotus and Liu Shu Xian; both characters are indexed in the character category."
+      "classificationEvidence": "The image caption names Red Lotus and Liu Shu Xian; both characters are indexed in the character category.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-c49dc68a2def4543",
@@ -149580,7 +149648,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "The source title and artwork caption identify the Footless Bird; filed under beasts and its subject folder."
+      "classificationEvidence": "The source title and artwork caption identify the Footless Bird; filed under beasts and its subject folder.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-a04bdd3d8892afe0",
@@ -149615,7 +149685,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "User correction identifies the winged figure as Fang Yuan refining Divine Travel Gu; the artwork carries the phrase “Spreading My Wings and Flying Away.” Reclassified under Fang Yuan, the Gu, and the refinement scene. Creator credit remains based on the supplied Drive index and linked X post."
+      "classificationEvidence": "User correction identifies the winged figure as Fang Yuan refining Divine Travel Gu; the artwork carries the phrase “Spreading My Wings and Flying Away.” Reclassified under Fang Yuan, the Gu, and the refinement scene. Creator credit remains based on the supplied Drive index and linked X post.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-a20db35c318f9ed9",
@@ -149646,7 +149718,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "The artwork labels the character Star Immortal; this is Star Constellation Immortal Venerable, indexed under Star Constellation."
+      "classificationEvidence": "The artwork labels the character Star Immortal; this is Star Constellation Immortal Venerable, indexed under Star Constellation.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-77c938e62c77ab76",
@@ -149677,7 +149751,9 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "The artwork caption names Duke Long and Reverend Insanity; filed in the Duke Long character folder."
+      "classificationEvidence": "The artwork caption names Duke Long and Reverend Insanity; filed in the Duke Long character folder.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-a356d722a282b801",
@@ -149712,11 +149788,13 @@
       "related": [],
       "hideOriginalFilename": true,
       "creatorCreditBasis": "The supplied Google Drive archive identifies Skiddy (@artSkiddy69) and maps this image to its X photo URL; the post was not independently fetched.",
-      "classificationEvidence": "The photo caption quotes Fang Yuan’s line about the Footless Bird; the visual and quote identify Fang Yuan, Bai Ning Bing, and the Footless Bird."
+      "classificationEvidence": "The photo caption quotes Fang Yuan’s line about the Footless Bird; the visual and quote identify Fang Yuan, Bai Ning Bing, and the Footless Bird.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature."
     },
     {
       "id": "art-115f90aec782ff3a",
-      "title": "Fang Yuan and Fang Zheng",
+      "title": "The Life of Fang Yuan",
       "originalFilename": "day-30-composite-photos-1-4.jpg",
       "artist": "artist-149",
       "categories": [
@@ -149743,8 +149821,12 @@
       "method": "not assessed",
       "related": [],
       "hideOriginalFilename": true,
-      "creatorCreditBasis": "The supplied Drive image index identifies Skiddy (@artSkiddy69) as artist and gives this X post URL. The post itself was not independently fetched in this session.",
-      "classificationEvidence": "The supplied Drive source labels this Day 30 Fang Yuan. Photos 1–4 form one combined artwork and are published as a single 2×2 composite in source order. Photo 4 identifies Fang Yuan with Fang Zheng; no Bai Ning Bing attribution is used."
+      "creatorCreditBasis": "The composite carries a visible SKIDDY watermark. This exact on-image mark is separate from the user-provided source credit and does not independently verify identity.",
+      "classificationEvidence": "The supplied Drive source labels this Day 30 Fang Yuan. Photos 1–4 form one combined artwork and are published as a single 2×2 composite in source order. Photo 4 identifies Fang Yuan with Fang Zheng; no Bai Ning Bing attribution is used.",
+      "sourceCredit": "Skiddy",
+      "sourceCreditBasis": "User-provided source attribution: this image belongs to the Skiddy source set. This source credit is not independent identity verification and does not claim that each image carries a visible signature.",
+      "editorialTitle": "The Life of Fang Yuan",
+      "creatorCredit": "SKIDDY"
     },
     {
       "id": "art-bb2115c69bceeaa6",

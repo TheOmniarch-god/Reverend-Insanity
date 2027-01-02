@@ -104,6 +104,7 @@
   function cardByline(f){
     var a=artist(f.artist),kind=sourceKind(a,f);
     if(f.creatorCredit)return f.creatorCredit;
+    if(f.sourceCredit)return 'Source credit: '+f.sourceCredit;
     if(kind==='rednote')return 'Posted by '+(postingAccount(a)||'unidentified Rednote account');
     if(kind==='arabic-drive'&&unverifiedArtist(a))return 'Artist not identified · Arabic archive';
     if(kind==='kolev-drive')return 'Folder credit: '+a.name;
@@ -119,6 +120,7 @@
         '<div class="collection-caption"><h4>'+e(cardTitle(f))+'</h4>'+
         '<p>'+e(cardByline(f))+'</p><small>'+f.dimensions.join(' × ')+'</small>'+
         (f.creatorCredit?'<small>Credit on the artwork</small>':'')+
+        (f.sourceCredit?'<small>Source credit</small>':'')+
         (unverifiedArtist(artist(f.artist))?'<small class="collection-unverified-badge">Artist unconfirmed</small>':'')+
         (held?'<small>NSFW · mature content</small>':'')+
         (/^gallery-volume-[1-6]$/.test(current)?'<small>'+(f.volume===current.slice(8)?'Volume in collection filename':'Related subject · scene unverified')+'</small>':'')+
@@ -164,6 +166,7 @@
   }
   function sourceContributor(f,a){
     var kind=sourceKind(a,f),name=postingAccount(a);
+    if(f.sourceCredit)return '<p>Source credit: '+link('gallery-'+a.id,f.sourceCredit)+'</p>';
     if(kind==='rednote')return '<p>Posting account: '+(name?link('gallery-'+a.id,name):'not identified')+'</p>';
     if(kind==='arabic-drive'&&unverifiedArtist(a))return f.creatorCredit?'<p>Archive-level artist attribution: unconfirmed</p>':'<p>Artist: not identified</p>';
     if(unverifiedArtist(a))return '<p>Artist: not identified</p>';

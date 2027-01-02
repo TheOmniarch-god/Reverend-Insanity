@@ -31,7 +31,7 @@ const chairPost=posts.window.OMNIARCH_NEWS.find(f=>f.slug==='articles-legendary-
 assert(chairPost && chairPost.coverCredit.includes('Sun Tuo') && fs.existsSync('.'+chairPost.cover));
 
 // Private reconciliation annotations stay in the research catalogue only.
-const privateKeys=['folderResolution','exactDerivativeAliasOf','aliasEvidence'];
+const privateKeys=['folderResolution','exactDerivativeAliasOf','aliasEvidence','sourceCreditBasis'];
 function containsKey(value,key){
  if(Array.isArray(value))return value.some(item=>containsKey(item,key));
  if(value&&typeof value==='object')return Object.hasOwn(value,key)||Object.values(value).some(item=>containsKey(item,key));
@@ -143,6 +143,20 @@ for(const [id,credit] of Object.entries(onImageCredits)){
 }
 assert(data.artists.find(a=>a.id==='artist-282').evidence.includes('visible 怜缚雪 signature is surfaced as a separate on-image credit'));
 assert(/^Unknown artist \(Rednote post by 白凝冰\)$/.test(data.artists.find(a=>a.id==='artist-272').name));
+const skiddyRecords=data.files.filter(f=>f.artist==='artist-149');
+assert.equal(skiddyRecords.length,40);
+for(const file of skiddyRecords){
+ const publicFile=ctx.window.GZR_GALLERY.files.find(f=>f.id===file.id);
+ assert.equal(file.sourceCredit,'Skiddy');assert(file.sourceCreditBasis);
+ assert(publicFile && publicFile.sourceCredit==='Skiddy');
+ assert(!('sourceCreditBasis' in publicFile));
+}
+const lifeOfFangYuan=data.files.find(f=>f.id==='art-115f90aec782ff3a');
+const publicLifeOfFangYuan=ctx.window.GZR_GALLERY.files.find(f=>f.id==='art-115f90aec782ff3a');
+assert.equal(lifeOfFangYuan.title,'The Life of Fang Yuan');
+assert.equal(lifeOfFangYuan.creatorCredit,'SKIDDY');
+assert.equal(publicLifeOfFangYuan.editorialTitle,'The Life of Fang Yuan');
+assert.equal(publicLifeOfFangYuan.creatorCredit,'SKIDDY');
 for(const [id,profile] of [['artist-270','5d08df45000000001100f261'],['artist-271','66fc0292000000000d0279a1'],['artist-272','672b563b000000001c019d76']]){
  const account=data.artists.find(a=>a.id===id);assert(account && account.socials.some(s=>s.name==='Rednote'&&s.url==='https://www.rednote.com/user/profile/'+profile));
 }
