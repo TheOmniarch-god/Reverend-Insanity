@@ -3571,6 +3571,16 @@
       "folderId": null,
       "evidence": "The account handle 看着眼睛说又如何呢 is preserved from the user-provided Rednote download filename. No post URL or creator attribution was supplied; the posting account is not asserted to be the original artist.",
       "ai": false
+    },
+    {
+      "id": "artist-301",
+      "name": "Cilantro",
+      "folderName": "User-submitted artist credit: Cilantro",
+      "bucket": "0",
+      "tier": "Low",
+      "folderId": null,
+      "evidence": "Artist attribution was supplied by the submitter as Cilantro. No source URL or independent confirmation was included.",
+      "ai": false
     }
   ],
   "files": [
@@ -157702,6 +157712,40 @@
       "related": [],
       "creatorCreditBasis": "Unverified Rednote account handle from user-provided download filename: 看着眼睛说又如何呢. No original post URL, artist credit, or licence information was included.",
       "classificationEvidence": "User request identifies this batch as Fang Yuan art; image review used the filenames and visual content. Bai Ning Bing is additionally indexed only on the explicitly titled 白凝冰·阴阳转生 image. Source title and account are retained verbatim in the private import manifest."
+    },
+    {
+      "id": "art-0e5cdb58c2e415fc",
+      "title": "Fang Yuan on his way to destroy Fate Gu",
+      "originalFilename": "Destroying_Fate_Gu_Clean_Thumbnail_2K.jpg",
+      "artist": "artist-301",
+      "categories": [
+        "characters",
+        "gu",
+        "scenes"
+      ],
+      "subjects": [
+        "Fang Yuan",
+        "Fate Gu"
+      ],
+      "format": "illustration",
+      "volume": null,
+      "placementEvidence": "unassigned",
+      "chapterLabel": null,
+      "sourceId": "user-submitted:direct:0e5cdb58c2e415fcaee4b13b29b8a6b6eff5b727b077b02d719b55e254d1e4d7",
+      "image": "/assets/collection/art-0e5cdb58c2e415fc.webp",
+      "thumbnail": "/assets/collection/art-0e5cdb58c2e415fc-thumb.webp",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "work": "reverend-insanity",
+      "spoiler": "unassessed",
+      "contentWarnings": [],
+      "method": "not assessed",
+      "related": [],
+      "hideOriginalFilename": true,
+      "creatorCreditBasis": "User-provided artist attribution: Cilantro. The supplied caption initially spelled the credit “Cilantroo”; the submitter later selected “Cilantro” when asked to resolve the spelling. No source URL or independent confirmation was provided.",
+      "classificationEvidence": "User caption identifies the scene as Fang Yuan on his way to destroy Fate Gu; image content and supplied caption support the character and Gu tags. No volume or chapter placement is asserted."
     }
   ],
   "categories": [

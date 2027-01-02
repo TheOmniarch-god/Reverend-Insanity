@@ -116,6 +116,17 @@ for(const item of rednoteImport){
  assert.equal(item.sourceId,expected.source);assert(item.duplicateAudit && item.duplicateAudit.verdict==='no duplicate candidate');
  assert(!('originalFilename' in publicFile));assert(!('creatorCreditBasis' in publicFile));
 }
+const cilantroImport=JSON.parse(fs.readFileSync('research/art/manifest/cilantro-user-upload-2027-01.jsonl','utf8'));
+const cilantroFile=data.files.find(f=>f.id===cilantroImport.artworkId);
+const publicCilantroFile=ctx.window.GZR_GALLERY.files.find(f=>f.id===cilantroImport.artworkId);
+const cilantroArtist=data.artists.find(a=>a.id==='artist-301');
+assert(cilantroFile && publicCilantroFile && cilantroArtist);
+assert.equal(cilantroFile.title,'Fang Yuan on his way to destroy Fate Gu');
+assert.equal(cilantroFile.artist,'artist-301');assert.equal(cilantroArtist.name,'Cilantro');
+assert.equal(publicCilantroFile.title,cilantroFile.title);
+assert.equal(ctx.window.GZR_GALLERY.artists.find(a=>a.id==='artist-301').name,'Cilantro');
+assert(!('creatorCreditBasis' in publicCilantroFile));
+for(const asset of [cilantroFile.image,cilantroFile.thumbnail])assert(fs.existsSync('.'+asset));
 const baiNingBingFilters=data.files.filter(f=>f.id==='art-fdc4c274f4d44df1'||f.id==='art-e66334d9e111e89a');
 assert.equal(baiNingBingFilters.length,2);assert(baiNingBingFilters[0].related.includes(baiNingBingFilters[1].id));assert(baiNingBingFilters[1].related.includes(baiNingBingFilters[0].id));
 assert.equal(data.files.find(f=>f.id==='art-1cdb5539ec3ae807').creatorCredit,'玖醨');
