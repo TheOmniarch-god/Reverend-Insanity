@@ -31,21 +31,24 @@ assert.equal(library.document.getElementById('book-title').textContent.replace(/
 assert.equal(library.document.querySelector('.opening-chinese').textContent.trim(),'蛊真人','the Reader presents Gu Zhen Ren as its title');
 assert(!library.document.querySelector('.opening-edition'),'the book entrance avoids an oversized author-byline frame');
 assert(!library.document.querySelector('.cover-overline, .cover-caption'),'the cover has no redundant decorative labels');
-assert(library.document.querySelector('.book-name-note').textContent.includes('Reverend Insanity'),'the alternate English rendering appears only as a descriptive title note');
+assert(!library.document.querySelector('.book-name-note'),'local synopsis commentary is replaced by the complete source-site synopsis');
 assert(!library.document.querySelector('.book-introduction').textContent.includes('/ 01'), 'intro labels are not numbered as volumes');
 assert.equal(library.document.querySelector('.book-introduction h2').textContent,'Synopsis');
 assert(library.document.querySelector('.volume-feature-copy').textContent.includes('On Green Thatch Mountain'),'the Reader intro follows the updated live translation');
+const synopsisSection=library.document.querySelector('.synopsis-section');
+assert.equal(synopsisSection.dataset.sourceRevision,'e7d487ad588478403cd99f7bae7d10ebadf7a880','the full synopsis is pinned to the current source-site revision');
 const synopsis=library.document.querySelector('.book-synopsis');
 assert.deepEqual(Array.from(synopsis.children).slice(0,7).map(p=>p.textContent),[
-  'Man is the spirit of all things; Gu are the true essence of heaven and earth.',
+  'Man is the spirit of all living beings; Gu are the true essence of heaven and earth.',
   'Three views warped; the demon lord is reborn.',
   'An old dream of yesteryear, a new work bearing the same name.',
   'This is the story of a transmigrator continuously reborn through time.',
   'A bizarre world of nurturing, refining, and using Gu.',
-  'A peerless demonic overlord who acts as he pleases and roams the world unfettered!',
+  'And a peerless great demon who roams freely as he pleases!',
   'Spring Autumn Cicada, Moonlight Gu, Liquor Worm, One Qi Golden Light Worm, Black Hair Gu, Hope Gu...'
 ]);
-assert(synopsis.querySelector('blockquote').textContent.includes('My heart, as ever, gazes at the Heavens.'));
+assert.equal(synopsis.querySelector('blockquote').textContent,'Say not that mighty mountains stand unyielding as iron;Today, I stride forward and cross them anew.Facing peril, I fashion my body from the essence of Heaven and Earth;My heart, as ever, gazes at the Heavens.','the entire source-site poem is copied without trailing page content');
+assert.equal(library.document.querySelector('.book-source-status').innerHTML,'Re-translation in progress · 17 / 2,334 typeset<br>Original: hiatus since 2019','source progress notes are kept in sync with the synopsis');
 library.document.getElementById('settings-toggle').click();
 assert.equal(library.document.getElementById('reader-settings').hidden,false,'settings are available at the reader entrance');
 library.document.querySelector('[data-theme="night"]').click();
@@ -84,7 +87,7 @@ resumeDom.window.eval(data);resumeDom.window.eval(prefaceData);resumeDom.window.
 assert.equal(resumeDom.window.document.getElementById('library-resume').getAttribute('href'),'/reader/chapter-7/');
 assert.deepEqual(JSON.parse(resumeDom.window.localStorage.getItem('gzr-reading-room-progress')),{chapter:7,percent:45},'visiting library does not overwrite reading progress');
 assert.deepEqual(Array.from(library.document.querySelectorAll('.book-introduction a')).map(a=>a.getAttribute('href')), ['/reader/preface/'], 'only the preface is linked before Volume I');
-assert.equal(library.document.querySelectorAll('#reader-library a[href="/reader/chapter-1/"]').length,1,'chapter one has one link in the chapter list');
+assert.equal(library.document.querySelectorAll('#library-chapters a[href="/reader/chapter-1/"]').length,1,'chapter one has one link in the chapter list');
 assert.equal(library.document.querySelectorAll('#reader-library a[href="/reader/preface/"]').length,1,'preface is not repeated');
 library.document.getElementById('show-guide').click();
 library.document.getElementById('volume-read').click();

@@ -74,7 +74,7 @@ assert(fs.existsSync('dist/assets/share/article-articles-gu-zhen-ren-name.jpg'))
 assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('/wiki/articles-gu-zhen-ren-name/'));
 const renZuChildrenPost=doc('wiki/articles-ren-zu-last-two-children/index.html');
 const renZuChildrenText=renZuChildrenPost.querySelector('#wiki-article').textContent;
-for(const translation of ['Reckless Yang of the Great Sun','Desolate Yin of the Ancient Moon','Ice Soul of the Northern Dark Sea','Samsara of the Boundless Forest','Thunder Marsh of Blazing Radiance','Wondrous Splendour of Myriad Gold','True Warrior of Great Strength','Carefree Heart of Wisdom','Primordial Centre of the Deep Earth','Great Derivation of the Universe'])assert(renZuChildrenText.includes(translation),'rendered Ren Zu post shows English translation '+translation);
+for(const translation of ['Boundless Yang of the Great Sun','Desolate Yin of the Ancient Moon','Ice Soul of the Northern Dark Sea','Samsara of the Boundless Forest','Thunder Marsh of Blazing Radiance','Wondrous Splendour of Myriad Gold','True Warrior of Great Strength','Carefree Heart of Wisdom','Primordial Centre of the Deep Earth','Great Derivation of the Universe'])assert(renZuChildrenText.includes(translation),'rendered Ren Zu post shows English translation '+translation);
 assert(renZuChildrenText.includes('English Translations'),'rendered Ren Zu post labels the entries as English translations');
 assert(renZuChildrenText.includes('Omniarch translation')&&renZuChildrenText.includes('Later references will use the pinyin name.'),'rendered Ren Zu post explains first-mention translations and later pinyin use');
 assert(!renZuChildrenText.includes('WebNovel'),'rendered Ren Zu post omits the WebNovel comparison');
