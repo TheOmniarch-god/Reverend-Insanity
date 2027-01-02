@@ -112,10 +112,10 @@ assert.equal(exact.document.querySelector('#chapter-prose p#passage-9').classLis
 assert.equal(exact.document.querySelector('#chapter-prose p#passage-1').id,'passage-1');
 const w=open('?chapter=1');
 assert.equal(w.READER_DATA.chapters.length,17);
-assert.equal(w.READER_DATA.chapters[15].sourceRevision,'46c55d9f1acfcb12104bed5afa0ece47db94ce7e','Chapter 16 records the source revision used for this reader build');
-assert.equal(w.READER_DATA.chapters[15].sourceBlob,'477fdf947a6a052fdd11d71ea2a41991273e9560','Chapter 16 records the exact source file blob');
-assert.equal(w.READER_DATA.chapters[16].sourceRevision,'46c55d9f1acfcb12104bed5afa0ece47db94ce7e','Chapter 17 records the source revision used for this reader build');
-assert.equal(w.READER_DATA.chapters[16].sourceBlob,'10e9431af678e6e8c57dff7d445135b58699ce7e','Chapter 17 records the exact source file blob');
+assert.equal(w.READER_DATA.chapters[15].sourceRevision,'e7d487ad588478403cd99f7bae7d10ebadf7a880','Chapter 16 records the source revision used for this reader build');
+assert.equal(w.READER_DATA.chapters[15].sourceBlob,'b8a007ba28d2b01ccc3b0c6df048a8201fb764ac','Chapter 16 records the exact source file blob');
+assert.equal(w.READER_DATA.chapters[16].sourceRevision,'e7d487ad588478403cd99f7bae7d10ebadf7a880','Chapter 17 records the source revision used for this reader build');
+assert.equal(w.READER_DATA.chapters[16].sourceBlob,'ff0f29af9a2148c40e1157ec2ceefa475c5a501b','Chapter 17 records the exact source file blob');
 assert.match(w.READER_DATA.chapters[0].paragraphs[21].html,/Green Thatch Mountain/,'Chapter 1 reflects the source title update');
 assert.equal(w.READER_DATA.chapters[6].title,'Gu Masters Have Nine Revolutions; Flower-Wine Monk Leaves His Trove Behind','Chapter 7 follows the revised source title');
 assert.equal(w.document.querySelector('.hero-caption'),null,'chapter headings do not add an invented tagline');
